@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sua opinião sobre a edição · Sweet &amp; Coffee Week</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Sweet & Coffee Week — Opinião da casa por link (24/11/2026)
+   Aberta pelo link único do relatório de avaliações em PDF.
+   Mesmas perguntas da tela "Sua opinião" do painel
+   (painel-app/src/lib/opiniaoCasa.js) e mesma tabela (feedback_casa).
+   O código vem no fragmento (#): nunca vai ao servidor.
+   ───────────────────────────────────────────────────────────── */
+@font-face{font-family:'Nexa Slab';src:url('/fonts/nexa-slab/NexaSlab-Regular.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Nexa Slab';src:url('/fonts/nexa-slab/NexaSlab-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Nexa Slab';src:url('/fonts/nexa-slab/NexaSlab-xBold.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{ --creme:#FEF0DD; --bege:#F8E4C1; --choco:#3D1308; --marrom:#6A2C15; --amarelo:#FDBB1A; }
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.5 'Nexa Slab',Georgia,serif;background:var(--creme);color:var(--choco);padding:0 20px 64px}
+main{max-width:640px;margin:0 auto}
+header{padding:28px 0 8px}
+header img{height:72px;display:block}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:800;margin:28px 0 8px}
+h1 em{font-style:italic;color:#C2185B;font-weight:700}
+.sub{color:var(--marrom)}
+form{display:flex;flex-direction:column;gap:28px;margin-top:32px}
+fieldset{border:0;padding:0}
+legend,.rotulo{display:block;font-weight:700;margin-bottom:10px}
+.escala{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.escolha{position:relative}
+.escolha input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.escolha span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:2px solid var(--choco);border-radius:10px;background:#fff;font-weight:700}
+.escala .escolha span{padding:0}
+.escolha input:checked+span{background:var(--choco);color:var(--creme)}
+.escolha input:focus-visible+span{outline:3px solid var(--amarelo);outline-offset:2px}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;border:2px solid var(--choco);border-radius:10px;padding:12px 14px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:3px solid var(--amarelo);outline-offset:1px}
+.dica{font-size:14px;color:var(--marrom);margin-top:-6px;margin-bottom:10px}
+button{font:inherit;font-weight:800;min-height:52px;border:2px solid var(--choco);border-radius:999px;background:var(--amarelo);color:var(--choco);cursor:pointer;padding:0 28px;align-self:flex-start}
+button[disabled]{opacity:.6;cursor:wait}
+.aviso{padding:14px 16px;border-radius:10px;background:var(--bege);font-weight:700}
+.aviso.erro{background:#fde2e4}
+@media (max-width:480px){.escala{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="/images/logo-seal-sweet-coffee.svg" alt="Sweet &amp; Coffee Week"></header>
+  <h1>Como foi a edição para <em id="op-casa">a sua casa</em>?</h1>
+  <p class="sub">Só a organização lê. Tudo é opcional, e dá para voltar por este mesmo link e mudar quando quiser.</p>
+  <p id="op-estado" class="aviso" role="status" style="margin-top:24px">Carregando…</p>
+
+  <form id="op-form" hidden>
+    <fieldset>
+      <legend>De 0 a 10, quanto você recomendaria participar do Sweet &amp; Coffee Week a outra casa?</legend>
+      <div class="escala" id="op-recomendacao"></div>
+    </fieldset>
+    <label><span class="rotulo">O que funcionou bem para a sua casa?</span>
+      <textarea name="funcionou" maxlength="4000"></textarea></label>
+    <fieldset>
+      <legend>O que atrapalhou ou pode melhorar?</legend>
+      <p class="dica">Marque quantos quiser.</p>
+      <div class="opcoes" id="op-temas"></div>
+    </fieldset>
+    <label><span class="rotulo">Conte mais sobre o que pode melhorar</span>
+      <textarea name="melhorar" maxlength="4000"></textarea></label>
+    <fieldset>
+      <legend>Sua casa tem interesse em participar das próximas edições?</legend>
+      <div class="opcoes" id="op-interesse"></div>
+    </fieldset>
+    <label><span class="rotulo">Sugestão de tema para as próximas edições</span>
+      <input type="text" name="tema_sugerido" maxlength="500"></label>
+    <label><span class="rotulo">Quer dizer mais alguma coisa?</span>
+      <textarea name="livre" maxlength="4000"></textarea></label>
+    <p id="op-aviso" class="aviso" role="status" hidden></p>
+    <button type="submit" id="op-enviar">Enviar minha opinião</button>
+  </form>
+</main>
+<script>
+(function () {
+  // Chave PUBLICÁVEL (a mesma do /preencher): só alcança opiniao_ler e opiniao_salvar, que exigem o código do link.
+  var SUPABASE_URL = 'https://dgfmoibynftadsyjcclg.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_E6G4mwt0xFzz_Ob0dULd9g_NhlJpH2R';
+  // Precisam casar com public.feedback_casa_temas() e painel-app/src/lib/opiniaoCasa.js.
+  var TEMAS = [['divulgacao', 'Divulgação'], ['painel', 'Painel'], ['mapa_carimbos', 'Mapa e carimbos'],
+    ['vouchers', 'Vouchers'], ['prazos', 'Prazos'], ['atendimento_org', 'Atendimento da organização']];
+  var INTERESSE = [['sim', 'Sim'], ['talvez', 'Talvez'], ['nao', 'Não']];
+  var codigo = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
+  var form = document.getElementById('op-form');
+  var estado = document.getElementById('op-estado');
+  var aviso = document.getElementById('op-aviso');
+
+  function escolha(tipo, nome, valor, rotulo) {
+    var l = document.createElement('label'); l.className = 'escolha';
+    var i = document.createElement('input'); i.type = tipo; i.name = nome; i.value = valor;
+    var s = document.createElement('span'); s.textContent = rotulo;
+    l.appendChild(i); l.appendChild(s); return l;
+  }
+  for (var n = 0; n <= 10; n++) document.getElementById('op-recomendacao').appendChild(escolha('radio', 'recomendacao', String(n), String(n)));
+  TEMAS.forEach(function (t) { document.getElementById('op-temas').appendChild(escolha('checkbox', 'melhorar_temas', t[0], t[1])); });
+  INTERESSE.forEach(function (t) { document.getElementById('op-interesse').appendChild(escolha('radio', 'interesse', t[0], t[1])); });
+
+  async function rpc(funcao, corpo) {
+    var r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + funcao, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo)
+    });
+    var texto = await r.text();   // função "returns void" responde 204 sem corpo
+    var dado = texto ? JSON.parse(texto) : null;
+    if (!r.ok) throw new Error((dado && dado.message) || 'erro');
+    return dado;
+  }
+
+  function preencher(o) {
+    if (!o) return;
+    if (o.recomendacao != null) { var r = form.querySelector('input[name=recomendacao][value="' + o.recomendacao + '"]'); if (r) r.checked = true; }
+    (o.melhorar_temas || []).forEach(function (t) { var c = form.querySelector('input[name=melhorar_temas][value="' + t + '"]'); if (c) c.checked = true; });
+    if (o.interesse) { var i = form.querySelector('input[name=interesse][value="' + o.interesse + '"]'); if (i) i.checked = true; }
+    ['funcionou', 'melhorar', 'tema_sugerido', 'livre'].forEach(function (k) { form.elements[k].value = o[k] || ''; });
+  }
+
+  function dados() {
+    var rec = form.querySelector('input[name=recomendacao]:checked');
+    var int = form.querySelector('input[name=interesse]:checked');
+    return {
+      recomendacao: rec ? Number(rec.value) : null,
+      funcionou: form.elements.funcionou.value.trim(),
+      melhorar: form.elements.melhorar.value.trim(),
+      melhorar_temas: Array.prototype.map.call(form.querySelectorAll('input[name=melhorar_temas]:checked'), function (c) { return c.value; }),
+      interesse: int ? int.value : null,
+      tema_sugerido: form.elements.tema_sugerido.value.trim(),
+      livre: form.elements.livre.value.trim()
+    };
+  }
+
+  async function iniciar() {
+    if (!/^[0-9a-f]{32}$/.test(codigo)) { estado.textContent = 'Este link está incompleto. Abra de novo pelo relatório que a organização enviou.'; estado.className = 'aviso erro'; return; }
+    try {
+      var info = await rpc('opiniao_ler', { p_codigo: codigo });
+      document.getElementById('op-casa').textContent = info.casa || 'a sua casa';
+      preencher(info.resposta);
+      estado.hidden = true; form.hidden = false;
+    } catch (e) {
+      estado.className = 'aviso erro';
+      estado.textContent = e.message === 'link_invalido'
+        ? 'Não encontramos este link. Confira se ele foi copiado inteiro ou fale com a organização.'
+        : 'Não foi possível abrir agora. Tente de novo em instantes.';
+    }
+  }
+
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var botao = document.getElementById('op-enviar');
+    botao.disabled = true; botao.textContent = 'Enviando…'; aviso.hidden = true;
+    try {
+      await rpc('opiniao_salvar', { p_codigo: codigo, p: dados() });
+      aviso.className = 'aviso'; aviso.textContent = 'Recebemos sua opinião. Obrigado! Dá para voltar aqui e mudar quando quiser.';
+    } catch (e) {
+      aviso.className = 'aviso erro'; aviso.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.';
+    } finally {
+      aviso.hidden = false; botao.disabled = false; botao.textContent = 'Enviar minha opinião';
+    }
+  });
+
+  iniciar();
+})();
+</script>
+</body>
+</html>
