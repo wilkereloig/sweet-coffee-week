@@ -44,3 +44,26 @@ test('convite no Início só depois do festival, logo abaixo do "agora"', () => 
   assert.equal(depois.indexOf('opiniao'), depois.indexOf('agora') + 1)
   for (const m of ['antes', 'durante', 'indefinido']) assert.ok(!ordemDoInicio(m).includes('opiniao'), m)
 })
+
+/*
+ * Link sem login (24/11/2026): /opiniao/#<código> grava na mesma feedback_casa.
+ */
+test('página do link: mesmos marcadores, só as duas funções abertas, rota no vercel.json', () => {
+  const pagina = readFileSync(new URL('../public/opiniao/index.html', import.meta.url), 'utf8')
+  const temas = [...pagina.match(/var TEMAS = \[([\s\S]*?)\];/)[1].matchAll(/\['(\w+)'/g)].map((m) => m[1])
+  assert.deepEqual(temas, TEMAS_MELHORAR.map(([t]) => t))
+  const rpcs = [...pagina.matchAll(/rpc\('(\w+)'/g)].map((m) => m[1]).sort()
+  assert.deepEqual(rpcs, ['opiniao_ler', 'opiniao_salvar'])
+  assert.ok(!/service_role|sb_secret/.test(pagina), 'nunca chave secreta na página')
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
+  assert.ok(vercel.rewrites.some((r) => r.source === '/opiniao' && r.destination === '/opiniao/index.html'))
+})
+
+test('migration do link: gravação única, abertas só ler/salvar, gravar fechada', () => {
+  const sql = readFileSync(new URL('../supabase/migrations/20261124_opiniao_link.sql', import.meta.url), 'utf8')
+  assert.match(sql, /marca_salvar_opiniao[\s\S]*perform public\.opiniao_gravar/)
+  assert.match(sql, /revoke all on function public\.opiniao_gravar\(uuid, jsonb\) from public, anon, authenticated/)
+  assert.match(sql, /grant execute on function public\.opiniao_ler\(text\) to anon/)
+  assert.match(sql, /grant execute on function public\.opiniao_salvar\(text, jsonb\) to anon/)
+  assert.ok(!/grant execute on function public\.opiniao_gravar/.test(sql))
+})

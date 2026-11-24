@@ -123,6 +123,10 @@
       "destination": "/preencher/index.html"
     },
     {
+      "source": "/opiniao",
+      "destination": "/opiniao/index.html"
+    },
+    {
       "source": "/mapa",
       "destination": "/"
     },
