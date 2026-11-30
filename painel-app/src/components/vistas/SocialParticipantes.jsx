@@ -7,7 +7,7 @@ import { Carregando, Erro, Vazio, Selo, Botao, Secao, LogoMarca } from '../ui'
 import { confirmar } from '../Confirmar'
 import { Autor } from '../Avatar'
 import { urlLogo } from '../../lib/logos'
-import { baixarArquivo } from '../../lib/redesArquivos'
+import { baixarArquivo, arquivadoFora, TEXTO_ARQUIVADO } from '../../lib/redesArquivos'
 import * as R from '../../lib/redes'
 import { textoHorarioFestival } from '../../lib/publicacao'
 import { traduzirRedes } from './RedesFicha'
@@ -82,7 +82,7 @@ function FichaEditorial({ participacaoId, pode, navegar, onFechar, onMudou }) {
   const [aviso, setAviso] = React.useState('')
   const [erroAcao, setErroAcao] = React.useState(null)
   const [falhaBaixa, setFalhaBaixa] = React.useState(null) // { fonte, nome } que não baixou
-  const baixar = (fonte, nome) => { setFalhaBaixa(null); baixarArquivo(fonte, nome).catch(() => setFalhaBaixa({ fonte, nome })) }
+  const baixar = (fonte, nome) => { setFalhaBaixa(null); baixarArquivo(fonte, nome).catch((e) => setFalhaBaixa({ fonte, nome, arquivado: arquivadoFora(e) })) }
 
   // Só a leitura MAIS NOVA vale (resposta velha, ficha fechada ou conta trocada não escrevem). Silenciosa: depois da
   // primeira carga nada vira "Carregando…"; se falhar, a ficha continua com o que tem. Devolve a resposta · null (falhou)
@@ -204,9 +204,9 @@ function FichaEditorial({ participacaoId, pode, navegar, onFechar, onMudou }) {
         {aviso && <p className="og-aviso" role="status">{aviso}</p>}
         {falhaBaixa && (
           <div className="og-aviso rd-falha" role="alert">
-            <p>Não consegui baixar “{falhaBaixa.nome}”. Confira a conexão.</p>
+            <p>{falhaBaixa.arquivado ? 'O original “' + falhaBaixa.nome + '” ' + TEXTO_ARQUIVADO : 'Não consegui baixar “' + falhaBaixa.nome + '”. Confira a conexão.'}</p>
             <div className="ui-acoes">
-              <Botao icone="atualizar" onClick={() => baixar(falhaBaixa.fonte, falhaBaixa.nome)}>Tentar de novo</Botao>
+              {!falhaBaixa.arquivado && <Botao icone="atualizar" onClick={() => baixar(falhaBaixa.fonte, falhaBaixa.nome)}>Tentar de novo</Botao>}
               <Botao variante="secundario" icone="fechar" soIcone aria-label="Fechar o aviso" onClick={() => setFalhaBaixa(null)}>Fechar</Botao>
             </div>
           </div>

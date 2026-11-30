@@ -142,6 +142,14 @@ export async function obterArquivo(x, nome, { mime = '', sinal } = {}) {
   const tipo = (blob.type && blob.type !== 'application/octet-stream' ? blob.type : '') || mime || 'application/octet-stream'
   return new File([blob], nomeArquivo(nome, tipo, f.path), { type: tipo })
 }
+/*
+ * Original que saiu do Storage (limpeza de nov/2026: PNG da Cartoon arquivados no Dropbox da
+ * organização para liberar a cota; a miniatura fica). Assinar um objeto que não existe volta 404
+ * "Object not found" (arquivo-url); URL direta que sumiu volta 404.
+ */
+export const arquivadoFora = (e) => /Object not found|download_404$/i.test(String((e && e.message) || ''))
+export const TEXTO_ARQUIVADO = 'foi arquivado no Dropbox da organização para liberar espaço e não está mais no painel. Peça o arquivo à organização.'
+
 /** Baixa um arquivo (original) direto, na mesma aba. Não é publicação. Devolve o File entregue. */
 export async function baixarArquivo(x, nome, opcoes = {}) {
   const arq = await obterArquivo(x, nome, opcoes)

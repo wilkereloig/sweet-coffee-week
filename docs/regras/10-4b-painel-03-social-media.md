@@ -187,6 +187,7 @@ Instagram, não guarda senha de rede e não fala com a Meta. Não confundir com 
   "Abrir opções para salvar" (um toque novo); cancelar = "Cancelado. Nada foi baixado." (sem download automático).
   ⛔ A tela nunca diz "salvo no aparelho" nem que foi para Fotos: diz "download iniciado" / "opções usadas".
   Carrossel sai numerado na ordem da postagem (`01-…`). Sem Web Share no celular: "Baixar" + orientação curta.
+- **Original arquivado** (30/11/2026): os PNG originais da Cartoon podem sair do Storage para o Dropbox da organização (cota do plano grátis; `sweet-coffee-week-dados/arquivar-png-storage.mjs`, a miniatura fica). Baixar um deles (assinatura 404 "Object not found" ou `download_404`) mostra "foi arquivado no Dropbox da organização… Peça o arquivo à organização", sem "Tentar de novo" (`arquivadoFora` em `lib/redesArquivos.js`; também em Social › Participantes).
 - **Participantes** (`editorial_*`): ficha EDITORIAL do mesmo registro, lida por `montar_publico` (a lista fechada de
   campos públicos — sem telefone, e-mail, CNPJ, custos, pagamento) + versão publicada (`publicacoes` vigente) + fotos,
   unidades, postagens ligadas e histórico com autor. "Criar postagem com a descrição" COPIA o texto na hora

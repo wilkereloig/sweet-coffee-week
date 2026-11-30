@@ -880,3 +880,15 @@ test('entrega: nome livre no conjunto (depois da extensão e da troca de caracte
   assert.doesNotMatch(EN.planejarLote(Array(61).fill({ tamanho: 1 }), { modo: 'zip', escolhe: false }).motivo, /Escolha/)
   assert.doesNotMatch(EN.planejarLote(Array(11).fill({ tamanho: 1 }), { modo: 'compartilhar', escolhe: false }).motivo, /escolha até/)
 })
+
+test('original arquivado fora do Storage: aviso próprio, sem "Tentar de novo"', () => {
+  const m = ARQ.match(/export const arquivadoFora = \(e\) => (\/.+\/i)\.test/)
+  assert.ok(m, 'arquivadoFora existe em redesArquivos.js')
+  const re = new Function('return ' + m[1])()
+  assert.ok(re.test('Object not found'), 'assinatura de objeto inexistente (arquivo-url 404)')
+  assert.ok(re.test('download_404'))
+  for (const outro of ['download_400', 'download_500', 'rede', 'nao_autorizado', 'Failed to fetch']) assert.ok(!re.test(outro), outro)
+  const BX = ler('painel-app/src/components/vistas/BaixarArquivo.jsx')
+  assert.match(BX, /arquivadoFora\(e\)[\s\S]{0,200}semRepetir: true/, 'arquivado não oferece tentar de novo')
+  assert.equal((BX.match(/definir\(estadoErro\(e, quem\)\)/g) || []).length, 2, 'baixar e salvar usam o mesmo aviso')
+})

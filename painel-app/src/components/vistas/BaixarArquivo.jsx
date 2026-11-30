@@ -1,7 +1,7 @@
 import React from 'react'
 import { Botao } from '../ui'
 import { ICONE_COMPARTILHAR } from '../Icone'
-import { obterArquivo } from '../../lib/redesArquivos'
+import { obterArquivo, arquivadoFora, TEXTO_ARQUIVADO } from '../../lib/redesArquivos'
 import { plataforma } from '../../lib/instalar'
 import { entregar, compartilhar, suportaCompartilhar, temGestoAtivo, planejarLote, zipArmazenado, nomeNumerado, nomeLivre, LIMITES } from '../../lib/entrega'
 
@@ -30,6 +30,10 @@ const textoErro = (e, quem = 'equipe') => {
   return 'Não consegui baixar' + (qual || ' o arquivo') + '.'
 }
 const cancelado = () => Object.assign(new Error('cancelado'), { name: 'AbortError' })
+// Arquivado fora do painel: tentar de novo não adianta, então o aviso sai sem esse botão.
+const estadoErro = (e, quem) => arquivadoFora(e)
+  ? { fase: 'erro', texto: 'O original' + (e.arquivo ? ' “' + e.arquivo + '”' : '') + ' ' + TEXTO_ARQUIVADO, semRepetir: true }
+  : { fase: 'erro', texto: textoErro(e, quem) }
 
 // Quem busca o ORIGINAL: por padrão o caminho da equipe (arquivo-url). A marca passa o dela (lib/marcaApi.js › obterArquivoMarca).
 const obterDaEquipe = (x, nome, opcoes) => obterArquivo(fonteDe(x), nome, opcoes)
@@ -102,7 +106,7 @@ export function useEntrega({ obter = obterDaEquipe, quem = 'equipe' } = {}) {
         'Download iniciado: arquivo compactado (ZIP) com ' + arquivos.length + ' arquivos. As imagens ficam dentro do ZIP — não vão direto para a galeria.')
     } catch (e) {
       if (e && e.name === 'AbortError') return    // quem cancelou já viu "Cancelado"; sair da tela também não mostra nada
-      definir({ fase: 'erro', texto: textoErro(e, quem) })
+      definir(estadoErro(e, quem))
     }
   }
 
@@ -128,7 +132,7 @@ export function useEntrega({ obter = obterDaEquipe, quem = 'equipe' } = {}) {
       else definir({ fase: 'pronto', texto: arquivos.length > 1 ? arquivos.length + ' arquivos prontos.' : '“' + arquivos[0].name + '” pronto.', arquivos })
     } catch (e) {
       if (e && e.name === 'AbortError') return
-      definir({ fase: 'erro', texto: textoErro(e, quem) })
+      definir(estadoErro(e, quem))
     }
   }
 
