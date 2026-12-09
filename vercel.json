@@ -21,6 +21,10 @@
           "value": "SAMEORIGIN"
         },
         {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://eloidesign.com.br https://www.eloidesign.com.br http://localhost:5225"
+        },
+        {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains"
         },
