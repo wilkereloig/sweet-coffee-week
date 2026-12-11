@@ -123,3 +123,12 @@ scw-forma { display: block; max-width: 100%; }
 .fim p { font: 500 var(--scw-t-nota) var(--scw-font-ui); opacity: .85; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sumario a { transition: none; } }
+
+/* ---------- ícones ---------- */
+.icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 24px; }
+.icones figure { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 12px 20px; font: 600 var(--scw-t-nota) var(--scw-font-ui); }
+.icones figure .ic { width: 48px; height: 48px; color: var(--scw-choco); }
+.icones figure { grid-auto-flow: row; }
+.icones figure > :last-child { grid-column: 1 / -1; }
+.ic { display: inline-block; line-height: 0; }
+.ic svg { width: 100%; height: 100%; display: block; }

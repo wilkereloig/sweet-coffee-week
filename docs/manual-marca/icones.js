@@ -4,7 +4,7 @@
 (function(){
   const ns='http://www.w3.org/2000/svg';
   // elementos (por ordem no arquivo, contando a silhueta como 0) que vão para a 2ª cor
-  const SEGUNDA={cafe:[3,4],bolo:[2,3,4],coxinha:[2],pin:[2],ticket:[2],trofeu:[4,5],casa:[2],
+  const SEGUNDA={cafe:[3,4],bolo:[2,3,4],coxinha:[2,3,4],pin:[2],ticket:[2],trofeu:[4,5],casa:[2],
     medalha:[0,1],coracao:[2,3],colher:[2],laco:[2,3],
     mapa:[2,3],relogio:[2],calendario:[5],busca:[3],compartilhar:[1,4],'link-externo':[2],foto:[2],
     usuario:[2,3],sair:[2,3],engrenagem:[2],lapis:[2],lixeira:[3,4],mais:[2],upload:[2,3],download:[2,3],
