@@ -33,7 +33,7 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 .capa .w { position: relative; z-index: 1; }
 .capa-txt { max-width: 560px; display: grid; gap: 28px; }
 .capa h1 { font-size: var(--scw-t-h1); }
-.capa .selo { width: 104px; height: 104px; }
+.capa-letra { width: min(300px, 70vw); }
 .sumario { list-style: none; display: grid; gap: 6px; font: 600 var(--scw-t-ui) var(--scw-font-ui); }
 .sumario a { text-decoration: none; display: inline-flex; gap: 12px; padding-block: 3px; border-bottom: 3px solid transparent; transition: border-color 180ms cubic-bezier(.2,.8,.2,1); }
 .sumario a:hover { border-bottom-color: var(--scw-magenta); }
@@ -59,7 +59,7 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 .fundos .claro { border: 2px solid var(--scw-filete); }
 .escuro-txt { color: var(--scw-creme); }
 .errados { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.errados figure { position: relative; display: grid; justify-items: center; align-content: start; gap: 14px; padding: 36px 12px 20px; border: 2px solid var(--scw-laranja); border-radius: 24px; font: 500 var(--scw-t-nota) var(--scw-font-ui); text-align: center; }
+.errados figure { position: relative; display: grid; justify-items: center; align-content: start; gap: 14px; padding: 36px 12px 20px; background: var(--fundo-errado, transparent); border: 2px solid var(--scw-laranja); border-radius: 24px; font: 500 var(--scw-t-nota) var(--scw-font-ui); text-align: center; }
 .errados figure::after { content: "✕"; position: absolute; top: 8px; right: 14px; color: var(--scw-laranja); font: 700 20px var(--scw-font-ui); }
 .errados img, .errados .selo-inv { width: 88px; height: 88px; }
 .selo-inv svg { width: 100%; height: 100%; }
