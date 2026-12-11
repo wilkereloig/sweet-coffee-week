@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="corneta abre 2:1; a 45° vira alto-falante" data-waive-detail-outside="onda vai na 2ª cor (mapa SEGUNDA), não é recorte" data-aliases="apoiar patrocinio divulgar">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="corneta abre 2:1; a 45° vira alto-falante" data-aliases="apoiar patrocinio divulgar">
   <path d="M4 9v6a1 1 0 0 0 1 1h2l8 4V4L7 8H5a1 1 0 0 0-1 1Z" data-role="silhouette"/>
   <path d="M4 9v6a1 1 0 0 0 1 1h2l8 4V4L7 8H5a1 1 0 0 0-1 1Z"/>
-  <path d="M19 9a4 4 0 0 1 0 6" data-role="detail"/>
+  <path d="M19 9a4 4 0 0 1 0 6"/>
 </svg>

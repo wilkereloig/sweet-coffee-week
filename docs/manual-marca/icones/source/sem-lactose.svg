@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="gota: lados tangentes ao círculo, mesma construção do pin" data-aliases="sem-lactose lactose leite gota">
-  <path d="M12 2L17.686 9.917A7 7 0 1 1 6.314 9.917Z" data-role="silhouette"/>
-  <path d="M12 2L17.686 9.917A7 7 0 1 1 6.314 9.917Z"/>
-  <path d="M6 8l12 12" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="gota: lados tangentes ao círculo, mesma construção do pin" data-waive-gap="gota é estreita: com a folga cheia da barra sobrava só uma lasca; folga menor mantém a gota legível" data-aliases="sem-lactose lactose leite gota">
+  <path d="M6.152 11.152A7 7 0 0 0 15.848 20.848Z" data-role="silhouette"/>
+  <path d="M6.152 11.152A7 7 0 0 0 15.848 20.848Z"/>
+  <path d="M9.91 4.91L12 2L17.686 9.917A7 7 0 0 1 18.915 13.915Z" data-role="silhouette"/>
+  <path d="M9.91 4.91L12 2L17.686 9.917A7 7 0 0 1 18.915 13.915Z"/>
+  <path d="M2 2l20 20"/>
 </svg>

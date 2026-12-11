@@ -1,17 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="cúpula é meio círculo" data-aliases="marcas casas diretório vitrine cúpula bolo">
-
-  <circle cx="12" cy="6.5" r="2" data-role="silhouette"/>
-
-  <circle cx="12" cy="6.5" r="2"/>
-
-  <path d="M4.5 16a7.5 7.5 0 0 1 15 0Z" data-role="silhouette"/>
-
-  <path d="M4.5 16a7.5 7.5 0 0 1 15 0Z"/>
-
-  <path d="M2 16h20v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z" data-role="silhouette"/>
-
-  <path d="M2 16h20v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/>
-
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="marcas casas diretório vitrine cúpula bolo">
+  <path d="M8 19V13A1 1 0 0 1 9 12H15A1 1 0 0 1 16 13V19Z" data-role="silhouette"/>
+  <path d="M8 19V13A1 1 0 0 1 9 12H15A1 1 0 0 1 16 13V19"/>
+  <path d="M4 19V12A8 8 0 0 1 20 12V19M12 4V2"/>
+  <path d="M2 19h20"/>
 </svg>
-

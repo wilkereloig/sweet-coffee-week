@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="doce potiguar caju castanha selo regional">
-  <path d="M8.404 14.868A5 5 0 0 0 13.794 16.83A2 2 0 0 1 14.829 20.693A9 9 0 0 1 5.128 17.162A2 2 0 0 1 8.404 14.868Z" data-role="silhouette"/>
-  <path d="M8.404 14.868A5 5 0 0 0 13.794 16.83A2 2 0 0 1 14.829 20.693A9 9 0 0 1 5.128 17.162A2 2 0 0 1 8.404 14.868Z"/>
-  <path d="M15.749 3.073C18.85 4.202 20.601 7.286 19.506 10.293C18.138 14.052 14.079 17.896 10.79 16.698C7.501 15.501 6.862 9.948 8.23 6.189C9.324 3.182 12.648 1.944 15.749 3.073Z" data-role="silhouette"/>
-  <path d="M15.749 3.073C18.85 4.202 20.601 7.286 19.506 10.293C18.138 14.052 14.079 17.896 10.79 16.698C7.501 15.501 6.862 9.948 8.23 6.189C9.324 3.182 12.648 1.944 15.749 3.073Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="caju inclinado: lados do pedúnculo tangentes aos arcos" data-waive-radius="ponta do pedúnculo é arco do fruto, não canto" data-aliases="doce potiguar caju castanha selo regional">
+  <path d="M16.698 10.844L13.599 13.422A2.5 2.5 0 0 1 9.568 12.078L8.636 8.156A5 5 0 1 1 16.698 10.844Z" data-role="silhouette"/>
+  <path d="M16.698 10.844L13.599 13.422A2.5 2.5 0 0 1 9.568 12.078L8.636 8.156A5 5 0 1 1 16.698 10.844Z"/>
+  <path d="M15.591 21.367A10.5 10.5 0 0 1 2.265 15.433A2 2 0 0 1 5.973 13.935A6.5 6.5 0 0 0 14.223 17.608A2 2 0 0 1 15.591 21.367Z" data-role="silhouette"/>
+  <path d="M15.591 21.367A10.5 10.5 0 0 1 2.265 15.433A2 2 0 0 1 5.973 13.935A6.5 6.5 0 0 0 14.223 17.608A2 2 0 0 1 15.591 21.367Z"/>
 </svg>

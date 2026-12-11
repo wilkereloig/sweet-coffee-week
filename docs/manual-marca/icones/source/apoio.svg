@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="apoio patrocínio aporte contribuição mão moeda">
-  <path d="M8.793 13L9.586 13A1 1 0 0 1 10.293 13.293L12.707 15.707A1 1 0 0 0 13.414 16L18.586 16A1 1 0 0 1 19.293 16.293L20.707 17.707A1 1 0 0 1 21 18.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 14A1 1 0 0 1 8 13Z" data-role="silhouette"/>
-  <path d="M8.793 13L9.586 13A1 1 0 0 1 10.293 13.293L12.707 15.707A1 1 0 0 0 13.414 16L18.586 16A1 1 0 0 1 19.293 16.293L20.707 17.707A1 1 0 0 1 21 18.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 14A1 1 0 0 1 8 13Z"/>
-  <path d="M3 13v8"/>
-  <circle cx="17" cy="7" r="5" data-role="silhouette"/>
-  <circle cx="17" cy="7" r="5"/>
-  <circle cx="17" cy="7" r="1" data-role="detail"/>
+  <path d="M8.293 15L8.586 15A1 1 0 0 1 9.293 15.293L10.707 16.707A1 1 0 0 0 11.414 17L18.586 17A1 1 0 0 0 19.293 16.707A1 1 0 0 1 21 17.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 16A1 1 0 0 1 8 15Z" data-role="silhouette"/>
+  <path d="M8.293 15L8.586 15A1 1 0 0 1 9.293 15.293L10.707 16.707A1 1 0 0 0 11.414 17L18.586 17A1 1 0 0 0 19.293 16.707A1 1 0 0 1 21 17.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 16A1 1 0 0 1 8 15Z"/>
+  <path d="M3 14v7"/>
+  <circle cx="15.5" cy="8" r="4.5" data-role="silhouette"/>
+  <circle cx="15.5" cy="8" r="4.5"/>
+  <path d="M15.5 8h.01" data-role="detail"/>
 </svg>

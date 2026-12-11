@@ -8,9 +8,9 @@
     medalha:[0,1],coracao:[2,3],colher:[2],laco:[2,3],
     mapa:[2,3],relogio:[2],calendario:[5],busca:[3],compartilhar:[1,4],'link-externo':[2],foto:[2],
     usuario:[2,3],sair:[2,3],engrenagem:[2],lapis:[2],lixeira:[3,4],mais:[2],upload:[2,3],download:[2,3],
-    alerta:[2,3],sucesso:[2],info:[2,3],apoiador:[3,4,5,6],
-    'bebida-gelada':[3],pote:[4],combo:[5,6],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[2,3],curadoria:[2,3],atendimento:[2,3],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[2,3],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[3],pausa:[2,3],impacto:[3],caju:[0,1],novo:[2,3],festa:[2,3,4],duvidas:[2,3,4],marcas:[0,1],
-    'sem-gluten':[8],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[2],delivery:[3,4,5],carro:[5,6],wifi:[0,1]};
+    alerta:[2,3],sucesso:[2],info:[2,3],apoiador:[3,4],
+    'bebida-gelada':[3],pote:[4],combo:[5,6],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[2,3],curadoria:[2],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[0,1],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[3],pausa:[2,3],impacto:[3],caju:[2,3],novo:[2,3],festa:[2,3,4,5,6],duvidas:[2,3,4],marcas:[0,1],
+    'sem-gluten':[11],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4,5],carro:[5,6],wifi:[0,1]};
   // peça separada que mantém a 2ª cor também no contorno (ex.: a coxinha da frente no combo)
   const CONTORNO2={combo:[6]};
   const cache={};
@@ -24,7 +24,9 @@
     svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
     svg.classList.add('i-'+n);
     const id='m'+(++seq), g=document.createElementNS(ns,'g');
-    const mask=document.createElementNS(ns,'mask');mask.id=id;
+    // máscara no espaço do ícone: com o padrão (caixa do elemento ±10%) a linha reta e o ponto somem e o traço é cortado na borda
+    const area=m=>{m.setAttribute('maskUnits','userSpaceOnUse');m.setAttribute('x','-2');m.setAttribute('y','-2');m.setAttribute('width','28');m.setAttribute('height','28');return m};
+    const mask=area(document.createElementNS(ns,'mask'));mask.id=id;
     mask.innerHTML='<rect x="-2" y="-2" width="28" height="28" fill="#fff"/>';
     const contorno=el.dataset.contorno!=null;
     els.forEach((e,i)=>{
@@ -37,7 +39,7 @@
         k.style.fill='none';k.style.stroke=(c2&&(CONTORNO2[n]||[]).includes(i))?c2:c1;
         // traço de peça de trás some onde uma silhueta da frente o cobre (sem linha cruzando de um contorno ao outro)
         const frente=els.slice(i+1).filter(o=>o.getAttribute('data-role')==='silhouette');
-        if(frente.length){const mk=document.createElementNS(ns,'mask');mk.id=id+'c'+i;
+        if(frente.length){const mk=area(document.createElementNS(ns,'mask'));mk.id=id+'c'+i;
           mk.innerHTML='<rect x="-2" y="-2" width="28" height="28" fill="#fff"/>';
           frente.forEach(o=>{const m=document.importNode(o,true);m.removeAttribute('data-role');m.setAttribute('fill','#000');m.setAttribute('stroke','none');mk.append(m)});
           let d=svg.querySelector('defs');if(!d){d=document.createElementNS(ns,'defs');svg.append(d)}
