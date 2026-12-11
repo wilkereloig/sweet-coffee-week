@@ -1,0 +1,123 @@
+<!-- Regras vivas por página, extraídas de 07-1…07-9 (11/12/2026), conferidas em src/. Histórico: nos 07-* originais. Índice: src/pages/CLAUDE.md. -->
+
+# 07 · Regras vivas por página
+
+Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica fora. Código vence documento.
+
+## Transversais
+- Número nunca digitado: vem de `festivalFacts`, `AWARDS_DADOS` ou `consulta.js`. (07-1 · 04; 07-3)
+- Link para `/quero-participar/` é `<a href>` com barra final, nunca `navigate()`. (07-4; 07-7)
+- Âncora interna por função (`rolar.js`, `irPara`), nunca `href="#x"` cru: o roteador é por hash. (07-3; 07-6)
+- Dado que o acervo não registra fica ausente, nunca preenchido (A4). (07-2; 07-3)
+
+## Home — `/` e `/festival` · `#FDBB1A`
+- Não alterar sem pedido explícito (A6); extrair componente só com visual idêntico. (07-1)
+- Ordem em `home/index.jsx`: Abertura · Capítulo Cartoon · Como funciona · Em registros · Trajetória · Sweet Awards · Faça parte · Realização. (07-1)
+- Abertura decide o modo só por `destaqueValido()`, nunca por `ativo`; `.hm-abre` fica nos dois modos. (07-1 · 01)
+- Sem destaque: H1 "O festival que põe *Natal à mesa*.", ações "Explorar as edições" → `/edicoes` e "Como funciona" → `#festival`. (07-1 · 01)
+- Ficha: "Próxima edição" só se `proximaEdicao.js` tiver o mês; senão "Última edição" da base. (07-1 · 01)
+- Modo anúncio (`.hm-abre--edicao`): só peças da edição nova; vídeo `preload="none"` sem autoplay; reel só por `REEL_LANCAMENTO`; único laço `moBoing`. (07-1 · 01)
+- Capítulo Cartoon (`.hm-cap*`) existe enquanto `CAPITULO_CARTOON.ativo`; ações "Acompanhar o Sweet Awards" → `/sweet-awards` e "Rever a edição Cartoon" → `/edicoes/2026.2`; estado de `resultadosEdicao.js`. (07-1 · Capítulo)
+- Paleta da edição e Grandstander só sob `.hm-cap` (`tests/home-cartoon.test.mjs`); sem laço; não religar mapa, Caça, avaliação nem vouchers. (07-1 · Capítulo)
+- Nenhum resultado, data ou cerimônia antes da divulgação oficial (A4). (07-1 · Capítulo)
+- Como funciona (`#festival`): anatomia do combo sempre em UMA linha, também no celular; sem "onze dias" nem "preço único". (07-1 · 02)
+- Em registros: seis fotos reais (`fotosHome('mosaico')`) com origem na legenda; voz de casa = pessoa + marca; sem laço nem autoplay. (07-1 · 03)
+- Não voltar `GaleriaCarrossel`/`.hm-fita` nem `Marquee` na Home. (07-1 · 03)
+- Trajetória: quatro números com o que medem (`*.mede`); prefixo/unidade de `partesDoFato`; `null` some; nota por grupo (`notasDeApuracao`). (07-1 · 04)
+- Sweet Awards (roxo): total de `estatisticas()`; ação "Ver os premiados de cada edição"; a expectativa da Cartoon fica só no Capítulo. (07-1 · 05)
+- Faça parte: casas → Participar (cyan), empresas → Apoiar (marrom); "Fazer pré-cadastro" só com `proximaEdicao.status === 'pre-cadastro'` e endereço. (07-1 · 06)
+- Não voltar: Rotas, Ciclo de quatro etapas, cartão "preço único", "Como participar"/"Por que participar"/"Apoio" como seções. (07-1)
+
+## Edições — `/edicoes`, `/edicoes/<código>` · `#FF4810`
+- Duas camadas, MESMA rota `'edicoes'` (`resolverRota`); `codigoDaRota()` só aceita código do acervo, senão mostra a coleção; analytics registra `/edicoes`. (07-2 · Rota)
+- Visão geral: herói fotográfico laranja, H1 "Cada edição, uma nova história à mesa.", sem rótulo nem faixa de palavras; `FOTOS_ABERTURA` em crossfade. (07-2)
+- Coleção por ano, recente → estreia; rótulo de `quando()` ("1ª do ano · abril"), nunca de ".1"/".2". (07-2)
+- Grade de 4 colunas (2 abaixo de 1180px) com subgrid; ao mudar edições por ano, rodar `tests/edicoes.test.mjs`. (07-2)
+- Cartão = capa 1:1 (`capa` em `conteudo/edicoes.js`) + legenda, sem caixa; nenhuma cor muda por edição; só capas carregam na visão geral. (07-2)
+- Detalhe: topo bege (tema em `<h1>` com foco) · `GaleriaEdicao` · História · Marcas · Sweet Awards · Continuidade; `Lancamento` só onde `videoLancamentoEdicao()` e `LANCAMENTOS` trazem arquivo, capa e link. (07-2)
+- Galeria: um combo por marca (`editionCombos()`), nota "X das N marcas têm foto", visor quadrado `cover`, nota de ilustrativa, sem autoplay; ampliada em `<dialog>` (foco, Tab preso, ←/→, Esc). (07-2)
+- Teclado: a página NÃO captura setas/PageUp/PageDown/Home/End; `teclaDaGaleria` só com foco em `data-teclas-proprias`. (07-2)
+- Marcas: 18 visíveis + "Mostrar as N marcas"; logo só na Lovers (2026.1). (07-2)
+- Sweet Awards só quando houve; sem premiação: "Sem premiação nesta edição"; `em-apuracao`: "Premiação em apuração" (`PremiacaoEmApuracao`), sem pódio. (07-2)
+
+## Sweet Awards — `/sweet-awards`, `/historico-sweet-awards` · `#4D257E`
+- `sweet-awards/index.jsx` (`HistoricoAwardsPage`); contas puras em `consulta.js` (`tests/sweet-awards.test.mjs`); não criar `SweetAwards.jsx`. (07-3)
+- Ordem: Abertura · `Marquee` · Índice · Resultados · Quem dá a nota · Hall · Histórico; o índice é o único atalho. (07-3)
+- Três fontes separadas: `EDICAO_EM_DESTAQUE`, `ultimaComResultado`, histórico/Hall. (07-3)
+- Em apuração: `AberturaApuracao.jsx` (`.swa-gala`, `APURACAO`); sem pódio vazio, medalha, vencedor de exemplo, data ou contagem regressiva. (07-3)
+- Resultado publicado = pódio na base E `status` fora de `em-apuracao`; aí volta a abertura permanente com "Conheça os vencedores" (`docs/numeros-do-site.md` §8). (07-3)
+- Abertura permanente: "O prêmio que o público entrega.", banda de foto, 3 números; não renomear `.swa-hero`, `.swa-hero__texto`, `.swa-numeros`. (07-3 · 01)
+- Resultados: 8 categorias × 3 colocações com foto da peça; filtro "Ver categoria" (`aria-pressed`); 1º em coluna larga e as três fotos sempre 1:1 (1º em 4:5 está reprovado, §11). (07-3 · 02)
+- Quem dá a nota: trilha de três momentos (2019 · 2020.2–2021.2 Júri Técnico · 2022+ só Sweet Lovers); nunca dois cards gêmeos. (07-3 · 03)
+- Hall: dez participantes (`ranking(EDICOES, 10)`); ranking só entre participantes, nunca entre edições. (07-3 · 04)
+- Histórico: acordeão por edição (`aria-expanded`), pódio por trilha; marca `contain` sem máscara (`apresentacao` em `editionMark()`); alias repetido mostra "na época, “…”" (`nomeOriginal`). (07-3 · 05)
+- Dados: pódios 2026.1 de `loversAwardsResults.js`; demais de `sweetCoffeeHistory.js`; agregado em `handoff/awardsData.js`; 2º/3º não registrados ficam ausentes. (07-3)
+
+## Participar — `/participar` · `#01AFCC`
+- `participar/index.jsx` + `secoes/`; `comum.jsx` (`HeroPa`, `Cabeca`, `Destaque`, `BarraAcao`, `irPara`) dividido com Apoiar; CSS `scw-participar-apoiar.css` (`.pa-`). (07-4)
+- Ordem: Abertura · `Marquee` · Depoimentos · Para quem é e como funciona · O que oferece · Depois do pré-cadastro · Próximo passo + barra fixa. (07-4)
+- Abertura: "Sua marca na *próxima edição.*", H1 + lead + duas ações e nada mais ("Fazer pré-cadastro", "Ver como funciona" → `#como-funciona`); edição de `proximaEdicao.js`. (07-4 · 01)
+- Depoimentos: vídeo sob demanda, nunca autoplay; um por vez (`.pa-palco`), marcas em abas `role="tablist"`; só marcas com depoimento em vídeo; não voltar à faixa de cards nem à grade 3×2. (07-4)
+- Oferece (`#ganhos`): mosaico de quatro ganhos (`fotoGanho()`) sem link nem hover; `.pa-numeros--quatro` com 1 → 2 (560px) → 4 (1280px) colunas, nunca 3. (07-4 · 04)
+- Depois (`.pa-passos`): "Do pré-cadastro *à estreia do combo.*", cinco passos, só os que existem. (07-4 · 05)
+- Uma ação, um rótulo: herói, CTA da 06 e barra fixa dizem "Fazer pré-cadastro" e levam DIRETO a `/quero-participar/`; CTA com `.scw-btn--pagina`. (07-4)
+- Próximo passo (`#pre-cadastro`) NÃO tem formulário: é a chamada `.pa-cta`; cadastro grava em `quero_participar`; não devolver o formulário. (07-4 · 06)
+
+## Apoiar — `/apoiar` · `#6A2C15`
+- Ordem: Abertura · `Marquee` · Alcance · Quem vive o festival · Onde a marca aparece · Proposta + barra fixa; não voltar "Por que apoiar" em cards. (07-5)
+- Abertura: "Apoie o *Sweet & Coffee Week.*" com espaço inseparável antes do "&"; ações "Conversar sobre apoio" e "Ver alcance e formatos"; sem cartão nem indicadores. (07-5 · 01)
+- Alcance: dois grupos por fonte ("Nas casas participantes", "No Instagram oficial"), cada um com fonte e "apurado em …" (`festivalFacts.*.apurado`). (07-5 · 02)
+- Visualizações, alcance e interações nunca somados nem confundidos; sem comparação com a população de Natal. (07-5 · 02)
+- Onde aparece (`#formatos`): quatro canais + "Formatos que já aconteceram" (seis, sem nomear a marca); sem fotos com preço/data impressos. (07-5 · 04)
+- Não exibe patrocinadores nem vitrine de logos (§9.6). (07-5)
+- Proposta (`#proposta`, `data-mo-fora`): `submit_support_interest` via `lib/enviarFormulario.js`, lógica em `lib/supportInterest.js`; ao menos um contato (e-mail ou WhatsApp); erro junto do campo. (07-5 · 05)
+- Nunca afirmar "enviado" sem o banco confirmar; "Proposta registrada." só então. (07-5 · 05)
+
+## Contato — `/contato` · `#F8E4C1`
+- Ordem: Abertura · `Marquee` · Central de dúvidas · Falar com a equipe. (07-6)
+- Abertura: a busca é a ação principal; H1 "Sua dúvida, respondida aqui." sem rótulo; lead com `{total}` real; altura do conteúdo (`min-height: 0`). (07-6 · 01)
+- Perguntas só de `src/data/faqCentral.js`; central fora do motor (`data-mo-fora`); `FAQPage` leva todas. (07-6)
+- Lista: "Comece por aqui" (`COMECE`) por padrão; "Todas" e busca de 10 em 10 com "Mostrar mais" (`LISTA`); só a primeira resposta abre sozinha. (07-6)
+- `contactFaq.js` NÃO é morto: `CONTACT_SUBJECTS` alimenta o formulário (`Mensagem.jsx`, `lib/contactRequest.js`). (07-6)
+- `mapa`, `regulamentoRota`, `regulamentoAwards`, `areaAvaliacao`, `pressKit` de `faqCentral.js` ficam `null` até existir a próxima edição; `null` = sem link. (07-6)
+- Falar com a equipe (`#mensagem`): triagem "Antes de escrever" ao lado do formulário (antes dele no celular); erro junto do campo (`aria-invalid` + `aria-describedby`), foco no primeiro, `noValidate`. (07-6 · 03)
+- Sem sucesso falso: `submitContact` só confirma com gravação; na falha, o texto fica. (07-6 · 03)
+
+## Em breve — `/em-breve`
+- `institutional/EmBreve.jsx`; gate `COMING_SOON_PUBLICATION` (não mexer, A3); única página com `motion-system.css` + `useRevealOnScroll.js`; não tocar sem pedido. (07-7)
+- Uma conversão só: "Quero participar" → `/quero-participar/` na barra presa; sem botão nas seções. (07-7)
+- Barra = `.scw-casca-base` (não redeclarar cor, desfoque, `position`); botão NÃO estica no celular; `--eb-barra-h` escrita no `body` por `ResizeObserver`, medida, nunca calculada. (07-7)
+- Blocos: Topo (`MARCA_SCW`; "Acesso" de `<SiteHeader apenasAcesso>`) · Herói + galeria · Prova · Marquee · Para quem é · Como funciona · Fecho · Rodapé creme. (07-7)
+- Prova usa `F.revenue` de `festivalFacts` (sem "+120 marcas"); `repeat(4,1fr)`/`repeat(2,1fr)` abaixo de 900px, nunca auto-fit. (07-7)
+- Galeria: pausa por mouse, foco e botão, nunca liga com `prefers-reduced-motion`; `aria-live` só na troca manual; marca com contorno no `drop-shadow`, nunca chapa. (07-7)
+
+## Documentos legais — `/privacidade`, `/cookies`, `/termos`, `/uso-de-imagem`
+- Uma página: `legal/index.jsx`; texto `data/conteudo/legal.js`; CSS `scw-legal.css` (`.lg-`). (07-9)
+- Rota resolve em `lib/rotas.js` ANTES de qualquer flag: os quatro abrem sob qualquer gate, só eles (`tests/consentimento.test.mjs`, item 12). (07-9)
+- Links no rodapé (também com `semLinks`) e na folha "mais", nunca no menu principal. (07-9)
+- Contato, Apoiar e `/quero-participar/` levam nota de finalidade (`NotaPrivacidade.jsx`): sem checkbox, envio nunca depende do aviso de cookies. (07-9)
+- Não preencher por suposição as pendências internas (LIA, prazo de retirada, DPO, bases legais, guarda, servidores, contratos, Turnstile, revisão jurídica). (07-9)
+
+## Descartado por não existir no código
+- `acervo/plano-site-institucional.md` (alvo de oito seções da Home): arquivo não existe. (07-1)
+- "Única página pública hoje" (`PARTICIPAR_ONLY_PUBLICATION`) e Em breve "é o que está no ar": ambas as flags estão `false`. (07-4, 07-7)
+- `src/data/anatomia-combo.js`: não existe (anatomia em `ComoFunciona.jsx`). (07-1)
+- `EDICAO_RECENTE` (hoje `ultimaComResultado`) e `TONS` por cena: removidos. (07-3, 07-2)
+- Tabela `participation_interests`: sem referência em `src/`. (07-4)
+- Barras fixas "Falar sobre apoio" e "Inscrições passam por curadoria.": hoje `PROPOSTA.barra` + "Conversar sobre apoio" e "A participação passa por curadoria.". (07-5, 07-4)
+- Números digitados (271 prêmios, 93 perguntas, 16 edições, R$ 712 mil): omitidos de propósito, vêm da fonte. (07-1, 07-6, 07-7)
+
+## Vai mudar na fase 3
+Fonte: `docs/reestruturacao-2026-11/`. Nada decidido aqui.
+- Home: "Em registros" e "Trajetória" fundem-se em "O festival em Natal"; "Na imprensa" vai para `/impacto`. (01 §9, D7)
+- Home: "Realização F2" e o agradecimento da Cartoon viram "Quem faz o festival"; nova ordem (03 §1) substitui as sete seções + Capítulo. (01 §9)
+- Home: abertura muda por "momento do site" (entre edições, anunciada, acontecendo, apuração, divulgado). (01 §5)
+- Chamada "Tem algo a dizer?" (assunto "Sugestão ou opinião") no fim de Home, edições e Awards. (01 §3)
+- Menu de seis itens e rotas `/impacto`, `/marcas`, `/marcas/:marca`; "Faça parte" abre Participar e Apoiar. (D3, D5, D6)
+- Edições: entradas "Por tema" e "Por marca", foto → ficha da marca, "Quem apoiou"; "logo só na Lovers" contradiz a ficha com logo oficial. (01 §6–7)
+- Apoiar: "não exibe patrocinadores" cai; apoiadores da última edição, datados (D2).
+- Totais somam a Cartoon parcial, com aviso (D1); Participar/Apoiar leem o mesmo conjunto de fatos. (01 §9)
+- Participar: "Registrar interesse" contradiz "Fazer pré-cadastro"; trilha de seis passos contradiz os cinco. (03 §6)
+- Sweet Awards: nova abertura em apuração, Hall ligado às fichas, "Envolvimento" exibido como "Encantamento em Loja". (03 §5)
+- Contato vira "Dúvidas": central reagrupada por público, nove da Rota da Doçura ocultas, "Sugestão ou opinião" em `CONTACT_SUBJECTS`. (01 §9, 03 §8)
+- `/quero-participar/`: duas perguntas a mais (contradiz "sete campos"). (03 §6.8)

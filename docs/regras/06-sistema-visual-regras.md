@@ -1,0 +1,146 @@
+<!-- Regras vivas do sistema visual, destiladas de 06a, 06b e 10-1-a-10-7 (11/12/2026), conferidas contra src/. Histórico e justificativas ficam nos originais. -->
+
+# 06 · Sistema visual — regras vivas
+
+Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = armadilhas. O código em `src/` vence documento.
+
+## Cor
+
+- Usar só os 9 tokens: `--scw-creme #FEF0DD`, `--scw-bege #F8E4C1`, `--scw-choco #3D1308`, `--scw-marrom #6A2C15`, `--scw-amarelo #FDBB1A`, `--scw-cyan #01AFCC`, `--scw-roxo #4D257E`, `--scw-magenta #F10767`, `--scw-laranja #FF4810`; nunca hex solto onde há token. (06a · Paleta)
+- Proibido `#E52C4B`, verde, cinza frio, preto puro e qualquer hex fora da tabela; trocar cor por PAPEL, não por aparência. (06a · Paleta)
+- Medalhas: 1º `--scw-amarelo`, 2º `--scw-cyan`, 3º `--scw-laranja` (nunca marrom), numeral chocolate. (06a · 6.4)
+- Amarelo, cyan, laranja e magenta em texto pequeno reprovam: a tinta é `#6A2C15` ou `#3D1308` e a cor vira filete de 4px ao lado. (06a · Cor de acento)
+- Anel de foco global = `--scw-cyan` (única cor de estado); hover e active usam a cor da página. (06a · Foco)
+- Magenta só em texto grande (sobre choco a partir de 24px/700); laranja sobre creme só como superfície; cyan e laranja em link com filete: a cor vai no filete. (06a · 6.3, 10 · 10.6)
+- Exceções escopadas, com teste que reprova vazamento: `.ct-edicao` (`scw-cartoon.css`, tokens `--ct-*`, Grandstander), `.hm-cap` (`scw-home-cartoon.css`, tokens `--hc-*`, botão com sombra dura, sem laço), `.f2-realiza*` (Archivo, `#0B0B0C`/`#E50053`/`#F5F5F5`) e `#25D366` só em `.pa-whats`; marca de terceiro nunca entra na paleta. (06a · Exceções)
+
+## Cor por página
+
+- `body.route-*`: home amarelo/choco · edicoes laranja/choco · historico-awards roxo/creme · participar cyan/choco · apoiar marrom/creme · contato bege/choco (`--scw-pagina` / `--scw-pagina-tinta`; Contato também `--scw-pagina-sobre-creme`). (06a · 6.2)
+- Nenhuma página repete a cor da vizinha. (06a · 6.2)
+- A cor da página aparece em dois pontos: pill ativa do menu e chapa do herói; não recriar a barra de 5px sob o cabeçalho. (06a · 6.2)
+- Superfície escura fixa (rodapé, folha do menu) usa `pageColorDark()` de `nav.jsx`; a barra de abas do celular usa `--scw-pagina`/`--scw-pagina-tinta`. (06a · 6.2)
+- `PAGE_COLORS` / `MENU_ESCURO` em `src/components/nav.jsx` espelham o CSS: mudou um, muda o outro no mesmo commit. (06a · 6.2, 10 · 10.7)
+- Herói usa `--scw-heroi` / `--scw-heroi-tinta`; só a Home segue chocolate. (06a · 6.2)
+- Chapa clara (cyan de Participar) exige selo, CTA e anel de foco em chocolate; chapa escura usa creme. (06a · 6.2)
+- `--base` do `scwDestaque` = tinta real do título, senão o destaque some. (06a · 6.2, 10 · 10.6)
+- Card ou CTA que navega usa a cor do DESTINO; chapa que não separa (<3:1) ganha anel de 2px na tinta do card. (06a · 6.2)
+- Irmãos nunca repetem cor; ciclo `amarelo → cyan → magenta → roxo → laranja → marrom`, filtrado pelo fundo. (06a · 6.3)
+- Sem cores suficientes no fundo, mover a cor para o grafismo: numeral chocolate e cor no `.scw-disco` (`--c`, `--tinta`). (06a · 6.3)
+- Métrica = `.scw-disco` + ícone + `.scw-numeral` chocolate (`white-space: nowrap`) + rótulo; número sem ícone não existe. (06b · 6.10)
+
+## Tipografia
+
+- Três tokens: `--scw-font-slab` / `--scw-font-black` (Nexa Slab: H1–H3, numeral, chamada, citação, marquee) · `--scw-font-ui` (`nexa`: rótulo, botão, pill, chip, aba, menu, dado, lead) · `--scw-font-texto` (`nexa-text`: parágrafo, legenda, campo, tabela). (06a · 6.5)
+- `--scw-font` é legado (Slab); não usar em CSS novo. (06a · 6.5)
+- Uma troca de família por bloco; nunca Slab em botão, Nexa em H2 ou mistura dentro do parágrafo. (06a · 6.5)
+- Manter `font-synthesis: none`; o kit não tem 500/800/900 na sem serifa e não se troca por outra. (06a · 6.5)
+- Pesos: Slab 900 (título, numeral, ênfase) e 800 (chamada curta em card) · Nexa 700 (rótulo, botão, menu, dado) · Nexa Text 400 e 700; 600 não existe. (06a · 6.5)
+- `font-weight: 400` só no shorthand da família `--scw-font-ui`/`--scw-font-texto` (`tests/regua-visual.mjs`). (06a · 6.5)
+- `.scw-h1` `900 clamp(38px,4.8vw,84px)/.9`, `-.045em`, 17ch · `.scw-h1--compacto` `900 clamp(28px,3vw,44px)/1`, `-.035em`. (06a · 6.5)
+- `.scw-h2` `900 clamp(32px,3.8vw,58px)/.94`, `-.04em`, 22ch · `.scw-h3` `900 clamp(18px,1.7vw,22px)/1.06`, `-.026em`, 28ch. (06a · 6.5)
+- `.scw-numeral` `900 clamp(38px,4.4vw,74px)/.84`, `-.06em`, `tabular-nums`. (06a · 6.5)
+- `.scw-corpo` Nexa Text `400 clamp(15.5px,1.2vw,17px)/1.6`, 62ch (limite 68) · `.scw-lead` Nexa `400 clamp(17px,1.4vw,21px)/1.5`, 46ch. (06a · 6.5)
+- `.scw-rotulo` Nexa `700 12px/1`, `.14em`, uppercase, `#6A2C15`; `--com-icone` 42ch em uma linha. (06a · 6.5)
+- Proibida fonte mono em rótulo, label e metadado. (06a · 6.5)
+- Piso: corpo ≥15px e rótulo ≥11px no celular. (06a · 6.5)
+- Itálico só no Black (`.scw-italico`), uma expressão por título. (06a · 6.5)
+- `.scw-btn` Nexa `700 15px/1`; `.scw-nav a` Nexa `700 14px/1.4` lowercase. (06a · 6.5)
+- Tudo em `clamp()`; não inventar tamanho, usar a classe. (06a · 6.5)
+- Nenhuma linha de título só com pontuação: agrupar destaque + pontuação em wrapper `white-space: nowrap` (espaço fora), só em grupos curtos; usar `text-wrap: balance` (títulos) e `pretty` (parágrafos). (10 · 10.5)
+
+## Trilho, grade e espaçamento
+
+- `--scw-trilho: max(clamp(24px, 5vw, 96px), calc((100% - 2200px) / 2))` como `padding-inline` (`.scw-secao` já faz); sem largura, gutter ou `max-width` próprios; seção que sangra usa margem negativa do mesmo trilho. (06a · 6.6)
+- `--scw-sec-y: clamp(60px, 6.4vw, 104px)` entre seções; `--scw-sec-y-compacta: clamp(44px, 4.8vw, 76px)`; dentro da seção `--scw-gap-cabeca`, `--scw-gap-bloco`, `--scw-gap-grade`. (06a · 6.6)
+- Raios: `--scw-r-secao` 26px · `--scw-r-interno` 22px · `--scw-r-card` 20px (todo card institucional). (06a · 6.6)
+- `--scw-ease: cubic-bezier(.22, .9, .24, 1)`; `--scw-transicao` = 200ms (cor, borda, sombra, gap) e 180ms (transform); nada de `transition: all`. (06a · 6.6)
+- Desabilitado: `.45`, `cursor: default`, `pointer-events: none`; usar `disabled` de verdade. (06a · 6.6, 10 · 10.2)
+- Botão chapado, sem `box-shadow`; hover sobe 2px, active volta. (06a · 6.6)
+- `.scw-grade` é a padrão; `.scw-grade-fixa` (`--scw-cols`, `--scw-gap`) é obrigatória em faixa de 4 numerais, senão quebra 3+1. (06a · 6.6, 10 · 10.5)
+
+## Heróis
+
+- Conteúdo do herói só começa depois do offset do cabeçalho, no `padding` do próprio herói (nunca `margin-top` ou `position:absolute`): `--scw-hero-topo: clamp(216px, 19vw, 252px)` (compacto), `--scw-hero-reserva: clamp(232px, 22vw, 290px)` (ancorado embaixo). (06a · 6.7)
+- No mobile (≤900px) a logo perde o overhang: `top:50%`, altura 52px. (06a · 6.7)
+- Altura proporcional ao conteúdo, nunca 1080px nem `height` rígida; H1 `.scw-h1` à esquerda, `.scw-lead`, botões depois do lead; Participar e Apoiar = H1 + lead + duas ações. (06a · 6.8)
+- Sem rótulo acima do H1 em Edições, Awards e Contato; título primeiro filho do bloco leva `margin-top: 0`. (06a · 6.8, 6.9)
+- Participar, Apoiar, Awards, Contato e Edições usam a MESMA geometria `.scw-heroi-foto` + `HeroFotos` (em `scw-2026.css`); CSS de página só dá cor e conteúdo; só a Home (`.hm-abre`) fica fora. (06a · 6.9)
+- Altura `--scw-heroi-foto-altura: clamp(640px, 54.5vw, 740px)`; foto `.scw-hero-banda` à direita, `--scw-heroi-foto-largura` 52vw; texto `.scw-heroi-foto__texto` à esquerda, reserva `--scw-heroi-texto-reserva`. (06a · 6.9)
+- Degradê `::before` horizontal, `--scw-heroi-degrade-de: 0%` / `-ate: 46%`, curva em S de 9 paradas, fechando na cor do BLOCO. (06a · 6.9, 10 · 10.4)
+- ≤1000px: foto no fluxo em 2:1 (600–1000px), 4:3 (380–599px), 16:10 (<380px); chapa `--scw-heroi` na seção é obrigatória. (06a · 6.9)
+- `<img>` com `srcSet` + `SIZES.heroi`; mudar a largura da banda exige mudar `SIZES.heroi`. (06a · 6.9)
+- Style inline vence media query: enquadramento diferente por tela manda `--foco` e `--foco-mobile` (como `HeroFotos.jsx`). (06a · 6.9, 10 · 10.4)
+- Fotos vêm de `heroPhotos(rota)` em `imageLibrary.js`, crossfade de 6,2s por `useCrossfade.js` (decodifica a próxima, pausa com aba oculta, respeita reduced-motion, pausa manual). (06a · 6.9)
+- Fotos com painel do Sebrae (`participantes-lojas/01` e `03`, `sweet-lovers/01` e `02`) não entram em herói. (06a · 6.9)
+- Degradê linear em alpha lê como faixa dura: rampa de ao menos TRÊS paradas; `.scw-header__veu` usa scrim de 12 paradas, topo a .48, zerando em 70%. (06a · 6.9, 10 · 10.4)
+
+## Componentes
+
+- Peça de 2+ páginas vira `.scw-*` em `scw-2026.css`; de uma só fica no CSS da página com prefixo (`.hm-` `.edx-` `.swa-` `.ctt-` `.pa-`). (06b · 6.10)
+- `.scw-casca-base`: fixa, `rgba(43,14,6,.96)`, `blur(14px)`, filete creme .14; usada por `MobileTabBar.jsx` (5 abas, ≤900px) e pela barra da `/em-breve`; folha "mais" `.scw-folha*` em `MobileMenu.jsx`. (06b · 6.10)
+- Blocos: `.scw-secao` (`--creme|bege|choco|marrom|compacta`), `.scw-card`, `.scw-btn`, `.scw-pill` (`--bege|pagina`), `.scw-rotulo` (`--micro|com-icone`), `.scw-foto`, `.scw-abas`/`.scw-aba`, `.scw-campo`, `.scw-marquee`, `.scw-reserva`, `.scw-destaque`. (06b · 6.10)
+- O aviso não cobre a ação dos heróis (`tests/casca-institucional.mjs`); altura em `--scw-aviso-h`, peça presa à base declara `--scw-base-ocupada` com `useReservaDaBase`. (06b · 6.10)
+- Diálogo `.scw-acesso*` (`AccessDialog.jsx`): ≤900px folha (`max-height: 88svh`, `scwFolha` 340ms / `moFolhaSai` 260ms); >900px gaveta de 520px à direita (`moGavetaEntra` 340ms / `moGavetaSai` 260ms); `.scw-acesso__cabecalho` é `position: sticky`. (06b · 6.10-b)
+- Piso de toque: 44px em todo controle (o real, não a linha que o contém), 46px em pílula de card, 54px no herói. (06b · 6.10, 10 · 10.2)
+- Card: raio 20, padding 20; superfície creme com filete, fotográfica (véu choco, tinta creme) ou chapada; nunca branco; rodapé em `margin-top: auto`. (06b · 6.16)
+- Cada família de card responde do seu jeito; essencial visível sem hover; seleção com três pistas, nunca só cor; hover em 200ms muda COR, foco = anel cyan de 3px, toque = `active` de 1px. (06b · 6.16)
+- Ícones: um `.svg` por significado em `icones/{interface,expressiva,marcas}/`; `npm run icones` gera `scw-icons/gerado/` (não editar); interface 16·20·24, expressiva 32·48·64; `ScwIcon`, `IconeUi`; `currentColor`; sem SVG solto nem caractere como ícone (`npm run test:icones`). (06b · 6.11)
+
+## Imagens
+
+- Todo caminho sai de `src/data/imageLibrary.js`; componente nunca monta caminho (`tests/imagens.test.mjs`). (06b · 6.12)
+- Nomes de arquivo: `edicoes/<code>/NN.webp`, `marcas-edicoes/<code>/logo.png`, `combos/<slug>/main.jpg`, `logos/participants/<slug>.png`; sem parêntese, espaço, acento, `final`, `novo`, `cópia`. (06b · 6.12)
+- Foto real sempre; `object-fit: cover`, proporção preservada, alt adequado. (06b · 6.12)
+- Logo de participante e marca de edição preenchem 100% do slot com `cover`, nunca `contain` com margem; sem logo, iniciais sobre bege (`resolveParticipant`); nunca inventar logo. (06b · 6.12)
+- Coerência: edição mostra fotos da edição; participante o participante; Sweet Awards a peça premiada; herói o assunto da página. (06b · 6.12)
+- Nada gerado por IA entra como registro do festival; na dúvida, ampliar e ler o texto. (06b · 6.12)
+- Sem imagem: `.scw-reserva` (moldura editorial, "Foto pendente"/"Galeria pendente"); nunca vazio, imagem externa, hotlink ou esconder. (06b · 6.12)
+
+## Responsividade
+
+- Breakpoints: 1000 · 900 · 820 · 760 · 420 (sem token; consistência por convenção); valor fora da escala só quando o conteúdo exigir; não renumerar em massa. (06b · 6.14)
+- 1000px: herói empilha · 900px: casca vira app (barra de 5 abas, logo sem overhang) · 820px: card de 1º do Awards 4:5 → 1:1, vencedores em carrossel com snap. (06b · 6.14)
+
+## Movimento
+
+- Fonte única: `src/styles/scw-motion.css` + `src/hooks/useSiteMotion.js`; `motion-system.css` só na `/em-breve`; `useRevealOnScroll.js` e `.motion-*` não entram em página nova. (06b · 6.15)
+- Tempos: `--mo-rapido` 180ms · `--mo-estado` 300ms · `--mo-entra` 620ms · `--mo-longo` 880ms · `--mo-passo` 90ms · `--mo-passo-card` 70ms. (06b · 6.15)
+- Curvas `--mo-ease` (= `--scw-ease`), `--mo-mola`, `--mo-suave`; nada de curva ou duração nova. (06b · 6.15)
+- Deslocamentos `--mo-y` 22px · `--mo-y-titulo` 30px · `--mo-y-texto` 14px · `--mo-x` 26px · `--mo-desfoque` 6px; abaixo de 900px encolhem e o desfoque zera. (06b · 6.15)
+- Atmosfera nunca carrega informação. (06b · 6.15)
+- Marquee: duas cópias + `translateX(-50%)`, espaçamento em `padding-right` dentro da cópia, nunca `gap`; `aria-hidden`; hoje sem botão de pausa por decisão do Wilker (religar em `Marquee.jsx`). (06b · 6.15)
+- O JSX não leva classe de animação: `useSiteMotion` carimba `data-mo="sobe|titulo|texto|foto|lado"`, `--mo-i` (reinicia a cada `<section>` e `.scw-rotulo`), `data-mo-grade` + `--mo-j` (teto de 8 degraus). (06b · 6.15)
+- Seção nova declara por atributo: `data-mo-fora` (herói, formulário, central de dúvidas), `data-mo-sequencia` (filhos um a um), `data-mo-bloco` (um bloco só). (06b · 6.15)
+- Fora do motor: heróis, Edições, formulários e qualquer `position: fixed`/`sticky` (nunca entra na zona do observer). (06b · 6.15, 10 · 10.3)
+- O estado oculto só existe sob `html.scw-mo-on`; sem script, sem `IntersectionObserver` ou com reduced-motion nada é escondido. (06b · 6.15)
+- Movimento novo: reusar o existente; classe nova consome `--mo-*`; animar só `transform`, `opacity`, `filter`, `scale`; `prefers-reduced-motion` junto; componente novo sem movimento é incompleto. (06b · 6.15)
+
+## Armadilhas de CSS
+
+- Reset `.scw-raiz <tag>` (0,1,1) vence classe de um nível e só aparece no celular: ao esconder/recolorir no mobile, conferir o reset e prefixar o seletor; nunca `!important`. (10 · 10.1)
+- Sem `backdrop-filter` sobre trilho animado; sem 16 cenas full-viewport ao mesmo tempo. (10 · 10.3)
+- Barra de progresso exata: `transform: scaleX` com origem à esquerda, sem `transition`. (10 · 10.3)
+- Nunca `transform` em `<main>` (quebra `fixed` e `sticky`); laço contínuo em imagem usa `scale`, não `transform`. (10 · 10.3)
+
+## Divergências com o manual novo
+
+(`docs/manual-marca/index.html` e `oficial/tokens.css`; o site ainda não os usa, vale o do site.)
+
+- Token cyan: site `--scw-cyan`; manual `--scw-ciano` (com alias).
+- Trilho: site 2200px, gutter 24–96px; manual 1280px, gutter 24px.
+- Raios: site card 20, interno 22, seção 26; manual card 24, seção 40, campo 12, pílula 999.
+- `--scw-sec-y`: site `clamp(60px,6.4vw,104px)`; manual `clamp(64px, 6.25vw + 40px, 112px)`.
+- Texto: site H1 38–84px/.9, corpo 15,5–17px/1,6; manual H1 56–88px, corpo 16–17px/1,55.
+- Movimento: site 180/300/620/880ms, curva `.22,.9,.24,1`, entrada 22px com desfoque 6px; manual 180/420/900ms, curva `.2,.8,.2,1`, entrada 16px sem desfoque.
+- Só no manual: `--scw-filete`, `--scw-veu`, `--scw-branco`, `--scw-pag-*`, `--scw-e-1…10`, `--scw-bt-*`.
+
+## Descartado por não existir no código
+
+- `--scw-sombra-card`, `--scw-sombra-foto` (06a · 6.6): nenhum token de sombra com esse nome em `src/`.
+- `--scw-pagina-menu` (06a · 6.2): só existem `--scw-pagina`, `--scw-pagina-tinta`, `--scw-pagina-sobre-creme`.
+- `--scw-esfuma`, `--scw-esfuma-topo`, `--scw-banda-base` (06a · 6.9, 10 · 10.4): ausentes.
+- `--mo-respiro` e a respiração da imagem (06b · 6.15, 10 · 10.3): ausentes.
+- `.scw-stat__regua` (06a · 6.3): ausente.
+- `.scw-marquee__pausa`, `.is-pausado`, prop `comPausa` (06b · 6.15): só resta comentário em `Marquee.jsx`.
+- `.swa-hero::before` (06a · 6.8): ausente.

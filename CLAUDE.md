@@ -80,8 +80,8 @@ comercial (Guia da Doçura) entra no git.
 | Testes, flags, branch, higiene do repo | `docs/regras/03-operacao.md` |
 | Componente, fonte única, CSS, tamanho das páginas | `docs/regras/05-arquitetura.md` |
 | Texto do site | `docs/regras/08-conteudo-e-tom.md` |
-| Visual (`src/`) | `src/CLAUDE.md` → `docs/regras/06a`, `06b`, `10-1-a-10-7` |
-| Uma página (`src/pages/`) | `src/pages/CLAUDE.md` → `docs/regras/07-*` |
+| Visual (`src/`) | `docs/regras/06-sistema-visual-regras.md` (o resto é histórico) |
+| Uma página (`src/pages/`) | `docs/regras/07-paginas-regras.md` (o resto é histórico) |
 | Painel (`painel-app/`) | `docs/regras/10-4b-painel-regras.md` (o resto é histórico) |
 | Banco, Supabase, dependência, estrutura | `docs/regras/04-stack-e-estrutura.md` |
 | Exibir ou alterar número/dado | `docs/regras/09-dado-do-festival.md` |

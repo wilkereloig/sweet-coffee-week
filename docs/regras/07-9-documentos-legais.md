@@ -1,4 +1,5 @@
 <!-- Parte das regras do projeto. Índice: src/pages/CLAUDE.md. Movido sem reescrita de src/pages/CLAUDE.md em 10/11/2026. -->
+<!-- HISTÓRICO desde 11/12/2026: regras vivas em 06-sistema-visual-regras.md e 07-paginas-regras.md. Consulta por grep. -->
 
 ### 7.9 Documentos legais — `/privacidade`, `/cookies`, `/termos`, `/uso-de-imagem` (13/10/2026)
 

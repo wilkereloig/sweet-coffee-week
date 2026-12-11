@@ -9,19 +9,9 @@
 > aberto", leia "Registrar interesse" / "registro de interesse". Ficaram como estavam, por serem código: o
 > `status: 'pre-cadastro'` de `src/data/proximaEdicao.js`, as âncoras `#pre-cadastro` e a rota `/quero-participar/`.
 
-**Antes de mexer numa página, abra o arquivo dela** — seções, decisões e o que já
-foi reprovado moram lá. Mudou a página? Corrija o arquivo dela no mesmo commit.
+**Antes de mexer numa página, abra `docs/regras/07-paginas-regras.md`** (regras vivas por página, 76 linhas, com o que muda na fase 3). Mudou a página? Corrija esse arquivo no mesmo commit.
 
-| Seção | Arquivo (`docs/regras/`) |
-|---|---|
-| §7.1 Home / O Festival — `/`, amarelo | `07-1-home.md` |
-| §7.2 Edições — `/edicoes` e `/edicoes/<código>`, laranja | `07-2-edicoes.md` |
-| §7.3 Sweet Awards — `/sweet-awards` e `/historico-sweet-awards`, roxo | `07-3-sweet-awards.md` |
-| §7.4 Participar — `/participar`, cyan | `07-4-participar.md` |
-| §7.5 Apoiar — `/apoiar`, marrom · §7.6 Contato — `/contato`, bege | `07-5-07-6-apoiar-contato.md` |
-| §7.7 Em breve — `/em-breve` (e a galeria das 16 edições) | `07-7-em-breve.md` |
-| §7.9 Documentos legais — `/privacidade`, `/cookies`, `/termos`, `/uso-de-imagem` | `07-9-documentos-legais.md` |
-| §7.8 Como manter — o caminho curto de cada pedido | aqui, abaixo |
+Histórico por página (consulta por grep): `07-1-home.md`, `07-2-edicoes.md`, `07-3-sweet-awards.md`, `07-4-participar.md`, `07-5-07-6-apoiar-contato.md`, `07-7-em-breve.md`, `07-9-documentos-legais.md`. §7.8 (como manter) fica aqui, abaixo.
 
 ### 7.8 Como manter — o caminho curto de cada pedido
 
