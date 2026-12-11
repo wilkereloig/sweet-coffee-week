@@ -7,13 +7,13 @@
 :root {
   /* --- cor: nove, fechadas ----------------------------------------------- */
   --scw-creme:    #FEF0DD;  /* fundo base; texto sobre escuro */
-  --scw-bege:     #F8E4C1;  /* alternância de seção; página Contato */
+  --scw-bege:     #F8E4C1;  /* alternância de seção */
   --scw-choco:    #3D1308;  /* tinta principal; logo; todo escuro; página O festival (véu = choco com opacidade) */
-  --scw-marrom:   #6A2C15;  /* texto de apoio; página Apoiar */
-  --scw-amarelo:  #FDBB1A;  /* acento e botão */
+  --scw-marrom:   #6A2C15;  /* texto de apoio */
+  --scw-amarelo:  #FDBB1A;  /* acento e botão; página Apoiar */
   --scw-ciano:    #01AFCC;  /* página Participar */
   --scw-roxo:     #4D257E;  /* página Sweet Awards */
-  --scw-magenta:  #F10767;  /* destaque: traço e detalhe livres; texto só ≥ 24 px */
+  --scw-magenta:  #F10767;  /* destaque: traço e detalhe livres; texto só ≥ 24 px; página Contato */
   --scw-laranja:  #FF4810;  /* página Edições */
   --scw-cyan:     var(--scw-ciano); /* nome antigo, só compatibilidade do site */
 
@@ -27,8 +27,8 @@
   --scw-pag-edicoes:     var(--scw-laranja);
   --scw-pag-awards:      var(--scw-roxo);
   --scw-pag-participar:  var(--scw-ciano);
-  --scw-pag-apoiar:      var(--scw-marrom);
-  --scw-pag-contato:     var(--scw-bege);
+  --scw-pag-apoiar:      var(--scw-amarelo);
+  --scw-pag-contato:     var(--scw-magenta);
   --scw-destaque:        var(--scw-magenta); /* a página sobrescreve */
 
   /* --- tipografia --------------------------------------------------------- */
