@@ -68,7 +68,8 @@ class ScwForma extends HTMLElement {
     });
   }
   desenhar(){
-    const n=this.n, a=this.amp, R=50-a, pts=n*18, t=this.t;
+    // RESPIRA = pico de respira() abaixo; R desconta onda e respiro para a forma nunca passar da própria caixa (corte reto)
+    const RESPIRA=1.02, n=this.n, a=this.amp, R=49.5/RESPIRA-a, pts=n*18, t=this.t;
     let d='';
     for(let i=0;i<=pts;i++){
       const th=i/pts*Math.PI*2;

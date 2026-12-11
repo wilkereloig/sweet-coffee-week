@@ -65,6 +65,9 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 .selo-inv svg { width: 100%; height: 100%; }
 .selo-week { position: relative; display: block; }
 .selo-week b { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); background: var(--scw-choco); color: var(--scw-creme); font: 700 var(--scw-t-nota) var(--scw-font-ui); padding: 0 10px; border-radius: 999px; }
+.arquivos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font: 600 var(--scw-t-ui) var(--scw-font-ui); }
+.arquivos a { text-decoration: underline 3px var(--scw-magenta); text-underline-offset: 5px; }
+.arquivos a:hover { color: var(--scw-magenta); }
 .cap h3 { margin-top: clamp(40px, 5vw, 64px); }
 .cap h3 + * { margin-top: 20px; }
 
@@ -98,8 +101,13 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 scw-forma { display: block; max-width: 100%; }
 .formas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 40px; }
 .formas figure { display: grid; gap: 12px; justify-items: start; font: 500 var(--scw-t-nota) var(--scw-font-ui); }
-.palco { resize: both; overflow: hidden; width: min(420px, 100%); height: 360px; min-width: 48px; min-height: 48px; border: 2px dashed color-mix(in srgb, var(--scw-creme) 45%, transparent); border-radius: 24px; display: grid; place-items: center; }
-.palco scw-forma { width: 100%; height: 100%; }
+/* sem caixa em volta: a forma ocupa um quadrado do tamanho escolhido e nunca passa dele */
+.controle { display: flex; align-items: center; gap: 16px; font: 600 var(--scw-t-ui) var(--scw-font-ui); }
+.controle input { flex: 0 1 320px; accent-color: var(--scw-amarelo); }
+.controle output { min-width: 4.5em; font-variant-numeric: tabular-nums; }
+.palco { min-height: min(600px, 100vw); display: grid; place-items: center; }
+.palco figure { display: grid; justify-items: center; gap: 12px; width: 100%; font: 500 var(--scw-t-nota) var(--scw-font-ui); }
+.palco scw-forma { width: min(var(--t, 320px), 100%); aspect-ratio: 1; }
 
 /* ---------- mascote ---------- */
 .masc-topo { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }

@@ -33,6 +33,7 @@
   <figure><span class="lettering" style="color:var(--scw-choco)"></span>lettering chocolate, só sozinho</figure>
 </div>
 <p class="texto">A logo sai sempre do arquivo original, nunca é redesenhada nem recriada. O selo é a forma chocolate com a letra creme, nunca invertido. Sobre creme e bege o selo não tem contraste de leitura: nesses fundos usa-se só o lettering, em chocolate. O lettering nunca fica na cor do fundo. A logo não leva a palavra Week; no texto, o nome é sempre Sweet &amp; Coffee Week.</p>
+<p class="arquivos">Arquivos originais: <a href="/docs/manual-marca/logos/scw-selo.svg" download>selo.svg</a> <a href="/docs/manual-marca/logos/scw-lettering.svg" download>lettering.svg</a></p>
 <h3>Sobre cada cor</h3>
 <div class="fundos"><figure style="background:var(--scw-creme)" class="claro"><span class="lettering" style="color:var(--scw-choco)"></span><span>creme: só o lettering, em chocolate</span></figure><figure style="background:var(--scw-bege)"><span class="lettering" style="color:var(--scw-choco)"></span><span>bege: só o lettering, em chocolate</span></figure><figure style="background:var(--scw-amarelo)"><img src="/docs/manual-marca/logos/scw-selo.svg" alt="" width="88" height="88"><span>amarelo</span></figure><figure style="background:var(--scw-ciano)"><img src="/docs/manual-marca/logos/scw-selo.svg" alt="" width="88" height="88"><span>ciano</span></figure><figure style="background:var(--scw-laranja)"><img src="/docs/manual-marca/logos/scw-selo.svg" alt="" width="88" height="88"><span>laranja</span></figure><figure style="background:var(--scw-magenta)"><img src="/docs/manual-marca/logos/scw-selo.svg" alt="" width="88" height="88"><span>magenta</span></figure><figure style="background:var(--scw-roxo)"><img src="/docs/manual-marca/logos/scw-selo.svg" alt="" width="88" height="88"><span>roxo</span></figure><figure style="background:var(--scw-marrom)"><img src="/docs/manual-marca/logos/scw-selo.svg" alt="" width="88" height="88"><span>marrom</span></figure><figure style="background:var(--scw-choco);color:var(--scw-creme)"><span class="lettering" style="color:var(--scw-creme)"></span><span>chocolate: lettering creme</span></figure></div>
 <h3>Usos errados</h3>
@@ -83,13 +84,13 @@
 <h2><span class="num">04</span>Forma fluida</h2>
 <p class="lead">A onda do selo, medida no vetor original, em qualquer tamanho. Quanto maior, mais ondas: a pequena tem poucas, a grande chega às 40 do selo.</p>
 <div class="formas">
-  <figure><scw-forma style="width:48px;height:48px" cor="var(--scw-amarelo)"></scw-forma>48 px</figure>
-  <figure><scw-forma style="width:120px;height:120px" cor="var(--scw-ciano)"></scw-forma>120 px</figure>
-  <figure><scw-forma style="width:220px;height:220px" cor="var(--scw-magenta)"></scw-forma>220 px</figure>
+  <figure><scw-forma style="width:48px;height:48px" cor="var(--scw-amarelo)"></scw-forma><span>48 px · <span data-ondas></span></span></figure>
+  <figure><scw-forma style="width:120px;height:120px" cor="var(--scw-ciano)"></scw-forma><span>120 px · <span data-ondas></span></span></figure>
+  <figure><scw-forma style="width:220px;height:220px" cor="var(--scw-magenta)"></scw-forma><span>220 px · <span data-ondas></span></span></figure>
 </div>
-<p class="texto">A forma respira devagar e, para quem pede menos movimento, fica parada.</p>
-<p class="texto">Arraste o canto da caixa e veja as ondas mudarem com o tamanho:</p>
-<div class="palco"><scw-forma cor="var(--scw-amarelo)"></scw-forma></div>
+<p class="texto">A forma respira devagar e, para quem pede menos movimento, fica parada. Ela sempre cabe inteira no espaço dela: nenhuma onda é cortada por borda ou caixa, a não ser quando a forma sai pela borda da página.</p>
+<div class="controle"><label for="tam-forma">Tamanho</label><input type="range" id="tam-forma" min="40" max="560" step="4" value="320"><output id="tam-px"></output></div>
+<div class="palco"><figure><scw-forma cor="var(--scw-amarelo)"></scw-forma><span data-ondas></span></figure></div>
 </div>
 </section>
 

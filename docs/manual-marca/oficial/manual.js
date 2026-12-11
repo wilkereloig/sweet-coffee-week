@@ -3,8 +3,22 @@
   const raiz = getComputedStyle(document.documentElement);
   const tok = n => raiz.getPropertyValue(n).trim();
 
-  // HEX de cada cor lido do token, nunca escrito no HTML
-  document.querySelectorAll('[data-hex]').forEach(c => { c.textContent = tok(c.dataset.hex).toUpperCase(); });
+  // HEX e RGB de cada cor lidos do token, nunca escritos no HTML
+  document.querySelectorAll('[data-hex]').forEach(c => {
+    const h = tok(c.dataset.hex).toUpperCase();
+    c.textContent = `${h} · RGB ${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(' ')}`;
+  });
+
+  // forma fluida: o controle muda o tamanho e a legenda mostra quantas ondas cabem
+  const ondas = () => requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.querySelectorAll('[data-ondas]').forEach(o => { const f = o.closest('figure, .palco').querySelector('scw-forma'); if (f && f.n) o.textContent = `${f.n} ondas`; })));
+  const tam = document.querySelector('#tam-forma');
+  if (tam) {
+    const out = document.querySelector('#tam-px'), palco = document.querySelector('.palco');
+    const aplica = () => { palco.style.setProperty('--t', tam.value + 'px'); out.textContent = tam.value + ' px'; ondas(); };
+    tam.addEventListener('input', aplica); aplica();
+  }
+  customElements.whenDefined('scw-forma').then(ondas);
 
   // contraste de cada par (WCAG)
   const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
