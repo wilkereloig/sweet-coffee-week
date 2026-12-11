@@ -280,15 +280,28 @@ await fotografar(html, W, H, `${PASTA}/rascunho-posicoes-v1.png`)
 // A terra ocupa ~65% da largura e o mar a leste fica livre (título, legenda, patrocínio). O guia não tem texto
 // nem número (a IA copiaria); o gabarito tem, para o Wilker posicionar os pins no Illustrator.
 const PACOTE = `${PASTA}/../02_PACOTE_CHATGPT`
-const GW = 1024, GH = 1536
 const metros = (t) => ({ x: (t.x - AREA.x - sobraX) / esc + minX, y: (t.y - AREA.y - sobraY) / esc + minY }) // tela do rascunho -> espaço da lente
-const pontosG = [...unidades.map(metros), ...[...MARCOS, ...SICREDI].map(mapa)]
-let gx0 = Math.min(...pontosG.map((q) => q.x)) - 1300, gx1 = Math.max(...pontosG.map((q) => q.x)) + 900
-const gy0 = Math.min(...pontosG.map((q) => q.y)) - 3200, gy1 = Math.max(...pontosG.map((q) => q.y)) + 1400 // folga no alto: título
-gx1 = gx0 + (gx1 - gx0) / 0.65
+const pontosL = [...unidades.map(metros), ...[...MARCOS, ...SICREDI].map(mapa)]
+// Guia e gabarito no mesmo enquadramento. Retrato (1024 × 1536): norte em cima, mar à direita.
+// Paisagem girada (1536 × 1024, pedido do Wilker em 03/11): mar EM CIMA (leste ↑), norte à esquerda, Morro do Careca à direita —
+// o caminho das casas corre da esquerda para a direita, como fase de jogo. Gira no espaço da lente: x' = y, y' = −x.
+async function guiaDoMapa({ GW, GH, girar, sufixo }) {
+const rot = girar ? (m) => ({ x: m.y, y: -m.x }) : (m) => m
+const pontosG = pontosL.map(rot)
+const px = pontosG.map((q) => q.x), py = pontosG.map((q) => q.y)
+let gx0, gx1, gy0, gy1
+if (!girar) {
+  gx0 = Math.min(...px) - 1300; gx1 = Math.max(...px) + 900
+  gy0 = Math.min(...py) - 3200; gy1 = Math.max(...py) + 1400 // folga no alto: título
+  gx1 = gx0 + (gx1 - gx0) / 0.65
+} else {
+  gx0 = Math.min(...px) - 1500; gx1 = Math.max(...px) + 1500
+  const topoTerra = Math.min(...py) - 900, baseTerra = Math.max(...py) + 1300
+  gy1 = baseTerra; gy0 = topoTerra - 0.54 * (baseTerra - topoTerra) // mar ≈ 35% da altura, em cima: título, legenda, patrocínio
+}
 const gesc = Math.min(GW / (gx1 - gx0), GH / (gy1 - gy0))
 const gox = (GW - (gx1 - gx0) * gesc) / 2, goy = (GH - (gy1 - gy0) * gesc) / 2
-const gtela = (m) => ({ x: gox + (m.x - gx0) * gesc, y: goy + (m.y - gy0) * gesc })
+const gtela = (m) => { const r = rot(m); return { x: gox + (r.x - gx0) * gesc, y: goy + (r.y - gy0) * gesc } }
 const gll = (ll) => gtela(mapa(ll))
 const glinha = (geo) => geo.map((g, i) => { const q = gll({ lat: g.lat, lon: g.lon }); return `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}` }).join('')
 // mar: o litoral baixado acaba no recorte; além das pontas, segue reto para norte e sul até sair da tela
@@ -325,8 +338,19 @@ ${gU.map((u) => `<circle cx="${u.g.x.toFixed(1)}" cy="${u.g.y.toFixed(1)}" r="12
 const estiloG = `<style>@font-face { font-family: G; src: url('${pathToFileURL(`${RAIZ}public/fonts/grandstander/grandstander-latin.woff2`).href}'); font-weight: 100 900; }
 body { margin: 0; } text { font-family: G, sans-serif; fill: #3A150F; } .gn { font-size: 12px; font-weight: 900; } .gs { font-size: 13px; font-weight: 900; fill: #FCFCFC; }
 .gm { font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #F3E3C3; stroke-width: 4px; }</style>`
-await fotografar(`<!doctype html><meta charset="utf-8">${estiloG}${guia}`, GW, GH, `${PACOTE}/referencias/ref-01-guia-do-mapa.png`)
-await fotografar(`<!doctype html><meta charset="utf-8">${estiloG}${gabarito}`, GW, GH, `${PACOTE}/gabarito-posicoes.png`)
+await fotografar(`<!doctype html><meta charset="utf-8">${estiloG}${guia}`, GW, GH, `${PACOTE}/referencias/ref-01-guia-do-mapa${sufixo}.png`)
+await fotografar(`<!doctype html><meta charset="utf-8">${estiloG}${gabarito}`, GW, GH, `${PACOTE}/gabarito-posicoes${sufixo}.png`)
+// Posições NO ENQUADRAMENTO DO GUIA (0–1): é o que casa com a arte gerada a partir dele.
+// O posicoes.json (abaixo) está no enquadramento do rascunho (com legenda) e NÃO serve para a arte.
+writeFileSync(`${PASTA}/_bastidores/posicoes-guia${sufixo}.json`, JSON.stringify({
+  quadro: [GW, GH],
+  unidades: gU.map((u) => ({ numero: u.numero, slug: u.slug, casa: u.casa, unidade: u.unidade, fonte: u.fonte, x: +(u.g.x / GW).toFixed(4), y: +(u.g.y / GH).toFixed(4) })).sort((a, b) => a.numero - b.numero),
+  marcos: gM.map((m) => ({ nome: m.nome, x: +(m.g.x / GW).toFixed(4), y: +(m.g.y / GH).toFixed(4) })),
+  sicredi: gS.map((q) => ({ nome: q.nome, x: +(q.g.x / GW).toFixed(4), y: +(q.g.y / GH).toFixed(4) })),
+}, null, 2) + '\n')
+}
+await guiaDoMapa({ GW: 1024, GH: 1536, girar: false, sufixo: '' })
+await guiaDoMapa({ GW: 1536, GH: 1024, girar: true, sufixo: '-paisagem' })
 await nav.close()
 
 writeFileSync(`${PASTA}/_bastidores/posicoes.json`, JSON.stringify(unidades.map((u) => ({

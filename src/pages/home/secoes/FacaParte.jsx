@@ -1,7 +1,6 @@
 import React from 'react'
 import { proximaEdicao as PROX } from '../../../data/proximaEdicao'
 import { FACA_PARTE as T } from '../../../data/conteudo/home'
-import { Rotulo } from '../../../components/Rotulo'
 import { Seta } from '../../../components/Seta'
 import { TituloDestaque } from '../TituloDestaque'
 
@@ -24,7 +23,6 @@ export function FacaParte({ ir }) {
   return (
     <section className="scw-secao scw-secao--creme hm-parte" aria-labelledby="hm-parte-titulo">
       <div className="hm-parte__cab">
-        <Rotulo icone="loja">{T.rotulo}</Rotulo>
         <h2 id="hm-parte-titulo" className="scw-h2">
           <TituloDestaque t={T.titulo} />
         </h2>

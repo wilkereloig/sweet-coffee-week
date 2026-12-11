@@ -6,7 +6,6 @@ import ScwIcon from '../../../components/scw-icons/ScwIcon'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { PausaFotos } from '../../../components/HeroFotos'
 import { useCrossfade } from '../../../hooks/useCrossfade'
-import { Rotulo } from '../../../components/Rotulo'
 import { TituloDestaque } from '../TituloDestaque'
 
 /* ============================================================================
@@ -31,7 +30,6 @@ export function ComoFunciona() {
   return (
     <section id="festival" className="scw-secao scw-secao--creme hm-festival" aria-labelledby="hm-festival-titulo">
       <div className="hm-festival__texto">
-        <Rotulo icone="ciclo">{T.rotulo}</Rotulo>
         <h2 id="hm-festival-titulo" className="scw-h2" tabIndex={-1}>
           <TituloDestaque t={T.titulo} />
         </h2>

@@ -137,7 +137,6 @@
    pousa por último. O ponto do selo pulsa três vezes e para (convite finito,
    não laço). */
 .hm-abre .hm-abre__pessoas { animation: moSurge var(--mo-longo) var(--mo-ease) both; }
-.hm-abre .hm-abre__combo   { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 700ms both; }
 .hm-abre .hm-abre__estado  { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 140ms both; }
 .hm-abre .hm-abre__titulo  { animation: moSobe var(--mo-longo) var(--mo-mola) 240ms both; }
 .hm-abre .hm-ed__data      { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 340ms both; }
@@ -298,8 +297,8 @@
    entrada. Sem transform: `transform` em <main> criaria bloco de contenção e
    quebraria os elementos `position: fixed` de dentro das páginas (a régua de
    anos de Edições, por exemplo). Opacidade só — rápido e sem corte seco.
-   A continuidade de identidade fica por conta da barra de 5px sob o cabeçalho,
-   que troca de cor em 320ms (scw-2026.css) — elemento que já existe.
+   A continuidade de identidade fica por conta da cor da página no menu e no
+   herói (a barra de 5px sob o cabeçalho saiu em 29/07/2026).
    ========================================================================= */
 
 @keyframes moPagina { from { opacity: 0; } to { opacity: 1; } }
@@ -322,8 +321,8 @@ main.page-enter { animation: moPagina 300ms var(--mo-ease) both; }
      resolvido em scw-2026.css). Densidade plana só nos primeiros 65% (onde
      mora logo/menu); os últimos 35% somem antes do fim, sem borda dura. */
   background: linear-gradient(to bottom,
-    rgba(61, 19, 8, .38) 0%,
-    rgba(61, 19, 8, .38) 65%,
+    rgba(61, 19, 8, .66) 0%,
+    rgba(61, 19, 8, .66) 65%,
     rgba(61, 19, 8, 0) 100%);
   opacity: 0;
   transition: opacity var(--mo-estado) var(--mo-ease);
@@ -351,6 +350,7 @@ main.page-enter { animation: moPagina 300ms var(--mo-ease) both; }
   }
   .scw-header.is-rolado .scw-marca {
     top: 50%;
+    transform: translateY(-50%);
     scale: .58;
   }
 }
@@ -459,7 +459,6 @@ main.page-enter { animation: moPagina 300ms var(--mo-ease) both; }
 @media (hover: hover) {
   .scw-acesso__cartao:hover {
     transform: translateY(-3px);
-    box-shadow: 0 9px 0 rgba(61, 19, 8, .1);
     border-color: var(--scw-choco);
   }
 }

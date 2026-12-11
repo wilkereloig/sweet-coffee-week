@@ -1,11 +1,12 @@
 import React from 'react'
-import { NAV_LINKS, MARCA_SCW, pageColorDark, ChaveIcon } from './nav'
+import { NAV_LINKS, MARCA_SCW, pageColorDark, detalheEscuro, ChaveIcon } from './nav'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/channels'
 import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { precarregar } from '../pages/carregadores'
 import { LINKS_LEGAIS } from './SiteFooter'
 import { abrirPreferencias } from '../lib/consentimento'
 import IconeUi from './scw-icons/IconeUi'
+import { IconeDuplo } from './IconeSCW'
 
 /*
  * Folha "mais" do mobile — redesign 2026.
@@ -127,22 +128,27 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
                 onFocus={() => precarregar(l.id)}
                 style={{ '--scw-folha-cor': pageColorDark(l.id) }}
               >
-                {l.label}
+                <span className="scw-folha__item">
+                  <IconeDuplo nome={l.ic} cor="currentColor" cor2={l.id === 'contato' ? detalheEscuro(l.id) : ativo ? '#FEF0DD' : pageColorDark(l.id)} tamanho={28} />
+                  {l.label}
+                </span>
                 <IconeUi nome="seta-direita" tamanho={20} />
               </a>
             )
           })}
+          {/* Painel: mais uma linha da lista, igual às páginas. */}
+          <button
+            type="button"
+            onClick={() => { onClose(); if (onOpenAccess) onOpenAccess() }}
+            aria-haspopup="dialog"
+          >
+            <span className="scw-folha__item">
+              <ChaveIcon tamanho={28} />
+              painel
+            </span>
+            <IconeUi nome="seta-direita" tamanho={20} />
+          </button>
         </nav>
-
-        <button
-          type="button"
-          className="scw-folha__acesso"
-          onClick={() => { onClose(); if (onOpenAccess) onOpenAccess() }}
-          aria-haspopup="dialog"
-        >
-          Painel SCW
-          <ChaveIcon />
-        </button>
 
         <a className="scw-folha__insta" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           {INSTAGRAM_HANDLE} no Instagram

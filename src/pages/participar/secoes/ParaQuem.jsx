@@ -1,6 +1,5 @@
 import React from 'react'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
-import { Rotulo } from '../../../components/Rotulo'
 import { PARA_QUEM as P } from '../../../data/conteudo/participar'
 import { Destaque } from '../comum'
 
@@ -24,7 +23,6 @@ export function ParaQuem() {
     <section id="como-funciona" className="scw-secao scw-secao--bege" aria-labelledby="pa-quem-titulo">
       <div className="pa-paraquem">
         <div className="pa-paraquem__quem">
-          <Rotulo icone="loja">{P.rotulo}</Rotulo>
           <h2 className="scw-h2" id="pa-quem-titulo">
             {P.titulo} <Destaque>{P.destaque}</Destaque>
           </h2>

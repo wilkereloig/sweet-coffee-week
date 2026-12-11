@@ -1,7 +1,7 @@
 import React from 'react'
 import { INICIO_INSTITUCIONAL } from '../edicao/config'
 import { precarregar } from '../pages/carregadores'
-import IconeUi from './scw-icons/IconeUi'
+import { IconeDuplo } from './IconeSCW'
 
 /*
  * Barra inferior estilo aplicativo (≤900px) — redesign 2026.
@@ -23,12 +23,19 @@ import IconeUi from './scw-icons/IconeUi'
  */
 
 const ABAS = [
-  { id: 'home',             label: 'festival',   href: INICIO_INSTITUCIONAL, icone: 'inicio' },
-  { id: 'edicoes',          label: 'edições',    href: '/edicoes',      icone: 'edicao' },
-  { id: 'historico-awards', label: 'awards',     href: '/sweet-awards', icone: 'trofeu' },
-  { id: 'participar',       label: 'participar', href: '/participar',   icone: 'loja' },
-  { id: 'mais',             label: 'mais',       action: 'mais',        icone: 'mais-acoes' },
+  { id: 'home',             label: 'festival',   href: INICIO_INSTITUCIONAL, ic: 'casa' },
+  { id: 'edicoes',          label: 'edições',    href: '/edicoes',      ic: 'laco' },
+  { id: 'historico-awards', label: 'awards',     href: '/sweet-awards', ic: 'medalha' },
+  { id: 'participar',       label: 'participar', href: '/participar',   ic: 'loja' },
+  { id: 'mais',             label: 'mais',       action: 'mais',        ic: 'mais' },
 ]
+
+/** Cor do detalhe do ícone ativo: nunca a da barra (sumiria) nem a do corpo do ícone.
+ *  Uma por página, escolhida pelo contraste com a barra (§6.2). */
+const DETALHE = {
+  home: '#F10767', edicoes: '#FEF0DD', 'historico-awards': '#FDBB1A',
+  participar: '#FEF0DD', apoiar: '#FDBB1A', contato: '#F10767',
+}
 
 /** Apoiar e Contato vivem dentro da folha "mais" — nessas rotas a 5ª aba acende. */
 const NA_FOLHA = ['apoiar', 'contato']
@@ -52,7 +59,7 @@ export function MobileTabBar({ route, navigate, onOpenMenu, menuOpen }) {
           const ativo = i === indiceAtivo
           const conteudo = (
             <>
-              <IconeUi nome={a.icone} tamanho={24} className="scw-aba__icone" />
+              <span className="scw-aba__icone"><IconeDuplo nome={a.ic} cor="currentColor" cor2={DETALHE[route] || '#F10767'} tamanho={26} /></span>
               <span className="scw-aba__rotulo">{a.label}</span>
             </>
           )

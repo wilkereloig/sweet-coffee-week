@@ -103,7 +103,6 @@ export function CapituloCartoon({ ir, resultados = RESULTADOS }) {
     <section id={T.id} className="hm-cap" aria-labelledby="hm-cap-titulo">
       <div className="hm-cap__palco">
         <div className="hm-cap__texto">
-          <p className="hm-cap__rotulo">{T.rotulo}</p>
           <h2 id="hm-cap-titulo" className="hm-cap__titulo" tabIndex={-1}>{E.titulo}</h2>
           <p className="hm-cap__apoio">{E.apoio}</p>
           <p className="hm-cap__estado">

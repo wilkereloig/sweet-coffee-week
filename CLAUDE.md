@@ -115,8 +115,8 @@ painel e banco seguem inteiros. A Cartoon entrou no acervo como 17ª edição (`
 Capítulo Cartoon: a cidade ilustrada da edição, o estado do Sweet Awards e o agradecimento (`CAPITULO_CARTOON`
 em `conteudo/home.js`, estado em `src/data/resultadosEdicao.js`). O Sweet Awards abre com a Cartoon em apuração. Resultados (Sweet Awards, ranking da Caça,
 sorteios) saem primeiro no Instagram e depois entram no site: até lá, nenhum resultado no código (A4).
-Registro e números: `docs/cartoon-2026-2/22-encerramento-da-edicao.md`. Próxima frente: **Rota da Doçura**
-(mapa como produto de anúncio), ainda sem especificação.
+Registro e números: `docs/cartoon-2026-2/22-encerramento-da-edicao.md`. Próxima frente: **Guia da Doçura**
+(serviço de anúncio de docerias, doces e bolos; não confundir com a Rota da Doçura, que é a rota do mapa), ainda sem especificação.
 
 ✅ **Desde 13/10/2026 o institucional completo está no ar** (pedido do Wilker: "pode
 publicar o site completo"): `PARTICIPAR_ONLY_PUBLICATION = false` e merge de
@@ -124,7 +124,7 @@ publicar o site completo"): `PARTICIPAR_ONLY_PUBLICATION = false` e merge de
 Home abria anunciando a edição Cartoon; desde 16/11/2026 a edição está encerrada — parágrafo acima.) O
 histórico abaixo fica como registro.
 
-**De 18/09 a 13/10/2026 (pedido do Wilke) o domínio abria na página Participar, e só nela:**
+**De 18/09 a 13/10/2026 (pedido do Wilker) o domínio abria na página Participar, e só nela:**
 `PARTICIPAR_ONLY_PUBLICATION = true` faz **qualquer endereço** — inclusive `/` e
 `/contato` — renderizar Participar, **sem menu**: o cabeçalho fica com a marca e o
 botão "Painel SCW", o rodapé perde os links de página e a barra de abas do celular não

@@ -5,7 +5,6 @@ import { fotosHome } from '../../../data/imageLibrary'
 import { RECONHECIMENTO as T } from '../../../data/conteudo/home'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
 import { FotoAcervo } from '../../../components/FotoAcervo'
-import { Rotulo } from '../../../components/Rotulo'
 import { Seta } from '../../../components/Seta'
 import { TituloDestaque } from '../TituloDestaque'
 
@@ -27,7 +26,6 @@ export function Reconhecimento({ ir }) {
         <figcaption>{foto.legenda}</figcaption>
       </figure>
       <div className="hm-awards__texto">
-        <Rotulo icone="avaliacao" className="hm-rotulo--amarelo">{T.rotulo}</Rotulo>
         <h2 id="hm-awards-titulo" className="scw-h2 hm-h2--claro">
           <TituloDestaque t={T.titulo} base="var(--scw-creme)" dest="var(--scw-amarelo)" />
         </h2>

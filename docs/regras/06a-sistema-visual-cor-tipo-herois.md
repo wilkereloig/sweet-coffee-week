@@ -146,8 +146,9 @@ Tokens em `body.route-*`: `--scw-pagina` · `--scw-pagina-tinta` · `--scw-pagin
   o anel global é cyan e sumiria. Chapa **escura** (marrom, roxo) usa as regras base em
   creme.
 - **Destaque do H1 — um acento por chapa**, sempre da paleta e sempre diferente da tinta
-  do título: Home **magenta** · Edições **amarelo** · Awards **amarelo** · Participar
-  **roxo** (4,25:1, texto grande) · Apoiar **amarelo** · Contato **marrom**.
+  do título. **No código hoje (conferido 10/12/2026):** Home **magenta** · Participar
+  **roxo** (4,25:1, texto grande) · Apoiar **amarelo**. **Edições, Sweet Awards e Contato
+  não têm destaque no H1**; o Contato usa magenta nos H2 das seções.
   ⚠️ `--base` do `scwDestaque` tem que ser a **tinta real daquele título** — senão o
   destaque começa invisível sobre o próprio fundo.
 - **Card ou CTA que navega usa a cor do DESTINO**, não a da página onde está. Onde a
@@ -273,7 +274,8 @@ sem avisar. **Não substituir a Nexa por outra sem serifa "parecida".**
 | Campo | `.scw-campo input` | Nexa Text `400 16px/1.4`; rótulo Nexa `700 11px` |
 
 **Pesos por voz, e nada entre eles:** Slab 900 (título, numeral, ênfase) · Slab 800
-(chamada curta em card) · Nexa 700 (rótulo, botão, menu, nome, dado) · Nexa Text 400
+(chamada curta em card) · Nexa 700 (rótulo, botão, menu — inclusive o item ativo e a aba
+ativa, que antes pediam 800 inexistente —, nome, dado) · Nexa Text 400
 (corpo, legenda, campo) e 700 (destaque em linha). **Slab 500 e Slab 700 em texto corrido
 estão superados** — eram o peso de leitura antes da Nexa entrar. 600 não existe em
 nenhuma das três.

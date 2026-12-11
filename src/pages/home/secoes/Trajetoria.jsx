@@ -40,7 +40,6 @@ export function Trajetoria({ ir }) {
     <section className="scw-secao scw-secao--bege hm-trajetoria" aria-labelledby="hm-trajetoria-titulo">
       <div className="hm-cab">
         <div>
-          <Rotulo icone="historico">{T.rotulo}</Rotulo>
           <h2 id="hm-trajetoria-titulo" className="scw-h2">
             <TituloDestaque t={T.titulo} />
           </h2>

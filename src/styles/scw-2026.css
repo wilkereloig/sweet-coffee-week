@@ -81,8 +81,6 @@
   --scw-r-secao:      26px;
   --scw-r-interno:    22px;
   --scw-r-card:       20px;
-  --scw-sombra-card:  0 18px 42px rgba(61, 19, 8, .22);
-  --scw-sombra-foto:  0 14px 34px rgba(0, 0, 0, .34);
 
   /* --- movimento --------------------------------------------------------- */
   --scw-ease:         cubic-bezier(.22, .9, .24, 1);
@@ -584,7 +582,7 @@ body { margin: 0; }
   border: 1px solid rgba(61, 19, 8, .14);
   background: var(--scw-creme);
 }
-.scw-card--destaque { border-radius: var(--scw-r-secao); box-shadow: var(--scw-sombra-card); }
+.scw-card--destaque { border-radius: var(--scw-r-secao); }
 
 /* Moldura editorial p/ foto ausente — placeholder honesto, nunca vazio. */
 .scw-reserva {
@@ -626,7 +624,6 @@ body { margin: 0; }
 .scw-header__veu {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 100%;
   /* Chega em alpha 0 já aos 62% (e fica achatado em 0 até 100%, sem stop
      único no fim) — sobre fundo saturado (magenta/cyan do herói por página)
      mesmo um alpha baixo (.15-.20) ainda lê como "área escura", então a
@@ -636,19 +633,22 @@ body { margin: 0; }
      14/10/2026: com 4 paradas lineares a quebra em 22% virava faixa marrom
      visível sobre o amarelo da Home. Agora é rampa suavizada (curva "scrim",
      12 paradas) e o topo cai de .60 para .48 — mesma cobertura, sem degrau. */
+  /* 11/12: menu sem chapa precisa de leitura sobre foto. Véu mais alto e mais
+     denso onde mora o menu (topo → ~35%), mesma rampa suave de 12 paradas. */
+  height: 190%;
   background: linear-gradient(to bottom,
-    rgba(61, 19, 8, .48) 0%,
-    rgba(61, 19, 8, .355) 12%,
-    rgba(61, 19, 8, .26) 22%,
-    rgba(61, 19, 8, .183) 31%,
-    rgba(61, 19, 8, .133) 38%,
-    rgba(61, 19, 8, .093) 44%,
-    rgba(61, 19, 8, .06) 49%,
-    rgba(61, 19, 8, .036) 54%,
-    rgba(61, 19, 8, .02) 58%,
-    rgba(61, 19, 8, .01) 62%,
-    rgba(61, 19, 8, .004) 66%,
-    rgba(61, 19, 8, 0) 70%);
+    rgba(61, 19, 8, .82) 0%,
+    rgba(61, 19, 8, .76) 12%,
+    rgba(61, 19, 8, .66) 22%,
+    rgba(61, 19, 8, .54) 32%,
+    rgba(61, 19, 8, .42) 41%,
+    rgba(61, 19, 8, .31) 50%,
+    rgba(61, 19, 8, .21) 59%,
+    rgba(61, 19, 8, .13) 68%,
+    rgba(61, 19, 8, .07) 77%,
+    rgba(61, 19, 8, .03) 86%,
+    rgba(61, 19, 8, .008) 94%,
+    rgba(61, 19, 8, 0) 100%);
   pointer-events: none;
   z-index: -1;
 }
@@ -659,86 +659,141 @@ body { margin: 0; }
   gap: 28px;
   padding: 50px var(--scw-trilho);
 }
-/* Logo transborda metade abaixo do cabeçalho. */
+/* Topo da logo alinhado ao topo do menu (Wilker, 11/12): 50px = respiro da linha. */
 .scw-marca {
   position: absolute;
   left: var(--scw-trilho);
-  top: 100%;
-  transform: translateY(-50%);
-  z-index: -1;
+  top: 50px;
+  z-index: 1; /* acima da linha do cabeçalho, senão o clique não chega na logo */
   display: inline-grid;
   line-height: 0;
 }
 .scw-marca img {
   height: clamp(84px, 8vw, 116px);
   width: auto;
-  filter: drop-shadow(0 4px 10px rgba(61, 19, 8, .28));
 }
 
 .scw-nav {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   margin-left: auto;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--scw-chapa-menu);
   font-size: 14px;
 }
+/* Menu M3 (Wilker, 11/12): sem chapa; traço grosso de ponta redonda na cor da
+   página, cresce do centro; a página atual leva o traço inteiro + itálico. */
 .scw-nav a {
   position: relative;
-  padding: 8px 12px;
-  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
   background: transparent;
   font: 700 14px/1.4 var(--scw-font-ui);
   font-style: normal;
   text-transform: lowercase;
   color: rgba(255, 244, 236, .92);
   cursor: pointer;
-  transition: var(--scw-transicao);
+  transition: color 180ms var(--mo-ease, ease-out);
 }
-
+.scw-nav a::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--scw-nav-cor);
+  transform: scaleX(0);
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
 @media (hover: hover) {
-  .scw-nav a:hover { color: var(--scw-nav-hover, var(--scw-amarelo)); }
+  .scw-nav a:hover::after { transform: scaleX(.5); }
 }
 .scw-nav a.is-ativo {
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--scw-nav-cor);
-  color: var(--scw-nav-tinta);
-  font-weight: 800;
+  color: var(--scw-nav-cor);
   font-style: italic;
 }
-
+.scw-nav a.is-ativo::after { transform: scaleX(1); }
+/* Ícone em dois estados (Wilker, 11/12): contorno em repouso (lê bem pequeno);
+   cheio em duas cores quando o item está aberto ou recebe o mouse/foco. */
+.ic-duplo { display: inline-grid; flex: 0 0 auto; }
+.ic-duplo > span { grid-area: 1 / 1; display: inline-flex; transition: opacity 180ms ease; }
+.ic-duplo__cheio { opacity: 0; }
+.scw-nav a.is-ativo .ic-duplo__cheio,
+.scw-nav a:focus-visible .ic-duplo__cheio,
+.scw-acesso-topo:focus-visible .ic-duplo__cheio,
+.scw-abas .scw-aba.is-ativa .ic-duplo__cheio,
+.scw-folha__nav a.is-ativo .ic-duplo__cheio,
+.scw-folha__nav a:active .ic-duplo__cheio,
+.scw-folha__nav button:active .ic-duplo__cheio { opacity: 1; }
+.scw-nav a.is-ativo .ic-duplo__contorno,
+.scw-nav a:focus-visible .ic-duplo__contorno,
+.scw-acesso-topo:focus-visible .ic-duplo__contorno,
+.scw-abas .scw-aba.is-ativa .ic-duplo__contorno,
+.scw-folha__nav a.is-ativo .ic-duplo__contorno,
+.scw-folha__nav a:active .ic-duplo__contorno,
+.scw-folha__nav button:active .ic-duplo__contorno { opacity: 0; }
 @media (hover: hover) {
-  .scw-nav a.is-ativo:hover { color: var(--scw-nav-tinta); }
+  .scw-nav a:hover .ic-duplo__cheio, .scw-acesso-topo:hover .ic-duplo__cheio { opacity: 1; }
+  .scw-nav a:hover .ic-duplo__contorno, .scw-acesso-topo:hover .ic-duplo__contorno { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ic-duplo > span { transition: none; } }
+/* Só o ícone; o nome abre ao passar o mouse ou focar e recolhe ao sair (Wilker, 11/12). */
+.scw-nav__nome {
+  display: inline-block;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 260ms cubic-bezier(.2, .8, .2, 1), margin-left 260ms cubic-bezier(.2, .8, .2, 1), opacity 180ms ease;
+}
+.scw-acesso-topo:focus-visible .scw-nav__nome,
+.scw-nav a:focus-visible .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
+@media (hover: hover) {
+  .scw-acesso-topo:hover .scw-nav__nome,
+  .scw-nav a:hover .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-nav__nome { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .scw-nav a, .scw-nav a::after { transition: none; }
 }
 
-/* Só o ícone, discreto (18/09/2026, pedido do Wilke). O disco não sai — ele é
-   o que mantém a chave legível num cabeçalho FIXO, que passa por herói cyan
-   (Participar), foto escura (Home) e, rolando, seção creme sob véu. Creme a
-   78% com a chave chocolate fecha acima de 7:1 em qualquer um deles; sem
-   disco, a chave sumiria em pelo menos um. 44px de alvo (§6.10). */
+/* Painel = mais um item do menu (Wilker, 11/12): mesmo desenho, mesma fonte,
+   só o ícone; o nome abre no hover/foco e o traço cresce embaixo, igual aos links. */
 .scw-acesso-topo {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
   flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  padding: 0;
+  min-height: 44px;
+  padding: 10px 14px;
   border: 0;
-  border-radius: 50%;
-  background: rgba(254, 240, 221, .78);
-  color: var(--scw-choco);
+  background: transparent;
+  font: 700 14px/1.4 var(--scw-font-ui);
+  text-transform: lowercase;
+  color: rgba(255, 244, 236, .92);
   cursor: pointer;
-  transition: var(--scw-transicao);
+  transition: color 180ms var(--mo-ease, ease-out);
 }
-
+.scw-acesso-topo::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--scw-amarelo);
+  transform: scaleX(0);
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
 @media (hover: hover) {
-  .scw-acesso-topo:hover { background: var(--scw-creme); }
+  .scw-acesso-topo:hover::after { transform: scaleX(.5); }
 }
-.scw-acesso-topo:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .scw-acesso-topo, .scw-acesso-topo::after { transition: none; } }
 
 /* ── Cabeçalho reduzido: só o botão de acesso ────────────────────────────────
    Usado pela landing /em-breve, que é a única página pública enquanto o gate
@@ -765,7 +820,7 @@ body { margin: 0; }
      página e o navegador cortava. No fluxo, a linha cresce pros 52px da
      imagem e o padding vira respiro de verdade. */
   .scw-marca { position: static; transform: none; }
-  .scw-marca img { height: 52px; }
+  .scw-marca img { height: 104px; }
   .scw-nav { display: none; }
   /* O botão some porque a função migra pra folha "mais" da barra de abas.
      A landing /em-breve e a publicação "só Participar" não têm barra de abas —
@@ -858,6 +913,10 @@ body { margin: 0; }
   transition: transform 300ms var(--scw-ease);
   color: inherit;
 }
+.scw-aba__icone { display: inline-flex; }
+/* Só o ícone; o nome aparece na aba aberta (no toque não há hover). */
+.scw-abas .scw-aba:not(.is-ativa) .scw-aba__rotulo { max-height: 0; opacity: 0; }
+.scw-aba__rotulo { max-height: 14px; overflow: hidden; transition: max-height 240ms var(--scw-ease), opacity 200ms ease, color 240ms linear; }
 .scw-aba__rotulo {
   /* 10.5px → 11.5px: no menor tamanho a Nexa Slab perde o serifado e o
      rótulo vira mancha. O tracking caiu junto (.04em → .02em). */
@@ -867,7 +926,7 @@ body { margin: 0; }
   transition: color 240ms linear;
 }
 .scw-abas .scw-aba.is-ativa .scw-aba__icone { transform: translateY(-2px) scale(1.1); }
-.scw-abas .scw-aba.is-ativa .scw-aba__rotulo { font-weight: 800; }
+.scw-abas .scw-aba.is-ativa .scw-aba__rotulo { font-weight: 700; }
 
 .scw-folha-veu {
   display: none;
@@ -889,7 +948,6 @@ body { margin: 0; }
   background: var(--scw-choco);
   color: var(--scw-creme);
   overflow-y: auto;
-  box-shadow: 0 -18px 50px rgba(28, 10, 4, .5);
   animation: scwFolha 340ms cubic-bezier(.22, .92, .24, 1) both;
 }
 .scw-folha__puxador {
@@ -915,7 +973,8 @@ body { margin: 0; }
 }
 .scw-folha__fechar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
 .scw-folha__nav { display: flex; flex-direction: column; gap: 2px; margin-top: clamp(22px, 5vw, 38px); }
-.scw-folha__nav a {
+.scw-folha__nav a,
+.scw-folha__nav button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -928,6 +987,14 @@ body { margin: 0; }
   text-transform: lowercase;
   color: var(--scw-creme);
 }
+.scw-folha__nav button {
+  width: 100%;
+  border-width: 0 0 1px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.scw-folha__item { display: inline-flex; align-items: center; gap: 14px; }
 .scw-folha__nav a.is-ativo { font-weight: 900; font-style: italic; color: var(--scw-folha-cor, var(--scw-amarelo)); }
 .scw-folha__acesso {
   display: flex;
@@ -1005,7 +1072,6 @@ body { margin: 0; }
   border-radius: var(--scw-r-card);
   background: var(--scw-choco);
   color: var(--scw-creme);
-  box-shadow: var(--scw-sombra-card);
   animation: cookieSobe var(--mo-entra) var(--mo-mola) both;
 }
 @keyframes cookieSobe {
@@ -1066,7 +1132,6 @@ body { margin: 0; }
   border-radius: var(--scw-r-secao);
   background: var(--scw-creme);
   color: var(--scw-choco);
-  box-shadow: var(--scw-sombra-card);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -1238,7 +1303,6 @@ body { margin: 0; }
   border-radius: 30px;
   background: var(--scw-creme);
   color: var(--scw-choco);
-  box-shadow: 0 34px 80px rgba(28, 10, 4, .5);
   animation: scwFolha 340ms cubic-bezier(.22, .92, .24, 1) both;
 }
 /* A caixa sobe pela mesma curva da folha do menu; com movimento reduzido ela
@@ -1309,7 +1373,6 @@ body { margin: 0; }
     width: min(520px, 100%);
     max-height: none;
     border-radius: 30px 0 0 30px;
-    box-shadow: -34px 0 80px rgba(28, 10, 4, .5);
   }
 }
 
@@ -1409,7 +1472,6 @@ body { margin: 0; }
 .scw-acesso__cartao--destaque {
   background: var(--scw-choco);
   color: var(--scw-creme);
-  box-shadow: 0 4px 0 rgba(61, 19, 8, .18);
 }
 /* Participante — card claro com filete sólido. O tracejado saiu junto com o selo
    "em breve": ele é a moldura da reserva honesta (§6.12) e só cabe onde a coisa
@@ -1875,7 +1937,6 @@ body { margin: 0; }
   font: 900 clamp(46px, 6.4vw, 118px)/.86 var(--scw-font-black);
   letter-spacing: -.05em;
   text-wrap: balance;
-  text-shadow: 0 4px 40px rgba(61, 19, 8, .35);
 }
 .scw-hero__info {
   display: flex;

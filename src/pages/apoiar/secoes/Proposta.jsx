@@ -1,5 +1,4 @@
 import React from 'react'
-import { Rotulo } from '../../../components/Rotulo'
 import { Seta } from '../../../components/Seta'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
 import { SEGMENTOS, INTERESSES } from '../../../lib/supportInterest'
@@ -77,7 +76,6 @@ export function Proposta() {
   return (
     <section id="proposta" className="scw-secao scw-secao--bege" aria-labelledby="pa-proposta-titulo" data-mo-fora>
       <div className="pa-form__intro">
-        <Rotulo icone="apoio">{P.rotulo}</Rotulo>
         <h2 className="scw-h2" id="pa-proposta-titulo">
           {P.titulo} <Destaque>{P.destaque}</Destaque>
         </h2>

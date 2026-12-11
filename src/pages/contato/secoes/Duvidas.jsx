@@ -14,7 +14,6 @@
 import React from 'react'
 import FAQ_DADOS from '../../../data/faqCentral'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
-import Rotulo from '../../../components/Rotulo'
 import Seta from '../../../components/Seta'
 import { CENTRAL } from '../../../data/conteudo/contato'
 import { ASSUNTOS, rotuloCat } from '../useCentralDuvidas'
@@ -98,7 +97,6 @@ export function Duvidas({ central }) {
       data-mo-fora
     >
       <div className="ctt-cabeca">
-        <Rotulo icone="duvida">{CENTRAL.rotulo}</Rotulo>
         <h2 id="ctt-duvidas-titulo" className="scw-h2 ctt-cabeca__titulo">
           {CENTRAL.titulo[0]}
           <span className="ctt-sem-quebra"><em className="ctt-destaque">{CENTRAL.titulo[1]}</em>{CENTRAL.titulo[2]}</span>

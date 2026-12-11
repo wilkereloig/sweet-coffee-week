@@ -1,7 +1,7 @@
 import React from 'react'
 import { INICIO_INSTITUCIONAL } from '../edicao/config'
 import { precarregar } from '../pages/carregadores'
-import IconeUi from './scw-icons/IconeUi'
+import IconeSCW, { IconeDuplo } from './IconeSCW'
 
 /*
  * Casca do site institucional — redesign 2026.
@@ -38,18 +38,22 @@ const MENU_ESCURO = {
 }
 export const pageColorDark = (id) => MENU_ESCURO[id] || '#FDBB1A'
 
+/** Detalhe do ícone aberto sobre fundo escuro: nunca igual ao corpo (manual §09).
+ *  Contato tem corpo bege, quase creme (1,11:1): detalhe magenta (3,4:1). */
+export const detalheEscuro = (id) => (id === 'contato' ? '#F10767' : '#FEF0DD')
+
 /* Marca do cabeçalho, da folha "mais" e do rodapé. O selo tem disco escuro
    (#381610) e letras creme — sobre o véu chocolate do header o disco some e
    ficam as letras; é o comportamento esperado da peça. */
 export const MARCA_SCW = '/images/logo-seal-sweet-coffee.svg'
 
 export const NAV_LINKS = [
-  { id: 'home',              label: 'o festival',   href: `#${INICIO_INSTITUCIONAL}` },
-  { id: 'edicoes',           label: 'edições',      href: '#/edicoes' },
-  { id: 'historico-awards',  label: 'sweet awards', href: '#/sweet-awards' },
-  { id: 'participar',        label: 'participar',   href: '#/participar' },
-  { id: 'apoiar',            label: 'apoiar',       href: '#/apoiar' },
-  { id: 'contato',           label: 'contato',      href: '#/contato' },
+  { id: 'home',              label: 'o festival',   href: `#${INICIO_INSTITUCIONAL}`, ic: 'casa' },
+  { id: 'edicoes',           label: 'edições',      href: '#/edicoes',      ic: 'laco' },
+  { id: 'historico-awards',  label: 'sweet awards', href: '#/sweet-awards', ic: 'medalha' },
+  { id: 'participar',        label: 'participar',   href: '#/participar',   ic: 'loja' },
+  { id: 'apoiar',            label: 'apoiar',       href: '#/apoiar',       ic: 'megafone' },
+  { id: 'contato',           label: 'contato',      href: '#/contato',      ic: 'envelope' },
 ]
 
 /** Passar o mouse mostra a cor da página — mas só amarelo e cyan têm contraste
@@ -61,8 +65,8 @@ function hoverColor(id) {
 
 /* Chave do "Painel SCW" — adaptador do registro de ícones (v3): desenho
    "chave", 20px, mesmo nas três entradas (topo, folha, diálogo). */
-export function ChaveIcon({ tamanho = 20 }) {
-  return <IconeUi nome="chave" tamanho={tamanho} />
+export function ChaveIcon({ tamanho = 24 }) {
+  return <IconeDuplo nome="usuario" cor="currentColor" cor2="#FDBB1A" tamanho={tamanho} />
 }
 
 /*
@@ -76,14 +80,14 @@ export function AcessoTopo({ onOpenAccess, accessOpen }) {
   return (
     <button
       type="button"
-      className="scw-acesso-topo scw-icone-rotulo scw-icone-rotulo--esquerda"
+      className="scw-acesso-topo"
       onClick={onOpenAccess}
       aria-haspopup="dialog"
       aria-expanded={!!accessOpen}
       aria-label="Painel SCW"
-      data-rotulo="Painel SCW"
     >
       <ChaveIcon />
+      <span className="scw-nav__nome">painel</span>
     </button>
   )
 }
@@ -116,7 +120,9 @@ export function NavPrincipal({ route, aoNavegar }) {
               '--scw-nav-hover': hoverColor(l.id),
             }}
           >
-            {l.label}
+            {/* Fundo escuro (véu): ícone creme; na página aberta fica só o ícone, na cor dela. */}
+            <IconeDuplo nome={l.ic} cor={ativo ? pageColorDark(l.id) : '#FEF0DD'} cor2={ativo ? detalheEscuro(l.id) : '#FDBB1A'} />
+            <span className="scw-nav__nome">{l.label}</span>
           </a>
         )
       })}

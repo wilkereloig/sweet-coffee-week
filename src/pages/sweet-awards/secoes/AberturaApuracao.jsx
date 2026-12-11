@@ -46,7 +46,6 @@ export function AberturaApuracao({ numeros, destaque, temAnteriores = true }) {
         />
       </div>
       <div className="scw-heroi-foto__texto swa-hero__texto">
-        <p className="swa-gala__rotulo">{T.rotulo(destaque.tema, destaque.code)}</p>
         <h1 className="scw-h1" id="swa-titulo">{T.titulo(destaque.tema)}</h1>
         <p className="swa-gala__estado"><span aria-hidden="true" />{T.estado}</p>
         <p className="scw-lead">{T.texto}</p>

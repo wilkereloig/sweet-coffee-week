@@ -5,7 +5,6 @@
  */
 import React from 'react'
 import { HeroFotos } from '../../components/HeroFotos'
-import { Rotulo } from '../../components/Rotulo'
 import { useReservaDaBase } from '../../hooks/useReservaDaBase'
 
 const movimentoReduzido = () =>
@@ -35,7 +34,6 @@ export function Cabeca({ icone, rotulo, titulo, apoio, idTitulo }) {
   return (
     <div className={`pa-cabeca${apoio ? '' : ' pa-cabeca--simples'}`}>
       <div>
-        <Rotulo icone={icone}>{rotulo}</Rotulo>
         <h2 className="scw-h2" id={idTitulo}>{titulo}</h2>
       </div>
       {apoio && <p className="pa-cabeca__apoio">{apoio}</p>}

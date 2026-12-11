@@ -15,7 +15,6 @@ import React from 'react'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../../config/channels'
 import { CONTACT_SUBJECTS } from '../../../data/contactFaq'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
-import Rotulo from '../../../components/Rotulo'
 import Seta from '../../../components/Seta'
 import { NotaPrivacidade } from '../../../components/NotaPrivacidade'
 import { CAMINHOS, FORMULARIO as F, MENSAGEM } from '../../../data/conteudo/contato'
@@ -115,7 +114,6 @@ export function Mensagem({ verAssunto }) {
   return (
     <section id="mensagem" className="ctt-sec ctt-sec--bege ctt-falar" aria-labelledby="ctt-mensagem-titulo">
       <div className="ctt-falar__cabeca">
-        <Rotulo icone="mensagem">{MENSAGEM.rotulo}</Rotulo>
         <h2 id="ctt-mensagem-titulo" className="scw-h2 ctt-cabeca__titulo">
           {MENSAGEM.titulo[0]}
           <span className="ctt-sem-quebra"><em className="ctt-destaque">{MENSAGEM.titulo[1]}</em>{MENSAGEM.titulo[2]}</span>

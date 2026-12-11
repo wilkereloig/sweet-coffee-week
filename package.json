@@ -36,6 +36,7 @@
     "test:caca": "node --test tests/cartoon-caca-*.test.mjs",
     "test:destaque": "node --test tests/destaque-edicao.test.mjs",
     "test:institucional": "node --test tests/numeros.test.mjs tests/home-cartoon.test.mjs tests/sweet-awards.test.mjs tests/destaque-edicao.test.mjs",
+    "test:produtos": "node --test tests/produtos-docs.test.mjs",
     "test:consentimento": "node --test tests/consentimento.test.mjs",
     "test:qr": "node --test tests/qr-leituras.test.mjs",
     "test:privacidade": "node tests/privacidade-navegador.mjs",

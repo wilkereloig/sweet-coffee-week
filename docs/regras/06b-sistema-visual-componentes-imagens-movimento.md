@@ -234,7 +234,7 @@ conscientes ficam na allowlist do próprio teste.
 | `momentos/` | fotos institucionais de público e evento |
 | `campanha/` | peças de campanha |
 | `imprensa/` | material de imprensa |
-| `shapes/` | formas de apoio (restam 2 com função) |
+| `shapes/` | seta e coração amarelos — **nenhum em uso** (conferido 10/12/2026); candidatos a sair |
 | `logos/participants/` | logos reais dos participantes |
 
 **Regras de uso:**
@@ -505,8 +505,10 @@ motor adiciona. Script que não carrega, navegador sem `IntersectionObserver` ou
   ali o cabeçalho reduzido é a única porta de acesso (§10.4-b).
 - **Menu mobile** — entra por `scwFolha` com itens escalonados; sai por `.is-fechando`
   (260ms) e só então desmonta.
-- **Edições** — ken burns `scale(1.06) → scale(1.001)` em 12s; wipe direcional
-  (`clip-path: inset()`) de 820ms escalonado 0/110/220ms; deriva de fundo em 46s.
+- **Edições** — hoje só um fade de 320ms na troca de foto (`scw-edicoes.css`). O ken burns,
+  o wipe direcional e a deriva de fundo descritos antes saíram do código (conferido 10/12/2026).
+- **Barra de abas do celular** — exceção declarada aos tokens: indicador em 360ms
+  `cubic-bezier(.22,.92,.24,1)` e troca de cor em 300ms linear (`scw-2026.css`, `.scw-abas__indicador`).
 
 **Seção ou página nova herda o movimento do sistema** — revelação no scroll, cascata dos
 filhos, press dos botões, `is-rolado` no cabeçalho, zoom lento nas fotos. **Componente

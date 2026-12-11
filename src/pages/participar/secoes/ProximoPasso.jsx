@@ -1,6 +1,5 @@
 import React from 'react'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
-import { Rotulo } from '../../../components/Rotulo'
 import { Seta } from '../../../components/Seta'
 import { PRE_CADASTRO, PROXIMO as P } from '../../../data/conteudo/participar'
 import { Destaque } from '../comum'
@@ -16,7 +15,6 @@ export function ProximoPasso() {
   return (
     <section id="pre-cadastro" className="scw-secao scw-secao--creme" aria-labelledby="pa-proximo-titulo">
       <div className="pa-form__intro">
-        <Rotulo icone="documento">{P.rotulo}</Rotulo>
         <h2 className="scw-h2" id="pa-proximo-titulo">
           {P.titulo} <Destaque>{P.destaque}</Destaque>
         </h2>

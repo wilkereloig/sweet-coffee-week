@@ -2,10 +2,9 @@ import React from 'react'
 import { destaqueEdicao, destaqueValido } from '../../../data/destaqueEdicao'
 import { proximaEdicao as PROX } from '../../../data/proximaEdicao'
 import { festivalFacts as F } from '../../../data/festivalFacts'
-import { fotoAte, fotosHome, heroPhotos, LARGURA_HEROI_MOBILE } from '../../../data/imageLibrary'
+import { fotoAte, fotosHome } from '../../../data/imageLibrary'
+import '../../../../docs/manual-marca/scw-forma.js' /* <scw-forma>: fonte única da forma fluida (manual da marca) */
 import { ABERTURA as T } from '../../../data/conteudo/home'
-import { useCrossfade } from '../../../hooks/useCrossfade'
-import { PausaFotos } from '../../../components/HeroFotos'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
@@ -20,14 +19,6 @@ import ScwIcon from '../../../components/scw-icons/ScwIcon'
    Nunca decidir por `ativo` direto: um campo faltando abriria bloco vazio.
    A classe `.hm-abre` fica nos dois modos — scw-motion.css coreografa por ela.
    ========================================================================= */
-
-const PESSOAS = heroPhotos('home')
-const COMBOS = fotosHome('heroiCombos')
-
-/* Mesmo corte do CSS da abertura (max-width: 999px usa a variante estreita). */
-const ehDesktop = () =>
-  typeof window !== 'undefined' && typeof window.matchMedia === 'function' &&
-  window.matchMedia('(min-width: 1000px)').matches
 
 const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const temTexto = (v) => typeof v === 'string' && v.trim().length > 0
@@ -50,28 +41,23 @@ export function Abertura({ ir, rolarPara, destaque = destaqueEdicao }) {
 }
 
 function AberturaFestival({ ir, rolarPara }) {
-  const urlDe = React.useCallback(
-    (i) => (PESSOAS[i] ? (ehDesktop() ? PESSOAS[i].src : fotoAte(PESSOAS[i].src, LARGURA_HEROI_MOBILE)) : null),
-    [],
-  )
-  const { ativa, pedidas, reduzido, pausado, alternarPausa, temRotacao } = useCrossfade(PESSOAS.length, { urlDe })
-  /* Sem movimento, uma camada só — e a página baixa uma foto de cada. */
-  const n = reduzido ? 1 : PESSOAS.length
-  const camada = (foto, i, url) => (
-    <span
-      key={foto.src}
-      className={'hm-abre__foto' + (i === ativa ? ' is-ativa' : '')}
-      style={{ ...url(foto, pedidas[i]), '--pos': foto.position }}
-      role={i === ativa ? 'img' : undefined}
-      aria-label={i === ativa ? foto.alt : undefined}
-      aria-hidden={i === ativa ? undefined : 'true'}
-    />
-  )
-
+  /* Combos do acervo (edição Lovers, a mais recente com foto de combo no repositório). */
+  const fotos = React.useMemo(() => fotosHome('heroiCombos').filter(Boolean), [])
+  const [i, setI] = React.useState(0)
+  React.useEffect(() => {
+    if (fotos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const id = setInterval(() => setI((n) => (n + 1) % fotos.length), 6000)
+    return () => clearInterval(id)
+  }, [fotos])
+  const foto = fotos[i]
   return (
-    <section className="hm-abre" data-mo-fora aria-labelledby="hm-abre-titulo">
+    <section className="hm-abre hm-abre--forma" data-mo-fora aria-labelledby="hm-abre-titulo">
+      {foto && (
+        <div className="hm-abre__forma" role="img" aria-label={foto.alt}>
+          <scw-forma foto={fotoAte(foto.src, 1600)} recorte=".hm-abre--forma" />
+        </div>
+      )}
       <div className="hm-abre__texto">
-        <p className="hm-abre__estado">{T.rotulo}</p>
         <h1 id="hm-abre-titulo" className="scw-h1 hm-abre__titulo">
           {T.titulo.antes}<em className="hm-abre__enfase">{T.titulo.destaque}</em>{T.titulo.depois}
         </h1>
@@ -94,23 +80,6 @@ function AberturaFestival({ ir, rolarPara }) {
         </dl>
       </div>
 
-      <figure className={'hm-abre__fotos' + (temRotacao ? ' tem-pausa' : '')}>
-        <div className="hm-abre__pessoas">
-          {PESSOAS.slice(0, n).map((foto, i) => camada(foto, i, (f, pedida) => ({
-            '--foto': pedida ? `url("${f.src}")` : undefined,
-            '--foto-mobile': pedida ? `url("${fotoAte(f.src, LARGURA_HEROI_MOBILE)}")` : undefined,
-          })))}
-          {temRotacao && <PausaFotos pausado={pausado} alternar={alternarPausa} />}
-        </div>
-        <div className="hm-abre__combo">
-          {COMBOS.slice(0, n).map((foto, i) => camada(foto, i, (f, pedida) => ({
-            '--foto': pedida ? `url("${fotoAte(f.src, 480)}")` : undefined,
-          })))}
-        </div>
-        <figcaption className="hm-abre__legenda">
-          {T.legenda}{' · '}combo {COMBOS[ativa].legenda}
-        </figcaption>
-      </figure>
     </section>
   )
 }
@@ -141,7 +110,6 @@ function AberturaDestaque({ d, ir, rolarPara }) {
       aria-labelledby="hm-abre-titulo"
     >
       <div className="hm-abre__texto hm-ed">
-        {temTexto(d.rotulo) && <p className="hm-abre__estado">{d.rotulo}</p>}
         <h1 id="hm-abre-titulo" className="hm-abre__titulo hm-ed__titulo">
           <span className="hm-ed__festival">{d.titulo}</span>
           {d.marca

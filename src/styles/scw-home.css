@@ -128,14 +128,37 @@
 
 .hm-abre {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
-  gap: clamp(36px, 5vw, 96px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   align-items: center;
   /* A reserva de topo do sistema (§6.7): a logo transborda metade abaixo do
      cabeçalho, e nada do herói pode encostar nela. */
   padding: var(--scw-hero-topo) var(--scw-trilho) clamp(56px, 5.6vw, 96px);
   background: var(--scw-choco);
   color: var(--scw-creme);
+}
+
+/* Forma fluida do selo como recorte de foto (Wilker, 11/12): gigante, na
+   metade direita, cortada pela borda da seção. O texto fica acima dela. */
+.hm-abre--forma { position: relative; overflow: hidden; }
+.hm-abre--forma .hm-abre__texto { position: relative; z-index: 2; max-width: min(620px, 44vw); }
+.hm-abre__forma {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 43vw;
+  width: max(84vw, 1080px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.hm-abre__forma scw-forma { display: block; width: 100%; height: 100%; }
+@media (max-width: 999px) {
+  .hm-abre--forma { padding-top: calc(91vw + 28px); }
+  .hm-abre--forma .hm-abre__texto { max-width: none; }
+  /* Centro da forma na borda de cima da tela: só a metade de baixo aparece,
+     a foto é recortada só para esse campo (metade de baixo), sem área escondida. */
+  .hm-abre__forma { top: -91vw; bottom: auto; left: -21vw; width: 182vw; transform: none; }
 }
 
 .hm-abre__estado {
@@ -193,18 +216,6 @@
   overflow: hidden;
   background: var(--scw-marrom);
 }
-.hm-abre__combo {
-  position: absolute;
-  left: -9%;
-  bottom: 12%;
-  z-index: 2;
-  width: 34%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 6px solid var(--scw-choco);
-  background: var(--scw-marrom);
-}
 .hm-abre__foto {
   position: absolute;
   inset: 0;
@@ -227,7 +238,6 @@
   .hm-abre {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-top: 0;
   }
   .hm-abre__fotos {
     order: -1;
@@ -256,14 +266,7 @@
       rgba(61, 19, 8, .55) 42%,
       rgba(61, 19, 8, 0) 100%);
   }
-  .hm-abre__combo {
-    left: auto;
-    right: var(--scw-trilho);
-    bottom: -10px;
-    width: clamp(92px, 26vw, 150px);
-    border-width: 4px;
-  }
-  /* A pausa sai do canto direito (onde pousa o combo) para o esquerdo, e a
+    /* A pausa sai do canto direito (onde pousa o combo) para o esquerdo, e a
      legenda começa depois dela — só quando há pausa (sem movimento, não há). */
   .hm-abre .scw-pausa-fotos { left: var(--scw-trilho); right: auto; bottom: 10px; }
   .hm-abre__legenda {
@@ -388,7 +391,6 @@
   border: 6px solid var(--scw-choco);
   border-radius: 28px;
   background: var(--scw-choco);
-  box-shadow: 10px 10px 0 var(--scw-choco);
 }
 .hm-ed__player {
   display: block;
