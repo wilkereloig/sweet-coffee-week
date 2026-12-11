@@ -8,9 +8,9 @@
   /* --- cor: nove, fechadas ----------------------------------------------- */
   --scw-creme:    #FEF0DD;  /* fundo base; texto sobre escuro */
   --scw-bege:     #F8E4C1;  /* alternância de seção; página Contato */
-  --scw-choco:    #3D1308;  /* tinta principal; logo; todo escuro (véu = choco com opacidade) */
+  --scw-choco:    #3D1308;  /* tinta principal; logo; todo escuro; página O festival (véu = choco com opacidade) */
   --scw-marrom:   #6A2C15;  /* texto de apoio; página Apoiar */
-  --scw-amarelo:  #FDBB1A;  /* página O festival */
+  --scw-amarelo:  #FDBB1A;  /* acento e botão */
   --scw-ciano:    #01AFCC;  /* página Participar */
   --scw-roxo:     #4D257E;  /* página Sweet Awards */
   --scw-magenta:  #F10767;  /* destaque: traço e detalhe livres; texto só ≥ 24 px */
@@ -23,7 +23,7 @@
   --scw-branco:   #FFFFFF; /* só fundo de logo de parceiro (Sicredi sempre em branco); não é cor da marca */
 
   /* --- cor por página ----------------------------------------------------- */
-  --scw-pag-festival:    var(--scw-amarelo);
+  --scw-pag-festival:    var(--scw-choco);
   --scw-pag-edicoes:     var(--scw-laranja);
   --scw-pag-awards:      var(--scw-roxo);
   --scw-pag-participar:  var(--scw-ciano);
