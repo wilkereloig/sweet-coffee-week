@@ -247,3 +247,15 @@ scw-forma { display: block; max-width: 100%; }
 table.tab { width: 100%; margin: 14px 0 22px; border-collapse: collapse; font-size: 15px; }
 table.tab th, table.tab td { padding: 9px 14px 9px 0; text-align: left; border-bottom: 1px solid rgba(61, 19, 8, .16); }
 table.tab th { font-weight: 700; text-transform: lowercase; }
+
+/* catálogo de ícones e exemplos certo/errado (vindo da iconografia, 11/12) */
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--scw-e-5)}
+.cat figure{display:grid;justify-items:center;gap:var(--scw-e-2);text-align:center;padding:var(--scw-e-4);background:var(--scw-bege);border-radius:var(--scw-r-card)}
+.cat .par{display:flex;gap:var(--scw-e-4)}
+.cat code{font-size:var(--scw-t-nota)}
+.grande{display:flex;gap:var(--scw-e-6);flex-wrap:wrap;align-items:end}
+.grande figure{display:grid;justify-items:center;gap:var(--scw-e-2);font-size:var(--scw-t-nota)}
+.certo figure::after{content:"✓ assim";color:var(--scw-marrom)}
+.errado figure{position:relative;opacity:.9}
+.errado figure::after{content:"✕ não";color:var(--scw-laranja)}
+.errado svg path.cruza{stroke:var(--scw-laranja)}
