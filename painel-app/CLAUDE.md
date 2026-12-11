@@ -1,4 +1,4 @@
-<!-- Parte das regras do projeto. Índice e regras absolutas: CLAUDE.md da raiz. Desde 10/11/2026 este arquivo é só índice; o texto integral (§10.4-b e as fases) foi movido sem reescrita para docs/regras/10-4b-painel-*.md. -->
+<!-- Parte das regras do projeto. Índice e regras absolutas: CLAUDE.md da raiz. Desde 10/11/2026 este arquivo é só índice; desde 11/12/2026 as regras vivas estão em docs/regras/10-4b-painel-regras.md; o texto integral (§10.4-b e as fases) foi movido sem reescrita para docs/regras/10-4b-painel-*.md. -->
 
 # Painel (`painel-app/`) — índice
 
@@ -6,21 +6,12 @@ O painel é o app React em `painel-app/` desde 27/08/2026. Mapa do código:
 `docs/PAINEL-REACT-MAPA.md`. Novidades para a equipe: `painel-app/NOVIDADES.txt`.
 Testes: `npm run test:organizacao` (todos os `tests/painel-app-*` + `tests/painel-infra`).
 
-**Antes de mexer numa área do painel, abra o arquivo dela na tabela abaixo** — o
-detalhe (decisões, armadilhas, matriz de permissões) mora lá. Mudou o
-comportamento? Registre no arquivo da área, não aqui.
+**Antes de mexer no painel, leia `docs/regras/10-4b-painel-regras.md`** (~20 KB): as
+regras vivas de todas as áreas, uma por linha, com a origem. Regra nova ou mudada entra
+lá. Os quatro arquivos abaixo são o **histórico** das fases (~217 KB): não ler inteiros;
+`grep` pelo assunto quando precisar do porquê.
 
-## Vale sempre (resumo — o texto completo está no arquivo 01, §10.4-b)
-
-- 🐛 RPC `returns void` responde **204 sem corpo**: ler `r.text()` e só converter se vier conteúdo. Prova por `curl` não pega isso.
-- 🐛 `id` curto de elemento vira **global** (`window.<id>`) e colide com biblioteca de terceiro (matou o Turnstile).
-- ⚠️ `sessionStorage` é **por origem**: o fluxo de acesso só fecha com uma única origem servindo SPA e `public/`. Não testar com dois servidores.
-- ⚠️ Rota de pasta em `public/` exige **barra final** (`/marca/`, `/organizacao/`); todo link interno escreve a barra.
-- ⚠️ Login da marca é o **nome do estabelecimento** slugificado: as duas slugificações (tela e Edge Function `criar-acesso-marca`) têm que casar.
-- ⛔ Não desligar `deve_trocar_senha`. A senha de `admin_config` só se redefine por SQL e **não é recuperável**.
-- Navegador que não busca a rede não testemunha sobre a rede: validar terceiro com Playwright contra `localhost`.
-
-## Preciso de… → leia
+## Histórico por área (consulta por grep)
 
 | Assunto | Arquivo (`docs/regras/`) |
 |---|---|

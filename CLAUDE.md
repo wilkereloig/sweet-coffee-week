@@ -82,7 +82,7 @@ comercial (Guia da Doçura) entra no git.
 | Texto do site | `docs/regras/08-conteudo-e-tom.md` |
 | Visual (`src/`) | `src/CLAUDE.md` → `docs/regras/06a`, `06b`, `10-1-a-10-7` |
 | Uma página (`src/pages/`) | `src/pages/CLAUDE.md` → `docs/regras/07-*` |
-| Painel (`painel-app/`) | `painel-app/CLAUDE.md` → `docs/regras/10-4b-*` |
+| Painel (`painel-app/`) | `docs/regras/10-4b-painel-regras.md` (o resto é histórico) |
 | Banco, Supabase, dependência, estrutura | `docs/regras/04-stack-e-estrutura.md` |
 | Exibir ou alterar número/dado | `docs/regras/09-dado-do-festival.md` |
 | Teste novo ou acervo | `docs/regras/10-testes-e-acervo.md` |
