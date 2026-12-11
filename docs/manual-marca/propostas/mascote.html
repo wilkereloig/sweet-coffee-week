@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mascote · Sweet & Coffee Week</title>
+<script>(function(d){var config={kitId:'ngx4uek',scriptTimeout:3000,async:true},h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)})(document);</script>
+<link rel="stylesheet" href="/src/styles/fonts-nexa-slab.css">
+<link rel="stylesheet" href="/src/styles/scw-2026.css">
+<style>
+  body{margin:0;background:#FEF0DD;color:#3D1308}
+  main{max-width:1200px;margin:0 auto;padding:64px 24px 120px}
+  h1{font-family:var(--scw-font-slab);font-size:clamp(40px,6vw,72px);line-height:1;margin:0 0 12px}
+  p{font:17px/1.5 var(--scw-font-texto);margin:0;max-width:52ch}
+  .topo{display:flex;flex-wrap:wrap;align-items:center;gap:48px;margin-bottom:96px}
+  .heroi{width:min(380px,calc(100vw - 48px));aspect-ratio:1}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:56px 24px}
+  figure{margin:0;display:grid;justify-items:center;gap:14px;font:600 18px var(--scw-font-texto)}
+  figure scw-mascote{width:min(170px,100%);aspect-ratio:1}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <scw-mascote class="heroi" rosto="atento" segue></scw-mascote>
+    <div><h1>Mascote</h1><p>Feito da forma fluida do selo. Os olhos seguem o mouse. Nome em aberto.</p></div>
+  </div>
+  <div class="grade">
+    <figure><scw-mascote rosto="satisfeito"></scw-mascote>Satisfeito</figure>
+    <figure><scw-mascote rosto="com-fome"></scw-mascote>Com fome</figure>
+    <figure><scw-mascote rosto="curioso"></scw-mascote>Curioso</figure>
+    <figure><scw-mascote rosto="apaixonado"></scw-mascote>Apaixonado</figure>
+    <figure><scw-mascote rosto="antes-do-cafe"></scw-mascote>Antes do café</figure>
+    <figure><scw-mascote rosto="depois-do-cafe"></scw-mascote>Depois do café</figure>
+    <figure><scw-mascote rosto="surpreso"></scw-mascote>Surpreso</figure>
+    <figure><scw-mascote rosto="guloso"></scw-mascote>Guloso</figure>
+    <figure><scw-mascote rosto="doce-demais"></scw-mascote>Doce demais</figure>
+    <figure><scw-mascote rosto="desconfiado"></scw-mascote>Desconfiado</figure>
+    <figure><scw-mascote rosto="timido"></scw-mascote>Tímido</figure>
+    <figure><scw-mascote rosto="orgulhoso"></scw-mascote>Orgulhoso</figure>
+  </div>
+</main>
+<script src="/docs/manual-marca/scw-forma.js"></script>
+<script src="/docs/manual-marca/mascote.js"></script>
+</body>
+</html>

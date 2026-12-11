@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema do site · Sweet &amp; Coffee Week</title>
+<!-- Abre pelo servidor do site (npm run dev): http://localhost:3000/docs/manual-marca/sistema-site.html
+     Usa o CSS real do site: o que aparece aqui é o componente de verdade, não desenho. -->
+<link rel="stylesheet" href="/src/styles/fonts-nexa-slab.css">
+<link rel="stylesheet" href="/src/styles/scw-2026.css">
+<script>(function(d){var config={kitId:'ngx4uek',scriptTimeout:3000,async:true},h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)})(document);</script>
+<style>
+body{margin:0} .m{padding:56px var(--scw-trilho) 96px}
+.m-sec{padding:64px 0 8px;border-top:1px solid rgba(61,19,8,.14);margin-top:56px}
+.tag{display:inline-block;font:700 12px/1 nexa,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.t-r{background:#3D1308;color:#FEF0DD} .t-p{background:#FDBB1A;color:#3D1308} .t-m{background:#F10767;color:#FEF0DD}
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:24px}
+.cor{border-radius:22px;padding:16px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.cor b{font:900 22px/1 'Nexa Slab',serif} .cor small{font:400 14.5px/1.4 nexa-text,nexa,sans-serif}
+.pags{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:24px}
+.pag figure{margin:0} .pag img{width:100%;border-radius:20px;display:block} .pag figcaption{display:flex;align-items:center;gap:10px;margin-top:10px;font:700 15px nexa,sans-serif}
+.pag i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.tipo>*{margin:18px 0 0} .lin{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+.choco{background:#3D1308;border-radius:26px;padding:28px;margin-top:20px}
+.tab{width:100%;max-width:980px;border-collapse:collapse;margin-top:16px;font:400 15.5px/1.5 nexa-text,nexa,sans-serif;color:#3D1308}
+.tab td,.tab th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid rgba(61,19,8,.14)} .tab code{font-size:13.5px}
+.lista{font:400 16px/1.6 nexa-text,nexa,sans-serif;max-width:70ch;padding-left:20px} .lista li{margin:6px 0}
+.celulares{display:flex;gap:16px;overflow-x:auto;margin-top:20px;padding-bottom:8px} .celulares img{height:420px;border-radius:22px}
+</style></head>
+<body class="route-home"><div class="scw-raiz m">
+
+<p class="scw-rotulo">Manual da marca · sistema extraído do site institucional · 10/12/2026</p>
+<h1 class="scw-h1" style="margin-top:14px">O sistema que <span class="scw-destaque" style="font-style:italic;color:#F10767">o site já tem</span>.</h1>
+<p class="scw-lead" style="margin-top:20px">Base do manual. Tudo aqui é o site publicado, com o CSS dele. Cada parte diz se é <span class="tag t-r">Regra</span> obrigatória, <span class="tag t-p">Ponto de partida</span> que pode ser superado, ou <span class="tag t-m">A melhorar</span>.</p>
+
+<!-- 01 -->
+<section class="m-sec"><p class="scw-rotulo">01 · Cor</p><h2 class="scw-h2" style="margin-top:10px">Nove cores, <span style="font-style:italic;color:#F10767">nenhuma a mais</span>.</h2>
+<p class="scw-corpo" style="margin-top:14px"><span class="tag t-r">Regra</span>A paleta é fechada: tokens <code>--scw-*</code> em <code>src/styles/scw-2026.css</code>. Chocolate é a tinta; creme é o fundo; magenta só como ênfase em título grande.</p>
+<div class="cores">
+<div class="cor" style="background:#FEF0DD;border:1px solid rgba(61,19,8,.14)"><b>creme</b><small>#FEF0DD · fundo base; texto sobre chocolate</small></div>
+<div class="cor" style="background:#F8E4C1"><b>bege</b><small>#F8E4C1 · seção alternada; página Contato</small></div>
+<div class="cor" style="background:#3D1308;color:#FEF0DD"><b>chocolate</b><small>#3D1308 · tinta; seção escura, rodapé, abertura da Home</small></div>
+<div class="cor" style="background:#6A2C15;color:#FEF0DD"><b>marrom</b><small>#6A2C15 · rótulo; página Apoiar</small></div>
+<div class="cor" style="background:#FDBB1A"><b>amarelo</b><small>#FDBB1A · botão; Home; destaque sobre escuro</small></div>
+<div class="cor" style="background:#01AFCC"><b>cyan</b><small>#01AFCC · anel de foco; Participar</small></div>
+<div class="cor" style="background:#4D257E;color:#FEF0DD"><b>roxo</b><small>#4D257E · Sweet Awards</small></div>
+<div class="cor" style="background:#F10767;color:#FEF0DD"><b>magenta</b><small>#F10767 · só ênfase em título grande</small></div>
+<div class="cor" style="background:#FF4810"><b>laranja</b><small>#FF4810 · Edições</small></div>
+</div>
+<h3 class="scw-h3" style="margin-top:40px"><span class="tag t-r">Regra</span>Cada página tem a sua cor</h3>
+<p class="scw-corpo" style="margin-top:8px">É a marca mais forte do site: a cor aparece no item do menu, na chapa do herói e na barra de abas do celular. Vizinhas nunca repetem.</p>
+<div class="pags">
+<div class="pag"><figure><img src="site/home-topo.webp" alt="Home"><figcaption><i style="background:#FDBB1A"></i>Festival · amarelo (herói chocolate)</figcaption></figure></div>
+<div class="pag"><figure><img src="site/edicoes-topo.webp" alt="Edições"><figcaption><i style="background:#FF4810"></i>Edições · laranja</figcaption></figure></div>
+<div class="pag"><figure><img src="site/sweet-awards-topo.webp" alt="Sweet Awards"><figcaption><i style="background:#4D257E"></i>Sweet Awards · roxo</figcaption></figure></div>
+<div class="pag"><figure><img src="site/participar-topo.webp" alt="Participar"><figcaption><i style="background:#01AFCC"></i>Participar · cyan</figcaption></figure></div>
+<div class="pag"><figure><img src="site/apoiar-topo.webp" alt="Apoiar"><figcaption><i style="background:#6A2C15"></i>Apoiar · marrom</figcaption></figure></div>
+<div class="pag"><figure><img src="site/contato-topo.webp" alt="Contato"><figcaption><i style="background:#F8E4C1;border:1px solid #3D130833"></i>Contato · bege</figcaption></figure></div>
+</div>
+<p class="scw-corpo" style="margin-top:18px"><span class="tag t-m">A melhorar</span>A chapa do menu usa um chocolate mais escuro sem token (<code>rgba(43,14,6,…)</code>); <code>PAGE_COLORS</code> em <code>nav.jsx</code> repete os HEX em vez de ler os tokens.</p>
+</section>
+
+<!-- 02 -->
+<section class="m-sec"><p class="scw-rotulo">02 · Tipografia</p><h2 class="scw-h2" style="margin-top:10px">Slab apertada, <span style="font-style:italic;color:#F10767">uma palavra em itálico</span>.</h2>
+<p class="scw-corpo" style="margin-top:14px"><span class="tag t-r">Regra</span>Nexa Slab Black 900 em título e numeral; Nexa 700 em rótulo, botão e menu; Nexa Text no corpo. Caixa baixa. Uma palavra do título vira itálico colorido (magenta no claro, amarelo no escuro).</p>
+<div class="tipo">
+<p class="scw-rotulo">Rótulo · Nexa 700, 12px, caixa alta</p>
+<h1 class="scw-h1">O festival que põe <span style="font-style:italic;color:#F10767">Natal à mesa</span>.</h1>
+<h2 class="scw-h2">Um tema, <span style="font-style:italic;color:#F10767">um combo por casa</span>.</h2>
+<h3 class="scw-h3">Título de bloco · Slab 18–22px</h3>
+<p class="scw-numeral">+34 mil</p>
+<p class="scw-lead">Lead · Nexa 17–21px, até 46 caracteres por linha. Abre a seção com uma ideia só.</p>
+<p class="scw-corpo">Corpo · Nexa Text 15,5–17px, entrelinha 1,6, até 62 caracteres. A foto é o conteúdo, o texto é o apoio.</p>
+</div>
+<div class="choco"><h2 class="scw-h2" style="color:#FEF0DD">No escuro, o itálico <span style="font-style:italic;color:#FDBB1A">vira amarelo</span>.</h2></div>
+<p class="scw-corpo" style="margin-top:18px"><span class="tag t-m">A melhorar</span>O itálico de destaque tem três implementações (<code>TituloDestaque</code>, <code>Destaque</code>, <code>.ctt-destaque</code>). O peso 800 inexistente do menu foi trocado por 700 (mesmo resultado na tela).</p>
+</section>
+
+<!-- 03 -->
+<section class="m-sec"><p class="scw-rotulo">03 · Botões</p><h2 class="scw-h2" style="margin-top:10px">Cápsula chapada, <span style="font-style:italic;color:#F10767">sem sombra</span>.</h2>
+<p class="scw-corpo" style="margin-top:14px"><span class="tag t-r">Regra</span>54px de altura, canto todo redondo, Nexa 700 em caixa baixa. Passar o mouse inverte a cor; clicar desce 1px.</p>
+<div class="lin"><a class="scw-btn scw-btn--solido" href="#">Explorar as edições</a><a class="scw-btn scw-btn--pagina" href="#">Cor da página</a><a class="scw-btn scw-btn--contorno-escuro" href="#">Como funciona</a></div>
+<div class="choco lin"><a class="scw-btn scw-btn--solido" href="#">Quero participar</a><a class="scw-btn scw-btn--contorno-claro" href="#">Ver a cidade inteira</a></div>
+</section>
+
+<!-- 04 -->
+<section class="m-sec"><p class="scw-rotulo">04 · Peças que se repetem</p><h2 class="scw-h2" style="margin-top:10px">Disco, faixa, <span style="font-style:italic;color:#F10767">selo no topo</span>.</h2>
+<h3 class="scw-h3" style="margin-top:28px"><span class="tag t-r">Regra</span>Cabeçalho</h3>
+<p class="scw-corpo" style="margin-top:8px">Selo à esquerda, saindo pela metade da linha; menu numa cápsula chocolate, item ativo em pílula na cor da página, em itálico.</p>
+<img src="site/cabecalho.webp" alt="Cabeçalho do site" style="width:100%;border-radius:20px;margin-top:14px">
+<h3 class="scw-h3" style="margin-top:36px"><span class="tag t-p">Ponto de partida</span>Disco + numeral</h3>
+<p class="scw-corpo" style="margin-top:8px">Círculo na cor da sequência com o ícone dentro; número sempre em chocolate. É o grafismo das métricas e do combo (doce, salgado, bebida).</p>
+<div class="lin"><span class="scw-disco" style="--tam:64px;--c:#F10767"></span><span class="scw-disco" style="--tam:64px;--c:#FDBB1A"></span><span class="scw-disco" style="--tam:64px;--c:#01AFCC"></span><span class="scw-numeral" style="margin-left:10px">437</span></div>
+<h3 class="scw-h3" style="margin-top:36px"><span class="tag t-p">Ponto de partida</span>Faixa de palavras</h3>
+<p class="scw-corpo" style="margin-top:8px">Degradê amarelo → cyan → laranja correndo, palavras em Slab Black caixa alta. Aparece em Participar, Apoiar, Awards e Contato.</p>
+<div class="scw-marquee" style="margin-top:14px;border-radius:20px"><ul><li><span class="scw-marquee__palavra">doce</span><span class="scw-marquee__ponto"></span></li><li><span class="scw-marquee__palavra">salgado</span><span class="scw-marquee__ponto"></span></li><li><span class="scw-marquee__palavra">café</span><span class="scw-marquee__ponto"></span></li><li><span class="scw-marquee__palavra">Natal</span><span class="scw-marquee__ponto"></span></li><li><span class="scw-marquee__palavra">de casa em casa</span><span class="scw-marquee__ponto"></span></li><li><span class="scw-marquee__palavra">doce</span><span class="scw-marquee__ponto"></span></li><li><span class="scw-marquee__palavra">salgado</span><span class="scw-marquee__ponto"></span></li></ul></div>
+<p class="scw-corpo" style="margin-top:18px"><span class="tag t-m">A melhorar</span>Não há grafismo próprio além do disco: nenhuma forma, padrão ou textura. As setas e corações de <code>public/images/shapes/</code> não são usados. É aqui que a marca pode ficar mais rica.</p>
+</section>
+
+<!-- 05 -->
+<section class="m-sec"><p class="scw-rotulo">05 · Foto</p><h2 class="scw-h2" style="margin-top:10px">Foto real, <span style="font-style:italic;color:#F10767">grande e sem filtro</span>.</h2>
+<p class="scw-corpo" style="margin-top:14px"><span class="tag t-r">Regra</span>Toda imagem sai de <code>imageLibrary.js</code>. Fotos reais das edições, em <code>cover</code>, sem filtro de cor. Herói com foto a 52% da largura, trocando a cada 6 segundos.</p>
+<p class="scw-corpo" style="margin-top:10px"><span class="tag t-p">Ponto de partida</span>Proporção 1:1 como padrão, 4:5 no destaque; canto de 20 a 26px.</p>
+<div class="celulares"><img src="site/home-cel-topo.webp" alt="Home no celular"><img src="site/edicoes-cel-topo.webp" alt="Edições no celular"><img src="site/sweet-awards-cel-topo.webp" alt="Sweet Awards no celular"><img src="site/participar-cel-topo.webp" alt="Participar no celular"><img src="site/apoiar-cel-topo.webp" alt="Apoiar no celular"><img src="site/contato-cel-topo.webp" alt="Contato no celular"></div>
+</section>
+
+<!-- 06 -->
+<section class="m-sec"><p class="scw-rotulo">06 · Espaço e movimento</p><h2 class="scw-h2" style="margin-top:10px">Um trilho, <span style="font-style:italic;color:#F10767">entradas suaves</span>.</h2>
+<table class="tab">
+<tr><td><span class="tag t-r">Regra</span></td><td><b>Trilho</b></td><td>Margem lateral única <code>--scw-trilho</code> (24–96px); tudo alinha nele.</td></tr>
+<tr><td><span class="tag t-p">Ponto de partida</span></td><td><b>Ritmo</b></td><td>Seção 60–104px de respiro vertical; cantos 26 (seção), 22 (interno), 20 (card).</td></tr>
+<tr><td><span class="tag t-p">Ponto de partida</span></td><td><b>Movimento</b></td><td>Entrada ao rolar: sobe 22px, sai do desfoque, em sequência de 90ms; 620ms. Botão 180–200ms. Página troca por opacidade. Tokens <code>--mo-*</code>.</td></tr>
+<tr><td><span class="tag t-r">Regra</span></td><td><b>Movimento reduzido</b></td><td>Tudo desliga com <code>prefers-reduced-motion</code>.</td></tr>
+</table>
+</section>
+
+<!-- 07 -->
+<section class="m-sec"><p class="scw-rotulo">07 · A melhorar</p><h2 class="scw-h2" style="margin-top:10px">O que está <span style="font-style:italic;color:#F10767">na fila</span>.</h2>
+<p class="scw-corpo" style="margin-top:14px">Levantado na leitura do código. Nada disso foi mexido.</p>
+<ul class="lista">
+<li><b>Grafismo próprio:</b> o site não tem forma, padrão nem ícone de marca além do disco. Candidatos já estudados: balão e etiqueta (referências 01 e 04) e ícones no estilo block (referência 05).</li>
+<li><b>Regras desatualizadas:</b> corrigidas em 10/12 (§6.2 destaque do H1, §6.5 pesos, §6.12 shapes, §6.15 movimento de Edições e barra de abas).</li>
+<li><b>Fora dos tokens:</b> chocolate escuro do menu sem token. A barra de abas ficou registrada como exceção declarada.</li>
+<li><b>Código morto:</b> <code>.scw-card</code>, <code>.scw-foto</code>, variantes de pill, <code>.scw-h1--compacto</code>, <code>.scw-grade-fixa</code>, <code>.scw-secao--marrom</code> e quase todo o bloco <code>.scw-hero*</code>.</li>
+<li><b>Sobretítulos:</b> sai o rótulo pequeno em caixa alta acima dos títulos (<code>.scw-rotulo</code>, ex.: "Festival gastronômico · Natal/RN"). O título abre a seção sozinho (Wilker, 10/12).</li>
+<li><b>Sombras:</b> o Wilker não gosta de sombra (10/12). O site usa em logo do cabeçalho (<code>.scw-marca img</code>), cards (<code>--scw-sombra-card</code>), folha do menu, painéis e botão de pausa. Sair todas.</li>
+<li><b>Duplicado:</b> três implementações do itálico de destaque; <code>PAGE_COLORS</code> copiando os HEX.</li>
+</ul>
+</section>
+</div></body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-heavy="jornal é página cheia com aba dobrada; no borrão pesa como o mapa e o envelope" data-aliases="imprensa jornal notícia mídia">
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2Z" data-role="silhouette"/>
+  <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2Z"/>
+  <path d="M6 9H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2 2 2 0 0 0 2-2Z" data-role="area"/>
+  <path d="M6 9v11a2 2 0 0 1-2 2"/>
+  <path d="M14 6L17 6A1 1 0 0 1 18 7L18 9A1 1 0 0 1 17 10L11 10A1 1 0 0 1 10 9L10 7A1 1 0 0 1 11 6Z" data-role="detail"/>
+  <path d="M10 14h8" data-role="detail"/>
+  <path d="M10 18h5" data-role="detail"/>
+</svg>

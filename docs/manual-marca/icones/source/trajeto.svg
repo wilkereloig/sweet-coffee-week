@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="pin: lados tangentes à cabeça, mesmo desenho do pin" data-aliases="trajeto percurso rota circular pela cidade">
+  <circle cx="4" cy="20" r="2" data-role="silhouette"/>
+  <circle cx="4" cy="20" r="2"/>
+  <path d="M10 20h.01"/>
+  <path d="M14 20h.01"/>
+  <path d="M17 16.571L12.939 10.916A5 5 0 1 1 21.061 10.916Z" data-role="silhouette"/>
+  <path d="M17 16.571L12.939 10.916A5 5 0 1 1 21.061 10.916Z"/>
+</svg>

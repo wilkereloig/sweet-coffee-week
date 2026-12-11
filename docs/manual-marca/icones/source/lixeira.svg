@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="excluir apagar remover">
+  <path d="M5 9h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" data-role="silhouette"/>
+  <path d="M5 9h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/>
+  <path d="M3 5L8 5A1 1 0 0 0 9 4A1 1 0 0 1 10 3L14 3A1 1 0 0 1 15 4A1 1 0 0 0 16 5L21 5"/>
+  <path d="M10 13v4" data-role="detail"/>
+  <path d="M14 13v4" data-role="detail"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="doce bolo">
+  <path d="M6 11h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2Z" data-role="silhouette"/>
+  <path d="M6 11h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2Z"/>
+  <path d="M4 16h16" data-role="detail"/>
+  <path d="M12 7v4"/>
+  <path d="M12 3h.01"/>
+</svg>

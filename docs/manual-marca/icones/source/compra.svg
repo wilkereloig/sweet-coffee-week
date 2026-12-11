@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="compra comanda recibo pedido nota">
+  <path d="M6 2H18A2 2 0 0 1 20 4V22L18 20L16 22L14 20L12 22L10 20L8 22L6 20L4 22V4A2 2 0 0 1 6 2Z" data-role="silhouette"/>
+  <path d="M6 2H18A2 2 0 0 1 20 4V22L18 20L16 22L14 20L12 22L10 20L8 22L6 20L4 22V4A2 2 0 0 1 6 2Z"/>
+  <path d="M8 7h8" data-role="detail"/>
+  <path d="M8 11h8" data-role="detail"/>
+</svg>

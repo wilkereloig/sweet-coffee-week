@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="foto galeria acervo imagem">
+  <path d="M12 4L20 4A2 2 0 0 1 22 6L22 18A2 2 0 0 1 20 20L4 20A2 2 0 0 1 2 18L2 6A2 2 0 0 1 4 4Z" data-role="silhouette"/>
+  <path d="M12 4L20 4A2 2 0 0 1 22 6L22 18A2 2 0 0 1 20 20L4 20A2 2 0 0 1 2 18L2 6A2 2 0 0 1 4 4Z"/>
+  <circle cx="8" cy="10" r="1" data-role="detail"/>
+  <path d="M22 16L18.707 12.707A1 1 0 0 0 17.293 12.707L10 20" data-role="detail"/>
+</svg>

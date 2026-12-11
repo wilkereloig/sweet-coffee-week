@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="coração: lados tangentes aos arcos, mesmo desenho do coracao" data-waive-radius="arcos do coração: o coracao reduzido a 60%" data-aliases="apoiador patrocinador apoio parceiro">
+  <path d="M8.793 13L9.586 13A1 1 0 0 1 10.293 13.293L12.707 15.707A1 1 0 0 0 13.414 16L18.586 16A1 1 0 0 1 19.293 16.293L20.707 17.707A1 1 0 0 1 21 18.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 14A1 1 0 0 1 8 13Z" data-role="silhouette"/>
+  <path d="M8.793 13L9.586 13A1 1 0 0 1 10.293 13.293L12.707 15.707A1 1 0 0 0 13.414 16L18.586 16A1 1 0 0 1 19.293 16.293L20.707 17.707A1 1 0 0 1 21 18.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 14A1 1 0 0 1 8 13Z"/>
+  <path d="M3 13v8"/>
+  <path d="M16 12L11.317 6.932A2.7 2.7 0 1 1 16 5.1Z" data-role="silhouette"/>
+  <path d="M16 12L11.317 6.932A2.7 2.7 0 1 1 16 5.1Z"/>
+  <path d="M16 12L16 5.1A2.7 2.7 0 1 1 20.683 6.932Z" data-role="silhouette"/>
+  <path d="M16 12L16 5.1A2.7 2.7 0 1 1 20.683 6.932Z"/>
+</svg>

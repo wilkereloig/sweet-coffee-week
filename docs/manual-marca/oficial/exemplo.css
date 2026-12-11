@@ -1,0 +1,57 @@
+/* Página de exemplo: aplica a base do manual (e as propostas) numa página inteira.
+   Reusa os componentes de manual.css; aqui só a diagramação. Nenhum HEX. */
+
+body { --destaque: var(--scw-pag-participar); --scw-destaque: var(--scw-pag-participar); }
+main { max-width: none; padding: 0; }
+section { border-top: 0; padding: var(--scw-sec-y) var(--scw-trilho); }
+h2 { margin-bottom: var(--scw-e-6); }
+h3 { margin: 0; }
+
+/* grade de 12 / 4 colunas */
+.g { display: grid; grid-template-columns: repeat(var(--scw-colunas), minmax(0, 1fr)); column-gap: var(--scw-medianiz); row-gap: var(--scw-e-6); }
+.c-12 { grid-column: span 12; } .c-7 { grid-column: span 7; } .c-6 { grid-column: span 6; }
+.c-5 { grid-column: span 5; } .c-4 { grid-column: span 4; }
+@media (max-width: 700px) { .g > * { grid-column: span 4; } }
+
+/* cabeçalho: selo com área livre de ¼ do diâmetro */
+.topo { position: sticky; top: 0; z-index: 5; background: var(--scw-creme); display: flex; align-items: center; gap: var(--scw-e-5); padding: 0 var(--scw-trilho); border-bottom: 1px solid var(--scw-filete); }
+.topo .selo { display: block; width: 56px; height: 56px; padding: 14px; box-sizing: content-box; margin-left: -14px; }
+.topo .mn { margin-left: auto; }
+@media (max-width: 900px) { .topo .mn, .topo .bt { display: none; } }
+
+/* herói: a única onda que se mexe sozinha */
+.heroi { align-items: center; padding-top: var(--scw-e-8); }
+.heroi p { font-size: var(--scw-t-lead); margin: var(--scw-e-5) 0 var(--scw-e-6); }
+.heroi .acoes { display: flex; flex-wrap: wrap; gap: var(--scw-e-4); }
+.heroi scw-forma { width: 100%; aspect-ratio: 1; }
+
+.faixa-bege { background: var(--scw-bege); }
+.passos { list-style: none; padding: 0; margin: 0; counter-reset: p; }
+.passos li { counter-increment: p; display: grid; gap: var(--scw-e-3); max-width: none; }
+.passos li::before { content: counter(p); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--scw-choco); color: var(--scw-creme); font: var(--scw-peso-titulo) var(--scw-t-bloco) var(--scw-font-slab); }
+.passos p { margin: 0; }
+
+.cards { display: contents; }
+.voz-sec { align-items: end; }
+.sucesso { display: flex; align-items: end; gap: var(--scw-e-4); }
+.sucesso scw-mascote { width: 96px; flex: none; }
+.sucesso .balao { border-radius: var(--scw-r-card) var(--scw-r-card) var(--scw-r-card) var(--scw-e-1); background: var(--scw-ciano); }
+
+.rodape { border-radius: 0; padding: var(--scw-sec-y) var(--scw-trilho); padding-bottom: calc(var(--scw-sec-y) + 80px); }
+.rodape .lettering { display: block; width: 180px; }
+
+/* abas fixas no celular */
+.abas { display: none; }
+@media (max-width: 900px) {
+  .abas { display: flex; position: fixed; left: var(--scw-e-2); right: var(--scw-e-2); bottom: var(--scw-e-2); max-width: none; z-index: 6; }
+}
+
+/* marcações das propostas e da grade (botão "ver marcações") */
+.marca-p { display: none; }
+.marcar .marca-p { display: inline-block; }
+.marcar [data-p] { outline: 2px dashed var(--scw-ciano); outline-offset: 4px; }
+.ver-grade { position: fixed; inset: 0; pointer-events: none; z-index: 4; padding: 0 var(--scw-trilho); display: none; }
+.marcar .ver-grade { display: grid; }
+.ver-grade i { background: color-mix(in srgb, var(--scw-ciano) 14%, transparent); }
+.botao-marcas { position: fixed; right: var(--scw-e-4); bottom: var(--scw-e-4); z-index: 7; }
+@media (max-width: 900px) { .botao-marcas { bottom: 96px; } }

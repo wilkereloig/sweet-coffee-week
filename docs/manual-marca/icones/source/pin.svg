@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="pin: lados tangentes à cabeça, forma clássica" data-aliases="rota mapa">
+  <path d="M12 22L6.314 14.083A7 7 0 1 1 17.686 14.083Z" data-role="silhouette"/>
+  <path d="M12 22L6.314 14.083A7 7 0 1 1 17.686 14.083Z"/>
+  <circle cx="12" cy="10" r="1" data-role="detail"/>
+</svg>

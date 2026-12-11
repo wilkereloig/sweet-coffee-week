@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="pet pet-friendly animais cachorro">
+  <ellipse cx="12" cy="17" rx="5" ry="4.5" data-role="silhouette"/>
+  <ellipse cx="12" cy="17" rx="5" ry="4.5"/>
+  <circle cx="8.5" cy="5" r="1.5" data-role="silhouette"/>
+  <circle cx="8.5" cy="5" r="1.5"/>
+  <circle cx="15.5" cy="5" r="1.5" data-role="silhouette"/>
+  <circle cx="15.5" cy="5" r="1.5"/>
+  <circle cx="3.5" cy="10.5" r="1.5" data-role="silhouette"/>
+  <circle cx="3.5" cy="10.5" r="1.5"/>
+  <circle cx="20.5" cy="10.5" r="1.5" data-role="silhouette"/>
+  <circle cx="20.5" cy="10.5" r="1.5"/>
+</svg>

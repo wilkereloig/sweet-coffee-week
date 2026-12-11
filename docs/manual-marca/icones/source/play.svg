@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="play tocar reproduzir vídeo assistir" data-waive-angle="triângulo do play na proporção convencional; a 45° fica estreito demais e some no cheio">
+  <circle cx="12" cy="12" r="10" data-role="silhouette"/>
+  <circle cx="12" cy="12" r="10"/>
+  <path d="M13.721 9.658L15.861 11.186A1 1 0 0 1 15.861 12.814L11.581 15.871A1 1 0 0 1 10 15.057L10 8.943A1 1 0 0 1 11.581 8.129Z" data-role="detail"/>
+</svg>

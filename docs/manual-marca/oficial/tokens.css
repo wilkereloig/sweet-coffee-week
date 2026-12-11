@@ -1,0 +1,94 @@
+/* ============================================================================
+   Sweet & Coffee Week — tokens oficiais (manual de marca, 11/12/2026)
+   Fonte única de valor: o manual (index.html) e o site importam este arquivo.
+   Decisões: docs/manual-marca/oficial/decisoes-conflitos.md
+   Marcados "PROPOSTA" = ainda não aprovados pelo Wilker.
+   ========================================================================= */
+
+:root {
+  /* --- cor: nove, fechadas ----------------------------------------------- */
+  --scw-creme:    #FEF0DD;  /* fundo base; texto sobre escuro */
+  --scw-bege:     #F8E4C1;  /* alternância de seção; página Contato */
+  --scw-choco:    #3D1308;  /* tinta principal; logo; todo escuro (véu = choco com opacidade) */
+  --scw-marrom:   #6A2C15;  /* texto de apoio; página Apoiar */
+  --scw-amarelo:  #FDBB1A;  /* botão principal; página O festival */
+  --scw-ciano:    #01AFCC;  /* anel de foco; página Participar */
+  --scw-roxo:     #4D257E;  /* página Sweet Awards */
+  --scw-magenta:  #F10767;  /* destaque: traço e detalhe livres; texto só ≥ 24 px */
+  --scw-laranja:  #FF4810;  /* página Edições */
+  --scw-cyan:     var(--scw-ciano); /* nome antigo, só compatibilidade do site */
+
+  /* filete e véu derivam do chocolate, nunca de outro escuro */
+  --scw-filete:   color-mix(in srgb, var(--scw-choco) 14%, transparent);
+  --scw-veu:      color-mix(in srgb, var(--scw-choco) 72%, transparent);
+  --scw-branco:   #FFFFFF; /* só fundo de logo de parceiro (Sicredi sempre em branco); não é cor da marca */
+
+  /* --- cor por página (o traço do menu e o destaque usam esta) ----------- */
+  --scw-pag-festival:    var(--scw-amarelo);
+  --scw-pag-edicoes:     var(--scw-laranja);
+  --scw-pag-awards:      var(--scw-roxo);
+  --scw-pag-participar:  var(--scw-ciano);
+  --scw-pag-apoiar:      var(--scw-marrom);
+  --scw-pag-contato:     var(--scw-bege);
+  --scw-destaque:        var(--scw-magenta); /* a página sobrescreve */
+
+  /* --- tipografia --------------------------------------------------------- */
+  --scw-font-slab:   'Nexa Slab', system-ui, sans-serif;     /* títulos, caixa baixa */
+  --scw-font-ui:     'nexa', 'Nexa Slab', system-ui, sans-serif;      /* botão, menu, rótulo */
+  --scw-font-texto:  'nexa-text', 'Nexa Slab', system-ui, sans-serif; /* corpo */
+
+  /* escala razão 1,25 (corpo 17 → H1 88); celular desce até o piso */
+  --scw-t-corpo:  clamp(16px, 0.25vw + 15.1px, 17px);
+  --scw-t-lead:   clamp(19px, 0.4vw + 17.5px, 21px);
+  --scw-t-bloco:  clamp(21px, 0.6vw + 18.8px, 24px);
+  --scw-t-h3:     clamp(24px, 1.5vw + 18.4px, 32px);
+  --scw-t-h2:     clamp(32px, 2.3vw + 23.4px, 44px);
+  --scw-t-h1:     clamp(56px, 3vw + 45px, 88px);
+  --scw-t-ui:     16px;
+  --scw-t-nota:   15px;
+  --scw-peso-titulo: 900;
+  --scw-lh-titulo: .94;
+  --scw-lh-corpo:  1.55;
+  --scw-medida:    62ch;
+
+  /* --- base --------------------------------------------------------------- */
+  /* PROPOSTA: espaçamento base 8 */
+  --scw-e-1: 4px;  --scw-e-2: 8px;  --scw-e-3: 12px; --scw-e-4: 16px; --scw-e-5: 24px;
+  --scw-e-6: 32px; --scw-e-7: 48px; --scw-e-8: 64px; --scw-e-9: 96px; --scw-e-10: 128px;
+  --scw-sec-y: clamp(64px, 6.25vw + 40px, 112px);
+  /* PROPOSTA: grade 12/4, medianiz 24/16, largura 1280 */
+  --scw-colunas: 12;
+  --scw-medianiz: 24px;
+  --scw-largura: 1280px;
+  --scw-trilho: max(24px, calc((100% - var(--scw-largura)) / 2));
+
+  /* raios (decidido) */
+  --scw-r-campo:  12px;   /* campo, etiqueta */
+  --scw-r-card:   24px;   /* card, foto */
+  --scw-r-secao:  40px;   /* seção */
+  --scw-r-pilula: 999px;  /* botão, chip */
+
+  /* foco (decidido): o mesmo anel em todo elemento */
+  --scw-foco:       3px solid var(--scw-ciano);
+  --scw-foco-folga: 3px;
+
+  /* --- botão -------------------------------------------------------------- */
+  --scw-bt-altura:      54px;
+  --scw-bt-altura-card: 44px;
+  --scw-bt-lado:        32px;
+  --scw-bt-lado-card:   22px;
+  --scw-bt-selo:        40px;
+  --scw-bt-clique:      .965;
+
+  /* --- movimento (decidido: uma curva, três durações) --------------------- */
+  --scw-curva:    cubic-bezier(.2, .8, .2, 1);
+  --scw-d-curta:  180ms;  /* cor, foco, clique */
+  --scw-d-media:  420ms;  /* entrada, traço do menu */
+  --scw-d-longa:  900ms;  /* cena, gesto em loop do ícone */
+  --scw-d-selo:   350ms;  /* exceção nomeada: selo-seta do botão e gesto do ícone no botão */
+  --scw-entrada-y: 16px;  /* PROPOSTA: entrada ao rolar sobe 16 px, sem desfoque */
+}
+
+@media (max-width: 700px) {
+  :root { --scw-colunas: 4; --scw-medianiz: 16px; }
+}

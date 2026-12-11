@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="enviar-arquivo upload subir">
+  <path d="M4 16L20 16A1 1 0 0 1 21 17L21 20A1 1 0 0 1 20 21L4 21A1 1 0 0 1 3 20L3 17A1 1 0 0 1 4 16Z" data-role="silhouette"/>
+  <path d="M4 16L20 16A1 1 0 0 1 21 17L21 20A1 1 0 0 1 20 21L4 21A1 1 0 0 1 3 20L3 17A1 1 0 0 1 4 16Z"/>
+  <path d="M12 12V3"/>
+  <path d="M7 8l5-5 5 5"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="acessível acessibilidade cadeirante cadeira-de-rodas">
+  <circle cx="10" cy="3.5" r="1.5" data-role="silhouette"/>
+  <circle cx="10" cy="3.5" r="1.5"/>
+  <path d="M10 9v3a2 2 0 0 0 2 2h3a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h1"/>
+  <path d="M5.757 10.757A6 6 0 0 0 13 20.196"/>
+</svg>
