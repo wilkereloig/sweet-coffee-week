@@ -57,18 +57,23 @@
     .numeros { grid-template-columns: 1fr 1fr; }
   }
   .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
 </style>
 </head>
-<body>
+<body style="--cor-pagina:#3D1308">
 
 <div class="faixa">Estrutura sem visual · Índice das páginas · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#3D1308;color:#fff">Cor da página: chocolate (--scw-choco #3D1308, docs/manual-marca/oficial/tokens.css)</div>
 
 <header>
   <div class="miolo">
     <span class="logo">[Logo Sweet & Coffee Week]</span>
     <nav aria-label="Principal">
-      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
-      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
     </nav>
     <a class="botao" href="/painel/">Painel SCW</a>
   </div>
@@ -81,21 +86,22 @@
   <div class="miolo">
     <span class="num-secao">Índice das páginas cinza</span>
     <h1>Site em estrutura sem visual.</h1>
-    <p class="apoio">Cada linha: a página, o papel dela e a ação principal do público.</p>
+    <p class="apoio">Cada linha: a página, a cor dela, o papel e a ação principal do público.</p>
     <ol>
-      <li><a class="link" href="../home-cinza.html">Festival</a> (<code>/</code>) — o que é, a última edição, como funciona e as três portas. Ação: conhecer as edições.</li>
-      <li><a class="link" href="impacto.html">O festival em Natal</a> (<code>/impacto</code>, nova) — o que o festival movimenta, com fonte de cada número. Ação: casa vai a Participar.</li>
-      <li><a class="link" href="edicoes.html">Edições</a> (<code>/edicoes</code>) — o acervo por ano, por tema e por marca. Ação: explorar uma edição.</li>
-      <li><a class="link" href="edicao-detalhe.html">Detalhe da edição</a> (<code>/edicoes/2026.1</code>, exemplo Lovers) — história, combos, marcas e prêmios de uma edição. Ação: dar a opinião pelo Contato.</li>
-      <li><a class="link" href="marcas.html">Marcas</a> (<code>/marcas</code>, nova) — diretório com busca e filtros. Ação: abrir a ficha de uma marca.</li>
-      <li><a class="link" href="marca-ficha.html">Ficha da marca</a> (<code>/marcas/mr-cupcake-confeitaria</code>, exemplo) — edições, combos e prêmios de uma casa. Ação: a casa abre o Painel SCW.</li>
-      <li><a class="link" href="sweet-awards.html">Sweet Awards</a> (<code>/sweet-awards</code>) — resultado, como a nota é dada, Hall e histórico. Ação: acompanhar o resultado no Instagram.</li>
-      <li><a class="link" href="participar.html">Participar</a> (<code>/participar</code>) — vender a participação para casas. Ação: registrar interesse.</li>
-      <li><a class="link" href="apoiar.html">Apoiar</a> (<code>/apoiar</code>) — vender o apoio para empresas e mostrar quem apoiou a Cartoon. Ação: enviar proposta.</li>
-      <li><a class="link" href="duvidas.html">Dúvidas</a> (<code>/contato</code>) — central por público e formulário. Ação: achar a resposta ou escrever para a organização.</li>
-      <li><a class="link" href="quero-participar.html">Registro de interesse</a> (<code>/quero-participar/</code>) — formulário das casas, com as duas perguntas novas. Ação: enviar.</li>
-      <li><a class="link" href="nao-encontrada.html">Página não encontrada</a> (404) — devolver a pessoa ao site. Ação: ir para o festival.</li>
+      <li><a class="link" href="../home-cinza.html">Festival</a> (<code>/</code>, chocolate) — o que é, a última edição, como funciona e as três portas. Ação: conhecer as edições.</li>
+      <li><a class="link" href="impacto.html">O festival em Natal</a> (<code>/impacto</code>, chocolate, só no rodapé) — o que o festival movimenta, com fonte de cada número. Ação: casa vai a Participar.</li>
+      <li><a class="link" href="edicoes.html">Edições</a> (<code>/edicoes</code>, laranja) — os dez anos em 17 capítulos, em ordem, com linha do tempo fixa. Ação: ver uma edição.</li>
+      <li><a class="link" href="edicao-detalhe.html">Detalhe da edição</a> (<code>/edicoes/2026.1</code>, exemplo Lovers, laranja) — história, combos, marcas e prêmios de uma edição. Ação: dar a opinião pelo Contato.</li>
+      <li><a class="link" href="curiosidades.html">Curiosidades</a> (<code>/curiosidades</code>, nova, <mark>cor a definir</mark>) — substitui Marcas: busca, as 131 marcas de A a Z, quem mais participou, quem mais subiu ao pódio e fatos do festival. Ação: abrir a ficha de uma marca.</li>
+      <li><a class="link" href="marca-ficha.html">Ficha da marca</a> (<code>/marcas/mr-cupcake-confeitaria</code>, exemplo; cor de Curiosidades) — edições, combos e prêmios de uma casa. Ação: a casa abre o Painel SCW.</li>
+      <li><a class="link" href="sweet-awards.html">Sweet Awards</a> (<code>/sweet-awards</code>, roxo) — os pódios das 12 edições premiadas, como funciona, Super Sweet Lover e Hall. Ação: ver os vencedores da Cartoon.</li>
+      <li><a class="link" href="participar.html">Participar</a> (<code>/participar</code>, ciano) — vender a participação para casas: alcance, público, depoimentos, o que a casa ganha. Ação: Quero participar.</li>
+      <li><a class="link" href="apoiar.html">Apoiar</a> (<code>/apoiar</code>, amarelo) — vender o apoio para empresas e mostrar quem apoiou. Ação: enviar proposta.</li>
+      <li><a class="link" href="duvidas.html">Dúvidas</a> (<code>/contato</code>, magenta) — catálogo revisto, quatro portas e formulário. Ação: achar a resposta ou escrever para a organização.</li>
+      <li><a class="link" href="quero-participar.html">Registro de interesse</a> (<code>/quero-participar/</code>, ciano) — formulário das casas, com as duas perguntas novas. Ação: enviar.</li>
+      <li><a class="link" href="nao-encontrada.html">Página não encontrada</a> (404, chocolate) — devolver a pessoa ao site. Ação: ir para o festival.</li>
     </ol>
+    <p class="nota">Menu: Festival · Edições · Curiosidades · Sweet Awards · Faça parte (Participar, Apoiar) · Dúvidas. "Marcas" saiu do menu e virou Curiosidades (marcas.html apagada em 12/12; /marcas → /curiosidades). Cada página marca a sua cor numa faixa no topo e no filete dos títulos.</p>
   </div>
 </section>
 
@@ -104,11 +110,14 @@
     <span class="num-secao">Pendências</span>
     <h2>Pendências</h2>
     <ul>
-      <li>Guia da Doçura: item no menu e página a especificar (decisão da estratégia, 10/12). Não há página cinza.</li>
-      <li>Número de marcas (<mark>131</mark>): saiu da Home; nas outras páginas fica marcado até o Wilker decidir.</li>
-      <li>Números internos da Cartoon e nomes do Super Sweet Lover: autorizados para o público (Wilker, 12/12).</li>
-      <li>Sweet Awards da Cartoon: vencedores das 8 categorias entraram (VENCEDORES-OFICIAIS.md da edição).</li>
+      <li>Curiosidades: <mark>cor da página a definir pelo Wilker</mark>.</li>
+      <li>Apoiar: a regra §9.6 (docs/regras/09) não exibe apoiadores de edições anteriores; a lista por edição depende de o Wilker mudar a regra. A conferir: SICOOB em 2020.2 (só imprensa) e "Eline" em 2022 (base). Logo exato do Senac (Senac RN ou Faculdade Senac RN). Números da ação do Sicredi só com autorização dele.</li>
+      <li>Sweet Awards: nenhuma foto do doce nem do salgado vencedor no acervo do site (só a foto do combo da casa); pódio da Cartoon ainda fora da base (sweetCoffeeHistory.js); grafia "Augusto Matiass" a conferir.</li>
+      <li>Participar: falta depoimento de casa da Cartoon (os cinco vídeos são de edições anteriores).</li>
+      <li>131 marcas: usado como total público em Curiosidades, Participar e Apoiar; O festival em Natal (impacto.html) ainda traz o número marcado.</li>
+      <li>Guia da Doçura: item no menu e página a especificar (decisão da estratégia, 10/12). Não há página cinza nem pergunta em Dúvidas.</li>
       <li>Rota da Doçura: fora do site até ter especificação.</li>
+    </ul>
     </ul>
   </div>
 </section>
@@ -119,7 +128,7 @@
   <div class="miolo">
     <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
     <div class="cols">
-      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
       <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
       <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
     </div>

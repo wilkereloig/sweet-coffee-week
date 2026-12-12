@@ -7,8 +7,9 @@
 <meta name="robots" content="noindex">
 <!--
   Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
-  Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
-  Fontes: 03-textos.md §7, conteudo/apoiar.js (canais e formatos), lib/supportInterest.js e pages/apoiar/secoes/Proposta.jsx (campos).
+  Só hierarquia, texto real e ações. Sem foto, fonte da marca ou efeito; a cor da página
+  aparece só na faixa do topo e no filete dos títulos h2.
+  Fontes: 03-textos.md §7, sweetCoffeeHistory.js (patrocinadores por edição), acervo §7–17, festivalFacts.js, 22-encerramento-da-edicao.md, 02-voz-e-numeros.md, docs/regras/09 §9.6, src/lib/supportInterest.js.
   <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
 -->
 <style>
@@ -57,18 +58,27 @@
     .numeros { grid-template-columns: 1fr 1fr; }
   }
   .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
 </style>
 </head>
-<body>
+<body style="--cor-pagina:#FDBB1A">
 
 <div class="faixa">Estrutura sem visual · Apoiar (/apoiar) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#FDBB1A;color:#3D1308">Cor da página: amarelo (--scw-amarelo #FDBB1A, docs/manual-marca/oficial/tokens.css)</div>
 
 <header>
   <div class="miolo">
     <span class="logo">[Logo Sweet & Coffee Week]</span>
     <nav aria-label="Principal">
-      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
-      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
     </nav>
     <a class="botao" href="/painel/">Painel SCW</a>
   </div>
@@ -88,65 +98,52 @@
   </div>
 </section>
 
-<!-- 2 · Em números -->
-<section id="numeros">
-  <div class="miolo">
-    <span class="num-secao">2 · O que o festival movimenta</span>
-    <h2>Dez anos de público, nas casas e nas redes.</h2>
-    <h3>Nas casas</h3>
-    <ul class="numeros">
-      <li><strong>17</strong>edições</li>
-      <li><strong><mark>131</mark></strong>marcas</li>
-      <li><strong>+200 mil</strong>combos vendidos</li>
-      <li><strong>+R$ 5 milhões</strong>movimentados nas casas</li>
-    </ul>
-    <p class="nota">Pendente: Wilker decide se o número de marcas fica.</p>
-    <h3 style="margin-top:20px">Nas redes</h3>
-    <ul class="numeros">
-      <li><strong>+42 milhões</strong>de visualizações desde 2024</li>
-      <li><strong>+1,6 milhão</strong>de interações</li>
-      <li><strong>+65 mil</strong>seguidores</li>
-    </ul>
-    <p class="nota">Totais das 17 edições, de 2016 a 2026. Instagram oficial, até 16/11/2026; seguidores, junho de 2026. <a class="link" href="/impacto#numeros">De onde vêm os números</a></p>
-  </div>
-</section>
-
-<!-- 3 · A última edição -->
-<section id="ultima-edicao">
-  <div class="miolo">
-    <span class="num-secao">3 · A última edição</span>
-    <h2>Onze dias, 27 casas, 4.285 pessoas avaliando.</h2>
-    <p class="apoio">Edição Cartoon, de 05 a 15 de novembro de 2026.</p>
-    <ul class="numeros">
-      <li><strong>6.859</strong>avaliações</li>
-      <li><strong>+9 mil</strong>leituras de QR Code nas casas</li>
-      <li><strong>+13 mil</strong>visitantes no site</li>
-      <li><strong>9,8 milhões</strong>de visualizações no Instagram</li>
-      <li><strong>99</strong>publicações e 428 stories</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 4 · Quem apoiou a última edição -->
+<!-- 2 · Quem apoiou a última edição -->
 <section id="quem-apoiou">
   <div class="miolo">
-    <span class="num-secao">4 · Quem apoiou a última edição</span>
-    <h2>Quem esteve com o festival.</h2>
-    <p class="apoio">Edição Cartoon · novembro de 2026</p>
+    <span class="num-secao">2 · Quem apoiou a última edição</span>
+    <h2>Quem esteve com o festival na Cartoon.</h2>
+    <p class="apoio">Edição Cartoon · 05 a 15 de novembro de 2026</p>
     <ul class="creditos">
-      <li><small>Patrocinador</small>[Logo Sicredi, em fundo branco]</li>
-      <li><small>Apoio</small>[Logo Senac] [Logo Espaço Reduzido]</li>
+      <li><small>Patrocinador</small>[Logo Sicredi, sobre fundo branco]</li>
+      <li><small>Apoio</small>[Logo Senac RN] [Logo Espaço Reduzido]</li>
       <li><small>Realização</small>[Logo F2 Experience]</li>
     </ul>
     <p><a class="link" href="#formulario">A sua marca pode estar aqui na próxima edição.</a></p>
-    <p class="nota">Números da ação do patrocinador só entram com autorização dele.</p>
+    <p class="nota">Fonte: sweetCoffeeHistory.js (2026.2: Sicredi, Senac, Espaço Reduzido); acervo §17 (campanha #TerComQuemContar; a imprensa cita "apoio institucional: Sistema Fecomércio RN, por meio do Senac RN", Agora RN, 04/11/2026). <mark>conferir a assinatura exata do logo: Senac RN ou Faculdade Senac RN</mark>. <mark>Números da ação do Sicredi</mark> só entram com autorização dele.</p>
   </div>
 </section>
 
-<!-- 5 · Onde a marca aparece -->
+<!-- 3 · Números que interessam a uma marca -->
+<section id="numeros">
+  <div class="miolo">
+    <span class="num-secao">3 · Números que interessam a uma marca</span>
+    <h2>Dez anos de público, nas casas e nas redes.</h2>
+    <h3>Na edição Cartoon</h3>
+    <ul class="numeros">
+      <li><strong>4.285</strong>pessoas avaliaram, em 6.859 avaliações</li>
+      <li><strong>9,82 milhões</strong>de visualizações no Instagram</li>
+      <li><strong>244.827</strong>interações no Instagram</li>
+      <li><strong>13.693</strong>visitantes no site, 94% pelo celular</li>
+      <li><strong>+9 mil</strong>leituras de QR Code nas casas</li>
+      <li><strong>2.824</strong>mapas na Caça aos Carimbos</li>
+    </ul>
+    <h3 style="margin-top:20px">Em dez anos</h3>
+    <ul class="numeros">
+      <li><strong>17</strong>edições</li>
+      <li><strong>131</strong>marcas</li>
+      <li><strong>+200 mil</strong>combos</li>
+      <li><strong>+R$ 5 milhões</strong>movimentados nas casas</li>
+      <li><strong>+42 milhões</strong>de visualizações no Instagram desde 2024</li>
+    </ul>
+    <p class="nota">Cartoon: 22-encerramento-da-edicao.md e acervo §17. Dez anos: festivalFacts.js (piso validado pela F2 Experience, as 17 edições, de 2016 a 2026); visualizações desde 2024: 02-voz-e-numeros.md (posts + stories, out/2024 a 16/11/2026). <a class="link" href="/impacto">De onde vêm os números</a></p>
+  </div>
+</section>
+
+<!-- 4 · Onde a marca aparece -->
 <section id="onde-aparece">
   <div class="miolo">
-    <span class="num-secao">5 · Onde a marca aparece</span>
+    <span class="num-secao">4 · Onde a marca aparece</span>
     <h2>Do feed ao balcão das casas.</h2>
     <div class="portas">
       <div><h3>No digital</h3><p>Posts e stories · reels · site oficial · página de participantes</p></div>
@@ -154,25 +151,50 @@
       <div><h3>Relacionamento</h3><p>Press kit · vouchers e brindes · ações com Sweet Lovers</p></div>
       <div><h3>Sweet Awards</h3><p>Premiação · cards de resultado · conteúdo dos vencedores</p></div>
     </div>
-    <div class="bloco">
-      <h3>Formatos que já aconteceram</h3>
-      <ul>
-        <li><strong>Benefício cruzado.</strong> O cupom fiscal do combo dava 50% de desconto num cinema parceiro.</li>
-        <li><strong>Sorteio para o público.</strong> Curtir a publicação de um participante valia a chance de ganhar uma máquina de café.</li>
-        <li><strong>Prêmio de avaliação.</strong> Quem avaliava os combos concorria a uma mesa de jantar.</li>
-        <li><strong>Ativação temática.</strong> Uma distribuidora de ingredientes assinou “os ingredientes mais mágicos” da edição.</li>
-        <li><strong>Título oficial da edição.</strong> Um parceiro foi apresentado como o “Cinema Oficial” da edição.</li>
-        <li><strong>Parceria de origem.</strong> Na edição Terras Potiguares, o apoio veio de uma instituição de fomento ao pequeno negócio e de fornecedores locais.</li>
-      </ul>
-      <p class="nota">Exemplos reais de edições anteriores, sem nomear as marcas parceiras.</p>
-    </div>
+    <p class="nota">Canais atuais da página (03-textos.md §7.5).</p>
   </div>
 </section>
 
-<!-- 6 · Formulário -->
+<!-- 5 · Formatos de apoio -->
+<section id="formatos">
+  <div class="miolo">
+    <span class="num-secao">5 · Formatos de apoio</span>
+    <h2>Formatos que já aconteceram.</h2>
+    <ul>
+      <li><strong>Benefício cruzado.</strong> O cupom fiscal do combo dava desconto num cinema parceiro.</li>
+      <li><strong>Sorteio para o público.</strong> Curtir a publicação de um participante valia a chance de ganhar uma máquina de café.</li>
+      <li><strong>Prêmio de avaliação.</strong> Quem avaliava os combos concorria a uma mesa de jantar.</li>
+      <li><strong>Ativação temática.</strong> Uma distribuidora de ingredientes assinou “os ingredientes mais mágicos” da edição.</li>
+      <li><strong>Título oficial da edição.</strong> Um parceiro foi apresentado como o “Cinema Oficial” da edição.</li>
+      <li><strong>Parceria de origem.</strong> Uma instituição de fomento ao pequeno negócio e fornecedores locais apoiaram uma edição temática regional.</li>
+    </ul>
+    <p class="apoio">Tipos de apoio que a organização conversa: apoio institucional · patrocínio · ativação de marca · brinde ou produto · mídia ou parceria.</p>
+    <p class="nota">Exemplos reais (docs/regras/09-dado-do-festival.md §9.6). Tipos: campo "Tipo de apoio" do formulário (src/lib/supportInterest.js).</p>
+  </div>
+</section>
+
+<!-- 6 · Quem já apoiou em dez anos (por edição) -->
+<section id="historico">
+  <div class="miolo">
+    <span class="num-secao">6 · Quem já apoiou em dez anos (por edição)</span>
+    <h2>Quem já esteve com o festival.</h2>
+    <ul>
+      <li><strong>2019.2 · Contos de Fadas</strong> · Patrocinadores: Eloi Chaves, Romance Brazil · Apoio: Adega Perlage, Cia Era uma Vez · Cerimônia: Espaço Festejar <span class="nota">(sweetCoffeeHistory.js)</span></li>
+      <li><strong>2020.2 · Heróis &amp; Vilões</strong> · SICOOB ("Sweet Card SICOOB") <mark>conferir: só na imprensa, fora da base</mark> <span class="nota">(acervo §9 (Conversa Gastronômica, 10/11/2020))</span></li>
+      <li><strong>2021.2 · Terras Potiguares</strong> · Parceria: Sebrae/RN · Fornecedores: Cecafés RN, Primar Orgânica, Ybiira, Fazenda Caju <span class="nota">(sweetCoffeeHistory.js)</span></li>
+      <li><strong>2022 · Movies</strong> · Supermercado Nordestão (patrocinador e parceiro) · Moviecom Cinemas (parceiro) <span class="nota">(sweetCoffeeHistory.js; acervo §12)</span></li>
+      <li><strong>2024 · Books</strong> · Book Club Natal (parceiro temático) <span class="nota">(sweetCoffeeHistory.js)</span></li>
+      <li><strong>2025 · Celebration</strong> · Espaço Reduzido (parceiro) <span class="nota">(acervo §15 (Instagram, 06/11/2025); sweetCoffeeHistory.js (apoio fixo, "confirmado em 2025"))</span></li>
+      <li><strong>2026.2 · Cartoon</strong> · Patrocinador: Sicredi · Apoio: Senac, Espaço Reduzido <span class="nota">(sweetCoffeeHistory.js)</span></li>
+    </ul>
+    <p class="nota">Edições sem apoiador registrado na base nem no acervo: 2016 a 2019.1, 2020.1, 2021.1, 2023 e 2026.1 (Lovers: "nenhum registrado", acervo §16). <mark>Decisão do Wilker:</mark> a regra §9.6 (docs/regras/09-dado-do-festival.md) diz que patrocinadores de edições anteriores não são exibidos, só os da Cartoon; esta seção só vai ao site se a regra mudar. Logos: falta levantar os arquivos de cada apoiador antigo.</p>
+  </div>
+</section>
+
+<!-- 7 · Formulário (campos de hoje, src/lib/supportInterest.js) -->
 <section id="formulario">
   <div class="miolo">
-    <span class="num-secao">6 · Formulário (campos de hoje, src/lib/supportInterest.js)</span>
+    <span class="num-secao">7 · Formulário (campos de hoje, src/lib/supportInterest.js)</span>
     <h2>Conte como a sua marca quer apoiar.</h2>
     <p class="apoio">A organização responde com os formatos possíveis. Não há tabela de cotas no site.</p>
     <ol>
@@ -195,7 +217,7 @@
   <div class="miolo">
     <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
     <div class="cols">
-      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
       <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
       <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
     </div>

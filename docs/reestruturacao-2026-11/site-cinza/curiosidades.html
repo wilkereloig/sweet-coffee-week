@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curiosidades · estrutura sem visual · Sweet & Coffee Week</title>
+<meta name="robots" content="noindex">
+<!--
+  Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
+  Só hierarquia, texto real e ações. Sem foto, fonte da marca ou efeito; a cor da página
+  aparece só na faixa do topo e no filete dos títulos h2.
+  Fontes: sweetCoffeeHistory.js e festivalFacts.js (normalizeParticipantName), awardsData.js (AWARDS_DADOS) + VENCEDORES-OFICIAIS.md da Cartoon, participantAssets.js (slugs), acervo §2. Substitui marcas.html (apagada em 12/12/2026).
+  <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
+-->
+<style>
+  :root { --tinta: #222; --apoio: #666; --linha: #ccc; --caixa: #eee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: #fff; }
+  a { color: inherit; }
+  .faixa { padding: 8px 20px; background: var(--caixa); font-size: 13px; color: var(--apoio); }
+  header, footer, section { padding: 40px 20px; border-bottom: 1px solid var(--linha); }
+  .miolo { max-width: 1120px; margin: 0 auto; }
+  header { padding: 16px 20px; display: block; }
+  header .miolo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
+  .logo { font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+  h2 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 62ch; }
+  .apoio { color: var(--apoio); }
+  .nota { font-size: 13px; color: var(--apoio); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .botao { display: inline-block; padding: 12px 20px; border: 2px solid var(--tinta); border-radius: 999px; text-decoration: none; font-weight: 700; }
+  .botao.principal { background: var(--tinta); color: #fff; }
+  .link { font-weight: 700; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .foto { background: var(--caixa); border: 1px dashed #999; color: var(--apoio); font-size: 13px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; }
+  .numeros { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 20px 0 12px; padding: 0; list-style: none; }
+  .numeros strong { display: block; font-size: 28px; line-height: 1.1; }
+  .temas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 0; padding: 0; list-style: none; }
+  .temas a { display: block; text-decoration: none; }
+  .temas .foto { aspect-ratio: 1; margin-bottom: 6px; }
+  .temas small { color: var(--apoio); display: block; }
+  .bloco { border-top: 1px solid var(--linha); padding-top: 20px; margin-top: 24px; }
+  .marcador { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border: 1px solid var(--apoio); border-radius: 999px; color: var(--apoio); margin-bottom: 8px; }
+  blockquote { margin: 0; font-size: 20px; max-width: 50ch; }
+  .portas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+  .creditos { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 16px 0; padding: 0; list-style: none; }
+  .creditos small { display: block; color: var(--apoio); }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  /* Celular: os 17 temas viram uma fileira que corre para o lado (senão são 3 telas de grade). */
+  @media (max-width: 600px) {
+    .temas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .temas li { flex: 0 0 42%; scroll-snap-align: start; }
+    .numeros { grid-template-columns: 1fr 1fr; }
+  }
+  .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+  .ranking { padding-left: 0; list-style: none; }
+  .ranking .pos { display: inline-block; min-width: 2.5em; font-weight: 700; }
+  .az { list-style: none; padding: 0; columns: 3 220px; }
+  .az small, .fatos .nota { color: var(--apoio); }
+  .fatos li { margin-bottom: 8px; }
+</style>
+</head>
+<body style="--cor-pagina:#999">
+
+<div class="faixa">Estrutura sem visual · Curiosidades (/curiosidades) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#ddd;color:#222">Cor da página: <mark>cor a definir pelo Wilker</mark></div>
+
+<header>
+  <div class="miolo">
+    <span class="logo">[Logo Sweet & Coffee Week]</span>
+    <nav aria-label="Principal">
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
+    </nav>
+    <a class="botao" href="/painel/">Painel SCW</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 · Abertura -->
+<section id="abertura">
+  <div class="miolo">
+    <span class="num-secao">1 · Abertura</span>
+    <h1>Curiosidades do festival.</h1>
+    <form role="search" class="acoes" onsubmit="return false">
+      <label for="busca-marca">Procure uma marca</label>
+      <input id="busca-marca" type="search">
+    </form>
+    <div class="acoes"><a class="link" href="#todas-as-marcas">Ver todas as marcas</a></div>
+    <p class="nota">Busca sem resultado: "Nenhuma marca com “{termo}”. Tente parte do nome." O resultado leva à ficha da marca (/marcas/&lt;slug&gt;).</p>
+  </div>
+</section>
+
+<!-- 2 · Quem mais participou -->
+<section id="mais-participaram">
+  <div class="miolo">
+    <span class="num-secao">2 · Quem mais participou</span>
+    <h2>As marcas que mais voltaram.</h2>
+    <ol class="ranking">
+      <li><span class="pos">1º</span> <a href="/marcas/caroli-douces">Caroli Douces</a> · 15 edições</li>
+      <li><span class="pos">2º</span> <a href="/marcas/bocaditos">Bocaditos</a> · 12 edições</li>
+      <li><span class="pos">2º</span> <a href="/marcas/cecilia-mindelo">Cecília Mindêlo</a> · 12 edições</li>
+      <li><span class="pos">2º</span> <a href="/marcas/suisse-brownie">Suisse Brownie</a> · 12 edições</li>
+      <li><span class="pos">5º</span> <a href="/marcas/very-sugar">Very Sugar</a> · 11 edições</li>
+      <li><span class="pos">6º</span> <a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a> · 10 edições</li>
+      <li><span class="pos">6º</span> <a href="/marcas/mr-cupcake-confeitaria">Mr. Cupcake Confeitaria</a> · 10 edições</li>
+      <li><span class="pos">6º</span> <a href="/marcas/parma-doces">Parma Doces</a> · 10 edições</li>
+      <li><span class="pos">6º</span> <a href="/marcas/rafaela-fontes-chocolateria">Rafaela Fontes Chocolateria</a> · 10 edições</li>
+      <li><span class="pos">10º</span> <a href="/marcas/realize-gourmet">Realize Gourmet</a> · 9 edições</li>
+    </ol>
+    <p class="nota">Edições de que cada marca participou, entre as 17. Uma marca conta uma vez por edição (rede com várias unidades = 1), com os nomes normalizados por normalizeParticipantName (sweetHistoryStats.js), a mesma regra das 131 marcas e 437 participações de festivalFacts.js. Empate fica na mesma posição.</p>
+  </div>
+</section>
+
+<!-- 3 · Quem mais subiu ao pódio -->
+<section id="mais-premiadas">
+  <div class="miolo">
+    <span class="num-secao">3 · Quem mais subiu ao pódio</span>
+    <h2>As marcas mais premiadas.</h2>
+    <ol class="ranking">
+      <li><span class="pos">1º</span> <a href="/marcas/marlon-vinicius">Marlon Vinicius</a> · 32 prêmios, 14 de 1º lugar</li>
+      <li><span class="pos">2º</span> <a href="/marcas/mr-cupcake-confeitaria">Mr. Cupcake Confeitaria</a> · 32 prêmios, 10 de 1º lugar</li>
+      <li><span class="pos">3º</span> <a href="/marcas/bocaditos">Bocaditos</a> · 26 prêmios, 12 de 1º lugar</li>
+      <li><span class="pos">4º</span> <a href="/marcas/o-maestro-cafe">O Maestro Café</a> · 25 prêmios, 9 de 1º lugar</li>
+      <li><span class="pos">5º</span> <a href="/marcas/delicato-bolos">Delicato Bolos</a> · 15 prêmios, 5 de 1º lugar</li>
+      <li><span class="pos">6º</span> <a href="/marcas/atelier-mine-confeitaria">Atelier Mine Confeitaria</a> · 14 prêmios, 0 de 1º lugar</li>
+      <li><span class="pos">7º</span> <a href="/marcas/canutos">Canuto's</a> · 12 prêmios, 4 de 1º lugar</li>
+      <li><span class="pos">8º</span> <a href="/marcas/duarts-confeitaria">Duart's Confeitaria</a> · 12 prêmios, 3 de 1º lugar</li>
+      <li><span class="pos">9º</span> <a href="/marcas/just-food-coffee">Just Food&amp;Coffee</a> · 11 prêmios, 3 de 1º lugar</li>
+      <li><span class="pos">10º</span> <a href="/marcas/bolomania">Bolomania</a> · 10 prêmios, 3 de 1º lugar</li>
+      <li><span class="pos">10º</span> <a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a> · 10 prêmios, 3 de 1º lugar</li>
+    </ol>
+    <p class="nota">Prêmios = colocações de 1º, 2º e 3º no Sweet Awards, somando Júri Técnico e Sweet Lovers; num empate, cada marca leva a sua; Menção Honrosa não conta. Ordem: total de prêmios, depois número de 1º lugares (regra de consulta.js); empate nos dois fica na mesma posição. 12 edições premiadas (2019.1 a 2026.2), 300 colocações, 47 marcas no pódio. Fonte: AWARDS_DADOS (awardsData.js) + pódio da Cartoon em 16_SWEET_AWARDS_TROFEUS/VENCEDORES-OFICIAIS.md (ainda fora da base).</p>
+    <div class="acoes"><a class="link" href="/sweet-awards#resultados">Ver todos os pódios no Sweet Awards</a></div>
+  </div>
+</section>
+
+<!-- 4 · Em todas as edições -->
+<section id="todas-as-edicoes">
+  <div class="miolo">
+    <span class="num-secao">4 · Em todas as edições</span>
+    <h2>Alguém esteve em todas?</h2>
+    <p>Nenhuma marca esteve nas 17 edições. A que mais participou, <a href="/marcas/caroli-douces">Caroli Douces</a>, esteve em 15.</p>
+    <p class="nota">Contado em sweetCoffeeHistory.js com normalizeParticipantName.</p>
+  </div>
+</section>
+
+<!-- 5 · Outros fatos -->
+<section id="fatos">
+  <div class="miolo">
+    <span class="num-secao">5 · Outros fatos</span>
+    <h2>Dez anos em fatos.</h2>
+    <ul class="fatos">
+      <li><strong>131 marcas</strong> já participaram, em 437 participações. <span class="nota">festivalFacts.js (derivado de sweetCoffeeHistory.js).</span></li>
+      <li><strong>86 das 131 marcas</strong> participaram de mais de uma edição (66%). <span class="nota">festivalFacts.js, returnRate.</span></li>
+      <li><strong>7 marcas novas</strong> por edição, em média, desde 2016. <span class="nota">festivalFacts.js, newPerEdition.</span></li>
+      <li><strong>16 temas diferentes</strong> em 17 edições: a primeira, em 2016, não teve tema. <span class="nota">sweetCoffeeHistory.js.</span></li>
+      <li>O primeiro Melhor Combo do Sweet Awards, em 2019, foi da <strong><a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a></strong>. <span class="nota">awardsData.js, edição 2019.1.</span></li>
+      <li><strong>12 edições premiadas</strong>, 300 colocações e 47 marcas no pódio desde 2019. <span class="nota">awardsData.js + VENCEDORES-OFICIAIS.md da Cartoon.</span></li>
+      <li>A Menção Honrosa apareceu uma vez, em 2021.1 (Séries), em Encantamento em Loja, para quatro casas. <span class="nota">sweetCoffeeHistory.js (mencaoHonrosa).</span></li>
+      <li>O Sweet Gift estreou em 2017, na Páscoa, com o Petit Bolo da Vovó. <span class="nota">acervo §2 (R09 §9.7; Instagram, 03/04/2017).</span></li>
+      <li>Na Lovers (2026.1), cada casa escolheu um tema já realizado e criou um combo novo para ele. <span class="nota">sweetCoffeeHistory.js, conceito 2026.1.</span></li>
+      <li>Na Cartoon (2026.2), 8 das 27 casas participaram pela primeira vez. <span class="nota">sweetCoffeeHistory.js (contagem de estreias); acervo §17.</span></li>
+    </ul>
+    <p class="nota">Nenhum fato compara uma edição com outra.</p>
+  </div>
+</section>
+
+<!-- 6 · Todas as marcas (131, de A a Z) -->
+<section id="todas-as-marcas">
+  <div class="miolo">
+    <span class="num-secao">6 · Todas as marcas (131, de A a Z)</span>
+    <h2>Todas as marcas que já participaram.</h2>
+    <nav class="acoes" aria-label="Letras"><a href="#letra-A">A</a> <a href="#letra-B">B</a> <a href="#letra-C">C</a> <a href="#letra-D">D</a> <a href="#letra-E">E</a> <a href="#letra-F">F</a> <a href="#letra-J">J</a> <a href="#letra-K">K</a> <a href="#letra-L">L</a> <a href="#letra-M">M</a> <a href="#letra-N">N</a> <a href="#letra-O">O</a> <a href="#letra-P">P</a> <a href="#letra-R">R</a> <a href="#letra-S">S</a> <a href="#letra-T">T</a> <a href="#letra-V">V</a> <a href="#letra-W">W</a> <a href="#letra-X">X</a></nav>
+    <div class="bloco" id="letra-A">
+      <h3>A</h3>
+      <ul class="az"><li><a href="/marcas/a-doceria">A Doceria</a> <small>2 edições</small></li><li><a href="/marcas/adocee-doceria">Adocee Doceria</a> <small>6 edições</small></li><li><a href="/marcas/aroma-cafe">Aroma Café</a> <small>3 edições</small></li><li><a href="/marcas/atelier-mine-confeitaria">Atelier Mine Confeitaria</a> <small>5 edições</small></li><li><a href="/marcas/aumer-restaurante">Aumer Restaurante</a> <small>3 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-B">
+      <h3>B</h3>
+      <ul class="az"><li><a href="/marcas/balzac-cafe">Balzac Café</a> <small>2 edições</small></li><li><a href="/marcas/baroes-do-cafe">Barões do Café</a> <small>5 edições</small></li><li><a href="/marcas/bells-cafe">Bell's Café</a> <small>5 edições</small></li><li><a href="/marcas/bella-douces">Bella Douces</a> <small>5 edições</small></li><li><a href="/marcas/bem-eu-confeitaria">Bem Eu Confeitaria</a> <small>3 edições</small></li><li><a href="/marcas/bendita-confeitaria">Bendita Confeitaria</a> <small>2 edições</small></li><li><a href="/marcas/berlin-cafeteria">Berlin Cafeteria</a> <small>4 edições</small></li><li><a href="/marcas/bistro-nl">Bistrô NL</a> <small>1 edição</small></li><li><a href="/marcas/boca-dagua">Boca D'Água</a> <small>6 edições</small></li><li><a href="/marcas/bocaditos">Bocaditos</a> <small>12 edições</small></li><li><a href="/marcas/boldfood-confeitaria-inclusiva">Boldfood Confeitaria Inclusiva</a> <small>1 edição</small></li><li><a href="/marcas/bolo-da-vovo">Bolo da Vovó</a> <small>5 edições</small></li><li><a href="/marcas/bolomania">Bolomania</a> <small>4 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-C">
+      <h3>C</h3>
+      <ul class="az"><li><a href="/marcas/cacau-show">Cacau Show</a> <small>4 edições</small></li><li><a href="/marcas/cafe-brigadeiro">Café Brigadeiro</a> <small>6 edições</small></li><li><a href="/marcas/cafe-com-bike">Café com Bike</a> <small>1 edição</small></li><li><a href="/marcas/cafe-da-ordem">Café da Ordem</a> <small>1 edição</small></li><li><a href="/marcas/cafe-leviz">Café Leviz</a> <small>2 edições</small></li><li><a href="/marcas/caffe-basilicos">Caffè Basilico's</a> <small>2 edições</small></li><li><a href="/marcas/caffeina">Caffeina</a> <small>2 edições</small></li><li><a href="/marcas/camila-melo">Camila Melo</a> <small>1 edição</small></li><li><a href="/marcas/canutos">Canuto's</a> <small>6 edições</small></li><li><a href="/marcas/caracol">Caracol</a> <small>1 edição</small></li><li><a href="/marcas/caramel-healthy-food">Caramel Healthy Food</a> <small>3 edições</small></li><li><a href="/marcas/carcara">Carcará</a> <small>3 edições</small></li><li><a href="/marcas/carol-dantas">Carol Dantas</a> <small>2 edições</small></li><li><a href="/marcas/caroli-douces">Caroli Douces</a> <small>15 edições</small></li><li><a href="/marcas/casa-1190">Casa 1190 - Restaurant e Coffee</a> <small>2 edições</small></li><li><a href="/marcas/casa-alice-doceria">Casa Alice Doceria</a> <small>1 edição</small></li><li><a href="/marcas/casa-bauducco">Casa Bauducco</a> <small>2 edições</small></li><li><a href="/marcas/casa-de-taipa-tapiocaria">Casa de Taipa Tapiocaria</a> <small>4 edições</small></li><li><a href="/marcas/casa-dos-salgados-gourmet">Casa dos Salgados Gourmet</a> <small>3 edições</small></li><li><a href="/marcas/casa-moscou">Casa Moscou</a> <small>1 edição</small></li><li><a href="/marcas/casa-nacre">Casa Nacre</a> <small>5 edições</small></li><li><a href="/marcas/cassia-ribeiro">Cássia Ribeiro</a> <small>3 edições</small></li><li><a href="/marcas/cecilia-mindelo">Cecília Mindêlo</a> <small>12 edições</small></li><li><a href="/marcas/chapelatto-coffee-shop">Chapelatto Coffee Shop</a> <small>6 edições</small></li><li><a href="/marcas/chefit">Chefit</a> <small>2 edições</small></li><li><a href="/marcas/chocolateria-sandra-maia">Chocolateria Sandra Maia</a> <small>7 edições</small></li><li><a href="/marcas/chocolatudos-por-lais">Chocolatudos por Laís</a> <small>3 edições</small></li><li><a href="/marcas/cookitos">Cookitos</a> <small>1 edição</small></li><li><a href="/marcas/cookorote">Cookorote</a> <small>3 edições</small></li><li><a href="/marcas/croasonho">Croasonho</a> <small>1 edição</small></li><li><a href="/marcas/crooks-cookie-shop">Crooks Cookie Shop</a> <small>6 edições</small></li><li><a href="/marcas/cuore-di-panna">Cuore di Panna</a> <small>3 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-D">
+      <h3>D</h3>
+      <ul class="az"><li><a href="/marcas/da-terra">Da Terra</a> <small>1 edição</small></li><li><a href="/marcas/daguia-tortas-finas">Daguia Tortas Finas</a> <small>3 edições</small></li><li><a href="/marcas/daniel-bezerra">Daniel Bezerra</a> <small>2 edições</small></li><li><a href="/marcas/das-melo">Das Melo</a> <small>6 edições</small></li><li><a href="/marcas/dedo-de-moca">Dedo de Moça</a> <small>3 edições</small></li><li><a href="/marcas/dekacau">Dekacau</a> <small>1 edição</small></li><li><a href="/marcas/delicato-bolos">Delicato Bolos</a> <small>6 edições</small></li><li><a href="/marcas/delizeu">Delizeu</a> <small>2 edições</small></li><li><a href="/marcas/diva-cafe">Diva Café</a> <small>1 edição</small></li><li><a href="/marcas/diva-do-cafe">Diva do Café</a> <small>1 edição</small></li><li><a href="/marcas/doce-arthe-confeitaria">Doce Arthe Confeitaria</a> <small>1 edição</small></li><li><a href="/marcas/doce-lele">Doce Lelê</a> <small>3 edições</small></li><li><a href="/marcas/doce-suspiro">Doce Suspiro</a> <small>1 edição</small></li><li><a href="/marcas/dolce-gelato">Dolce Gelato</a> <small>1 edição</small></li><li><a href="/marcas/douce-bien">Douce Bien</a> <small>1 edição</small></li><li><a href="/marcas/douce-di-maria">Douce di Maria</a> <small>3 edições</small></li><li><a href="/marcas/duarts-confeitaria">Duart's Confeitaria</a> <small>5 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-E">
+      <h3>E</h3>
+      <ul class="az"><li><a href="/marcas/edileuza-doces-finos">Edileuza Doces Finos</a> <small>3 edições</small></li><li><a href="/marcas/engenho-doce">Engenho Doce</a> <small>2 edições</small></li><li><a href="/marcas/estacao-acai">Estação Açaí</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-F">
+      <h3>F</h3>
+      <ul class="az"><li><a href="/marcas/fabiana-melo">Fabiana Melo</a> <small>3 edições</small></li><li><a href="/marcas/fitneza-coffee">FitNeza Coffee</a> <small>4 edições</small></li><li><a href="/marcas/flor-e-flor">Flor e Flor</a> <small>2 edições</small></li><li><a href="/marcas/flora-cafeteria">Flora Cafeteria</a> <small>2 edições</small></li><li><a href="/marcas/frans-cafe">Fran's Café</a> <small>5 edições</small></li><li><a href="/marcas/fritz">Fritz</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-J">
+      <h3>J</h3>
+      <ul class="az"><li><a href="/marcas/janas-cakes">Jana's Cakes</a> <small>6 edições</small></li><li><a href="/marcas/jefferson-albano">Jefferson Albano</a> <small>2 edições</small></li><li><a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a> <small>10 edições</small></li><li><a href="/marcas/just-food-coffee">Just Food&amp;Coffee</a> <small>5 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-K">
+      <h3>K</h3>
+      <ul class="az"><li><a href="/marcas/kale-do-bem">Kale do Bem</a> <small>1 edição</small></li><li><a href="/marcas/kfe-da-vila">Kfé da Vila</a> <small>1 edição</small></li><li><a href="/marcas/kopenhagen">Kopenhagen</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-L">
+      <h3>L</h3>
+      <ul class="az"><li><a href="/marcas/lasweets-por-larissa-pio">LaSweets por Larissa Pio</a> <small>6 edições</small></li><li><a href="/marcas/le-paradis">Le Paradis</a> <small>1 edição</small></li><li><a href="/marcas/liliane-moura-confiserie">Liliane Moura Confiserie</a> <small>1 edição</small></li><li><a href="/marcas/lu-doces">Lu Doces</a> <small>2 edições</small></li><li><a href="/marcas/lulu-cafe">Lulu Café</a> <small>2 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-M">
+      <h3>M</h3>
+      <ul class="az"><li><a href="/marcas/maison-julie-douceur">Maison Julie Douceur</a> <small>1 edição</small></li><li><a href="/marcas/mangai">Mangai</a> <small>8 edições</small></li><li><a href="/marcas/margarita-cafe-atelie-de-doces">Margarita Café &amp; Ateliê de Doces</a> <small>1 edição</small></li><li><a href="/marcas/marianas-confeitaria">Mariana's Confeitaria</a> <small>1 edição</small></li><li><a href="/marcas/marlon-vinicius">Marlon Vinicius</a> <small>7 edições</small></li><li><a href="/marcas/mint-coffee">Mint Coffee</a> <small>1 edição</small></li><li><a href="/marcas/momento-gourmet">Momento Gourmet</a> <small>3 edições</small></li><li><a href="/marcas/mr-cupcake-confeitaria">Mr. Cupcake Confeitaria</a> <small>10 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-N">
+      <h3>N</h3>
+      <ul class="az"><li><a href="/marcas/nick-buffet">Nick Buffet</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-O">
+      <h3>O</h3>
+      <ul class="az"><li><a href="/marcas/o-maestro-cafe">O Maestro Café</a> <small>5 edições</small></li><li><a href="/marcas/oli-gastro">Olí Gastrô</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-P">
+      <h3>P</h3>
+      <ul class="az"><li><a href="/marcas/padoca-do-bosque">Padoca do Bosque</a> <small>3 edições</small></li><li><a href="/marcas/paneer-patisserie">Paneer Pâtisserie</a> <small>7 edições</small></li><li><a href="/marcas/papo-de-anjo">Papo de Anjo</a> <small>1 edição</small></li><li><a href="/marcas/parma-doces">Parma Doces</a> <small>10 edições</small></li><li><a href="/marcas/petit-poti">Petit Poti</a> <small>2 edições</small></li><li><a href="/marcas/petra-holanda">Petra Holanda</a> <small>2 edições</small></li><li><a href="/marcas/pinga-fogo-doceria">Pinga Fogo Doceria</a> <small>2 edições</small></li><li><a href="/marcas/pudinharia">Pudinharia</a> <small>1 edição</small></li><li><a href="/marcas/puro-cafe">Puro Café</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-R">
+      <h3>R</h3>
+      <ul class="az"><li><a href="/marcas/radio-cafe">Rádio Café</a> <small>3 edições</small></li><li><a href="/marcas/rafaela-fontes-chocolateria">Rafaela Fontes Chocolateria</a> <small>10 edições</small></li><li><a href="/marcas/realize-gourmet">Realize Gourmet</a> <small>9 edições</small></li><li><a href="/marcas/recanto-da-prosa">Recanto da Prosa</a> <small>2 edições</small></li><li><a href="/marcas/rollab-confeitaria">Rollab Confeitaria</a> <small>2 edições</small></li><li><a href="/marcas/rosa-lemos-chocolate-cafe">Rosa Lemos Chocolate &amp; Café</a> <small>1 edição</small></li><li><a href="/marcas/royal-trudel">Royal Trudel</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-S">
+      <h3>S</h3>
+      <ul class="az"><li><a href="/marcas/sabor-de-pao">Sabor de Pão</a> <small>1 edição</small></li><li><a href="/marcas/sodie-doces">Sodiê Doces</a> <small>3 edições</small></li><li><a href="/marcas/sol-e-cafe">Sol e Café</a> <small>1 edição</small></li><li><a href="/marcas/sonho-de-brownie">Sonho de Brownie</a> <small>2 edições</small></li><li><a href="/marcas/stephany-santos">Stephany Santos</a> <small>1 edição</small></li><li><a href="/marcas/suisse-brownie">Suisse Brownie</a> <small>12 edições</small></li><li><a href="/marcas/supermercado-nordestao">Supermercado Nordestão</a> <small>1 edição</small></li><li><a href="/marcas/sweet-duo-confeitaria">Sweet Duo Confeitaria</a> <small>6 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-T">
+      <h3>T</h3>
+      <ul class="az"><li><a href="/marcas/territorio-mexicano">Território Mexicano</a> <small>1 edição</small></li><li><a href="/marcas/tuttimac">TuttiMac</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-V">
+      <h3>V</h3>
+      <ul class="az"><li><a href="/marcas/very-sugar">Very Sugar</a> <small>11 edições</small></li><li><a href="/marcas/vivianne-castro-doces">Vivianne Castro Doces</a> <small>1 edição</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-W">
+      <h3>W</h3>
+      <ul class="az"><li><a href="/marcas/wanessa-cakes">Wanessa Cakes</a> <small>3 edições</small></li><li><a href="/marcas/wolya-pedrosa">Wolya Pedrosa</a> <small>1 edição</small></li><li><a href="/marcas/wow-cookies">Wow Cookies</a> <small>5 edições</small></li></ul>
+    </div>
+    <div class="bloco" id="letra-X">
+      <h3>X</h3>
+      <ul class="az"><li><a href="/marcas/xodo">Xodó</a> <small>1 edição</small></li></ul>
+    </div>
+    <p class="nota">131 marcas, nome normalizado por normalizeParticipantName (sweetHistoryStats.js); ao lado, o número de edições de cada uma. Cada nome leva à ficha da marca (/marcas/&lt;slug&gt;, molde: marca-ficha.html). Slug: o do acervo (participantAssets.js) quando existe; senão, o nome sem acento e sem apóstrofo.</p>
+  </div>
+</section>
+
+<!-- 7 · Fechamento -->
+<section id="fechamento">
+  <div class="miolo">
+    <span class="num-secao">7 · Fechamento</span>
+    <div class="acoes">
+      <a class="botao principal" href="/edicoes">Conhecer as edições</a>
+      <a class="link" href="/contato">Achou um erro numa marca? Avisar a organização</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="miolo">
+    <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
+    <div class="cols">
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
+      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
+    </div>
+    <p class="nota" style="margin-top:24px">Realização: F2 Experience · <a href="/privacidade">Política de Privacidade</a> · <a href="/cookies">Cookies</a> · <a href="/termos">Termos</a> · <a href="/uso-de-imagem">Uso de imagem</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

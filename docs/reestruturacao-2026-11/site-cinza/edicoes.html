@@ -7,8 +7,9 @@
 <meta name="robots" content="noindex">
 <!--
   Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
-  Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
-  Fontes: 03-textos.md §3, 01-estrutura.md §6, sweetCoffeeHistory.js (período e marcas).
+  Só hierarquia, texto real e ações. Sem foto, fonte da marca ou efeito; a cor da página
+  aparece só na faixa do topo e no filete dos títulos h2.
+  Fontes: sweetCoffeeHistory.js (17 edições), edicoesNarrativa.js (frase de cada capítulo), awardsData.js, imageLibrary.js (editionPhotos), acervo/ACERVO-OFICIAL.md §1–17, docs/cartoon-2026-2/22-encerramento-da-edicao.md.
   <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
 -->
 <style>
@@ -57,18 +58,30 @@
     .numeros { grid-template-columns: 1fr 1fr; }
   }
   .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+  /* Linha do tempo presa no topo: estrutura de navegação, não visual. */
+  .linha-tempo { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--linha); padding: 8px 20px; }
+  .linha-itens { display: flex; gap: 8px 16px; overflow-x: auto; white-space: nowrap; font-size: 14px; padding-bottom: 4px; }
 </style>
 </head>
-<body>
+<body style="--cor-pagina:#FF4810">
 
 <div class="faixa">Estrutura sem visual · Edições (/edicoes) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#FF4810;color:#3D1308">Cor da página: laranja (--scw-laranja #FF4810, docs/manual-marca/oficial/tokens.css)</div>
 
 <header>
   <div class="miolo">
     <span class="logo">[Logo Sweet & Coffee Week]</span>
     <nav aria-label="Principal">
-      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
-      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
     </nav>
     <a class="botao" href="/painel/">Painel SCW</a>
   </div>
@@ -80,79 +93,289 @@
 <section id="abertura">
   <div class="miolo">
     <span class="num-secao">1 · Abertura</span>
-    <h1>Cada edição, uma nova história à mesa.</h1>
-    <nav class="acoes" aria-label="Como ver as edições">
-      <a class="botao principal" href="#por-ano">Por ano</a>
-      <a class="botao" href="#por-tema">Por tema</a>
-      <a class="botao" href="/marcas">Por marca</a>
-    </nav>
-    <p class="nota">"Por ano" é a vista padrão. "Por marca" abre o diretório de marcas: uma busca só no site.</p>
-  </div>
-</section>
-
-<!-- 2 · Por ano -->
-<section id="por-ano">
-  <div class="miolo">
-    <span class="num-secao">2 · Por ano (padrão)</span>
-    <h2>As edições, ano a ano.</h2>
-    <div class="grade">
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Cartoon</h3><p class="apoio">2ª de 2026 · novembro · 27 marcas</p><a class="link" href="/edicoes/2026.2">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Lovers</h3><p class="apoio">1ª de 2026 · junho · 21 marcas</p><a class="link" href="/edicoes/2026.1">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Celebration</h3><p class="apoio">2025 · novembro · 26 marcas</p><a class="link" href="/edicoes/2025">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Books</h3><p class="apoio">2024 · novembro · 29 marcas</p><a class="link" href="/edicoes/2024">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Trip</h3><p class="apoio">2023 · novembro · 33 marcas</p><a class="link" href="/edicoes/2023">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Movies</h3><p class="apoio">2022 · outubro · 34 marcas</p><a class="link" href="/edicoes/2022">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Terras Potiguares</h3><p class="apoio">2ª de 2021 · novembro · 29 marcas</p><a class="link" href="/edicoes/2021.2">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Séries</h3><p class="apoio">1ª de 2021 · julho · 30 marcas</p><a class="link" href="/edicoes/2021.1">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Heróis &amp; Vilões</h3><p class="apoio">2ª de 2020 · novembro · 27 marcas</p><a class="link" href="/edicoes/2020.2">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>No Ritmo da Música</h3><p class="apoio">1ª de 2020 · julho · 20 marcas</p><a class="link" href="/edicoes/2020.1">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Contos de Fadas</h3><p class="apoio">2ª de 2019 · setembro · 37 marcas</p><a class="link" href="/edicoes/2019.2">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Pâtisserie Francesa</h3><p class="apoio">1ª de 2019 · maio · 28 marcas</p><a class="link" href="/edicoes/2019.1">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Sabores da Infância</h3><p class="apoio">2ª de 2018 · outubro · 25 marcas</p><a class="link" href="/edicoes/2018.2">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Namorados</h3><p class="apoio">1ª de 2018 · junho · 19 marcas</p><a class="link" href="/edicoes/2018.1">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Doces do Mundo</h3><p class="apoio">2ª de 2017 · outubro · 22 marcas</p><a class="link" href="/edicoes/2017.2">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Páscoa</h3><p class="apoio">1ª de 2017 · abril · 17 marcas</p><a class="link" href="/edicoes/2017.1">Explorar</a></div>
-      <div><div class="foto" style="aspect-ratio:4/3">[Capa da edição]</div><h3>Início</h3><p class="apoio">2016 · setembro · 13 marcas</p><a class="link" href="/edicoes/2016">Explorar</a></div>
+    <h1>Dez anos, uma história por edição.</h1>
+    <div class="acoes">
+      <a class="botao principal" href="#cap-2016">Começar em 2016</a>
+      <a class="botao" href="#cap-2026-2">Ir para a Cartoon</a>
     </div>
-    <p class="nota" style="margin-top:12px">Mês e número de marcas lidos de sweetCoffeeHistory.js (soma: 437 participações).</p>
   </div>
 </section>
 
-<!-- 3 · Por tema -->
-<section id="por-tema">
+<!-- Linha do tempo fixa: acompanha a rolagem e leva a qualquer capítulo -->
+<nav class="linha-tempo" aria-label="Linha do tempo das edições">
   <div class="miolo">
-    <span class="num-secao">3 · Por tema</span>
-    <h2>Os temas, um a um.</h2>
-    <p class="apoio">Lembra do tema e não do ano? Comece por aqui.</p>
-    <ul class="temas">
-      <li><a href="/edicoes/2016"><div class="foto">[Marca da edição]</div>Início<small>2016</small></a></li>
-      <li><a href="/edicoes/2017.1"><div class="foto">[Marca da edição]</div>Páscoa<small>2017</small></a></li>
-      <li><a href="/edicoes/2017.2"><div class="foto">[Marca da edição]</div>Doces do Mundo<small>2017</small></a></li>
-      <li><a href="/edicoes/2018.1"><div class="foto">[Marca da edição]</div>Namorados<small>2018</small></a></li>
-      <li><a href="/edicoes/2018.2"><div class="foto">[Marca da edição]</div>Sabores da Infância<small>2018</small></a></li>
-      <li><a href="/edicoes/2019.1"><div class="foto">[Marca da edição]</div>Pâtisserie Francesa<small>2019</small></a></li>
-      <li><a href="/edicoes/2019.2"><div class="foto">[Marca da edição]</div>Contos de Fadas<small>2019</small></a></li>
-      <li><a href="/edicoes/2020.1"><div class="foto">[Marca da edição]</div>No Ritmo da Música<small>2020</small></a></li>
-      <li><a href="/edicoes/2020.2"><div class="foto">[Marca da edição]</div>Heróis &amp; Vilões<small>2020</small></a></li>
-      <li><a href="/edicoes/2021.1"><div class="foto">[Marca da edição]</div>Séries<small>2021</small></a></li>
-      <li><a href="/edicoes/2021.2"><div class="foto">[Marca da edição]</div>Terras Potiguares<small>2021</small></a></li>
-      <li><a href="/edicoes/2022"><div class="foto">[Marca da edição]</div>Movies<small>2022</small></a></li>
-      <li><a href="/edicoes/2023"><div class="foto">[Marca da edição]</div>Trip<small>2023</small></a></li>
-      <li><a href="/edicoes/2024"><div class="foto">[Marca da edição]</div>Books<small>2024</small></a></li>
-      <li><a href="/edicoes/2025"><div class="foto">[Marca da edição]</div>Celebration<small>2025</small></a></li>
-      <li><a href="/edicoes/2026.1"><div class="foto">[Marca da edição]</div>Lovers<small>2026</small></a></li>
-      <li><a href="/edicoes/2026.2"><div class="foto">[Marca da edição]</div>Cartoon<small>2026</small></a></li>
-    </ul>
-    <p class="nota" style="margin-top:12px">Em ordem de edição, cada tema com a marca (logo) da sua edição.</p>
+    <span class="num-secao">Linha do tempo fixa (as 17 edições; fica presa no topo ao rolar)</span>
+    <div class="linha-itens">
+      <a href="#cap-2016">2016 Início</a>
+      <a href="#cap-2017-1">2017.1 Páscoa</a>
+      <a href="#cap-2017-2">2017.2 Doces do Mundo</a>
+      <a href="#cap-2018-1">2018.1 Namorados</a>
+      <a href="#cap-2018-2">2018.2 Sabores da Infância</a>
+      <a href="#cap-2019-1">2019.1 Pâtisserie Francesa</a>
+      <a href="#cap-2019-2">2019.2 Contos de Fadas</a>
+      <a href="#cap-2020-1">2020.1 No Ritmo da Música</a>
+      <a href="#cap-2020-2">2020.2 Heróis &amp; Vilões</a>
+      <a href="#cap-2021-1">2021.1 Séries</a>
+      <a href="#cap-2021-2">2021.2 Terras Potiguares</a>
+      <a href="#cap-2022">2022 Movies</a>
+      <a href="#cap-2023">2023 Trip</a>
+      <a href="#cap-2024">2024 Books</a>
+      <a href="#cap-2025">2025 Celebration</a>
+      <a href="#cap-2026-1">2026.1 Lovers</a>
+      <a href="#cap-2026-2">2026.2 Cartoon</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Capítulo 1 · 2016 -->
+<section id="cap-2016">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 1 · 2016</span>
+    <span class="marcador">a primeira edição</span>
+    <h2>2016 · Início</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2016/01.webp]</div>
+    <p style="margin-top:16px">O começo: docerias, confeitarias e cafeterias num mesmo circuito, com combos criados para a edição e preço único.</p>
+    <p><strong>13 casas de Natal, de 01 a 11 de setembro de 2016, em bairros como Candelária, Tirol, Capim Macio, Petrópolis e Ponta Negra.</strong></p>
+    <p class="nota">Edição 2016 · 01 a 11 de setembro de 2016. Fonte: sweetCoffeeHistory.js; acervo §1 (posts do Instagram de 2016).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2016">Ver a edição</a></div>
   </div>
 </section>
 
-<!-- 4 · Por marca -->
-<section id="por-marca">
+<!-- Capítulo 2 · 2017 -->
+<section id="cap-2017-1">
   <div class="miolo">
-    <span class="num-secao">4 · Por marca (fecho: a próxima ação de quem explora o acervo)</span>
-    <h2>Por marca</h2>
-    <div class="acoes"><a class="botao principal" href="/marcas">Procurar uma marca</a></div>
+    <span class="num-secao">Capítulo 2 · 2017</span>
+    <span class="marcador">o primeiro tema</span>
+    <h2>2017 · Páscoa</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2017.1/01.webp]</div>
+    <p style="margin-top:16px">Pela primeira vez, um tema central: chocolate, os símbolos da data e a ideia de presente.</p>
+    <p><strong>Estreia do Sweet Gift, com o Petit Bolo da Vovó.</strong></p>
+    <p class="nota">Edição 2017.1 · 03 a 12 de abril de 2017. Fonte: edicoesNarrativa.js; acervo §2 (R09 §9.7; Instagram, 03/04/2017).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2017.1">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 3 · 2017 -->
+<section id="cap-2017-2">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 3 · 2017</span>
+    
+    <h2>2017 · Doces do Mundo</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2017.2/01.webp]</div>
+    <p style="margin-top:16px">Cada casa escolheu um país, uma cultura ou uma tradição como ponto de partida.</p>
+    <p><strong>Vouchers escondidos numa das casas e um passaporte sorteado para o público.</strong></p>
+    <p class="nota">Edição 2017.2 · 05 a 15 de outubro de 2017. Fonte: edicoesNarrativa.js; acervo §3 (Instagram, 06 e 08/10/2017).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2017.2">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 4 · 2018 -->
+<section id="cap-2018-1">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 4 · 2018</span>
+    
+    <h2>2018 · Namorados</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2018.1/01.webp]</div>
+    <p style="margin-top:16px">Combos pensados para dividir ou presentear, perto do Dia dos Namorados.</p>
+    <p><strong>O mapa das casas passou a estar no site do festival.</strong></p>
+    <p class="nota">Edição 2018.1 · 07 a 16 de junho de 2018. Fonte: edicoesNarrativa.js; acervo §4 (Instagram, 13/06/2018).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2018.1">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 5 · 2018 -->
+<section id="cap-2018-2">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 5 · 2018</span>
+    
+    <h2>2018 · Sabores da Infância</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2018.2/01.webp]</div>
+    <p style="margin-top:16px">Receita de família, lanche da escola e festa de aniversário: a lembrança como ingrediente.</p>
+    <p><strong>Começou no Dia das Crianças, 12 de outubro de 2018.</strong></p>
+    <p class="nota">Edição 2018.2 · 12 a 21 de outubro de 2018. Fonte: edicoesNarrativa.js; acervo §5.</p>
+    <div class="acoes"><a class="link" href="/edicoes/2018.2">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 6 · 2019 -->
+<section id="cap-2019-1">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 6 · 2019</span>
+    <span class="marcador">nasce o Sweet Awards</span>
+    <h2>2019 · Pâtisserie Francesa</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2019.1/01.webp]</div>
+    <p style="margin-top:16px">A confeitaria francesa como inspiração: massas delicadas, cremes e acabamento.</p>
+    <p><strong>O público passou a eleger o Melhor Combo. O primeiro lugar foi da <a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a>.</strong></p>
+    <p class="nota">Edição 2019.1 · 15 a 25 de maio de 2019. Fonte: awardsData.js (sweetCoffeeHistory.js); acervo §6 (Instagram, 02/06/2019).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2019.1">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 7 · 2019 -->
+<section id="cap-2019-2">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 7 · 2019</span>
+    
+    <h2>2019 · Contos de Fadas</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2019.2/01.webp]</div>
+    <p style="margin-top:16px">Docerias e cafeterias viraram cenário encantado, de nome a embalagem.</p>
+    <p><strong>A primeira edição a reunir patrocinadores e apoios.</strong></p>
+    <p class="nota">Edição 2019.2 · 05 a 15 de setembro de 2019. Fonte: acervo §7 (site publicado, edicoesData.js).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2019.2">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 8 · 2020 -->
+<section id="cap-2020-1">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 8 · 2020</span>
+    <span class="marcador">pandemia</span>
+    <h2>2020 · No Ritmo da Música</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2020.1/01.webp]</div>
+    <p style="margin-top:16px">A música virou sabor, num dos períodos mais difíceis do setor.</p>
+    <p><strong>Com a circulação restrita, delivery e retirada viraram essenciais, e o Sweet Awards ganhou as categorias Take Away e Delivery.</strong></p>
+    <p class="nota">Edição 2020.1 · 09 a 19 de julho de 2020. Fonte: edicoesNarrativa.js; awardsData.js; acervo §8.</p>
+    <div class="acoes"><a class="link" href="/edicoes/2020.1">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 9 · 2020 -->
+<section id="cap-2020-2">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 9 · 2020</span>
+    <span class="marcador">Júri Técnico</span>
+    <h2>2020 · Heróis &amp; Vilões</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2020.2/01.webp]</div>
+    <p style="margin-top:16px">Cultura pop no centro da mesa, com o combo chegando bonito também em casa.</p>
+    <p><strong>Primeira edição com Júri Técnico ao lado da avaliação do público, formato que seguiu até a Terras Potiguares (2021.2).</strong></p>
+    <p class="nota">Edição 2020.2 · 12 a 22 de novembro de 2020. Fonte: awardsData.js (notas por edição); sweetCoffeeHistory.js.</p>
+    <div class="acoes"><a class="link" href="/edicoes/2020.2">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 10 · 2021 -->
+<section id="cap-2021-1">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 10 · 2021</span>
+    <span class="marcador">pandemia</span>
+    <h2>2021 · Séries</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2021.1/01.webp]</div>
+    <p style="margin-top:16px">Personagens, episódios e cenários de séries viraram combo, no ano de maratonar em casa.</p>
+    <p><strong>Lançamento ao vivo, na linguagem do streaming, e a Menção Honrosa em Encantamento em Loja para quatro casas.</strong></p>
+    <p class="nota">Edição 2021.1 · 22 de julho a 01 de agosto de 2021. Fonte: acervo §10 (edicoesData.js; Conversa Gastronômica, 19/07/2021); sweetCoffeeHistory.js.</p>
+    <div class="acoes"><a class="link" href="/edicoes/2021.1">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 11 · 2021 -->
+<section id="cap-2021-2">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 11 · 2021</span>
+    
+    <h2>2021 · Terras Potiguares</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2021.2/01.webp]</div>
+    <p style="margin-top:16px">Ingredientes, paisagens e memórias do Rio Grande do Norte no centro da criação.</p>
+    <p><strong>Feita em parceria com o Sebrae/RN e com fornecedores locais de ingredientes.</strong></p>
+    <p class="nota">Edição 2021.2 · 18 a 28 de novembro de 2021. Fonte: edicoesNarrativa.js; sweetCoffeeHistory.js (parceiros 2021.2).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2021.2">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 12 · 2022 -->
+<section id="cap-2022">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 12 · 2022</span>
+    <span class="marcador">só o público avalia</span>
+    <h2>2022 · Movies</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2022/01.webp]</div>
+    <p style="margin-top:16px">Depois das séries, o cinema: filmes e cenas marcantes viraram combo.</p>
+    <p><strong>O cupom fiscal do combo valia meia-entrada no cinema parceiro. Daqui em diante, o pódio do Sweet Awards sai só da avaliação do público.</strong></p>
+    <p class="nota">Edição 2022 · 06 a 16 de outubro de 2022. Fonte: acervo §12 (Instagram 2022); awardsData.js (notas por edição).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2022">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 13 · 2023 -->
+<section id="cap-2023">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 13 · 2023</span>
+    
+    <h2>2023 · Trip</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2023/01.webp]</div>
+    <p style="margin-top:16px">Uma volta ao mundo pelo sabor, em endereços de Natal e Parnamirim.</p>
+    <p><strong>Um passaporte com carimbos acompanhava quem percorria as casas.</strong></p>
+    <p class="nota">Edição 2023 · 02 a 12 de novembro de 2023. Fonte: edicoesNarrativa.js; acervo §13 (Instagram, 05/11/2023).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2023">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 14 · 2024 -->
+<section id="cap-2024">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 14 · 2024</span>
+    
+    <h2>2024 · Books</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2024/01.webp]</div>
+    <p style="margin-top:16px">A Livraria da Doçura: obras literárias viraram combo.</p>
+    <p><strong>Kit para o público com ecobag, livro, marcador e vouchers.</strong></p>
+    <p class="nota">Edição 2024 · 14 a 24 de novembro de 2024. Fonte: edicoesNarrativa.js; acervo §14 (Instagram, 18/11/2024).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2024">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 15 · 2025 -->
+<section id="cap-2025">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 15 · 2025</span>
+    
+    <h2>2025 · Celebration</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2025/01.webp]</div>
+    <p style="margin-top:16px">Carnaval, São João, aniversários e premiações como inspiração.</p>
+    <p><strong>26 casas em mais de 40 endereços.</strong></p>
+    <p class="nota">Edição 2025 · 06 a 16 de novembro de 2025. Fonte: sweetCoffeeHistory.js; acervo §15 (Instagram, 05/11/2025; Blog do BG, 04/11/2025).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2025">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 16 · 2026 -->
+<section id="cap-2026-1">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 16 · 2026</span>
+    <span class="marcador">Lovers, 10 anos</span>
+    <h2>2026 · Lovers</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2026.1/01.webp]</div>
+    <p style="margin-top:16px">Em vez de um tema novo, cada casa recriou um tema que o festival já tinha vivido.</p>
+    <p><strong>21 casas em 33 endereços, cada uma homenageando uma edição, de Pâtisserie Francesa a Terras Potiguares.</strong></p>
+    <p class="nota">Edição 2026.1 · 04 a 14 de junho de 2026. Fonte: sweetCoffeeHistory.js (conceito 2026.1); acervo §16 (participants.js).</p>
+    <div class="acoes"><a class="link" href="/edicoes/2026.1">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Capítulo 17 · 2026 -->
+<section id="cap-2026-2">
+  <div class="miolo">
+    <span class="num-secao">Capítulo 17 · 2026</span>
+    <span class="marcador">Cartoon</span>
+    <h2>2026 · Cartoon</h2>
+    <div class="foto" style="aspect-ratio:16/9;max-width:720px">[Foto da edição · /images/edicoes/2026.2/combos/adocee-doceria.webp]</div>
+    <p style="margin-top:16px">Cada casa partiu de um desenho animado para criar doce, salgado e bebida.</p>
+    <p><strong>Mapa ilustrado da cidade e Caça aos Carimbos: 2.824 mapas criados e 2.163 carimbos digitais no celular. 27 casas, 8 delas estreantes.</strong></p>
+    <p class="nota">Edição 2026.2 · 05 a 15 de novembro de 2026. Fonte: edicoesNarrativa.js; docs/cartoon-2026-2/22-encerramento-da-edicao.md; acervo §17.</p>
+    <div class="acoes"><a class="link" href="/edicoes/2026.2">Ver a edição</a></div>
+  </div>
+</section>
+
+<!-- Fechamento · a próxima edição -->
+<section id="proxima">
+  <div class="miolo">
+    <span class="num-secao">Fechamento · a próxima edição</span>
+    <h2>O próximo capítulo começa com uma casa.</h2>
+    <p class="apoio">A 18ª edição ainda não tem tema nem data anunciados.</p>
+    <div class="acoes">
+      <a class="botao principal" href="/participar">Quero participar</a>
+      <a class="botao" href="https://www.instagram.com/sweetcoffeeweek/">Acompanhar no Instagram</a>
+    </div>
+    <p class="nota">Tema e data da próxima edição: proximaEdicao.js (ano, tema e período ainda null). Sem número que compare edições.</p>
   </div>
 </section>
 
@@ -162,7 +385,7 @@
   <div class="miolo">
     <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
     <div class="cols">
-      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
       <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
       <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
     </div>

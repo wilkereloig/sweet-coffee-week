@@ -57,18 +57,23 @@
     .numeros { grid-template-columns: 1fr 1fr; }
   }
   .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
 </style>
 </head>
-<body>
+<body style="--cor-pagina:#3D1308">
 
 <div class="faixa">Estrutura sem visual · O festival em Natal (/impacto) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#3D1308;color:#fff">Cor da página: chocolate (--scw-choco #3D1308, docs/manual-marca/oficial/tokens.css) · assunto pai: Festival</div>
 
 <header>
   <div class="miolo">
     <span class="logo">[Logo Sweet & Coffee Week]</span>
     <nav aria-label="Principal">
-      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
-      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
     </nav>
     <a class="botao" href="/painel/">Painel SCW</a>
   </div>
@@ -248,7 +253,7 @@
   <div class="miolo">
     <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
     <div class="cols">
-      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
       <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
       <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
     </div>

@@ -7,8 +7,9 @@
 <meta name="robots" content="noindex">
 <!--
   Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
-  Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
-  Fontes: 03-textos.md §6, conteudo/participar.js (depoimentos e tipos de casa).
+  Só hierarquia, texto real e ações. Sem foto, fonte da marca ou efeito; a cor da página
+  aparece só na faixa do topo e no filete dos títulos h2.
+  Fontes: 03-textos.md §6, conteudo/participar.js (depoimentos e vídeos), faqCentral.js, festivalFacts.js, docs/cartoon-2026-2/22-encerramento-da-edicao.md, acervo §17, 02-voz-e-numeros.md.
   <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
 -->
 <style>
@@ -57,18 +58,27 @@
     .numeros { grid-template-columns: 1fr 1fr; }
   }
   .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
 </style>
 </head>
-<body>
+<body style="--cor-pagina:#01AFCC">
 
 <div class="faixa">Estrutura sem visual · Participar (/participar) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#01AFCC;color:#3D1308">Cor da página: ciano (--scw-ciano #01AFCC, docs/manual-marca/oficial/tokens.css)</div>
 
 <header>
   <div class="miolo">
     <span class="logo">[Logo Sweet & Coffee Week]</span>
     <nav aria-label="Principal">
-      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
-      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
     </nav>
     <a class="botao" href="/painel/">Painel SCW</a>
   </div>
@@ -80,96 +90,138 @@
 <section id="abertura">
   <div class="miolo">
     <span class="num-secao">1 · Abertura</span>
-    <h1>Você cria o combo. O festival leva a cidade até a sua porta.</h1>
-    <p class="apoio"><mark>131</mark> marcas de Natal já passaram pelo festival. Duas em cada três voltaram.</p>
-    <p class="nota">Pendente: Wilker decide se o número de marcas fica.</p>
+    <h1>Sua casa na vitrine do festival.</h1>
     <div class="acoes">
-      <a class="botao principal" href="/quero-participar/">Registrar interesse</a>
+      <a class="botao principal" href="/quero-participar/">Quero participar</a>
       <a class="botao" href="#como-funciona">Ver como funciona</a>
     </div>
   </div>
 </section>
 
-<!-- 2 · Depoimentos -->
+<!-- 2 · Alcance -->
+<section id="alcance">
+  <div class="miolo">
+    <span class="num-secao">2 · Alcance</span>
+    <h2>Uma edição põe a cidade para olhar.</h2>
+    <h3>Na edição Cartoon (novembro de 2026)</h3>
+    <ul class="numeros">
+      <li><strong>9,82 milhões</strong>de visualizações no Instagram</li>
+      <li><strong>244.827</strong>interações no Instagram</li>
+      <li><strong>13.693</strong>visitantes no site, 94% pelo celular</li>
+      <li><strong>+9 mil</strong>leituras de QR Code nas casas</li>
+    </ul>
+    <h3 style="margin-top:20px">Em dez anos</h3>
+    <ul class="numeros">
+      <li><strong>17</strong>edições</li>
+      <li><strong>131</strong>marcas</li>
+      <li><strong>437</strong>participações</li>
+      <li><strong>+200 mil</strong>combos</li>
+      <li><strong>+R$ 5 milhões</strong>movimentados nas casas</li>
+    </ul>
+    <p class="nota">Cartoon: docs/cartoon-2026-2/22-encerramento-da-edicao.md e acervo §17 (9.443 leituras de QR; Instagram da campanha). Dez anos: festivalFacts.js (combos e movimentação: piso validado pela F2 Experience em dezembro de 2026, as 17 edições, de 2016 a 2026). Vendas da Cartoon não entram. <a class="link" href="/impacto">De onde vêm os números</a></p>
+  </div>
+</section>
+
+<!-- 3 · O público na porta -->
+<section id="publico">
+  <div class="miolo">
+    <span class="num-secao">3 · O público na porta</span>
+    <h2>Gente que sai de casa para provar.</h2>
+    <ul class="numeros">
+      <li><strong>4.285</strong>pessoas avaliaram combos na Cartoon</li>
+      <li><strong>6.859</strong>avaliações</li>
+      <li><strong>9,2</strong>de nota média, 63% de notas 10</li>
+      <li><strong>2.824</strong>mapas na Caça aos Carimbos, com 2.163 carimbos</li>
+    </ul>
+    <p class="nota">Edição Cartoon, de 05 a 15 de novembro de 2026. Fonte: 22-encerramento-da-edicao.md e acervo §17 (banco do painel, avaliações conferidas em 11/12/2026). Números da edição, não de cada casa.</p>
+  </div>
+</section>
+
+<!-- 4 · Quem já participou conta (cinco depoimentos em vídeo, transcrição real) -->
 <section id="depoimentos">
   <div class="miolo">
-    <span class="num-secao">2 · Quem já participou conta (cinco depoimentos em vídeo, transcrição real)</span>
+    <span class="num-secao">4 · Quem já participou conta (cinco depoimentos em vídeo, transcrição real)</span>
     <h2>“Para a Jolie, foi um divisor de águas.”</h2>
     <div class="grade">
-      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento]</div><blockquote style="font-size:16px">“Para a Jolie, foi um divisor de águas. Foi quando a nossa coxinha realmente passou a ser conhecida em Natal, e isso mudou até a nossa história de faturamento.”</blockquote><p class="apoio">Carol Barreto, Jolie Café Pâtisserie</p></div>
-      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento]</div><blockquote style="font-size:16px">“É uma coisa avassaladora. Uma demanda que a gente não imaginava, essa avalanche de Sweet Lovers. O festival é uma grande vitrine para mostrar quem somos.”</blockquote><p class="apoio">João Dantas, O Maestro Café</p></div>
-      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento]</div><blockquote style="font-size:16px">“O Sweet &amp; Coffee Week hoje é como um carnaval das docerias de Natal. É uma oportunidade de negócio, de fazer novos amigos e conquistar novos clientes.”</blockquote><p class="apoio">Fernando Gurgel, Paneer Pâtisserie</p></div>
-      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento]</div><blockquote style="font-size:16px">“O festival abriu uma janela incrível para a gente. Ficamos mais conhecidos na cidade, ganhamos fôlego e o movimento permaneceu depois da participação.”</blockquote><p class="apoio">César e Tiago, Mr. Cupcake Confeitaria</p></div>
-      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento]</div><blockquote style="font-size:16px">“Foi além das expectativas. Foram onze dias extremamente exaustivos e satisfatórios, trazendo um público diferenciado para a casa.”</blockquote><p class="apoio">Edvan Barreto, Casa 1190 - Restaurant e Coffee</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/jolie-cafe-patisserie.mp4]</div><blockquote style="font-size:16px">“Para a Jolie, foi um divisor de águas. Foi quando a nossa coxinha realmente passou a ser conhecida em Natal, e isso mudou até a nossa história de faturamento.”</blockquote><p class="apoio">Carol Barreto, Jolie Café Pâtisserie</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/o-maestro-cafe.mp4]</div><blockquote style="font-size:16px">“É uma coisa avassaladora. Uma demanda que a gente não imaginava, essa avalanche de Sweet Lovers. O festival é uma grande vitrine para mostrar quem somos.”</blockquote><p class="apoio">João Dantas, O Maestro Café</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/paneer-patisserie.mp4]</div><blockquote style="font-size:16px">“O Sweet &amp; Coffee Week hoje é como um carnaval das docerias de Natal. É uma oportunidade de negócio, de fazer novos amigos e conquistar novos clientes.”</blockquote><p class="apoio">Fernando Gurgel, Paneer Pâtisserie</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/mr-cupcake-confeitaria.mp4]</div><blockquote style="font-size:16px">“O festival abriu uma janela incrível para a gente. Ficamos mais conhecidos na cidade, ganhamos fôlego e o movimento permaneceu depois da participação.”</blockquote><p class="apoio">César e Tiago, Mr. Cupcake Confeitaria</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/casa-1190.mp4]</div><blockquote style="font-size:16px">“Foi além das expectativas. Foram onze dias extremamente exaustivos e satisfatórios, trazendo um público diferenciado para a casa.”</blockquote><p class="apoio">Edvan Barreto, Casa 1190 - Restaurant e Coffee</p></div>
     </div>
+    <p class="nota">Frases e vídeos: src/data/conteudo/participar.js (DEPOIMENTOS, depoVideoSrc) e public/videos/depoimentos/ (os cinco arquivos existem). <mark>falta: depoimento de casa da edição Cartoon</mark> (nenhum gravado na base).</p>
   </div>
 </section>
 
-<!-- 3 · O que a sua casa ganha -->
+<!-- 5 · O que a sua casa ganha -->
 <section id="ganhos">
   <div class="miolo">
-    <span class="num-secao">3 · O que a sua casa ganha</span>
-    <h2>Quatro coisas que a casa leva da edição.</h2>
+    <span class="num-secao">5 · O que a sua casa ganha</span>
+    <h2>O que toda casa leva da edição.</h2>
     <div class="portas">
-      <div><h3>Público novo na porta</h3><p>Na edição Cartoon, 4.285 pessoas avaliaram combos nas casas participantes.</p></div>
-      <div><h3>Vitrine</h3><p>O perfil do festival soma +42 milhões de visualizações desde 2024, e cada casa aparece na campanha da edição.</p></div>
-      <div><h3>Assunto</h3><p>O tema dá à casa uma história para contar. A imprensa de Natal cobre o festival: 17 matérias em 13 veículos.</p></div>
-      <div><h3>Reconhecimento</h3><p>O público avalia e o Sweet Awards premia. 44 marcas já subiram ao pódio.</p></div>
+      <div><h3>Lugar na campanha</h3><p>Toda casa participante aparece na campanha da edição.</p></div>
+      <div><h3>O relatório das suas avaliações</h3><p>Depois da edição, toda casa recebe o relatório das avaliações que recebeu.</p></div>
+      <div><h3>Assunto na cidade</h3><p>O tema dá à casa uma história para contar. Na Cartoon, a imprensa publicou 17 matérias em 13 veículos.</p></div>
+      <div><h3>Chance de pódio</h3><p>O público avalia e o Sweet Awards premia. 47 marcas já subiram ao pódio.</p></div>
     </div>
-    <p class="nota" style="margin-top:16px">Números do festival. O resultado de cada casa depende do combo, do atendimento e da operação.</p>
-    <div class="acoes"><a class="link" href="/impacto">Ver o que o festival movimenta em Natal</a></div>
+    <p class="nota" style="margin-top:16px">Os dois primeiros são compromissos do festival (relatório em toda edição: regra confirmada pelo Wilker em 18/11/2026, 03-textos.md §6.4). Imprensa: 02-voz-e-numeros.md e acervo §17. Pódio: awardsData.js + Cartoon. O resultado de cada casa depende do combo, do atendimento e da operação.</p>
   </div>
 </section>
 
-<!-- 4 · Como funciona -->
+<!-- 6 · Como funciona para a casa -->
 <section id="como-funciona">
   <div class="miolo">
-    <span class="num-secao">4 · Como funciona para a casa</span>
+    <span class="num-secao">6 · Como funciona para a casa</span>
     <h2>Do interesse ao combo no balcão.</h2>
     <ol>
       <li><strong>Registre o interesse.</strong> Leva dois minutos e não é inscrição: é o começo da conversa.</li>
       <li><strong>A organização entra em contato.</strong> A participação passa por curadoria.</li>
-      <li><strong>O tema é anunciado.</strong> A casa cria o seu combo: um doce, um salgado e uma bebida (ações como o Sweet Gift pedem outro formato).</li>
+      <li><strong>O tema é anunciado.</strong> A casa cria o seu combo: um doce, um salgado e uma bebida.</li>
       <li><strong>Tudo pelo Painel SCW.</strong> Cadastro, combo, fotos e materiais num lugar só.</li>
       <li><strong>A edição.</strong> O público prova e avalia; a casa acompanha.</li>
       <li><strong>Depois.</strong> A casa recebe o relatório das avaliações e diz o que funcionou em "Sua opinião", no Painel SCW.</li>
     </ol>
+    <p class="nota">Texto aprovado: 03-textos.md §6.4.</p>
   </div>
 </section>
 
-<!-- 5 · Quem pode -->
-<section id="quem-pode">
+<!-- 7 · Perguntas da casa (respostas de faqCentral.js, assunto Participação) -->
+<section id="perguntas">
   <div class="miolo">
-    <span class="num-secao">5 · Quem pode</span>
-    <h2>Casas que criam doce, salgado e café.</h2>
-    <ul class="ficha">
-      <li>Cafeterias</li><li>docerias</li><li>confeitarias</li><li>restaurantes</li><li>sorveterias</li><li>padarias</li><li>marcas autorais</li>
+    <span class="num-secao">7 · Perguntas da casa (respostas de faqCentral.js, assunto Participação)</span>
+    <h2>Antes de registrar.</h2>
+    <ul>
+      <li><details><summary>Quais tipos de negócio podem participar?</summary><p>Cafeterias, docerias, confeitarias, restaurantes, sorveterias, padarias, marcas autorais e outros negócios gastronômicos compatíveis com a proposta da edição.</p></details></li>
+      <li><details><summary>É obrigatório ter loja física?</summary><p>Depende do formato da edição. Marcas sem ponto físico podem ser aceitas quando houver estrutura de produção, retirada ou entrega compatível com o regulamento.</p></details></li>
+      <li><details><summary>Registrar interesse garante participação?</summary><p>Não. A participação depende da análise da organização, das vagas, da adequação ao projeto e dos requisitos.</p></details></li>
+      <li><details><summary>Existe taxa de participação?</summary><p>As condições comerciais são apresentadas diretamente às marcas durante o processo de seleção.</p></details></li>
+      <li><details><summary>A casa precisa criar um combo exclusivo?</summary><p>Sim. Um combo inédito, alinhado ao tema, respeitando composição, valor, prazos e orientações do festival.</p></details></li>
+      <li><details><summary>A casa recebe o resultado das avaliações? <span class="marcador">nova</span></summary><p>Sim. Depois de cada edição, toda casa participante recebe o relatório das avaliações que recebeu.</p></details></li>
     </ul>
-    <p class="apoio" style="margin-top:12px">Em Natal e na região metropolitana, conforme a edição.</p>
-    <div class="acoes"><a class="link" href="/contato">Dúvidas sobre taxa, exclusividade do combo e loja física estão respondidas na central.</a></div>
+    <div class="acoes"><a class="link" href="/contato#tenho-uma-casa">Todas as perguntas de quem tem uma casa</a></div>
   </div>
 </section>
 
-<!-- 6 · Já participou? -->
+<!-- 8 · Já participou? -->
 <section id="ja-participou">
   <div class="miolo">
-    <span class="num-secao">6 · Já participou?</span>
+    <span class="num-secao">8 · Já participou?</span>
     <h2>Sua casa já esteve em uma edição?</h2>
     <div class="acoes">
-      <a class="botao" href="/marcas">Procurar a minha marca</a>
+      <a class="botao" href="/curiosidades#todas-as-marcas">Procurar a minha marca</a>
       <a class="botao" href="/painel/">Abrir o Painel SCW</a>
     </div>
   </div>
 </section>
 
-<!-- 7 · Fechamento -->
+<!-- 9 · Fechamento -->
 <section id="fechamento">
   <div class="miolo">
-    <span class="num-secao">7 · Fechamento</span>
+    <span class="num-secao">9 · Fechamento</span>
     <h2>Comece a conversa.</h2>
     <p class="apoio">Registrar interesse não garante vaga.</p>
-    <div class="acoes"><a class="botao principal" href="/quero-participar/">Registrar interesse</a></div>
-    <p class="nota">Barra fixa no celular, em toda a página: "A participação passa por curadoria." · Registrar interesse.</p>
+    <div class="acoes"><a class="botao principal" href="/quero-participar/">Quero participar</a></div>
+    <p class="nota">Barra fixa no celular, em toda a página: "A participação passa por curadoria." · Quero participar. O formulário mora em /quero-participar/ (quero-participar.html).</p>
   </div>
 </section>
 
@@ -179,7 +231,7 @@
   <div class="miolo">
     <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
     <div class="cols">
-      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
       <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
       <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
     </div>
