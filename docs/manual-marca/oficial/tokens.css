@@ -41,7 +41,7 @@
   --scw-r:           24px;                       /* foto, card, bloco */
 
   /* --- movimento (manual §13) --------------------------------------------- */
-  --mo-rapido: 180ms;  --mo-estado: 300ms;  --mo-entra: 620ms;  --mo-longo: 880ms;
+  --mo-rapido: 260ms;  --mo-estado: 300ms;  --mo-entra: 620ms;  --mo-longo: 880ms;
   --mo-passo: 90ms;    --mo-passo-card: 70ms;
   --mo-ease:  cubic-bezier(.22, .9, .24, 1);  /* saída suave, padrão */
   --mo-mola:  cubic-bezier(.16, 1, .3, 1);    /* pouso */

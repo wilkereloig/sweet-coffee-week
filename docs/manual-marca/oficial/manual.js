@@ -177,7 +177,7 @@
     poe(); addEventListener('resize', poe);
     mp.querySelector('.bt').addEventListener('click', e => {
       e.preventDefault(); corpo.classList.add('sai');
-      setTimeout(() => { itens[at].classList.remove('on'); at = (at + 1) % itens.length; itens[at].classList.add('on'); poe(); corpo.classList.remove('sai'); }, reduz ? 0 : 180);
+      setTimeout(() => { itens[at].classList.remove('on'); at = (at + 1) % itens.length; itens[at].classList.add('on'); poe(); corpo.classList.remove('sai'); }, reduz ? 0 : 360);
     });
   }
 
