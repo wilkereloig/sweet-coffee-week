@@ -689,24 +689,14 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 .bk-ch .bk-chf { width: 440px; right: calc(clamp(24px, 4vw, 48px) + 52px - 220px); top: 50%; bottom: auto; translate: 0 -50%; }  /* forma centrada no ícone e grande o bastante para cobrir os dois cantos da direita (cantos ciano apareciam) */
 @media (max-width: 760px) { .bk-ch .bk-chf { width: 240px; right: calc(clamp(24px, 4vw, 48px) + 40px - 120px); top: auto; bottom: calc(clamp(24px, 4vw, 48px) + 40px - 120px); translate: none; } }
 
-/* ---------- B17 · galeria em lâminas (Wilker, 12/12, ref. de galeria em banner) ---------- */
-.bk-gl { --g: var(--scw-laranja); --gt: var(--scw-choco); background: var(--g); color: var(--gt); min-height: 460px; display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 72px; transition: background-color 700ms var(--mo-ease), color 700ms var(--mo-ease); touch-action: pan-y; }
-.bk-gl scw-forma path { transition: fill 700ms var(--mo-ease); }
-.bk-gb { position: absolute !important; aspect-ratio: 1; }
-.bk-gb path { fill: color-mix(in srgb, var(--g) 78%, var(--scw-creme)) !important; }
-.bk-gb.g1 { width: 62%; left: -16%; bottom: -58%; }
-.bk-gb.g2 { width: 72%; right: -18%; top: -42%; }
-.bk-gt { position: relative; z-index: 1; display: grid; gap: 20px; justify-items: start; transition: opacity 300ms var(--mo-ease), translate 420ms var(--mo-mola); }
+/* ---------- B17 · galeria em lâminas (Wilker, 12/12): uma forma só, grande, com a foto, cortada pela borda ---------- */
+.bk-gl { --g: var(--scw-laranja); --gt: var(--scw-choco); background: var(--g); color: var(--gt); min-height: 460px; display: grid; align-items: center; padding-bottom: 72px; transition: background-color 700ms var(--mo-ease), color 700ms var(--mo-ease); touch-action: pan-y; }
+.bk-gt { position: relative; z-index: 1; max-width: 48%; display: grid; gap: 20px; justify-items: start; transition: opacity 300ms var(--mo-ease), translate 420ms var(--mo-mola); }
 .bk-gt.troca { opacity: 0; translate: 0 10px; }
-.bk-gt .cx-h1 { max-width: 9ch; }
 .bk-gp { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 14px; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 900 16px var(--scw-font-slab); }
 .bk-gp .par-fixo { width: 24px; height: 24px; }
 .bk-gp .tx { text-box: trim-both cap alphabetic; }
-.bk-gf { position: relative; z-index: 1; width: min(100%, 340px); aspect-ratio: 1; justify-self: center; }
-.bk-gm { color: var(--scw-choco); position: absolute !important; z-index: 2; width: 96px; aspect-ratio: 1; right: 7%; top: 10%; display: grid !important; place-items: center; animation: gl-flutua 4.8s var(--mo-ease) infinite alternate; }
-.bk-gm .par-fixo { width: 40px; height: 40px; }
-.bk-gm .par .cheio { opacity: 1; } .bk-gm .par .cont { opacity: 0; }
-@keyframes gl-flutua { to { translate: 0 -10px; rotate: 8deg; } }
+.bk-gl .bk-gf { position: absolute !important; max-width: none; width: min(700px, 60%); aspect-ratio: 1; right: -12%; top: 50%; translate: 0 -50%; }
 .bk-gbar { position: absolute; z-index: 2; left: clamp(24px, 4vw, 48px); right: clamp(24px, 4vw, 48px); bottom: 32px; display: flex; gap: 10px; }
 .bk-gbar button { flex: 1; height: 8px; padding: 0; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--scw-creme) 45%, transparent); position: relative; overflow: hidden; cursor: pointer; }
 .bk-gbar button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--scw-creme); transform-origin: left; scale: 0 1; }
@@ -715,9 +705,11 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 .bk-gl:is(:hover, :focus-within, .toque) .bk-gbar button::after { animation-play-state: paused; }
 .bk-gbar button:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 4px; }
 @keyframes gl-enche { from { scale: 0 1; } to { scale: 1 1; } }
-@media (prefers-reduced-motion: reduce) { .bk-gbar button[aria-selected="true"]::after { animation: none; scale: 1 1; } .bk-gm { animation: none; } .bk-gt { transition: opacity 200ms linear; } }
+@media (prefers-reduced-motion: reduce) { .bk-gbar button[aria-selected="true"]::after { animation: none; scale: 1 1; } .bk-gt { transition: opacity 200ms linear; } }
 @media (max-width: 760px) {
-  .bk-gl { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 28px; min-height: 0; padding-bottom: 64px; }
-  .bk-gf { width: 86%; } .bk-gm { width: 72px; top: auto; bottom: 30%; right: 4%; } .bk-gm .par-fixo { width: 30px; height: 30px; }
-  .bk-gb.g1 { width: 130%; left: -50%; top: -20%; } .bk-gb.g2 { width: 140%; right: -60%; bottom: -40%; }
+  .bk-gl { min-height: 600px; align-items: start; padding-bottom: 64px; }
+  .bk-gt { max-width: none; }
+  .bk-gl .bk-gf { max-width: none; width: 130%; right: -32%; top: auto; bottom: -14%; translate: none; }
+  .bk-gt { min-width: 0; } .bk-gl .bk-gt h4.cx-h1 { font-size: min(56px, 10.5vw); }  /* palavra longa (celebration) cabe na lâmina */
+  .bk-gbar { z-index: 2; }
 }
