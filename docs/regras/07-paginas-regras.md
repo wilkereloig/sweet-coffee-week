@@ -10,7 +10,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Âncora interna por função (`rolar.js`, `irPara`), nunca `href="#x"` cru: o roteador é por hash. (07-3; 07-6)
 - Dado que o acervo não registra fica ausente, nunca preenchido (A4). (07-2; 07-3)
 
-## Home — `/` e `/festival` · chocolate `#3D1308` (manual §04, 12/12)
+## Home — `/` e `/festival` · chocolate `#3D1308` (aprovado pelo Wilker, 12/12)
 - Não alterar sem pedido explícito (A6); extrair componente só com visual idêntico. (07-1)
 - Ordem em `home/index.jsx` (site cinza + manual, 12/12): Abertura · Obrigado e pódio (`UltimaEdicao`) · Como funciona (B4+B10) · Tema a tema (`TemaATema`, B17 lâminas das 17 edições) · O festival em Natal (`NaCidade`, B6) · Quem viveu conta (`QuemViveu`, B11) · Quero participar (`Portas`, bloco ciano) · Quem faz o festival (`Agradecimento`, B14). Registros, Trajetória, Reconhecimento, FacaParte e Realização saíram da Home (arquivos mantidos); as linhas abaixo sobre eles são histórico.
 - Botões: cor da página de destino (`<Botao className="d-edicoes|d-awards|d-participar|d-contato|d-curiosidades|d-festival">`; `d-mesma` = creme no fundo da mesma cor). Sem sobretítulo, sem sombra, título e botão com maiúscula no começo. Botão "Ver o que o festival movimenta" e link "Conhecer quem faz o festival" do cinza ficam fora até as páginas existirem.

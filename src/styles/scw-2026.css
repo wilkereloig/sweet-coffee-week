@@ -158,8 +158,8 @@
    repete a cor da vizinha — cyan cobria Edições e Apoiar ao mesmo tempo, o que
    derrotava o propósito da regra. Edições virou laranja, Participar herdou o
    cyan e Apoiar o marrom. Espelho em JS: PAGE_COLORS, src/components/nav.jsx. */
-/* Curiosidades amarelo; Guia chocolate (provisória). Home segue amarela até o ok do chocolate. */
-body.route-home            { --scw-pagina: #FDBB1A; --scw-pagina-tinta: #3D1308; }
+/* Home = chocolate (aprovado pelo Wilker, 12/12); Curiosidades amarelo; Guia chocolate (provisória). */
+body.route-home            { --scw-pagina: #3D1308; --scw-pagina-tinta: #FEF0DD; }
 body.route-curiosidades    { --scw-pagina: #FDBB1A; --scw-pagina-tinta: #3D1308; }
 body.route-guia            { --scw-pagina: #3D1308; --scw-pagina-tinta: #FEF0DD; }
 body.route-edicoes         { --scw-pagina: #FF4810; --scw-pagina-tinta: #3D1308; }

@@ -30,7 +30,7 @@ export const PAGE_COLORS = {
 
 /* Folha do menu no celular: cor da página aberta pelo manual §04 (Wilker 12/12). */
 const COR_FOLHA = {
-  home: ['#FDBB1A', '#3D1308'], edicoes: ['#FF4810', '#3D1308'], curiosidades: ['#FDBB1A', '#3D1308'],
+  home: ['#3D1308', '#FEF0DD'], edicoes: ['#FF4810', '#3D1308'], curiosidades: ['#FDBB1A', '#3D1308'],
   'historico-awards': ['#4D257E', '#FEF0DD'], participar: ['#01AFCC', '#3D1308'], apoiar: ['#01AFCC', '#3D1308'],
   contato: ['#F10767', '#3D1308'], guia: ['#3D1308', '#FEF0DD'],
 }
