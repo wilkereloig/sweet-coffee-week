@@ -1173,7 +1173,9 @@
 .scw-raiz .hm-ult__podio { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .hm-ult__item { flex: 1 1 0; min-width: 0; }
 .hm-ult__item.is-primeiro { flex-grow: 1.6; }
-.hm-ult__item img { width: 100%; height: auto; border-radius: 16px; }
+.hm-ult__foto { position: relative; }
+.hm-ult__foto > img:first-child { width: 100%; height: auto; border-radius: 16px; }
+.scw-raiz .hm-ult__logo { position: absolute; top: 8px; left: 8px; width: clamp(40px, 34%, 76px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--scw-creme); }
 .hm-ult__item p { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font: 700 15px/1.3 var(--scw-font-ui); }
 .hm-ult__lugar { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-top: -3px; border-radius: 50%; background: var(--scw-creme); color: var(--scw-choco); font: 900 14px/1 var(--scw-font-slab); }
 .hm-ult__item.is-primeiro .hm-ult__lugar { background: var(--scw-amarelo); }
@@ -1186,6 +1188,16 @@
   .hm-ult__item { flex: 1 1 calc(50% - 6px); max-width: calc(50% - 6px); }
   .hm-ult__item.is-primeiro:first-child:not(:has(+ .is-primeiro)) { flex-basis: 100%; max-width: 100%; }
 }
+
+.hm-ult__casas { margin-top: clamp(56px, 6vw, 96px); text-align: center; }
+.hm-ult__casas-titulo { margin: 0; font: 900 clamp(28px, 3vw, 44px)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.hm-ult__casas-texto { max-width: 52ch; margin: 14px auto 0; font: 400 clamp(17px, 1.3vw, 20px)/1.5 var(--scw-font-ui); }
+.scw-raiz .hm-ult__fila { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 1.4vw, 20px); margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; list-style: none; }
+.hm-ult__fila a { display: block; width: clamp(68px, 7vw, 104px); border-radius: 50%; transition: transform .2s ease; }
+.hm-ult__fila a:hover { transform: scale(1.08); }
+.hm-ult__fila a:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
+.hm-ult__fila img { display: block; width: 100%; height: auto; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .hm-ult__fila a { transition: none; } }
 
 /* 07 Agradecimento: quem fez a edição, marcas sobre branco. */
 .hm-grato { padding: clamp(56px, 6vw, 104px) var(--scw-trilho); background: #fff; color: var(--scw-choco); }

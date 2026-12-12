@@ -242,11 +242,14 @@ export const ULTIMA_EDICAO = {
   lovers: { titulo: 'Super Sweet Lovers:', texto: 'Matheus Mariz, Maira Grazielle e Augusto Matiass, que mais visitaram as casas na Caça aos Carimbos.' },
   nota: 'Empate divide a mesma colocação. Imagens dos combos são ilustrativas.',
   secundaria: 'Rever a edição Cartoon',
+  casas: {
+    titulo: (n) => `Obrigado às ${n} casas participantes.`,
+    texto: 'Cada uma criou um combo autoral e recebeu a cidade durante onze dias. Toque na logo para seguir no Instagram.',
+  },
 }
 
 /* --- 07 Agradecimento ------------------------------------------------------ */
 export const AGRADECIMENTO = {
   titulo: 'Obrigado a quem fez a Cartoon acontecer.',
-  casas: (n) => `Às ${n} casas participantes, que criaram os combos da edição e receberam a cidade durante onze dias.`,
   creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio', realizacao: 'Realização' },
 }
