@@ -628,3 +628,11 @@ body { hyphens: manual; }
   .bk-ch { padding-bottom: 200px; } .bk-ch .cx-h2 { max-width: 16ch; }
   .bk-chf { width: 240px; right: -40px; bottom: -60px; } .bk-chi { width: 80px; height: 80px; translate: -10px -14px; }
 }
+
+/* ---------- selo = forma fluida + lettering original por cima (Wilker, 12/12) ---------- */
+scw-forma.selo { display: grid !important; place-items: center; width: 200px; aspect-ratio: 1; }
+/* proporção do vetor original: a forma ocupa 87% da caixa do selo e o lettering, a caixa inteira (passa um pouco da borda, como no original). A forma viva ocupa ~96,6% da dela, então o lettering vai a 111% */
+scw-forma.selo .lettering { display: block; width: 111%; margin-inline: -5.5%; }
+scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
+.errados scw-forma.selo { width: 88px; }
+.selo-week scw-forma.selo { width: 88px; }

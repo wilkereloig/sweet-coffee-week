@@ -67,7 +67,8 @@ class ScwForma extends HTMLElement {
     // medido no selo original: 40 ondas, senoide pura, amplitude = 7,1% da largura de cada onda.
     // aqui muda só quantas ondas cabem; a proporção de cada onda é a do selo.
     // mínimo 9: com menos ondas a forma pequena vira engrenagem
-    this.n=Math.max(9,Math.min(40,Math.round(px/14)));
+    // ondas="40": número fixo (o selo da logo tem sempre as 40 do vetor)
+    this.n=+this.getAttribute('ondas')||Math.max(9,Math.min(40,Math.round(px/14)));
     this.amp=0.071*2*Math.PI*50/this.n;
     this.desenhar();
   }
