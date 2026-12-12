@@ -85,6 +85,10 @@ Com resultado divulgado: **O capítulo final da Cartoon: os destaques da ediçã
   movimentado nas casas · mais de 1,6 milhão de interações no Instagram
 - Frase de apoio: Duas em cada três marcas voltaram para outra edição.
 - Nota: "Totais das 17 edições. A edição Cartoon ainda está em apuração."
+- ⚠️ **Combos e movimento em revisão (12/12):** os totais registrados (44 mil, R$ 1,1 mi) ficam muito abaixo
+  do real, porque as planilhas guardam só parte das vendas. Uma estimativa por edição (casas × combos por casa × preço)
+  dá cerca de 250 mil combos e R$ 7 mi, mas é modelo, não dado. Proposta: publicar um piso arredondado
+  ("+200 mil combos", "+R$ 5 milhões") **só depois que a F2 validar**. Até lá, a Home não mostra esses dois números (aguarda ok do Wilker).
 - Ação: "Ver o que o festival movimenta" → `/impacto`
 
 ### 1.5 Vozes
