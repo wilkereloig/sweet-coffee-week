@@ -9,7 +9,7 @@
     mapa:[2,3],relogio:[2],calendario:[5],busca:[3],compartilhar:[2,3],'link-externo':[2],foto:[2],
     usuario:[2,3],sair:[2,3],engrenagem:[2],lapis:[2],lixeira:[3,4],mais:[2],upload:[2,3],download:[2,3],
     alerta:[2,3],sucesso:[2],info:[2,3],apoiador:[3,4],
-    'bebida-gelada':[3],pote:[3],combo:[0,1],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[4],curadoria:[2,3],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[4,5],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[3],novo:[2,3],festa:[3,4,5],duvidas:[2,3,4],marcas:[0,1],
+    'bebida-gelada':[3],pote:[3],combo:[4,5,8],'manga-confeitar':[2,3],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[4],curadoria:[2,3],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[4,5],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[3],novo:[2,3],festa:[3,4,5],duvidas:[2,3,4],marcas:[0,1],
     'sem-gluten':[9],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4],carro:[2],wifi:[0,1],
     brigadeiro:[2,3],donut:[2,3,4,5],'fatia-de-torta':[3,4],sorvete:[0,1],picole:[3],cookie:[2,3,4],pudim:[3],macaron:[4],
     empada:[2],pastel:[2],sanduiche:[2],tapioca:[2,3],
@@ -20,7 +20,7 @@
   // gesto de cada ícone no mouse (uma vez, sem loop): o movimento é o do objeto. [gesto, peças que se mexem (índices); sem peças = o ícone inteiro]
   const GESTO={abrir:['desce'],acessivel:['inclina'],alcance:['amplia'],alerta:['tremor'],ampliar:['amplia'],apoiador:['acena'],apoio:['aperta'],atendimento:['acena'],avaliacao:['brilha'],
     'bebida-gelada':['serve'],bolo:['chama',[4,5]],brigadeiro:['salto'],busca:['olha'],cadeado:['tremor'],'cafe-gelado':['pula',[2,3,5]],cafe:['vapor',[4,5]],calendario:['folheia'],carregando:['gira'],carro:['avanca'],casa:['salto'],
-    cha:['folha',[4,5]],coco:['rola'],colher:['mexe'],combo:['trio',[[0,1],[2,3],[4,5]]],compartilhar:['diagonal'],compra:['salto'],cookie:['acende',[2,3,4]],coracao:['bate'],coxinha:['gelatina'],cupcake:['cereja',[4,5]],curadoria:['brilha'],
+    cha:['folha',[4,5]],coco:['rola'],colher:['mexe'],combo:['trio',[[0,1,2,3,4,5],[6,7,8],[9,10]]],'manga-confeitar':['aperta'],compartilhar:['diagonal'],compra:['salto'],cookie:['acende',[2,3,4]],coracao:['bate'],coxinha:['gelatina'],cupcake:['cereja',[4,5]],curadoria:['brilha'],
     delivery:['avanca'],depoimento:['fala'],descobrir:['olha'],documento:['folheia'],donut:['rola'],download:['desce',[2,3]],duvidas:['inclina'],edicao:['folheia'],empada:['aperta'],engrenagem:['gira60'],envelope:['aba',[2,3]],erro:['tremor'],
     espresso:['vapor',[4]],estrela:['brilha'],'fatia-de-torta':['pula',[3,4]],fechar:['gira90'],feito:['carimba'],festa:['estoura'],folha:['balanca'],foto:['clique'],guia:['brilha'],historico:['volta'],impacto:['amplia'],imprensa:['folheia'],
     info:['pulso'],instagram:['clique'],laco:['balanca'],lapis:['escreve'],'link-externo':['diagonal'],lixeira:['tampa',[2]],loja:['toldo',[0,1]],macaron:['aperta'],mais:['gira90'],mapa:['desdobra'],marcas:['brilha'],medalha:['pendulo',[2,3]],
