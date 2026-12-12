@@ -199,3 +199,25 @@
     mapa.innerHTML = P.map(([n, rota, cor, txt, bs]) => `<div class="pg" style="--p:${C(cor)};--c:${C(txt)}"><div class="pg-cab"><b>${n}</b><small>${rota}</small></div><ol>${bs.map(([c, l, k]) => `<li class="${k || ''}"><code>${c}</code>${l}</li>`).join('')}</ol></div>`).join('');
   }
 })();
+
+
+/* Quebra de linha (§05): palavra curta desce com a seguinte; nome do festival, número + unidade e data não se separam. */
+(() => {
+  const NB = '\u00a0';
+  const curtas = /(^|[\s(])(e|o|a|os|as|de|da|do|das|dos|em|no|na|nos|nas|um|uma|ao|à|com|por|que|se|é)\s+/gi;
+  const regras = [
+    [/Sweet & Coffee Week/g, 'Sweet' + NB + '&' + NB + 'Coffee' + NB + 'Week'],
+    [/(\d[\d.,]*)\s+(?=[a-zà-ú%])/gi, '$1' + NB],
+    [/(R\$|\+)\s+(?=\d)/g, '$1' + NB],
+    [/(\d)\s+(a|de)\s+(\d)/g, '$1' + NB + '$2' + NB + '$3'],
+  ];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('code, pre, script, style, svg, textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for (let n; (n = w.nextNode());) {
+    let t = n.nodeValue; if (!t.trim()) continue;
+    if (parseFloat(getComputedStyle(n.parentElement).fontSize) > 32) continue; // título grande: só o balance, senão a palavra amarrada estoura a coluna
+    const o = t;
+    t = t.replace(curtas, (m, a, p) => a + p + NB).replace(curtas, (m, a, p) => a + p + NB);
+    for (const [re, to] of regras) t = t.replace(re, to);
+    if (t !== o) n.nodeValue = t;
+  }
+})();

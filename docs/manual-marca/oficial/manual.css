@@ -197,7 +197,7 @@ scw-forma.chip { display: grid; place-items: center; }
 .f-ret > img { aspect-ratio: 4/3; }
 .f-cheia { width: 100%; aspect-ratio: 16/7; object-fit: cover; object-position: center 55%; margin-top: clamp(28px, 3vw, 44px); }
 .f-sob { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: end; padding-top: 24px; }
-.f-heroi { position: relative; overflow: hidden; background: var(--scw-creme); min-height: min(88vh, 760px); display: grid; align-items: center; margin-block: clamp(48px, 6vw, 88px); }
+.f-heroi { position: relative; overflow: hidden; background: var(--scw-creme); min-height: min(88vh, 760px); display: grid; grid-template-columns: minmax(0,1fr); align-items: center; margin-block: clamp(48px, 6vw, 88px); }
 .f-heroi .w { position: relative; z-index: 1; }
 .f-heroi-t { max-width: 500px; display: grid; gap: 20px; }
 .f-heroi scw-forma { position: absolute; width: min(1100px, 130vw); aspect-ratio: 1; right: -34%; top: 50%; translate: 0 -50%; }
@@ -419,7 +419,7 @@ scw-forma.chip { display: grid; place-items: center; }
 .nu-formas figure { display: grid; gap: 12px; align-content: start; font: 400 var(--scw-t-nota)/1.4 var(--scw-font-ui); }
 .nu-formas figcaption b { display: block; font: 900 18px var(--scw-font-slab); }
 .nu-card { aspect-ratio: 1; border-radius: var(--scw-r); padding: 24px; display: grid; align-content: end; gap: 8px; }
-.nu-card small { font: 900 22px/1 var(--scw-font-slab); }
+.nu-card small { font: 700 18px/1.25 var(--scw-font-texto); }
 .nu-forma { display: grid; place-items: center; }
 .nu-forma > * { grid-area: 1 / 1; }
 .nu-forma scw-forma { width: 100%; aspect-ratio: 1; }
@@ -582,3 +582,19 @@ scw-forma.chip { display: grid; place-items: center; }
 /* título dentro de bloco: sem a margem do navegador; o respiro vem do gap do bloco */
 .bk-tela :is(h3, h4, p, ol, ul, blockquote) { margin-block: 0; }
 .bk-ps h4 { margin-bottom: 10px; }
+
+/* ---------- quebra de linha (§05) ---------- */
+:where(h1, h2, h3, h4, summary, .cx-h1, .cx-h2, .cx-h3, .lead, .a-bal, figcaption b, .mos .ct b, .bk-cab b) { text-wrap: balance; }
+:where(p, li, figcaption, dd, .texto, .cx-corpo, .cx-lead) { text-wrap: pretty; }
+body { hyphens: manual; }
+.qb { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--scw-gap-grade); margin-top: 16px; }
+.qb figure { margin: 0; display: grid; gap: 12px; font: 400 var(--scw-t-nota)/1.4 var(--scw-font-ui); }
+.qb figcaption b { display: block; font: 900 18px var(--scw-font-slab); }
+.qb-ex { background: var(--scw-ciano); border-radius: var(--scw-r); padding: 28px; display: grid; align-content: end; min-height: 200px; }
+.qb-ex b { width: 250px; font: 900 28px/1.05 var(--scw-font-slab); color: var(--scw-choco); }
+.qb-ex.nao b { white-space: nowrap; }
+.qb-ex.nao { opacity: .55; }
+.qb-regras { margin-top: 24px; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; padding-left: 20px; }
+.qb-regras code { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .qb { grid-template-columns: 1fr; } .qb-ex b { width: auto; max-width: 250px; } }
+@media (max-width: 520px) { .mv-r { grid-template-columns: minmax(0,1fr); } }
