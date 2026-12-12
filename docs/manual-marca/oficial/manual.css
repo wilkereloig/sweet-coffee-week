@@ -621,13 +621,13 @@ body { hyphens: manual; }
 .bk-ch { min-height: 280px; }
 .bk-ch .cx-h2 { max-width: min(16ch, calc(100% - 220px)); }
 .bk-chf { width: 320px; right: -60px; bottom: -70px; display: grid !important; place-items: center; color: var(--scw-choco); }
-.bk-chi { width: 104px; height: 104px; translate: -18px -22px; }
+.bk-chi { width: 104px; height: 104px; }
 .bk-ch .bk-chi .par .cheio { opacity: 1; } .bk-ch .bk-chi .par .cont { opacity: 0; }  /* destaque: sempre cheio, duas cores */
 .bt:not(.bt-ic):not(.bt-linha) { padding: 0 26px; }
 .bt:not(.bt-ic):not(.bt-linha):is(:hover, :focus-visible) { padding: 0 34px; }
 @media (max-width: 760px) {
   .bk-ch { padding-bottom: 200px; } .bk-ch .cx-h2 { max-width: 16ch; }
-  .bk-chf { width: 240px; right: -40px; bottom: -60px; } .bk-chi { width: 80px; height: 80px; translate: -10px -14px; }
+  .bk-chf { width: 240px; right: -40px; bottom: -60px; } .bk-chi { width: 80px; height: 80px; }
 }
 
 /* ---------- selo = forma fluida + lettering original por cima (Wilker, 12/12) ---------- */
@@ -664,3 +664,27 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
   transition: opacity 460ms var(--mo-ease), translate 620ms var(--mo-mola), background-color 320ms var(--mo-ease), color 320ms var(--mo-ease), padding 460ms var(--mo-mola); }
 .bk-ab.mostra .bk-abb, .bk-abb:focus-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .bk-abf .bk-abb { translate: 0 0; transition: opacity 300ms linear; } }
+
+/* ---------- número em círculo: centrado pelo algarismo (Wilker, 12/12) ----------
+   o text-box não corta dentro de grid; a Nexa Slab deixa o algarismo 0,12em alto.
+   Medido em 8× ampliado: compensa empurrando o conteúdo 0,12em para baixo. */
+.bk-pos, .vz-regras li::before { box-sizing: border-box; padding-top: .24em; }
+
+/* ---------- B13 · formulário: ritmo, rótulos alinhados, opções do mesmo desenho dos campos (Wilker, 12/12) ---------- */
+.bk-fm { gap: 28px 20px; }
+.bk-fm legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; }      /* legenda alinhada aos rótulos, com o mesmo respiro */
+.bk-fm legend + * { clear: both; }
+.bk-fm fieldset { gap: 0; }
+.bk-op { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }       /* as opções ocupam a largura toda, como os campos */
+.bk-op label { border: 2px solid var(--scw-filete); padding: 0 20px; font: 600 16px var(--scw-font-ui); }
+.bk-op label:hover { border-color: var(--scw-choco); }
+.bk-op label:has(input:checked) { border-color: var(--scw-choco); }
+.bk-fm .bt { margin-top: 4px; }
+@media (max-width: 760px) { .bk-op { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bk-op label { padding: 0 12px; gap: 8px; font-size: 15px; } .bk-fm .bt { justify-self: stretch; justify-content: center; } }
+
+/* B15: o ícone segue a margem do bloco (a mesma do título e do botão): a tinta do ícone
+   encosta na margem da direita e fica no meio da altura do texto; a forma fica atrás */
+.bk-ch .bk-chi { --m: clamp(24px, 4vw, 48px); position: absolute; z-index: 1; right: calc(var(--m) - var(--ic-folga, 0px)); top: 50%; translate: 0 -50%; color: var(--scw-choco); }
+@media (max-width: 760px) { .bk-ch .bk-chi { top: auto; bottom: calc(var(--m) - var(--ic-folga, 0px)); translate: none; } }
+.bk-ch .bk-chf { right: calc(clamp(24px, 4vw, 48px) + 52px - 160px); top: 50%; bottom: auto; translate: 0 -50%; }  /* forma centrada no ícone, cortada pela borda */
+@media (max-width: 760px) { .bk-ch .bk-chf { right: calc(clamp(24px, 4vw, 48px) + 40px - 120px); top: auto; bottom: calc(clamp(24px, 4vw, 48px) + 40px - 120px); translate: none; } }
