@@ -636,3 +636,12 @@ scw-forma.selo .lettering { display: block; width: 111%; margin-inline: -5.5%; }
 scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 .errados scw-forma.selo { width: 88px; }
 .selo-week scw-forma.selo { width: 88px; }
+
+/* ---------- §14 · faixa de números: tudo cabe, mesmo tamanho nos quatro ---------- */
+.nu-faixa > div { container-type: inline-size; padding: 36px 32px 32px; gap: 14px; align-content: space-between; }
+/* o tamanho sai da largura da célula: o número mais longo (+ R$ 5 milhões) sempre cabe, e os quatro ficam iguais */
+.nu-faixa .nu-big { font-size: min(88px, 24cqi); }
+/* "+" e "R$" sobem até o topo do algarismo; a unidade fica na linha de base */
+.nu-big .nu-mais, .nu-big .nu-u:first-of-type:not(:last-child) { align-self: flex-start; padding-top: .08em; }
+.nu-big .nu-u:last-child { margin-inline: .14em 0; }
+.nu-faixa small { max-width: 22ch; }
