@@ -130,4 +130,76 @@
     }
   }
   document.querySelectorAll('.palco-bt a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  // ---------- manual único (seções 01, 13–16) ----------
+  // ícone avulso: par contorno → cheio; a 2ª cor é amarelo no escuro e magenta no claro
+  document.querySelectorAll('[data-ic-fixo]').forEach(el => {
+    const esc = el.closest('.escuro, .bk-pd, .bk-rd');
+    el.innerHTML = par(el.dataset.icFixo, 'currentColor', esc ? C('amarelo') : C('magenta'));
+    const pai = el.closest('a, label, .mv-q, .bk-pdc, .bk-ps > div, .es-atr > div') || el.parentElement;
+    pai.classList.add('ic-anima');
+  });
+  document.querySelectorAll('.bk-tela a[href="#"], .carta-ex a[href="#"], .mv-pag a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  // número que conta até o valor, uma vez (vírgula decimal preservada)
+  const contaAte = el => {
+    const alvo = parseFloat(el.dataset.n.replace(',', '.')), dec = (el.dataset.n.split(/[.,]/)[1] || '').length, t0 = performance.now();
+    const f = t => { const p = Math.min(1, (t - t0) / 900), v = alvo * (1 - (1 - p) ** 3); el.textContent = v.toFixed(dec).replace('.', ','); if (p < 1) requestAnimationFrame(f); else el.textContent = el.dataset.n; };
+    requestAnimationFrame(f);
+  };
+
+  // ritmo: tocar numa linha leva a bolinha de um lado ao outro com a duração e a curva dela
+  document.querySelectorAll('.mv-r').forEach(r => r.addEventListener('click', () => r.classList.toggle('vai')));
+
+  // repertório: no mouse ou ao tocar; no celular, também ao chegar ao meio da tela
+  const qs = [...document.querySelectorAll('.mv-q')];
+  const liga = (q, v) => { if (v === q.classList.contains('on')) return; q.classList.toggle('on', v); const n = q.querySelector('.nm'); if (v && n && !reduz) contaAte(n); };
+  qs.forEach(q => {
+    q.addEventListener('mouseenter', () => liga(q, true)); q.addEventListener('mouseleave', () => liga(q, false));
+    q.addEventListener('click', () => liga(q, !q.classList.contains('on')));
+  });
+  if (matchMedia('(hover: none)').matches && qs.length) {
+    const io2 = new IntersectionObserver(es => es.forEach(e => liga(e.target, e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+    qs.forEach(q => io2.observe(q));
+  }
+
+  // faixa de números: conta quando aparece
+  document.querySelectorAll('[data-conta]').forEach(fx => {
+    if (reduz) return;
+    const io3 = new IntersectionObserver(es => { if (es[0].isIntersecting) { fx.querySelectorAll('[data-n]').forEach(contaAte); io3.disconnect(); } }, { threshold: .5 });
+    io3.observe(fx);
+  });
+
+  // transição de página: o conteúdo sai em 180 ms, o traço desliza e troca de cor, a página nova entra
+  const mp = document.getElementById('mv-pag');
+  if (mp) {
+    const itens = [...mp.querySelectorAll('.mv-menu span')], tr = mp.querySelector('.mv-traco'), corpo = mp.querySelector('.mv-corpo');
+    const cores = [C('pag-festival'), C('pag-edicoes'), C('pag-awards')]; let at = 1;
+    const poe = () => { const s = itens[at]; tr.style.left = s.offsetLeft + 'px'; tr.style.width = s.offsetWidth + 'px'; tr.style.background = cores[at]; corpo.style.setProperty('--p', cores[at]); };
+    poe(); addEventListener('resize', poe);
+    mp.querySelector('.bt').addEventListener('click', e => {
+      e.preventDefault(); corpo.classList.add('sai');
+      setTimeout(() => { itens[at].classList.remove('on'); at = (at + 1) % itens.length; itens[at].classList.add('on'); poe(); corpo.classList.remove('sai'); }, reduz ? 0 : 180);
+    });
+  }
+
+  // páginas: blocagem de cada página (códigos do §15)
+  const mapa = document.getElementById('pg-mapa');
+  if (mapa) {
+    const P = [
+      ['Festival (Home)', '/', 'pag-home', 'creme', [['B2', 'abertura: festa da cidade', 'h'], ['B6', 'a última edição: quando, números, 1º de cada categoria', 'cor'], ['B10', 'como funciona'], ['B5', 'o festival em Natal, em resumo', 'alto'], ['B11', 'vozes'], ['B7', 'tema a tema'], ['B4', 'Sweet Awards'], ['B15', 'faça parte', 'cor'], ['B14', 'quem faz o festival']]],
+      ['O festival em Natal', '/impacto', 'pag-festival', 'creme', [['B3', 'abertura e índice da página', 'h'], ['B6', 'nas casas: combos, movimento, retorno'], ['B5', 'na cidade: QR, mapas, visitantes', 'alto'], ['B7', 'na cultura: três temas que marcaram'], ['B6', 'quem prova: a nota na forma', 'cor'], ['B6', 'nas redes'], ['B8', 'na imprensa: matérias, veículo e ano'], ['—', 'de onde vêm os números'], ['B15', 'faça parte', 'esc']]],
+      ['Edições', '/edicoes', 'pag-edicoes', 'choco', [['B3', 'abertura com a linha do tempo', 'h'], ['B7', '17 capítulos, um por edição', 'alto'], ['B15', 'o próximo capítulo começa com uma casa', 'cor']]],
+      ['Edição', '/edicoes/2026-1', 'pag-edicoes', 'choco', [['B3', 'ficha: período, marcas, categorias', 'h'], ['B4', 'a história da edição'], ['B5', 'os combos da edição', 'alto'], ['B8', 'as marcas (logos soltas, sem posição)'], ['B9', 'Sweet Awards da edição', 'cor'], ['—', 'edição anterior e próxima'], ['B15', 'dar a minha opinião']]],
+      ['Curiosidades', '/curiosidades', 'pag-curiosidades', 'choco', [['B3', 'abertura com busca', 'h'], ['B8', 'as marcas que mais voltaram'], ['B8', 'as mais premiadas'], ['B4', 'alguém esteve em todas?'], ['B5', 'dez anos em fatos', 'alto'], ['—', 'todas as marcas, de A a Z'], ['B15', 'conhecer as edições', 'cor']]],
+      ['Marca', '/marcas/nome', 'pag-curiosidades', 'choco', [['B3', 'logo e "esteve em N edições"', 'h'], ['—', 'as edições em que esteve'], ['B5', 'os combos', 'alto'], ['B9', 'no Sweet Awards'], ['—', 'onde acompanhar'], ['B15', 'esta é a sua casa? Painel SCW', 'cor']]],
+      ['Sweet Awards', '/sweet-awards', 'pag-awards', 'creme', [['B2', 'o prêmio que o público entrega', 'h'], ['B9', 'todos os pódios, com seletor de edição', 'cor'], ['B6', 'a última edição, avaliada por quem provou'], ['B10', 'quem prova dá a nota: os 7 critérios'], ['B4', 'Super Sweet Lover'], ['B8', 'quem mais subiu ao pódio'], ['B15', 'ver as premiadas', 'esc']]],
+      ['Participar', '/participar', 'pag-participar', 'choco', [['B2', 'sua casa na vitrine do festival', 'h'], ['B6', 'uma edição põe a cidade para olhar', 'cor'], ['B5', 'gente que sai de casa para provar', 'alto'], ['B11', 'depoimentos em vídeo'], ['B10', 'o que toda casa leva (sem número)'], ['B10', 'do interesse ao combo no balcão'], ['B12', 'antes de registrar'], ['B15', 'comece a conversa', 'cor']]],
+      ['Quero participar', '/quero-participar', 'pag-participar', 'choco', [['B3', 'abertura curta', 'h'], ['B13', 'passo 1 · você'], ['B13', 'passo 2 · o estabelecimento'], ['B13', 'passo 3 · envio']]],
+      ['Apoiar', '/apoiar', 'pag-apoiar', 'choco', [['B3', 'sua marca diante de quem sai de casa para provar', 'h'], ['B14', 'quem esteve com o festival na última edição'], ['B6', 'dez anos de público', 'cor'], ['B5', 'do feed ao balcão das casas', 'alto'], ['B4', 'formatos que já aconteceram'], ['B13', 'conte como a sua marca quer apoiar']]],
+      ['Dúvidas e contato', '/duvidas', 'pag-duvidas', 'creme', [['B3', 'abertura com busca', 'h'], ['—', 'quem é você? quatro portas'], ['B12', 'vou provar'], ['B12', 'tenho uma casa'], ['B12', 'quero apoiar ou sou da imprensa'], ['B12', 'tive um problema'], ['B13', 'escreva para a organização', 'cor']]],
+      ['Página não encontrada', '/404', 'pag-home', 'creme', [['B3', 'esta página saiu do cardápio, com o mascote desconfiado', 'h'], ['—', 'botão: ir para o festival']]]
+    ];
+    mapa.innerHTML = P.map(([n, rota, cor, txt, bs]) => `<div class="pg" style="--p:${C(cor)};--c:${C(txt)}"><div class="pg-cab"><b>${n}</b><small>${rota}</small></div><ol>${bs.map(([c, l, k]) => `<li class="${k || ''}"><code>${c}</code>${l}</li>`).join('')}</ol></div>`).join('');
+  }
 })();
