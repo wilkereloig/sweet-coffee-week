@@ -96,6 +96,7 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 .t-bloco { font-size: var(--scw-t-bloco); } .t-lead { font-size: var(--scw-t-lead); }
 .t-corpo { font-size: var(--scw-t-corpo); max-width: var(--scw-medida); }
 .t-ui { font: 600 var(--scw-t-ui) var(--scw-font-ui); }
+.tipos .bt { justify-self: start; }
 
 /* ---------- forma fluida ---------- */
 scw-forma { display: block; max-width: 100%; }
@@ -176,7 +177,7 @@ scw-forma.chip { display: grid; place-items: center; }
 .bt:active { transform: scale(.965); }
 .bt .par { width: 26px; height: 26px; }
 /* link: linha reta que vira onda no mouse */
-.bt-linha { height: auto; padding: 6px 2px 14px; background: none; border-radius: 0; font-size: 18px; font-weight: 700; }
+.bt-linha { height: auto; padding: 6px 2px 14px; background: none; border-radius: 0; }
 .bt-linha .tx { display: inline-flex; gap: 8px; }
 .bt-linha .onda { position: absolute; left: 0; bottom: 0; width: 100%; height: 10px; overflow: visible; }
 .bt-linha .onda path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; transition: stroke 350ms var(--curva); }
