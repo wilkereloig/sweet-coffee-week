@@ -1,4 +1,5 @@
 import React from 'react'
+import { TituloSecao } from '../TituloSecao'
 import SWEET_COFFEE_HISTORY from '../../../data/sweetCoffeeHistory'
 import { editionCover, fotoPremiado } from '../../../data/imageLibrary'
 import { CARTOON_AWARDS } from '../../../data/cartoonAwardsResults'
@@ -73,7 +74,7 @@ export function TemaATema({ ir }) {
 
   return (
     <section className="scw-secao hm-temas" aria-labelledby="hm-temas-titulo">
-      <h2 id="hm-temas-titulo" className="hm-h2">{T.titulo}</h2>
+      <TituloSecao id="hm-temas-titulo" icone="laco" det={'#FF4810'}>{T.titulo}</TituloSecao>
       <div
         className="hm-cardapio"
         ref={caixa}

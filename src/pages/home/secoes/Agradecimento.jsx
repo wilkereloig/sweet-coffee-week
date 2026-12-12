@@ -1,4 +1,5 @@
 import React from 'react'
+import { TituloSecao } from '../TituloSecao'
 import { AGRADECIMENTO, QUEM_FAZ as T } from '../../../data/conteudo/home'
 import { LOGO_F2, MARCAS_PARCEIROS as M } from '../../../data/imageLibrary'
 
@@ -16,7 +17,7 @@ const Logo = ({ marca }) => (
 export function Agradecimento() {
   return (
     <section className="hm-grato" aria-labelledby="hm-grato-titulo">
-      <h2 id="hm-grato-titulo" className="hm-h2 hm-grato__titulo">{T.titulo}</h2>
+      <TituloSecao id="hm-grato-titulo" icone="coracao" det={'#F10767'} className="hm-grato__titulo">{T.titulo}</TituloSecao>
       <p className="hm-grato__edicao">{T.edicao}</p>
       <dl className="hm-grato__creditos">
         <div><dt>{C.patrocinador}</dt><dd><Logo marca={M.sicredi} /></dd></div>

@@ -1,4 +1,5 @@
 import React from 'react'
+import { TituloSecao } from '../TituloSecao'
 import { DEPOIMENTOS } from '../../../data/conteudo/participar'
 import { logoCartoon } from '../../../data/cartoonParticipantes'
 import { VIVEU as T } from '../../../data/conteudo/home'
@@ -35,7 +36,7 @@ export function QuemViveu({ ir }) {
   }
   return (
     <section className="scw-secao scw-secao--bege hm-viveu" aria-labelledby="hm-viveu-titulo">
-      <h2 id="hm-viveu-titulo" className="hm-h2">{T.titulo}</h2>
+      <TituloSecao id="hm-viveu-titulo" icone="depoimento" det={'#01AFCC'}>{T.titulo}</TituloSecao>
       <figure className="hm-conversa" style={{ '--balao': d.cor[0], '--balao-tinta': d.cor[1], '--rabo': atual }}>
         <blockquote className="hm-conversa__balao" key={d.slug} id="hm-conversa-fala" aria-live="polite">
           <p>{d.frase.replace(/^“|”$/g, '')}</p>

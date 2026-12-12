@@ -1,4 +1,5 @@
 import React from 'react'
+import { TituloSecao } from '../TituloSecao'
 import { PARTICIPAR as T } from '../../../data/conteudo/home'
 import IconeSCW from '../../../components/IconeSCW'
 import { Botao } from '../../../components/Botao'
@@ -13,7 +14,7 @@ import { Botao } from '../../../components/Botao'
 export function Portas({ ir }) {
   return (
     <section className="scw-secao hm-tres" aria-labelledby="hm-tres-titulo">
-      <h2 id="hm-tres-titulo" className="hm-h2">{T.titulo}</h2>
+      <TituloSecao id="hm-tres-titulo" icone="pessoas" det={'#FEF0DD'}>{T.titulo}</TituloSecao>
       <ul className="hm-tres__lista">
         {T.portas.map((p) => (
           <li key={p.id}>

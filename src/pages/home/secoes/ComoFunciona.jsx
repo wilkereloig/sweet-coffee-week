@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { TituloSecao } from '../TituloSecao'
 import { fotosHome } from '../../../data/imageLibrary'
 import { COMO as T } from '../../../data/conteudo/home'
 import IconeSCW, { IconeDuplo } from '../../../components/IconeSCW'
@@ -70,7 +71,7 @@ export function ComoFunciona({ ir }) {
 
   return (
     <section id="festival" className="scw-secao scw-secao--bege hm-como" aria-labelledby="hm-como-titulo">
-      <h2 id="hm-como-titulo" className="hm-h2">{T.titulo}</h2>
+      <TituloSecao id="hm-como-titulo" icone="combo" det={'#F10767'}>{T.titulo}</TituloSecao>
       <div className="hm-mos" ref={grade}>
         <div className="hm-mos__ft hm-mos--principal">
           {camadas.map((foto, i) => (

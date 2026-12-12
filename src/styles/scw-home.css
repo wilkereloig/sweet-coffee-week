@@ -1495,3 +1495,7 @@
 }
 .hm-cardapio__palco .scw-pausa-fotos { position: absolute; right: 14px; top: 14px; z-index: 2; }
 .hm-cardapio__camada img { pointer-events: none; }
+/* Ícone do assunto antes do título (Wilker 12/12). */
+.hm .hm-h2--ic { display: flex; align-items: flex-start; gap: .28em; max-width: 22ch; }
+.hm-h2__ic { flex: none; width: .92em; height: .92em; margin-top: .04em; }
+.hm-h2__ic svg { width: 100%; height: 100%; display: block; }

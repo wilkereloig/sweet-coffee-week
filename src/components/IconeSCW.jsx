@@ -23,6 +23,7 @@ import i_manga_confeitar from '../../docs/manual-marca/icones/source/manga-confe
 import i_coracao from '../../docs/manual-marca/icones/source/coracao.svg?raw'
 import i_pessoas from '../../docs/manual-marca/icones/source/pessoas.svg?raw'
 import i_trajeto from '../../docs/manual-marca/icones/source/trajeto.svg?raw'
+import i_depoimento from '../../docs/manual-marca/icones/source/depoimento.svg?raw'
 import i_pin from '../../docs/manual-marca/icones/source/pin.svg?raw'
 import i_tema from '../../docs/manual-marca/icones/source/tema.svg?raw'
 import i_lapis from '../../docs/manual-marca/icones/source/lapis.svg?raw'
@@ -37,7 +38,7 @@ import '../../docs/manual-marca/icones.js'
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   casa, laco, medalha, loja, megafone, envelope, usuario, mais, cafe,
   festa, 'guia-docura': guiaDocura, combo, cupcake, sanduiche, 'bebida-gelada': bebidaGelada, estrela, foto, atendimento, play, pausa,
-  'manga-confeitar': i_manga_confeitar, 'coracao': i_coracao, 'pessoas': i_pessoas, 'trajeto': i_trajeto, 'pin': i_pin, 'tema': i_tema, 'lapis': i_lapis, 'instagram': i_instagram, 'edicao': i_edicao, 'seta-direita': i_seta_direita, 'seta-esquerda': i_seta_esquerda,
+  'manga-confeitar': i_manga_confeitar, 'coracao': i_coracao, 'pessoas': i_pessoas, 'trajeto': i_trajeto, 'depoimento': i_depoimento, 'pin': i_pin, 'tema': i_tema, 'lapis': i_lapis, 'instagram': i_instagram, 'edicao': i_edicao, 'seta-direita': i_seta_direita, 'seta-esquerda': i_seta_esquerda,
 })
 
 export default function IconeSCW({ nome, cor, cor2, tamanho = 24, contorno = false }) {
