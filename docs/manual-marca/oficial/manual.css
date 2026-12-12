@@ -741,3 +741,7 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
   .conjunto { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; } .conjunto .ic { width: 32px; height: 32px; }
   .conjunto.combos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .conjunto.combos .ic { width: 64px; height: 64px; }
 }
+
+/* menu: Guia da Doçura em destaque — ícone maior e sempre cheio em 2 cores (Wilker 12/12) */
+.bk-menu a.destaque .par-fixo { width: 34px; height: 34px; }
+.bk-menu a.destaque .par .cheio { opacity: 1; } .bk-menu a.destaque .par .cont { opacity: 0; }
