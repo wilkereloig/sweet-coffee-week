@@ -71,7 +71,8 @@ export function UltimaEdicao({ ir }) {
         <div className="hm-ult__casas">
           <h3 className="hm-ult__sub">{T.casas.titulo(CARTOON_PARTICIPANTES.length)}</h3>
           <p>{T.casas.texto}</p>
-          {FAIXAS.map((casas, n) => <Faixa key={n} casas={casas} />)}
+          {/* No celular as duas faixas viram uma fila só, que desliza (análise produto 12/12). */}
+          <div className="hm-ult__faixas">{FAIXAS.map((casas, n) => <Faixa key={n} casas={casas} />)}</div>
         </div>
 
         <div className="hm-acoes">

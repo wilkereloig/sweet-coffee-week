@@ -17,91 +17,11 @@
    a inicial de --base (definidas inline por título). */
 .hm .scw-destaque { color: var(--base, var(--scw-choco)); }
 
-/* Foto de acervo dentro de moldura com proporção: absoluta, porque a moldura
-   só tem altura por `aspect-ratio` e `height: 100%` não resolveria. */
-.hm-festival__foto,
-.hm-voz__foto,
-.hm-mosaico__item,
-.hm-destino__capa,
-.hm-awards__foto { position: relative; overflow: hidden; background: var(--scw-bege); }
-.hm-festival__foto img,
-.hm-voz__foto img,
-.hm-mosaico__item img,
-.hm-destino__capa img,
-.hm-awards__foto img,
-.hm-abre__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Legenda sobre a foto: diz o que o registro mostra e de qual edição é. */
-.hm-festival__foto figcaption,
-.hm-mosaico__item figcaption,
-.hm-awards__foto figcaption {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 1;
-  max-width: calc(100% - 28px);
-  padding: 8px 12px 7px;
-  border-radius: 10px;
-  background: rgba(61, 19, 8, .88);
-  color: var(--scw-creme);
-  font: 700 12px/1.25 var(--scw-font-ui);
-}
-
 /* ============================================================================
    Cabeçalho de seção (rótulo + título à esquerda, apoio à direita)
    ========================================================================= */
-
-.hm-cab {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: clamp(20px, 3vw, 56px);
-  align-items: end;
-  margin-bottom: var(--scw-gap-cabeca);
-}
 .hm .scw-rotulo + .scw-h2 { margin-top: clamp(14px, 1.6vw, 20px); }
-.hm-h2--claro { color: var(--scw-creme); }
-/* Rótulo sobre chapa escura (chocolate, roxo): amarelo, 9,5:1 e 6,5:1. */
-.hm .hm-rotulo--amarelo { color: var(--scw-amarelo); }
-
-.hm-apoio {
-  margin: 0;
-  max-width: 38ch;
-  color: var(--scw-marrom);
-  font: 400 clamp(15.5px, 1.2vw, 17px)/1.6 var(--scw-font-texto);
-  text-wrap: pretty;
-}
-.hm-apoio--clara { color: rgba(254, 240, 221, .8); }
-@media (min-width: 760px) {
-  .hm-cab .hm-apoio { justify-self: end; }
-}
-@media (max-width: 759px) {
-  .hm-cab { grid-template-columns: 1fr; }
-}
-
-.hm-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  color: var(--scw-marrom);
-  font: 700 14.5px/1 var(--scw-font-ui);
-  transition: var(--scw-transicao);
-}
-@media (hover: hover) {
-  .hm-link:hover { color: var(--scw-choco); }
-}
 /* Prefixado: o reset `.scw-raiz a { color: inherit }` (0,1,1) venceria. */
-.scw-raiz .hm-link--escuro { color: var(--scw-choco); }
-.scw-raiz .hm-link--claro { color: var(--scw-creme); }
-@media (hover: hover) {
-  .scw-raiz .hm-link--claro:hover { color: var(--scw-amarelo); }
-}
 
 .hm-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -109,16 +29,10 @@
    onde vivem (chocolate sobre cyan 5,6:1 · chocolate sobre bege 13:1 ·
    chocolate sobre creme 12:1, este no roxo). */
 .scw-raiz .hm-btn--choco { background: var(--scw-choco); color: var(--scw-creme); }
-.scw-raiz .hm-btn--bege { background: var(--scw-bege); color: var(--scw-choco); }
-.scw-raiz .hm-btn--creme { background: var(--scw-creme); color: var(--scw-choco); }
 @media (hover: hover) {
-  .scw-raiz .hm-btn--choco:hover,
-  .scw-raiz .hm-btn--bege:hover { background: var(--scw-creme); color: var(--scw-choco); }
-  .scw-raiz .hm-btn--creme:hover { background: var(--scw-amarelo); color: var(--scw-choco); }
+  .scw-raiz .hm-btn--choco:hover { background: var(--scw-creme); color: var(--scw-choco); }
 }
-.scw-raiz .hm-btn--choco:active,
-.scw-raiz .hm-btn--bege:active,
-.scw-raiz .hm-btn--creme:active { transform: translateY(1px); }
+.scw-raiz .hm-btn--choco:active { transform: translateY(1px); }
 
 /* ============================================================================
    01 Abertura — o festival (ou a edição em destaque, mesma grade)
@@ -161,14 +75,6 @@
   .hm-abre__forma { top: -91vw; bottom: auto; left: -21vw; width: 182vw; transform: none; }
 }
 
-.hm-abre__estado {
-  margin: 0;
-  font: 700 12px/1.25 var(--scw-font-ui);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--scw-amarelo);
-}
-
 .hm-abre__titulo {
   margin-top: clamp(18px, 2vw, 26px);
   color: var(--scw-creme);
@@ -209,29 +115,6 @@
 
 /* Fotos: pessoas em primeiro plano, o combo em recorte redondo sobreposto. */
 .hm-abre__fotos { position: relative; }
-.hm-abre__pessoas {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  border-radius: var(--scw-r-secao);
-  overflow: hidden;
-  background: var(--scw-marrom);
-}
-.hm-abre__foto {
-  position: absolute;
-  inset: 0;
-  background-image: var(--foto);
-  background-size: cover;
-  background-position: var(--pos, center);
-  opacity: 0;
-  transition: opacity 900ms var(--mo-ease);
-}
-.hm-abre__foto.is-ativa { opacity: 1; }
-.hm-abre__legenda {
-  margin-top: 14px;
-  padding-left: 28%;
-  font: 400 13px/1.45 var(--scw-font-texto);
-  color: rgba(254, 240, 221, .72);
-}
 
 /* Celular: foto no topo, largura cheia (§6.9), texto embaixo na chapa. */
 @media (max-width: 999px) {
@@ -243,58 +126,11 @@
     order: -1;
     margin: 0 calc(-1 * var(--scw-trilho)) 22px;
   }
-  /* 16:10 e não o quadrado do §6.9: aqui o título, o lead e a ação principal
-     precisam caber acima do aviso de cookies na primeira visita. */
-  .hm-abre__pessoas {
-    aspect-ratio: 16 / 10;
-    /* Tela larga e baixa (tablet deitado, 900×900): a proporção sozinha
-       empurrava a ação para baixo do aviso de cookies. O teto em altura de
-       tela segura a foto; a largura continua cheia (cover recorta). */
-    max-height: 44svh;
-    border-radius: 0;
-  }
-  .hm-abre__pessoas .hm-abre__foto { background-image: var(--foto-mobile, var(--foto)); }
-  /* Emenda de três paradas na cor do bloco (§6.9 e §10.4). */
-  .hm-abre__pessoas::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 46%;
-    z-index: 1;
-    background: linear-gradient(to top,
-      var(--scw-choco) 0%,
-      rgba(61, 19, 8, .55) 42%,
-      rgba(61, 19, 8, 0) 100%);
-  }
-    /* A pausa sai do canto direito (onde pousa o combo) para o esquerdo, e a
+/* A pausa sai do canto direito (onde pousa o combo) para o esquerdo, e a
      legenda começa depois dela — só quando há pausa (sem movimento, não há). */
   .hm-abre .scw-pausa-fotos { left: var(--scw-trilho); right: auto; bottom: 10px; }
-  .hm-abre__legenda {
-    position: absolute;
-    left: var(--scw-trilho);
-    right: calc(var(--scw-trilho) + clamp(100px, 28vw, 160px));
-    bottom: 8px;
-    z-index: 2;
-    margin: 0;
-    padding: 0;
-    font-size: 12px;
-    color: rgba(254, 240, 221, .82);
-  }
-  .hm-abre__fotos.tem-pausa .hm-abre__legenda { left: calc(var(--scw-trilho) + 56px); }
 }
-@media (min-width: 600px) and (max-width: 999px) {
-  .hm-abre__pessoas { aspect-ratio: 2 / 1; }
-}
-/* Telefone estreito: 16:9 devolve ~22px para a ação principal ficar inteira
-   acima do aviso de cookies em 360×800 (critério medido, sem mexer no corpo). */
-@media (max-width: 420px) {
-  .hm-abre__pessoas { aspect-ratio: 16 / 9; }
-}
-/* Abaixo de 380px nem 16:9 basta: em 360×800 o aviso de cookies ainda cobria
-   metade de "Como funciona". Em 2:1 (180px) as duas ações ficam acima dele. */
-@media (max-width: 379px) {
-  .hm-abre__pessoas { aspect-ratio: 2 / 1; }
-}
+
 /* ============================================================================
    01 Abertura — modo EDIÇÃO (destaqueEdicao.js ligado, 13/10/2026)
    Cara própria da edição: chapa amarela com o fundo ilustrado (gerado com o
@@ -321,7 +157,6 @@
 
 /* Tinta chocolate sobre o amarelo do fundo: ~9:1 (o amarelo do rótulo e do
    lead da abertura institucional sumiria aqui). */
-.hm-abre--edicao .hm-abre__estado { color: var(--scw-choco); }
 .hm-ed__titulo {
   display: grid;
   justify-items: start;
@@ -373,8 +208,6 @@
 }
 .hm-abre--edicao .hm-acoes { margin-top: clamp(20px, 2.2vw, 30px); }
 
-/* Vídeo: cartão vertical com contorno e sombra chapada de desenho — o
-   vocabulário do KV, escopado nesta abertura. */
 /* Coluna presa ao topo do texto e tela com teto em `svh`: o botão do
    Instagram termina acima do aviso de cookies, que mora no canto inferior
    direito (1440×900 e 1024×768 medidos). */
@@ -449,31 +282,6 @@
 /* Recebe o foco quando "Como funciona" é acionado na abertura (leitor de
    tela e teclado continuam dali); não é controle, então sem anel. */
 .hm-festival .scw-h2:focus { outline: none; }
-.hm-festival .hm-apoio { max-width: 48ch; margin-top: clamp(18px, 2vw, 24px); }
-.hm-festival__foto {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--scw-r-secao);
-}
-/* Combos em crossfade: uma camada .is-ativa por vez (mesma curva da banda
-   dos heróis, .scw-hero-banda__foto). A legenda acompanha a ativa. */
-.hm-festival__camada {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 900ms cubic-bezier(.2, .7, .2, 1);
-}
-.hm-festival__camada.is-ativa { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .hm-festival__camada { transition: none; }
-}
-
-.hm-anatomia {
-  margin-top: clamp(30px, 3.4vw, 48px);
-  padding-top: clamp(24px, 2.6vw, 34px);
-  border-top: 1px solid rgba(61, 19, 8, .14);
-}
-.hm-anatomia > .scw-rotulo { margin-bottom: clamp(18px, 2vw, 26px); }
-
 /* Os três ingredientes em UMA linha, inclusive no celular (decisão do Eloi,
    22/08/2026). As duas medidas vivem aqui e só aqui; o "+" é derivado delas. */
 .hm-ingredientes {
@@ -486,15 +294,6 @@
   gap: clamp(14px, 2vw, 30px);
   max-width: 560px;
 }
-.hm-ing { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
-.hm-ing__disco {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--ing-disco);
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
 /* Cada ingrediente percorre quatro desenhos da família, um por quarto de um
    ciclo de 8,8s. Só a opacidade muda: nada sai do fluxo. */
 @keyframes scwIcnCiclo {
@@ -504,62 +303,10 @@
    29% { opacity: 0; transform: scale(1.06); }
   100% { opacity: 0; transform: scale(1.06); }
 }
-/* ⚠️ Medida EXPLÍCITA, nunca `inset` + `width: auto`: o <svg> não tem
-   dimensão intrínseca e o Safari o resolvia do tamanho do disco inteiro
-   (22/08/2026). ⛔ Não voltar para `inset`. */
-.hm-ing__icone {
-  position: absolute;
-  top: 21%;
-  left: 21%;
-  width: 58%;
-  height: 58%;
-  transform-origin: center;
-  opacity: 0;
-  animation: scwIcnCiclo 8800ms cubic-bezier(.22, .7, .24, 1) infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hm-ing__icone { animation: none; opacity: 0; }
-  .hm-ing__icone:first-child { opacity: 1; }
-}
-.hm-ing__nome {
-  display: block;
-  margin-top: clamp(12px, 1.4vw, 16px);
-  font: 900 clamp(18px, 1.8vw, 26px)/1 var(--scw-font-black);
-  letter-spacing: -.025em;
-  color: var(--scw-choco);
-}
-.hm-mais {
-  display: grid;
-  place-items: center;
-  align-self: start;
-  width: var(--ing-mais);
-  aspect-ratio: 1;
-  margin-top: calc(.5 * (var(--ing-disco) - var(--ing-mais)));
-  border-radius: 50%;
-  background: var(--scw-bege);
-  color: var(--scw-marrom);
-}
-
 /* Para quem é: três linhas com filete, não cards. */
-.hm-lacos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 20px clamp(20px, 2.4vw, 36px);
-  margin: clamp(30px, 3.4vw, 48px) 0 0;
-}
-.hm-lacos > div { padding-top: 16px; border-top: 2px solid var(--scw-choco); }
-.hm-lacos dt { font: 700 15.5px/1.25 var(--scw-font-ui); color: var(--scw-choco); }
-.hm-lacos dd {
-  max-width: 30ch;
-  margin: 8px 0 0;
-  font: 400 15px/1.5 var(--scw-font-texto);
-  color: var(--scw-marrom);
-  text-wrap: pretty;
-}
 
 @media (max-width: 899px) {
   .hm-festival { grid-template-columns: minmax(0, 1fr); }
-  .hm-festival__foto { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 560px) {
   /* ⛔ Não empilhar os ingredientes (22/08/2026): muda só a escala. */
@@ -568,7 +315,6 @@
     --ing-mais: clamp(22px, 6vw, 30px);
     gap: 8px;
   }
-  .hm-ing__nome { font-size: clamp(14px, 4vw, 18px); margin-top: 10px; }
 }
 
 /* ============================================================================
@@ -584,23 +330,12 @@
   grid-auto-rows: clamp(150px, 14vw, 250px);
   gap: clamp(10px, 1.2vw, 16px);
 }
-.hm-mosaico__item { border-radius: var(--scw-r-card); background: var(--scw-marrom); }
-.hm-mosaico__item:nth-child(1) { grid-column: 1 / 8;  grid-row: span 2; }
-.hm-mosaico__item:nth-child(2) { grid-column: 8 / 13; }
-.hm-mosaico__item:nth-child(3) { grid-column: 8 / 13; }
-.hm-mosaico__item:nth-child(4) { grid-column: 1 / 5;  grid-row: span 2; }
-.hm-mosaico__item:nth-child(5) { grid-column: 5 / 9;  grid-row: span 2; }
-.hm-mosaico__item:nth-child(6) { grid-column: 9 / 13; grid-row: span 2; }
 
 @media (max-width: 759px) {
   .hm-mosaico {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: clamp(150px, 42vw, 240px);
   }
-  .hm-mosaico__item:nth-child(n) { grid-column: auto; grid-row: auto; }
-  .hm-mosaico__item:nth-child(1),
-  .hm-mosaico__item:nth-child(6) { grid-column: 1 / -1; }
-  .hm-mosaico__item figcaption { left: 8px; bottom: 8px; max-width: calc(100% - 16px); font-size: 11px; padding: 7px 10px 6px; }
 }
 
 /* A voz: foto da casa + a frase, assinada (pessoa e marca). Fica no chocolate
@@ -612,396 +347,9 @@
   align-items: center;
   margin-top: clamp(56px, 6vw, 104px);
 }
-.hm-voz__foto { aspect-ratio: 4 / 5; border-radius: var(--scw-r-secao); }
-.hm-voz__texto { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2vw, 26px); }
-.hm-voz__frase {
-  margin: 0;
-  max-width: 22ch;
-  color: var(--scw-creme);
-  font: 900 clamp(26px, 2.9vw, 46px)/1.1 var(--scw-font-black);
-  letter-spacing: -.03em;
-  text-wrap: balance;
-}
-.hm-voz__assinatura { display: flex; align-items: center; gap: 14px; }
-.hm-voz__marca {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--scw-bege);
-  color: var(--scw-choco);
-  border: 3px solid var(--scw-amarelo);
-  font: 700 15px/1 var(--scw-font-ui);
-}
-.hm-voz__marca img { width: 100%; height: 100%; object-fit: cover; }
-.hm-voz__id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.hm-voz__id b { font: 700 16.5px/1.2 var(--scw-font-ui); color: var(--scw-creme); }
-.hm-voz__id > span { font: 400 14.5px/1.3 var(--scw-font-texto); color: rgba(254, 240, 221, .78); }
 
 @media (max-width: 759px) {
   .hm-voz { grid-template-columns: minmax(0, 1fr); }
-  .hm-voz__foto { aspect-ratio: 4 / 3; }
-}
-
-/* ============================================================================
-   04 Trajetória — números (com o que medem), a porta para Edições e a imprensa
-   ========================================================================= */
-
-.hm-numeros {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, max(210px, calc((100% - 3 * clamp(24px, 2.6vw, 44px)) / 4))), 1fr)
-  );
-  gap: clamp(30px, 3vw, 44px) clamp(24px, 2.6vw, 44px);
-}
-.hm-numero {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(61, 19, 8, .2);
-}
-.hm-numero__cabeca {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font: 700 12px/1.2 var(--scw-font-ui);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--scw-choco);
-}
-/* Irmãos nunca repetem cor (§6.3). Sobre bege, laranja e amarelo não fecham
-   3:1 como grafismo; a cor vai no ícone: roxo 6,0 · magenta 3,4 · marrom 6,3
-   · chocolate 13. */
-.hm-numero:nth-child(1) svg { color: var(--scw-roxo); }
-.hm-numero:nth-child(2) svg { color: var(--scw-magenta); }
-.hm-numero:nth-child(3) svg { color: var(--scw-marrom); }
-.hm-numero:nth-child(4) svg { color: var(--scw-choco); }
-.hm-numero__valor { color: var(--scw-choco); font-size: clamp(40px, 3.8vw, 64px); }
-.hm-numero__texto {
-  max-width: 30ch;
-  margin: 0;
-  font: 400 15px/1.5 var(--scw-font-texto);
-  color: var(--scw-marrom);
-  text-wrap: pretty;
-}
-.hm-numeros__nota {
-  margin: clamp(18px, 2vw, 24px) 0 0;
-  font: 400 13.5px/1.5 var(--scw-font-texto);
-  color: var(--scw-marrom);
-}
-
-/* A porta para Edições: o cartão inteiro é o link (família "edição", §6.16),
-   na cor do DESTINO (laranja; chocolate sobre ele 4,78:1, texto grande e
-   rótulo em caixa-alta de 12px com peso 700). */
-.hm-destino {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  margin-top: clamp(44px, 5vw, 80px);
-  border-radius: var(--scw-r-secao);
-  overflow: hidden;
-  transition: var(--scw-transicao);
-}
-.scw-raiz .hm-destino--edicoes { background: var(--scw-laranja); color: var(--scw-choco); }
-
-.hm-destino__fotos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 6px;
-}
-.hm-destino__capa { min-height: clamp(170px, 16vw, 280px); border-radius: 16px; }
-.hm-destino__capa b {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  z-index: 1;
-  padding: 6px 9px 5px;
-  border-radius: 999px;
-  background: var(--scw-choco);
-  color: var(--scw-creme);
-  font: 700 12px/1 var(--scw-font-ui);
-}
-.hm-destino__fotos img { transition: scale var(--mo-longo) var(--mo-ease); }
-
-.hm-destino__corpo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 12px;
-  padding: clamp(22px, 2.6vw, 40px);
-}
-.hm-destino__eixo {
-  font: 700 12px/1 var(--scw-font-ui);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.hm-destino__titulo {
-  max-width: 18ch;
-  font: 900 clamp(24px, 2.4vw, 36px)/1 var(--scw-font-black);
-  letter-spacing: -.03em;
-  text-wrap: balance;
-}
-.hm-destino__texto { max-width: 38ch; font: 400 15.5px/1.5 var(--scw-font-texto); text-wrap: pretty; }
-.hm-destino__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  margin-top: 6px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: var(--scw-choco);
-  color: var(--scw-creme);
-  font: 700 14.5px/1 var(--scw-font-ui);
-  transition: var(--scw-transicao);
-}
-.hm-destino__cta > svg { transition: transform 180ms var(--scw-ease); }
-
-/* A seta avança e as fotos se aproximam — no ponteiro e no teclado, pelo
-   mesmo caminho. */
-@media (hover: hover) {
-  .hm-destino:hover .hm-destino__cta > svg { transform: translateX(4px); }
-  .hm-destino:hover img { scale: 1.04; }
-}
-.hm-destino:focus-visible .hm-destino__cta > svg { transform: translateX(4px); }
-.hm-destino:active { transform: translateY(1px); }
-
-@media (max-width: 899px) {
-  .hm-destino { grid-template-columns: minmax(0, 1fr); }
-  .hm-destino__fotos { padding-bottom: 0; }
-}
-@media (max-width: 520px) {
-  .hm-destino__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-destino__capa { min-height: clamp(120px, 34vw, 170px); }
-}
-
-.hm-imprensa {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(24px, 4vw, 80px);
-  align-items: start;
-  margin-top: clamp(56px, 6vw, 104px);
-  padding-top: clamp(28px, 3vw, 44px);
-  border-top: 1px solid rgba(61, 19, 8, .2);
-}
-.hm-materia {
-  display: block;
-  margin-top: 16px;
-  color: var(--scw-choco);
-}
-.hm-materia__veiculo {
-  display: block;
-  color: var(--scw-marrom);
-  font: 700 12px/1 var(--scw-font-ui);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.hm-materia__titulo {
-  display: block;
-  margin-top: 12px;
-  max-width: 18ch;
-  font: 900 clamp(24px, 2.4vw, 38px)/1.04 var(--scw-font-black);
-  letter-spacing: -.03em;
-  text-wrap: balance;
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 6px;
-  transition: text-decoration-color 200ms var(--scw-ease);
-}
-@media (hover: hover) {
-  .hm-materia:hover .hm-materia__titulo { text-decoration-color: var(--scw-magenta); }
-}
-.hm-linha {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 52px;
-  gap: 18px;
-  align-items: center;
-  min-height: 56px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(61, 19, 8, .14);
-  color: var(--scw-choco);
-  transition: var(--scw-transicao);
-}
-@media (hover: hover) {
-  .hm-linha:hover { background: var(--scw-creme); }
-}
-.hm-linha__veiculo {
-  display: block;
-  font: 700 11px/1.2 var(--scw-font-ui);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--scw-marrom);
-}
-.hm-linha__titulo { display: block; margin-top: 3px; font: 700 15.5px/1.3 var(--scw-font-ui); }
-.hm-linha__ano { font: 700 13px/1 var(--scw-font-ui); color: var(--scw-marrom); text-align: right; }
-.hm-imprensa__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  margin-top: 16px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--scw-marrom);
-  font: 700 14px/1 var(--scw-font-ui);
-  cursor: pointer;
-  transition: var(--scw-transicao);
-}
-@media (hover: hover) {
-  .hm-imprensa__toggle:hover { color: var(--scw-choco); }
-}
-@media (max-width: 759px) {
-  .hm-imprensa { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 420px) {
-  .hm-linha { grid-template-columns: minmax(0, 1fr); }
-  .hm-linha__ano { text-align: left; }
-}
-
-/* ============================================================================
-   05 Sweet Awards — chapa roxa, a cor do DESTINO (creme sobre roxo 9,95:1)
-   ========================================================================= */
-
-.hm-awards {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(28px, 4.4vw, 88px);
-  align-items: center;
-  background: var(--scw-roxo);
-  color: var(--scw-creme);
-}
-.hm-awards__foto { aspect-ratio: 4 / 5; border-radius: var(--scw-r-secao); background: var(--scw-marrom); }
-.hm-awards__texto { display: flex; flex-direction: column; align-items: flex-start; }
-.hm-awards__texto .hm-apoio { max-width: 46ch; margin-top: clamp(18px, 2vw, 24px); }
-.hm-awards__numero {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  margin: clamp(26px, 2.8vw, 36px) 0 clamp(26px, 2.8vw, 36px);
-  font: 700 15px/1.3 var(--scw-font-ui);
-}
-.hm-awards__numero .scw-disco { --tam: 56px; --c: var(--scw-amarelo); --tinta: var(--scw-choco); }
-.hm-awards__numero .scw-numeral { font-size: clamp(44px, 4.2vw, 68px); }
-.scw-raiz .hm-awards a:focus-visible { outline-color: var(--scw-amarelo); }
-
-@media (max-width: 759px) {
-  .hm-awards { grid-template-columns: minmax(0, 1fr); }
-  .hm-awards__foto { aspect-ratio: 4 / 3; }
-}
-
-/* ============================================================================
-   06 Faça parte — duas portas curtas, cada uma na cor do DESTINO (§6.2):
-   Participar (cyan, tinta chocolate 5,6:1) e Apoiar (marrom, tinta creme
-   9,44:1). Não lista patrocinador (§9.6).
-   ========================================================================= */
-
-.hm-parte__cab { margin-bottom: var(--scw-gap-cabeca); }
-.hm-portas {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(14px, 1.8vw, 24px);
-}
-.hm-porta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: clamp(26px, 3vw, 48px);
-  border-radius: var(--scw-r-secao);
-}
-.hm-porta--participar { background: var(--scw-cyan); color: var(--scw-choco); }
-.hm-porta--apoiar { background: var(--scw-marrom); color: var(--scw-creme); }
-/* Chapa clara: anel de foco em chocolate (o cyan do sistema sumiria, §6.2). */
-.scw-raiz .hm-porta--participar a:focus-visible { outline-color: var(--scw-choco); }
-.scw-raiz .hm-porta--apoiar a:focus-visible { outline-color: var(--scw-creme); }
-
-.hm-porta__eixo {
-  font: 700 12px/1 var(--scw-font-ui);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.hm-porta__titulo {
-  margin: 0;
-  max-width: 20ch;
-  font: 900 clamp(26px, 2.6vw, 40px)/1.02 var(--scw-font-black);
-  letter-spacing: -.03em;
-  text-wrap: balance;
-}
-.hm-porta__texto {
-  max-width: 44ch;
-  margin: 0;
-  font: 400 clamp(15.5px, 1.2vw, 17px)/1.55 var(--scw-font-texto);
-  text-wrap: pretty;
-}
-.hm-porta--apoiar .hm-porta__texto { color: rgba(254, 240, 221, .88); }
-/* A próxima edição como informação, não manchete: uma linha com filete. */
-.hm-porta__estado {
-  margin: 6px 0 0;
-  padding-top: 14px;
-  border-top: 1.5px solid rgba(61, 19, 8, .35);
-  font: 700 16px/1.3 var(--scw-font-ui);
-}
-.hm-porta__estado > span {
-  display: block;
-  margin-bottom: 6px;
-  font: 700 11px/1.2 var(--scw-font-ui);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.hm-porta__nota {
-  max-width: 46ch;
-  margin: 0;
-  font: 400 14.5px/1.5 var(--scw-font-texto);
-  text-wrap: pretty;
-}
-.hm-porta__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 26px;
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-.hm-parte__contato {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 18px;
-  margin: clamp(26px, 3vw, 40px) 0 0;
-  font: 400 clamp(15.5px, 1.2vw, 17px)/1.5 var(--scw-font-texto);
-  color: var(--scw-marrom);
-}
-
-@media (max-width: 899px) {
-  .hm-portas { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* ============================================================================
-   Resposta dos links (camada 1, §6.15): a seta avança 4px, só transform.
-   ========================================================================= */
-.hm-link > svg,
-.hm-imprensa__toggle > svg { transition: transform 180ms var(--scw-ease); }
-@media (hover: hover) {
-  .hm-link:hover > svg,
-  .hm-imprensa__toggle:hover > svg { transform: translateX(4px); }
-}
-.hm-link:focus-visible > svg { transform: translateX(4px); }
-.hm-link:active,
-.hm-imprensa__toggle:active,
-.hm-linha:active,
-.hm-materia:active { transform: translateY(1px); }
-
-@media (prefers-reduced-motion: reduce) {
-  .hm-abre__foto { transition: none; }
-  .hm-destino:hover img { scale: 1; }
 }
 
 /* ============================================================================
@@ -1241,12 +589,10 @@
 /* 07 Agradecimento: quem fez a edição, marcas sobre branco. */
 .hm-grato { padding: clamp(56px, 6vw, 104px) var(--scw-trilho); background: #fff; color: var(--scw-choco); }
 .hm-grato__titulo { margin: 0; max-width: 18ch; font: 900 clamp(32px, 3.6vw, 56px)/1.05 var(--scw-font-slab); }
-.hm-grato__texto { max-width: 52ch; margin: 18px 0 0; font: 400 clamp(17px, 1.3vw, 20px)/1.5 var(--scw-font-ui); }
 .hm-grato__creditos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px clamp(40px, 6vw, 96px); margin: clamp(32px, 3.5vw, 48px) 0 0; }
 .hm-grato__creditos dt { margin-bottom: 14px; font: 700 15px/1 var(--scw-font-ui); }
 .hm-grato__creditos dd { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 0; }
 .scw-raiz .hm-grato__logo { height: 44px; width: auto; }
-.scw-raiz .hm-grato__logo--grande { height: 60px; }
 
 /* ============================================================================
    Home do site cinza com o manual (12/12/2026): seções 03 a 08.
@@ -1255,30 +601,6 @@
 .hm .hm-h2 { max-width: 20ch; margin: 0 0 var(--scw-gap-cabeca); font: 900 var(--scw-t-h2, clamp(30px, 3.4vw, 52px))/1.02 var(--scw-font-slab); color: inherit; text-wrap: balance; }
 .hm-saiba { display: inline-flex; margin-top: 28px; padding: 6px 2px 10px; font: 900 16px var(--scw-font-slab); color: inherit; text-decoration: underline 3px var(--scw-magenta); text-underline-offset: 8px; text-decoration-skip-ink: none; transition: text-underline-offset 260ms var(--mo-ease, ease); }
 .hm-saiba:hover, .hm-saiba:focus-visible { text-underline-offset: 11px; }
-
-/* 03 Como funciona: B4 + B10 */
-.hm-como__grade { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
-.hm-como__fotos { position: relative; aspect-ratio: 4 / 3.4; border-radius: var(--scw-r, 24px); overflow: hidden; background: var(--scw-creme); }
-.hm-como__foto { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--mo-suave, ease); }
-.hm-como__foto.is-ativa { opacity: 1; }
-.hm-como__foto img { width: 100%; height: 100%; object-fit: cover; }
-.hm-como__fotos .scw-pausa-fotos { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
-.hm-como__forma { display: grid; place-items: center; flex: none; width: 64px; aspect-ratio: 1; }
-.scw-raiz .hm-como__combo { display: flex; flex-wrap: wrap; gap: 14px 20px; margin: 0; padding: 0; list-style: none; }
-.hm-como__combo li { display: flex; align-items: center; gap: 10px; font: 900 clamp(17px, 1.3vw, 22px)/1 var(--scw-font-slab); white-space: nowrap; }
-.hm-como__combo .hm-como__forma { width: 54px; }
-.hm-como__combo-texto { margin: 14px 0 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); color: var(--scw-marrom); }
-.scw-raiz .hm-como__ganhos { display: grid; gap: 22px; margin: clamp(30px, 3vw, 44px) 0 clamp(28px, 3vw, 40px); padding: 26px 0 0; list-style: none; border-top: 2px solid var(--scw-filete, rgba(61,19,8,.14)); }
-.hm-como__ganhos li { display: flex; gap: 18px; align-items: flex-start; }
-.hm-como__ganhos h3 { margin: 4px 0 4px; font: 900 clamp(18px, 1.4vw, 22px)/1.2 var(--scw-font-slab); }
-.hm-como__ganhos em { font-style: normal; color: var(--scw-magenta); }
-.hm-como__ganhos p { margin: 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
-
-/* 04 Tema a tema: B17 lâminas */
-
-/* 05 O festival em Natal: B6 */
-
-/* 06 Quem viveu conta: B11 balão do §12 */
 
 /* 07 Quero participar: bloco ciano, três portas */
 .hm-tres { background: var(--scw-ciano); color: var(--scw-choco); }
@@ -1295,18 +617,9 @@
 .scw-raiz .hm-grato__logo { height: 44px; }
 .hm-grato__ideia { max-width: 58ch; margin: clamp(36px, 4vw, 56px) 0 0; padding-top: 24px; border-top: 2px solid var(--scw-filete, rgba(61,19,8,.14)); font: 400 var(--scw-t-corpo, 17px)/1.55 var(--scw-font-texto); }
 
-@media (prefers-reduced-motion: reduce) {
-}
-
 /* Celular (manual §15): construído para o celular. */
 @media (max-width: 760px) {
   .hm .hm-h2 { font-size: clamp(30px, 8.4vw, 34px); }
-  .hm-como__grade { grid-template-columns: minmax(0, 1fr); }
-  .hm-como__fotos { aspect-ratio: 4 / 3; }
-  .hm-como__forma { width: 52px; }
-  .hm-como__combo { gap: 10px 18px; }
-  .hm-como__combo li { gap: 8px; font-size: 17px; }
-  .hm-como__combo .hm-como__forma { width: 46px; }
   .scw-raiz .hm-tres__lista { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hm-tres__lista li { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: none; column-gap: 16px; row-gap: 6px; }
   .hm-tres__forma { grid-row: span 3; width: 72px; margin: 0; }
@@ -1499,3 +812,21 @@
 .hm .hm-h2--ic { display: flex; align-items: flex-start; gap: .28em; max-width: 22ch; }
 .hm-h2__ic { flex: none; width: .92em; height: .92em; margin-top: .04em; }
 .hm-h2__ic svg { width: 100%; height: 100%; display: block; }
+/* Letra mínima de 15 px na Home (análise dev 12/12: rótulos de 11 a 14 px). */
+.hm .hm-abre__ficha dt, .hm .hm-gal__aba span, .hm .hm-gal__item p, .hm .hm-gal__lugar,
+.hm .hm-ult__nota, .hm .hm-cardapio__ano, .hm .hm-cardapio__legenda b { font-size: 15px; }
+/* Toque de 44 px no link solto (análise dev 12/12). */
+.hm .hm-saiba { display: inline-flex; align-items: center; min-height: 44px; }
+/* Obrigado mais curto no celular (análise produto 12/12: era 2,7 telas). */
+@media (max-width: 700px) {
+  .scw-raiz .hm-gal__abas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); }
+  .hm-gal__abas::-webkit-scrollbar { display: none; }
+  .scw-raiz .hm-gal__aba { flex: none; flex-direction: row; gap: 6px; padding: 10px 14px; font-size: 15px; }
+  .scw-raiz .hm-gal__palco { height: 440px; }
+  .hm-ult__lovers li { flex-basis: 46%; }
+  .hm-ult__lovers strong { font-size: 16px; }
+  .hm-ult__faixas { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); }
+  .hm-ult__faixas::-webkit-scrollbar { display: none; }
+  .hm-ult__faixas .hm-faixa { width: max-content; overflow: visible; margin: 0; }
+  .hm-ult__faixas .hm-faixa a { width: 64px; }
+}

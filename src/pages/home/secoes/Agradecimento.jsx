@@ -17,7 +17,7 @@ const Logo = ({ marca }) => (
 export function Agradecimento() {
   return (
     <section className="hm-grato" aria-labelledby="hm-grato-titulo">
-      <TituloSecao id="hm-grato-titulo" icone="coracao" det={'#F10767'} className="hm-grato__titulo">{T.titulo}</TituloSecao>
+      <TituloSecao id="hm-grato-titulo" desenho="coracao" det={'#F10767'} className="hm-grato__titulo">{T.titulo}</TituloSecao>
       <p className="hm-grato__edicao">{T.edicao}</p>
       <dl className="hm-grato__creditos">
         <div><dt>{C.patrocinador}</dt><dd><Logo marca={M.sicredi} /></dd></div>

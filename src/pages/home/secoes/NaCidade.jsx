@@ -22,7 +22,7 @@ export function NaCidade() {
   const contagens = useContagem(ALVOS, faixa)
   return (
     <section className="scw-secao hm-natal" aria-labelledby="hm-natal-titulo">
-      <TituloSecao id="hm-natal-titulo" icone="pin" cor={'#FEF0DD'} det={'#FDBB1A'}>{T.titulo}</TituloSecao>
+      <TituloSecao id="hm-natal-titulo" desenho="pin" cor={'#FEF0DD'} det={'#FDBB1A'}>{T.titulo}</TituloSecao>
       <ul className="hm-natal__linhas" ref={faixa}>
         {NUMEROS.map((n, i) => (
           <li key={n.chave} style={{ '--n': CORES[i] }}>

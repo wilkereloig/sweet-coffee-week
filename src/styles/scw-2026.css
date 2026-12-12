@@ -2492,3 +2492,7 @@ body { margin: 0; }
 .scw-folha .scw-folha__nav a, .scw-folha .scw-folha__nav button { text-transform: none; font-family: var(--scw-font-ui); }
 .scw-folha .scw-folha__nav a.is-ativo { font-style: normal; }
 .scw-aba__rotulo { text-transform: none; }
+/* Letra mínima de 15 px no rodapé e no nome do menu; (análise dev 12/12). */
+.scw-footer .scw-footer__realiza, .scw-footer .scw-footer__realiza strong, .scw-footer .scw-footer__legal a, .scw-nav__nome { font-size: 15px; }
+/* Rodapé: toque de 44 px nos links no celular, sem crescer o espaço entre eles (análise dev 12/12). */
+@media (max-width: 900px) { .scw-footer.scw-footer--b16 .scw-footer__nav { gap: 0; } .scw-footer.scw-footer--b16 .scw-footer__nav a { display: flex; align-items: center; min-height: 44px; } }

@@ -15,7 +15,7 @@ import { useMovimentoReduzido } from '../../../hooks/useCrossfade'
    tempo, do mais novo ao mais antigo, para a pessoa escolher por onde começar;
    no mouse ou no foco, a foto real da edição aparece ao lado, na cor do tema.
    Sem mouse em cima, a foto passa sozinha pelas edições a cada 3,5 s (Wilker
-   12/12), com o tema aceso na lista; para no mouse, no foco, fora da tela e
+   12/12); a legenda da foto diz qual é; para no mouse, no foco, fora da tela e
    no botão de pausa. No celular, faixa que desliza com a foto de cada edição e o próximo à vista.
    Foto: capa do acervo; na Cartoon, o Melhor Combo premiado.
    ========================================================================= */
@@ -46,12 +46,16 @@ export function TemaATema({ ir }) {
   const [atual, setAtual] = React.useState(0)
   /* Só carrega a foto de quem já foi apontado: 17 fotos de uma vez pesam. */
   const [vistas, setVistas] = React.useState(() => new Set([0, 1]))
-  const escolher = (i) => {
+  /* Tema aceso na lista só quando a pessoa aponta (análise produto 12/12): a foto
+     passa sozinha, mas a lista não parece escolher nada por ela. */
+  const [aceso, setAceso] = React.useState(null)
+  const mostrar = (i) => {
     setAtual(i)
     /* Já pede a próxima, para a fusão não mostrar a foto chegando. */
     const prox = (i + 1) % TEMAS.length
     setVistas((v) => (v.has(i) && v.has(prox) ? v : new Set(v).add(i).add(prox)))
   }
+  const escolher = (i) => { setAceso(i); mostrar(i) }
   const reduzido = useMovimentoReduzido()
   const [segurado, setSegurado] = React.useState(false)
   const [pausado, setPausado] = React.useState(false)
@@ -67,22 +71,22 @@ export function TemaATema({ ir }) {
   const roda = !reduzido && !segurado && !pausado && naTela
   React.useEffect(() => {
     if (!roda) return undefined
-    const id = setTimeout(() => escolher((atual + 1) % TEMAS.length), 3500)
+    const id = setTimeout(() => mostrar((atual + 1) % TEMAS.length), 3500)
     return () => clearTimeout(id)
   }, [roda, atual])
   const t = TEMAS[atual]
 
   return (
     <section className="scw-secao hm-temas" aria-labelledby="hm-temas-titulo">
-      <TituloSecao id="hm-temas-titulo" icone="laco" det={'#FF4810'}>{T.titulo}</TituloSecao>
+      <TituloSecao id="hm-temas-titulo" desenho="laco" det={'#FF4810'}>{T.titulo}</TituloSecao>
       <div
         className="hm-cardapio"
         ref={caixa}
         style={{ '--tc': t.cor[0], '--tt': t.cor[1] }}
         onPointerEnter={(e) => { if (e.pointerType === 'mouse') setSegurado(true) }}
-        onPointerLeave={(e) => { if (e.pointerType === 'mouse') setSegurado(false) }}
+        onPointerLeave={(e) => { if (e.pointerType === 'mouse') { setSegurado(false); setAceso(null) } }}
         onFocus={() => setSegurado(true)}
-        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSegurado(false) }}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) { setSegurado(false); setAceso(null) } }}
       >
         <ol className="hm-cardapio__lista">
           {TEMAS.map((x, i) => (
@@ -90,7 +94,7 @@ export function TemaATema({ ir }) {
               <a
                 href={`/edicoes/${x.codigo}`}
                 onClick={ir(`/edicoes/${x.codigo}`)}
-                className={i === atual ? 'is-atual' : undefined}
+                className={i === aceso ? 'is-atual' : undefined}
                 onPointerEnter={() => escolher(i)}
                 onFocus={() => escolher(i)}
               >
@@ -102,6 +106,7 @@ export function TemaATema({ ir }) {
           ))}
         </ol>
         <div className="hm-cardapio__palco">
+          <span className="scw-sr">{`Na foto, a edição ${t.tema}, ${t.ano}.`}</span>
           {TEMAS.map((x, i) => (vistas.has(i) ? (
             <div key={x.codigo} className={'hm-cardapio__camada' + (i === atual ? ' is-ativa' : '')}>
               <FotoAcervo foto={x.foto} papel="cartao" alt="" />
@@ -113,7 +118,6 @@ export function TemaATema({ ir }) {
       </div>
       <div className="hm-acoes hm-temas__acoes">
         <Botao desenho="laco" className="d-edicoes" href="/edicoes" onClick={ir('/edicoes')}>{T.botoes[0]}</Botao>
-        <Botao desenho="estrela" className="d-curiosidades" href="/curiosidades" onClick={ir('/curiosidades')}>{T.botoes[1]}</Botao>
       </div>
     </section>
   )

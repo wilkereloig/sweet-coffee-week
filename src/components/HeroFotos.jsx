@@ -85,7 +85,7 @@ export function HeroFotos({ fotos = [], classe = 'scw-hero-banda' }) {
             alt={visivel ? foto.alt : ''}
             aria-hidden={visivel ? undefined : 'true'}
             decoding="async"
-            fetchPriority={i === 0 ? 'high' : undefined}
+            fetchpriority={i === 0 ? 'high' : undefined}
             style={{
               '--foco': foto.position || 'center',
               '--foco-mobile': foto.mobilePosition || foto.position || 'center',

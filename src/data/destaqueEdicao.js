@@ -17,7 +17,7 @@
  * 16/11/2026, segunda rodada (pedido do Wilker): DESLIGADO. A abertura da Home
  * voltou a ser a do festival — ela não pode continuar parecendo a campanha de
  * lançamento de uma edição encerrada. A Cartoon passou a ter seção própria logo
- * abaixo (conteudo/home.js → CAPITULO_CARTOON, com a cidade ilustrada e o
+ * abaixo (o obrigado da última edição, secoes/UltimaEdicao.jsx, com o
  * estado do Sweet Awards), e o vídeo de lançamento foi para o acervo da edição
  * (/edicoes/2026.2, `videoLancamento()` em imageLibrary.js), identificado como
  * lançamento. Os campos abaixo ficam como registro e como modelo: na próxima

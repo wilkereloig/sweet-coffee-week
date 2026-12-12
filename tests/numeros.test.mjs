@@ -61,7 +61,7 @@ test('prefixo e unidade saem do fato: valor novo nunca fica com unidade antiga',
   // Trocou a ordem de grandeza: o texto acompanha sozinho.
   assert.equal(textoDoFato({ value: 1.2, unit: 'milhões', piso: true, moeda: true }), '+R$ 1,2 mi')
   // Nenhuma página digita unidade ao lado do número.
-  for (const arq of ['src/data/conteudo/home.js', 'src/pages/home/secoes/Trajetoria.jsx', 'src/pages/institutional/EmBreve.jsx']) {
+  for (const arq of ['src/data/conteudo/home.js', 'src/pages/home/secoes/NaCidade.jsx', 'src/pages/institutional/EmBreve.jsx']) {
     assert.doesNotMatch(ler(arq), /(antes|depois|prefixo|sufixo):\s*'[^']*(mil|mi|R\$)[^']*'/, `${arq} voltou a digitar prefixo ou unidade`)
   }
 })
@@ -108,15 +108,6 @@ test('nota de apuração: uma frase por grupo — datas diferentes não escondem
   ])
   assert.equal(tres.length, 3, 'três datas, três frases; o pendente não entra')
   assert.match(tres[2], /^C: apuração de dezembro de 2026\.$/)
-  // A Trajetória não decide mais por "só uma data".
-  assert.doesNotMatch(ler('src/pages/home/secoes/Trajetoria.jsx'), /APURADOS\.length\s*===\s*1/)
-})
-
-test('número da agência não se mistura: só "edições assinadas" vem do festival, e vem da fonte', () => {
-  const home = ler('src/data/conteudo/home.js')
-  assert.match(home, /\['03', \{ fato: 'editions' \}, '', 'edições do festival assinadas'\]/)
-  assert.doesNotMatch(home, /\['03', '\d+'/, 'o número de edições da F2 voltou a ser digitado')
-  assert.match(ler('src/pages/home/secoes/Realizacao.jsx'), /festivalFacts\[num\.fato\]\.value/)
 })
 
 test('a central de dúvidas cita a última edição da base, não uma cópia', () => {
