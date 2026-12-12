@@ -10,7 +10,7 @@
   --scw-bege:     #F8E4C1;  /* alternância de seção */
   --scw-choco:    #3D1308;  /* tinta principal; logo; todo escuro; página O festival (véu = choco com opacidade) */
   --scw-marrom:   #6A2C15;  /* texto de apoio */
-  --scw-amarelo:  #FDBB1A;  /* acento e botão; página Apoiar */
+  --scw-amarelo:  #FDBB1A;  /* acento e botão; página Curiosidades */
   --scw-ciano:    #01AFCC;  /* página Participar */
   --scw-roxo:     #4D257E;  /* página Sweet Awards */
   --scw-magenta:  #F10767;  /* destaque: traço e detalhe livres; texto só ≥ 24 px; página Contato */
@@ -26,11 +26,9 @@
   --scw-pag-festival:    var(--scw-choco);
   --scw-pag-edicoes:     var(--scw-laranja);
   --scw-pag-awards:      var(--scw-roxo);
-  --scw-pag-participar:  var(--scw-ciano);
-  --scw-pag-apoiar:      var(--scw-amarelo);
-  --scw-pag-contato:     var(--scw-magenta);
+  --scw-pag-participar:  var(--scw-ciano);   /* Quero participar: casas e marcas */
+  --scw-pag-contato:     var(--scw-magenta);  /* Contato: dúvidas e formulário */
   --scw-pag-curiosidades: var(--scw-amarelo);
-  --scw-pag-duvidas:     var(--scw-magenta); /* proposta: o formulário de contato vive em Dúvidas */
   --scw-pag-home:        var(--scw-choco);   /* proposta */
   --scw-destaque:        var(--scw-magenta); /* a página sobrescreve */
 
