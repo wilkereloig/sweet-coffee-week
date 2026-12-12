@@ -53,7 +53,8 @@
   // par contorno + cheio: o contorno em repouso, o cheio no mouse
   const C = n => `var(--scw-${n})`;
   const par = (ic, c1, c2) => `<span class="par"><i class="ic cont" data-ic="${ic}" data-contorno data-cor="${c1}"></i><i class="ic cheio" data-ic="${ic}" data-cor="${c1}" data-cor2="${c2}"></i></span>`;
-  document.querySelectorAll('[data-ic-bt]').forEach(b => { b.innerHTML = `${par(b.dataset.icBt, C('choco'), C('magenta'))}<span class="tx">${b.innerHTML}</span>`; });
+  // no botão o ícone segue a cor da letra (vira creme quando o fundo vira chocolate); 2ª cor por variável
+  document.querySelectorAll('[data-ic-bt]').forEach(b => { b.innerHTML = `${par(b.dataset.icBt, 'currentColor', 'var(--bt-ic2)')}<span class="tx">${b.innerHTML}</span>`; });
   const chips = document.getElementById('chips');
   if (chips) {
     chips.innerHTML = [['laco','edição','amarelo','choco','magenta'],['medalha','prêmio','roxo','creme','amarelo'],['ticket','voucher','laranja','creme','choco'],['coracao','Sweet Lovers','magenta','creme','amarelo'],['loja','participar','ciano','choco','creme'],['cafe','café','choco','creme','amarelo']]

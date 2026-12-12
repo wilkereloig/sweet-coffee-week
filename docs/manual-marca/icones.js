@@ -84,7 +84,7 @@
     ponteiro:[700,'12px 12px','100%{transform:rotate(360deg)}']};
   const CURVA='cubic-bezier(.2,.8,.2,1)';
   (function(){if(document.getElementById('scw-gestos'))return;
-    const at=':is(.ic-anima,.bt):is(:hover,:focus-visible,.is-toca)', vivo='.ic-anima.is-vivo';
+    const at='.ic-anima:is(:hover,:focus-visible,.is-toca)', vivo='.ic-anima.is-vivo';
     let css='';
     for(const [g,[ms,orig,q,op={}]] of Object.entries(MOV)){
       css+=`@keyframes scw-${g}{${op.livre?'':'0%,100%{transform:none}'}${q}}`;
