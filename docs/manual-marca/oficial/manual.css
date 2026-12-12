@@ -141,16 +141,27 @@ scw-forma { display: block; max-width: 100%; }
 .conjunto.combos { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .conjunto.combos .ic { width: 72px; height: 72px; }
 
-/* gesto do ícone: uma vez, sem loop; no celular, quando chega ao meio da tela */
+/* par: contorno em repouso, cheio no mouse (o gesto vem do icones.js) */
 :root { --curva: cubic-bezier(.2, .8, .2, 1); }
-@keyframes salto { 0% { transform: none } 35% { transform: translateY(-14%) scale(.96, 1.04) } 65% { transform: translateY(0) scale(1.05, .95) } 100% { transform: none } }
-@keyframes balanca { 0% { transform: none } 30% { transform: rotate(-12deg) } 60% { transform: rotate(7deg) } 85% { transform: rotate(-2deg) } 100% { transform: none } }
-@keyframes inclina { 0% { transform: none } 40% { transform: rotate(-10deg) } 75% { transform: rotate(3deg) } 100% { transform: none } }
-.ic-anima .ic { transform-origin: 50% 85%; }
-@media (prefers-reduced-motion: no-preference) {
-  .ic-anima:hover .ic { animation: salto 520ms var(--curva) both; }
-  @media (hover: none) { .ic-anima.is-vivo .ic { animation: salto 520ms var(--curva) both; } }
-}
+.par { position: relative; display: inline-block; flex: none; }
+.par .ic { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 200ms var(--curva); }
+.par .cheio { opacity: 0; }
+:is(.ic-anima, .bt):is(:hover, :focus-visible) .par .cheio { opacity: 1; }
+:is(.ic-anima, .bt):is(:hover, :focus-visible) .par .cont { opacity: 0; }
+@media (hover: none) { .ic-anima.is-vivo .par .cheio { opacity: 1; } .ic-anima.is-vivo .par .cont { opacity: 0; } }
+.chips { display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: end; }
+.chips + .chips { margin-top: 32px; }
+.chips figure { display: grid; justify-items: center; gap: 12px; font: 500 13px var(--scw-font-ui); }
+scw-forma.chip { display: grid; place-items: center; }
+.chip.t56 { width: 56px; height: 56px; } .chip.t56 .par { width: 28px; height: 28px; }
+.chip.t72 { width: 72px; height: 72px; } .chip.t72 .par { width: 36px; height: 36px; }
+.chip.t96 { width: 96px; height: 96px; } .chip.t96 .par { width: 46px; height: 46px; }
+.chip.t160 { width: 160px; height: 160px; } .chip.t160 .par { width: 72px; height: 72px; }
+.cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.cor { border-radius: 24px; padding: 24px; display: grid; gap: 18px; }
+.cor .linha { display: flex; gap: 20px; }
+.cor .par { width: 40px; height: 40px; }
+.cor small { font: 500 12px/1.4 var(--scw-font-ui); }
 
 /* botões */
 .palco-bt { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: center; padding: 28px; border-radius: 24px; background: var(--scw-creme); }
@@ -160,13 +171,7 @@ scw-forma { display: block; max-width: 100%; }
 .bt.claro { background: var(--scw-creme); }
 .bt:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
 .bt:active { transform: scale(.965); }
-.bt .bi { width: 26px; height: 26px; flex: none; transform-origin: 50% 85%; }
-.bt .bi .ic { width: 100%; height: 100%; display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .bt[data-gi="salto"]:is(:hover, :focus-visible) .bi { animation: salto 520ms var(--curva) both; }
-  .bt[data-gi="balanca"]:is(:hover, :focus-visible) .bi { animation: balanca 620ms var(--curva) both; transform-origin: 50% 10%; }
-  .bt[data-gi="inclina"]:is(:hover, :focus-visible) .bi { animation: inclina 560ms var(--curva) both; }
-}
+.bt .par { width: 26px; height: 26px; }
 /* link: linha reta que vira onda no mouse */
 .bt-linha { height: auto; padding: 6px 2px 14px; background: none; border-radius: 0; font-size: 18px; }
 .bt-linha .tx { display: inline-flex; gap: 8px; }

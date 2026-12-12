@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="copo cônico e coxinha em gota" data-waive-radius="ponta da coxinha" data-aliases="combo doce salgado bebida três itens">
-  <path d="M17.5 7L20.443 7A1 1 0 0 1 21.442 8.055L20.752 20.555A1 1 0 0 1 19.754 21.5L15.246 21.5A1 1 0 0 1 14.248 20.555L13.558 8.055A1 1 0 0 1 14.557 7Z" data-role="silhouette"/>
-  <path d="M17.5 7L20.443 7A1 1 0 0 1 21.442 8.055L20.752 20.555A1 1 0 0 1 19.754 21.5L15.246 21.5A1 1 0 0 1 14.248 20.555L13.558 8.055A1 1 0 0 1 14.557 7Z"/>
-  <path d="M19 7V4l2-2"/>
-  <path d="M6.25 12.5C5.25 14 2.5 16.25 2.5 19C2.5 20.5 3 21.5 4 21.5H8.5C9.5 21.5 10 20.5 10 19C10 16.25 7.25 14 6.25 12.5Z" data-role="silhouette"/>
-  <path d="M6.25 12.5C5.25 14 2.5 16.25 2.5 19C2.5 20.5 3 21.5 4 21.5H8.5C9.5 21.5 10 20.5 10 19C10 16.25 7.25 14 6.25 12.5Z"/>
-  <circle cx="6.25" cy="5" r="3" data-role="silhouette"/>
-  <circle cx="6.25" cy="5" r="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="combo doce salgado bebida três itens composição">
+  <circle cx="8" cy="16" r="5" data-role="silhouette"/>
+  <circle cx="8" cy="16" r="5"/>
+  <path d="M17.5 2.5L19.5 2.5A2 2 0 0 1 21.5 4.5L21.5 7.5A2 2 0 0 1 19.5 9.5L15.5 9.5A2 2 0 0 1 13.5 7.5L13.5 4.5A2 2 0 0 1 15.5 2.5Z" data-role="silhouette"/>
+  <path d="M17.5 2.5L19.5 2.5A2 2 0 0 1 21.5 4.5L21.5 7.5A2 2 0 0 1 19.5 9.5L15.5 9.5A2 2 0 0 1 13.5 7.5L13.5 4.5A2 2 0 0 1 15.5 2.5Z"/>
+  <circle cx="19.5" cy="18.5" r="2.5" data-role="silhouette"/>
+  <circle cx="19.5" cy="18.5" r="2.5"/>
 </svg>

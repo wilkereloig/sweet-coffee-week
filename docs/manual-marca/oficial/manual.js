@@ -50,10 +50,23 @@
   // ícones: o gesto acontece no mouse e, no celular, ao chegar ao meio da tela (icones.js liga o is-vivo)
   document.querySelectorAll('.icones figure, .conjunto figure').forEach(f => f.classList.add('ic-anima'));
 
-  // botão com ícone: o ícone cheio entra à esquerda do texto
-  document.querySelectorAll('[data-ic-bt]').forEach(b => {
-    b.innerHTML = `<span class="bi"><i class="ic" data-ic="${b.dataset.icBt}" data-cor2="var(--scw-magenta)"></i></span><span class="tx">${b.innerHTML}</span>`;
-  });
+  // par contorno + cheio: o contorno em repouso, o cheio no mouse
+  const C = n => `var(--scw-${n})`;
+  const par = (ic, c1, c2) => `<span class="par"><i class="ic cont" data-ic="${ic}" data-contorno data-cor="${c1}"></i><i class="ic cheio" data-ic="${ic}" data-cor="${c1}" data-cor2="${c2}"></i></span>`;
+  document.querySelectorAll('[data-ic-bt]').forEach(b => { b.innerHTML = `${par(b.dataset.icBt, C('choco'), C('magenta'))}<span class="tx">${b.innerHTML}</span>`; });
+  const chips = document.getElementById('chips');
+  if (chips) {
+    chips.innerHTML = [['laco','edição','amarelo','choco','magenta'],['medalha','prêmio','roxo','creme','amarelo'],['ticket','voucher','laranja','creme','choco'],['coracao','Sweet Lovers','magenta','creme','amarelo'],['loja','participar','ciano','choco','creme'],['cafe','café','choco','creme','amarelo']]
+      .map(([ic, n, f, c1, c2]) => `<figure class="ic-anima"><scw-forma class="chip t72" cor="${C(f)}">${par(ic, C(c1), C(c2))}</scw-forma>${n}</figure>`).join('');
+    document.getElementById('tamanhos').innerHTML = [56, 72, 96, 160].map(t => `<figure class="ic-anima"><scw-forma class="chip t${t}" cor="${C('amarelo')}">${par('cupcake', C('choco'), C('magenta'))}</scw-forma>${t} px</figure>`).join('');
+    document.getElementById('cores').innerHTML = [
+      ['creme','choco','magenta','creme · chocolate + magenta (padrão)'], ['creme','choco','laranja','creme · chocolate + laranja'],
+      ['choco','creme','amarelo','chocolate · creme + amarelo'], ['choco','amarelo','magenta','chocolate · amarelo + magenta'],
+      ['amarelo','choco','magenta','amarelo · chocolate + magenta'], ['magenta','creme','amarelo','magenta · creme + amarelo'],
+      ['roxo','creme','amarelo','roxo (Sweet Awards) · creme + amarelo'], ['laranja','creme','choco','laranja (Edições) · creme + chocolate'],
+      ['ciano','choco','creme','ciano (Participar) · chocolate + creme'], ['bege','choco','magenta','bege · chocolate + magenta']
+    ].map(([f, c1, c2, n]) => `<div class="cor ic-anima" style="background:${C(f)};color:${C(c1)}"><div class="linha">${['cafe','cupcake','combo','medalha'].map(ic => par(ic, C(c1), C(c2))).join('')}</div><small>${n}</small></div>`).join('');
+  }
 
   // link: linha reta que vira onda e corre no mouse; ao sair, volta a ser reta
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
