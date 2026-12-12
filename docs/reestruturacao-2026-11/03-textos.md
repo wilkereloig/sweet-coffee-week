@@ -43,24 +43,30 @@ festival, as edições e o Sweet Awards."
 - Ficha: 17 edições · 10 anos · Última edição: Cartoon, novembro de 2026
 - Ações: "Conhecer as edições" → `/edicoes` · "Como funciona" → seção 1.3
 
-### 1.2 A edição mais recente *(momentos 4 e 5)*
-Textos em apuração (os que você definiu, mantidos):
-- Rótulo: Cartoon · 2026.2
-- Título: **Essa história ainda tem um próximo capítulo.**
-- Apoio: A edição Cartoon terminou. Agora, o Sweet Awards prepara o anúncio dos destaques.
-- Estado: Resultados em apuração.
-- Ações: "Acompanhar o Sweet Awards" → `/sweet-awards` · "Rever a edição Cartoon" → `/edicoes/2026.2`
+### 1.2 A última edição *(sempre presente; Wilker, 12/12)*
+Seção fixa da Home, em todos os momentos: mostra a última edição que aconteceu, quando foi, os números
+e os vencedores. Lê `EDICAO_EM_DESTAQUE` (`resultadosEdicao.js`); trocar de edição é trocar esse código.
+Edição anunciada ou acontecendo assume a abertura (1.1), e esta seção continua mostrando a última que terminou.
 
-Bloco novo, **"A Cartoon em números"**:
+Ordem dentro da seção:
+1. **Qual e quando:** tema e período, da base (hoje: Cartoon · 05 a 15 de novembro de 2026).
+2. **Números da edição** (abaixo).
+3. **Vencedores:** o 1º lugar de cada categoria do Sweet Awards (marca + categoria), lidos de
+   `sweetCoffeeHistory.js`, com ação "Ver todos os premiados" → `/sweet-awards`. Só entra depois da
+   divulgação no Instagram (A4); antes disso, no lugar dos vencedores: "Sweet Awards: resultados em
+   apuração." · ação "Acompanhar o Sweet Awards" → `/sweet-awards`.
+4. Ação: "Rever a edição Cartoon" → `/edicoes/2026.2`.
+
+Título em apuração (o que você definiu, mantido): **Essa história ainda tem um próximo capítulo.**
+Com resultado divulgado: **O capítulo final da Cartoon: os destaques da edição.**
+
+**Números da edição:**
 - 27 casas, 8 delas pela primeira vez
 - 4.285 pessoas avaliaram, com 6.859 avaliações
 - Nota média do festival: 9,2
 - Mais de 9 mil leituras de QR Code nas casas
 - 9,8 milhões de visualizações no Instagram
 - Nota de rodapé: "De 05 a 15 de novembro de 2026. Vendas ainda em apuração." · link "Ver todos os números" → `/impacto`
-
-Com resultado divulgado: título "O capítulo final da Cartoon: os destaques da edição." · ação "Conheça os vencedores" → `/sweet-awards`
-
 ### 1.3 Como funciona
 - Rótulo: Como funciona
 - Título: **Um tema, um combo por casa, a cidade inteira provando.**
