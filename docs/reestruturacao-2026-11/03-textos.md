@@ -32,7 +32,7 @@ Estes caminhos funcionam:" · ações "Ir para o festival" → `/` · "Ver as ed
 ## 1 · Festival (`/`)
 
 **SEO.** Título: "Sweet & Coffee Week | O festival que põe Natal à mesa" · Descrição: "Desde 2016, cafeterias,
-docerias e restaurantes de Natal criam um combo autoral a cada tema. 17 edições, 131 marcas. Conheça o
+docerias e restaurantes de Natal criam um combo autoral a cada tema. 17 edições em dez anos. Conheça o
 festival, as edições e o Sweet Awards."
 
 ### 1.1 Abertura
@@ -40,7 +40,7 @@ festival, as edições e o Sweet Awards."
 - Título: **O festival que põe Natal à mesa.**
 - Apoio: A cada edição, um tema. Cafeterias, docerias e restaurantes criam um combo autoral inspirado no tema,
   e a cidade sai de casa para provar, avaliar e escolher os destaques.
-- Ficha: 17 edições · 131 marcas · 10 anos · Última edição: Cartoon, novembro de 2026
+- Ficha: 17 edições · 10 anos · Última edição: Cartoon, novembro de 2026
 - Ações: "Conhecer as edições" → `/edicoes` · "Como funciona" → seção 1.3
 
 ### 1.2 A edição mais recente *(momentos 4 e 5)*
@@ -75,7 +75,7 @@ Com resultado divulgado: título "O capítulo final da Cartoon: os destaques da 
 ### 1.4 O festival em Natal *(resumo)*
 - Rótulo: Dez anos em Natal
 - Título: **O que 17 edições deixaram na cidade.**
-- Números: 437 participações de 131 marcas · mais de 44 mil combos vendidos · mais de R$ 1,1 milhão
+- Números: 437 participações de casas · mais de 44 mil combos vendidos · mais de R$ 1,1 milhão
   movimentado nas casas · mais de 1,6 milhão de interações no Instagram
 - Frase de apoio: Duas em cada três marcas voltaram para outra edição.
 - Nota: "Totais das 17 edições. A edição Cartoon ainda está em apuração."
