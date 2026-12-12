@@ -553,3 +553,32 @@ scw-forma.chip { display: grid; place-items: center; }
 .bt:not(.bt-linha) .tx { display: block; }
 .rg { padding: 5px 12px; } .pp { padding: 3px 10px; }
 .a-bal { padding: 16px 26px; } .a-peca .a-bal { padding: 18px 28px; } .vz-msg .a-bal { padding: 16px 22px; text-box: normal; }
+
+/* ---------- B7 · capítulo: o ano tem coluna própria e nunca invade o título ---------- */
+.bk-cpi { grid-template-columns: max-content minmax(0,1fr) minmax(0,1.1fr); align-items: start; }
+.bk-cpi .bk-ano { padding-top: 4px; }
+@media (max-width: 1000px) { .bk-cpi { grid-template-columns: 1fr; gap: 16px; } }
+
+/* ---------- B10 · passo a passo: um marcador só (ícone no círculo), número no título ---------- */
+.bk-ps { grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--scw-gap-grade); row-gap: 0; }
+.bk-ps > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; position: relative; }
+.bk-psi { width: 64px; height: 64px; border-radius: 50%; background: var(--scw-ciano); color: var(--scw-choco); display: grid; place-items: center; margin-bottom: 20px; position: relative; z-index: 1; }
+.bk-psi .par-fixo { width: 32px; height: 32px; }
+.bk-ps > div:not(:last-child)::after { content: ""; position: absolute; top: 31px; left: 80px; right: calc(-1 * var(--scw-gap-grade) + 16px); height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--scw-ciano) 45%, transparent); }
+.bk-ps h4 { margin: 0 0 10px; align-self: start; }
+.bk-ps h4 b { color: var(--scw-magenta); margin-right: .3em; }
+.bk-ps p { margin: 0; }
+@media (max-width: 760px) {
+  .bk-ps { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; }
+  .bk-ps > div { grid-row: auto; grid-template-rows: none; grid-template-columns: 64px 1fr; column-gap: 16px; }
+  .bk-ps > div > .bk-psi { grid-row: span 2; margin: 0; } .bk-ps > div::after { display: none; }
+}
+
+/* ---------- B14 · créditos: área das marcas sempre em fundo branco ---------- */
+.bk-cr { background: var(--scw-branco); align-items: start; gap: 32px 64px; }
+.bk-cr > div { display: grid; grid-auto-flow: row; grid-template-rows: auto 56px; gap: 14px; }
+.bk-cr > div > .lg { display: flex; align-items: center; gap: 24px; }
+.bk-cr img { height: 40px; width: auto; }
+/* título dentro de bloco: sem a margem do navegador; o respiro vem do gap do bloco */
+.bk-tela :is(h3, h4, p, ol, ul, blockquote) { margin-block: 0; }
+.bk-ps h4 { margin-bottom: 10px; }

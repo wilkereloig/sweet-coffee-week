@@ -20,7 +20,7 @@
   /* filete e véu derivam do chocolate, nunca de outro escuro */
   --scw-filete:   color-mix(in srgb, var(--scw-choco) 14%, transparent);
   --scw-veu:      color-mix(in srgb, var(--scw-choco) 72%, transparent);
-  --scw-branco:   #FFFFFF; /* só fundo de logo de parceiro (Sicredi sempre em branco); não é cor da marca */
+  --scw-branco:   #FFFFFF; /* só fundo da área de marcas parceiras (sempre branca); não é cor da marca */
 
   /* --- cor por página ----------------------------------------------------- */
   --scw-pag-festival:    var(--scw-choco);
