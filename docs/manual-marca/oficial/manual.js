@@ -100,10 +100,10 @@
   if (mos) {
     const I = '/images/', T = [
       ['ft g2 a2', 'lovers-publico/08', 'lovers-publico/06', 'center 55%'], ['ct', 'amarelo', '', '<span class="n" data-n="17">17</span>edições desde 2016', 'edicao', 'choco', 'magenta'],
-      ['ft a2', 'combos/jolie-cafe-patisserie/main'], ['ct', 'choco', 'creme', 'a cidade sai para <em>provar</em>', 'loja', 'creme', 'amarelo'],
-      ['ct', 'ciano', '', 'doce, salgado e bebida: um combo em cada casa', 'combo', 'choco', 'creme'], ['ft g2', 'lovers-publico/07', '', 'center 60%'],
+      ['ft a2', 'combos/jolie-cafe-patisserie/main'], ['ct', 'choco', 'creme', 'A cidade sai para <em>provar</em>', 'loja', 'creme', 'amarelo'],
+      ['ct', 'ciano', '', 'Doce, salgado e bebida: um combo em cada casa', 'combo', 'choco', 'creme'], ['ft g2', 'lovers-publico/07', '', 'center 60%'],
       ['ft', 'combos/caffe-basilicos/photo-04', 'combos/caffe-basilicos/photo-06'], ['ft', 'combos/bolomania/photo-08', 'combos/bolomania/photo-02'],
-      ['ct', 'magenta', 'creme', 'os Sweet Lovers avaliam cada combo', 'avaliacao', 'creme', 'amarelo'], ['ft g2', 'lovers-publico/04', '', 'center 45%']];
+      ['ct', 'magenta', 'creme', 'Os Sweet Lovers avaliam cada combo', 'avaliacao', 'creme', 'amarelo'], ['ft g2', 'lovers-publico/04', '', 'center 45%']];
     const img = (f, pos) => `<img src="${I}${f}-960.webp" alt="" loading="lazy" style="object-position:${pos || 'center'}">`;
     mos.innerHTML = T.map(t => t[0].startsWith('ft')
       ? `<div class="${t[0]}">${img(t[1], t[3])}${t[2] ? img(t[2], t[3]) : ''}</div>`
@@ -243,10 +243,10 @@
 // Mouse em cima, foco ou dedo na tela pausam a animação, e a contagem para junto. Sem autoplay com "menos movimento".
 (() => {
   const L = [ // edição, tema, foto real do acervo, fundo, texto
-    ['2019.1', 'pâtisserie francesa', '/images/edicoes/2019.1/01-960.webp', 'laranja', 'choco'],
-    ['2022', 'movies', '/images/edicoes/2022/01-960.webp', 'ciano', 'choco'],
-    ['2024', 'books', '/images/edicoes/2024/03-960.webp', 'roxo', 'creme'],
-    ['2025', 'celebration', '/images/edicoes/2025/01-960.webp', 'amarelo', 'choco'],
+    ['2019.1', 'Pâtisserie francesa', '/images/edicoes/2019.1/01-960.webp', 'laranja', 'choco'],
+    ['2022', 'Movies', '/images/edicoes/2022/01-960.webp', 'ciano', 'choco'],
+    ['2024', 'Books', '/images/edicoes/2024/03-960.webp', 'roxo', 'creme'],
+    ['2025', 'Celebration', '/images/edicoes/2025/01-960.webp', 'amarelo', 'choco'],
   ];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-gl]').forEach(g => {
@@ -258,7 +258,7 @@
       bs.forEach((b, n) => { b.setAttribute('aria-selected', n === k); b.classList.toggle('feita', n < k); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
       g.style.setProperty('--g', `var(--scw-${l[3]})`); g.style.setProperty('--gt', `var(--scw-${l[4]})`);
       f.setAttribute('foto', l[2]);
-      const troca = () => { t.querySelector('.tx').textContent = `edição ${l[0]}`; t.querySelector('h4').textContent = l[1]; t.classList.remove('troca'); };
+      const troca = () => { t.querySelector('.tx').textContent = `Edição ${l[0]}`; t.querySelector('h4').textContent = l[1]; t.classList.remove('troca'); };
       if (primeira) return troca();
       t.classList.add('troca'); setTimeout(troca, 300);
     };
