@@ -2496,3 +2496,7 @@ body { margin: 0; }
 .scw-footer .scw-footer__realiza, .scw-footer .scw-footer__realiza strong, .scw-footer .scw-footer__legal a, .scw-nav__nome { font-size: 15px; }
 /* Rodapé: toque de 44 px nos links no celular, sem crescer o espaço entre eles (análise dev 12/12). */
 @media (max-width: 900px) { .scw-footer.scw-footer--b16 .scw-footer__nav { gap: 0; } .scw-footer.scw-footer--b16 .scw-footer__nav a { display: flex; align-items: center; min-height: 44px; } }
+/* Crítica 12/12 · atalho de teclado visível em qualquer página: o reset de link herdava a cor do fundo. */
+.scw-raiz .scw-skip { background: var(--scw-amarelo); color: var(--scw-choco); font-size: 15px; }
+/* Crítica 12/12 · no celular o @ do Instagram cabe na coluna (transbordava 21 px). */
+@media (max-width: 900px) { .scw-footer.scw-footer--b16 .scw-footer__insta { white-space: normal; overflow-wrap: anywhere; min-width: 0; } }

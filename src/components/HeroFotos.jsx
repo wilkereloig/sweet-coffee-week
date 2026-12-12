@@ -37,8 +37,8 @@ function larguraPedida (caixa) {
 }
 
 /** Botão de pausa das séries em crossfade — o mesmo na banda e na Home. */
-export function PausaFotos({ pausado, alternar, className = '' }) {
-  const rotulo = pausado ? 'Retomar a troca de fotos' : 'Pausar a troca de fotos'
+export function PausaFotos({ pausado, alternar, className = '', oque = 'a troca de fotos' }) {
+  const rotulo = pausado ? `Retomar ${oque}` : `Pausar ${oque}`
   return (
     <button
       type="button"

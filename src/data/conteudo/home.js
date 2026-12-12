@@ -107,10 +107,10 @@ export const VIVEU = {
 export const PARTICIPAR = {
   titulo: 'Feito por quem cria, quem apoia e quem prova.',
   portas: [
-    { id: 'casa', pergunta: 'Tem uma casa?', texto: 'Crie um combo para as próximas edições.', botao: 'Quero participar', rota: '/participar', cor: 'd-mesma', desenho: 'loja' },
-    { id: 'empresa', pergunta: 'Tem uma empresa?', texto: 'Coloque a sua marca diante de quem vai às casas provar o tema.', botao: 'Quero patrocinar', rota: '/apoiar', cor: 'd-mesma', desenho: 'megafone' },
+    { id: 'casa', pergunta: 'Tem uma casa?', texto: 'Crie um combo para as próximas edições.', botao: 'Quero participar', rota: '/participar', botaoIcone: 'loja', cor: 'd-mesma', desenho: 'loja' },
+    { id: 'empresa', pergunta: 'Tem uma empresa?', texto: 'Coloque a sua marca diante de quem vai às casas provar o tema.', botao: 'Quero patrocinar', rota: '/apoiar', cor: 'd-mesma', desenho: 'megafone', botaoIcone: 'megafone' },
     /* Porta do público (análise produto 12/12): entre edições, o que o Sweet Lover quer é acompanhar. */
-    { id: 'lover', pergunta: 'É Sweet Lover?', texto: 'Acompanhe o festival e saiba primeiro quando a próxima edição for anunciada.', botao: 'Seguir no Instagram', rota: 'https://www.instagram.com/sweetcoffeeweek/', externo: true, cor: 'd-mesma', desenho: 'coracao', icone: 'instagram' },
+    { id: 'lover', pergunta: 'É Sweet Lover?', texto: 'Acompanhe o festival e saiba primeiro quando a próxima edição for anunciada.', botao: 'Seguir no Instagram', rota: 'https://www.instagram.com/sweetcoffeeweek/', externo: true, cor: 'd-mesma', desenho: 'coracao', botaoIcone: 'instagram' },
   ],
 }
 

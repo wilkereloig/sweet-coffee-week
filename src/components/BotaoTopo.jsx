@@ -4,13 +4,24 @@ import IconeUi from './scw-icons/IconeUi'
 /*
  * Botão "Topo" — redesign 2026 (patch 29/07/2026). Só o ícone desde 18/09/2026.
  * Aparece depois de uma tela e meia de rolagem: antes disso é ruído sobre o herói.
+ * No celular (crítica 12/12) só aparece enquanto a pessoa rola para cima: parado
+ * no canto, cobria texto das seções. Rolar para cima é a intenção de voltar.
  */
 export function BotaoTopo() {
   const [ver, setVer] = React.useState(false)
 
   React.useEffect(() => {
     let pedido = 0
-    const medir = () => { pedido = 0; setVer(window.scrollY > window.innerHeight * 1.5) }
+    const estreito = window.matchMedia('(max-width: 900px)')
+    let antes = window.scrollY
+    const medir = () => {
+      pedido = 0
+      const y = window.scrollY
+      const longe = y > window.innerHeight * 1.5
+      if (!estreito.matches) setVer(longe)
+      else if (Math.abs(y - antes) > 6) setVer(longe && y < antes)
+      antes = y
+    }
     const aoRolar = () => { if (!pedido) pedido = window.requestAnimationFrame(medir) }
     window.addEventListener('scroll', aoRolar, { passive: true })
     medir()

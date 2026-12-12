@@ -1,7 +1,7 @@
 import React from 'react'
 import { TituloSecao } from '../TituloSecao'
 import SWEET_COFFEE_HISTORY from '../../../data/sweetCoffeeHistory'
-import { editionCover, fotoPremiado } from '../../../data/imageLibrary'
+import { editionCover, editionPhotos, fotoPremiado } from '../../../data/imageLibrary'
 import { CARTOON_AWARDS } from '../../../data/cartoonAwardsResults'
 import { TEMAS as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
@@ -17,7 +17,7 @@ import { useMovimentoReduzido } from '../../../hooks/useCrossfade'
    Sem mouse em cima, a foto passa sozinha pelas edições a cada 3,5 s (Wilker
    12/12); a legenda da foto diz qual é; para no mouse, no foco, fora da tela e
    no botão de pausa. No celular, faixa que desliza com a foto de cada edição e o próximo à vista.
-   Foto: capa do acervo; na Cartoon, o Melhor Combo premiado.
+   Foto: capa do acervo; na Cartoon, o Melhor Salgado premiado; na Lovers, a 2ª foto.
    ========================================================================= */
 
 const CORES = [
@@ -29,10 +29,13 @@ const nomeTema = (e) => String(e.tema || e.nome || '').replace(/^S&C\s*\/\s*/, '
 
 const fotoDa = (e) => {
   if (e.id === '2026.2') {
-    const vencedor = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Combo')?.pod.find((p) => p.pos === 1)?.nomes[0]
-    const f = vencedor && fotoPremiado('2026.2', 'Melhor Combo', vencedor)
+    /* Melhor Salgado, não o Melhor Combo: este já abre o pódio logo acima (crítica 12/12). */
+    const vencedor = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Salgado')?.pod.find((p) => p.pos === 1)?.nomes[0]
+    const f = vencedor && fotoPremiado('2026.2', 'Melhor Salgado', vencedor)
     if (f) return f
   }
+  /* A capa da Lovers também gira no Como funciona: aqui vai a segunda foto da edição. */
+  if (e.id === '2026.1' && editionPhotos(e.id)[1]) return editionPhotos(e.id)[1]
   return editionCover(e.id)
 }
 
