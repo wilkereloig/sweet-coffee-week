@@ -10,7 +10,11 @@
     usuario:[2,3],sair:[2,3],engrenagem:[2],lapis:[2],lixeira:[3,4],mais:[2],upload:[2,3],download:[2,3],
     alerta:[2,3],sucesso:[2],info:[2,3],apoiador:[3,4],
     'bebida-gelada':[3],pote:[4],combo:[5,6],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[2,3],curadoria:[2],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[0,1],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[0,1],novo:[2,3],festa:[2,3,4,5,6],duvidas:[2,3,4],marcas:[0,1],
-    'sem-gluten':[11],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4,5],carro:[5,6],wifi:[0,1]};
+    'sem-gluten':[11],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4,5],carro:[5,6],wifi:[0,1],
+    brigadeiro:[],donut:[2,3,4,5],'fatia-de-torta':[3,4],sorvete:[0,1],picole:[3],cookie:[2,3,4,5],pudim:[3],macaron:[0,1,2],
+    empada:[5,6],pastel:[2,3,4,5,6],sanduiche:[2],tapioca:[2,3],
+    'cafe-gelado':[2,3],cha:[3,4],suco:[3,4],espresso:[3],
+    'combo-b':[0,1],'combo-c':[2],'combo-d':[0,1]};
   // peça separada que mantém a 2ª cor também no contorno (ex.: a coxinha da frente no combo)
   const CONTORNO2={combo:[6]};
   const cache={};

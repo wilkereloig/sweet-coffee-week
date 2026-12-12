@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-detail-outside="vão entre a bola e a forminha corre na borda da forminha" data-waive-angle="forminha abre para cima, lados inclinados como no cupcake" data-aliases="doce brigadeiro docinho forminha granulado">
+  <circle cx="12" cy="9.5" r="7.5" data-role="silhouette"/>
+  <circle cx="12" cy="9.5" r="7.5"/>
+  <path d="M12 15L17.225 15A2 2 0 0 1 19.123 17.632L18.456 19.632A2 2 0 0 1 16.558 21L7.442 21A2 2 0 0 1 5.544 19.632L4.877 17.632A2 2 0 0 1 6.775 15Z" data-role="silhouette"/>
+  <path d="M12 15L17.225 15A2 2 0 0 1 19.123 17.632L18.456 19.632A2 2 0 0 1 16.558 21L7.442 21A2 2 0 0 1 5.544 19.632L4.877 17.632A2 2 0 0 1 6.775 15Z"/>
+  <path d="M6.775 15h10.45" data-role="detail"/>
+</svg>

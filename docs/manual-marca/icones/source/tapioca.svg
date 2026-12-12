@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="salgado tapioca beiju nordeste recheio dobrada">
+  <path d="M2 9.5a10 7 0 0 0 20 0Z" data-role="silhouette"/>
+  <path d="M6 9.5H2a10 7 0 0 0 20 0h-4"/>
+  <path d="M6 9.5a2.25 2.25 0 0 1 4 0a2.25 2.25 0 0 1 4 0a2.25 2.25 0 0 1 4 0a6 3 0 0 1-12 0Z" data-role="silhouette"/>
+  <path d="M6 9.5a2.25 2.25 0 0 1 4 0a2.25 2.25 0 0 1 4 0a2.25 2.25 0 0 1 4 0"/>
+  <path d="M6 9.5a6 3 0 0 0 12 0" data-role="detail"/>
+</svg>

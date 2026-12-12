@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="casquinha, copo e coxinha têm lados inclinados" data-waive-radius="coxinha pequena e ponta da casquinha" data-aliases="combo doce salgado bebida três itens sorvete coxinha copo">
+  <path d="M2 9a5 5 0 0 1 10 0Z" data-role="silhouette"/>
+  <path d="M2 9a5 5 0 0 1 10 0"/>
+  <path d="M2 9H12L7.923 18.785A1 1 0 0 1 6.077 18.785Z" data-role="silhouette"/>
+  <path d="M2 9H12L7.923 18.785A1 1 0 0 1 6.077 18.785Z"/>
+  <path d="M2 9h10" data-role="detail"/>
+  <path d="M19 5L20.867 5A1 1 0 0 1 21.859 6.124L21.359 10.124A1 1 0 0 1 20.367 11L17.633 11A1 1 0 0 1 16.641 10.124L16.141 6.124A1 1 0 0 1 17.133 5Z" data-role="silhouette"/>
+  <path d="M19 5L20.867 5A1 1 0 0 1 21.859 6.124L21.359 10.124A1 1 0 0 1 20.367 11L17.633 11A1 1 0 0 1 16.641 10.124L16.141 6.124A1 1 0 0 1 17.133 5Z"/>
+  <path d="M18 5l3-3"/>
+  <path d="M19 15C18.333 16 16.5 17.5 16.5 19.333C16.5 20.333 16.833 21 17.5 21H20.5C21.167 21 21.5 20.333 21.5 19.333C21.5 17.5 19.667 16 19 15Z" data-role="silhouette"/>
+  <path d="M19 15C18.333 16 16.5 17.5 16.5 19.333C16.5 20.333 16.833 21 17.5 21H20.5C21.167 21 21.5 20.333 21.5 19.333C21.5 17.5 19.667 16 19 15Z"/>
+</svg>
