@@ -113,7 +113,7 @@ Encantamento em Loja · Marlon Vinicius · Melhor Bebida · Marlon Vinicius.
 ### 1.7 Sweet Awards
 - Rótulo: Sweet Awards
 - Título: **Quem prova dá a nota. O festival entrega o prêmio.**
-- Apoio: A premiação existe desde 2019. São 11 edições premiadas, 271 colocações e 44 marcas no pódio.
+- Apoio: A premiação existe desde 2019. São 12 edições premiadas, 300 colocações e 47 marcas no pódio.
 - Ação: "Ver os premiados" → `/sweet-awards`
 
 ### 1.8 Faça parte
@@ -178,10 +178,10 @@ em Natal: 131 marcas, 437 participações, mais de 200 mil combos e dez anos de 
 
 ### 2.6 Nas redes
 - Título: **O festival também acontece no feed.**
-- Números: mais de 42 milhões de visualizações desde 2024 · mais de 1,6 milhão de interações · mais de 1.800
-  publicações e 13 mil stories · mais de 65 mil seguidores
+- Números: mais de 42 milhões de visualizações desde 2024 · mais de 1,6 milhão de interações · mais de 1.700
+  publicações e 13 mil stories · mais de 70 mil seguidores
 - Nota: "Instagram oficial, até 16/11/2026. O Instagram só informa visualizações a partir de outubro de 2024;
-  interações e publicações contam desde 2016. Seguidores: total de junho de 2026."
+  interações e publicações contam desde 2016. Seguidores e publicações: perfil em 12/12/2026."
 
 ### 2.7 Na imprensa
 - Título: **Já noticiaram o festival.**
@@ -305,7 +305,7 @@ avalia, como a nota é dada e todos os pódios desde 2019."
 
 ### 5.4 Hall
 - Título: **Quem mais subiu ao pódio.**
-- Apoio: 44 marcas, 271 colocações, 11 edições premiadas. Cada nome leva à ficha da marca.
+- Apoio: 47 marcas, 300 colocações, 12 edições premiadas. Cada nome leva à ficha da marca.
 
 ### 5.5 Histórico
 - Título: **Todos os pódios, edição por edição.**
@@ -341,7 +341,7 @@ Natal? Veja como funciona participar do Sweet & Coffee Week e registre o interes
   2. **Vitrine.** O perfil do festival soma mais de 42 milhões de visualizações desde 2024, e cada casa aparece na campanha da edição.
   3. **Assunto.** O tema dá à casa uma história para contar no balcão, na vitrine e nas redes. A imprensa de
      Natal cobre o festival: são 17 matérias em 13 veículos.
-  4. **Reconhecimento.** O público avalia e o Sweet Awards premia. 44 marcas já subiram ao pódio.
+  4. **Reconhecimento.** O público avalia e o Sweet Awards premia. 47 marcas já subiram ao pódio.
 - Nota: "Números do festival. O resultado de cada casa depende do combo, do atendimento e da operação."
 - Link: "Ver o que o festival movimenta em Natal" → `/impacto`
 
@@ -399,7 +399,7 @@ em Natal, 131 marcas e um público que sai de casa para provar. Veja quem apoiou
 - Rótulo: Em números
 - Título: **Dez anos de público, nas casas e nas redes.**
 - Nas casas: 17 edições · 131 marcas · mais de 200 mil combos · mais de R$ 5 milhões movimentados
-- Nas redes: mais de 42 milhões de visualizações desde 2024 · mais de 1,6 milhão de interações · mais de 65 mil seguidores
+- Nas redes: mais de 42 milhões de visualizações desde 2024 · mais de 1,6 milhão de interações · mais de 70 mil seguidores
 - Nota: a mesma de 1.4 e 2.6 · link "De onde vêm os números" → `/impacto`
 
 ### 7.3 A última edição

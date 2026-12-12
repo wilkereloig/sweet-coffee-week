@@ -90,9 +90,9 @@ escritos em `03-textos.md` são os de hoje e mudam sozinhos quando a fonte mudar
 | Movimento nas casas | **+R$ 1,1 milhão** | +R$ 712 mil | 712 mil + 393,8 mil (10.124 combos × R$ 38,90) |
 | Visualizações no Instagram | **+42 milhões** | não se aplica | 42.150.745 = posts 31.492.967 + stories 10.657.778, **out/2024 a 16/11/2026** (ver B2.1) |
 | Interações no Instagram | **+1,6 milhão** | não se aplica | 1.687.304 = curtidas + comentários + compartilhamentos + salvamentos dos posts, 2016 a 16/11/2026 |
-| Publicações no feed | **+1.800** | não se aplica | 1.804 posts, 2016 a 16/11/2026 |
+| Publicações no feed | **+1.700** | não se aplica | 1.775 no perfil em 12/12/2026 (print do Wilker); a exportação de 16/11 contou 1.804 |
 | Stories | **+13 mil** | não se aplica | 13.762 stories, 2018 a 16/11/2026 |
-| Seguidores | +65 mil | +65 mil | total de junho de 2026; o atual não consta |
+| Seguidores | +70 mil | +70 mil | 71 mil no perfil em 12/12/2026 (print do Wilker) |
 
 As linhas do Instagram não dependem de D1: saem da leitura do perfil inteiro até 16/11/2026, não de uma soma
 "total antigo + edição".

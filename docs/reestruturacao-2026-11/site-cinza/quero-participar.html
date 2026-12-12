@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registro de interesse · estrutura sem visual · Sweet & Coffee Week</title>
+<title>Quero participar · estrutura sem visual · Sweet & Coffee Week</title>
 <meta name="robots" content="noindex">
 <!--
   Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
   Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
-  Fontes: public/quero-participar/index.html (campos de hoje), 03-textos.md §6.8 (perguntas novas).
+  Página única (12/12): junta participar.html, apoiar.html e o registro de interesse. Fontes: essas três páginas, public/quero-participar/index.html (campos), src/lib/supportInterest.js (campos de apoio), _cerebro/conhecimento/festival.md §7 (divulgação).
   <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
 -->
 <style>
@@ -65,15 +65,15 @@
 </head>
 <body style="--cor-pagina:#01AFCC">
 
-<div class="faixa">Estrutura sem visual · Registro de interesse (/quero-participar/) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
-<div class="cor-pagina" style="background:#01AFCC;color:#3D1308">Cor da página: ciano (--scw-ciano #01AFCC, docs/manual-marca/oficial/tokens.css) · assunto pai: Participar</div>
+<div class="faixa">Estrutura sem visual · Quero participar (/quero-participar) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#01AFCC;color:#3D1308">Cor da página: ciano (--scw-ciano #01AFCC, docs/manual-marca/oficial/tokens.css)</div>
 
 <header>
   <div class="miolo">
     <span class="logo">[Logo Sweet & Coffee Week]</span>
     <nav aria-label="Principal">
-      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
-      <a href="/sweet-awards">Sweet Awards</a> <span>Faça parte: <a href="/participar">Participar</a> · <a href="/apoiar">Apoiar</a></span> <a href="/contato">Dúvidas</a>
+      <a href="/">O festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <a href="/quero-participar">Quero participar</a> <a href="/contato">Contato</a>
     </nav>
     <a class="botao" href="/painel/">Painel SCW</a>
   </div>
@@ -81,66 +81,203 @@
 
 <main>
 
-<!-- 1 · Abertura -->
+<!-- 1 · Abertura com duas portas -->
 <section id="abertura">
   <div class="miolo">
-    <span class="num-secao">1 · Abertura (título da página de hoje, public/quero-participar/)</span>
-    <h1>Quer participar das próximas edições do Sweet &amp; Coffee Week?</h1>
+    <span class="num-secao">1 · Abertura</span>
+    <h1>Faça parte da próxima edição.</h1>
+    <div class="portas">
+      <div id="casas"><h3>Tenho uma casa</h3><p>Crie um combo para o tema e entre na vitrine do festival.</p><div class="acoes"><a class="botao principal" href="#como-aparece">Ver como funciona</a></div></div>
+      <div><h3>Quero patrocinar ou apoiar</h3><p>Coloque a sua marca diante de quem sai de casa para provar.</p><div class="acoes"><a class="botao" href="#marcas">Ver formatos</a></div></div>
+    </div>
   </div>
 </section>
 
-<!-- 2 · Passo 01 · Você -->
-<section id="passo-1">
+<!-- 2 · Números -->
+<section id="numeros">
   <div class="miolo">
-    <span class="num-secao">2 · Passo 01</span>
-    <h2>Você</h2>
-    <p class="apoio">Com quem a nossa equipe vai falar.</p>
+    <span class="num-secao">2 · Números</span>
+    <h2>Uma edição põe a cidade para olhar.</h2>
+    <h3>Na edição Cartoon (novembro de 2026)</h3>
+    <ul class="numeros">
+      <li><strong>4.285</strong>pessoas avaliaram, em 6.859 avaliações</li>
+      <li><strong>9,2</strong>de nota média, 63% de notas 10</li>
+      <li><strong>9,82 milhões</strong>de visualizações no Instagram</li>
+      <li><strong>244.827</strong>interações no Instagram</li>
+      <li><strong>13.693</strong>visitantes no site, 94% pelo celular</li>
+      <li><strong>+9 mil</strong>leituras de QR Code nas casas</li>
+      <li><strong>17 matérias</strong>em 13 veículos de imprensa</li>
+    </ul>
+    <h3 style="margin-top:20px">Em dez anos</h3>
+    <ul class="numeros">
+      <li><strong>17</strong>edições</li>
+      <li><strong>+130</strong>marcas, em 437 participações</li>
+      <li><strong>+200 mil</strong>combos</li>
+      <li><strong>+R$ 5 milhões</strong>movimentados nas casas</li>
+      <li><strong>+42 milhões</strong>de visualizações no Instagram desde 2024</li>
+    </ul>
+    <p class="nota">Cartoon: docs/cartoon-2026-2/22-encerramento-da-edicao.md e acervo §17 (banco do painel, avaliações conferidas em 11/12/2026; imprensa: 02-voz-e-numeros.md). Dez anos: festivalFacts.js. Números da edição, não de cada casa. <a class="link" href="/impacto">De onde vêm os números</a></p>
+  </div>
+</section>
+
+<!-- 3 · Como a sua casa aparece -->
+<section id="como-aparece">
+  <div class="miolo">
+    <span class="num-secao">3 · Como a sua casa aparece (nova, 12/12: passo a passo contado pelo Wilker)</span>
+    <h2>Como a sua casa aparece.</h2>
+    <p class="apoio">Toda casa participante aparece na campanha da edição. Funciona assim:</p>
     <ol>
+      <li><strong>Antes do tema.</strong> Posts no Instagram deixam o público tentando descobrir o tema.</li>
+      <li><strong>Confirmada.</strong> A sua casa ganha um post próprio com uma dica do tema, mais o post da sua marca e um em colaboração. Sorteios de voucher puxam a conversa.</li>
+      <li><strong>Lançamento.</strong> Um vídeo temático com a Eline mostra todos os combos.</li>
+      <li><strong>O seu combo.</strong> Um fotógrafo contratado pelo festival vai à sua casa. Saem os posts do combo, de cada item e dos detalhes.</li>
+      <li><strong>No mapa.</strong> A sua casa entra no mapa interativo da edição, com endereço e informações.</li>
+      <li><strong>Press kit.</strong> Influenciadores e pessoas conhecidas da região recebem um kit criado para o tema, com o mapa, e mostram o festival nas redes delas.</li>
+      <li><strong>Durante o festival.</strong> A Eline visita a sua casa e grava um reel explicando o seu combo.</li>
+      <li><strong>Site da edição.</strong> A edição ganha um site próprio, além deste.</li>
+      <li><strong>Sweet Awards.</strong> Depois da edição, a organização apura as avaliações do público e divulga os melhores.</li>
+      <li><strong>Relatório.</strong> A sua casa recebe o relatório das avaliações que recebeu.</li>
+    </ol>
+    <p class="nota">Ativações como a Caça aos Carimbos variam por edição e não entram como promessa. <mark>falta: como apresentar a Eline em duas ou três palavras (Wilker decide)</mark>. Os dois compromissos (campanha e relatório) foram confirmados pelo Wilker em 18/11/2026.</p>
+  </div>
+</section>
+
+<!-- 4 · Quem já participou conta -->
+<section id="depoimentos">
+  <div class="miolo">
+    <span class="num-secao">4 · Quem já participou conta (cinco depoimentos em vídeo, transcrição real)</span>
+    <h2>“Uma grande vitrine para mostrar quem somos.”</h2>
+    <div class="grade">
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/jolie-cafe-patisserie.mp4]</div><blockquote style="font-size:16px">“Para a Jolie, foi um divisor de águas. Foi quando a nossa coxinha realmente passou a ser conhecida em Natal, e isso mudou até a nossa história de faturamento.”</blockquote><p class="apoio">Carol Barreto, Jolie Café Pâtisserie</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/o-maestro-cafe.mp4]</div><blockquote style="font-size:16px">“É uma coisa avassaladora. Uma demanda que a gente não imaginava, essa avalanche de Sweet Lovers. O festival é uma grande vitrine para mostrar quem somos.”</blockquote><p class="apoio">João Dantas, O Maestro Café</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/paneer-patisserie.mp4]</div><blockquote style="font-size:16px">“O Sweet &amp; Coffee Week hoje é como um carnaval das docerias de Natal. É uma oportunidade de negócio, de fazer novos amigos e conquistar novos clientes.”</blockquote><p class="apoio">Fernando Gurgel, Paneer Pâtisserie</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/mr-cupcake-confeitaria.mp4]</div><blockquote style="font-size:16px">“O festival abriu uma janela incrível para a gente. Ficamos mais conhecidos na cidade, ganhamos fôlego e o movimento permaneceu depois da participação.”</blockquote><p class="apoio">César e Tiago, Mr. Cupcake Confeitaria</p></div>
+      <div><div class="foto" style="aspect-ratio:9/16">[Vídeo do depoimento · /videos/depoimentos/casa-1190.mp4]</div><blockquote style="font-size:16px">“Foi além das expectativas. Foram onze dias extremamente exaustivos e satisfatórios, trazendo um público diferenciado para a casa.”</blockquote><p class="apoio">Edvan Barreto, Casa 1190 - Restaurant e Coffee</p></div>
+    </div>
+    <p class="nota">Frases e vídeos: src/data/conteudo/participar.js. <mark>falta: depoimento de casa da edição Cartoon</mark>.</p>
+  </div>
+</section>
+
+<!-- 5 · Como funciona para a casa -->
+<section id="como-funciona">
+  <div class="miolo">
+    <span class="num-secao">5 · Como funciona para a casa</span>
+    <h2>Do interesse ao combo no balcão.</h2>
+    <ol>
+      <li><strong>Registre o interesse.</strong> Leva dois minutos e não é inscrição: é o começo da conversa.</li>
+      <li><strong>A organização entra em contato.</strong> A participação passa por curadoria.</li>
+      <li><strong>O tema é anunciado.</strong> A casa cria o seu combo para o tema, no formato da edição (em geral, doce, salgado e bebida).</li>
+      <li><strong>Tudo pelo Painel SCW.</strong> Cadastro, combo, fotos e materiais num lugar só.</li>
+      <li><strong>A edição.</strong> O público prova e avalia; a casa acompanha.</li>
+      <li><strong>Depois.</strong> O público avalia, a organização apura e o Sweet Awards premia. A casa recebe o relatório das avaliações.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6 · Para quem quer patrocinar ou apoiar -->
+<section id="marcas">
+  <div class="miolo">
+    <span class="num-secao">6 · Para quem quer patrocinar ou apoiar</span>
+    <h2>Sua marca diante de quem sai de casa para provar.</h2>
+    <h3>Quem esteve com o festival na Cartoon</h3>
+    <ul class="creditos">
+      <li><small>Patrocinador</small>[Logo Sicredi, sobre fundo branco]</li>
+      <li><small>Apoio</small>[Logo Senac RN] [Logo Espaço Reduzido]</li>
+      <li><small>Realização</small>[Logo F2 Experience]</li>
+    </ul>
+    <p class="nota">Edição Cartoon · 05 a 15 de novembro de 2026. <mark>conferir a assinatura exata do logo: Senac RN ou Faculdade Senac RN</mark>. Números da ação do Sicredi só entram com autorização dele.</p>
+    <h3 style="margin-top:20px">Onde a marca aparece</h3>
+    <div class="portas">
+      <div><h3>No digital</h3><p>Posts e stories · reels · site oficial · página de participantes</p></div>
+      <div><h3>Nas casas</h3><p>Display de mesa · adesivo de vitrine · mapa do festival · materiais impressos</p></div>
+      <div><h3>Relacionamento</h3><p>Press kit enviado a influenciadores da região · vouchers e brindes · ações com Sweet Lovers</p></div>
+      <div><h3>Sweet Awards</h3><p>Premiação · cards de resultado · conteúdo dos vencedores</p></div>
+    </div>
+    <h3 style="margin-top:20px">Formatos que já aconteceram</h3>
+    <ul>
+      <li><strong>Benefício cruzado.</strong> O cupom fiscal do combo dava desconto num cinema parceiro.</li>
+      <li><strong>Sorteio para o público.</strong> Curtir a publicação de um participante valia a chance de ganhar uma máquina de café.</li>
+      <li><strong>Prêmio de avaliação.</strong> Quem avaliava os combos concorria a uma mesa de jantar.</li>
+      <li><strong>Ativação temática.</strong> Uma distribuidora de ingredientes assinou “os ingredientes mais mágicos” da edição.</li>
+      <li><strong>Título oficial da edição.</strong> Um parceiro foi apresentado como o “Cinema Oficial” da edição.</li>
+      <li><strong>Parceria de origem.</strong> Instituições e fornecedores locais apoiaram uma edição temática regional.</li>
+    </ul>
+    <p class="apoio">A organização responde com os formatos possíveis. Não há tabela de cotas no site.</p>
+  </div>
+</section>
+
+<!-- 7 · Formulário único -->
+<section id="formulario">
+  <div class="miolo">
+    <span class="num-secao">7 · Formulário único (campos de public/quero-participar/ e src/lib/supportInterest.js)</span>
+    <h2>Comece a conversa.</h2>
+    <p class="apoio">Registrar interesse não garante vaga.</p>
+    <ol>
+      <li>Você… (obrigatório): Tenho uma casa · Quero patrocinar ou apoiar</li>
       <li>Seu nome</li>
       <li>WhatsApp — dica: "É por aqui que a equipe vai falar com você."</li>
       <li>E-mail</li>
     </ol>
-  </div>
-</section>
-
-<!-- 3 · Passo 02 · O estabelecimento -->
-<section id="passo-2">
-  <div class="miolo">
-    <span class="num-secao">3 · Passo 02</span>
-    <h2>O estabelecimento</h2>
-    <p class="apoio">O básico para a gente encontrar e reconhecer a sua marca.</p>
-    <ol>
-      <li>Nome do estabelecimento</li>
-      <li>Tipo de estabelecimento (escolha única): Cafeteria · Confeitaria · Doceria · Casa de bolos · Padaria · Chocolateria · Sorveteria ou gelateria · Casa de chá · Creperia ou waffleria · Açaiteria · Bistrô ou restaurante · Bar ou pub · Hotel, pousada ou café de hotel · Empório ou mercearia · Food truck ou food bike · Cozinha sem loja física · Loja de presentes ou cesta gourmet · Escola ou ateliê de confeitaria · Outro</li>
-      <li>Se "Outro": "Então me conta: o que é o seu negócio?" (até 80 caracteres)</li>
-      <li>Instagram do estabelecimento</li>
-      <li>Cidade — dica: "Mais de uma unidade? Separe por vírgula."</li>
-    </ol>
-  </div>
-</section>
-
-<!-- 4 · Perguntas novas -->
-<section id="perguntas-novas">
-  <div class="miolo">
-    <span class="num-secao">4 · Duas perguntas novas, opcionais, no fim do formulário (plano 03-textos §6.8)</span>
-    <h2>[a definir: título do bloco das perguntas opcionais]</h2>
-    <ol>
-      <li>O que você espera do festival? (texto livre, até 600 caracteres, opcional)</li>
-      <li>Como conheceu o Sweet &amp; Coffee Week? (opcional): Já participei · Sou cliente das casas · Instagram · Indicação · Imprensa · Outro</li>
-    </ol>
-  </div>
-</section>
-
-<!-- 5 · Envio -->
-<section id="envio">
-  <div class="miolo">
-    <span class="num-secao">5 · Envio (fecho)</span>
-    <p class="nota">Suas respostas vão para a equipe do Sweet &amp; Coffee Week e servem para analisar seu interesse e falar com você sobre a participação. Saiba mais na <a href="/privacidade">Política de Privacidade</a>.</p>
-    <div class="acoes">
-      <a class="botao principal" href="#envio">Enviar</a>
-      <a class="link" href="#envio">Copiar respostas</a>
+    <div class="bloco">
+      <h3>Se "Tenho uma casa"</h3>
+      <ol>
+        <li>Nome do estabelecimento</li>
+        <li>Tipo de estabelecimento (escolha única): Cafeteria · Confeitaria · Doceria · Casa de bolos · Padaria · Chocolateria · Sorveteria ou gelateria · Casa de chá · Creperia ou waffleria · Açaiteria · Bistrô ou restaurante · Bar ou pub · Hotel, pousada ou café de hotel · Empório ou mercearia · Food truck ou food bike · Cozinha sem loja física · Loja de presentes ou cesta gourmet · Escola ou ateliê de confeitaria · Outro</li>
+        <li>Se "Outro": "Então me conta: o que é o seu negócio?" (até 80 caracteres)</li>
+        <li>Instagram do estabelecimento</li>
+        <li>Cidade — dica: "Mais de uma unidade? Separe por vírgula."</li>
+      </ol>
     </div>
-    <p class="nota">Enviado: "Recebemos o interesse da {casa}. A organização entra em contato quando a próxima edição abrir. Registrar interesse não garante vaga."</p>
+    <div class="bloco">
+      <h3>Se "Quero patrocinar ou apoiar"</h3>
+      <ol>
+        <li>Empresa ou marca</li>
+        <li>Segmento: Alimentos e bebidas · Varejo · Serviços · Mídia / comunicação · Instituição / entidade · Indústria · Outro</li>
+        <li>Tipo de apoio: Apoio institucional · Patrocínio · Ativação de marca · Brinde / produto · Mídia / parceria · Outra possibilidade</li>
+        <li>Conte como a sua marca quer apoiar (opcional)</li>
+      </ol>
+    </div>
+    <div class="bloco">
+      <h3>Se quiser, conte mais.</h3>
+      <ol>
+        <li>O que você espera do festival? (texto livre, até 600 caracteres, opcional)</li>
+        <li>Como conheceu o Sweet &amp; Coffee Week? (opcional): Já participei · Sou cliente das casas · Instagram · Indicação · Imprensa · Outro</li>
+      </ol>
+    </div>
+    <p class="nota">Suas respostas vão para a equipe do Sweet &amp; Coffee Week e servem para analisar seu interesse e falar com você. Saiba mais na <a href="/privacidade">Política de Privacidade</a>.</p>
+    <div class="acoes"><a class="botao principal" href="#formulario">Enviar</a></div>
+    <p class="nota">Enviado (casa): "Recebemos o interesse da {casa}. A organização entra em contato quando a próxima edição abrir. Registrar interesse não garante vaga." · Enviado (marca): "Recebemos. A organização responde pelo contato que você deixou." · Barra fixa no celular, em toda a página: "A participação passa por curadoria." · Quero participar (leva a esta seção).</p>
+  </div>
+</section>
+
+<!-- 8 · Perguntas -->
+<section id="perguntas">
+  <div class="miolo">
+    <span class="num-secao">8 · Perguntas (respostas de faqCentral.js)</span>
+    <h2>Antes de registrar.</h2>
+    <ul>
+      <li><details><summary>Quais tipos de negócio podem participar?</summary><p>Cafeterias, docerias, confeitarias, restaurantes, sorveterias, padarias, marcas autorais e outros negócios gastronômicos compatíveis com a proposta da edição.</p></details></li>
+      <li><details><summary>É obrigatório ter loja física?</summary><p>Depende do formato da edição. Marcas sem ponto físico podem ser aceitas quando houver estrutura de produção, retirada ou entrega compatível com o regulamento.</p></details></li>
+      <li><details><summary>Registrar interesse garante participação?</summary><p>Não. A participação depende da análise da organização, das vagas, da adequação ao projeto e dos requisitos.</p></details></li>
+      <li><details><summary>Existe taxa de participação?</summary><p>As condições comerciais são apresentadas diretamente às marcas durante o processo de seleção.</p></details></li>
+      <li><details><summary>A casa precisa criar um combo exclusivo?</summary><p>Sim. Um combo inédito, alinhado ao tema, respeitando a composição, o valor definido pela organização e os prazos.</p></details></li>
+      <li><details><summary>A casa recebe o resultado das avaliações?</summary><p>Sim. Depois de cada edição, toda casa participante recebe o relatório das avaliações que recebeu.</p></details></li>
+      <li><details><summary>Como uma empresa pode patrocinar ou apoiar o festival?</summary><p>Pelo formulário desta página, na opção "Quero patrocinar ou apoiar". A equipe avalia formatos de patrocínio, ativações e benefícios.</p></details></li>
+      <li>Quais tipos de parceria são possíveis?</li>
+    </ul>
+    <div class="acoes"><a class="link" href="/contato">Todas as dúvidas</a></div>
+  </div>
+</section>
+
+<!-- 9 · Já participou? -->
+<section id="ja-participou">
+  <div class="miolo">
+    <span class="num-secao">9 · Já participou?</span>
+    <h2>Sua casa já esteve em uma edição?</h2>
+    <div class="acoes">
+      <a class="botao" href="/curiosidades#todas-as-marcas">Procurar a minha marca</a>
+      <a class="botao" href="/painel/">Abrir o Painel SCW</a>
+    </div>
   </div>
 </section>
 
@@ -150,9 +287,9 @@
   <div class="miolo">
     <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
     <div class="cols">
-      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
-      <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
-      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
+      <div><strong>O festival</strong><ul><li><a href="/">O festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>Faça parte</strong><ul><li><a href="/quero-participar">Quero participar</a></li><li><a href="/contato">Contato</a></li></ul></div>
+      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li></ul></div>
     </div>
     <p class="nota" style="margin-top:24px">Realização: F2 Experience · <a href="/privacidade">Política de Privacidade</a> · <a href="/cookies">Cookies</a> · <a href="/termos">Termos</a> · <a href="/uso-de-imagem">Uso de imagem</a></p>
   </div>

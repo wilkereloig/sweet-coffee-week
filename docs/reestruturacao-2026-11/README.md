@@ -67,7 +67,6 @@ grafias (§8), sem preço, endereço e horário no institucional, nenhum resulta
 2. ~~Como foram calculados os R$ 712 mil~~ Resolvido em 12/12: piso de +200 mil combos e +R$ 5 milhões, validado pela F2 (`docs/numeros-do-site.md`).
 3. Autorização do Sicredi para publicar números da ação dele (hoje ficam fora do texto).
 4. Resultados: Sweet Awards, Caça aos Carimbos e sorteios.
-5. Seguidores atuais do Instagram (o último total é de junho de 2026).
 6. Patrocinadores da Lovers (a base está vazia).
 7. Os dois arquivos `acervo/ACERVO-OFICIAL.md` e `acervo/plano-site-institucional.md`, citados no
    `CLAUDE.md`, não existem mais no repositório.

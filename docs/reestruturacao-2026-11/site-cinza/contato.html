@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato · estrutura sem visual · Sweet &amp; Coffee Week</title>
+<meta name="robots" content="noindex">
+<!--
+  Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
+  Só hierarquia, texto real e ações. Sem foto, fonte da marca ou efeito; a cor da página
+  aparece só na faixa do topo e no filete dos títulos h2.
+  Fontes: 03-textos.md §8, faqCentral.js (catálogo atual), proximaEdicao.js, festivalFacts.js, regulamento.js da Caça aos Carimbos, 22-encerramento-da-edicao.md, acervo §12–17.
+  <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
+-->
+<style>
+  :root { --tinta: #222; --apoio: #666; --linha: #ccc; --caixa: #eee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: #fff; }
+  a { color: inherit; }
+  .faixa { padding: 8px 20px; background: var(--caixa); font-size: 13px; color: var(--apoio); }
+  header, footer, section { padding: 40px 20px; border-bottom: 1px solid var(--linha); }
+  .miolo { max-width: 1120px; margin: 0 auto; }
+  header { padding: 16px 20px; display: block; }
+  header .miolo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
+  .logo { font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+  h2 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 62ch; }
+  .apoio { color: var(--apoio); }
+  .nota { font-size: 13px; color: var(--apoio); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .botao { display: inline-block; padding: 12px 20px; border: 2px solid var(--tinta); border-radius: 999px; text-decoration: none; font-weight: 700; }
+  .botao.principal { background: var(--tinta); color: #fff; }
+  .link { font-weight: 700; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .foto { background: var(--caixa); border: 1px dashed #999; color: var(--apoio); font-size: 13px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; }
+  .numeros { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 20px 0 12px; padding: 0; list-style: none; }
+  .numeros strong { display: block; font-size: 28px; line-height: 1.1; }
+  .temas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 0; padding: 0; list-style: none; }
+  .temas a { display: block; text-decoration: none; }
+  .temas .foto { aspect-ratio: 1; margin-bottom: 6px; }
+  .temas small { color: var(--apoio); display: block; }
+  .bloco { border-top: 1px solid var(--linha); padding-top: 20px; margin-top: 24px; }
+  .marcador { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border: 1px solid var(--apoio); border-radius: 999px; color: var(--apoio); margin-bottom: 8px; }
+  blockquote { margin: 0; font-size: 20px; max-width: 50ch; }
+  .portas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+  .creditos { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 16px 0; padding: 0; list-style: none; }
+  .creditos small { display: block; color: var(--apoio); }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  /* Celular: os 17 temas viram uma fileira que corre para o lado (senão são 3 telas de grade). */
+  @media (max-width: 600px) {
+    .temas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .temas li { flex: 0 0 42%; scroll-snap-align: start; }
+    .numeros { grid-template-columns: 1fr 1fr; }
+  }
+  .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+
+  /* Cor predominante da página: só a faixa do topo e o filete dos títulos h2. Nada além disso. */
+  .cor-pagina { padding: 6px 20px; font-size: 13px; font-weight: 700; }
+  h2 { border-left: 6px solid var(--cor-pagina, #999); padding-left: 12px; }
+  h4 { margin: 16px 0 4px; font-size: 15px; }
+</style>
+</head>
+<body style="--cor-pagina:#F10767">
+
+<div class="faixa">Estrutura sem visual · Contato (/contato) · nasce de duvidas.html · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+<div class="cor-pagina" style="background:#F10767;color:#fff">Cor da página: magenta (--scw-magenta #F10767, docs/manual-marca/oficial/tokens.css)</div>
+
+<header>
+  <div class="miolo">
+    <span class="logo">[Logo Sweet & Coffee Week]</span>
+    <nav aria-label="Principal">
+      <a href="/">O festival</a> <a href="/edicoes">Edições</a> <a href="/curiosidades">Curiosidades</a>
+      <a href="/sweet-awards">Sweet Awards</a> <a href="/quero-participar">Quero participar</a> <a href="/contato">Contato</a>
+    </nav>
+    <a class="botao" href="/painel/">Painel SCW</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 · Abertura -->
+<section id="abertura">
+  <div class="miolo">
+    <span class="num-secao">1 · Abertura</span>
+    <h1>Fale com a organização.</h1>
+    <form role="search" class="acoes" onsubmit="return false">
+      <label for="busca-duvida">Escreva a sua dúvida</label>
+      <input id="busca-duvida" type="search">
+    </form>
+    <div class="acoes"><a class="botao principal" href="#mensagem">Escrever</a></div>
+    <p class="nota">Busca sem resultado: "Nenhum resultado para “{termo}”. Tente o nome da casa ou o tema da edição."</p>
+  </div>
+</section>
+
+<!-- 2 · Quem é você? (catálogo revisto em 12/12: faqCentral.js + novas) -->
+<section id="quem-e-voce">
+  <div class="miolo">
+    <span class="num-secao">2 · Quem é você? (catálogo revisto em 12/12: faqCentral.js + novas)</span>
+    <h2>Quem é você?</h2>
+    <nav class="acoes" aria-label="Portas">
+      <a class="botao principal" href="#vou-provar">Vou provar</a>
+      <a class="botao" href="#tenho-uma-casa">Tenho uma casa</a>
+      <a class="botao" href="#apoiar-imprensa">Quero patrocinar ou sou da imprensa</a>
+      <a class="botao" href="#tive-um-problema">Tive um problema</a>
+    </nav>
+    <p class="nota">Marcador: <span class="marcador">nova</span> pergunta que não existe hoje · <span class="marcador">revisada</span> resposta corrigida (aberta aqui) · sem marcador = mantida como está em faqCentral.js. Saíram: as nove perguntas da Rota da Doçura (ocultas até o produto existir) e "Qual é o tema da edição atual?" (virou "da próxima edição"). Guia da Doçura não entra.</p>
+    <div class="bloco" id="vou-provar">
+      <h3>Vou provar</h3>
+        <h4>Sobre o festival</h4>
+        <ul>
+          <li>O que é o Sweet &amp; Coffee Week?</li>
+          <li>Como funciona o festival?</li>
+          <li>O Sweet &amp; Coffee Week acontece em um único local?</li>
+          <li>Quem pode participar do festival como público?</li>
+          <li>Preciso comprar ingresso?</li>
+          <li><details><summary>O festival acontece somente em Natal? <span class="marcador">revisada</span></summary><p>Natal é a principal cidade do circuito. Nas edições recentes, também há casas em Parnamirim.</p></details></li>
+          <li><details><summary>Por que cada edição tem um tema? <span class="marcador">revisada</span></summary><p>O tema orienta a criação dos combos, das apresentações e das experiências das casas. Em dez anos, o festival já passou por infância, música, cinema, séries, livros, viagens, cultura potiguar, celebrações e desenhos animados.</p></details></li>
+          <li><details><summary>Quem são os Sweet Lovers? <span class="marcador">revisada</span></summary><p>É a comunidade que acompanha, visita, compartilha e avalia o Sweet &amp; Coffee Week: os fãs do festival, não só quem provou um combo uma vez. Sweet Lover também opina: escreva aqui, no assunto "Sugestão ou opinião".</p></details></li>
+          <li>Quem idealizou o Sweet &amp; Coffee Week?</li>
+        </ul>
+        <h4>Próxima edição</h4>
+        <ul>
+          <li><details><summary>Quando acontece a próxima edição? <span class="marcador">revisada</span></summary><p>A 18ª edição ainda não tem data anunciada. A última foi a Cartoon, de 05 a 15 de novembro de 2026. As datas saem no site e no Instagram do festival.</p></details></li>
+          <li><details><summary>Quanto tempo dura o festival? <span class="marcador">revisada</span></summary><p>Cada edição fica 11 dias em cartaz, padrão desde 2019.</p></details></li>
+          <li><details><summary>Qual é o tema da próxima edição? <span class="marcador">revisada</span></summary><p>Ainda não foi anunciado: ele sai no site e nos canais oficiais antes de cada edição. A última edição foi a Cartoon, de 05 a 15 de novembro de 2026.</p></details></li>
+          <li>Qual é o valor do combo?</li>
+          <li>O preço é o mesmo em todos os estabelecimentos?</li>
+          <li>O combo fica disponível depois do encerramento?</li>
+          <li>Onde acompanho novidades e mudanças da programação?</li>
+        </ul>
+        <h4>Combos e casas</h4>
+        <ul>
+          <li>Os combos são iguais em todos os estabelecimentos?</li>
+          <li>O que normalmente vem no combo?</li>
+          <li>Posso comprar apenas uma parte do combo?</li>
+          <li>Posso trocar um item do combo?</li>
+          <li>Os produtos são criados especialmente para o festival?</li>
+          <li>Existe limite de combos por pessoa?</li>
+          <li>Os combos podem acabar antes do fim do dia?</li>
+          <li><details><summary>Como encontro participantes, endereços e horários? <span class="marcador">revisada</span></summary><p>No mapa da edição, no site, com todas as casas e unidades, e nos canais oficiais. Antes de sair, confirme o horário com a casa.</p></details></li>
+          <li>Todos os estabelecimentos participam durante todos os dias?</li>
+          <li>Posso montar um roteiro com vários participantes?</li>
+        </ul>
+        <h4>Atendimento e consumo</h4>
+        <ul>
+          <li>Preciso fazer reserva?</li>
+          <li>Posso consumir no local?</li>
+          <li>Os combos estão disponíveis para delivery?</li>
+          <li>Posso retirar o pedido no estabelecimento?</li>
+          <li>Quais formas de pagamento são aceitas?</li>
+          <li>Posso usar cupons, descontos ou programas de fidelidade?</li>
+          <li>Crianças podem participar?</li>
+          <li>Animais são permitidos?</li>
+          <li>Posso levar o combo para viagem?</li>
+          <li>O estabelecimento pode cobrar taxa de serviço?</li>
+        </ul>
+        <h4>Ingredientes e acessibilidade</h4>
+        <ul>
+          <li>Como confirmar ingredientes e possíveis alergênicos?</li>
+          <li>Existem opções sem lactose, sem glúten, veganas ou vegetarianas?</li>
+          <li>Uma opção sem determinado ingrediente é livre de contaminação cruzada?</li>
+          <li>Pessoas com alergias graves devem tomar algum cuidado especial?</li>
+          <li>Como confirmar informações nutricionais?</li>
+          <li>Como verificar a acessibilidade de um estabelecimento?</li>
+          <li>Posso solicitar atendimento ou adaptação específica?</li>
+        </ul>
+        <h4>Mapa, Caça aos Carimbos e vouchers (ativações da Cartoon)</h4>
+        <ul>
+          <li><details><summary>O que é o Mapa da Doçura? <span class="marcador">nova</span></summary><p>É o mapa da edição Cartoon, impresso e no site, com todas as casas participantes.</p></details></li>
+          <li><details><summary>O que é a Caça aos Carimbos? <span class="marcador">nova</span></summary><p>O jogo do Mapa da Doçura na edição Cartoon. A cada combo comido numa casa participante, o Sweet Lover lia o QR Code do display e ganhava um carimbo digital no mapa, no celular. Na Cartoon, foram 2.824 mapas e 2.163 carimbos.</p></details></li>
+          <li><details><summary>Como o carimbo era validado? <span class="marcador">nova</span></summary><p>Na primeira visita, o carimbo valia depois de avaliar o combo da casa com o mesmo e-mail do mapa. O celular informava a localização só no momento de carimbar, para conferir que a pessoa estava na casa. Voltar a uma casa rendia um carimbo extra, um a cada 12 horas.</p></details></li>
+          <li><details><summary>Como funcionavam os vouchers? <span class="marcador">nova</span></summary><p>Durante o festival, quem tinha mais casas diferentes carimbadas ganhava vouchers, um por pessoa. Empate ia a sorteio. Completar o mapa dava a chance do prêmio final.</p></details></li>
+          <li><details><summary>A Caça aos Carimbos volta na próxima edição? <span class="marcador">nova</span></summary><p>As ativações de cada edição são anunciadas junto com ela, no site e no Instagram.</p></details></li>
+        </ul>
+        <h4>Sweet Awards</h4>
+        <ul>
+          <li>O que é o Sweet Awards?</li>
+          <li><details><summary>Quais são as categorias avaliadas? <span class="marcador">revisada</span></summary><p>Mudam por edição. Na Cartoon foram oito: Melhor Combo, Melhor Doce, Melhor Salgado, Melhor Bebida, Melhor Apresentação, Melhor Atendimento, Melhor Criatividade e Encantamento em Loja. O Melhor Combo é a média de doce, salgado e bebida.</p></details></li>
+          <li>Quem avalia os combos?</li>
+          <li><details><summary>Como faço uma avaliação? <span class="marcador">revisada</span></summary><p>Depois de provar o combo, pelo QR Code do display na casa. Cada combo recebe uma avaliação por e-mail.</p></details></li>
+          <li>Preciso consumir o combo para avaliar?</li>
+          <li>O que deve ser considerado na avaliação?</li>
+          <li>Posso alterar minha avaliação depois de enviá-la?</li>
+          <li>Como as avaliações são validadas?</li>
+          <li>O estabelecimento com mais seguidores vence automaticamente?</li>
+          <li>O que acontece em caso de empate?</li>
+          <li><details><summary>Quando os resultados são divulgados? <span class="marcador">revisada</span></summary><p>Depois do encerramento das avaliações e da conferência da organização. O resultado da Cartoon saiu no Instagram e está na página Sweet Awards.</p></details></li>
+          <li><details><summary>Onde encontro os vencedores das edições anteriores? <span class="marcador">revisada</span></summary><p>Na página Sweet Awards, com o pódio de cada categoria nas 12 edições premiadas, de 2019 à Cartoon.</p></details></li>
+          <li>Os vencedores recebem prêmio em dinheiro?</li>
+          <li><details><summary>O que é o Super Sweet Lover? <span class="marcador">nova</span></summary><p>É o reconhecimento aos Sweet Lovers que mais visitaram as 27 casas na Caça aos Carimbos da Cartoon: Matheus Mariz, Maira Grazielle e Augusto Matiass.</p></details></li>
+        </ul>
+        <h4>Opinião</h4>
+        <ul>
+          <li><details><summary>Como dou a minha opinião ou sugiro um tema? <span class="marcador">nova</span></summary><p>No formulário desta página, no assunto "Sugestão ou opinião".</p></details></li>
+          <li><details><summary>Vocês leem o que eu escrevo? <span class="marcador">nova</span></summary><p>Sim. A organização lê as mensagens e usa o que ouve para planejar a próxima edição. Na edição Cartoon, chegaram 1.001 comentários e 565 sugestões junto das avaliações.</p></details></li>
+          <li><details><summary>Meu texto pode aparecer no site? <span class="marcador">nova</span></summary><p>Não sem pedir antes. Se a organização quiser publicar um trecho, ela escreve para você e só publica com a sua autorização.</p></details></li>
+          <li><details><summary>Como indico uma casa para participar? <span class="marcador">nova</span></summary><p>No formulário desta página, no assunto "Sugestão ou opinião". A indicação ajuda, mas quem registra o interesse é a própria casa, em Quero participar.</p></details></li>
+        </ul>
+    </div>
+    <div class="bloco" id="tenho-uma-casa">
+      <h3>Tenho uma casa</h3>
+        <h4>Participação de casas</h4>
+        <ul>
+          <li>Como uma marca gastronômica demonstra interesse em participar?</li>
+          <li>Quais tipos de negócios podem participar?</li>
+          <li>É obrigatório ter loja física?</li>
+          <li>Registrar interesse garante participação?</li>
+          <li>Como os participantes são selecionados?</li>
+          <li>Existe taxa de participação?</li>
+          <li>O estabelecimento precisa criar um combo exclusivo?</li>
+          <li>É obrigatório decorar o estabelecimento?</li>
+          <li>O participante precisa oferecer o combo durante todo o festival?</li>
+          <li>A marca pode alterar o combo depois de aprovado?</li>
+          <li>O estabelecimento pode usar personagens, filmes ou marcas conhecidas?</li>
+          <li>Como os estabelecimentos participam do Sweet Awards?</li>
+          <li><details><summary>A organização fornece materiais de divulgação? <span class="marcador">revisada</span></summary><p>A organização divulga toda casa participante na campanha e entrega orientações e materiais da edição. A casa também divulga a própria participação.</p></details></li>
+          <li><details><summary>A casa aparece na divulgação da edição? <span class="marcador">nova</span></summary><p>Sim. Toda casa participante aparece na campanha da edição. <a class="link" href="/quero-participar#como-aparece">Veja como</a>.</p></details></li>
+          <li><details><summary>A casa recebe o resultado das avaliações? <span class="marcador">nova</span></summary><p>Sim. Depois de cada edição, toda casa participante recebe o relatório das avaliações que recebeu.</p></details></li>
+          <li><details><summary>Tenho uma casa participante. Onde dou a minha opinião sobre a edição? <span class="marcador">nova</span></summary><p>Pelo Contato, assunto "Sugestão ou opinião". Só a organização lê.</p></details></li>
+          <li><details><summary>Onde encontro a história da minha casa no festival? <span class="marcador">nova</span></summary><p>Em Curiosidades, na lista de todas as marcas: a ficha mostra as edições, os combos e os prêmios. Achou um erro? Avise a organização.</p></details></li>
+        </ul>
+      <div class="acoes"><a class="link" href="/quero-participar#casas">Ir para Quero participar</a></div>
+    </div>
+    <div class="bloco" id="apoiar-imprensa">
+      <h3>Quero patrocinar ou sou da imprensa</h3>
+        <h4>Parcerias, imprensa e criadores</h4>
+        <ul>
+          <li><details><summary>Como uma empresa pode patrocinar ou apoiar o festival? <span class="marcador">revisada</span></summary><p>Pelo formulário de Quero participar, na opção "Quero patrocinar ou apoiar". A equipe avalia formatos de patrocínio, ativações e benefícios. Quem apoiou a última edição também está lá.</p></details></li>
+          <li>Quais tipos de parceria são possíveis?</li>
+          <li>Como profissionais de imprensa solicitam informações?</li>
+          <li>O festival tem material para a imprensa?</li>
+          <li><details><summary>O que é o press kit do festival? <span class="marcador">nova</span></summary><p>A cada edição, influenciadores e pessoas conhecidas da região recebem um kit criado para o tema, sempre com o mapa da edição, e mostram o festival nas redes delas.</p></details></li>
+          <li>Como criadores de conteúdo podem propor uma parceria?</li>
+          <li>Existe credenciamento para influenciadores?</li>
+          <li>Posso usar a marca do Sweet &amp; Coffee Week em uma publicação ou produto?</li>
+          <li>Como solicitar entrevista com a organização?</li>
+          <li><details><summary>Quem apoiou a última edição? <span class="marcador">nova</span></summary><p>A edição Cartoon, em novembro de 2026, teve o Sicredi como Patrocinador, apoio do Senac e do Espaço Reduzido e realização da F2 Experience.</p></details></li>
+          <li><details><summary>Onde vejo os números do festival? <span class="marcador">nova</span></summary><p>Na página O festival, em "O festival em Natal", com a fonte e o período de cada um.</p></details></li>
+        </ul>
+      <div class="acoes"><a class="link" href="/quero-participar#marcas">Ir para Quero participar</a></div>
+    </div>
+    <div class="bloco" id="tive-um-problema">
+      <h3>Tive um problema</h3>
+        <h4>Suporte e problemas</h4>
+        <ul>
+          <li>O que faço se tiver um problema com meu pedido?</li>
+          <li>Quem é responsável por cobranças, cancelamentos ou reembolsos?</li>
+          <li>Como relato uma experiência inadequada?</li>
+          <li>O Sweet &amp; Coffee Week pode obrigar um estabelecimento a realizar uma troca?</li>
+          <li>Encontrei uma informação incorreta no site. Como aviso?</li>
+          <li>Como denunciar avaliações ou ações suspeitas?</li>
+          <li><details><summary>Como entro em contato com o Sweet &amp; Coffee Week? <span class="marcador">revisada</span></summary><p>Casa ou patrocínio → Quero participar · Problema → dúvidas de suporte · Opinião, sugestão, imprensa e o resto → formulário desta página, com o assunto certo.</p></details></li>
+        </ul>
+    </div>
+    <p class="nota">Fontes das revisões: proximaEdicao.js (sem data nem tema), festivalFacts.js (11 dias desde 2019), acervo §12–17 (Parnamirim nas edições recentes; categorias e Melhor Combo como média), src/edicao/cartoon/regulamento.js (Caça aos Carimbos, carimbo, vouchers), 22-encerramento-da-edicao.md (mapas e carimbos), cartoonAwardsResults.js (Super Sweet Lover), 03-textos.md §6.4 e §8.3.</p>
+  </div>
+</section>
+
+<!-- 3 · Escreva para a organização -->
+<section id="mensagem">
+  <div class="miolo">
+    <span class="num-secao">3 · Escreva para a organização</span>
+    <h2>Escreva para a organização.</h2>
+    <h3>Antes de escrever</h3>
+    <ul>
+      <li><a class="link" href="/quero-participar#casas">Tenho uma casa</a> ou <a class="link" href="/quero-participar#marcas">quero patrocinar</a> (Quero participar)</li>
+      <li><a class="link" href="#formulario">Quero opinar ou sugerir</a> (formulário abaixo, assunto "Sugestão ou opinião")</li>
+      <li><a class="link" href="#tive-um-problema">Tive um problema</a> (dúvidas de suporte)</li>
+    </ul>
+    <div class="bloco" id="formulario">
+      <h3>Sugestões, imprensa e demais assuntos</h3>
+      <ol>
+        <li>Seu nome</li>
+        <li>E-mail</li>
+        <li>Assunto: Dúvida sobre a edição · Sugestão ou opinião · Problema com informação no site · Imprensa e entrevistas · Retirar um texto ou uma imagem · Outro assunto</li>
+        <li>Mensagem</li>
+      </ol>
+      <p class="nota">Todos os campos são obrigatórios. Usamos seus dados só para responder esta mensagem.</p>
+      <div class="acoes"><a class="botao principal" href="#formulario">Enviar mensagem</a></div>
+      <p class="nota">Enviado: "Recebemos. A organização responde pelo e-mail que você deixou."</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="miolo">
+    <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
+    <div class="cols">
+      <div><strong>O festival</strong><ul><li><a href="/">O festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/curiosidades">Curiosidades</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>Faça parte</strong><ul><li><a href="/quero-participar">Quero participar</a></li><li><a href="/contato">Contato</a></li></ul></div>
+      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li></ul></div>
+    </div>
+    <p class="nota" style="margin-top:24px">Realização: F2 Experience · <a href="/privacidade">Política de Privacidade</a> · <a href="/cookies">Cookies</a> · <a href="/termos">Termos</a> · <a href="/uso-de-imagem">Uso de imagem</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
