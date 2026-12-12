@@ -718,3 +718,22 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
   .bk-gbar { z-index: 2; }
   .bk-gm { width: 72px; top: auto; bottom: 34%; right: 6%; } .bk-gm .par-fixo { width: 30px; height: 30px; }
 }
+
+/* ---------- Celular construído para o celular (Wilker, 12/12): nada de computador empilhado ---------- */
+/* Faixa que desliza: lista de itens iguais (capítulos, categorias) vira uma faixa lateral com o próximo item aparecendo,
+   em vez de uma coluna comprida. Um bloco não passa de uma tela. */
+@media (max-width: 760px) {
+  .bk-cp, .bk-pd { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+    padding-inline: 24px; scroll-padding-inline: 24px; }
+  .bk-cp::-webkit-scrollbar, .bk-pd::-webkit-scrollbar { display: none; }
+  .bk-cpi, .bk-pdc { flex: 0 0 78%; scroll-snap-align: start; }
+  .bk-cpi { border-bottom: 0; padding: 0; gap: 12px; }
+  .bk-cpi .bk-ano { font-size: 40px; padding-top: 0; }
+  .bk-cpi img { aspect-ratio: 4/3; }
+  .bk-pd { padding-block: 28px; }
+  .bk-pdc { flex-basis: 70%; }
+  .bk-pdc .par-fixo { width: 40px; height: 40px; }
+  /* herói: título e botões em cima, a forma com a foto aparece logo embaixo, sem vazio */
+  .bk-heroi { min-height: 0; padding-bottom: 270px; }
+  .bk-heroi .bk-hf { max-width: none; width: 118vw; right: -38%; bottom: -150px; }
+}

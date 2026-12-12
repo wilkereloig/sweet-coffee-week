@@ -55,11 +55,11 @@
 
   /* escala razão 1,25 (corpo 17 → H1 88); celular desce até o piso */
   --scw-t-corpo:  clamp(16px, 0.25vw + 15.1px, 17px);
-  --scw-t-lead:   clamp(19px, 0.4vw + 17.5px, 21px);
-  --scw-t-bloco:  clamp(21px, 0.6vw + 18.8px, 24px);
-  --scw-t-h3:     clamp(24px, 1.5vw + 18.4px, 32px);
-  --scw-t-h2:     clamp(32px, 2.3vw + 23.4px, 44px);
-  --scw-t-h1:     clamp(56px, 3vw + 45px, 88px);
+  --scw-t-lead:   clamp(17px, 0.4vw + 15.5px, 21px);
+  --scw-t-bloco:  clamp(19px, 0.5vw + 17.1px, 24px);
+  --scw-t-h3:     clamp(21px, 1vw + 17.3px, 32px);
+  --scw-t-h2:     clamp(27px, 1.6vw + 21px, 44px);
+  --scw-t-h1:     clamp(38px, 4.7vw + 20.4px, 88px);
   --scw-t-ui:     16px;
   --scw-t-nota:   15px;
   --scw-peso-titulo: 900;
