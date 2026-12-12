@@ -29,20 +29,22 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 .nota { opacity: .78; }
 
 /* ---------- capa ---------- */
-.capa { position: relative; overflow: hidden; min-height: min(92vh, 820px); display: grid; align-items: center; padding-block: clamp(56px, 7vw, 96px); }
+.capa { padding-block: clamp(56px, 7vw, 96px) clamp(48px, 6vw, 80px); }
 .capa .w { position: relative; z-index: 1; }
-.capa-txt { max-width: 560px; display: grid; gap: 28px; }
+.capa-txt { max-width: 640px; display: grid; gap: 24px; }
+.capa-uso { max-width: 52ch; font-size: var(--scw-t-corpo, 16px); line-height: 1.55; }
+.capa-uso .rg, .capa-uso .pp { vertical-align: 2px; }
 .capa h1 { font-size: var(--scw-t-h1); }
 .capa-letra { width: min(300px, 70vw); }
-.sumario { list-style: none; display: grid; gap: 6px; font: 600 var(--scw-t-ui) var(--scw-font-ui); }
+.sumario { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px; font: 600 var(--scw-t-ui) var(--scw-font-ui); }
+.sumario h2 { font: 900 15px/1 var(--scw-font-slab); color: var(--scw-choco); margin: 0 0 14px; }
+.sumario ol { list-style: none; display: grid; gap: 6px; margin: 0; padding: 0; }
+@media (max-width: 760px) { .sumario { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 16px; } }
 .sumario a { text-decoration: none; display: inline-flex; gap: 12px; padding-block: 3px; border-bottom: 3px solid transparent; transition: border-color 180ms cubic-bezier(.2,.8,.2,1); }
 .sumario a:hover { border-bottom-color: var(--scw-magenta); }
 .sumario b { color: var(--scw-magenta); min-width: 1.6em; }
-.capa-forma { position: absolute; right: -9vw; top: 50%; width: min(66vw, 760px); aspect-ratio: 1; transform: translateY(-50%); }
 @media (max-width: 860px) {
-  .capa { align-items: start; }
-  .capa-forma { position: relative; right: auto; top: auto; transform: none; width: 92vw; margin: 40px 0 0 auto; margin-right: -12vw; }
-}
+  }
 
 /* ---------- logo ---------- */
 .lettering { display: block; line-height: 0; width: 220px; }
