@@ -589,6 +589,7 @@ body { margin: 0; }
 @media (hover: hover) {
   .scw-raiz .scw-bt:hover { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); padding: 0 34px 0 26px; }
   .scw-raiz .scw-bt--claro:hover { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+  .scw-raiz .scw-bt--escuro:hover { background: var(--scw-creme); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
   .scw-bt:hover .ic-duplo__cheio { opacity: 1; }
   .scw-bt:hover .ic-duplo__contorno { opacity: 0; }
 }
