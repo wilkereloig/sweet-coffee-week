@@ -1352,7 +1352,7 @@
 .hm-mos__ct p { margin: 0; font: 400 15px/1.4 var(--scw-font-texto); }
 .hm-mos__ct:is(:hover, .is-vivo) .ic-duplo__cheio { opacity: 1; }
 .hm-mos__ct:is(:hover, .is-vivo) .ic-duplo__contorno { opacity: 0; }
-.hm-mos__acao { margin-top: clamp(24px, 3vw, 40px); }
+.hm-mos__acao { position: absolute; left: 20px; bottom: 20px; z-index: 2; }
 .hm-mos.is-cascata > * { opacity: 0; translate: 0 28px; transition: opacity 600ms ease, translate 700ms cubic-bezier(.22,1,.36,1), clip-path 900ms cubic-bezier(.22,1,.36,1); }
 .hm-mos.is-cascata > .hm-mos__ft { clip-path: inset(100% 0 0 0 round 24px); }
 .hm-mos.is-cascata > .is-in { opacity: 1; translate: 0 0; }
@@ -1369,7 +1369,8 @@
   .hm-mos__ct b { font-size: 16px; }
   .hm-mos__ct .ic-duplo svg, .hm-mos__trio svg { width: 28px; height: 28px; }
   .hm-mos__trio svg:first-child { width: 34px; height: 34px; }
-  .hm-mos__acao .scw-bt { width: 100%; justify-content: center; }
+  .hm-mos__acao { left: 12px; bottom: 12px; }
+  .hm-mos__ft .scw-pausa-fotos { top: 12px; right: 12px; bottom: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-mos > *, .hm-mos img, .hm-mos__camada { transition: none !important; opacity: 1; translate: none !important; clip-path: none !important; scale: none !important; }

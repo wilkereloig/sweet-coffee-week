@@ -79,6 +79,10 @@ export function ComoFunciona({ ir }) {
             </div>
           ))}
           {temRotacao && <PausaFotos pausado={pausado} alternar={alternarPausa} />}
+          {/* Botão dentro da foto principal (Wilker 12/12), no canto oposto à pausa. */}
+          <div className="hm-mos__acao">
+            <Botao desenho="envelope" className="d-contato" href="/contato" onClick={ir('/contato')}>{T.botao}</Botao>
+          </div>
         </div>
 
         <div className="hm-mos__ct hm-mos--combo" style={{ '--mos-cor': 'var(--scw-magenta)', '--mos-tinta': '#3D1308' }}>
@@ -115,9 +119,6 @@ export function ComoFunciona({ ir }) {
         </div>
 
         <div className="hm-mos__ft hm-mos--grupo"><FotoAcervo foto={m.grupo} papel="cartao" /></div>
-      </div>
-      <div className="hm-mos__acao">
-        <Botao desenho="envelope" className="d-contato" href="/contato" onClick={ir('/contato')}>{T.botao}</Botao>
       </div>
     </section>
   )
