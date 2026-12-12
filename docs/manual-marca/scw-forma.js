@@ -33,8 +33,10 @@ class ScwForma extends HTMLElement {
     [...this.children].filter(c=>c!==this.svg).forEach(c=>{c.style.position='relative'});
     this.t=0; this.fase=0; this.k=0; this.e=0;
     const ro=new ResizeObserver(()=>this.medir()); ro.observe(this);
-    // recorte="seletor": a foto cobre só o pedaço da forma que aparece dentro desse elemento
-    const rec=this.getAttribute('recorte'); this.recorte=rec&&this.closest(rec);
+    // Foto dentro da forma cobre só o pedaço da forma que aparece (Wilker, 12/12: vale em todo lugar).
+    // recorte="seletor" escolhe o elemento que corta; sem ele, vale o 1º ancestral que corta (overflow ≠ visible).
+    const rec=this.getAttribute('recorte');
+    this.recorte=rec?this.closest(rec):foto&&(()=>{for(let p=this.parentElement;p&&p!==document.body;p=p.parentElement){if(getComputedStyle(p).overflow!=='visible')return p}})();
     if(this.recorte) ro.observe(this.recorte);
     this.medir();
     if(this.hasAttribute('parada')||matchMedia('(prefers-reduced-motion: reduce)').matches){ this.e=1; this.desenhar(); return; }
