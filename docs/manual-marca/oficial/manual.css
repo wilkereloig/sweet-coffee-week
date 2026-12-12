@@ -686,8 +686,8 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
    encosta na margem da direita e fica no meio da altura do texto; a forma fica atrás */
 .bk-ch .bk-chi { --m: clamp(24px, 4vw, 48px); position: absolute; z-index: 1; right: calc(var(--m) - var(--ic-folga, 0px)); top: 50%; translate: 0 -50%; color: var(--scw-choco); }
 @media (max-width: 760px) { .bk-ch .bk-chi { top: auto; bottom: calc(var(--m) - var(--ic-folga, 0px)); translate: none; } }
-.bk-ch .bk-chf { right: calc(clamp(24px, 4vw, 48px) + 52px - 160px); top: 50%; bottom: auto; translate: 0 -50%; }  /* forma centrada no ícone, cortada pela borda */
-@media (max-width: 760px) { .bk-ch .bk-chf { right: calc(clamp(24px, 4vw, 48px) + 40px - 120px); top: auto; bottom: calc(clamp(24px, 4vw, 48px) + 40px - 120px); translate: none; } }
+.bk-ch .bk-chf { width: 440px; right: calc(clamp(24px, 4vw, 48px) + 52px - 220px); top: 50%; bottom: auto; translate: 0 -50%; }  /* forma centrada no ícone e grande o bastante para cobrir os dois cantos da direita (cantos ciano apareciam) */
+@media (max-width: 760px) { .bk-ch .bk-chf { width: 240px; right: calc(clamp(24px, 4vw, 48px) + 40px - 120px); top: auto; bottom: calc(clamp(24px, 4vw, 48px) + 40px - 120px); translate: none; } }
 
 /* ---------- B17 · galeria em lâminas (Wilker, 12/12, ref. de galeria em banner) ---------- */
 .bk-gl { --g: var(--scw-laranja); --gt: var(--scw-choco); background: var(--g); color: var(--gt); min-height: 460px; display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 72px; transition: background-color 700ms var(--mo-ease), color 700ms var(--mo-ease); touch-action: pan-y; }
