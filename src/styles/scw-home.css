@@ -1492,3 +1492,5 @@
   .hm-conversa__balao p { animation: none; }
   .hm-conversa__balao::after, .hm-conversa__balao, .hm-conversa__logos button { transition: none; }
 }
+.hm-cardapio__palco .scw-pausa-fotos { position: absolute; right: 14px; top: 14px; z-index: 2; }
+.hm-cardapio__camada img { pointer-events: none; }

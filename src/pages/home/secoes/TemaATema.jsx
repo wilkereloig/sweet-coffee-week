@@ -5,13 +5,17 @@ import { CARTOON_AWARDS } from '../../../data/cartoonAwardsResults'
 import { TEMAS as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
 import { FotoAcervo } from '../../../components/FotoAcervo'
+import { PausaFotos } from '../../../components/HeroFotos'
+import { useMovimentoReduzido } from '../../../hooks/useCrossfade'
 
 /* ============================================================================
    04 Tema a tema como cardápio (Wilker 12/12: a galeria que passava as 17
    edições uma a uma "não faz sentido"). Os 17 temas ficam à vista ao mesmo
    tempo, do mais novo ao mais antigo, para a pessoa escolher por onde começar;
    no mouse ou no foco, a foto real da edição aparece ao lado, na cor do tema.
-   No celular, faixa que desliza com a foto de cada edição e o próximo à vista.
+   Sem mouse em cima, a foto passa sozinha pelas edições a cada 3,5 s (Wilker
+   12/12), com o tema aceso na lista; para no mouse, no foco, fora da tela e
+   no botão de pausa. No celular, faixa que desliza com a foto de cada edição e o próximo à vista.
    Foto: capa do acervo; na Cartoon, o Melhor Combo premiado.
    ========================================================================= */
 
@@ -40,17 +44,45 @@ const TEMAS = [...(SWEET_COFFEE_HISTORY.edicoes || [])]
 export function TemaATema({ ir }) {
   const [atual, setAtual] = React.useState(0)
   /* Só carrega a foto de quem já foi apontado: 17 fotos de uma vez pesam. */
-  const [vistas, setVistas] = React.useState(() => new Set([0]))
+  const [vistas, setVistas] = React.useState(() => new Set([0, 1]))
   const escolher = (i) => {
     setAtual(i)
-    setVistas((v) => (v.has(i) ? v : new Set(v).add(i)))
+    /* Já pede a próxima, para a fusão não mostrar a foto chegando. */
+    const prox = (i + 1) % TEMAS.length
+    setVistas((v) => (v.has(i) && v.has(prox) ? v : new Set(v).add(i).add(prox)))
   }
+  const reduzido = useMovimentoReduzido()
+  const [segurado, setSegurado] = React.useState(false)
+  const [pausado, setPausado] = React.useState(false)
+  const [naTela, setNaTela] = React.useState(false)
+  const caixa = React.useRef(null)
+  React.useEffect(() => {
+    const el = caixa.current
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined
+    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.3 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const roda = !reduzido && !segurado && !pausado && naTela
+  React.useEffect(() => {
+    if (!roda) return undefined
+    const id = setTimeout(() => escolher((atual + 1) % TEMAS.length), 3500)
+    return () => clearTimeout(id)
+  }, [roda, atual])
   const t = TEMAS[atual]
 
   return (
     <section className="scw-secao hm-temas" aria-labelledby="hm-temas-titulo">
       <h2 id="hm-temas-titulo" className="hm-h2">{T.titulo}</h2>
-      <div className="hm-cardapio" style={{ '--tc': t.cor[0], '--tt': t.cor[1] }}>
+      <div
+        className="hm-cardapio"
+        ref={caixa}
+        style={{ '--tc': t.cor[0], '--tt': t.cor[1] }}
+        onPointerEnter={(e) => { if (e.pointerType === 'mouse') setSegurado(true) }}
+        onPointerLeave={(e) => { if (e.pointerType === 'mouse') setSegurado(false) }}
+        onFocus={() => setSegurado(true)}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSegurado(false) }}
+      >
         <ol className="hm-cardapio__lista">
           {TEMAS.map((x, i) => (
             <li key={x.codigo} style={{ '--c': x.cor[0], '--cl': x.cor[1] }}>
@@ -68,13 +100,14 @@ export function TemaATema({ ir }) {
             </li>
           ))}
         </ol>
-        <div className="hm-cardapio__palco" aria-hidden="true">
+        <div className="hm-cardapio__palco">
           {TEMAS.map((x, i) => (vistas.has(i) ? (
             <div key={x.codigo} className={'hm-cardapio__camada' + (i === atual ? ' is-ativa' : '')}>
               <FotoAcervo foto={x.foto} papel="cartao" alt="" />
             </div>
           ) : null))}
-          <span className="hm-cardapio__legenda"><b>{t.ano}</b>{t.tema}</span>
+          <span className="hm-cardapio__legenda" aria-hidden="true"><b>{t.ano}</b>{t.tema}</span>
+          {!reduzido && <PausaFotos pausado={pausado} alternar={() => setPausado((p) => !p)} />}
         </div>
       </div>
       <div className="hm-acoes hm-temas__acoes">
