@@ -565,6 +565,42 @@ body { margin: 0; }
 }
 .scw-raiz .scw-btn--contorno-escuro:active { transform: translateY(1px); }
 
+/* Botão do manual (§06, docs/manual-marca/oficial/manual.css `.bt`). Entra
+   seção por seção no lugar de .scw-btn, conforme o Wilker aprova. */
+.scw-raiz .scw-bt {
+  --bt-ic2: var(--scw-magenta);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 26px 0 18px;
+  border-radius: 999px;
+  background: var(--scw-amarelo);
+  color: var(--scw-choco);
+  font: 900 16px/1 var(--scw-font-slab);
+  white-space: nowrap;
+  transition: background-color 240ms var(--scw-ease), color 240ms var(--scw-ease), padding 320ms var(--scw-ease), transform 160ms var(--scw-ease);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.scw-raiz .scw-bt--claro { background: var(--scw-creme); }
+@media (hover: hover) {
+  .scw-raiz .scw-bt:hover { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); padding: 0 34px 0 26px; }
+  .scw-raiz .scw-bt--claro:hover { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+  .scw-bt:hover .ic-duplo__cheio { opacity: 1; }
+  .scw-bt:hover .ic-duplo__contorno { opacity: 0; }
+}
+.scw-bt:focus-visible .ic-duplo__cheio { opacity: 1; }
+.scw-bt:focus-visible .ic-duplo__contorno { opacity: 0; }
+.scw-raiz .scw-bt:active { transform: scale(.965); }
+@media (prefers-reduced-motion: reduce) {
+  .scw-raiz .scw-bt { transition: background-color 240ms, color 240ms; }
+  .scw-raiz .scw-bt:hover { padding: 0 26px 0 18px; }
+  .scw-raiz .scw-bt:active { transform: none; }
+}
+
 /* Desabilitado é UM estado só, igual em link e em botão (PATCH 02 §3). Nunca um
    cinza novo, nunca filter: grayscale. Vale também para o botão de envio em
    voo — as páginas tinham .55/not-allowed e .72/progress, cada uma a sua. */

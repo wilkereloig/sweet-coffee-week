@@ -332,22 +332,11 @@ const fotoEdicao = (code, n, assunto) => ({
 })
 
 const HOME = {
-  /* Herói: combos da última edição (Cartoon 2026.2), fotos aprovadas pelo
-     Wilker, em /images/combos-cartoon/. Troca em fusão dentro da forma fluida. */
-  heroiCombos: [
-    ['adocee-doceria', 'Adocee Doceria'],
-    ['canutos', "Canuto's"],
-    ['o-maestro-cafe', 'O Maestro Café'],
-    ['paneer-patisserie', 'Paneer Patisserie'],
-    ['boldfood-confeitaria-inclusiva', 'Boldfood Confeitaria Inclusiva'],
-    ['just-food-coffee', 'Just Food Coffee'],
-  ].map(([slug, nome]) => ({
-    src: `/images/combos-cartoon/${slug}.webp`,
-    slug,
-    alt: `Combo da ${nome} na edição Cartoon do Sweet & Coffee Week`,
-    position: '50% 50%',
-    legenda: nome,
-  })),
+  /* Herói: registros reais de combos, de edições diferentes (manual §08: só
+     foto real, nunca da Cartoon nem de uma edição só como cara do festival,
+     sem marca de terceiro em destaque). Troca em fusão na forma fluida. */
+  heroiCombos: [['2017.1', '01'], ['2019.1', '10'], ['2016', '04'], ['2017.2', '03'], ['2019.2', '05'], ['2019.1', '01']]
+    .map(([code, n]) => fotoEdicao(code, n, 'Combo')),
   /* 02 Como funciona — combos completos de casas diferentes (doce, salgado e
      bebida à vista), em crossfade. Marca na legenda: o vínculo é do acervo
      combos/ da Lovers. Nenhuma repete o herói (Canuto's, Basilico's, Maestro).

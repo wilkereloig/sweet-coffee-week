@@ -17,6 +17,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Sem destaque: H1 "O festival que põe *Natal à mesa*.", ações "Explorar as edições" → `/edicoes` e "Como funciona" → `#festival`. (07-1 · 01)
 - Ficha: "Próxima edição" só se `proximaEdicao.js` tiver o mês; senão "Última edição" da base. (07-1 · 01)
 - Modo anúncio (`.hm-abre--edicao`): só peças da edição nova; vídeo `preload="none"` sem autoplay; reel só por `REEL_LANCAMENTO`; único laço `moBoing`. (07-1 · 01)
+- Abertura (12/12, manual §06 e §08): botões `<Botao>` (`.scw-bt`; amarelo = principal, creme = secundário); herói só com registros reais de combos de várias edições (`heroiCombos`), nunca Cartoon nem imagem gerada; a forma gira com a rolagem; texto nunca encosta na foto. As outras seções seguem com `.scw-btn` até o Wilker aprovar. (07-1 · 01)
 - Capítulo Cartoon (`.hm-cap*`) existe enquanto `CAPITULO_CARTOON.ativo`; ações "Acompanhar o Sweet Awards" → `/sweet-awards` e "Rever a edição Cartoon" → `/edicoes/2026.2`; estado de `resultadosEdicao.js`. (07-1 · Capítulo)
 - Paleta da edição e Grandstander só sob `.hm-cap` (`tests/home-cartoon.test.mjs`); sem laço; não religar mapa, Caça, avaliação nem vouchers. (07-1 · Capítulo)
 - Nenhum resultado, data ou cerimônia antes da divulgação oficial (A4). (07-1 · Capítulo)

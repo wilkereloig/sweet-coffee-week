@@ -7,12 +7,13 @@ import megafone from '../../docs/manual-marca/icones/source/megafone.svg?raw'
 import envelope from '../../docs/manual-marca/icones/source/envelope.svg?raw'
 import usuario from '../../docs/manual-marca/icones/source/usuario.svg?raw'
 import mais from '../../docs/manual-marca/icones/source/mais.svg?raw'
+import cafe from '../../docs/manual-marca/icones/source/cafe.svg?raw'
 import '../../docs/manual-marca/icones.js'
 
 /* Ícones do manual (block, grade 24, duas cores): só os que a casca usa vão no
    pacote. O desenho e a 2ª cor vêm de docs/manual-marca/icones.js, a fonte única. */
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
-  casa, laco, medalha, loja, megafone, envelope, usuario, mais,
+  casa, laco, medalha, loja, megafone, envelope, usuario, mais, cafe,
 })
 
 export default function IconeSCW({ nome, cor, cor2, tamanho = 24, contorno = false }) {

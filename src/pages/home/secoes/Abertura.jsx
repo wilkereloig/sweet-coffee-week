@@ -7,12 +7,13 @@ import '../../../../docs/manual-marca/scw-forma.js' /* <scw-forma>: fonte única
 import { ABERTURA as T } from '../../../data/conteudo/home'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
+import { Botao } from '../../../components/Botao'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
 
 /* ============================================================================
    01 Abertura — dois modos, uma decisão só: `destaqueValido()`.
    · sem destaque válido (o estado normal): abertura do FESTIVAL, permanente e
-     completa — o que é, um caminho, e as fotos de pessoas da última edição;
+     completa — o que é, um caminho, e registros reais de combos de várias edições;
    · com destaque válido (ligado desde 13/10/2026): a EDIÇÃO assume a abertura
      — tema em lettering oficial, período, uma frase e as ações; tema e datas
      vêm de proximaEdicao.js — e o resto da Home segue igual, logo abaixo.
@@ -41,7 +42,7 @@ export function Abertura({ ir, rolarPara, destaque = destaqueEdicao }) {
 }
 
 function AberturaFestival({ ir, rolarPara }) {
-  /* Combos do acervo (edição Lovers, a mais recente com foto de combo no repositório). */
+  /* Registros reais de combos, de várias edições (imageLibrary.js). */
   const fotos = React.useMemo(() => fotosHome('heroiCombos').filter(Boolean), [])
   const [i, setI] = React.useState(0)
   React.useEffect(() => {
@@ -50,11 +51,20 @@ function AberturaFestival({ ir, rolarPara }) {
     return () => clearInterval(id)
   }, [fotos])
   const foto = fotos[i]
+  /* Manual §08: a forma gira devagar com a rolagem e a foto fica parada. */
+  const forma = React.useRef(null)
+  React.useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const girar = () => { if (forma.current) forma.current.giro = (window.scrollY / window.innerHeight) * 0.6 }
+    window.addEventListener('scroll', girar, { passive: true })
+    girar()
+    return () => window.removeEventListener('scroll', girar)
+  }, [])
   return (
     <section className="hm-abre hm-abre--forma" data-mo-fora aria-labelledby="hm-abre-titulo">
       {foto && (
         <div className="hm-abre__forma" role="img" aria-label={foto.alt}>
-          <scw-forma foto={fotoAte(foto.src, 1600)} recorte=".hm-abre--forma" />
+          <scw-forma ref={forma} foto={fotoAte(foto.src, 1600)} recorte=".hm-abre--forma" />
         </div>
       )}
       <div className="hm-abre__texto">
@@ -63,12 +73,8 @@ function AberturaFestival({ ir, rolarPara }) {
         </h1>
         <p className="hm-abre__lead">{T.lead}</p>
         <div className="hm-acoes">
-          <a className="scw-btn scw-btn--solido" href="/edicoes" onClick={ir('/edicoes')}>
-            {T.acaoPrincipal} <Seta />
-          </a>
-          <a className="scw-btn scw-btn--contorno-claro" href="#festival" onClick={rolarPara('festival')}>
-            {T.acaoSecundaria}
-          </a>
+          <Botao icone="laco" href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
+          <Botao icone="cafe" claro href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>
         </div>
         <dl className="hm-abre__ficha">
           {FICHA.map(([rotulo, valor]) => (

@@ -141,12 +141,12 @@
 /* Forma fluida do selo como recorte de foto (Wilker, 11/12): gigante, na
    metade direita, cortada pela borda da seção. O texto fica acima dela. */
 .hm-abre--forma { position: relative; overflow: hidden; }
-.hm-abre--forma .hm-abre__texto { position: relative; z-index: 2; max-width: min(620px, 44vw); }
+.hm-abre--forma .hm-abre__texto { position: relative; z-index: 2; max-width: min(590px, 41vw); } /* o texto nunca encosta na foto (§08) */
 .hm-abre__forma {
   position: absolute;
   z-index: 1;
   top: 50%;
-  left: 43vw;
+  left: 45vw;
   width: max(84vw, 1080px);
   aspect-ratio: 1;
   transform: translateY(-50%);
