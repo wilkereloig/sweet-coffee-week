@@ -134,7 +134,7 @@
   document.querySelectorAll('[data-ic-fixo]').forEach(el => {
     const esc = el.closest('.escuro, .bk-pd, .bk-rd');
     el.innerHTML = par(el.dataset.icFixo, 'currentColor', el.dataset.c2 ? C(el.dataset.c2) : esc ? C('amarelo') : C('magenta'));
-    const pai = el.closest('a, label, .mv-q, .bk-pdc, .bk-ps > div, .es-atr > div') || el.parentElement;
+    const pai = el.closest('a, label, .mv-q, .bk-pdc, .bk-ps > div, .es-atr > div, .bk-ch') || el.parentElement;
     pai.classList.add('ic-anima');
   });
   document.querySelectorAll('.bk-tela a[href="#"], .carta-ex a[href="#"], .mv-pag a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));

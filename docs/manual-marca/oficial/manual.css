@@ -615,3 +615,16 @@ body { hyphens: manual; }
 .fm-mov li { font: 400 var(--scw-t-nota)/1.45 var(--scw-font-ui); }
 .fm-mov b { display: block; font: 900 18px var(--scw-font-slab); margin-bottom: 4px; }
 @media (max-width: 760px) { .fm-uso, .fm-mov { grid-template-columns: minmax(0,1fr); } }
+
+/* ---------- B15 · chamada final: ícone grande na forma, botão simples ---------- */
+.bk-ch { min-height: 280px; }
+.bk-ch .cx-h2 { max-width: min(16ch, calc(100% - 220px)); }
+.bk-chf { width: 320px; right: -60px; bottom: -70px; display: grid !important; place-items: center; color: var(--scw-choco); }
+.bk-chi { width: 104px; height: 104px; translate: -18px -22px; }
+.bk-ch .bk-chi .par .cheio { opacity: 1; } .bk-ch .bk-chi .par .cont { opacity: 0; }  /* destaque: sempre cheio, duas cores */
+.bt:not(.bt-ic):not(.bt-linha) { padding: 0 26px; }
+.bt:not(.bt-ic):not(.bt-linha):is(:hover, :focus-visible) { padding: 0 34px; }
+@media (max-width: 760px) {
+  .bk-ch { padding-bottom: 200px; } .bk-ch .cx-h2 { max-width: 16ch; }
+  .bk-chf { width: 240px; right: -40px; bottom: -60px; } .bk-chi { width: 80px; height: 80px; translate: -10px -14px; }
+}
