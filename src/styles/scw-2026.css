@@ -158,8 +158,8 @@
    repete a cor da vizinha — cyan cobria Edições e Apoiar ao mesmo tempo, o que
    derrotava o propósito da regra. Edições virou laranja, Participar herdou o
    cyan e Apoiar o marrom. Espelho em JS: PAGE_COLORS, src/components/nav.jsx. */
-/* Home e O festival = chocolate (manual §04, 12/12); Curiosidades amarelo; Guia chocolate (provisória). */
-body.route-home            { --scw-pagina: #3D1308; --scw-pagina-tinta: #FEF0DD; }
+/* Curiosidades amarelo; Guia chocolate (provisória). Home segue amarela até o ok do chocolate. */
+body.route-home            { --scw-pagina: #FDBB1A; --scw-pagina-tinta: #3D1308; }
 body.route-curiosidades    { --scw-pagina: #FDBB1A; --scw-pagina-tinta: #3D1308; }
 body.route-guia            { --scw-pagina: #3D1308; --scw-pagina-tinta: #FEF0DD; }
 body.route-edicoes         { --scw-pagina: #FF4810; --scw-pagina-tinta: #3D1308; }
@@ -2452,38 +2452,11 @@ body { margin: 0; }
 /* No fundo que já tem a cor do botão, o botão fica creme (manual §09). */
 .scw-raiz .scw-bt.d-mesma, .scw-raiz .scw-bt.d-mesma:hover { background: var(--scw-creme); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
 
-/* ============================================================================
-   Casca B1 (manual, 12/12): barra creme, lettering chocolate à esquerda, sem
-   sombra e sem caixa; menu em traço com o nome visível, traço e detalhe do
-   ícone na cor da página; Guia da Doçura no fim, ícone maior e sempre cheio.
-   ========================================================================= */
-.scw-header { background: var(--scw-creme); }
-.scw-header__veu { display: none; }
-.scw-header__linha { gap: 20px; padding: 14px var(--scw-trilho); }
-.scw-marca { position: static; }
-.scw-marca img { height: 66px; }
-.scw-nav { gap: 2px; font-size: 15px; }
-.scw-nav a { gap: 0; padding: 10px 10px; color: var(--scw-choco); font: 400 15px/1.3 var(--scw-font-ui); text-transform: none; }
-.scw-nav a::after { left: 10px; right: 10px; bottom: 3px; background: var(--scw-nav-cor); }
-.scw-nav a.is-ativo { color: var(--scw-choco); font-style: normal; font-weight: 700; }
-@media (hover: hover) { .scw-nav a:hover::after { transform: scaleX(1); } }
-.scw-nav__nome, .scw-nav a:focus-visible .scw-nav__nome { max-width: none; margin-left: 8px; opacity: 1; transition: none; }
-.scw-nav a.scw-nav--guia { margin-left: 8px; font-weight: 700; }
+/* Menu aprovado (M3 traço sobre o véu) com os itens novos (12/12): nomes com
+   maiúscula no começo; Guia da Doçura por último, ícone maior e sempre cheio. */
+.scw-nav a, .scw-header .scw-acesso-topo { text-transform: none; }
 .scw-nav a.scw-nav--guia .ic-duplo__cheio { opacity: 1; }
 .scw-nav a.scw-nav--guia .ic-duplo__contorno { opacity: 0; }
-.scw-header .scw-acesso-topo { color: var(--scw-choco); }
-/* Tela média: só o ícone; o nome abre no mouse e no foco (como antes). */
-@media (min-width: 901px) and (max-width: 1360px) {
-  .scw-nav a:not(.scw-nav--guia) .scw-nav__nome { max-width: 0; margin-left: 0; opacity: 0; transition: max-width 260ms var(--mo-ease, ease), margin-left 260ms var(--mo-ease, ease), opacity 180ms ease; }
-  .scw-nav a:not(.scw-nav--guia):focus-visible .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
-}
-@media (min-width: 901px) and (max-width: 1360px) and (hover: hover) {
-  .scw-nav a:not(.scw-nav--guia):hover .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
-}
-@media (max-width: 900px) {
-  .scw-header__linha { padding: 10px var(--scw-trilho); }
-  .scw-marca img { height: 54px; }
-}
 /* Folha do celular na cor da página aberta (B1). */
 .scw-folha { background: var(--folha-cor, var(--scw-choco)); color: var(--folha-tinta, var(--scw-creme)); }
 .scw-folha .scw-folha__puxador { background: color-mix(in srgb, currentColor 35%, transparent); }
@@ -2518,4 +2491,4 @@ body { margin: 0; }
 }
 .scw-folha .scw-folha__nav a, .scw-folha .scw-folha__nav button { text-transform: none; font-family: var(--scw-font-ui); }
 .scw-folha .scw-folha__nav a.is-ativo { font-style: normal; }
-.scw-header .scw-acesso-topo, .scw-aba__rotulo { text-transform: none; }
+.scw-aba__rotulo { text-transform: none; }

@@ -1,5 +1,5 @@
 import React from 'react'
-import { NAV_LINKS, LETTERING_SCW, pageColor, ChaveIcon } from './nav'
+import { NAV_LINKS, LETTERING_SCW, corFolha, ChaveIcon } from './nav'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/channels'
 import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { precarregar } from '../pages/carregadores'
@@ -104,12 +104,12 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
         aria-label="Menu de navegação"
         aria-hidden={fechando ? 'true' : undefined}
         ref={folhaRef}
-        style={{ '--folha-cor': pageColor(route).cor, '--folha-tinta': pageColor(route).tinta }}
+        style={{ '--folha-cor': corFolha(route)[0], '--folha-tinta': corFolha(route)[1] }}
       >
         <span className="scw-folha__puxador" aria-hidden="true" ref={puxadorRef} />
 
         <div className="scw-folha__topo">
-          <img src={pageColor(route).tinta === '#FEF0DD' ? '/images/scw-lettering-creme.svg' : LETTERING_SCW} alt="Sweet & Coffee Week" className="scw-folha__lettering" />
+          <img src={corFolha(route)[1] === '#FEF0DD' ? '/images/scw-lettering-creme.svg' : LETTERING_SCW} alt="Sweet & Coffee Week" className="scw-folha__lettering" />
           <button type="button" className="scw-folha__fechar" onClick={onClose} aria-label="Fechar menu">
             <IconeUi nome="fechar" tamanho={20} />
           </button>

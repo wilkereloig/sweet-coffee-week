@@ -23,7 +23,7 @@ import { IconeDuplo } from './IconeSCW'
  */
 
 const ABAS = [
-  { id: 'home',             label: 'Festival',   href: INICIO_INSTITUCIONAL, ic: 'festa' },
+  { id: 'home',             label: 'Festival',   href: INICIO_INSTITUCIONAL, ic: 'casa' },
   { id: 'edicoes',          label: 'Edições',    href: '/edicoes',      ic: 'laco' },
   { id: 'historico-awards', label: 'Awards',     href: '/sweet-awards', ic: 'medalha' },
   { id: 'participar',       label: 'Participar', href: '/participar',   ic: 'loja' },

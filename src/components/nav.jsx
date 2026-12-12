@@ -15,15 +15,26 @@ import IconeSCW, { IconeDuplo } from './IconeSCW'
  *  `menu` é a variante usada no selo (Participar escurece p/ contraste).
  *  Apoiar (cyan) e Contato (bege) — redesign 29/07/2026. */
 export const PAGE_COLORS = {
-  home:                { cor: '#3D1308', tinta: '#FEF0DD', menu: '#3D1308', det: '#F10767' },
-  edicoes:             { cor: '#FF4810', tinta: '#3D1308', menu: '#FF4810', det: '#FF4810' },
-  curiosidades:        { cor: '#FDBB1A', tinta: '#3D1308', menu: '#FDBB1A', det: '#FDBB1A' },
-  'historico-awards':  { cor: '#4D257E', tinta: '#FEF0DD', menu: '#4D257E', det: '#4D257E' },
-  participar:          { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC', det: '#01AFCC' },
-  apoiar:              { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC', det: '#01AFCC' },
-  contato:             { cor: '#F10767', tinta: '#3D1308', menu: '#F10767', det: '#F10767' },
-  guia:                { cor: '#3D1308', tinta: '#FEF0DD', menu: '#3D1308', det: '#F10767' },
+  home:                { cor: '#FDBB1A', tinta: '#3D1308', menu: '#FDBB1A' },
+  edicoes:             { cor: '#FF4810', tinta: '#3D1308', menu: '#FF4810' },
+  curiosidades:        { cor: '#FDBB1A', tinta: '#3D1308', menu: '#FDBB1A' },
+  'historico-awards':  { cor: '#4D257E', tinta: '#FEF0DD', menu: '#4D257E' },
+  // Participar herdou o cyan de Apoiar e Apoiar ficou com o marrom (PATCH 01,
+  // ago/2026): as duas fecham AA na pill do menu com a própria cor, então o
+  // desvio para chocolate que o magenta exigia deixou de existir.
+  participar:          { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC' },
+  apoiar:              { cor: '#6A2C15', tinta: '#FEF0DD', menu: '#6A2C15' },
+  contato:             { cor: '#F8E4C1', tinta: '#3D1308', menu: '#F8E4C1' },
+  guia:                { cor: '#F10767', tinta: '#3D1308', menu: '#F10767' },
 }
+
+/* Folha do menu no celular: cor da página aberta pelo manual §04 (Wilker 12/12). */
+const COR_FOLHA = {
+  home: ['#FDBB1A', '#3D1308'], edicoes: ['#FF4810', '#3D1308'], curiosidades: ['#FDBB1A', '#3D1308'],
+  'historico-awards': ['#4D257E', '#FEF0DD'], participar: ['#01AFCC', '#3D1308'], apoiar: ['#01AFCC', '#3D1308'],
+  contato: ['#F10767', '#3D1308'], guia: ['#3D1308', '#FEF0DD'],
+}
+export const corFolha = (route) => COR_FOLHA[route] || COR_FOLHA.home
 
 export const pageColor = (route) => PAGE_COLORS[route] || PAGE_COLORS.home
 
@@ -34,6 +45,7 @@ export const pageColor = (route) => PAGE_COLORS[route] || PAGE_COLORS.home
 const MENU_ESCURO = {
   home: '#FDBB1A', edicoes: '#FF4810', 'historico-awards': '#FDBB1A',
   participar: '#01AFCC', apoiar: '#FDBB1A', contato: '#F8E4C1',
+  curiosidades: '#FDBB1A', guia: '#FEF0DD',
 }
 export const pageColorDark = (id) => MENU_ESCURO[id] || '#FDBB1A'
 
@@ -49,7 +61,7 @@ export const MARCA_SCW = '/images/logo-seal-sweet-coffee.svg'
 export const LETTERING_SCW = '/images/scw-lettering.svg'
 
 export const NAV_LINKS = [
-  { id: 'home',              label: 'O festival',       href: `#${INICIO_INSTITUCIONAL}`, ic: 'festa' },
+  { id: 'home',              label: 'O festival',       href: `#${INICIO_INSTITUCIONAL}`, ic: 'casa' },
   { id: 'edicoes',           label: 'Edições',          href: '#/edicoes',          ic: 'laco' },
   { id: 'curiosidades',      label: 'Curiosidades',     href: '#/curiosidades',     ic: 'estrela' },
   { id: 'historico-awards',  label: 'Sweet Awards',     href: '#/sweet-awards',     ic: 'medalha' },
@@ -122,8 +134,11 @@ export function NavPrincipal({ route, aoNavegar }) {
               '--scw-nav-hover': hoverColor(l.id),
             }}
           >
-            {/* Barra creme (B1): corpo chocolate; o detalhe do ícone cheio leva a cor da página. */}
-            <IconeDuplo nome={l.ic} cor="#3D1308" cor2={c.det} tamanho={l.destaque ? 32 : 24} />
+            {/* Fundo escuro (véu): ícone creme; na página aberta fica só o ícone, na cor dela.
+                Guia da Doçura: maior e sempre cheio, granulado magenta (manual B1). */}
+            {l.destaque
+              ? <IconeDuplo nome={l.ic} cor="#FEF0DD" cor2="#F10767" tamanho={32} />
+              : <IconeDuplo nome={l.ic} cor={ativo ? pageColorDark(l.id) : '#FEF0DD'} cor2={ativo ? detalheEscuro(l.id) : '#FDBB1A'} />}
             <span className="scw-nav__nome">{l.label}</span>
           </a>
         )
@@ -180,7 +195,7 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
       <div className="scw-header__linha">
         {!apenasAcesso && (
         <a href={`#${INICIO_INSTITUCIONAL}`} className="scw-marca" onClick={go(`#${INICIO_INSTITUCIONAL}`)}>
-          <img src={LETTERING_SCW} alt="Sweet & Coffee Week" width="222" height="221" />
+          <img src={MARCA_SCW} alt="Sweet & Coffee Week" />
         </a>
         )}
 
