@@ -46,4 +46,35 @@
     const inv = t.replace(/<\?xml[^>]*>/, '').replace(/#3D1308/gi, '§').replace(/#FEF0DD/gi, '#3D1308').replace(/§/g, '#FEF0DD');
     document.querySelectorAll('.selo-inv').forEach(el => { el.innerHTML = inv; const s = el.querySelector('svg'); s.removeAttribute('width'); s.removeAttribute('height'); });
   });
+
+  // ícones: o gesto acontece no mouse e, no celular, ao chegar ao meio da tela (icones.js liga o is-vivo)
+  document.querySelectorAll('.icones figure, .conjunto figure').forEach(f => f.classList.add('ic-anima'));
+
+  // botão com ícone: o ícone cheio entra à esquerda do texto
+  document.querySelectorAll('[data-ic-bt]').forEach(b => {
+    b.innerHTML = `<span class="bi"><i class="ic" data-ic="${b.dataset.icBt}" data-cor2="var(--scw-magenta)"></i></span><span class="tx">${b.innerHTML}</span>`;
+  });
+
+  // link: linha reta que vira onda e corre no mouse; ao sair, volta a ser reta
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.bt-linha').forEach(b => {
+    const svg = b.querySelector('.onda'), path = svg.querySelector('path');
+    let fase = 0, alvo = 0, amp = 0, raf = 0;
+    const desenha = () => {
+      const w = b.clientWidth, p = [];
+      svg.setAttribute('viewBox', `0 0 ${w} 10`);
+      for (let x = 1.5; x <= w - 1.5; x++) p.push(`${x.toFixed(1)} ${(5 + 2.2 * amp * Math.sin((x / 12) * Math.PI * 2 + fase)).toFixed(2)}`);
+      path.setAttribute('d', 'M' + p.join(' L'));
+    };
+    const anda = () => {
+      amp += (alvo - amp) * 0.14; if (Math.abs(alvo - amp) < .01) amp = alvo;
+      fase -= 0.12; desenha();
+      raf = (alvo || amp > 0) ? requestAnimationFrame(anda) : 0;
+    };
+    const liga = v => { alvo = v; if (!raf && !reduz) raf = requestAnimationFrame(anda); };
+    b.addEventListener('mouseenter', () => liga(1)); b.addEventListener('mouseleave', () => liga(0));
+    b.addEventListener('focus', () => liga(1)); b.addEventListener('blur', () => liga(0));
+    new ResizeObserver(desenha).observe(b);
+  });
+  document.querySelectorAll('.palco-bt a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 })();

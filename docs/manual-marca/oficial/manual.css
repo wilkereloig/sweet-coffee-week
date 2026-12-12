@@ -136,3 +136,44 @@ scw-forma { display: block; max-width: 100%; }
 .conjunto figure { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 8px 12px; font: 500 13px var(--scw-font-ui); }
 .conjunto .ic { width: 40px; height: 40px; color: var(--scw-choco); }
 .conjunto figure span { grid-column: 1 / -1; }
+.cap h4 { margin-top: 32px; font: 700 var(--scw-t-nota) var(--scw-font-ui); }
+.cap h4 + * { margin-top: 16px; }
+.conjunto.combos { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.conjunto.combos .ic { width: 72px; height: 72px; }
+
+/* gesto do ícone: uma vez, sem loop; no celular, quando chega ao meio da tela */
+:root { --curva: cubic-bezier(.2, .8, .2, 1); }
+@keyframes salto { 0% { transform: none } 35% { transform: translateY(-14%) scale(.96, 1.04) } 65% { transform: translateY(0) scale(1.05, .95) } 100% { transform: none } }
+@keyframes balanca { 0% { transform: none } 30% { transform: rotate(-12deg) } 60% { transform: rotate(7deg) } 85% { transform: rotate(-2deg) } 100% { transform: none } }
+@keyframes inclina { 0% { transform: none } 40% { transform: rotate(-10deg) } 75% { transform: rotate(3deg) } 100% { transform: none } }
+.ic-anima .ic { transform-origin: 50% 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ic-anima:hover .ic { animation: salto 520ms var(--curva) both; }
+  @media (hover: none) { .ic-anima.is-vivo .ic { animation: salto 520ms var(--curva) both; } }
+}
+
+/* botões */
+.palco-bt { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: center; padding: 28px; border-radius: 24px; background: var(--scw-creme); }
+.palco-bt + .palco-bt { margin-top: 12px; }
+.palco-bt.escuro { background: var(--scw-choco); }
+.bt { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px 0 18px; border-radius: 999px; background: var(--scw-amarelo); color: var(--scw-choco); font: 700 16px var(--scw-font-slab); text-decoration: none; transition: transform 180ms var(--curva); -webkit-tap-highlight-color: transparent; }
+.bt.claro { background: var(--scw-creme); }
+.bt:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
+.bt:active { transform: scale(.965); }
+.bt .bi { width: 26px; height: 26px; flex: none; transform-origin: 50% 85%; }
+.bt .bi .ic { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .bt[data-gi="salto"]:is(:hover, :focus-visible) .bi { animation: salto 520ms var(--curva) both; }
+  .bt[data-gi="balanca"]:is(:hover, :focus-visible) .bi { animation: balanca 620ms var(--curva) both; transform-origin: 50% 10%; }
+  .bt[data-gi="inclina"]:is(:hover, :focus-visible) .bi { animation: inclina 560ms var(--curva) both; }
+}
+/* link: linha reta que vira onda no mouse */
+.bt-linha { height: auto; padding: 6px 2px 14px; background: none; border-radius: 0; font-size: 18px; }
+.bt-linha .tx { display: inline-flex; gap: 8px; }
+.bt-linha .onda { position: absolute; left: 0; bottom: 0; width: 100%; height: 10px; overflow: visible; }
+.bt-linha .onda path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; transition: stroke 350ms var(--curva); }
+.bt-linha:is(:hover, :focus-visible) .onda path { stroke: var(--scw-magenta); }
+.bt-linha .seta { transition: transform 350ms var(--curva); }
+.bt-linha:is(:hover, :focus-visible) .seta { transform: translateX(4px); }
+.escuro .bt-linha { color: var(--scw-creme); }
+.escuro .bt-linha:is(:hover, :focus-visible) .onda path { stroke: var(--scw-amarelo); }
