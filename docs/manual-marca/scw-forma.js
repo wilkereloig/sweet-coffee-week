@@ -67,14 +67,15 @@ class ScwForma extends HTMLElement {
       i.setAttribute('x',x0); i.setAttribute('y',y0); i.setAttribute('width',x1-x0); i.setAttribute('height',y1-y0);
     });
   }
+  // giro (radianos): gira a onda sem girar a foto de dentro (herói que gira com a rolagem)
   desenhar(){
     // RESPIRA = pico de respira() abaixo; R desconta onda e respiro para a forma nunca passar da própria caixa (corte reto)
     const RESPIRA=1.02, n=this.n, a=this.amp, R=49.5/RESPIRA-a, pts=n*18, t=this.t;
     let d='';
     for(let i=0;i<=pts;i++){
       const th=i/pts*Math.PI*2;
-      const base=(1+Math.cos(n*th+t*0.35))/2, lobo=base;
-      const respira=1+0.012*Math.sin(2*th+t*0.8)+0.008*Math.sin(3*th-t*0.6);
+      const ph=th-(this.giro||0), base=(1+Math.cos(n*ph+t*0.35))/2, lobo=base;
+      const respira=1+0.012*Math.sin(2*ph+t*0.8)+0.008*Math.sin(3*ph-t*0.6);
       const r=(R+a*(lobo*2-1))*respira;
       d+=(i?'L':'M')+(50+r*Math.cos(th)).toFixed(2)+' '+(50+r*Math.sin(th)).toFixed(2);
     }
