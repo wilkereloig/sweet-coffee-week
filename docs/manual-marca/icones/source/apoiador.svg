@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="coração: lados tangentes aos arcos, mesmo desenho do coracao" data-waive-radius="lóbulos do coração são arcos, não cantos" data-aliases="apoiador patrocinador apoio parceiro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="coração: lados tangentes aos gomos, mesmo desenho do coracao" data-aliases="apoiador patrocinador apoio parceiro">
   <path d="M8.293 15L8.586 15A1 1 0 0 1 9.293 15.293L10.707 16.707A1 1 0 0 0 11.414 17L18.586 17A1 1 0 0 0 19.293 16.707A1 1 0 0 1 21 17.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 16A1 1 0 0 1 8 15Z" data-role="silhouette"/>
   <path d="M8.293 15L8.586 15A1 1 0 0 1 9.293 15.293L10.707 16.707A1 1 0 0 0 11.414 17L18.586 17A1 1 0 0 0 19.293 16.707A1 1 0 0 1 21 17.414L21 20A1 1 0 0 1 20 21L8 21A1 1 0 0 1 7 20L7 16A1 1 0 0 1 8 15Z"/>
   <path d="M3 14v7"/>
-  <path d="M15 13L10.532 8.42A2.75 2.75 0 1 1 15 5.354A2.75 2.75 0 1 1 19.468 8.42Z" data-role="silhouette"/>
-  <path d="M15 13L10.532 8.42A2.75 2.75 0 1 1 15 5.354A2.75 2.75 0 1 1 19.468 8.42Z"/>
+  <path d="M15 13L10.53 8.293A2.75 2.75 0 1 1 15 5.2A2.75 2.75 0 1 1 19.47 8.293Z" data-role="silhouette"/>
+  <path d="M15 13L10.53 8.293A2.75 2.75 0 1 1 15 5.2A2.75 2.75 0 1 1 19.47 8.293Z"/>
 </svg>

@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="forminha da empada abre para cima" data-aliases="salgado empada empadinha torta">
-  <path d="M4 12a8 5 0 0 1 16 0Z" data-role="silhouette"/>
-  <path d="M4 12a8 5 0 0 1 16 0"/>
-  <path d="M12 12L20 12L18.348 19.434A2 2 0 0 1 16.396 21L7.604 21A2 2 0 0 1 5.652 19.434L4 12Z" data-role="silhouette"/>
-  <path d="M12 12L20 12L18.348 19.434A2 2 0 0 1 16.396 21L7.604 21A2 2 0 0 1 5.652 19.434L4 12Z"/>
-  <path d="M4 12h16" data-role="detail"/>
-  <path d="M10 12v5" data-role="detail"/>
-  <path d="M14 12v5" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="forminha da empada afina para baixo" data-aliases="salgado empada empadinha torta">
+  <path d="M4 11A8.568 8.568 0 0 1 20 11L18.756 19.296A2 2 0 0 1 16.777 21H7.223A2 2 0 0 1 5.244 19.296Z" data-role="silhouette"/>
+  <path d="M4 11A8.568 8.568 0 0 1 20 11L18.756 19.296A2 2 0 0 1 16.777 21H7.223A2 2 0 0 1 5.244 19.296Z"/>
+  <path d="M4 11h16M9 11v5M15 11v5" data-role="detail"/>
 </svg>

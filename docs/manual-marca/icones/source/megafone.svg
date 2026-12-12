@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="corneta abre 2:1; a 45° vira alto-falante" data-aliases="apoiar patrocinio divulgar">
-  <path d="M4 9v6a1 1 0 0 0 1 1h2l8 4V4L7 8H5a1 1 0 0 0-1 1Z" data-role="silhouette"/>
-  <path d="M4 9v6a1 1 0 0 0 1 1h2l8 4V4L7 8H5a1 1 0 0 0-1 1Z"/>
-  <path d="M19 9a4 4 0 0 1 0 6"/>
+  <path d="M5.882 9L6.764 9A1 1 0 0 0 7.211 8.894L13.553 5.724A1 1 0 0 1 15 6.618L15 17.382A1 1 0 0 1 13.553 18.276L7.211 15.106A1 1 0 0 0 6.764 15L5 15A1 1 0 0 1 4 14L4 10A1 1 0 0 1 5 9Z" data-role="silhouette"/>
+  <path d="M5.882 9L6.764 9A1 1 0 0 0 7.211 8.894L13.553 5.724A1 1 0 0 1 15 6.618L15 17.382A1 1 0 0 1 13.553 18.276L7.211 15.106A1 1 0 0 0 6.764 15L5 15A1 1 0 0 1 4 14L4 10A1 1 0 0 1 5 9Z"/>
+  <path d="M19 9.5a3 3 0 0 1 0 5"/>
+  <path d="M8 16v3"/>
 </svg>

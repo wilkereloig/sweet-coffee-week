@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="operação organização acesso crachá identificação equipe">
-  <path d="M12 4L20 4A2 2 0 0 1 22 6L22 18A2 2 0 0 1 20 20L4 20A2 2 0 0 1 2 18L2 6A2 2 0 0 1 4 4Z" data-role="silhouette"/>
-  <path d="M12 4L20 4A2 2 0 0 1 22 6L22 18A2 2 0 0 1 20 20L4 20A2 2 0 0 1 2 18L2 6A2 2 0 0 1 4 4Z"/>
-  <circle cx="8" cy="9" r="1" data-role="detail"/>
-  <path d="M6 16a2 2 0 0 1 4 0" data-role="detail"/>
-  <path d="M14 10h4" data-role="detail"/>
-  <path d="M14 14h4" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="busto do crachá em meio círculo, igual ao usuário" data-aliases="operação organização acesso crachá identificação equipe">
+  <path d="M12 5L17 5A2 2 0 0 1 19 7L19 20A2 2 0 0 1 17 22L7 22A2 2 0 0 1 5 20L5 7A2 2 0 0 1 7 5Z" data-role="silhouette"/>
+  <path d="M12 5L17 5A2 2 0 0 1 19 7L19 20A2 2 0 0 1 17 22L7 22A2 2 0 0 1 5 20L5 7A2 2 0 0 1 7 5Z"/>
+  <circle cx="12" cy="10" r="1" data-role="detail"/>
+  <path d="M9 18a3 3 0 0 1 6 0Z" data-role="detail"/>
+  <path d="M12 2v3"/>
 </svg>

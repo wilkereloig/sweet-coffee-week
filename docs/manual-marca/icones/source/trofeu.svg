@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="prêmio sweet-awards">
-  <path d="M7 3h10v6a5 5 0 0 1-10 0Z" data-role="silhouette"/>
-  <path d="M7 3h10v6a5 5 0 0 1-10 0Z"/>
-  <path d="M7 5H5a2 2 0 0 0 0 4h2"/>
-  <path d="M17 5h2a2 2 0 0 1 0 4h-2"/>
-  <path d="M12 14v6"/>
-  <path d="M8 21h8"/>
+  <path d="M8 3h8a1 1 0 0 1 1 1v4a5 5 0 0 1-10 0V4a1 1 0 0 1 1-1Z" data-role="silhouette"/>
+  <path d="M8 3h8a1 1 0 0 1 1 1v4a5 5 0 0 1-10 0V4a1 1 0 0 1 1-1Z"/>
+  <path d="M7 5H5.5a2 2 0 0 0 0 4H7"/>
+  <path d="M17 5h1.5a2 2 0 0 1 0 4H17"/>
+  <path d="M12 13v5"/>
+  <path d="M9 18h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1Z" data-role="silhouette"/>
+  <path d="M9 18h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1Z"/>
 </svg>

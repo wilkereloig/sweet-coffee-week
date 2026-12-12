@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="compra comanda recibo pedido nota">
-  <path d="M6 2H18A2 2 0 0 1 20 4V22L18 20L16 22L14 20L12 22L10 20L8 22L6 20L4 22V4A2 2 0 0 1 6 2Z" data-role="silhouette"/>
-  <path d="M6 2H18A2 2 0 0 1 20 4V22L18 20L16 22L14 20L12 22L10 20L8 22L6 20L4 22V4A2 2 0 0 1 6 2Z"/>
-  <path d="M8 7h8" data-role="detail"/>
-  <path d="M8 11h8" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-off-grid="dentes do recibo a 1,75 para fechar simétrico nas duas pontas" data-aliases="compra comanda recibo pedido nota">
+  <path d="M7 3H17A2 2 0 0 1 19 5V22L17.25 20.25L15.5 22L13.75 20.25L12 22L10.25 20.25L8.5 22L6.75 20.25L5 22V5A2 2 0 0 1 7 3Z" data-role="silhouette"/>
+  <path d="M7 3H17A2 2 0 0 1 19 5V22L17.25 20.25L15.5 22L13.75 20.25L12 22L10.25 20.25L8.5 22L6.75 20.25L5 22V5A2 2 0 0 1 7 3Z"/>
+  <path d="M9 8h6" data-role="detail"/>
+  <path d="M9 12h4" data-role="detail"/>
 </svg>

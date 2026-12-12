@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="público pessoas sweet lovers comunidade visitantes">
-  <path d="M16 3.13A4 4 0 0 1 16 10.87A8 8 0 0 0 16 3.13Z" data-role="silhouette"/>
-  <path d="M16 3.13A4 4 0 0 1 16 10.87A8 8 0 0 0 16 3.13Z"/>
-  <path d="M22 21V19A4 4 0 0 0 19 15.13A8 8 0 0 1 20 19V21Z" data-role="silhouette"/>
-  <path d="M22 21V19A4 4 0 0 0 19 15.13A8 8 0 0 1 20 19V21Z"/>
-  <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2Z" data-role="silhouette"/>
-  <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2Z"/>
-  <circle cx="9" cy="7" r="4" data-role="silhouette"/>
-  <circle cx="9" cy="7" r="4"/>
+  <path d="M15.643 3.518A3.5 3.5 0 0 1 15.643 10.482A7.5 7.5 0 0 0 15.643 3.518Z" data-role="silhouette"/>
+  <path d="M15.643 3.518A3.5 3.5 0 0 1 15.643 10.482A7.5 7.5 0 0 0 15.643 3.518Z"/>
+  <path d="M17.804 15.278A6 6 0 0 1 22 21H19.5A10.5 10.5 0 0 0 17.804 15.278Z" data-role="silhouette"/>
+  <path d="M17.804 15.278A6 6 0 0 1 22 21H19.5A10.5 10.5 0 0 0 17.804 15.278Z"/>
+  <path d="M2.5 21a6.5 6.5 0 0 1 13 0Z" data-role="silhouette"/>
+  <path d="M2.5 21a6.5 6.5 0 0 1 13 0Z"/>
+  <circle cx="9" cy="7" r="3.5" data-role="silhouette"/>
+  <circle cx="9" cy="7" r="3.5"/>
 </svg>

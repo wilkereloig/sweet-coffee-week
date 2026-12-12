@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-gap="granulado no meio do anel; o anel não tem 8 de largura" data-aliases="doce donut rosquinha sonho confeitado granulado">
-  <path d="M2 12a10 10 0 1 1 20 0a10 10 0 1 1-20 0ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z" data-role="silhouette"/>
-  <path d="M2 12a10 10 0 1 1 20 0a10 10 0 1 1-20 0ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z"/>
-  <path d="M17.812 8.968L16.837 7.575" data-role="detail"/>
-  <path d="M8.968 6.188L7.575 7.163" data-role="detail"/>
-  <path d="M6.188 15.032L7.163 16.425" data-role="detail"/>
-  <path d="M15.032 17.812L16.425 16.837" data-role="detail"/>
+  <path d="M3 12a9 9 0 1 1 18 0a9 9 0 1 1-18 0ZM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0Z" data-role="silhouette"/>
+  <path d="M3 12a9 9 0 1 1 18 0a9 9 0 1 1-18 0ZM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0Z"/>
+  <path d="M7.5 8.5l1-1" data-role="detail"/>
+  <path d="M15.5 7.5l1 1" data-role="detail"/>
+  <path d="M15.5 16.5l1-1" data-role="detail"/>
+  <path d="M7.5 15.5l1 1" data-role="detail"/>
 </svg>

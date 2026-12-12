@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-detail-budget="espiga precisa de grãos dos dois lados da barra para ser trigo" data-waive-heavy="grãos da espiga são cheios; mais leve deixa de ler trigo" data-aliases="sem-glúten glúten trigo espiga celíaco">
-  <path d="M2 22l7-7"/>
-  <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" data-role="silhouette"/>
-  <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
-  <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" data-role="silhouette"/>
-  <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/>
-  <path d="M11.046 5.046A3.5 3.5 0 0 1 11.47 4.53L13 3l1.53 1.53A3.5 3.5 0 0 1 14.954 8.954Z" data-role="silhouette"/>
-  <path d="M11.046 5.046A3.5 3.5 0 0 1 11.47 4.53L13 3l1.53 1.53A3.5 3.5 0 0 1 14.954 8.954Z"/>
-  <path d="M15.046 9.046A3.5 3.5 0 0 1 19.47 9.47L21 11l-1.53 1.53A3.5 3.5 0 0 1 18.954 12.954Z" data-role="silhouette"/>
-  <path d="M15.046 9.046A3.5 3.5 0 0 1 19.47 9.47L21 11l-1.53 1.53A3.5 3.5 0 0 1 18.954 12.954Z"/>
-  <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" data-role="silhouette"/>
-  <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/>
-  <path d="M2 2l20 20"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="grão de trigo: lateral em arco tangente às pontas, curva e não canto" data-aliases="sem-glúten glúten trigo espiga celíaco">
+  <path d="M2 22l4-4"/>
+  <path d="M4.85 13.15 6 12l1.15 1.15a2.616 2.616 0 0 1 0 3.7L6 18l-1.15-1.15a2.616 2.616 0 0 1 0-3.7Z" data-role="silhouette"/>
+  <path d="M4.85 13.15 6 12l1.15 1.15a2.616 2.616 0 0 1 0 3.7L6 18l-1.15-1.15a2.616 2.616 0 0 1 0-3.7Z"/>
+  <path d="M10.85 16.85 12 18l-1.15 1.15a2.616 2.616 0 0 1-3.7 0L6 18l1.15-1.15a2.616 2.616 0 0 1 3.7 0Z" data-role="silhouette"/>
+  <path d="M10.85 16.85 12 18l-1.15 1.15a2.616 2.616 0 0 1-3.7 0L6 18l1.15-1.15a2.616 2.616 0 0 1 3.7 0Z"/>
+  <path d="M13.85 4.15 15 3l1.15 1.15a2.616 2.616 0 0 1 0 3.7L15 9l-1.15-1.15a2.616 2.616 0 0 1 0-3.7Z" data-role="silhouette"/>
+  <path d="M13.85 4.15 15 3l1.15 1.15a2.616 2.616 0 0 1 0 3.7L15 9l-1.15-1.15a2.616 2.616 0 0 1 0-3.7Z"/>
+  <path d="M19.85 7.85 21 9l-1.15 1.15a2.616 2.616 0 0 1-3.7 0L15 9l1.15-1.15a2.616 2.616 0 0 1 3.7 0Z" data-role="silhouette"/>
+  <path d="M19.85 7.85 21 9l-1.15 1.15a2.616 2.616 0 0 1-3.7 0L15 9l1.15-1.15a2.616 2.616 0 0 1 3.7 0Z"/>
+  <path d="M3 3l18 18"/>
 </svg>

@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="ponta da estrela, arredondada pelo traço" data-waive-angle="estrela de 5 pontas" data-aliases="guia da doçura recomendação estrela selo">
-
-  <path d="M12 2.5L14.5 9L21.5 9.5L16.5 14L18 21L12 17.5L6 21L7.5 14L2.5 9.5L9.5 9Z" data-role="silhouette"/>
-
-  <path d="M12 2.5L14.5 9L21.5 9.5L16.5 14L18 21L12 17.5L6 21L7.5 14L2.5 9.5L9.5 9Z"/>
-
-  <path d="M12 13h.01" data-role="detail"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="estrela de 5 pontas" data-aliases="guia da doçura recomendação estrela selo">
+  <path d="M13.819 6.276L14.706 8.556A1 1 0 0 0 15.581 9.191L20.465 9.469A1 1 0 0 1 21.041 11.242L17.253 14.338A1 1 0 0 0 16.919 15.367L18.164 20.099A1 1 0 0 1 16.656 21.194L12.541 18.548A1 1 0 0 0 11.459 18.548L7.344 21.194A1 1 0 0 1 5.836 20.099L7.081 15.367A1 1 0 0 0 6.747 14.338L2.959 11.242A1 1 0 0 1 3.535 9.469L8.419 9.191A1 1 0 0 0 9.294 8.556L11.068 3.996A1 1 0 0 1 12.932 3.996Z" data-role="silhouette"/>
+  <path d="M13.819 6.276L14.706 8.556A1 1 0 0 0 15.581 9.191L20.465 9.469A1 1 0 0 1 21.041 11.242L17.253 14.338A1 1 0 0 0 16.919 15.367L18.164 20.099A1 1 0 0 1 16.656 21.194L12.541 18.548A1 1 0 0 0 11.459 18.548L7.344 21.194A1 1 0 0 1 5.836 20.099L7.081 15.367A1 1 0 0 0 6.747 14.338L2.959 11.242A1 1 0 0 1 3.535 9.469L8.419 9.191A1 1 0 0 0 9.294 8.556L11.068 3.996A1 1 0 0 1 12.932 3.996Z"/>
+  <path d="M12 13.5h.01" data-role="detail"/>
 </svg>
-

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="agulha da bússola em losango, aponta na diagonal" data-aliases="descobrir explorar bússola casas novas">
-  <circle cx="12" cy="12" r="10" data-role="silhouette"/>
-  <circle cx="12" cy="12" r="10"/>
-  <path d="M16 8L14 14L8 16L10 10Z" data-role="detail"/>
+  <circle cx="12" cy="12" r="9" data-role="silhouette"/>
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M15.5 8.5L13 13L8.5 15.5L11 11Z" data-role="detail"/>
 </svg>

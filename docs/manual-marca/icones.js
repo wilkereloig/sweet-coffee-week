@@ -4,29 +4,29 @@
 (function(){
   const ns='http://www.w3.org/2000/svg';
   // elementos (por ordem no arquivo, contando a silhueta como 0) que vão para a 2ª cor
-  const SEGUNDA={cafe:[4,5],bolo:[2,3,4],coxinha:[2,3,4],pin:[2],ticket:[2],trofeu:[4,5],casa:[2],
-    medalha:[0,1],coracao:[2],colher:[2],laco:[2,3],
-    mapa:[2,3],relogio:[2],calendario:[5],busca:[3],compartilhar:[1,4],'link-externo':[2],foto:[2],
+  const SEGUNDA={cafe:[4,5],bolo:[4,5],coxinha:[2],pin:[2],ticket:[2],trofeu:[2,3],casa:[2],
+    medalha:[0,1],coracao:[2],colher:[0,1],laco:[2,3],
+    mapa:[2,3],relogio:[2],calendario:[5],busca:[3],compartilhar:[2,3],'link-externo':[2],foto:[2],
     usuario:[2,3],sair:[2,3],engrenagem:[2],lapis:[2],lixeira:[3,4],mais:[2],upload:[2,3],download:[2,3],
     alerta:[2,3],sucesso:[2],info:[2,3],apoiador:[3,4],
-    'bebida-gelada':[3],pote:[4],combo:[0,1],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[2,3],curadoria:[2],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[4,5],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[0,1],novo:[2,3],festa:[2,3,4,5,6],duvidas:[2,3,4],marcas:[0,1],
-    'sem-gluten':[11],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4,5],carro:[5,6],wifi:[0,1],
-    brigadeiro:[],donut:[2,3,4,5],'fatia-de-torta':[3,4],sorvete:[0,1],picole:[3],cookie:[2,3,4,5],pudim:[3],macaron:[0,1,2],
-    empada:[5,6],pastel:[2,3,4,5,6],sanduiche:[2],tapioca:[2,3],
-    'cafe-gelado':[2,3],cha:[3,4],suco:[3,4],espresso:[3]};
+    'bebida-gelada':[3],pote:[3],combo:[0,1],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],play:[2],avaliacao:[4],curadoria:[2,3],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[4,5],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[3],novo:[2,3],festa:[3,4,5],duvidas:[2,3,4],marcas:[0,1],
+    'sem-gluten':[9],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4],carro:[2],wifi:[0,1],
+    brigadeiro:[2,3],donut:[2,3,4,5],'fatia-de-torta':[3,4],sorvete:[0,1],picole:[3],cookie:[2,3,4],pudim:[3],macaron:[4],
+    empada:[2],pastel:[2],sanduiche:[2],tapioca:[2,3],
+    'cafe-gelado':[2,3],cha:[4,5],suco:[0,1],espresso:[4]};
   // peça separada que mantém a 2ª cor também no contorno (ex.: a coxinha da frente no combo)
   const CONTORNO2={};
 
   // gesto de cada ícone no mouse (uma vez, sem loop): o movimento é o do objeto. [gesto, peças que se mexem (índices); sem peças = o ícone inteiro]
   const GESTO={abrir:['desce'],acessivel:['inclina'],alcance:['amplia'],alerta:['tremor'],ampliar:['amplia'],apoiador:['acena'],apoio:['aperta'],atendimento:['acena'],avaliacao:['brilha'],
-    'bebida-gelada':['serve'],bolo:['chama',[4]],brigadeiro:['salto'],busca:['olha'],cadeado:['tremor'],'cafe-gelado':['pula',[2,3]],cafe:['vapor',[4,5]],calendario:['folheia'],carregando:['gira'],carro:['avanca'],casa:['salto'],
-    cha:['folha',[3,4]],coco:['rola'],colher:['mexe'],combo:['trio',[[0,1],[2,3],[4,5]]],compartilhar:['diagonal'],compra:['salto'],cookie:['acende',[2,3,4,5]],coracao:['bate'],coxinha:['gelatina'],cupcake:['cereja',[4,5]],curadoria:['brilha'],
+    'bebida-gelada':['serve'],bolo:['chama',[4,5]],brigadeiro:['salto'],busca:['olha'],cadeado:['tremor'],'cafe-gelado':['pula',[2,3,5]],cafe:['vapor',[4,5]],calendario:['folheia'],carregando:['gira'],carro:['avanca'],casa:['salto'],
+    cha:['folha',[4,5]],coco:['rola'],colher:['mexe'],combo:['trio',[[0,1],[2,3],[4,5]]],compartilhar:['diagonal'],compra:['salto'],cookie:['acende',[2,3,4]],coracao:['bate'],coxinha:['gelatina'],cupcake:['cereja',[4,5]],curadoria:['brilha'],
     delivery:['avanca'],depoimento:['fala'],descobrir:['olha'],documento:['folheia'],donut:['rola'],download:['desce',[2,3]],duvidas:['inclina'],edicao:['folheia'],empada:['aperta'],engrenagem:['gira60'],envelope:['aba',[2,3]],erro:['tremor'],
-    espresso:['serve'],estrela:['brilha'],'fatia-de-torta':['pula',[3,4]],fechar:['gira90'],feito:['carimba'],festa:['estoura'],folha:['balanca'],foto:['clique'],guia:['folheia'],historico:['volta'],impacto:['amplia'],imprensa:['folheia'],
+    espresso:['vapor',[4]],estrela:['brilha'],'fatia-de-torta':['pula',[3,4]],fechar:['gira90'],feito:['carimba'],festa:['estoura'],folha:['balanca'],foto:['clique'],guia:['brilha'],historico:['volta'],impacto:['amplia'],imprensa:['folheia'],
     info:['pulso'],instagram:['clique'],laco:['balanca'],lapis:['escreve'],'link-externo':['diagonal'],lixeira:['tampa',[2]],loja:['toldo',[0,1]],macaron:['aperta'],mais:['gira90'],mapa:['desdobra'],marcas:['brilha'],medalha:['pendulo',[2,3]],
-    megafone:['fala'],menu:['desdobra'],moedas:['moeda'],novo:['brilha'],operacao:['gira60'],'pao-de-queijo':['salto'],pastel:['aperta'],pata:['passos'],pausa:['pulso'],pessoas:['acena'],picole:['inclina'],pin:['cai'],play:['avanca'],
+    megafone:['fala'],menu:['desdobra'],moedas:['moeda'],novo:['brilha'],operacao:['balanca'],'pao-de-queijo':['salto'],pastel:['aperta'],pata:['passos'],pausa:['pulso'],pessoas:['acena'],picole:['inclina'],pin:['cai'],play:['avanca'],
     pote:['inclina'],pudim:['gelatina'],recolher:['sobe'],relogio:['ponteiro',[2]],sair:['avanca'],sanduiche:['aperta'],'sem-gluten':['tremor'],'sem-lactose':['tremor'],'seta-cima':['sobe'],'seta-direita':['avanca'],'seta-esquerda':['recua'],
-    seta:['avanca'],sorvete:['gelatina',[0,1]],sucesso:['carimba'],suco:['gira',[3,4]],tapioca:['aperta'],tema:['inclina'],ticket:['balanca'],trajeto:['avanca'],trofeu:['ergue'],upload:['sobe',[2,3]],usuario:['acena'],voltar:['recua'],wifi:['pulso']};
+    seta:['avanca'],sorvete:['gelatina',[0,1]],sucesso:['carimba'],suco:['pula',[0,1]],tapioca:['aperta'],tema:['inclina'],ticket:['balanca'],trajeto:['avanca'],trofeu:['ergue'],upload:['sobe',[2,3]],usuario:['acena'],voltar:['recua'],wifi:['pulso']};
   // [duração ms, origem, quadros, opções] · opções: livre (quadros sem o repouso automático), attrs (atributos nas peças), escalona (ms entre peças), curva
   const MOV={
     salto:[520,'50% 90%','35%{transform:translateY(-14%) scale(.96,1.04)}65%{transform:translateY(0) scale(1.05,.95)}'],

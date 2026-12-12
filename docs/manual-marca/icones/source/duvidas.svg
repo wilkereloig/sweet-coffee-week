@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="dúvidas perguntas faq conversa balão">
-
-  <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7L8 21v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" data-role="silhouette"/>
-
-  <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7L8 21v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
-
-  <path d="M8 10.5h.01" data-role="detail"/>
-
-  <path d="M12 10.5h.01" data-role="detail"/>
-
-  <path d="M16 10.5h.01" data-role="detail"/>
-
+  <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" data-role="silhouette"/>
+  <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>
+  <path d="M8 11h.01" data-role="detail"/>
+  <path d="M12 11h.01" data-role="detail"/>
+  <path d="M16 11h.01" data-role="detail"/>
 </svg>
-

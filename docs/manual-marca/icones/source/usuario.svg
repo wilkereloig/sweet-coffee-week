@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="usuário conta perfil login">
-  <path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2Z" data-role="silhouette"/>
-  <path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2Z"/>
-  <circle cx="12" cy="7" r="4" data-role="silhouette"/>
-  <circle cx="12" cy="7" r="4"/>
+  <path d="M5.5 21a6.5 6.5 0 0 1 13 0Z" data-role="silhouette"/>
+  <path d="M5.5 21a6.5 6.5 0 0 1 13 0Z"/>
+  <circle cx="12" cy="7" r="3.5" data-role="silhouette"/>
+  <circle cx="12" cy="7" r="3.5"/>
 </svg>

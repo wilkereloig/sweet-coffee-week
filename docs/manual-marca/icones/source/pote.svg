@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="pote sobremesa doce-no-pote pudim mousse">
-  <path d="M12 10L17 10A2 2 0 0 1 19 12L19 19A2 2 0 0 1 17 21L7 21A2 2 0 0 1 5 19L5 12A2 2 0 0 1 7 10Z" data-role="silhouette"/>
-  <path d="M12 10L17 10A2 2 0 0 1 19 12L19 19A2 2 0 0 1 17 21L7 21A2 2 0 0 1 5 19L5 12A2 2 0 0 1 7 10Z"/>
-  <path d="M12 2L19 2A1 1 0 0 1 20 3L20 5A1 1 0 0 1 19 6L5 6A1 1 0 0 1 4 5L4 3A1 1 0 0 1 5 2Z" data-role="silhouette"/>
-  <path d="M12 2L19 2A1 1 0 0 1 20 3L20 5A1 1 0 0 1 19 6L5 6A1 1 0 0 1 4 5L4 3A1 1 0 0 1 5 2Z"/>
-  <path d="M5 15q1.75-2 3.5 0t3.5 0t3.5 0t3.5 0" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="tampa sobra 1 do pote: degrau curto" data-aliases="pote sobremesa doce-no-pote pudim mousse">
+  <path d="M6 4H18A1 1 0 0 1 19 5V8H18V18A2 2 0 0 1 16 20H8A2 2 0 0 1 6 18V8H5V5A1 1 0 0 1 6 4Z" data-role="silhouette"/>
+  <path d="M6 4H18A1 1 0 0 1 19 5V8H18V18A2 2 0 0 1 16 20H8A2 2 0 0 1 6 18V8H5V5A1 1 0 0 1 6 4Z"/>
+  <path d="M6 8h12" data-role="detail"/>
+  <path d="M6 14q1.5-2 3-0t3 0t3 0t3 0" data-role="detail"/>
 </svg>

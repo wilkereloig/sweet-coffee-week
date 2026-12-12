@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="delivery entrega pacote">
-  <path d="M15 6L19 6A2 2 0 0 1 21 8L21 16A2 2 0 0 1 19 18L11 18A2 2 0 0 1 9 16L9 8A2 2 0 0 1 11 6Z" data-role="silhouette"/>
-  <path d="M15 6L19 6A2 2 0 0 1 21 8L21 16A2 2 0 0 1 19 18L11 18A2 2 0 0 1 9 16L9 8A2 2 0 0 1 11 6Z"/>
-  <path d="M15 6v4" data-role="detail"/>
-  <path d="M3 8h2"/>
-  <path d="M2 12h3"/>
-  <path d="M3 16h2"/>
+  <path d="M15.5 6L19 6A2 2 0 0 1 21 8L21 16A2 2 0 0 1 19 18L12 18A2 2 0 0 1 10 16L10 8A2 2 0 0 1 12 6Z" data-role="silhouette"/>
+  <path d="M15.5 6L19 6A2 2 0 0 1 21 8L21 16A2 2 0 0 1 19 18L12 18A2 2 0 0 1 10 16L10 8A2 2 0 0 1 12 6Z"/>
+  <path d="M15.5 6v4" data-role="detail"/>
+  <path d="M2 10h4"/>
+  <path d="M3 14h3"/>
 </svg>

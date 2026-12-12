@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="atendimento encantamento em loja sino de balcão campainha">
   <path d="M5 17A7 7 0 0 1 19 17Z" data-role="silhouette"/>
   <path d="M3 17H21M5 17A7 7 0 0 1 19 17"/>
-  <path d="M12 10V6M10 6h4"/>
-  <path d="M4 9 2 7"/>
-  <path d="M20 9l2-2"/>
+  <path d="M12 10V6M10.5 6h3"/>
+  <path d="M4.5 8.5 3 7"/>
+  <path d="M19.5 8.5 21 7"/>
 </svg>

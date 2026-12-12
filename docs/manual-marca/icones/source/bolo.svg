@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="doce bolo">
-  <path d="M6 11h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2Z" data-role="silhouette"/>
-  <path d="M6 11h12a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2Z"/>
-  <path d="M4 16h16" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="chama da vela afina em ponta a 45 graus" data-waive-radius="chama: gota redonda, não é quina de forma" data-aliases="doce bolo">
+  <path d="M12 11L17 11A2 2 0 0 1 19 13L19 19A2 2 0 0 1 17 21L7 21A2 2 0 0 1 5 19L5 13A2 2 0 0 1 7 11Z" data-role="silhouette"/>
+  <path d="M12 11L17 11A2 2 0 0 1 19 13L19 19A2 2 0 0 1 17 21L7 21A2 2 0 0 1 5 19L5 13A2 2 0 0 1 7 11Z"/>
+  <path d="M5 16q1.75 2 3.5 0t3.5 0t3.5 0t3.5 0" data-role="detail"/>
   <path d="M12 7v4"/>
-  <path d="M12 3h.01"/>
+  <path d="M12 2.879L13.061 3.939A1.5 1.5 0 1 1 10.939 3.939Z" data-role="silhouette"/>
+  <path d="M12 2.879L13.061 3.939A1.5 1.5 0 1 1 10.939 3.939Z"/>
 </svg>

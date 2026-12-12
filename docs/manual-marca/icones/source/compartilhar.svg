@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="ligações entre os três pontos seguem o desenho clássico de compartilhar" data-aliases="compartilhar enviar share">
-  <circle cx="18" cy="5" r="3" data-role="silhouette"/>
-  <circle cx="6" cy="12" r="3" data-role="silhouette"/>
-  <circle cx="18" cy="19" r="3" data-role="silhouette"/>
-  <circle cx="18" cy="5" r="3"/>
-  <circle cx="6" cy="12" r="3"/>
-  <circle cx="18" cy="19" r="3"/>
-  <path d="M18 5L6 12L18 19"/>
+  <circle cx="17" cy="6" r="3" data-role="silhouette"/>
+  <circle cx="17" cy="6" r="3"/>
+  <circle cx="7" cy="12" r="3" data-role="silhouette"/>
+  <circle cx="7" cy="12" r="3"/>
+  <circle cx="17" cy="18" r="3" data-role="silhouette"/>
+  <circle cx="17" cy="18" r="3"/>
+  <path d="M17 6L7 12L17 18"/>
 </svg>

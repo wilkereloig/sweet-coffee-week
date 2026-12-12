@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="canto largo do quadrado é a forma reconhecida do Instagram" data-aliases="instagram rede social perfil redes sociais">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="canto largo do quadrado é a forma reconhecida do app de fotos" data-waive-off-grid="ponto da câmera recuado do canto largo" data-aliases="instagram rede social perfil redes sociais">
   <rect x="3" y="3" width="18" height="18" rx="4" data-role="silhouette"/>
   <rect x="3" y="3" width="18" height="18" rx="4"/>
   <circle cx="12" cy="12" r="3" data-role="detail"/>
-  <path d="M16.995 7h.01" data-role="detail"/>
+  <path d="M16.95 7.05h.01" data-role="detail"/>
 </svg>

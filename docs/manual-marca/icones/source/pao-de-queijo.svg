@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="salgado pão de queijo">
-  <path d="M6.708 19H17.292A1 1 0 0 0 17.953 18.75A9 9 0 1 0 6.047 18.75A1 1 0 0 0 6.708 19Z" data-role="silhouette"/>
-  <path d="M6.708 19H17.292A1 1 0 0 0 17.953 18.75A9 9 0 1 0 6.047 18.75A1 1 0 0 0 6.708 19Z"/>
-  <path d="M7.468 9.887A5 5 0 0 1 15.536 8.464" data-role="detail"/>
+  <path d="M7.847 20H16.153A2 2 0 0 0 17.431 19.538A8.5 8.5 0 1 0 6.569 19.538A2 2 0 0 0 7.847 20Z" data-role="silhouette"/>
+  <path d="M7.847 20H16.153A2 2 0 0 0 17.431 19.538A8.5 8.5 0 1 0 6.569 19.538A2 2 0 0 0 7.847 20Z"/>
+  <path d="M8.5 11l2 2 2.5-2.5 2 2" data-role="detail"/>
 </svg>

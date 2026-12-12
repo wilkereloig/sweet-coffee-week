@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-detail-outside="vão entre a bola e a forminha corre na borda da forminha" data-waive-angle="forminha abre para cima, lados inclinados como no cupcake" data-aliases="doce brigadeiro docinho forminha granulado">
-  <circle cx="12" cy="9.5" r="7.5" data-role="silhouette"/>
-  <circle cx="12" cy="9.5" r="7.5"/>
-  <path d="M12 15L17.225 15A2 2 0 0 1 19.123 17.632L18.456 19.632A2 2 0 0 1 16.558 21L7.442 21A2 2 0 0 1 5.544 19.632L4.877 17.632A2 2 0 0 1 6.775 15Z" data-role="silhouette"/>
-  <path d="M12 15L17.225 15A2 2 0 0 1 19.123 17.632L18.456 19.632A2 2 0 0 1 16.558 21L7.442 21A2 2 0 0 1 5.544 19.632L4.877 17.632A2 2 0 0 1 6.775 15Z"/>
-  <path d="M6.775 15h10.45" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="babado da forminha abre para fora" data-waive-radius="babado da forminha: ondas encontram-se em ponta" data-aliases="doce brigadeiro docinho forminha granulado">
+  <circle cx="12" cy="10" r="7" data-role="silhouette"/>
+  <circle cx="12" cy="10" r="7"/>
+  <path d="M3 17a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0L19.553 19.894A2 2 0 0 1 17.764 21L6.236 21A2 2 0 0 1 4.447 19.894Z" data-role="silhouette"/>
+  <path d="M3 17a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0a2 2 0 0 1 3 0L19.553 19.894A2 2 0 0 1 17.764 21L6.236 21A2 2 0 0 1 4.447 19.894Z"/>
+  <path d="M9.5 8.5l1-1" data-role="detail"/>
+  <path d="M13.5 12l1-1" data-role="detail"/>
 </svg>

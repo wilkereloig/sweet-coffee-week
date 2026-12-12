@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="curadoria júri técnico chef chapéu jurado">
-  <path d="M6 21H18A1 1 0 0 0 19 20V10A3 3 0 0 0 15.872 7.003A4 4 0 1 0 8.128 7.003A3 3 0 0 0 5 10V20A1 1 0 0 0 6 21Z" data-role="silhouette"/>
-  <path d="M6 21H18A1 1 0 0 0 19 20V10A3 3 0 0 0 15.872 7.003A4 4 0 1 0 8.128 7.003A3 3 0 0 0 5 10V20A1 1 0 0 0 6 21Z"/>
-  <path d="M5 17h14" data-role="detail"/>
+  <path d="M6 13H18A1 1 0 0 0 19 12V10A2.5 2.5 0 0 0 15.42 7.745A3.5 3.5 0 1 0 8.58 7.745A2.5 2.5 0 0 0 5 10V12A1 1 0 0 0 6 13Z" data-role="silhouette"/>
+  <path d="M6 13H18A1 1 0 0 0 19 12V10A2.5 2.5 0 0 0 15.42 7.745A3.5 3.5 0 1 0 8.58 7.745A2.5 2.5 0 0 0 5 10V12A1 1 0 0 0 6 13Z"/>
+  <path d="M7 17h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z" data-role="silhouette"/>
+  <path d="M7 17h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/>
 </svg>

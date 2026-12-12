@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="copo levemente cônico, como a bebida gelada" data-aliases="bebida suco copo fruta laranja limão">
-  <path d="M9 8V4l-2-2"/>
-  <path d="M11 8L15.92 8A1 1 0 0 1 16.917 9.077L16.142 19.153A2 2 0 0 1 14.148 21L7.852 21A2 2 0 0 1 5.858 19.153L5.083 9.077A1 1 0 0 1 6.08 8Z" data-role="silhouette"/>
-  <path d="M11 8L15.92 8A1 1 0 0 1 16.917 9.077L16.142 19.153A2 2 0 0 1 14.148 21L7.852 21A2 2 0 0 1 5.858 19.153L5.083 9.077A1 1 0 0 1 6.08 8Z"/>
-  <circle cx="17" cy="8" r="4" data-role="silhouette"/>
-  <circle cx="17" cy="8" r="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="bebida suco copo fruta laranja limão">
+  <circle cx="14" cy="8" r="3" data-role="silhouette"/>
+  <path d="M11 8a3 3 0 0 1 6 0"/>
+  <path d="M7 8h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" data-role="silhouette"/>
+  <path d="M7 8h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/>
+  <path d="M7 8V4L5 2"/>
 </svg>

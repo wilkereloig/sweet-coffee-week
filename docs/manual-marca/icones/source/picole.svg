@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="doce picolé paleta sorvete palito">
-  <path d="M7 7a5 5 0 0 1 10 0v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z" data-role="silhouette"/>
-  <path d="M7 7a5 5 0 0 1 10 0v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z"/>
-  <path d="M7 9h10" data-role="detail"/>
-  <path d="M7 9V7a5 5 0 0 1 10 0v2Z" data-role="area"/>
-  <path d="M12 16v5"/>
+  <path d="M6.5 8.5a5.5 5.5 0 0 1 11 0v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2Z" data-role="silhouette"/>
+  <path d="M6.5 8.5a5.5 5.5 0 0 1 11 0v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2Z"/>
+  <path d="M6.5 10.5h11" data-role="detail"/>
+  <path d="M6.5 10.5v-2a5.5 5.5 0 0 1 11 0v2Z" data-role="area"/>
+  <path d="M12 17.5v3.5"/>
 </svg>

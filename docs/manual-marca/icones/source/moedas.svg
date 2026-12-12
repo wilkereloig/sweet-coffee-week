@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="moedas dinheiro comércio economia movimento">
-  <circle cx="9" cy="9" r="6" data-role="silhouette"/>
-  <circle cx="9" cy="9" r="6"/>
-  <circle cx="15" cy="15" r="6" data-role="silhouette"/>
-  <circle cx="15" cy="15" r="6"/>
-  <circle cx="15" cy="15" r="2" data-role="detail"/>
+  <path d="M9.993 6.118A6 6 0 1 1 17.882 14.007A9.5 9.5 0 0 0 9.993 6.118Z" data-role="silhouette"/>
+  <path d="M9.993 6.118A6 6 0 1 1 17.882 14.007A9.5 9.5 0 0 0 9.993 6.118Z"/>
+  <circle cx="8.5" cy="15.5" r="5.5" data-role="silhouette"/>
+  <circle cx="8.5" cy="15.5" r="5.5"/>
+  <circle cx="8.5" cy="15.5" r="1.5" data-role="detail"/>
 </svg>

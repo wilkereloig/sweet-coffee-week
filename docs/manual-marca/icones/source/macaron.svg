@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="doce macaron macarons recheio confeitaria">
-  <path d="M5 10h14v4H5Z" data-role="silhouette"/>
-  <path d="M5 10v4"/>
-  <path d="M19 10v4"/>
-  <path d="M3 10a9 6 0 0 1 18 0Z" data-role="silhouette"/>
-  <path d="M3 10a9 6 0 0 1 18 0Z"/>
-  <path d="M3 14a9 6 0 0 0 18 0Z" data-role="silhouette"/>
-  <path d="M3 14a9 6 0 0 0 18 0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-radius="recheio recuado: degrau curto entre casca e recheio" data-aliases="doce macaron macarons recheio confeitaria">
+  <path d="M4 10a8 4.5 0 0 1 16 0h-2v4h2a8 4.5 0 0 1-16 0h2v-4Z" data-role="silhouette"/>
+  <path d="M4 10a8 4.5 0 0 1 16 0h-2v4h2a8 4.5 0 0 1-16 0h2v-4Z"/>
+  <path d="M6 10h12" data-role="detail"/>
+  <path d="M6 14h12" data-role="detail"/>
+  <path d="M6 10h12v4H6Z" data-role="area"/>
 </svg>

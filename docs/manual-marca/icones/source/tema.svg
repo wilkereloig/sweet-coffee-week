@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="tema ideia inspiração lâmpada conceito">
-  <path d="M9 14V13.196A6 6 0 1 1 15 13.196V14Z" data-role="silhouette"/>
-  <path d="M9 14V13.196A6 6 0 1 1 15 13.196V14Z"/>
-  <path d="M9 18h6"/>
-  <path d="M10 22h4"/>
+  <path d="M9.5 14L7.757 12.243A6 6 0 1 1 16.243 12.243L14.5 14Z" data-role="silhouette"/>
+  <path d="M9.5 14L7.757 12.243A6 6 0 1 1 16.243 12.243L14.5 14Z"/>
+  <path d="M9.5 18h5"/>
+  <path d="M10.5 22h3"/>
   <path d="M10 8a2 2 0 0 1 2-2" data-role="detail"/>
 </svg>

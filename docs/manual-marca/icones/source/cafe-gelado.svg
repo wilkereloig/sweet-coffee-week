@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="copo de café gelado afina até a base" data-aliases="bebida café gelado frappé frapê iced coffee chantili canudo">
-  <path d="M12 11L18 11L16.322 19.392A2 2 0 0 1 14.36 21L9.64 21A2 2 0 0 1 7.678 19.392L6 11Z" data-role="silhouette"/>
-  <path d="M12 11L18 11L16.322 19.392A2 2 0 0 1 14.36 21L9.64 21A2 2 0 0 1 7.678 19.392L6 11Z"/>
-  <path d="M6 11a6 6 0 0 1 12 0Z" data-role="silhouette"/>
-  <path d="M6 11a6 6 0 0 1 12 0"/>
-  <path d="M6 11h12" data-role="detail"/>
-  <path d="M16.243 6.757L20 3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="copo de café gelado afina até a base" data-waive-gap="tampa abaulada baixa, a borda afina nas pontas" data-aliases="bebida café gelado frappé frapê iced coffee chantili canudo">
+  <path d="M6.5 9H17.5L16.219 19.249A2 2 0 0 1 14.235 21H9.765A2 2 0 0 1 7.781 19.249Z" data-role="silhouette"/>
+  <path d="M17.5 9L16.219 19.249A2 2 0 0 1 14.235 21H9.765A2 2 0 0 1 7.781 19.249L6.5 9"/>
+  <path d="M5 9a7 4 0 0 1 14 0Z" data-role="silhouette"/>
+  <path d="M5 9a7 4 0 0 1 14 0Z"/>
+  <path d="M5 9h14" data-role="detail"/>
+  <path d="M13 5l3-3"/>
 </svg>
