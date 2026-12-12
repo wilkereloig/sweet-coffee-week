@@ -95,12 +95,12 @@
   const giro = document.getElementById('f-giro'), heroi = document.getElementById('f-heroi');
   if (giro && !reduz) { const g = () => { giro.giro = -heroi.getBoundingClientRect().top / innerHeight * 0.6; }; addEventListener('scroll', g, { passive: true }); g(); }
 
-  // mosaico: cascata, foco no centro, ícone contorno→cheio, número que conta, foto viva, colunas em ritmo
+  // mosaico: cascata, foco no centro, ícone contorno→cheio, número que conta, foto viva; a grade fica parada
   const mos = document.getElementById('mos');
   if (mos) {
     const I = '/images/', T = [
       ['ft g2 a2', 'lovers-publico/08', 'lovers-publico/06', 'center 55%'], ['ct', 'amarelo', '', '<span class="n" data-n="17">17</span>edições desde 2016', 'edicao', 'choco', 'magenta'],
-      ['ft a2', 'combos/jolie-cafe-patisserie/main'], ['ct', 'choco', 'creme', 'a cada tema, as casas de Natal criam e a cidade sai para <em>provar</em>', 'loja', 'creme', 'amarelo'],
+      ['ft a2', 'combos/jolie-cafe-patisserie/main'], ['ct', 'choco', 'creme', 'a cidade sai para <em>provar</em>', 'loja', 'creme', 'amarelo'],
       ['ct', 'ciano', '', 'doce, salgado e bebida: um combo em cada casa', 'combo', 'choco', 'creme'], ['ft g2', 'lovers-publico/07', '', 'center 60%'],
       ['ft', 'combos/caffe-basilicos/photo-04', 'combos/caffe-basilicos/photo-06'], ['ft', 'combos/bolomania/photo-08', 'combos/bolomania/photo-02'],
       ['ct', 'magenta', 'creme', 'os Sweet Lovers avaliam cada combo', 'avaliacao', 'creme', 'amarelo'], ['ft g2', 'lovers-publico/04', '', 'center 45%']];
@@ -114,13 +114,11 @@
       const conta = el => { const n = +el.dataset.n, t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.max(1, Math.round(n * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
       const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { kids.forEach((k, i) => setTimeout(() => { k.classList.add('in'); const n = k.querySelector('.n'); if (n) conta(n); }, i * 70)); io.disconnect(); } }, { threshold: .2 });
       io.observe(mos);
-      const vel = [0, -.07, .05, -.03];
       const rola = () => {
-        let b = null, d = 1e9; const W = mos.clientWidth, cols = W < 700 ? 2 : 4;
+        let b = null, d = 1e9;
         kids.forEach(k => {
           const r = k.getBoundingClientRect(), x = Math.hypot(r.top + r.height / 2 - innerHeight / 2, (r.left + r.width / 2 - innerWidth / 2) * .5);
           if (x < d) { d = x; b = k; }
-          k.style.translate = `0 ${(r.top + r.height / 2 - innerHeight / 2) * vel[Math.min(cols - 1, Math.floor(k.offsetLeft / (W / cols)))]}px`;
         });
         kids.forEach(k => k.classList.toggle('vivo', k === b && d < innerHeight * .35));
       };

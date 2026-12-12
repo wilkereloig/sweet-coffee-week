@@ -213,7 +213,7 @@
 <h3>Cantos <span class="rg">Regra</span></h3>
 <div class="gr-cantos">
   <figure><i style="border-radius:24px"></i>24 px · foto, card, bloco, mosaico</figure>
-  <figure><i style="border-radius:999px;aspect-ratio:3/1"></i>pílula · botão, campo, filtro, balão</figure>
+  <figure><i class="pl" style="border-radius:999px"></i>pílula · botão, campo, filtro, balão</figure>
   <figure><i style="border-radius:50%"></i>círculo cheio · número de posição</figure>
   <figure><i style="border-radius:0"></i>reto · foto que sangra até a borda da tela</figure>
 </div>
@@ -249,6 +249,14 @@
   <figure class="ic-anima"><i class="ic" data-ic="combo" data-contorno></i><i class="ic" data-ic="combo"></i><i class="ic" data-ic="combo" data-cor2="var(--scw-magenta)"></i><span>combo</span></figure>
 </div>
 <p class="texto">Grade de 24, traço de 2, cantos e pontas arredondados. O cheio só preenche forma fechada: linha aberta continua linha. O contorno é o mesmo desenho sem preenchimento; a segunda cor fica só no detalhe ou na peça pequena, nunca na cor do fundo nem na do corpo. Cada destino tem o seu ícone, e o combo mostra sempre os três itens.</p>
+<h3>Quando usar cada forma <span class="rg">Regra</span></h3>
+<div class="ic-uso">
+  <div><i class="ic" data-ic="loja" data-contorno></i><b>contorno</b><p>Repouso de tudo o que se clica: menu, botão, link, filtro, aba, campo.</p></div>
+  <div><i class="ic" data-ic="relogio"></i><b>cheio, uma cor</b><p>Ícone que só informa e não se clica: ficha da casa (endereço, horário), passo a passo, lista de itens, legenda.</p></div>
+  <div><i class="ic" data-ic="medalha" data-cor2="var(--scw-magenta)"></i><b>cheio, duas cores</b><p>Mouse em cima, página aberta no menu, aba ou filtro ligado, card no meio da tela, e ícone de destaque (categoria do Sweet Awards).</p></div>
+  <div class="ic-anima ic-uso-g"><span class="par-fixo" data-ic-fixo="cupcake"></span><b>com gesto</b><p>Só no menu e na navegação: ao passar o mouse ou abrir a página, uma vez. Passe o mouse aqui.</p></div>
+</div>
+<p class="texto">No botão e no card do mosaico o ícone troca de contorno para cheio sem gesto. Gesto nunca fica em repetição, nunca em ícone que só informa e nunca em dois ícones ao mesmo tempo; com "menos movimento", só a troca. Tamanho: 24 px ao lado de texto, 40 px no card, 56 px em destaque.</p>
 <h3>Cardápio</h3>
 <p class="texto">O doce vem primeiro. A segunda cor fica no detalhe que define o item: cobertura, cereja, granulado, calda, canudo.</p>
 <h4>Doces</h4>
@@ -331,7 +339,7 @@
 <h3>Mosaico</h3>
 <div class="mos" id="mos"></div>
 <p class="texto">Foto e card de texto na mesma grade, com o mesmo canto de 24 px e o mesmo respiro de 16 px. A foto principal ocupa quatro casas, as outras uma ou duas. Cada card tem uma frase curta, uma cor chapada e o ícone do assunto no canto; nunca dois cards da mesma cor lado a lado, texto nunca em cima da foto, e cerca de dois terços de fotos.</p>
-<p class="texto">O mosaico se mexe assim: as casas entram em cascata e a foto se abre de baixo para cima; a casa no meio da tela (ou no mouse) dá um zoom leve na foto e vira o ícone do card para cheio, sem gesto; o número conta até o valor; algumas fotos trocam devagar, com fusão; e cada coluna rola numa velocidade um pouco diferente. Com "menos movimento", tudo fica parado.</p>
+<p class="texto">O mosaico se mexe assim: as casas entram em cascata e a foto se abre de baixo para cima; a casa no meio da tela (ou no mouse) dá um zoom leve na foto e vira o ícone do card para cheio, sem gesto; o número conta até o valor; algumas fotos trocam devagar, com fusão. A grade nunca se mexe: as casas não saem do lugar nem mudam de altura, e o respiro de 16 px entre elas é o mesmo do início ao fim; o movimento acontece dentro de cada casa. Com "menos movimento", tudo fica parado.</p>
 <h3>Usos errados</h3>
 <div class="f-erros">
   <figure><div class="q f-moldura"><img src="/images/combos/caffe-basilicos/photo-04-960.webp" alt=""></div>moldura ou mockup que encolhe a foto</figure>
