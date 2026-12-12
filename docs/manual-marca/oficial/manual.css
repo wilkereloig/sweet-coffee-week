@@ -167,8 +167,11 @@ scw-forma.chip { display: grid; place-items: center; }
 .palco-bt { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: center; padding: 28px; border-radius: 24px; background: var(--scw-creme); }
 .palco-bt + .palco-bt { margin-top: 12px; }
 .palco-bt.escuro { background: var(--scw-choco); }
-.bt { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px 0 18px; border-radius: 999px; background: var(--scw-amarelo); color: var(--scw-choco); font: 700 16px var(--scw-font-slab); text-decoration: none; transition: transform 180ms var(--curva); -webkit-tap-highlight-color: transparent; }
+.bt { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px 0 18px; border-radius: 999px; background: var(--scw-amarelo); color: var(--scw-choco); font: 700 16px var(--scw-font-slab); text-decoration: none; transition: transform 180ms var(--curva), background-color 220ms var(--curva); -webkit-tap-highlight-color: transparent; }
 .bt.claro { background: var(--scw-creme); }
+/* no mouse o fundo escurece de leve (véu de chocolate, como o resto da marca); o creme vai para o bege */
+.bt:not(.bt-linha):is(:hover, :focus-visible) { background: color-mix(in srgb, var(--scw-amarelo), var(--scw-choco) 9%); }
+.bt.claro:is(:hover, :focus-visible) { background: var(--scw-bege); }
 .bt:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
 .bt:active { transform: scale(.965); }
 .bt .par { width: 26px; height: 26px; }
