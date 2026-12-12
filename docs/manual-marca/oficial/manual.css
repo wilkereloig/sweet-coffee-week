@@ -645,3 +645,15 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 .nu-big .nu-mais, .nu-big .nu-u:first-of-type:not(:last-child) { align-self: flex-start; padding-top: .08em; }
 .nu-big .nu-u:last-child { margin-inline: .14em 0; }
 .nu-faixa small { max-width: 22ch; }
+
+/* ---------- botão na cor do assunto de destino (Wilker, 12/12) ----------
+   fundo / texto / detalhe do ícone; detalhe nunca da cor do fundo */
+.bt.d-festival     { background: var(--scw-pag-festival);     color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+.bt.d-edicoes      { background: var(--scw-pag-edicoes);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }
+.bt.d-curiosidades { background: var(--scw-pag-curiosidades); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+.bt.d-awards       { background: var(--scw-pag-awards);       color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+.bt.d-participar   { background: var(--scw-pag-participar);   color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+.bt.d-contato      { background: var(--scw-pag-contato);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }  /* chocolate lê melhor que creme no magenta (4,0 × 3,7) */
+/* no mouse todos vão ao chocolate; o de O festival, que já é chocolate, vai ao amarelo */
+.bt[class*="d-"]:not(.bt-linha):is(:hover, :focus-visible) { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+.bt.d-festival:is(:hover, :focus-visible) { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
