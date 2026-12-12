@@ -172,9 +172,8 @@ scw-forma.chip { display: grid; place-items: center; }
 .palco-bt.escuro { background: var(--scw-choco); }
 .bt { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px 0 18px; border-radius: 999px; background: var(--scw-amarelo); color: var(--scw-choco); font: 900 16px var(--scw-font-slab); text-decoration: none; --bt-ic2: var(--scw-magenta); transition: background-color 320ms var(--mo-ease), color 320ms var(--mo-ease), padding 460ms var(--mo-mola), transform 240ms var(--mo-ease); -webkit-tap-highlight-color: transparent; }
 .bt.claro { background: var(--scw-creme); }
-/* no mouse: o amarelo vira chocolate (como no site publicado), a pílula alarga 8 px de cada lado e empurra os vizinhos; o ícone só passa a cheio, sem gesto */
-.bt:not(.bt-linha):is(:hover, :focus-visible) { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); padding: 0 34px 0 26px; }
-.bt.claro:is(:hover, :focus-visible) { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+/* no mouse (Wilker, 12/12): o botão mantém a cor; a pílula alarga 8 px de cada lado e empurra os vizinhos; o ícone passa a cheio e faz o gesto dele */
+.bt:not(.bt-linha):is(:hover, :focus-visible) { padding: 0 34px 0 26px; }
 @media (prefers-reduced-motion: reduce) { .bt { transition: none; } .bt:active { transform: none; } .bt:not(.bt-linha):is(:hover, :focus-visible) { padding: 0 26px 0 18px; } }
 .bt:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
 .bt:active { transform: scale(.965); }
@@ -655,9 +654,6 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 .bt.d-awards       { background: var(--scw-pag-awards);       color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
 .bt.d-participar   { background: var(--scw-pag-participar);   color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
 .bt.d-contato      { background: var(--scw-pag-contato);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }  /* chocolate lê melhor que creme no magenta (4,0 × 3,7) */
-/* no mouse todos vão ao chocolate; o de O festival, que já é chocolate, vai ao amarelo */
-.bt[class*="d-"]:not(.bt-linha):is(:hover, :focus-visible) { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
-.bt.d-festival:is(:hover, :focus-visible) { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
 
 /* ---------- abertura de página: o botão surge na foto (Wilker, 12/12) ---------- */
 .bk-abf .bk-abb { position: absolute; left: 0; bottom: clamp(24px, 4vw, 48px); opacity: 0; translate: 0 14px; pointer-events: none;
