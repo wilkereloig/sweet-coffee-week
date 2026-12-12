@@ -391,3 +391,20 @@
 @media (prefers-reduced-motion: reduce) {
   .hm-cap .hm-cap__btn { transition: none; }
 }
+
+/* --- a edição em números: lista tipográfica, sem caixa --------------------- */
+.hm-cap .hm-cap__numeros { padding: 0 var(--scw-trilho) clamp(64px, 6vw, 104px); }
+.hm-cap .hm-cap__numeros-titulo { margin: 0 0 clamp(20px, 2vw, 30px); font: 800 clamp(26px, 2.4vw, 36px)/1.1 var(--hc-fonte); }
+.hm-cap .hm-cap__numeros-lista {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px clamp(16px, 2vw, 32px);
+  margin: 0;
+  padding: clamp(20px, 2vw, 28px) 0 0;
+  list-style: none;
+  border-top: var(--hc-traco);
+}
+.hm-cap .hm-cap__numeros-lista li { font: 500 17px/1.35 var(--hc-fonte); }
+.hm-cap .hm-cap__numeros-lista strong { display: block; margin-bottom: 4px; font: 800 clamp(26px, 2.3vw, 36px)/1.05 var(--hc-fonte); }
+.hm-cap .hm-cap__numeros-nota { margin: clamp(18px, 1.8vw, 26px) 0 0; font: 500 15px/1.5 var(--hc-fonte); }
+@media (max-width: 999px) { .hm-cap .hm-cap__numeros-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -26,6 +26,19 @@ import { AWARDS_DADOS, estadoPremiacao } from './handoff/awardsData.js'
  *  Não é a última com resultado publicado: essa sai de AWARDS_DADOS. */
 export const EDICAO_EM_DESTAQUE = '2026.2'
 
+/* Números fechados da edição, liberados pelo Wilker para o público em
+   12/12/2026 (fonte: acervo, banco conferido em 11/12). Vendas ficam fora:
+   parciais. Cada item: [valor, o que ele mede]. */
+export const NUMEROS_DA_EDICAO = {
+  '2026.2': [
+    ['27 casas', '8 delas pela primeira vez'],
+    ['4.285 pessoas', 'avaliaram os combos, com 6.859 avaliações'],
+    ['9,2', 'de nota média do festival'],
+    ['+9 mil', 'leituras de QR Code nas casas'],
+    ['9,8 milhões', 'de visualizações no Instagram'],
+  ],
+}
+
 /* Estados manuais. 'em-apuracao' | 'divulgado'. Com 'divulgado', `href` é o
    link da publicação oficial (Instagram do festival) — obrigatório. */
 const MANUAIS = {

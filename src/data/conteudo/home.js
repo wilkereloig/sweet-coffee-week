@@ -160,6 +160,8 @@ export const CAPITULO_CARTOON = {
     },
   },
   secundaria: { rotulo: 'Rever a edição Cartoon', href: '/edicoes/2026.2' },
+  /* Os valores vêm de NUMEROS_DA_EDICAO (resultadosEdicao.js). */
+  numeros: { titulo: 'A Cartoon em números', nota: (periodo) => `De ${periodo}. Vendas ainda em apuração.` },
   /* Os outros dois resultados, cada um com o seu estado (resultadosEdicao.js). */
   outros: {
     /* `nomes` = lista dos que seguem pendentes (um ou dois): o verbo concorda

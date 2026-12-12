@@ -19,6 +19,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Modo anúncio (`.hm-abre--edicao`): só peças da edição nova; vídeo `preload="none"` sem autoplay; reel só por `REEL_LANCAMENTO`; único laço `moBoing`. (07-1 · 01)
 - Abertura (12/12, manual §06 e §08): botões `<Botao>` (`.scw-bt`; amarelo = principal, creme = secundário; `escuro`: no mouse o amarelo vira creme, decisão do Wilker); herói só com registros reais de combos de várias edições (`heroiCombos`), nunca Cartoon nem imagem gerada; a forma gira com a rolagem; texto nunca encosta na foto. As outras seções seguem com `.scw-btn` até o Wilker aprovar. (07-1 · 01)
 - Reestruturação (Wilker, 12/12): seções, ordem e texto vêm de `docs/reestruturacao-2026-11/`; a abertura já usa (lead, "Conhecer as edições", ficha Edições · Anos · Última edição, sem número de marcas). Onde esta lista citar o texto antigo, vale o cinza.
+- A última edição (cinza §2): o Capítulo mostra os números de `NUMEROS_DA_EDICAO`; vencedores só com o post oficial (A4).
 - Capítulo Cartoon (`.hm-cap*`) existe enquanto `CAPITULO_CARTOON.ativo`; ações "Acompanhar o Sweet Awards" → `/sweet-awards` e "Rever a edição Cartoon" → `/edicoes/2026.2`; estado de `resultadosEdicao.js`. (07-1 · Capítulo)
 - Paleta da edição e Grandstander só sob `.hm-cap` (`tests/home-cartoon.test.mjs`); sem laço; não religar mapa, Caça, avaliação nem vouchers. (07-1 · Capítulo)
 - Nenhum resultado, data ou cerimônia antes da divulgação oficial (A4). (07-1 · Capítulo)
