@@ -273,6 +273,7 @@ export const AGRADECIMENTO = {
 export const COMO = {
   titulo: 'Um tema, um combo por casa, a cidade inteira provando.',
   combo: [['Um doce', 'cupcake'], ['Um salgado', 'sanduiche'], ['Uma bebida', 'bebida-gelada']],
+  comboTitulo: 'Um doce, um salgado e uma bebida.',
   comboTexto: 'Criados pela casa para o tema da edição.',
   ganhos: [
     ['Para as casas', 'Uma vitrine.', 'O tema dá o assunto, o festival traz o público.', 'loja'],

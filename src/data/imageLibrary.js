@@ -347,6 +347,17 @@ const HOME = {
       ...comboMain(slug),
       legenda: `${BRAND_LIST.find((b) => b.slug === slug).name} · ${editionLabel(COMBO_EDITION)}`,
     })),
+  /* Como funciona em mosaico (manual B5, Wilker 12/12): gente provando e mais
+     um combo inteiro ao lado dos cards. `publico` troca em fusão. */
+  mosaicoComo: {
+    gente: { src: '/images/lovers-publico/06.jpg', alt: 'Amigas posando juntas durante a edição Lovers do Sweet & Coffee Week', position: 'center 40%' },
+    combo: comboMain('jolie-cafe-patisserie'),
+    publico: [
+      { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
+      { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
+    ],
+    grupo: { src: '/images/lovers-publico/04.jpg', alt: 'Grupo de Sweet Lovers reunido durante a edição Lovers do Sweet & Coffee Week', position: 'center 45%' },
+  },
   /* 03 Em registros — a casa do depoimento, com os prêmios. */
   jolie: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
   /* 03 Em registros — pessoas, casas, combos e detalhe, alternados. */

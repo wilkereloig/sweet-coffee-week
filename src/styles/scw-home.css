@@ -1373,3 +1373,64 @@
   .hm-tres__lista h3 { font-size: 22px; }
   .hm-grato__creditos { gap: 28px; }
 }
+
+/* ============================================================================
+   Como funciona em mosaico (manual B5 e §11, Wilker 12/12). A grade nunca se
+   mexe: o movimento acontece dentro de cada casa.
+   ========================================================================= */
+.hm-mos {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(150px, 16vw, 230px);
+  grid-template-areas:
+    "principal principal combo gente"
+    "principal principal casas gente"
+    "combo2 publico publico prova"
+    "combo2 natal grupo grupo";
+}
+.hm-mos > * { position: relative; border-radius: 24px; overflow: hidden; }
+.hm-mos--principal { grid-area: principal; } .hm-mos--combo { grid-area: combo; } .hm-mos--gente { grid-area: gente; }
+.hm-mos--casas { grid-area: casas; } .hm-mos--prova { grid-area: prova; } .hm-mos--natal { grid-area: natal; }
+.hm-mos--combo2 { grid-area: combo2; } .hm-mos--publico { grid-area: publico; } .hm-mos--grupo { grid-area: grupo; }
+.hm-mos__ft { background: var(--scw-creme); }
+.hm-mos__ft img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--mo-suave, cubic-bezier(.22,1,.36,1)); }
+.hm-mos__camada { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.hm-mos__camada.is-ativa { opacity: 1; }
+.hm-mos__ft:hover img, .hm-mos__ft.is-vivo img { scale: 1.045; }
+.hm-mos__ft .scw-pausa-fotos { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+.hm-mos__ct {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+  padding: 22px 22px 24px; background: var(--mos-cor); color: var(--mos-tinta);
+}
+.hm-mos__ct > .ic-duplo, .hm-mos__trio { margin-bottom: auto; }
+.hm-mos__trio { display: flex; align-items: flex-end; gap: 6px; }
+.hm-mos__ct b { font: 900 clamp(19px, 1.7vw, 26px)/1.08 var(--scw-font-slab); text-wrap: balance; }
+.hm-mos__ct em { font-style: normal; display: block; }
+.hm-mos--casas em { color: var(--scw-amarelo); }
+.hm-mos--prova em { color: var(--scw-magenta); }
+.hm-mos__ct p { margin: 0; font: 400 15px/1.4 var(--scw-font-texto); }
+.hm-mos__ct:is(:hover, .is-vivo) .ic-duplo__cheio { opacity: 1; }
+.hm-mos__ct:is(:hover, .is-vivo) .ic-duplo__contorno { opacity: 0; }
+.hm-mos__acao { margin-top: clamp(24px, 3vw, 40px); }
+.hm-mos.is-cascata > * { opacity: 0; translate: 0 28px; transition: opacity 600ms ease, translate 700ms cubic-bezier(.22,1,.36,1), clip-path 900ms cubic-bezier(.22,1,.36,1); }
+.hm-mos.is-cascata > .hm-mos__ft { clip-path: inset(100% 0 0 0 round 24px); }
+.hm-mos.is-cascata > .is-in { opacity: 1; translate: 0 0; }
+.hm-mos.is-cascata > .hm-mos__ft.is-in { clip-path: inset(0 0 0 0 round 24px); }
+@media (max-width: 1180px) { .hm-mos__ct p { display: none; } }
+@media (max-width: 700px) {
+  .hm-mos {
+    gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 136px;
+    grid-template-areas: "principal principal" "principal principal" "combo casas" "prova natal";
+  }
+  .hm-mos > * { border-radius: 18px; }
+  .hm-mos--gente, .hm-mos--combo2, .hm-mos--publico, .hm-mos--grupo { display: none; }
+  .hm-mos__ct { padding: 14px 14px 16px; gap: 6px; }
+  .hm-mos__ct b { font-size: 16px; }
+  .hm-mos__ct .ic-duplo svg, .hm-mos__trio svg { width: 28px; height: 28px; }
+  .hm-mos__trio svg:first-child { width: 34px; height: 34px; }
+  .hm-mos__acao .scw-bt { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-mos > *, .hm-mos img, .hm-mos__camada { transition: none !important; opacity: 1; translate: none !important; clip-path: none !important; scale: none !important; }
+  .hm-mos__camada:not(.is-ativa) { opacity: 0; }
+}
