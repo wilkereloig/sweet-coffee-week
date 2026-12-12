@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada · estrutura sem visual · Sweet & Coffee Week</title>
+<meta name="robots" content="noindex">
+<!--
+  Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
+  Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
+  Fontes: 03-textos.md §0.
+  <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
+-->
+<style>
+  :root { --tinta: #222; --apoio: #666; --linha: #ccc; --caixa: #eee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: #fff; }
+  a { color: inherit; }
+  .faixa { padding: 8px 20px; background: var(--caixa); font-size: 13px; color: var(--apoio); }
+  header, footer, section { padding: 40px 20px; border-bottom: 1px solid var(--linha); }
+  .miolo { max-width: 1120px; margin: 0 auto; }
+  header { padding: 16px 20px; display: block; }
+  header .miolo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
+  .logo { font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+  h2 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 62ch; }
+  .apoio { color: var(--apoio); }
+  .nota { font-size: 13px; color: var(--apoio); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .botao { display: inline-block; padding: 12px 20px; border: 2px solid var(--tinta); border-radius: 999px; text-decoration: none; font-weight: 700; }
+  .botao.principal { background: var(--tinta); color: #fff; }
+  .link { font-weight: 700; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .foto { background: var(--caixa); border: 1px dashed #999; color: var(--apoio); font-size: 13px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; }
+  .numeros { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 20px 0 12px; padding: 0; list-style: none; }
+  .numeros strong { display: block; font-size: 28px; line-height: 1.1; }
+  .temas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 0; padding: 0; list-style: none; }
+  .temas a { display: block; text-decoration: none; }
+  .temas .foto { aspect-ratio: 1; margin-bottom: 6px; }
+  .temas small { color: var(--apoio); display: block; }
+  .bloco { border-top: 1px solid var(--linha); padding-top: 20px; margin-top: 24px; }
+  .marcador { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border: 1px solid var(--apoio); border-radius: 999px; color: var(--apoio); margin-bottom: 8px; }
+  blockquote { margin: 0; font-size: 20px; max-width: 50ch; }
+  .portas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+  .creditos { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 16px 0; padding: 0; list-style: none; }
+  .creditos small { display: block; color: var(--apoio); }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  /* Celular: os 17 temas viram uma fileira que corre para o lado (senão são 3 telas de grade). */
+  @media (max-width: 600px) {
+    .temas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .temas li { flex: 0 0 42%; scroll-snap-align: start; }
+    .numeros { grid-template-columns: 1fr 1fr; }
+  }
+  .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="faixa">Estrutura sem visual · Página não encontrada (404) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+
+<header>
+  <div class="miolo">
+    <span class="logo">[Logo Sweet & Coffee Week]</span>
+    <nav aria-label="Principal">
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
+      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+    </nav>
+    <a class="botao" href="/painel/">Painel SCW</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 · Página não encontrada -->
+<section id="nao-encontrada">
+  <div class="miolo">
+    <span class="num-secao">1 · Página não encontrada (404)</span>
+    <h1>Esta página saiu do cardápio.</h1>
+    <p class="apoio">O endereço mudou ou não existe.</p>
+    <div class="acoes">
+      <a class="botao principal" href="/">Ir para o festival</a>
+      <a class="link" href="/edicoes">Ver as edições</a>
+    </div>
+    <p class="nota">O 03-textos traz três ações (também "Tirar uma dúvida" → /contato). Ficaram duas pela regra de nunca terminar com três; "Dúvidas" segue no cabeçalho.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="miolo">
+    <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
+    <div class="cols">
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
+      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
+    </div>
+    <p class="nota" style="margin-top:24px">Realização: F2 Experience · <a href="/privacidade">Política de Privacidade</a> · <a href="/cookies">Cookies</a> · <a href="/termos">Termos</a> · <a href="/uso-de-imagem">Uso de imagem</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

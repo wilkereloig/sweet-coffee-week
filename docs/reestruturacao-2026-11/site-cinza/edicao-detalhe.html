@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edição Lovers · estrutura sem visual · Sweet & Coffee Week</title>
+<meta name="robots" content="noindex">
+<!--
+  Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
+  Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
+  Fontes: 01-estrutura.md §6, 03-textos.md §3.5, edicoesNarrativa.js, handoff/edicoesData.js, sweetCoffeeHistory.js, loversAwardsResults.js, imageLibrary.js.
+  <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
+-->
+<style>
+  :root { --tinta: #222; --apoio: #666; --linha: #ccc; --caixa: #eee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: #fff; }
+  a { color: inherit; }
+  .faixa { padding: 8px 20px; background: var(--caixa); font-size: 13px; color: var(--apoio); }
+  header, footer, section { padding: 40px 20px; border-bottom: 1px solid var(--linha); }
+  .miolo { max-width: 1120px; margin: 0 auto; }
+  header { padding: 16px 20px; display: block; }
+  header .miolo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
+  .logo { font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+  h2 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 62ch; }
+  .apoio { color: var(--apoio); }
+  .nota { font-size: 13px; color: var(--apoio); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .botao { display: inline-block; padding: 12px 20px; border: 2px solid var(--tinta); border-radius: 999px; text-decoration: none; font-weight: 700; }
+  .botao.principal { background: var(--tinta); color: #fff; }
+  .link { font-weight: 700; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .foto { background: var(--caixa); border: 1px dashed #999; color: var(--apoio); font-size: 13px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; }
+  .numeros { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 20px 0 12px; padding: 0; list-style: none; }
+  .numeros strong { display: block; font-size: 28px; line-height: 1.1; }
+  .temas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 0; padding: 0; list-style: none; }
+  .temas a { display: block; text-decoration: none; }
+  .temas .foto { aspect-ratio: 1; margin-bottom: 6px; }
+  .temas small { color: var(--apoio); display: block; }
+  .bloco { border-top: 1px solid var(--linha); padding-top: 20px; margin-top: 24px; }
+  .marcador { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border: 1px solid var(--apoio); border-radius: 999px; color: var(--apoio); margin-bottom: 8px; }
+  blockquote { margin: 0; font-size: 20px; max-width: 50ch; }
+  .portas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+  .creditos { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 16px 0; padding: 0; list-style: none; }
+  .creditos small { display: block; color: var(--apoio); }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  /* Celular: os 17 temas viram uma fileira que corre para o lado (senão são 3 telas de grade). */
+  @media (max-width: 600px) {
+    .temas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .temas li { flex: 0 0 42%; scroll-snap-align: start; }
+    .numeros { grid-template-columns: 1fr 1fr; }
+  }
+  .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="faixa">Estrutura sem visual · Detalhe da edição, exemplo Lovers (/edicoes/2026.1) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+
+<header>
+  <div class="miolo">
+    <span class="logo">[Logo Sweet & Coffee Week]</span>
+    <nav aria-label="Principal">
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
+      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+    </nav>
+    <a class="botao" href="/painel/">Painel SCW</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 0 · Voltar -->
+<section id="voltar" style="padding-top:16px;padding-bottom:16px">
+  <div class="miolo"><a class="link" href="/edicoes">← Todas as edições</a></div>
+</section>
+
+<!-- 1 · Ficha -->
+<section id="ficha">
+  <div class="miolo">
+    <span class="num-secao">1 · Ficha (exemplo real: Lovers, 2026.1)</span>
+    <div class="foto" style="width:160px;aspect-ratio:1;margin-bottom:16px">[Marca da edição Lovers]</div>
+    <h1>Lovers</h1>
+    <ul class="ficha">
+      <li>Período: 04 a 14 de junho de 2026</li>
+      <li>Marcas: 21</li>
+      <li>Sweet Awards: 8 categorias premiadas</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 · A história da edição -->
+<section id="historia">
+  <div class="miolo">
+    <span class="num-secao">2 · A história da edição (texto de edicoesNarrativa.js e curiosidades de edicoesData.js, sem edição)</span>
+    <h2>A história da edição</h2>
+    <p class="apoio">Dez anos: em vez de um tema novo, cada marca revisitou um universo marcante da história do festival e apresentou uma nova leitura. Não era repetir, era recriar.</p>
+    <div class="bloco">
+      <h3>Por que essa edição marcou</h3>
+      <p>Lovers colocou no centro quem construiu o festival: as pessoas que acompanham as edições, montam roteiros, dividem combos, visitam bairros diferentes, fotografam, avaliam e indicam. Em dez anos o Sweet &amp; Coffee Week construiu memória, comunidade e uma ligação forte com a cidade.</p>
+    </div>
+    <div class="bloco">
+      <h3>Um destaque</h3>
+      <p>Cinema, séries, música, viagens, contos de fadas, celebrações e referências potiguares voltaram em novas versões. Ao longo dos anos, grupos de amigos passaram a montar agenda para aproveitar melhor o festival, e dividir os combos virou estratégia comum para provar mais sabores.</p>
+    </div>
+    <div class="bloco">
+      <h3>O que ficou</h3>
+      <p>A edição dos dez anos fechou uma etapa e abriu outra: o festival chegou a 2026 como encontro entre gastronomia, cultura, criatividade, marcas locais e pessoas.</p>
+    </div>
+    <div class="bloco">
+      <h3>Curiosidades</h3>
+      <ul>
+        <li><strong>Especial de 10 anos.</strong> Em vez de um tema novo, cada marca revisitou um tema antigo do festival e produziu uma nova leitura.</li>
+        <li><strong>Combo de aniversário.</strong> Doce, salgado e bebida a preço único, de 4 a 14 de junho.</li>
+        <li><strong>Oito categorias no Sweet Awards.</strong> Maestro Café levou Melhor Combo, Melhor Salgado e Melhor Criatividade; Jolie Café Pâtisserie, Melhor Doce; Sweet Duo, Melhor Bebida; Rollab, Melhor Atendimento; Just Food&amp;Coffee, Melhor Apresentação; Mr. Cupcake, Encantamento em Loja.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Os combos da edição -->
+<section id="combos">
+  <div class="miolo">
+    <span class="num-secao">3 · Os combos da edição</span>
+    <h2>Os combos da edição</h2>
+    <p class="nota">Um combo de cada marca participante. Cada foto leva à ficha da marca.</p>
+    <div class="grade">
+      <a href="/marcas/adocee-doceria"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Adocee Doceria · Lovers</div></a>
+      <a href="/marcas/bolomania"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Bolomania · Lovers</div></a>
+      <a href="/marcas/caffe-basilicos"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Caffè Basilico's · Lovers</div></a>
+      <a href="/marcas/canutos"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Canuto’s · Lovers</div></a>
+      <a href="/marcas/caroli-douces"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Caroli Douces · Lovers</div></a>
+      <a href="/marcas/casa-1190"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Casa 1190 - Restaurant e Coffee · Lovers</div></a>
+      <a href="/marcas/casa-de-taipa-tapiocaria"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Casa de Taipa Tapiocaria · Lovers</div></a>
+      <a href="/marcas/delicato-bolos"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Delicato Bolos · Lovers</div></a>
+      <a href="/marcas/douce-di-maria"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Douce di Maria · Lovers</div></a>
+      <a href="/marcas/jolie-cafe-patisserie"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Jolie Café Pâtisserie · Lovers</div></a>
+      <a href="/marcas/just-food-coffee"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Just Food&amp;Coffee · Lovers</div></a>
+      <a href="/marcas/mangai"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Mangai · Lovers</div></a>
+      <a href="/marcas/mr-cupcake-confeitaria"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Mr. Cupcake Confeitaria · Lovers</div></a>
+      <a href="/marcas/o-maestro-cafe"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>O Maestro Café · Lovers</div></a>
+      <a href="/marcas/oli-gastro"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Olí Gastrô · Lovers</div></a>
+      <a href="/marcas/padoca-do-bosque"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Padoca do Bosque · Lovers</div></a>
+      <a href="/marcas/paneer-patisserie"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Paneer Pâtisserie · Lovers</div></a>
+      <a href="/marcas/parma-doces"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Parma Doces · Lovers</div></a>
+      <a href="/marcas/rollab-confeitaria"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Rollab Confeitaria · Lovers</div></a>
+      <a href="/marcas/sweet-duo-confeitaria"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Sweet Duo Confeitaria · Lovers</div></a>
+      <a href="/marcas/wow-cookies"><div class="foto" style="aspect-ratio:4/3">[Combo]<br>Wow Cookies · Lovers</div></a>
+    </div>
+    <p class="nota" style="margin-top:12px">Foto ampliada: "Marca · Edição" · <a class="link" href="/marcas/mr-cupcake-confeitaria">Ver a marca</a> · <a class="link" href="/uso-de-imagem">Pedir a retirada desta imagem</a>. Galeria parcial diria "X das N marcas têm foto no acervo"; aqui as 21 têm.</p>
+  </div>
+</section>
+
+<!-- 4 · As marcas da edição -->
+<section id="marcas">
+  <div class="miolo">
+    <span class="num-secao">4 · As marcas da edição</span>
+    <h2>As 21 marcas da edição</h2>
+    <ul>
+      <li><a href="/marcas/adocee-doceria">Adocee Doceria</a></li>
+      <li><a href="/marcas/bolomania">Bolomania</a></li>
+      <li><a href="/marcas/caffe-basilicos">Caffè Basilico's</a> <span class="marcador">primeira vez</span></li>
+      <li><a href="/marcas/canutos">Canuto’s</a></li>
+      <li><a href="/marcas/caroli-douces">Caroli Douces</a></li>
+      <li><a href="/marcas/casa-1190">Casa 1190 - Restaurant e Coffee</a> <span class="marcador">primeira vez</span></li>
+      <li><a href="/marcas/casa-de-taipa-tapiocaria">Casa de Taipa Tapiocaria</a></li>
+      <li><a href="/marcas/delicato-bolos">Delicato Bolos</a></li>
+      <li><a href="/marcas/douce-di-maria">Douce di Maria</a></li>
+      <li><a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a></li>
+      <li><a href="/marcas/just-food-coffee">Just Food&amp;Coffee</a></li>
+      <li><a href="/marcas/mangai">Mangai</a></li>
+      <li><a href="/marcas/mr-cupcake-confeitaria">Mr. Cupcake Confeitaria</a></li>
+      <li><a href="/marcas/o-maestro-cafe">O Maestro Café</a></li>
+      <li><a href="/marcas/oli-gastro">Olí Gastrô</a> <span class="marcador">primeira vez</span></li>
+      <li><a href="/marcas/padoca-do-bosque">Padoca do Bosque</a></li>
+      <li><a href="/marcas/paneer-patisserie">Paneer Pâtisserie</a></li>
+      <li><a href="/marcas/parma-doces">Parma Doces</a></li>
+      <li><a href="/marcas/rollab-confeitaria">Rollab Confeitaria</a></li>
+      <li><a href="/marcas/sweet-duo-confeitaria">Sweet Duo Confeitaria</a></li>
+      <li><a href="/marcas/wow-cookies">Wow Cookies</a></li>
+    </ul>
+    <p class="nota">"primeira vez": a marca estreou nesta edição (comparado com as 15 edições anteriores na base).</p>
+  </div>
+</section>
+
+<!-- 5 · Sweet Awards desta edição -->
+<section id="sweet-awards">
+  <div class="miolo">
+    <span class="num-secao">5 · Sweet Awards desta edição</span>
+    <h2>Sweet Awards desta edição</h2>
+    <h3>Primeiro lugar em cada categoria</h3>
+    <ul class="numeros">
+      <li><strong>Melhor Combo</strong><a href="/marcas/o-maestro-cafe">O Maestro Café</a></li>
+      <li><strong>Melhor Atendimento</strong><a href="/marcas/rollab-confeitaria">Rollab Confeitaria</a></li>
+      <li><strong>Melhor Criatividade</strong><a href="/marcas/o-maestro-cafe">O Maestro Café</a></li>
+      <li><strong>Melhor Apresentação</strong><a href="/marcas/just-food-coffee">Just Food&amp;Coffee</a></li>
+      <li><strong>Melhor Doce</strong><a href="/marcas/jolie-cafe-patisserie">Jolie Café Pâtisserie</a></li>
+      <li><strong>Melhor Salgado</strong><a href="/marcas/o-maestro-cafe">O Maestro Café</a></li>
+      <li><strong>Melhor Bebida</strong><a href="/marcas/sweet-duo-confeitaria">Sweet Duo Confeitaria</a></li>
+      <li><strong>Encantamento em Loja</strong><a href="/marcas/mr-cupcake-confeitaria">Mr. Cupcake Confeitaria</a></li>
+    </ul>
+    <p class="nota">Fonte: loversAwardsResults.js. Outros estados da seção: "Resultados em apuração" (ex.: Cartoon) ou "Sem premiação nesta edição" (2016 a 2018.2).</p>
+    <div class="acoes"><a class="link" href="/sweet-awards">Ver o Sweet Awards</a></div>
+  </div>
+</section>
+
+<!-- 6 · Lançamento e 7 · Quem apoiou: não aparecem na Lovers -->
+<section id="sem-secao">
+  <div class="miolo">
+    <span class="num-secao">6 · O lançamento da edição · 7 · Quem apoiou esta edição</span>
+    <p class="nota">Não aparecem nesta edição: a base não tem vídeo de lançamento da Lovers (só da Cartoon) nem apoiadores registrados para ela (há para 2019.2, 2021.2, 2022, 2024 e 2026.2). Quando existem, entram aqui, nesta ordem.</p>
+  </div>
+</section>
+
+<!-- 8 · Edição anterior e próxima -->
+<section id="vizinhas">
+  <div class="miolo">
+    <span class="num-secao">8 · Edição anterior e próxima</span>
+    <div class="portas">
+      <div><p class="apoio">Edição anterior</p><h3><a href="/edicoes/2025">Celebration · 2025</a></h3></div>
+      <div><p class="apoio">Próxima edição</p><h3><a href="/edicoes/2026.2">Cartoon · 2026</a></h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Chamada de sugestão -->
+<section id="opiniao">
+  <div class="miolo">
+    <span class="num-secao">9 · Chamada de sugestão (fim de cada edição)</span>
+    <h2>Tem algo a dizer sobre o festival? A organização lê.</h2>
+    <div class="acoes"><a class="botao principal" href="/contato">Dar minha opinião</a></div>
+    <p class="nota">Abre o formulário de Dúvidas com o assunto "Sugestão ou opinião".</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="miolo">
+    <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
+    <div class="cols">
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
+      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
+    </div>
+    <p class="nota" style="margin-top:24px">Realização: F2 Experience · <a href="/privacidade">Política de Privacidade</a> · <a href="/cookies">Cookies</a> · <a href="/termos">Termos</a> · <a href="/uso-de-imagem">Uso de imagem</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

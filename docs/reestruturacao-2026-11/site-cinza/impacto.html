@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O festival em Natal · estrutura sem visual · Sweet & Coffee Week</title>
+<meta name="robots" content="noindex">
+<!--
+  Fase 3 do processo (estrutura sem visual), 12/12/2026. Molde: ../home-cinza.html.
+  Só hierarquia, texto real e ações. Sem cor, foto, fonte da marca ou efeito.
+  Fontes: 03-textos.md §2, 02-voz-e-numeros.md, conteudo/home.js (imprensa), conteudo/participar.js (depoimentos).
+  <mark> = dado pendente de decisão ou autorização (ver a .nota ao lado).
+-->
+<style>
+  :root { --tinta: #222; --apoio: #666; --linha: #ccc; --caixa: #eee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: #fff; }
+  a { color: inherit; }
+  .faixa { padding: 8px 20px; background: var(--caixa); font-size: 13px; color: var(--apoio); }
+  header, footer, section { padding: 40px 20px; border-bottom: 1px solid var(--linha); }
+  .miolo { max-width: 1120px; margin: 0 auto; }
+  header { padding: 16px 20px; display: block; }
+  header .miolo { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
+  .logo { font-weight: 700; }
+  h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+  h2 { font-size: clamp(24px, 4vw, 36px); line-height: 1.15; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 62ch; }
+  .apoio { color: var(--apoio); }
+  .nota { font-size: 13px; color: var(--apoio); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .botao { display: inline-block; padding: 12px 20px; border: 2px solid var(--tinta); border-radius: 999px; text-decoration: none; font-weight: 700; }
+  .botao.principal { background: var(--tinta); color: #fff; }
+  .link { font-weight: 700; }
+  .ficha { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .foto { background: var(--caixa); border: 1px dashed #999; color: var(--apoio); font-size: 13px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 20px; }
+  .numeros { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 20px 0 12px; padding: 0; list-style: none; }
+  .numeros strong { display: block; font-size: 28px; line-height: 1.1; }
+  .temas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 20px 0 0; padding: 0; list-style: none; }
+  .temas a { display: block; text-decoration: none; }
+  .temas .foto { aspect-ratio: 1; margin-bottom: 6px; }
+  .temas small { color: var(--apoio); display: block; }
+  .bloco { border-top: 1px solid var(--linha); padding-top: 20px; margin-top: 24px; }
+  .marcador { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border: 1px solid var(--apoio); border-radius: 999px; color: var(--apoio); margin-bottom: 8px; }
+  blockquote { margin: 0; font-size: 20px; max-width: 50ch; }
+  .portas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+  .creditos { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 16px 0; padding: 0; list-style: none; }
+  .creditos small { display: block; color: var(--apoio); }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  /* Celular: os 17 temas viram uma fileira que corre para o lado (senão são 3 telas de grade). */
+  @media (max-width: 600px) {
+    .temas { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .temas li { flex: 0 0 42%; scroll-snap-align: start; }
+    .numeros { grid-template-columns: 1fr 1fr; }
+  }
+  .num-secao { font-size: 12px; color: #999; font-weight: 400; display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="faixa">Estrutura sem visual · O festival em Natal (/impacto) · 12/12/2026. Os números pequenos acima de cada título só marcam a ordem das seções e não vão para o site. <a href="index.html">Índice das páginas</a></div>
+
+<header>
+  <div class="miolo">
+    <span class="logo">[Logo Sweet & Coffee Week]</span>
+    <nav aria-label="Principal">
+      <a href="/">Festival</a> <a href="/edicoes">Edições</a> <a href="/marcas">Marcas</a>
+      <a href="/sweet-awards">Sweet Awards</a> <a href="/participar">Faça parte</a> <a href="/contato">Dúvidas</a>
+    </nav>
+    <a class="botao" href="/painel/">Painel SCW</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 · Abertura -->
+<section id="abertura">
+  <div class="miolo">
+    <span class="num-secao">1 · Abertura</span>
+    <h1>O que o festival movimenta em Natal.</h1>
+    <ul class="ficha">
+      <li>17 edições</li><li>10 anos</li><li><mark>131</mark> marcas</li>
+    </ul>
+    <p class="nota">Pendente: Wilker decide se o número de marcas fica.</p>
+    <nav class="acoes" aria-label="Nesta página">
+      <a class="link" href="#nas-casas">Nas casas</a>
+      <a class="link" href="#na-cidade">Na cidade</a>
+      <a class="link" href="#na-cultura">Na cultura</a>
+      <a class="link" href="#quem-prova">Quem prova</a>
+      <a class="link" href="#nas-redes">Nas redes</a>
+      <a class="link" href="#na-imprensa">Na imprensa</a>
+      <a class="link" href="#numeros">De onde vêm os números</a>
+    </nav>
+  </div>
+</section>
+
+<!-- 2 · Nas casas -->
+<section id="nas-casas">
+  <div class="miolo">
+    <span class="num-secao">2 · Nas casas</span>
+    <h2>Movimento que entra pela porta da casa.</h2>
+    <p class="apoio">O combo é o convite: quem vem por ele conhece a casa, o balcão e o cardápio.</p>
+    <ul class="numeros">
+      <li><strong>+200 mil</strong>combos vendidos</li>
+      <li><strong>+R$ 5 milhões</strong>movimentados nas casas</li>
+      <li><strong>437</strong>participações de casas</li>
+      <li><strong>2 em cada 3</strong>marcas voltaram para outra edição</li>
+      <li><strong>7 marcas novas</strong>a cada edição, em média</li>
+    </ul>
+    <div class="bloco">
+      <blockquote>“Para a Jolie, foi um divisor de águas. Foi quando a nossa coxinha realmente passou a ser conhecida em Natal, e isso mudou até a nossa história de faturamento.”</blockquote>
+      <p class="apoio">Carol Barreto, Jolie Café Pâtisserie</p>
+    </div>
+    <div class="bloco">
+      <blockquote>“O festival abriu uma janela incrível para a gente. Ficamos mais conhecidos na cidade, ganhamos fôlego e o movimento permaneceu depois da participação.”</blockquote>
+      <p class="apoio">César e Tiago, Mr. Cupcake Confeitaria</p>
+    </div>
+    <div class="acoes"><a class="link" href="/participar">Quero a minha casa no festival</a></div>
+  </div>
+</section>
+
+<!-- 3 · Na cidade -->
+<section id="na-cidade">
+  <div class="miolo">
+    <span class="num-secao">3 · Na cidade</span>
+    <h2>Natal vira roteiro.</h2>
+    <p class="apoio">Durante a edição, o público divide combos para provar mais e cruza a cidade de casa em casa.</p>
+    <h3>Na edição Cartoon</h3>
+    <ul class="numeros">
+      <li><strong><mark>+9 mil</mark></strong>leituras de QR Code nas casas</li>
+      <li><strong><mark>2.824</mark></strong>mapas da Caça aos Carimbos, com <mark>2.163</mark> carimbos</li>
+      <li><strong><mark>+13 mil</mark></strong>visitantes no site, <mark>9 em cada 10</mark> pelo celular</li>
+    </ul>
+    <p class="nota">Pendente: autorização (números internos da edição Cartoon).</p>
+  </div>
+</section>
+
+<!-- 4 · Na cultura -->
+<section id="na-cultura">
+  <div class="miolo">
+    <span class="num-secao">4 · Na cultura</span>
+    <h2>Um tema novo. Uma cidade inteira criando.</h2>
+    <p class="apoio">Já foram contos de fadas, cinema, livros, música, viagem e desenho animado.</p>
+    <div class="portas">
+      <div><h3>Terras Potiguares (2021)</h3><p>Uma edição dedicada ao Rio Grande do Norte, com ingredientes potiguares nos combos e apoio de uma instituição de fomento ao pequeno negócio e de fornecedores locais.</p></div>
+      <div><h3>Lovers (2026)</h3><p>A edição dos dez anos: as casas escolheram reviver oito temas de edições anteriores.</p></div>
+      <div><h3>Na universidade</h3><p>O festival foi tema de trabalho acadêmico na UFRN (2022).</p></div>
+    </div>
+    <div class="acoes"><a class="link" href="/edicoes">Ver os 17 temas</a></div>
+  </div>
+</section>
+
+<!-- 5 · Quem prova -->
+<section id="quem-prova">
+  <div class="miolo">
+    <span class="num-secao">5 · Quem prova</span>
+    <h2>Quem prova é quem avalia.</h2>
+    <p class="apoio">Desde 2022, a nota do Sweet Awards é só dos Sweet Lovers.</p>
+    <h3>Na edição Cartoon</h3>
+    <ul class="numeros">
+      <li><strong><mark>4.285</mark></strong>pessoas avaliaram</li>
+      <li><strong><mark>6.859</mark></strong>avaliações</li>
+      <li><strong><mark>9,2</mark></strong>nota média do festival</li>
+      <li><strong><mark>6 em cada 10</mark></strong>notas foram 10</li>
+      <li><strong><mark>1.001</mark></strong>comentários e <mark>565</mark> sugestões junto da avaliação</li>
+    </ul>
+    <p class="nota">Pendente: autorização (números internos da edição Cartoon).</p>
+    <div class="acoes"><a class="link" href="/sweet-awards">Como a nota é dada</a></div>
+  </div>
+</section>
+
+<!-- 6 · Nas redes -->
+<section id="nas-redes">
+  <div class="miolo">
+    <span class="num-secao">6 · Nas redes</span>
+    <h2>O festival também acontece no feed.</h2>
+    <ul class="numeros">
+      <li><strong>+42 milhões</strong>de visualizações desde 2024</li>
+      <li><strong>+1,6 milhão</strong>de interações</li>
+      <li><strong>+1.800</strong>publicações e +13 mil stories</li>
+      <li><strong>+65 mil</strong>seguidores</li>
+    </ul>
+    <p class="nota">Instagram oficial, até 16/11/2026. Visualizações contam desde outubro de 2024; interações e publicações, desde 2016. Seguidores: junho de 2026.</p>
+  </div>
+</section>
+
+<!-- 7 · Na imprensa -->
+<section id="na-imprensa">
+  <div class="miolo">
+    <span class="num-secao">7 · Na imprensa</span>
+    <h2>Já noticiaram o festival.</h2>
+    <p class="apoio">17 matérias em 13 veículos.</p>
+    <ul>
+      <li><a href="https://diariodorn.com.br/sweet-coffee-week-chega-aos-10-anos-e-reforca-forca-da-economia-criativa-em-natal/">10 anos de festival e economia criativa</a> · Diário do RN, 2026</li>
+      <li><a href="https://96fm.com.br/post/sweet-coffee-week-celebra-10-anos">Sweet &amp; Coffee Week celebra 10 anos</a> · 96 FM, 2026</li>
+      <li><a href="https://blog.tribunadonorte.com.br/territoriolivre/de-04-a-14-de-junho-ocorre-o-sweet-coffee-week-2026-edicao-10-anos/">Edição de 10 anos, de 04 a 14 de junho</a> · Tribuna do Norte, 2026</li>
+      <li><a href="https://www.blogdobg.com.br/sweet-coffee-week-2025-a-maior-celebracao-da-docura-do-brasil-chega-a-15a-edicao/">A maior celebração da doçura do Brasil chega à 15ª edição</a> · Blog do BG, 2025</li>
+      <li><a href="https://opotengi.com.br/sweet-coffee-celebration-chega-aos-15o-ano-reunindo-mais-de-25-estabelecimentos/">Celebration reúne mais de 25 estabelecimentos</a> · O Potengi, 2025</li>
+      <li><a href="https://www.youtube.com/watch?v=1lPd434s3rk">Entrevista com Eline Eulália sobre a edição de 2025</a> · TV Ponta Negra, 2025</li>
+      <li><a href="https://conversagastronomica.com/14a-sweet-coffee-week-acontece-entre-os-dias-14-e-24-de-novembro-em-natal-e-parnamirim/">A 14ª edição acontece em Natal e Parnamirim</a> · Conversa Gastronômica, 2024</li>
+      <li><a href="https://repositorioslatinoamericanos.uchile.cl/handle/2250/8603735">O festival como experiência gastronômica</a> · UFRN, 2022</li>
+      <li><a href="https://rn.agenciasebrae.com.br/arquivo/produtos-terroir-serao-destaques-na-sweet-coffee-week-2021/">Ingredientes potiguares em destaque</a> · Agência Sebrae, 2021</li>
+      <li><a href="https://conversagastronomica.com/herois-e-viloes-trazem-combos-a-r2090-de-12-a-22-de-novembro-em-natal/">Heróis &amp; Vilões chegam aos combos</a> · Conversa Gastronômica, 2020</li>
+      <li><a href="https://hilnethcorreia.com.br/2019/09/07/7a-sweet-coffee-week-traz-o-sabor-dos-contos-de-fadas/">A 7ª edição traz o sabor dos contos de fadas</a> · Hilneth Correia, 2019</li>
+      <li><a href="https://conversagastronomica.com/5a-sweet-coffee-resgata-sabores-da-infancia/">A 5ª edição resgata sabores da infância</a> · Conversa Gastronômica, 2018</li>
+      <li><a href="https://conversagastronomica.com/sweet-e-coffee-celebra-o-amor-em-combos-a-r1890/">A edição Namorados celebra o amor em combos</a> · Conversa Gastronômica, 2018</li>
+      <li><a href="https://agorarn.com.br/ultimas/sweet-coffee-week-evento-mais-doce-natal/">O evento mais doce da capital potiguar</a> · Agora RN</li>
+      <li><a href="https://novonoticias.com.br/atencao-sweet-lovers-a-semana-mais-doce-do-ano-vai-comecar/">Atenção, Sweet Lovers: a semana mais doce do ano vai começar!</a> · NOVO Notícias</li>
+      <li><a href="https://novonoticias.com.br/sweet-coffee-week-proporciona-uma-volta-ao-mundo-em-11-dias/">Uma volta ao mundo em 11 dias</a> · NOVO Notícias</li>
+      <li><a href="https://98fmnatal.com.br/ultimas/sweet-coffee-week-comeca-hoje-e-movimenta-a-economia-criativa-em-natal/339772/">O festival movimenta a economia criativa em Natal</a> · 98 FM Natal</li>
+    </ul>
+    <p class="nota">Lista de src/data/conteudo/home.js; quatro matérias não têm ano na base.</p>
+    <div class="acoes"><a class="link" href="/contato">É da imprensa? Escreva para a organização.</a></div>
+  </div>
+</section>
+
+<!-- 8 · De onde vêm os números -->
+<section id="numeros">
+  <div class="miolo">
+    <span class="num-secao">8 · De onde vêm os números</span>
+    <h2>De onde vêm os números.</h2>
+    <ul>
+      <li><strong>Edições, marcas e participações</strong> saem do acervo do festival. Uma rede com várias lojas conta como uma marca.</li>
+      <li><strong>Combos e movimento</strong> são um piso validado pela F2 Experience em 12/12/2026, sobre a estimativa de cada uma das 17 edições.</li>
+      <li><strong>Avaliações, QR Code e Caça aos Carimbos</strong> são registros do sistema da edição Cartoon, de 05 a 15/11/2026.</li>
+      <li><strong>Instagram</strong> vem dos relatórios do perfil oficial. Visualizações, interações e seguidores medem coisas diferentes e não se somam.</li>
+      <li>O festival não divulga venda nem nota de cada casa.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · Fechamento -->
+<section id="fechamento">
+  <div class="miolo">
+    <span class="num-secao">9 · Fechamento</span>
+    <h2>Faça parte da próxima edição.</h2>
+    <div class="acoes">
+      <a class="botao principal" href="/participar">Sou uma casa</a>
+      <a class="link" href="/apoiar">Sou uma empresa</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="miolo">
+    <p><strong>Sweet &amp; Coffee Week.</strong> Desde 2016, um tema novo e Natal à mesa.</p>
+    <div class="cols">
+      <div><strong>O festival</strong><ul><li><a href="/">Festival</a></li><li><a href="/impacto">O festival em Natal</a></li><li><a href="/edicoes">Edições</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/sweet-awards">Sweet Awards</a></li></ul></div>
+      <div><strong>Faça parte</strong><ul><li><a href="/participar">Participar</a></li><li><a href="/apoiar">Apoiar</a></li><li><a href="/contato">Dúvidas</a></li></ul></div>
+      <div><strong>Acompanhe</strong><ul><li><a href="https://www.instagram.com/sweetcoffeeweek/">Instagram</a></li><li><a href="/contato">Fale com a organização</a></li></ul></div>
+    </div>
+    <p class="nota" style="margin-top:24px">Realização: F2 Experience · <a href="/privacidade">Política de Privacidade</a> · <a href="/cookies">Cookies</a> · <a href="/termos">Termos</a> · <a href="/uso-de-imagem">Uso de imagem</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
