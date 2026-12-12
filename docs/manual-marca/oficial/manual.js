@@ -238,3 +238,35 @@
     }
   });
 })();
+
+// B17 · galeria em lâminas: a barrinha da vez enche em 5 s (animação CSS) e, ao terminar, passa a próxima.
+// Mouse em cima, foco ou dedo na tela pausam a animação, e a contagem para junto. Sem autoplay com "menos movimento".
+(() => {
+  const L = [ // edição, tema, foto real do acervo, fundo, texto
+    ['2019.1', 'pâtisserie francesa', '/images/edicoes/2019.1/01-960.webp', 'laranja', 'choco'],
+    ['2022', 'movies', '/images/edicoes/2022/01-960.webp', 'ciano', 'choco'],
+    ['2024', 'books', '/images/edicoes/2024/03-960.webp', 'roxo', 'creme'],
+    ['2025', 'celebration', '/images/edicoes/2025/01-960.webp', 'amarelo', 'choco'],
+  ];
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-gl]').forEach(g => {
+    const t = g.querySelector('.bk-gt'), bar = g.querySelector('.bk-gbar'), f = g.querySelector('.bk-gf');
+    let i = -1;
+    const bs = L.map((l, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `Edição ${l[0]}, ${l[1]}`); b.onclick = () => vai(k); bar.append(b); return b; });
+    const vai = k => {
+      if (k === i) return; const l = L[k], primeira = i < 0; i = k;
+      bs.forEach((b, n) => { b.setAttribute('aria-selected', n === k); b.classList.toggle('feita', n < k); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
+      g.style.setProperty('--g', `var(--scw-${l[3]})`); g.style.setProperty('--gt', `var(--scw-${l[4]})`);
+      f.setAttribute('foto', l[2]);
+      const troca = () => { t.querySelector('.tx').textContent = `edição ${l[0]}`; t.querySelector('h4').textContent = l[1]; t.classList.remove('troca'); };
+      if (primeira) return troca();
+      t.classList.add('troca'); setTimeout(troca, 300);
+    };
+    if (!quieto) bar.addEventListener('animationend', e => { if (e.target.getAttribute('aria-selected') === 'true') vai((i + 1) % L.length); });
+    // celular: dedo na tela pausa; arrastar para o lado troca
+    let x0 = null;
+    g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; g.classList.add('toque'); } });
+    addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; g.classList.remove('toque'); if (Math.abs(dx) > 40) vai((i + (dx < 0 ? 1 : L.length - 1)) % L.length); });
+    vai(0);
+  });
+})();
