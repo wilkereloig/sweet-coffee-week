@@ -143,7 +143,7 @@ test('a abertura da Home voltou a ser a do festival (o destaque de edição est�
   assert.equal(destaqueValido(), false)
   assert.equal(destaqueEdicao.ativo, false)
   const index = ler('src/pages/home/index.jsx')
-  assert.match(index, /<Abertura[^>]*\/>\s*<CapituloCartoon/, 'a seção Cartoon vem logo depois da abertura')
+  assert.match(index, /<Abertura[^>]*\/>\s*<UltimaEdicao/, 'a seção Cartoon vem logo depois da abertura')
   assert.doesNotMatch(index, /Encerramento/)
   assert.ok(!existsSync(join(raiz, 'src/pages/home/secoes/Encerramento.jsx')))
 })

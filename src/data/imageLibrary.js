@@ -946,3 +946,24 @@ export const SIZES = {
 }
 
 export { focalPosition }
+
+/* Sweet Awards: a foto do que ganhou (combo, doce, salgado ou bebida), das
+   fotos aprovadas da edição, em /images/awards-2026-2/. */
+const SLUG_PREMIADO = {
+  'Marlon Vinicius': 'marlon-vinicius', 'Mr. Cupcake Confeitaria': 'mr-cupcake', 'Just Food&Coffee': 'just-food-coffee',
+  'Delicato Bolos': 'delicato-bolos', "Mariana's Confeitaria": 'marianas-confeitaria', 'Sabor de Pão': 'sabor-de-pao',
+  'Jolie Café Pâtisserie': 'jolie-cafe-patisserie', 'Sweet Duo Confeitaria': 'sweet-duo-confeitaria',
+  'O Maestro Café': 'o-maestro-cafe', 'Casa Alice Doceria': 'casa-alice-doceria', Bolomania: 'bolomania', 'Caroli Douces': 'caroli-douces',
+}
+const ITEM_PREMIADO = { 'Melhor Doce': 'doce', 'Melhor Salgado': 'salgado', 'Melhor Bebida': 'bebida' }
+
+export function fotoPremiado(code, categoria, marca) {
+  if (code !== '2026.2' || !SLUG_PREMIADO[marca]) return null
+  const item = ITEM_PREMIADO[categoria] || 'combo'
+  const base = `/images/awards-2026-2/${SLUG_PREMIADO[marca]}-${item}`
+  return {
+    src: `${base}-960.webp`,
+    srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w`,
+    alt: `${item === 'combo' ? 'Combo' : item.charAt(0).toUpperCase() + item.slice(1)} da ${marca} na edição Cartoon`,
+  }
+}

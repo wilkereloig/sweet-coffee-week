@@ -1,7 +1,7 @@
 import React from 'react'
 import '../../../styles/scw-home-cartoon.css'
 import { CAPITULO_CARTOON as T } from '../../../data/conteudo/home'
-import { RESULTADOS, NUMEROS_DA_EDICAO } from '../../../data/resultadosEdicao'
+import { RESULTADOS } from '../../../data/resultadosEdicao'
 import { festivalFacts as F } from '../../../data/festivalFacts'
 import {
   cidadeEdicao, seloEdicao, fotoAte, LOGO_F2, MARCAS_PARCEIROS as M, TROFEU_DESENHO_EDICAO,
@@ -179,18 +179,6 @@ export function CapituloCartoon({ ir, resultados = RESULTADOS }) {
           </a>
         </p>
       </div>
-
-      {NUMEROS_DA_EDICAO[resultados.code] && (
-        <div className="hm-cap__numeros">
-          <h3 className="hm-cap__numeros-titulo">{T.numeros.titulo}</h3>
-          <ul className="hm-cap__numeros-lista">
-            {NUMEROS_DA_EDICAO[resultados.code].map(([valor, mede]) => (
-              <li key={mede}><strong>{valor}</strong> {mede}</li>
-            ))}
-          </ul>
-          <p className="hm-cap__numeros-nota">{T.numeros.nota(resultados.periodo)}</p>
-        </div>
-      )}
 
       <div className="hm-cap__gratos">
         <h3 className="hm-cap__gratos-titulo">{G.titulo}</h3>

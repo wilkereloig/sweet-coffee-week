@@ -160,8 +160,6 @@ export const CAPITULO_CARTOON = {
     },
   },
   secundaria: { rotulo: 'Rever a edição Cartoon', href: '/edicoes/2026.2' },
-  /* Os valores vêm de NUMEROS_DA_EDICAO (resultadosEdicao.js). */
-  numeros: { titulo: 'A Cartoon em números', nota: (periodo) => `De ${periodo}. Vendas ainda em apuração.` },
   /* Os outros dois resultados, cada um com o seu estado (resultadosEdicao.js). */
   outros: {
     /* `nomes` = lista dos que seguem pendentes (um ou dois): o verbo concorda
@@ -236,3 +234,19 @@ export const F2_NUMEROS = [
   ['03', { fato: 'editions' }, '', 'edições do festival assinadas'],
   ['04', 'BR', '', 'atuação nacional'],
 ]
+
+/* --- 02 A última edição (reestruturação) ----------------------------------- */
+export const ULTIMA_EDICAO = {
+  titulo: 'Obrigado, Sweet Lovers.',
+  apoio: 'Vocês foram de casa em casa, provaram os combos da Cartoon e deixaram 6.859 avaliações. São elas que escolhem os vencedores do Sweet Awards.',
+  lovers: { titulo: 'Super Sweet Lovers:', texto: 'Matheus Mariz, Maira Grazielle e Augusto Matiass, que mais visitaram as casas na Caça aos Carimbos.' },
+  nota: 'Empate divide a mesma colocação. Imagens dos combos são ilustrativas.',
+  secundaria: 'Rever a edição Cartoon',
+}
+
+/* --- 07 Agradecimento ------------------------------------------------------ */
+export const AGRADECIMENTO = {
+  titulo: 'Obrigado a quem fez a Cartoon acontecer.',
+  casas: (n) => `Às ${n} casas participantes, que criaram os combos da edição e receberam a cidade durante onze dias.`,
+  creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio', realizacao: 'Realização' },
+}

@@ -73,8 +73,8 @@ function AberturaFestival({ ir, rolarPara }) {
         </h1>
         <p className="hm-abre__lead">{T.lead}</p>
         <div className="hm-acoes">
-          <Botao icone="laco" escuro href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
-          <Botao icone="cafe" claro href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>
+          <Botao desenho="laco" escuro href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
+          <Botao desenho="cafe" claro href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>
         </div>
         <dl className="hm-abre__ficha">
           {FICHA.map(([rotulo, valor]) => (
