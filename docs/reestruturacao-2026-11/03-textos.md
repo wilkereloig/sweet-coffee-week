@@ -60,6 +60,11 @@ Ordem dentro da seção:
 Título em apuração (o que você definiu, mantido): **Essa história ainda tem um próximo capítulo.**
 Com resultado divulgado: **O capítulo final da Cartoon: os destaques da edição.**
 
+**Vencedores da Cartoon** (artes oficiais "Sicredi apresenta", recebidas em 12/12; detalhe no acervo):
+Melhor Doce · Mr. Cupcake Confeitaria · Melhor Salgado · Bolomania · Melhor Apresentação · Just Food&Coffee e
+Marlon Vinicius (empate) · Melhor Atendimento · Sabor de Pão · Melhor Criatividade · Marlon Vinicius ·
+Encantamento em Loja · Marlon Vinicius · Melhor Bebida · pódio ainda não recebido.
+
 **Números da edição:**
 - 27 casas, 8 delas pela primeira vez
 - 4.285 pessoas avaliaram, com 6.859 avaliações
