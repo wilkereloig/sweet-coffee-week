@@ -2606,9 +2606,216 @@ export const SWEET_COFFEE_HISTORY = {
       "conceito": "Edição com o universo da animação como tema: cada casa participante partiu de um desenho animado para criar doce, salgado e bebida.",
       "formato": "1 doce + 1 salgado + 1 bebida",
       "premiacao": {
-        "status": "em-apuracao",
-        "observacao": "Sweet Awards — avaliação do público. Edição encerrada em 15/11/2026; resultado em apuração. Não preencher categorias nem pódios antes da divulgação oficial.",
-        "categorias": []
+        "status": "completa",
+        "observacao": "Sweet Awards — avaliação do público. Resultado oficial divulgado pela organização (lista enviada pelo Wilker, mesma de cartoonAwardsResults.js); empate = mesma colocação.",
+        "trilhaPadrao": "sweet_lovers",
+        "categorias": [
+          {
+            "categoria": "Melhor Combo",
+            "key": "melhor_combo",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Marlon Vinicius"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Mr. Cupcake Confeitaria"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "Just Food&Coffee"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Melhor Doce",
+            "key": "doce",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Mr. Cupcake Confeitaria"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Delicato Bolos",
+                  "Marlon Vinicius"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "Casa Alice Doceria"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Melhor Salgado",
+            "key": "salgado",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Bolomania"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Mr. Cupcake Confeitaria",
+                  "Sabor de Pão"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "O Maestro Café"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Melhor Bebida",
+            "key": "bebida",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Marlon Vinicius"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "O Maestro Café"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "Caroli Douces",
+                  "Sweet Duo Confeitaria"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Melhor Criatividade",
+            "key": "criatividade",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Marlon Vinicius"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Just Food&Coffee"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "Delicato Bolos",
+                  "Sweet Duo Confeitaria"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Melhor Apresentação",
+            "key": "apresentacao",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Just Food&Coffee",
+                  "Marlon Vinicius"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Delicato Bolos"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "Mariana's Confeitaria"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Encantamento em Loja",
+            "key": "envolvimento",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Marlon Vinicius"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Just Food&Coffee"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "O Maestro Café"
+                ]
+              }
+            ]
+          },
+          {
+            "categoria": "Melhor Atendimento",
+            "key": "atendimento",
+            "trilha": "sweet_lovers",
+            "colocacoes": [
+              {
+                "pos": 1,
+                "nomes": [
+                  "Sabor de Pão"
+                ]
+              },
+              {
+                "pos": 2,
+                "nomes": [
+                  "Jolie Café Pâtisserie"
+                ]
+              },
+              {
+                "pos": 3,
+                "nomes": [
+                  "Delicato Bolos"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "patrocinadores": {
         "parceiros": [
@@ -2628,9 +2835,9 @@ export const SWEET_COFFEE_HISTORY = {
       },
       "statusDados": {
         "participantes": "completo",
-        "premiacaoCategorias": "pendente",
-        "premiacaoPodios": "pendente",
-        "observacao": "Participantes e valor do combo conferidos no painel (banco) em 16/11/2026. Premiação: aguardar divulgação oficial."
+        "premiacaoCategorias": "completo",
+        "premiacaoPodios": "completo",
+        "observacao": "Participantes e valor do combo conferidos no painel (banco) em 16/11/2026. Pódio do Sweet Awards registrado em 12/12/2026 a partir do resultado oficial."
       }
     }
   ],

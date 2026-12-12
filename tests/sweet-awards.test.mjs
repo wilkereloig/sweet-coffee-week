@@ -28,32 +28,32 @@ const todasColocacoes = (eds) => eds.flatMap((e) => e.cats.flatMap((c) => c.pod.
 
 test('a edição em destaque existe e nenhuma edição some do histórico', () => {
   assert.equal(T.EDICAO_RECENTE, undefined, 'a edição dos resultados não é mais digitada')
-  assert.equal(RECENTE, '2026.1', 'hoje a última com resultado publicado é a Lovers; a Cartoon está em apuração')
+  assert.equal(RECENTE, '2026.2', 'a última com resultado publicado é a Cartoon (12/12/2026)')
   assert.ok(recente, `a edição ${RECENTE} precisa existir na base`)
-  assert.equal(recente.cats.length, 8, 'a edição dos dez anos teve oito categorias')
+  assert.equal(recente.cats.length, 8, 'a Cartoon teve oito categorias')
   const codes = [recente, ...historico].map((e) => e.code).sort()
   assert.deepEqual(codes, EDICOES.map((e) => e.code).sort(), 'recente + histórico = todas as edições, uma vez cada')
-  // Histórico do mais recente para o mais antigo: 2025 abre, 2019.1 fecha.
-  assert.equal(historico[0].code, '2025')
+  // Histórico do mais recente para o mais antigo: 2026.1 abre, 2019.1 fecha.
+  assert.equal(historico[0].code, '2026.1')
   assert.equal(historico.at(-1).code, '2019.1')
 })
 
 test('números do herói batem com o acervo oficial (§9.1)', () => {
-  assert.deepEqual(C.estatisticas(EDICOES), { edicoes: 11, premios: 271, marcas: 44 })
+  assert.deepEqual(C.estatisticas(EDICOES), { edicoes: 12, premios: 300, marcas: 47 })
 })
 
 test('o Hall é o do acervo oficial (§9.4), contado da base', () => {
   const OFICIAL = [
-    ['Mr. Cupcake Confeitaria', 9, 14, 6, 29],
+    ['Marlon Vinicius', 14, 6, 12, 32],
+    ['Mr. Cupcake Confeitaria', 10, 16, 6, 32],
     ['Bocaditos', 12, 7, 7, 26],
-    ['Marlon Vinicius', 9, 5, 12, 26],
-    ['O Maestro Café', 9, 9, 4, 22],
+    ['O Maestro Café', 9, 10, 6, 25],
+    ['Delicato Bolos', 5, 6, 4, 15],
     ['Atelier Mine Confeitaria', 0, 9, 5, 14],
     ["Canuto's", 4, 5, 3, 12],
     ["Duart's Confeitaria", 3, 2, 7, 12],
-    ['Delicato Bolos', 5, 4, 2, 11],
-    ['Jolie Café Pâtisserie', 3, 2, 4, 9],
-    ['Bolomania', 2, 4, 3, 9],
+    ['Just Food&Coffee', 3, 4, 4, 11],
+    ['Bolomania', 3, 4, 3, 10],
   ]
   const hall = C.ranking(EDICOES, 10)
   assert.equal(hall.length, 10)
@@ -62,10 +62,10 @@ test('o Hall é o do acervo oficial (§9.4), contado da base', () => {
     assert.equal(C.identidade(h.nome), C.identidade(nome), `posição ${i + 1}: esperava ${nome}, veio ${h.nome}`)
     assert.deepEqual([h.p1, h.p2, h.p3, h.total], [p1, p2, p3, total], `${nome}: contagem diverge do acervo`)
   })
-  // O ranking inteiro soma as 271 colocações: Menção Honrosa (2021.1) não entra.
+  // O ranking inteiro soma as 300 colocações: Menção Honrosa (2021.1) não entra.
   const tudo = C.ranking(EDICOES)
-  assert.equal(tudo.reduce((s, h) => s + h.total, 0), 271)
-  assert.equal(tudo.length, 44)
+  assert.equal(tudo.reduce((s, h) => s + h.total, 0), 300)
+  assert.equal(tudo.length, 47)
 })
 
 test('Menção Honrosa fica fora de cats e do Hall', () => {
@@ -123,9 +123,9 @@ test('pódio completo: 1º, 2º e 3º sempre presentes, ausência honesta, nada 
   assert.deepEqual(so1.map((p) => p.nomes), [['Casa A'], null, null])
   // Empate continua na MESMA colocação e é marcado.
   const doce = recente.cats.find((c) => c.nome === 'Melhor Doce')
-  const terceiro = C.podioCompleto(doce.pod).find((p) => p.pos === 3)
-  assert.equal(terceiro.empate, true)
-  assert.equal(terceiro.nomes.length, 2)
+  const segundo = C.podioCompleto(doce.pod).find((p) => p.pos === 2)
+  assert.equal(segundo.empate, true)
+  assert.equal(segundo.nomes.length, 2)
 })
 
 test('histórico agrupado por trilha não perde categoria e separa júri de público onde houve os dois', () => {
@@ -146,16 +146,21 @@ test('histórico agrupado por trilha não perde categoria e separa júri de púb
 test('foto só onde o vínculo marca↔combo existe, e casa premiada várias vezes não repete foto', () => {
   const fotos = C.fotosDoPodio(recente)
   for (const c of recente.cats) {
-    for (const p of c.pod) assert.ok(fotos.get(`${c.nome}:${p.pos}`), `${c.nome} ${p.pos}º sem foto na edição Lovers`)
+    for (const p of c.pod) assert.ok(fotos.get(`${c.nome}:${p.pos}`), `${c.nome} ${p.pos}º sem foto na edição ${recente.code}`)
   }
-  // O Maestro Café vence Combo, Criatividade e Salgado: três combos diferentes.
-  const maestro = recente.cats
+  // Lovers: O Maestro Café vence Combo, Criatividade e Salgado: três combos diferentes.
+  const lovers = historico.find((e) => e.code === '2026.1')
+  const fotosLovers = C.fotosDoPodio(lovers)
+  for (const c of lovers.cats) {
+    for (const p of c.pod) assert.ok(fotosLovers.get(`${c.nome}:${p.pos}`), `${c.nome} ${p.pos}º sem foto na edição Lovers`)
+  }
+  const maestro = lovers.cats
     .filter((c) => c.pod.some((p) => p.pos === 1 && p.nomes[0] === 'O Maestro Café'))
-    .map((c) => fotos.get(`${c.nome}:1`).src)
+    .map((c) => fotosLovers.get(`${c.nome}:1`).src)
   assert.equal(maestro.length, 3)
   assert.equal(new Set(maestro).size, 3, 'a mesma foto se repetiu entre categorias')
   // Edição antiga: nenhuma foto inventada.
-  for (const e of historico) for (const f of C.fotosDoPodio(e).values()) assert.equal(f, null, `${e.code} ganhou foto`)
+  for (const e of historico.filter((h) => h.code !== '2026.1')) for (const f of C.fotosDoPodio(e).values()) assert.equal(f, null, `${e.code} ganhou foto`)
 })
 
 test('índice: uma entrada por seção, âncoras únicas e contagens tiradas da base', () => {
@@ -172,15 +177,21 @@ test('índice: uma entrada por seção, âncoras únicas e contagens tiradas da 
   const por = Object.fromEntries(indice.map((i) => [i.chave, i.resumo]))
   assert.match(por.resultados, new RegExp(`^${recente.cats.length} categorias`))
   assert.match(por.hall, new RegExp(`\\b${hall.length}\\b`))
-  assert.match(por.historico, /^10 edições, de 2019 a 2025$/)
+  assert.match(por.historico, /^11 edições, de 2019 a 2026$/)
 })
 
 test('texto dos resultados acompanha a edição mostrada, e diz quando são os anteriores', () => {
-  const lovers = T.textoResultados(recente)
+  // Cartoon (a que abre a página): sem texto próprio, usa o montado dos dados.
+  const cartoon = T.textoResultados(recente)
+  assert.equal(cartoon.indice, 'Resultados 2026.2')
+  assert.equal(cartoon.rotulo, 'Resultado oficial · 2026.2 Cartoon')
+  assert.equal(cartoon.titulo, 'Os vencedores da edição Cartoon')
+  const edLovers = historico.find((e) => e.code === '2026.1')
+  const lovers = T.textoResultados(edLovers)
   assert.equal(lovers.indice, 'Resultados 2026.1')
   assert.equal(lovers.rotulo, 'Resultado oficial · 2026.1 Lovers')
   assert.equal(lovers.titulo, 'Os vencedores dos dez anos')
-  assert.match(T.textoResultados(recente, { anterior: true }).rotulo, /^Último resultado publicado · 2026\.1 Lovers$/)
+  assert.match(T.textoResultados(edLovers, { anterior: true }).rotulo, /^Último resultado publicado · 2026\.1 Lovers$/)
   // Edição sem texto próprio: nada da Lovers sobra no rótulo, no título ou na legenda.
   const outra = T.textoResultados({ code: '2030', tema: 'Exemplo', cats: [{}, {}] })
   assert.equal(outra.rotulo, 'Resultado oficial · 2030 Exemplo')

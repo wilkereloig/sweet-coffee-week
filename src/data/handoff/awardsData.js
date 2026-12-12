@@ -40,6 +40,7 @@ const NOTAS = {
   '2024':   'Oito categorias na edição Books.',
   '2025':   'Oito categorias na edição Celebration.',
   '2026.1': 'Oito categorias na edição dos dez anos, com pódio completo divulgado pela organização.',
+  '2026.2': 'Oito categorias na edição Cartoon.',
 }
 
 /* Normalização única, igual à de sweetHistoryStats.js: minúsculas, sem acento,

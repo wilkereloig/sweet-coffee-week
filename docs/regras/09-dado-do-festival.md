@@ -14,9 +14,9 @@ código precisa saber.
 | Edições realizadas | **17** (Cartoon, 2026.2, registrada em 16/11/2026) |
 | Participações somadas | **437** |
 | Marcas distintas | **131** |
-| Marcas que já subiram ao pódio | **44** |
-| Colocações no total | **271** |
-| Edições premiadas | **11** (as 5 primeiras não tiveram premiação) |
+| Marcas que já subiram ao pódio | **47** |
+| Colocações no total | **300** |
+| Edições premiadas | **12** (as 5 primeiras não tiveram premiação; Cartoon entrou em 12/12/2026) |
 
 ### 9.2 Participantes por edição
 
@@ -44,8 +44,9 @@ código precisa saber.
 estreantes (Boldfood, Casa Alice, Cookitos, Diva do Café, Maison Julie, Mariana's, Sabor de Pão, Vivianne Castro:
 `sem_correspondencia_no_acervo`/novas no painel) levam 123 → 131. Dois aliases novos: "Marlon Vinicius - Confeitaria e
 Café" → Marlon Vinicius; "Casa 1190 Restaurante e Coffee" → Casa 1190 - Restaurant e Coffee. **Diva do Café não é a
-Diva Café de 2024** (o painel não liga as duas). Premiação: `status: 'em-apuracao'`, sem categorias — a edição não
-entra no Sweet Awards nem no Hall até a divulgação oficial. Fotos: os 27 combos aprovados, por marca
+Diva Café de 2024** (o painel não liga as duas). Premiação: pódio oficial registrado em 12/12/2026 (`status: 'completa'`,
+8 categorias, mesma lista de `src/data/cartoonAwardsResults.js`; um teste confere que as duas não divergem). Com ele, a
+edição entra no Sweet Awards, no Hall e nas contagens. Fotos: os 27 combos aprovados, por marca
 (`scripts/combos-edicoes.json`, caminho absoluto da pasta da edição); a galeria da edição aponta para eles.
 
 ⚠️ **As duas mudanças em relação ao código (2021.2 e 2022) vêm de duplicação de marca,
@@ -71,16 +72,18 @@ conta uma vez em 2022. **Nenhuma edição perdeu ou ganhou participante real.**
 
 | # | Marca | 1º | 2º | 3º | Total |
 |---|---|---|---|---|---|
-| 1 | Mr. Cupcake Confeitaria | 9 | 14 | 6 | **29** |
-| 2 | Bocaditos | 12 | 7 | 7 | **26** |
-| 3 | Marlon Vinicius | 9 | 5 | 12 | **26** |
-| 4 | O Maestro Café | 9 | 9 | 4 | **22** |
-| 5 | Atelier Mine Confeitaria | 0 | 9 | 5 | **14** |
-| 6 | Canuto's | 4 | 5 | 3 | **12** |
-| 7 | Duart's Confeitaria | 3 | 2 | 7 | **12** |
-| 8 | Delicato Bolos | 5 | 4 | 2 | **11** |
-| 9 | Jolie Café Pâtisserie | 3 | 2 | 4 | **9** |
-| 10 | Bolomania | 2 | 4 | 3 | **9** |
+| 1 | Marlon Vinicius | 14 | 6 | 12 | **32** |
+| 2 | Mr. Cupcake Confeitaria | 10 | 16 | 6 | **32** |
+| 3 | Bocaditos | 12 | 7 | 7 | **26** |
+| 4 | O Maestro Café | 9 | 10 | 6 | **25** |
+| 5 | Delicato Bolos | 5 | 6 | 4 | **15** |
+| 6 | Atelier Mine Confeitaria | 0 | 9 | 5 | **14** |
+| 7 | Canuto's | 4 | 5 | 3 | **12** |
+| 8 | Duart's Confeitaria | 3 | 2 | 7 | **12** |
+| 9 | Just Food&Coffee | 3 | 4 | 4 | **11** |
+| 10 | Bolomania | 3 | 4 | 3 | **10** |
+
+Com a Cartoon (12/12/2026). Até a 2026.1 o topo era Mr. Cupcake 29, Bocaditos 26, Marlon Vinicius 26.
 
 ✅ **Aplicado no código em 07/08/2026.** O Hall deixou de ser digitado: `HistoricoAwards`
 o calcula de `handoff/awardsData.js`, que por sua vez deriva de `sweetCoffeeHistory.js` a

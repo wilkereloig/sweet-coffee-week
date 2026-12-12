@@ -139,14 +139,12 @@ test('premiação: com e sem registro ficam diferentes', () => {
   assert.ok(com.categorias.every((c) => c.primeiro === null || c.primeiro.length >= 1))
   const lovers = A.detalhe('2026.1').premiacao
   assert.ok(lovers.teve && lovers.categorias.length === 8, 'Lovers: oito categorias')
-  // Cartoon: premiação em apuração — sem bloco de pódio, e a ficha diz isso (nunca "sem registro").
+  // Cartoon: pódio oficial publicado em 12/12/2026.
   const cartoon = A.detalhe('2026.2').premiacao
-  assert.equal(cartoon.teve, false)
-  assert.equal(cartoon.categorias.length, 0)
-  assert.equal(cartoon.resumo, 'Premiação em apuração')
+  assert.ok(cartoon.teve && cartoon.categorias.length === 8, 'Cartoon: oito categorias')
   // As edições premiadas são as do acervo do Awards, nem mais nem menos.
   const premiadas = A.EDICOES.filter((e) => A.detalhe(e.code).premiacao.teve).map((e) => e.code)
-  assert.deepEqual(premiadas, ['2019.1', '2019.2', '2020.1', '2020.2', '2021.1', '2021.2', '2022', '2023', '2024', '2025', '2026.1'])
+  assert.deepEqual(premiadas, ['2019.1', '2019.2', '2020.1', '2020.2', '2021.1', '2021.2', '2022', '2023', '2024', '2025', '2026.1', '2026.2'])
 })
 
 test('a página não captura teclas nem gestos na janela', () => {

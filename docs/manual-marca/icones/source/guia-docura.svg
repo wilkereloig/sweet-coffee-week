@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-gap="granulado no anel, como na rosquinha do conjunto" data-waive-angle="furo da rosquinha em forma de agulha de bússola, de norte a sul" data-aliases="guia da doçura bússola rosquinha donut confeitado roteiro">
+  <path d="M3 12a9 9 0 1 1 18 0a9 9 0 1 1-18 0ZM12.928 6.821A1 1 0 0 0 11.072 6.821L9.149 11.629A1 1 0 0 0 9.149 12.371L11.072 17.179A1 1 0 0 0 12.928 17.179L14.851 12.371A1 1 0 0 0 14.851 11.629Z" data-role="silhouette"/>
+  <path d="M3 12a9 9 0 1 1 18 0a9 9 0 1 1-18 0ZM12.928 6.821A1 1 0 0 0 11.072 6.821L9.149 11.629A1 1 0 0 0 9.149 12.371L11.072 17.179A1 1 0 0 0 12.928 17.179L14.851 12.371A1 1 0 0 0 14.851 11.629Z"/>
+  <path d="M6.85 9.03h.01" data-role="detail"/>
+  <path d="M17.15 9.03h.01" data-role="detail"/>
+  <path d="M17.15 14.97h.01" data-role="detail"/>
+  <path d="M6.85 14.97h.01" data-role="detail"/>
+</svg>

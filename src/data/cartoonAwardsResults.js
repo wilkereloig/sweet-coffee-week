@@ -1,7 +1,7 @@
 /* Sweet Awards da Cartoon (2026.2): lista oficial enviada pelo Wilker; empate =
-   mesma colocação. Por ora só a Home lê daqui (seção A última edição). Quando a
-   página do Sweet Awards for publicada, estes pódios entram na base
-   (docs/numeros-do-site.md §8) e este arquivo passa a ser a origem deles. */
+   mesma colocação. A Home lê daqui (seção A última edição). Desde 12/12/2026 os
+   mesmos pódios estão na base (sweetCoffeeHistory.js, 2026.2), que alimenta Sweet
+   Awards, Hall e contagens; tests/numeros.test.mjs falha se as duas divergirem. */
 export const CARTOON_AWARDS = {
   code: '2026.2',
   cats: [

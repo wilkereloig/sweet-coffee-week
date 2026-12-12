@@ -16,6 +16,7 @@ const { AWARDS_DADOS, construirAwards, estadoPremiacao } = await import('../src/
 const { RESULTADOS, resultadosDaEdicao, EDICAO_EM_DESTAQUE } = await import('../src/data/resultadosEdicao.js')
 const C = await import('../src/pages/sweet-awards/consulta.js')
 const { FAQ_DADOS } = await import('../src/data/faqCentral.js')
+const { CARTOON_AWARDS } = await import('../src/data/cartoonAwardsResults.js')
 
 const ler = (p) => readFileSync(fileURLToPath(new URL('../' + p, import.meta.url)), 'utf8')
 const COMERCIAIS = ['combosSold', 'revenue', 'igViews', 'igReach', 'igInteractions', 'igFollowers', 'igPosts']
@@ -127,25 +128,26 @@ test('a central de dúvidas cita a última edição da base, não uma cópia', (
   assert.doesNotMatch(ler('src/data/faqCentral.js'), /periodo:\s*'[^']*de 20\d\d'/, 'período da última edição voltou a ser digitado')
   const q = (id) => FAQ_DADOS.perguntas.find((p) => p.id === id)
   assert.equal(q('qual-e-o-tema-da-edicao-atual').p, 'Qual é o tema da próxima edição?', 'não há edição "atual" em cartaz')
-  assert.match(q('quando-os-resultados-sao-divulgados').r.join(' '), /edição Cartoon está em apuração/)
-  assert.equal(q('quando-os-resultados-sao-divulgados').link, 'awards')
+  // Resultado da Cartoon divulgado: a resposta volta à genérica, sem "em apuração".
+  assert.doesNotMatch(q('quando-os-resultados-sao-divulgados').r.join(' '), /em apuração/)
+  assert.equal(q('quando-os-resultados-sao-divulgados').link, undefined, 'genérica: sem o link da apuração')
 })
 
 /* ---------------------------------------------------------------------------
-   Sweet Awards: Cartoon em apuração hoje; publicação futura com base sintética
+   Sweet Awards: Cartoon divulgada (12/12/2026); publicação com base sintética
    ------------------------------------------------------------------------ */
 
-test('hoje: Cartoon em apuração, fora do Hall e das contagens', () => {
+test('hoje: Cartoon divulgada, no Hall e nas contagens', () => {
   assert.equal(EDICAO_EM_DESTAQUE, '2026.2')
-  assert.equal(RESULTADOS.awards.estado, 'em-apuracao')
+  assert.equal(RESULTADOS.awards.estado, 'divulgado')
   assert.equal(RESULTADOS.tema, 'Cartoon')
-  assert.equal(estadoPremiacao('2026.2'), 'em-apuracao')
+  assert.equal(estadoPremiacao('2026.2'), 'divulgado')
   assert.equal(estadoPremiacao('2026.1'), 'divulgado')
   assert.equal(estadoPremiacao('2016'), 'sem-premiacao')
-  assert.ok(!AWARDS_DADOS.edicoes.some((e) => e.code === '2026.2'), 'a Cartoon não entra sem resultado publicado')
-  assert.equal(C.ultimaComResultado(AWARDS_DADOS.edicoes), '2026.1', 'os resultados que abrem a página são os da Lovers')
-  assert.deepEqual(C.estatisticas(AWARDS_DADOS.edicoes), { edicoes: 11, premios: 271, marcas: 44 })
-  // Três resultados, três estados: nenhum publicado.
+  assert.ok(AWARDS_DADOS.edicoes.some((e) => e.code === '2026.2'), 'a Cartoon entra com o resultado publicado')
+  assert.equal(C.ultimaComResultado(AWARDS_DADOS.edicoes), '2026.2', 'os resultados que abrem a página são os da Cartoon')
+  assert.deepEqual(C.estatisticas(AWARDS_DADOS.edicoes), { edicoes: 12, premios: 300, marcas: 47 })
+  // Sweet Awards divulgado; Caça e sorteios seguem com o próprio estado.
   assert.deepEqual([RESULTADOS.caca.estado, RESULTADOS.sorteios.estado], ['em-apuracao', 'em-apuracao'])
   assert.equal(RESULTADOS.caca.href, null)
 })
@@ -173,7 +175,7 @@ test('publicação futura (sintética): com pódio e status liberado, a Cartoon 
   // Divulgar o Sweet Awards não marca Caça nem sorteios como concluídos.
   assert.deepEqual([r.caca.estado, r.sorteios.estado], ['em-apuracao', 'em-apuracao'])
   // O acervo real não foi tocado.
-  assert.equal(C.estatisticas(AWARDS_DADOS.edicoes).premios, 271)
+  assert.equal(C.estatisticas(AWARDS_DADOS.edicoes).premios, 300)
 })
 
 test('publicação pela metade não vale: categoria sem pódio, ou pódio com status em apuração', () => {
@@ -193,13 +195,16 @@ test('Caça e sorteios: cada um com o seu estado, e "divulgado" só com o link o
   assert.equal(r.caca.estado, 'divulgado')
   assert.equal(r.caca.href, 'https://www.instagram.com/p/exemplo/')
   assert.equal(r.sorteios.estado, 'em-apuracao', 'sem link oficial não há resultado divulgado')
-  assert.equal(r.awards.estado, 'em-apuracao', 'a Caça divulgada não muda o Sweet Awards')
+  assert.equal(r.awards.estado, RESULTADOS.awards.estado, 'a Caça divulgada não muda o Sweet Awards')
 })
 
-test('nada de resultado no código antes da divulgação (A4)', () => {
+test('pódio da Cartoon na base = lista oficial (cartoonAwardsResults.js), sem cópia divergente (A4)', () => {
   const cartoon = H.edicoes.find((e) => e.id === '2026.2')
-  assert.equal(cartoon.premiacao.status, 'em-apuracao')
-  assert.deepEqual(cartoon.premiacao.categorias, [])
+  assert.equal(cartoon.premiacao.status, 'completa')
+  assert.deepEqual(
+    cartoon.premiacao.categorias.map((c) => ({ nome: c.categoria, pod: c.colocacoes })),
+    CARTOON_AWARDS.cats,
+  )
   // As páginas não anunciam data, cerimônia nem contagem regressiva.
   for (const arq of ['src/data/conteudo/home.js', 'src/data/conteudo/sweet-awards.js', 'src/data/conteudo/edicoes.js']) {
     assert.doesNotMatch(ler(arq).replace(/\/\*[\s\S]*?\*\//g, ' '), /cerim[oô]nia de premia|contagem regressiva|faltam \d+ dias/i, arq)

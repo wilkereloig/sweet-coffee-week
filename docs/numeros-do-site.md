@@ -37,7 +37,7 @@ Não se digita. Sai de `sweetCoffeeHistory.js` a cada carregamento, com os alias
 Marcas, unidades, participações e combos vendidos são conceitos diferentes. O campo que contava lojas se chamava
 `storesLastEdition` e apontava para a Lovers: passou a `storesLovers`, com a edição no nome.
 
-Prêmios do Sweet Awards (11 edições premiadas, 271 prêmios, 44 marcas) não moram em `festivalFacts`: saem de
+Prêmios do Sweet Awards (12 edições premiadas, 300 prêmios, 47 marcas, com a Cartoon desde 12/12/2026) não moram em `festivalFacts`: saem de
 `estatisticas()` em `src/pages/sweet-awards/consulta.js`, sobre `AWARDS_DADOS`. Só contam resultado publicado.
 
 ## 3. Famílias A e C: comerciais e Instagram, apuração de junho de 2026

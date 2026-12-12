@@ -13,7 +13,7 @@
  * colocação e vive fora de `cats`, então nunca entra em conta nenhuma.
  */
 import { resolveParticipant } from '../../data/participantAssets.js'
-import { awardPhoto } from '../../data/imageLibrary.js'
+import { awardPhoto, fotoPremiado } from '../../data/imageLibrary.js'
 
 /** Chave do filtro que mostra todas as categorias. */
 export const TODAS = 'todas'
@@ -148,8 +148,9 @@ export function fotosDoPodio(edicao) {
       const chave = identidade(nome)
       const variacao = usos.get(chave) || 0
       usos.set(chave, variacao + 1)
-      // Fora da edição com vínculo marca↔foto, awardPhoto devolve null.
-      mapa.set(`${c.nome}:${p.pos}`, awardPhoto(nome, edicao.code, variacao))
+      // Cartoon: foto do item premiado (a mesma da Home). Lovers: combo por variação.
+      // Fora das edições com vínculo marca↔foto, os dois devolvem null.
+      mapa.set(`${c.nome}:${p.pos}`, fotoPremiado(edicao.code, c.nome, nome) || awardPhoto(nome, edicao.code, variacao))
     }
   }
   return mapa
