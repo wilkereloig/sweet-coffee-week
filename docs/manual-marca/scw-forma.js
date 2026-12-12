@@ -51,6 +51,8 @@ class ScwForma extends HTMLElement {
       // pouso na entrada: 880 ms, freando no fim
       if(this.e<1) this.e=Math.min(1,this.e+dt/0.88);
       this.fase+=dt*(0.35+1.1*this.k);
+      // respiração: a forma cresce e encolhe inteira, sempre redonda; no mouse respira mais rápido
+      this.resp=(this.resp||0)+dt*(0.9+1.8*this.k);
       this.desenhar(); this.raf=requestAnimationFrame(loop);
     };
     // só anima o que está na tela
@@ -89,16 +91,17 @@ class ScwForma extends HTMLElement {
   }
   // giro (radianos): gira a onda sem girar a foto de dentro (herói que gira com a rolagem)
   desenhar(){
-    // RESPIRA = pico de respira() abaixo; R desconta onda e respiro para a forma nunca passar da própria caixa (corte reto)
-    // FUNDO = quanto a onda afunda no mouse; R reserva esse espaço para a forma nunca passar da caixa
-    const RESPIRA=1.02, FUNDO=0.35, n=this.n, k=this.k||0, a=this.amp*(1+FUNDO*k), R=49.5/RESPIRA-this.amp*(1+FUNDO), pts=n*18, t=this.t, f=this.fase||0;
-    const e=this.e??1, pouso=1-Math.pow(1-e,3), esc=0.86+0.14*pouso;
+    // Sempre um círculo de ondas iguais (nada de deformar a forma, o "mole" foi reprovado: Wilker 12/12).
+    // O laço é a respiração: b vai de 0 a 1; maior = ondas mais fundas, menor = ondas mais rasas.
+    // FUNDO = quanto a onda afunda a mais no mouse. R reserva o pico para a forma nunca passar da caixa.
+    const FUNDO=0.35, n=this.n, k=this.k||0, f=this.fase||0;
+    const b=this.resp===undefined?1:(1-Math.cos(this.resp))/2;
+    const tam=0.965+0.035*b, a=this.amp*(0.55+0.45*b)*(1+FUNDO*k)*tam, R=(49.5-this.amp*(1+FUNDO))*tam, pts=n*18;
+    const e=this.e??1, esc=0.86+0.14*(1-Math.pow(1-e,3));
     let d='';
     for(let i=0;i<=pts;i++){
-      const th=i/pts*Math.PI*2;
-      const ph=th-(this.giro||0), lobo=(1+Math.cos(n*ph+f))/2;
-      const respira=1+0.012*Math.sin(2*ph+t*0.8)+0.008*Math.sin(3*ph-t*0.6);
-      const r=(R+a*(lobo*2-1))*respira*esc;
+      const th=i/pts*Math.PI*2, lobo=(1+Math.cos(n*(th-(this.giro||0))+f))/2;
+      const r=(R+a*(lobo*2-1))*esc;
       d+=(i?'L':'M')+(50+r*Math.cos(th)).toFixed(2)+' '+(50+r*Math.sin(th)).toFixed(2);
     }
     this.path.setAttribute('d',d+'Z');
