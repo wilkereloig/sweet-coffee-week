@@ -303,7 +303,8 @@ export const NATAL = {
 
 export const VIVEU = {
   titulo: 'Quem viveu conta.',
-  link: 'Ouvir as casas',
+  link: 'Ver os depoimentos em vídeo',
+  escolher: 'Escolher quem fala'
 }
 
 export const PARTICIPAR = {

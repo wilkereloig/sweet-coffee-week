@@ -1279,14 +1279,6 @@
 /* 05 O festival em Natal: B6 */
 
 /* 06 Quem viveu conta: B11 balão do §12 */
-.hm-viveu__falas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px); }
-.hm-viveu__fala { margin: 0; display: grid; gap: 30px; align-content: start; }
-.hm-viveu__fala.is-direita { margin-top: clamp(0px, 6vw, 96px); }
-.hm-balao { position: relative; margin: 0; padding: 28px 32px 32px; border-radius: 32px; background: var(--balao); color: var(--scw-choco); }
-.hm-balao::after { content: ''; position: absolute; left: 40px; bottom: -17px; width: 30px; height: 20px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.hm-balao p { margin: 0; font: 900 clamp(20px, 1.7vw, 27px)/1.25 var(--scw-font-slab); text-wrap: pretty; }
-.hm-viveu__fala figcaption { padding-left: 32px; font: 400 var(--scw-t-corpo, 17px)/1.4 var(--scw-font-texto); }
-.hm-viveu__fala figcaption b { display: block; font-weight: 700; }
 
 /* 07 Quero participar: bloco ciano, três portas */
 .hm-tres { background: var(--scw-ciano); color: var(--scw-choco); }
@@ -1315,12 +1307,6 @@
   .hm-como__combo { gap: 10px 18px; }
   .hm-como__combo li { gap: 8px; font-size: 17px; }
   .hm-como__combo .hm-como__forma { width: 46px; }
-  .hm-viveu__falas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding: 0 var(--scw-trilho) 20px; scroll-padding-inline: var(--scw-trilho); }
-  .hm-viveu__falas::-webkit-scrollbar { display: none; }
-  .hm-viveu__fala { flex: 0 0 86%; scroll-snap-align: start; }
-  .hm-viveu__fala.is-direita { margin-top: 0; }
-  .hm-balao { padding: 22px 22px 24px; }
-  .hm-balao p { font-size: 19px; }
   .scw-raiz .hm-tres__lista { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hm-tres__lista li { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: none; column-gap: 16px; row-gap: 6px; }
   .hm-tres__forma { grid-row: span 3; width: 72px; margin: 0; }
@@ -1462,4 +1448,47 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hm-cardapio__camada, .hm-cardapio__palco, .hm-cardapio__legenda, .hm-cardapio__lista a { transition: none; }
+}
+
+/* ============================================================================
+   Quem viveu conta como conversa (Wilker 12/12): balão grande + as logos das
+   casas como quem fala; o rabo do balão aponta para a logo escolhida.
+   ========================================================================= */
+.hm-conversa { --logo: 92px; --passo: calc(var(--logo) + 16px); margin: 0; max-width: 980px; }
+.hm-conversa__balao {
+  position: relative; margin: 0 0 30px; padding: clamp(26px, 3vw, 44px) clamp(26px, 3.4vw, 52px);
+  border-radius: 36px; background: var(--balao); color: var(--balao-tinta);
+  transition: background-color 360ms ease, color 360ms ease;
+}
+.hm-conversa__balao::after {
+  content: ''; position: absolute; bottom: -20px; width: 34px; height: 22px; background: inherit;
+  left: calc(var(--rabo) * var(--passo) + var(--logo) / 2 - 8px);
+  clip-path: polygon(0 0, 100% 0, 18% 100%); transition: left 420ms cubic-bezier(.22,1,.36,1);
+}
+.hm-conversa__balao p { margin: 0; font: 900 clamp(22px, 2.4vw, 36px)/1.22 var(--scw-font-slab); text-wrap: pretty; animation: hm-conversa-entra 460ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes hm-conversa-entra { from { opacity: 0; translate: 0 10px; } }
+.hm-conversa__quem { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+.hm-conversa__logos { display: flex; gap: 16px; }
+.hm-conversa__logos button {
+  width: var(--logo); height: var(--logo); padding: 4px; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; opacity: .55;
+  transition: opacity 260ms ease, background-color 260ms ease, scale 260ms cubic-bezier(.22,1,.36,1);
+}
+.hm-conversa__logos button img { width: 100%; height: 100%; border-radius: 50%; background: #fff; object-fit: contain; display: block; }
+.hm-conversa__logos button:hover { opacity: .9; }
+.hm-conversa__logos button[aria-selected='true'] { opacity: 1; background: var(--anel); }
+.hm-conversa__logos button:active { scale: .96; }
+.hm-conversa__logos button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 6px; }
+.hm-conversa__nome { font: 400 var(--scw-t-corpo, 17px)/1.4 var(--scw-font-texto); }
+.hm-conversa__nome b { display: block; font-weight: 700; }
+.hm-viveu .hm-saiba { display: inline-block; margin-top: clamp(28px, 3vw, 40px); }
+@media (max-width: 700px) {
+  .hm-conversa { --logo: 54px; --passo: calc(var(--logo) + 10px); }
+  .hm-conversa__logos { gap: 10px; }
+  .hm-conversa__balao { border-radius: 26px; }
+  .hm-conversa__balao p { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-conversa__balao p { animation: none; }
+  .hm-conversa__balao::after, .hm-conversa__balao, .hm-conversa__logos button { transition: none; }
 }
