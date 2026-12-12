@@ -8,12 +8,22 @@ import envelope from '../../docs/manual-marca/icones/source/envelope.svg?raw'
 import usuario from '../../docs/manual-marca/icones/source/usuario.svg?raw'
 import mais from '../../docs/manual-marca/icones/source/mais.svg?raw'
 import cafe from '../../docs/manual-marca/icones/source/cafe.svg?raw'
+import combo from '../../docs/manual-marca/icones/source/combo.svg?raw'
+import cupcake from '../../docs/manual-marca/icones/source/cupcake.svg?raw'
+import sanduiche from '../../docs/manual-marca/icones/source/sanduiche.svg?raw'
+import bebidaGelada from '../../docs/manual-marca/icones/source/bebida-gelada.svg?raw'
+import estrela from '../../docs/manual-marca/icones/source/estrela.svg?raw'
+import foto from '../../docs/manual-marca/icones/source/foto.svg?raw'
+import atendimento from '../../docs/manual-marca/icones/source/atendimento.svg?raw'
+import play from '../../docs/manual-marca/icones/source/play.svg?raw'
+import pausa from '../../docs/manual-marca/icones/source/pausa.svg?raw'
 import '../../docs/manual-marca/icones.js'
 
 /* Ícones do manual (block, grade 24, duas cores): só os que a casca usa vão no
    pacote. O desenho e a 2ª cor vêm de docs/manual-marca/icones.js, a fonte única. */
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   casa, laco, medalha, loja, megafone, envelope, usuario, mais, cafe,
+  combo, cupcake, sanduiche, 'bebida-gelada': bebidaGelada, estrela, foto, atendimento, play, pausa,
 })
 
 export default function IconeSCW({ nome, cor, cor2, tamanho = 24, contorno = false }) {

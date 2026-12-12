@@ -237,14 +237,24 @@ export const F2_NUMEROS = [
 
 /* --- 02 A última edição (reestruturação) ----------------------------------- */
 export const ULTIMA_EDICAO = {
-  titulo: 'Obrigado, Sweet Lovers.',
+  titulo: 'Obrigado,',
+  categorias: {
+    'Melhor Combo': ['Combo', 'combo'], 'Melhor Doce': ['Doce', 'cupcake'], 'Melhor Salgado': ['Salgado', 'sanduiche'],
+    'Melhor Bebida': ['Bebida', 'bebida-gelada'], 'Melhor Criatividade': ['Criatividade', 'estrela'],
+    'Melhor Apresentação': ['Apresentação', 'foto'], 'Encantamento em Loja': ['Encantamento', 'loja'],
+    'Melhor Atendimento': ['Atendimento', 'atendimento'],
+  },
   apoio: 'Vocês foram de casa em casa, provaram os combos da Cartoon e deixaram 6.859 avaliações. São elas que escolhem os vencedores do Sweet Awards.',
-  lovers: { titulo: 'Super Sweet Lovers:', texto: 'Matheus Mariz, Maira Grazielle e Augusto Matiass, que mais visitaram as casas na Caça aos Carimbos.' },
+  lovers: {
+    titulo: 'Super Sweet Lovers',
+    texto: 'Quem mais visitou as casas na Caça aos Carimbos.',
+    pessoas: [['Matheus Mariz', 'matheus-mariz'], ['Maira Grazielle', 'maira-grazielle'], ['Augusto Matiass', 'augusto-matiass']],
+  },
   nota: 'Empate divide a mesma colocação. Imagens dos combos são ilustrativas.',
   secundaria: 'Rever a edição Cartoon',
   casas: {
     titulo: (n) => `Obrigado às ${n} casas participantes.`,
-    texto: 'Cada uma criou um combo autoral e recebeu a cidade durante onze dias. Toque na logo para seguir no Instagram.',
+    texto: 'Toque na logo para seguir no Instagram.',
   },
 }
 
