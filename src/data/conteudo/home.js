@@ -20,14 +20,14 @@ export const ABERTURA = {
      festival é para a cidade; casas e Sweet Lovers entram no lead. */
   titulo: { antes: 'O festival que põe ', destaque: 'Natal à mesa', depois: '.' },
   lead:
-    'Desde 2016, o Sweet & Coffee Week convida as casas da cidade a criar um combo autoral para o tema de cada edição. Os Sweet Lovers vão de casa em casa, provam e avaliam.',
-  acaoPrincipal: 'Explorar as edições',
+    'A cada edição, um tema. Cafeterias, docerias e restaurantes criam um combo autoral inspirado no tema, e a cidade sai de casa para provar, avaliar e escolher os destaques.',
+  acaoPrincipal: 'Conhecer as edições',
   acaoSecundaria: 'Como funciona',
   /* A legenda existe para ninguém ler as fotos como material da próxima
      edição: são registros da Lovers (2026.1). */
   /* Espaços inquebráveis em volta do ponto: a linha nunca começa com ele. */
   legenda: 'Registros da edição Lovers · 2026',
-  ficha: { edicoes: 'Edições', marcas: 'Marcas', ultima: 'Última edição', proxima: 'Próxima edição' },
+  ficha: { edicoes: 'Edições', anos: 'Anos', ultima: 'Última edição', proxima: 'Próxima edição' },
   /* Modo destaque: o caminho para o resto da Home continua à vista. */
   destaqueSecundaria: 'Conhecer o festival',
 }

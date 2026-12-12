@@ -24,15 +24,15 @@ import ScwIcon from '../../../components/scw-icons/ScwIcon'
 const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const temTexto = (v) => typeof v === 'string' && v.trim().length > 0
 
-/* O que a abertura permanente sabe dizer em três linhas. "Próxima edição" só
-   aparece se proximaEdicao.js tiver o mês (campo null não aparece, A4). */
+/* Ficha da reestruturação (site cinza, 12/12): edições, anos e a última
+   edição; sem número de marcas na Home. A próxima edição só entra quando
+   proximaEdicao.js tiver o mês (campo null não aparece, A4). */
 const FICHA = [
-  [T.ficha.edicoes, `${F.editions.value}, desde ${F.firstYear}`],
-  [T.ficha.marcas, `${F.brands.value} já participaram`],
-  /* Sem próxima edição divulgada, a terceira linha é a última realizada (da base). */
+  [T.ficha.edicoes, F.editions.value],
+  [T.ficha.anos, F.years.value],
   PROX.mes
     ? [T.ficha.proxima, PROX.periodo || maiuscula(PROX.mes)]
-    : F.lastEdition.tema ? [T.ficha.ultima, `${F.lastEdition.tema} · ${F.lastEdition.ano}`] : null,
+    : F.lastEdition.tema ? [T.ficha.ultima, `${F.lastEdition.tema}, ${F.lastEdition.periodo.split(' de ').slice(1).join(' de ') || F.lastEdition.ano}`] : null,
 ].filter(Boolean)
 
 export function Abertura({ ir, rolarPara, destaque = destaqueEdicao }) {
