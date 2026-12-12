@@ -4,9 +4,10 @@ import { NATAL as T } from '../../../data/conteudo/home'
 import { useContagem } from '../useHome'
 
 /* ============================================================================
-   05 O festival em Natal (site cinza, 12/12). Manual B6: três números do
-   festival inteiro (nunca misturados com os de uma edição), cada um dentro
-   da forma fluida, com o que mede. Dado de festivalFacts (fonte única).
+   05 O festival em Natal. Os três números do festival inteiro em tipografia
+   grande, um por linha, na faixa chocolate (Wilker 12/12: número dentro da
+   forma fluida reprovado). A unidade leva a cor; o que mede fica ao lado.
+   Dado de festivalFacts (fonte única); nunca misturado com os de uma edição.
    ========================================================================= */
 
 const NUMEROS = T.numeros
@@ -21,13 +22,14 @@ export function NaCidade() {
   return (
     <section className="scw-secao hm-natal" aria-labelledby="hm-natal-titulo">
       <h2 id="hm-natal-titulo" className="hm-h2">{T.titulo}</h2>
-      <ul className="hm-natal__numeros" ref={faixa}>
+      <ul className="hm-natal__linhas" ref={faixa}>
         {NUMEROS.map((n, i) => (
-          <li key={n.chave}>
-            <scw-forma class="hm-natal__forma" cor={CORES[i]}>
-              <strong className="hm-natal__valor">{n.partes.antes}{contagens[i].toLocaleString('pt-BR')}<small>{n.partes.depois}</small></strong>
-            </scw-forma>
-            <p>{n.mede}</p>
+          <li key={n.chave} style={{ '--n': CORES[i] }}>
+            <strong className="hm-natal__valor">
+              {n.partes.antes}{contagens[i].toLocaleString('pt-BR')}
+              {n.partes.depois && <small>{n.partes.depois.trim()}</small>}
+            </strong>
+            <span className="hm-natal__mede">{n.mede}</span>
           </li>
         ))}
       </ul>

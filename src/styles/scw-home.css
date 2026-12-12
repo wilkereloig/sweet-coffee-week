@@ -1275,39 +1275,8 @@
 .hm-como__ganhos p { margin: 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
 
 /* 04 Tema a tema: B17 lâminas */
-.hm-temas { padding: var(--scw-sec-y) 0 var(--scw-sec-y); background: var(--scw-creme); }
-.hm-temas__titulo, .hm-temas__acoes { padding-inline: var(--scw-trilho); }
-.hm-temas__acoes { margin-top: 32px; }
-.hm-gl { --g: var(--scw-laranja); --gt: var(--scw-choco); position: relative; display: grid; align-items: center; min-height: clamp(440px, 42vw, 600px); padding: 56px var(--scw-trilho) 92px; overflow: hidden; background: var(--g); color: var(--gt); transition: background-color 700ms var(--mo-ease, ease), color 700ms var(--mo-ease, ease); touch-action: pan-y; }
-.hm-gl__texto { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; max-width: 50%; animation: hm-gl-entra 620ms var(--mo-mola, ease) both; }
-@keyframes hm-gl-entra { from { opacity: 0; translate: 0 12px; } }
-.hm-gl__etiqueta { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 14px; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 900 16px/1 var(--scw-font-slab); }
-.hm-gl__tema { color: inherit; font: 900 clamp(48px, 7vw, 112px)/.92 var(--scw-font-slab); text-wrap: balance; text-decoration: none; }
-.hm-gl__tema:hover, .hm-gl__tema:focus-visible { text-decoration: underline 5px currentColor; text-underline-offset: 10px; }
-.hm-gl__forma { position: absolute !important; width: min(720px, 58%); aspect-ratio: 1; right: -10%; top: 50%; translate: 0 -50%; }
-.hm-gl__mascote { position: absolute !important; z-index: 2; display: grid !important; place-items: center; width: 96px; aspect-ratio: 1; right: 6%; top: 10%; animation: hm-gl-flutua 4.8s var(--mo-ease, ease) infinite alternate; }
-@keyframes hm-gl-flutua { to { translate: 0 -10px; rotate: 8deg; } }
-.hm-gl__barras { position: absolute; z-index: 2; left: var(--scw-trilho); right: var(--scw-trilho); bottom: 24px; display: flex; gap: 6px; }
-.hm-gl__barras button { position: relative; flex: 1; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
-.hm-gl__barras button::before, .hm-gl__barras button::after { content: ''; position: absolute; inset: 12px 0; border-radius: 999px; }
-.hm-gl__barras button::before { background: color-mix(in srgb, var(--gt) 30%, transparent); }
-.hm-gl__barras button::after { background: var(--gt); transform-origin: left; scale: 0 1; }
-.hm-gl__barras button.feita::after { scale: 1 1; }
-.hm-gl__barras button[aria-selected='true']::after { animation: hm-gl-enche 5s linear forwards; }
-.hm-gl.is-parada .hm-gl__barras button[aria-selected='true']::after { animation-play-state: paused; }
-.hm-gl__barras button:focus-visible { outline: 3px solid var(--gt); outline-offset: 2px; }
-@keyframes hm-gl-enche { from { scale: 0 1; } to { scale: 1 1; } }
 
 /* 05 O festival em Natal: B6 */
-.hm-natal { background: var(--scw-creme); }
-.scw-raiz .hm-natal__numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--scw-gap-grade, 24px); margin: 0; padding: 0; list-style: none; }
-.hm-natal__numeros li { display: grid; justify-items: center; gap: 16px; text-align: center; }
-.hm-natal__forma { display: grid; place-items: center; width: min(100%, 300px); aspect-ratio: 1; color: var(--scw-choco); }
-.hm-natal__valor { font: 900 clamp(32px, 3.6vw, 56px)/1 var(--scw-font-slab); white-space: nowrap; text-box: trim-both cap alphabetic; }
-.hm-natal__valor small { font-size: .44em; }
-.hm-natal__numeros p { margin: 0; font: 700 var(--scw-t-bloco, 20px)/1.3 var(--scw-font-texto); }
-.hm-natal__frase { max-width: 24ch; margin: clamp(40px, 4vw, 64px) auto 0; font: 900 var(--scw-t-h3, 28px)/1.15 var(--scw-font-slab); text-align: center; text-wrap: balance; }
-.hm-natal__nota { margin: 14px 0 0; font: 400 var(--scw-t-nota, 15px)/1.4 var(--scw-font-texto); color: var(--scw-marrom); text-align: center; }
 
 /* 06 Quem viveu conta: B11 balão do §12 */
 .hm-viveu__falas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px); }
@@ -1335,9 +1304,6 @@
 .hm-grato__ideia { max-width: 58ch; margin: clamp(36px, 4vw, 56px) 0 0; padding-top: 24px; border-top: 2px solid var(--scw-filete, rgba(61,19,8,.14)); font: 400 var(--scw-t-corpo, 17px)/1.55 var(--scw-font-texto); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hm-gl, .hm-como__foto { transition: none; }
-  .hm-gl__texto, .hm-gl__mascote { animation: none; }
-  .hm-gl__barras button[aria-selected='true']::after { animation: none; scale: 1 1; }
 }
 
 /* Celular (manual §15): construído para o celular. */
@@ -1349,17 +1315,6 @@
   .hm-como__combo { gap: 10px 18px; }
   .hm-como__combo li { gap: 8px; font-size: 17px; }
   .hm-como__combo .hm-como__forma { width: 46px; }
-  .hm-gl { min-height: 560px; align-items: start; padding-top: 36px; padding-bottom: 72px; }
-  .hm-gl__texto { max-width: none; gap: 16px; }
-  .hm-gl__tema { font-size: min(56px, 12vw); }
-  .hm-gl__forma { width: 118%; right: -30%; top: auto; bottom: -16%; translate: none; }
-  .hm-gl__mascote { width: 72px; top: auto; bottom: 34%; right: 6%; }
-  .hm-gl__barras { gap: 4px; bottom: 16px; }
-  .scw-raiz .hm-natal__numeros { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho); }
-  .hm-natal__numeros::-webkit-scrollbar { display: none; }
-  .hm-natal__numeros li { flex: 0 0 72%; scroll-snap-align: start; }
-  .hm-natal__forma { width: 100%; }
-  .hm-natal__valor { font-size: 38px; }
   .hm-viveu__falas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding: 0 var(--scw-trilho) 20px; scroll-padding-inline: var(--scw-trilho); }
   .hm-viveu__falas::-webkit-scrollbar { display: none; }
   .hm-viveu__fala { flex: 0 0 86%; scroll-snap-align: start; }
@@ -1433,4 +1388,78 @@
 @media (prefers-reduced-motion: reduce) {
   .hm-mos > *, .hm-mos img, .hm-mos__camada { transition: none !important; opacity: 1; translate: none !important; clip-path: none !important; scale: none !important; }
   .hm-mos__camada:not(.is-ativa) { opacity: 0; }
+}
+
+/* ============================================================================
+   Tema a tema como cardápio (Wilker 12/12): os 17 temas à vista; a foto da
+   edição apontada aparece ao lado, na cor do tema. Celular: faixa que desliza.
+   ========================================================================= */
+.hm-temas { background: var(--scw-creme); }
+.hm-temas__acoes { margin-top: clamp(28px, 3vw, 44px); }
+.hm-cardapio { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.scw-raiz .hm-cardapio__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(9, auto); column-gap: 24px; margin: 0; padding: 0; list-style: none; }
+.hm-cardapio__lista li { border-top: 2px solid rgba(61, 19, 8, .12); }
+.hm-cardapio__lista a {
+  display: flex; align-items: baseline; gap: 14px; padding: 12px 14px; margin: 4px -14px 0;
+  border-radius: 14px; color: var(--scw-choco); text-decoration: none;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+.hm-cardapio__ano { flex: none; width: 3.2em; font: 700 14px/1 var(--scw-font-texto); font-variant-numeric: tabular-nums; opacity: .7; }
+.hm-cardapio__tema { font: 900 clamp(19px, 1.6vw, 26px)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.hm-cardapio__lista a.is-atual, .hm-cardapio__lista a:focus-visible { background: var(--c); color: var(--cl); }
+.hm-cardapio__lista a.is-atual .hm-cardapio__ano { opacity: 1; }
+.hm-cardapio__lista a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
+.hm-cardapio__foto-cel { display: none; }
+.hm-cardapio__palco { position: sticky; top: 110px; aspect-ratio: 1 / 1.04; border-radius: 24px; overflow: hidden; background: var(--tc); transition: background-color 400ms ease; }
+.hm-cardapio__camada { position: absolute; inset: 0; opacity: 0; transition: opacity 520ms ease; }
+.hm-cardapio__camada.is-ativa { opacity: 1; }
+.hm-cardapio__camada img { width: 100%; height: 100%; object-fit: cover; }
+.hm-cardapio__legenda {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: baseline; gap: 12px;
+  padding: 16px 20px; background: var(--tc); color: var(--tt); font: 900 20px/1.15 var(--scw-font-slab);
+  transition: background-color 400ms ease, color 400ms ease;
+}
+.hm-cardapio__legenda b { font: 700 14px/1 var(--scw-font-texto); }
+@media (max-width: 900px) {
+  .hm-cardapio { display: block; }
+  .hm-cardapio__palco { display: none; }
+  .scw-raiz .hm-cardapio__lista {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho);
+  }
+  .hm-cardapio__lista::-webkit-scrollbar { display: none; }
+  .hm-cardapio__lista li { flex: 0 0 70%; border: 0; scroll-snap-align: start; }
+  .hm-cardapio__lista a { display: grid; gap: 4px; margin: 0; padding: 0 0 14px; border-radius: 18px; overflow: hidden; background: var(--c); color: var(--cl); }
+  .hm-cardapio__foto-cel { display: block; aspect-ratio: 4 / 4.4; margin-bottom: 10px; }
+  .hm-cardapio__foto-cel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hm-cardapio__ano, .hm-cardapio__tema { padding-inline: 16px; }
+  .hm-cardapio__ano { width: auto; opacity: 1; }
+  .hm-cardapio__tema { font-size: 22px; }
+}
+
+/* ============================================================================
+   O festival em Natal: números em tipografia grande, um por linha, na faixa
+   chocolate. Unidade na cor; nada dentro de forma (Wilker 12/12).
+   ========================================================================= */
+.hm-natal { background: var(--scw-choco); color: var(--scw-creme); }
+.hm-natal .hm-h2 { color: var(--scw-creme); }
+.scw-raiz .hm-natal__linhas { margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.hm-natal__linhas li {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: baseline; gap: 24px;
+  padding: clamp(18px, 2vw, 28px) 0; border-top: 2px solid rgba(254, 240, 221, .18);
+}
+.hm-natal__linhas li:last-child { border-bottom: 2px solid rgba(254, 240, 221, .18); }
+.hm-natal__valor { font: 900 clamp(56px, 7vw, 112px)/.9 var(--scw-font-slab); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--scw-creme); }
+.hm-natal__valor small { margin-left: .14em; font-size: .42em; color: var(--n); }
+.hm-natal__mede { font: 700 clamp(18px, 1.6vw, 24px)/1.3 var(--scw-font-texto); color: var(--scw-creme); }
+.hm-natal__frase { max-width: 26ch; margin: clamp(36px, 4vw, 56px) 0 0; font: 900 clamp(24px, 2.4vw, 34px)/1.15 var(--scw-font-slab); color: var(--scw-amarelo); text-wrap: balance; }
+.hm-natal__nota { margin: 12px 0 0; font: 400 15px/1.4 var(--scw-font-texto); color: rgba(254, 240, 221, .75); }
+@media (max-width: 700px) {
+  .hm-natal__linhas li { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  .hm-natal__valor { font-size: 52px; }
+  .hm-natal__mede { font-size: 17px; }
+  .hm-natal__frase { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-cardapio__camada, .hm-cardapio__palco, .hm-cardapio__legenda, .hm-cardapio__lista a { transition: none; }
 }
