@@ -85,7 +85,7 @@ small, .nota { font-family: var(--scw-font-ui); font-size: var(--scw-t-nota); }
 .pag i { width: 28px; height: 28px; border-radius: 50%; background: var(--p); border: 2px solid var(--scw-filete); flex: none; }
 .pares { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .parcor { border-radius: 24px; padding: 22px 22px 16px; display: grid; gap: 6px; border: 2px solid var(--scw-filete); }
-.parcor span { font: 700 var(--scw-t-bloco) var(--scw-font-slab); line-height: 1.1; }
+.parcor span { font: 700 var(--scw-t-bloco) var(--scw-font-texto); line-height: 1.1; }
 .parcor span small { display: block; font: 500 13px var(--scw-font-ui); opacity: .9; margin-top: 2px; }
 .parcor span.reprova { text-decoration: line-through; opacity: .5; }
 .parcor > small { margin-top: 6px; font: 600 13px var(--scw-font-ui); opacity: .7; }
@@ -333,7 +333,7 @@ scw-forma.chip { display: grid; place-items: center; }
 .gr-demo { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px; grid-auto-rows: 64px; padding: 24px; border-radius: var(--scw-r); background: var(--scw-creme); }
 .gr-cols { position: absolute; inset: 24px; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px; pointer-events: none; }
 .gr-cols i { background: color-mix(in srgb, var(--scw-magenta) 10%, transparent); border-radius: 6px; }
-.gr-bl { position: relative; border-radius: 16px; padding: 14px 16px; font: 900 16px var(--scw-font-slab); display: flex; align-items: flex-end; min-height: 64px; }
+.gr-bl { position: relative; border-radius: 16px; padding: 14px 16px; font: 700 16px var(--scw-font-ui); display: flex; align-items: flex-end; min-height: 64px; }
 .gr-bl.foto { padding: 0; overflow: hidden; grid-row: span 3; }
 .gr-bl.foto img { width: 100%; height: 100%; object-fit: cover; }
 .gr-bl.alto { grid-row: span 3; }

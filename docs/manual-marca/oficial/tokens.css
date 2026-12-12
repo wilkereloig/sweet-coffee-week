@@ -48,9 +48,10 @@
   --mo-suave: cubic-bezier(.4, 0, .6, 1);     /* vai e volta, só a forma */
 
   /* --- tipografia --------------------------------------------------------- */
-  --scw-font-slab:   'Nexa Slab', system-ui, sans-serif;     /* títulos, caixa baixa */
-  --scw-font-ui:     'nexa', 'Nexa Slab', system-ui, sans-serif;      /* interface */
-  --scw-font-texto:  'nexa-text', 'Nexa Slab', system-ui, sans-serif; /* corpo */
+  /* Nexa Slab só em título e botão; todo o resto é Nexa Text */
+  --scw-font-slab:   'Nexa Slab', system-ui, sans-serif;   /* títulos e botões, caixa baixa */
+  --scw-font-ui:     'nexa-text', system-ui, sans-serif;   /* interface: menu, rótulo, filtro */
+  --scw-font-texto:  'nexa-text', system-ui, sans-serif;   /* corpo, nota, legenda */
 
   /* escala razão 1,25 (corpo 17 → H1 88); celular desce até o piso */
   --scw-t-corpo:  clamp(16px, 0.25vw + 15.1px, 17px);
