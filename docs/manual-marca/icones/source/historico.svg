@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="histórico memória trajetória edições passadas história do festival">
-  <path d="M2.101 12A9.899 9.899 0 1 0 5 5Z" data-role="silhouette"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-silhouette-missing="arco aberto: o cheio só preenche forma fechada (Wilker)" data-aliases="histórico memória trajetória edições passadas história do festival">
   <path d="M2.101 12A9.899 9.899 0 1 0 5 5"/>
   <path d="M5 2v3h3"/>
-  <path d="M12 7v5l3 3" data-role="detail"/>
+  <path d="M12 7v5l3 3"/>
 </svg>
