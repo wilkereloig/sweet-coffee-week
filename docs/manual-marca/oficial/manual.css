@@ -125,8 +125,8 @@ scw-forma { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sumario a { transition: none; } }
 
 /* ---------- ícones ---------- */
-.icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 48px 32px; }
-.icones figure { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 12px 20px; font: 600 var(--scw-t-nota) var(--scw-font-ui); }
+.icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 48px 32px; }
+.icones figure { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 20px; font: 600 var(--scw-t-nota) var(--scw-font-ui); }
 .icones figure .ic { width: 96px; height: 96px; color: var(--scw-choco); }
 .icones figure { grid-auto-flow: row; }
 .icones figure > :last-child { grid-column: 1 / -1; }
