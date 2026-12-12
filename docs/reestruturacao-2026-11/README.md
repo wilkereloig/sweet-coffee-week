@@ -64,7 +64,7 @@ grafias (§8), sem preço, endereço e horário no institucional, nenhum resulta
 ## O que só você tem
 
 1. Vendas da Cartoon: 8 casas não lançaram nada e 15 têm dias pendentes (111 de 297 dias lançados).
-2. Como foram calculados os R$ 712 mil até a Lovers. [Provável] combos × preço de cada edição.
+2. ~~Como foram calculados os R$ 712 mil~~ Resolvido em 12/12: piso de +200 mil combos e +R$ 5 milhões, validado pela F2 (`docs/numeros-do-site.md`).
 3. Autorização do Sicredi para publicar números da ação dele (hoje ficam fora do texto).
 4. Resultados: Sweet Awards, Caça aos Carimbos e sorteios.
 5. Seguidores atuais do Instagram (o último total é de junho de 2026).

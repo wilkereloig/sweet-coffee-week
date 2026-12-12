@@ -81,14 +81,12 @@ Com resultado divulgado: **O capítulo final da Cartoon: os destaques da ediçã
 ### 1.4 O festival em Natal *(resumo)*
 - Rótulo: Dez anos em Natal
 - Título: **O que 17 edições deixaram na cidade.**
-- Números: 437 participações de casas · mais de 44 mil combos vendidos · mais de R$ 1,1 milhão
+- Números: 437 participações de casas · mais de 200 mil combos vendidos · mais de R$ 5 milhões
   movimentado nas casas · mais de 1,6 milhão de interações no Instagram
 - Frase de apoio: Duas em cada três marcas voltaram para outra edição.
 - Nota: "Totais das 17 edições. A edição Cartoon ainda está em apuração."
-- ⚠️ **Combos e movimento em revisão (12/12):** os totais registrados (44 mil, R$ 1,1 mi) ficam muito abaixo
-  do real, porque as planilhas guardam só parte das vendas. Uma estimativa por edição (casas × combos por casa × preço)
-  dá cerca de 250 mil combos e R$ 7 mi, mas é modelo, não dado. Proposta: publicar um piso arredondado
-  ("+200 mil combos", "+R$ 5 milhões") **só depois que a F2 validar**. Até lá, a Home não mostra esses dois números (aguarda ok do Wilker).
+- Combos e movimento: piso validado pela F2 em 12/12/2026 sobre a estimativa por edição (cerca de 250 mil
+  combos e R$ 7 mi nas 17 edições). Fonte única: `festivalFacts.js`; método em `docs/numeros-do-site.md`.
 - Ação: "Ver o que o festival movimenta" → `/impacto`
 
 ### 1.5 Vozes
@@ -131,7 +129,7 @@ Com resultado divulgado: **O capítulo final da Cartoon: os destaques da ediçã
 ## 2 · O festival em Natal (`/impacto`) — página nova
 
 **SEO.** Título: "O festival em Natal | Sweet & Coffee Week" · Descrição: "O que o Sweet & Coffee Week movimenta
-em Natal: 131 marcas, 437 participações, mais de 44 mil combos e dez anos de temas. Números com fonte."
+em Natal: 131 marcas, 437 participações, mais de 200 mil combos e dez anos de temas. Números com fonte."
 
 ### 2.1 Abertura
 - Rótulo: O festival em Natal
@@ -144,7 +142,7 @@ em Natal: 131 marcas, 437 participações, mais de 44 mil combos e dez anos de t
 - Título: **Movimento que entra pela porta da casa.**
 - Texto: O combo é o convite. Quem vem por ele conhece a casa, o balcão e o cardápio. As casas contam o que
   acontece depois.
-- Números: mais de 44 mil combos vendidos · mais de R$ 1,1 milhão movimentado nas casas · 437 participações ·
+- Números: mais de 200 mil combos vendidos · mais de R$ 5 milhões movimentados nas casas · 437 participações ·
   duas em cada três marcas voltaram · em média, 7 marcas novas a cada edição
 - Depoimentos (frases integrais da base): Carol Barreto, Jolie Café Pâtisserie · César e Tiago, Mr. Cupcake Confeitaria
 - Ação: "Quero a minha casa no festival" → `/participar`
@@ -395,7 +393,7 @@ em Natal, 131 marcas e um público que sai de casa para provar. Veja quem apoiou
 ### 7.2 O que o festival movimenta
 - Rótulo: Em números
 - Título: **Dez anos de público, nas casas e nas redes.**
-- Nas casas: 17 edições · 131 marcas · mais de 44 mil combos · mais de R$ 1,1 milhão movimentado
+- Nas casas: 17 edições · 131 marcas · mais de 200 mil combos · mais de R$ 5 milhões movimentados
 - Nas redes: mais de 42 milhões de visualizações desde 2024 · mais de 1,6 milhão de interações · mais de 65 mil seguidores
 - Nota: a mesma de 1.4 e 2.6 · link "De onde vêm os números" → `/impacto`
 

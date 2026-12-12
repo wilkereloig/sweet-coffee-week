@@ -41,21 +41,22 @@ test('todo número comercial declara o que mede, fonte, período, apuração e e
     assert.equal(estadoDoFato(f), 'confirmado', k)
     assert.equal(fatoPublicavel(f), true, k)
   }
-  // A apuração de junho de 2026 é anterior à Cartoon: o texto não pode sugerir as 17 edições.
+  // Piso validado pela F2 em dezembro de 2026: cobre as 17 edições e diz isso.
   for (const k of ['combosSold', 'revenue']) {
-    assert.match(F[k].mede, /16 edições até a Lovers/, `${k}: o escopo precisa dizer até onde a soma vai`)
-    assert.equal(F[k].edicoes, 16)
-    assert.match(F[k].periodo, /16ª edição \(Lovers\)/)
+    assert.match(F[k].mede, /17 edições/, `${k}: o escopo precisa dizer até onde a soma vai`)
+    assert.equal(F[k].edicoes, 17)
+    assert.match(F[k].periodo, /17 edições, de 2016 a 2026/)
+    assert.match(F[k].fonte, /validada pela organização/)
   }
 })
 
 test('prefixo e unidade saem do fato: valor novo nunca fica com unidade antiga', () => {
-  assert.equal(F.revenue.curto, '+R$ 712 mil')
-  assert.equal(F.combosSold.curto, '+34 mil')
+  assert.equal(F.revenue.curto, '+R$ 5 mi')
+  assert.equal(F.combosSold.curto, '+200 mil')
   assert.equal(F.igViews.curto, '+18 mi')
   assert.equal(F.igViews.label, '+18 milhões de visualizações')
   assert.equal(F.igPosts.label, '+1.600 posts')
-  assert.deepEqual(partesDoFato(F.revenue), { antes: '+R$ ', valor: 712, depois: ' mil' })
+  assert.deepEqual(partesDoFato(F.revenue), { antes: '+R$ ', valor: 5, depois: ' mi' })
   // Trocou a ordem de grandeza: o texto acompanha sozinho.
   assert.equal(textoDoFato({ value: 1.2, unit: 'milhões', piso: true, moeda: true }), '+R$ 1,2 mi')
   // Nenhuma página digita unidade ao lado do número.
@@ -94,7 +95,7 @@ test('nota de apuração: uma frase por grupo — datas diferentes não escondem
     { titulo: 'Visualizações', fato: F.igViews },
   ])
   assert.deepEqual(hoje, [
-    'Combos vendidos e movimento nas casas: apuração de junho de 2026, até a 16ª edição (Lovers).',
+    'Combos vendidos e movimento nas casas: apuração de dezembro de 2026, as 17 edições, de 2016 a 2026.',
     'Visualizações: apuração de junho de 2026, acumulado até a edição Lovers.',
   ])
   // Sintético: cada indicador com a sua data. Antes a nota sumia quando as datas divergiam.

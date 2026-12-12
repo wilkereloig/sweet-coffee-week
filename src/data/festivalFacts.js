@@ -148,6 +148,13 @@ const JUNHO_2026 = {
   periodo: `até a ${ATE_LOVERS}ª edição (Lovers)`,
   edicoes: ATE_LOVERS,
 }
+/* Apuração de dezembro de 2026: piso de combos e movimento nas 17 edições. */
+const DEZEMBRO_2026 = {
+  apurado: 'dezembro de 2026',
+  verificado: '2026-12',
+  periodo: `as ${EDICOES.length} edições, de 2016 a ${ULTIMA.id ? String(ULTIMA.id).slice(0, 4) : '2026'}`,
+  edicoes: EDICOES.length,
+}
 const IG = { fonte: 'painel do Instagram oficial (@sweetcoffeeweek)' }
 
 // Lojas da edição LOVERS (2026.1), a única com unidades em participants.js: 21 marcas, 33 lojas.
@@ -179,12 +186,15 @@ export const festivalFacts = {
                   mede: 'duração da rota em cada edição, padrão desde 2019' },
 
   // --- comercial: não derivável. Cada um diz o que mede, a fonte, o período e a apuração ---
-  combosSold:   comercial({ value: 34, unit: 'mil', piso: true, sufixo: 'combos', ...JUNHO_2026,
-                  mede: `combos vendidos somando as ${ATE_LOVERS} edições até a Lovers`,
-                  fonte: 'histórico comercial da organização' }),
-  revenue:      comercial({ value: 712, unit: 'mil', piso: true, moeda: true, ...JUNHO_2026,
-                  mede: `movimentação direta no caixa das marcas, somando as ${ATE_LOVERS} edições até a Lovers`,
-                  fonte: 'histórico comercial da organização' }),
+  /* Piso validado pela F2 em 12/12/2026 sobre a estimativa por edição (casas × combos
+     por casa × preço do combo): cerca de 250 mil combos e R$ 7 mi nas 17 edições. As
+     planilhas guardam só parte das vendas; o antigo "+34 mil / +R$ 712 mil" não tinha conta. */
+  combosSold:   comercial({ value: 200, unit: 'mil', piso: true, sufixo: 'combos', ...DEZEMBRO_2026,
+                  mede: `combos vendidos somando as ${EDICOES.length} edições, de 2016 à ${ULTIMA.tema || ULTIMA.nome}`,
+                  fonte: 'estimativa por edição validada pela organização (F2 Experience)' }),
+  revenue:      comercial({ value: 5, unit: 'milhões', piso: true, moeda: true, ...DEZEMBRO_2026,
+                  mede: `movimentação direta no caixa das marcas, somando as ${EDICOES.length} edições`,
+                  fonte: 'estimativa por edição validada pela organização (F2 Experience)' }),
   igViews:      comercial({ value: 18, unit: 'milhões', piso: true, sufixo: 'de visualizações', ...JUNHO_2026, ...IG,
                   periodo: 'acumulado até a edição Lovers',
                   mede: 'visualizações do conteúdo do festival e das marcas' }),

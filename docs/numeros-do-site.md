@@ -48,8 +48,8 @@ edições**. A Cartoon (17ª) **não está** em nenhum deles. Cada fato carrega 
 
 | Indicador | Valor exibido | O que mede | Período | Fonte | Estado | Onde aparece |
 |---|---|---|---|---|---|---|
-| `combosSold` | +34 mil | combos vendidos | soma das 16 edições até a Lovers | histórico comercial da organização | confirmado até junho de 2026 | Home (Trajetória), Participar, Apoiar, `/em-breve` |
-| `revenue` | +R$ 712 mil | movimentação direta no caixa das marcas | soma das 16 edições até a Lovers | histórico comercial da organização | confirmado até junho de 2026 | Home (Trajetória), Participar, Apoiar, `/em-breve` |
+| `combosSold` | +200 mil | combos vendidos | piso das 17 edições, de 2016 à Cartoon | estimativa por edição validada pela F2 (12/12/2026) | confirmado em dezembro de 2026 | Home (Trajetória), Participar, Apoiar, `/em-breve` |
+| `revenue` | +R$ 5 mi | movimentação direta no caixa das marcas | piso das 17 edições, de 2016 à Cartoon | estimativa por edição validada pela F2 (12/12/2026) | confirmado em dezembro de 2026 | Home (Trajetória), Participar, Apoiar, `/em-breve` |
 | `igViews` | +18 mi | visualizações do conteúdo do festival e das marcas | acumulado até a edição Lovers | painel do Instagram oficial | confirmado até junho de 2026 | Home (Trajetória), Apoiar |
 | `igReach` | +200 mil | contas alcançadas | acumulado até a edição Lovers | painel do Instagram oficial | confirmado até junho de 2026 | Apoiar |
 | `igInteractions` | +290 mil | curtidas, comentários, salvamentos e compartilhamentos | acumulado até a edição Lovers | painel do Instagram oficial | confirmado até junho de 2026 | Apoiar |
@@ -94,11 +94,12 @@ de `festivalFacts.editions`.
 
 ## 6. Pendências externas (não são trabalho de código)
 
-1. **Vendas da Cartoon.** Faltam os lançamentos de 8 casas e os dias pendentes de outras 15. Com o total fechado
-   e conferido pela organização, atualizar `combosSold` e `revenue`. Falta de lançamento não é venda zero.
-2. **Método da movimentação.** O repositório não registra como os R$ 712 mil foram calculados (faturamento de
-   combos, movimento total das casas ou estimativa). A organização precisa confirmar o método antes de somar a
-   Cartoon.
+1. **Combos e movimentação (resolvido em 12/12/2026).** As planilhas guardam só parte das vendas, e o antigo
+   "+34 mil / +R$ 712 mil" não tinha conta. Estimativa por edição (casas × combos por casa × preço do combo,
+   série de preços em `docs/acervo-reconstruido/`, NÃO publicar): cerca de 250 mil combos e R$ 7 mi nas 17 edições.
+   A F2 validou e o site publica o piso arredondado: +200 mil combos e +R$ 5 milhões.
+2. **Método.** Dois pontos reais (2021.2, ~596 combos por casa; Cartoon completa, ~1.200 por casa) e crescimento
+   de ~12% por edição entre eles. Nova edição com venda fechada: refazer a conta e só subir o piso com ok da F2.
 3. **Instagram acumulado.** Para atualizar `igViews`, `igReach` e `igInteractions` é preciso a exportação do Meta
    Business Suite ano a ano (limite de um ano por arquivo), de 2016 a 2026, sem sobreposição de períodos. Para
    `igFollowers`, a consulta do total do perfil na data. Para `igPosts`, a contagem total do perfil.

@@ -144,7 +144,7 @@ atualizar: `docs/numeros-do-site.md`.
 
 | Número | O que mede |
 |---|---|
-| **+R$ 712 mil** | movimentação direta |
+| **+R$ 5 milhões** | movimentação direta (piso das 17 edições, validado pela F2 em 12/12/2026) |
 | **+200 mil** | alcance |
 | **+290 mil** | interações |
 | **+18 milhões** | visualizações |
