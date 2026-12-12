@@ -133,7 +133,7 @@
   // ícone avulso: par contorno → cheio; a 2ª cor é amarelo no escuro e magenta no claro
   document.querySelectorAll('[data-ic-fixo]').forEach(el => {
     const esc = el.closest('.escuro, .bk-pd, .bk-rd');
-    el.innerHTML = par(el.dataset.icFixo, 'currentColor', esc ? C('amarelo') : C('magenta'));
+    el.innerHTML = par(el.dataset.icFixo, 'currentColor', el.dataset.c2 ? C(el.dataset.c2) : esc ? C('amarelo') : C('magenta'));
     const pai = el.closest('a, label, .mv-q, .bk-pdc, .bk-ps > div, .es-atr > div') || el.parentElement;
     pai.classList.add('ic-anima');
   });

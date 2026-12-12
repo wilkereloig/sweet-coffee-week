@@ -444,7 +444,7 @@ scw-forma.chip { display: grid; place-items: center; }
 .bk-ab { display: grid; gap: 28px; padding-bottom: 0; }
 .bk-abt { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
 .bk-abt .cx-h1 { max-width: 12ch; }
-.bk-ab > img { width: calc(100% + 2 * clamp(24px, 4vw, 48px)); margin-inline: calc(-1 * clamp(24px, 4vw, 48px)); aspect-ratio: 16/6; object-fit: cover; }
+.bk-ab > img { display: block; max-width: none; width: calc(100% + 2 * clamp(24px, 4vw, 48px)); margin-inline: calc(-1 * clamp(24px, 4vw, 48px)); aspect-ratio: 16/7; object-fit: cover; object-position: center 55%; }
 .bk-ft { display: grid; gap: 28px; }
 .bk-ftg { display: grid; grid-template-columns: 2fr 1fr; gap: var(--scw-gap-grade); align-items: end; }
 .bk-ftg img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--scw-r); object-position: center 60%; }
@@ -562,15 +562,15 @@ scw-forma.chip { display: grid; place-items: center; }
 /* ---------- B10 · passo a passo: um marcador só (ícone no círculo), número no título ---------- */
 .bk-ps { grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--scw-gap-grade); row-gap: 0; }
 .bk-ps > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; position: relative; }
-.bk-psi { width: 64px; height: 64px; border-radius: 50%; background: var(--scw-ciano); color: var(--scw-choco); display: grid; place-items: center; margin-bottom: 20px; position: relative; z-index: 1; }
+.bk-psi { width: 72px; height: 72px; color: var(--scw-choco); display: grid; place-items: center; margin-bottom: 20px; z-index: 1; }
 .bk-psi .par-fixo { width: 32px; height: 32px; }
-.bk-ps > div:not(:last-child)::after { content: ""; position: absolute; top: 31px; left: 80px; right: calc(-1 * var(--scw-gap-grade) + 16px); height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--scw-ciano) 45%, transparent); }
+.bk-ps > div:not(:last-child)::after { content: ""; position: absolute; top: 35px; left: 88px; right: calc(-1 * var(--scw-gap-grade) + 16px); height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--scw-ciano) 45%, transparent); }
 .bk-ps h4 { margin: 0 0 10px; align-self: start; }
 .bk-ps h4 b { color: var(--scw-magenta); margin-right: .3em; }
 .bk-ps p { margin: 0; }
 @media (max-width: 760px) {
   .bk-ps { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; }
-  .bk-ps > div { grid-row: auto; grid-template-rows: none; grid-template-columns: 64px 1fr; column-gap: 16px; }
+  .bk-ps > div { grid-row: auto; grid-template-rows: none; grid-template-columns: 72px 1fr; column-gap: 16px; }
   .bk-ps > div > .bk-psi { grid-row: span 2; margin: 0; } .bk-ps > div::after { display: none; }
 }
 
@@ -598,3 +598,20 @@ body { hyphens: manual; }
 .qb-regras code { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .qb { grid-template-columns: 1fr; } .qb-ex b { width: auto; max-width: 250px; } }
 @media (max-width: 520px) { .mv-r { grid-template-columns: minmax(0,1fr); } }
+/* centro ótico do número: a caixa vai do topo do algarismo à linha de base; vírgula e ponto ficam fora da conta */
+.nu-forma .nu-big > *, .nu-card .nu-big > *, .mv-p .nm { display: block; text-box: trim-both cap alphabetic; }
+
+/* ---------- §07 · uso e movimento da forma ---------- */
+.fm-uso { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--scw-gap-grade); margin-top: 16px; }
+.fm-uso figure { margin: 0; display: grid; grid-template-rows: 240px auto; gap: 16px; font: 400 var(--scw-t-nota)/1.45 var(--scw-font-ui); }
+.fm-uso figcaption b { display: block; font: 900 18px var(--scw-font-slab); margin-bottom: 4px; }
+.fm-p { display: grid; place-items: center; border-radius: var(--scw-r); background: color-mix(in srgb, var(--scw-creme) 8%, transparent); overflow: hidden; }
+.fm-ic { width: 80px; height: 80px; display: grid; place-items: center; color: var(--scw-choco); }
+.fm-ic .par-fixo { width: 40px; height: 40px; }
+.fm-nu { width: 180px; height: 180px; display: grid; place-items: center; color: var(--scw-choco); }
+.fm-nu b { display: block; font: 900 56px/1 var(--scw-font-slab); font-variant-numeric: tabular-nums; text-box: trim-both cap alphabetic; }
+.fm-ft { width: 200px; height: 200px; }
+.fm-mov { list-style: none; padding: 0; margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px var(--scw-gap-grade); }
+.fm-mov li { font: 400 var(--scw-t-nota)/1.45 var(--scw-font-ui); }
+.fm-mov b { display: block; font: 900 18px var(--scw-font-slab); margin-bottom: 4px; }
+@media (max-width: 760px) { .fm-uso, .fm-mov { grid-template-columns: minmax(0,1fr); } }

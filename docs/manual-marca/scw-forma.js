@@ -31,24 +31,43 @@ class ScwForma extends HTMLElement {
     this.style.position='relative';
     this.prepend(this.svg);
     [...this.children].filter(c=>c!==this.svg).forEach(c=>{c.style.position='relative'});
-    this.t=0;
+    this.t=0; this.fase=0; this.k=0; this.e=0;
     const ro=new ResizeObserver(()=>this.medir()); ro.observe(this);
     // recorte="seletor": a foto cobre só o pedaço da forma que aparece dentro desse elemento
     const rec=this.getAttribute('recorte'); this.recorte=rec&&this.closest(rec);
     if(this.recorte) ro.observe(this.recorte);
     this.medir();
-    if(!this.hasAttribute('parada')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const loop=ms=>{this.t=ms/1000;this.desenhar();this.raf=requestAnimationFrame(loop)};
-      this.raf=requestAnimationFrame(loop);
-    }
+    if(this.hasAttribute('parada')||matchMedia('(prefers-reduced-motion: reduce)').matches){ this.e=1; this.desenhar(); return; }
+    // reage: o item que se clica em volta (link, botão, passo) ou o próprio elemento.
+    // No mouse, e no celular quando o item chega ao meio da tela (.is-vivo/.vivo), as ondas aceleram e afundam.
+    const alvo=this.closest('a, button, label, .ic-anima, .mv-q')||this;
+    // forma com foto (herói) não reage ao mouse: ela gira com a rolagem
+    this.ativo=alvo===this&&!this.hasAttribute('reage')?()=>false:()=>alvo.matches(':hover, :focus-visible, .is-vivo, .vivo, .on');
+    let antes=0;
+    const loop=ms=>{
+      const dt=Math.min(0.05,antes?(ms-antes)/1000:0); antes=ms; this.t=ms/1000;
+      // energia sobe e desce suave (nunca salta): ~400 ms para chegar
+      this.k+=((this.ativo()?1:0)-this.k)*Math.min(1,dt*7);
+      // pouso na entrada: 880 ms, freando no fim
+      if(this.e<1) this.e=Math.min(1,this.e+dt/0.88);
+      this.fase+=dt*(0.35+1.1*this.k);
+      this.desenhar(); this.raf=requestAnimationFrame(loop);
+    };
+    // só anima o que está na tela
+    this.io=new IntersectionObserver(([en])=>{
+      cancelAnimationFrame(this.raf); antes=0;
+      if(en.isIntersecting) this.raf=requestAnimationFrame(loop);
+    });
+    this.io.observe(this);
   }
-  disconnectedCallback(){cancelAnimationFrame(this.raf)}
+  disconnectedCallback(){cancelAnimationFrame(this.raf); this.io&&this.io.disconnect()}
   medir(){
     this.enquadrar();
     const px=Math.min(this.clientWidth,this.clientHeight)||100;
     // medido no selo original: 40 ondas, senoide pura, amplitude = 7,1% da largura de cada onda.
     // aqui muda só quantas ondas cabem; a proporção de cada onda é a do selo.
-    this.n=Math.max(6,Math.min(40,Math.round(px/18)));
+    // mínimo 9: com menos ondas a forma pequena vira engrenagem
+    this.n=Math.max(9,Math.min(40,Math.round(px/14)));
     this.amp=0.071*2*Math.PI*50/this.n;
     this.desenhar();
   }
@@ -70,13 +89,15 @@ class ScwForma extends HTMLElement {
   // giro (radianos): gira a onda sem girar a foto de dentro (herói que gira com a rolagem)
   desenhar(){
     // RESPIRA = pico de respira() abaixo; R desconta onda e respiro para a forma nunca passar da própria caixa (corte reto)
-    const RESPIRA=1.02, n=this.n, a=this.amp, R=49.5/RESPIRA-a, pts=n*18, t=this.t;
+    // FUNDO = quanto a onda afunda no mouse; R reserva esse espaço para a forma nunca passar da caixa
+    const RESPIRA=1.02, FUNDO=0.35, n=this.n, k=this.k||0, a=this.amp*(1+FUNDO*k), R=49.5/RESPIRA-this.amp*(1+FUNDO), pts=n*18, t=this.t, f=this.fase||0;
+    const e=this.e??1, pouso=1-Math.pow(1-e,3), esc=0.86+0.14*pouso;
     let d='';
     for(let i=0;i<=pts;i++){
       const th=i/pts*Math.PI*2;
-      const ph=th-(this.giro||0), base=(1+Math.cos(n*ph+t*0.35))/2, lobo=base;
+      const ph=th-(this.giro||0), lobo=(1+Math.cos(n*ph+f))/2;
       const respira=1+0.012*Math.sin(2*ph+t*0.8)+0.008*Math.sin(3*ph-t*0.6);
-      const r=(R+a*(lobo*2-1))*respira;
+      const r=(R+a*(lobo*2-1))*respira*esc;
       d+=(i?'L':'M')+(50+r*Math.cos(th)).toFixed(2)+' '+(50+r*Math.sin(th)).toFixed(2);
     }
     this.path.setAttribute('d',d+'Z');

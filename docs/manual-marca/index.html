@@ -247,6 +247,23 @@
 <p class="texto">A forma respira devagar e, para quem pede menos movimento, fica parada. Ela sempre cabe inteira no espaço dela: nenhuma onda é cortada por borda ou caixa, a não ser quando a forma sai pela borda da página.</p>
 <div class="controle"><label for="tam-forma">Tamanho</label><input type="range" id="tam-forma" min="40" max="560" step="4" value="320"><output id="tam-px"></output></div>
 <div class="palco"><figure><scw-forma cor="var(--scw-amarelo)"></scw-forma><span data-ondas></span></figure></div>
+<h3>Onde ela entra <span class="rg">Regra</span></h3>
+<p class="texto">Passe o mouse em cada uma.</p>
+<div class="fm-uso">
+  <figure class="ic-anima"><div class="fm-p"><scw-forma class="fm-ic" cor="var(--scw-ciano)"><span class="par-fixo" data-ic-fixo="lapis" data-c2="magenta"></span></scw-forma></div><figcaption><b>marcador de ícone</b>No passo a passo e no ícone de destaque, de 56 a 80 px. O ícone ocupa metade da forma, na cor do texto, com o detalhe numa cor que não é a da forma.</figcaption></figure>
+  <figure class="ic-anima"><div class="fm-p"><scw-forma class="fm-nu" cor="var(--scw-amarelo)" reage><b>9,2</b></scw-forma></div><figcaption><b>número de destaque</b>O número que é o assunto da seção, um por página. Centrado pelos algarismos: a vírgula e o ponto ficam fora da conta.</figcaption></figure>
+  <figure><div class="fm-p"><scw-forma class="fm-ft" foto="/images/combos/caroli-douces/main-960.webp"></scw-forma></div><figcaption><b>herói com foto</b>Gigante, saindo pela borda, um por página e não em todas (§11). Gira com a rolagem e não reage ao mouse.</figcaption></figure>
+</div>
+<p class="texto">A cor é a da página ou uma das cores de apoio, sempre lisa. Dentro dela só entra uma coisa: um ícone, um número curto ou uma foto. Nunca um parágrafo.</p>
+<h3>Movimento <span class="rg">Regra</span></h3>
+<ul class="fm-mov">
+  <li><b>Em repouso</b>As ondas correm devagar em volta e o contorno respira. Nunca para de todo e nunca chama atenção.</li>
+  <li><b>Ao aparecer</b>Pousa uma vez: cresce de 86% a 100% em 880 ms, freando no fim.</li>
+  <li><b>No mouse</b>As ondas aceleram e afundam um terço, em cerca de 400 ms, e voltam do mesmo jeito ao sair. No celular, isso acontece quando o item chega ao meio da tela. O ícone de dentro passa a cheio.</li>
+  <li><b>Fora da tela</b>Para, e volta de onde estava. Para quem pede menos movimento, fica parada e inteira.</li>
+</ul>
+<h3>Não fazer <span class="rg">Regra</span></h3>
+<ul class="a-nao"><li>esticar: é sempre redonda</li><li>contorno ou sombra</li><li>parágrafo ou botão dentro</li><li>duas grandes lado a lado</li><li>onda cortada por caixa</li><li>fundo de seção inteira</li><li>girar a foto de dentro</li></ul>
 </div>
 </section>
 
@@ -490,16 +507,16 @@
 <div class="bk"><div class="bk-cab"><b>B1 · Cabeçalho e menu</b><span class="rg">Regra</span></div>
 <div class="bk-tela"><div class="bk-menu">
   <span class="lettering bk-lg" style="color:var(--scw-choco)"></span>
-  <nav><a class="ic-anima" href="#"><span class="par-fixo" data-ic-fixo="festa"></span>Festival</a><a class="ic-anima on" href="#" style="--p:var(--scw-pag-edicoes)"><span class="par-fixo" data-ic-fixo="laco"></span>Edições</a><a class="ic-anima" href="#"><span class="par-fixo" data-ic-fixo="estrela"></span>Curiosidades</a><a class="ic-anima" href="#"><span class="par-fixo" data-ic-fixo="medalha"></span>Sweet Awards</a><a class="ic-anima" href="#"><span class="par-fixo" data-ic-fixo="loja"></span>Quero participar</a><a class="ic-anima" href="#"><span class="par-fixo" data-ic-fixo="envelope"></span>Contato</a></nav>
+  <nav><a class="ic-anima" href="#" style="--p:var(--scw-pag-festival)"><span class="par-fixo" data-ic-fixo="festa" data-c2="magenta"></span>Festival</a><a class="ic-anima on" href="#" style="--p:var(--scw-pag-edicoes)"><span class="par-fixo" data-ic-fixo="laco" data-c2="laranja"></span>Edições</a><a class="ic-anima" href="#" style="--p:var(--scw-pag-curiosidades)"><span class="par-fixo" data-ic-fixo="estrela" data-c2="amarelo"></span>Curiosidades</a><a class="ic-anima" href="#" style="--p:var(--scw-pag-awards)"><span class="par-fixo" data-ic-fixo="medalha" data-c2="roxo"></span>Sweet Awards</a><a class="ic-anima" href="#" style="--p:var(--scw-pag-participar)"><span class="par-fixo" data-ic-fixo="loja" data-c2="ciano"></span>Quero participar</a><a class="ic-anima" href="#" style="--p:var(--scw-pag-contato)"><span class="par-fixo" data-ic-fixo="envelope" data-c2="magenta"></span>Contato</a></nav>
 </div></div>
-<p class="texto">A logo fica à esquerda, sem sombra e sem caixa: sobre o creme, o lettering em chocolate. Os itens do menu são traço: o ícone em contorno e, no mouse, cheio e com o gesto. A página aberta ganha o traço na cor dela embaixo do nome. No celular, o menu vira um botão que abre a lista em tela cheia sobre o chocolate.</p></div>
+<p class="texto">A logo fica à esquerda, sem sombra e sem caixa: sobre o creme, o lettering em chocolate. Os itens do menu são traço: o ícone em contorno e, no mouse, cheio e com o gesto. Cada item leva a cor da sua página: o traço embaixo do nome (no mouse e na página aberta) e o detalhe do ícone cheio. O Festival, que é chocolate, usa o magenta no detalhe, porque o corpo do ícone já é chocolate. No celular, o menu vira um botão que abre a lista em tela cheia sobre o chocolate.</p></div>
 
 <div class="bk"><div class="bk-cab"><b>B2 · Herói com a forma</b><span class="rg">Regra</span></div>
 <div class="bk-tela bk-heroi"><div class="bk-ht"><h4 class="cx-h1">festa da cidade</h4><p class="cx-lead">A cada tema, as casas de Natal criam um combo e a cidade sai para provar.</p><div class="bk-bts"><a class="bt bt-ic" href="#" data-ic-bt="laco">Explorar as edições</a><a class="bt bt-ic claro" href="#" data-ic-bt="duvidas">Como funciona</a></div></div><scw-forma class="bk-hf" foto="/images/combos/caroli-douces/main-960.webp"></scw-forma></div>
 <p class="texto">O título, a abertura e no máximo dois botões ficam à esquerda. A forma gigante entra à direita, cortada pela borda, com uma foto real dentro, e gira devagar com a rolagem. Um herói por página, e não em todas. Sem sobretítulo.</p></div>
 
 <div class="bk"><div class="bk-cab"><b>B3 · Abertura de página</b><span class="pp">Ponto de partida</span></div>
-<div class="bk-tela bk-ab"><div class="bk-abt"><h4 class="cx-h1">dez anos, uma história por edição</h4><a class="bt bt-linha" href="#"><span class="tx">Ir para a Cartoon <span class="seta">→</span></span><svg class="onda" aria-hidden="true"><path/></svg></a></div><img src="/images/edicoes/2019.1/01-960.webp" alt="" loading="lazy"></div>
+<div class="bk-tela bk-ab"><div class="bk-abt"><h4 class="cx-h1">dez anos, uma história por edição</h4><a class="bt bt-linha" href="#"><span class="tx">Ir para a Cartoon <span class="seta">→</span></span><svg class="onda" aria-hidden="true"><path/></svg></a></div><img src="/images/edicoes/2019.1/01.webp" alt="Torta e croissant da edição Pâtisserie Francesa" loading="lazy"></div>
 <p class="texto">Serve para a página que não tem herói com forma. O título fica sozinho, com a ação ao lado ou embaixo (botão, busca ou link curto), e logo abaixo vem uma foto em tela cheia sem nada por cima. Na página de busca (Curiosidades, Contato), o campo de busca entra no lugar da foto.</p></div>
 
 <div class="bk"><div class="bk-cab"><b>B4 · Foto e texto</b><span class="pp">Ponto de partida</span></div>
@@ -536,12 +553,12 @@
 
 <div class="bk"><div class="bk-cab"><b>B10 · Passo a passo</b><span class="pp">Ponto de partida</span></div>
 <div class="bk-tela bk-ps">
-  <div><span class="bk-psi"><span class="par-fixo" data-ic-fixo="lapis"></span></span><h4 class="cx-h3"><b>1</b>registre o interesse</h4><p class="cx-corpo">Conte sobre a sua casa no formulário.</p></div>
-  <div><span class="bk-psi"><span class="par-fixo" data-ic-fixo="tema"></span></span><h4 class="cx-h3"><b>2</b>receba o tema</h4><p class="cx-corpo">A organização apresenta o tema da edição.</p></div>
-  <div><span class="bk-psi"><span class="par-fixo" data-ic-fixo="combo"></span></span><h4 class="cx-h3"><b>3</b>crie o combo</h4><p class="cx-corpo">Doce, salgado e bebida, feitos pela sua casa.</p></div>
-  <div><span class="bk-psi"><span class="par-fixo" data-ic-fixo="pessoas"></span></span><h4 class="cx-h3"><b>4</b>receba a cidade</h4><p class="cx-corpo">Por onze dias, o público vem provar e avaliar.</p></div>
+  <div><scw-forma class="bk-psi" cor="var(--scw-ciano)"><span class="par-fixo" data-ic-fixo="lapis"></span></scw-forma><h4 class="cx-h3"><b>1</b>registre o interesse</h4><p class="cx-corpo">Conte sobre a sua casa no formulário.</p></div>
+  <div><scw-forma class="bk-psi" cor="var(--scw-ciano)"><span class="par-fixo" data-ic-fixo="tema"></span></scw-forma><h4 class="cx-h3"><b>2</b>receba o tema</h4><p class="cx-corpo">A organização apresenta o tema da edição.</p></div>
+  <div><scw-forma class="bk-psi" cor="var(--scw-ciano)"><span class="par-fixo" data-ic-fixo="combo"></span></scw-forma><h4 class="cx-h3"><b>3</b>crie o combo</h4><p class="cx-corpo">Doce, salgado e bebida, feitos pela sua casa.</p></div>
+  <div><scw-forma class="bk-psi" cor="var(--scw-ciano)"><span class="par-fixo" data-ic-fixo="pessoas"></span></scw-forma><h4 class="cx-h3"><b>4</b>receba a cidade</h4><p class="cx-corpo">Por onze dias, o público vem provar e avaliar.</p></div>
 </div>
-<p class="texto">Os passos ficam numa linha, ligados por um traço de ponta redonda. Cada passo tem um marcador só: o ícone do assunto, cheio, num círculo de cor. O número entra no próprio título, em magenta, e não ganha círculo à parte. Títulos e frases ficam na mesma altura de um passo para o outro. Não levam caixa. No celular, os passos ficam um embaixo do outro.</p></div>
+<p class="texto">Os passos ficam numa linha, ligados por um traço de ponta redonda. Cada passo tem um marcador só: o ícone do assunto dentro da forma fluida, na cor da página. No mouse, ou no celular quando o passo chega ao meio da tela, a forma acelera as ondas e o ícone passa a cheio. O número entra no próprio título, em magenta, e não ganha círculo à parte. Títulos e frases ficam na mesma altura de um passo para o outro. Não levam caixa. No celular, os passos ficam um embaixo do outro.</p></div>
 
 <div class="bk"><div class="bk-cab"><b>B11 · Depoimento</b><span class="rg">Regra</span></div>
 <p class="texto">O balão de fala do §12, com o nome e a casa embaixo. No vídeo, a citação fica abaixo do vídeo, nunca por cima dele.</p></div>
