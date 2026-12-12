@@ -444,7 +444,8 @@ scw-forma.chip { display: grid; place-items: center; }
 .bk-ab { display: grid; gap: 28px; padding-bottom: 0; }
 .bk-abt { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
 .bk-abt .cx-h1 { max-width: 12ch; }
-.bk-ab > img { display: block; max-width: none; width: calc(100% + 2 * clamp(24px, 4vw, 48px)); margin-inline: calc(-1 * clamp(24px, 4vw, 48px)); aspect-ratio: 16/7; object-fit: cover; object-position: center 55%; }
+.bk-abf { position: relative; }
+.bk-abf > img { display: block; max-width: none; width: calc(100% + 2 * clamp(24px, 4vw, 48px)); margin-inline: calc(-1 * clamp(24px, 4vw, 48px)); aspect-ratio: 16/7; object-fit: cover; object-position: center 55%; }
 .bk-ft { display: grid; gap: 28px; }
 .bk-ftg { display: grid; grid-template-columns: 2fr 1fr; gap: var(--scw-gap-grade); align-items: end; }
 .bk-ftg img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--scw-r); object-position: center 60%; }
@@ -657,3 +658,9 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 /* no mouse todos vão ao chocolate; o de O festival, que já é chocolate, vai ao amarelo */
 .bt[class*="d-"]:not(.bt-linha):is(:hover, :focus-visible) { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
 .bt.d-festival:is(:hover, :focus-visible) { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+
+/* ---------- abertura de página: o botão surge na foto (Wilker, 12/12) ---------- */
+.bk-abf .bk-abb { position: absolute; left: 0; bottom: clamp(24px, 4vw, 48px); opacity: 0; translate: 0 14px; pointer-events: none;
+  transition: opacity 460ms var(--mo-ease), translate 620ms var(--mo-mola), background-color 320ms var(--mo-ease), color 320ms var(--mo-ease), padding 460ms var(--mo-mola); }
+.bk-ab.mostra .bk-abb, .bk-abb:focus-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .bk-abf .bk-abb { translate: 0 0; transition: opacity 300ms linear; } }

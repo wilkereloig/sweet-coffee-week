@@ -221,3 +221,20 @@
     if (t !== o) n.nodeValue = t;
   }
 })();
+
+// abertura de página: o botão surge na foto. Computador: mouse entra no bloco; sai, fica 2 s e some.
+// Celular (sem mouse): surge quando o bloco chega ao meio da tela; sai do meio, fica 2 s e some.
+(() => {
+  const FICA = 2000;
+  document.querySelectorAll('.bk-ab').forEach(b => {
+    let t;
+    const mostra = () => { clearTimeout(t); b.classList.add('mostra'); };
+    const some = () => { clearTimeout(t); t = setTimeout(() => b.classList.remove('mostra'), FICA); };
+    if (matchMedia('(hover: hover)').matches) {
+      b.addEventListener('pointerenter', mostra);
+      b.addEventListener('pointerleave', some);
+    } else {
+      new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mostra() : some()), { rootMargin: '-35% 0px -35% 0px' }).observe(b);
+    }
+  });
+})();
