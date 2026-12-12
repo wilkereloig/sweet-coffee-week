@@ -1247,3 +1247,129 @@
 .hm-grato__creditos dd { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 0; }
 .scw-raiz .hm-grato__logo { height: 44px; width: auto; }
 .scw-raiz .hm-grato__logo--grande { height: 60px; }
+
+/* ============================================================================
+   Home do site cinza com o manual (12/12/2026): seções 03 a 08.
+   Título sozinho abrindo a seção (sem sobretítulo), sem sombra, sem caixa.
+   ========================================================================= */
+.hm .hm-h2 { max-width: 20ch; margin: 0 0 var(--scw-gap-cabeca); font: 900 var(--scw-t-h2, clamp(30px, 3.4vw, 52px))/1.02 var(--scw-font-slab); color: inherit; text-wrap: balance; }
+.hm-saiba { display: inline-flex; margin-top: 28px; padding: 6px 2px 10px; font: 900 16px var(--scw-font-slab); color: inherit; text-decoration: underline 3px var(--scw-magenta); text-underline-offset: 8px; text-decoration-skip-ink: none; transition: text-underline-offset 260ms var(--mo-ease, ease); }
+.hm-saiba:hover, .hm-saiba:focus-visible { text-underline-offset: 11px; }
+
+/* 03 Como funciona: B4 + B10 */
+.hm-como__grade { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.hm-como__fotos { position: relative; aspect-ratio: 4 / 3.4; border-radius: var(--scw-r, 24px); overflow: hidden; background: var(--scw-creme); }
+.hm-como__foto { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--mo-suave, ease); }
+.hm-como__foto.is-ativa { opacity: 1; }
+.hm-como__foto img { width: 100%; height: 100%; object-fit: cover; }
+.hm-como__fotos .scw-pausa-fotos { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+.hm-como__forma { display: grid; place-items: center; flex: none; width: 64px; aspect-ratio: 1; }
+.scw-raiz .hm-como__combo { display: flex; flex-wrap: wrap; gap: 14px 20px; margin: 0; padding: 0; list-style: none; }
+.hm-como__combo li { display: flex; align-items: center; gap: 10px; font: 900 clamp(17px, 1.3vw, 22px)/1 var(--scw-font-slab); white-space: nowrap; }
+.hm-como__combo .hm-como__forma { width: 54px; }
+.hm-como__combo-texto { margin: 14px 0 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); color: var(--scw-marrom); }
+.scw-raiz .hm-como__ganhos { display: grid; gap: 22px; margin: clamp(30px, 3vw, 44px) 0 clamp(28px, 3vw, 40px); padding: 26px 0 0; list-style: none; border-top: 2px solid var(--scw-filete, rgba(61,19,8,.14)); }
+.hm-como__ganhos li { display: flex; gap: 18px; align-items: flex-start; }
+.hm-como__ganhos h3 { margin: 4px 0 4px; font: 900 clamp(18px, 1.4vw, 22px)/1.2 var(--scw-font-slab); }
+.hm-como__ganhos em { font-style: normal; color: var(--scw-magenta); }
+.hm-como__ganhos p { margin: 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
+
+/* 04 Tema a tema: B17 lâminas */
+.hm-temas { padding: var(--scw-sec-y) 0 var(--scw-sec-y); background: var(--scw-creme); }
+.hm-temas__titulo, .hm-temas__acoes { padding-inline: var(--scw-trilho); }
+.hm-temas__acoes { margin-top: 32px; }
+.hm-gl { --g: var(--scw-laranja); --gt: var(--scw-choco); position: relative; display: grid; align-items: center; min-height: clamp(440px, 42vw, 600px); padding: 56px var(--scw-trilho) 92px; overflow: hidden; background: var(--g); color: var(--gt); transition: background-color 700ms var(--mo-ease, ease), color 700ms var(--mo-ease, ease); touch-action: pan-y; }
+.hm-gl__texto { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; max-width: 50%; animation: hm-gl-entra 620ms var(--mo-mola, ease) both; }
+@keyframes hm-gl-entra { from { opacity: 0; translate: 0 12px; } }
+.hm-gl__etiqueta { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 14px; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 900 16px/1 var(--scw-font-slab); }
+.hm-gl__tema { color: inherit; font: 900 clamp(48px, 7vw, 112px)/.92 var(--scw-font-slab); text-wrap: balance; text-decoration: none; }
+.hm-gl__tema:hover, .hm-gl__tema:focus-visible { text-decoration: underline 5px currentColor; text-underline-offset: 10px; }
+.hm-gl__forma { position: absolute !important; width: min(720px, 58%); aspect-ratio: 1; right: -10%; top: 50%; translate: 0 -50%; }
+.hm-gl__mascote { position: absolute !important; z-index: 2; display: grid !important; place-items: center; width: 96px; aspect-ratio: 1; right: 6%; top: 10%; animation: hm-gl-flutua 4.8s var(--mo-ease, ease) infinite alternate; }
+@keyframes hm-gl-flutua { to { translate: 0 -10px; rotate: 8deg; } }
+.hm-gl__barras { position: absolute; z-index: 2; left: var(--scw-trilho); right: var(--scw-trilho); bottom: 24px; display: flex; gap: 6px; }
+.hm-gl__barras button { position: relative; flex: 1; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hm-gl__barras button::before, .hm-gl__barras button::after { content: ''; position: absolute; inset: 12px 0; border-radius: 999px; }
+.hm-gl__barras button::before { background: color-mix(in srgb, var(--gt) 30%, transparent); }
+.hm-gl__barras button::after { background: var(--gt); transform-origin: left; scale: 0 1; }
+.hm-gl__barras button.feita::after { scale: 1 1; }
+.hm-gl__barras button[aria-selected='true']::after { animation: hm-gl-enche 5s linear forwards; }
+.hm-gl.is-parada .hm-gl__barras button[aria-selected='true']::after { animation-play-state: paused; }
+.hm-gl__barras button:focus-visible { outline: 3px solid var(--gt); outline-offset: 2px; }
+@keyframes hm-gl-enche { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* 05 O festival em Natal: B6 */
+.hm-natal { background: var(--scw-creme); }
+.scw-raiz .hm-natal__numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--scw-gap-grade, 24px); margin: 0; padding: 0; list-style: none; }
+.hm-natal__numeros li { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.hm-natal__forma { display: grid; place-items: center; width: min(100%, 300px); aspect-ratio: 1; color: var(--scw-choco); }
+.hm-natal__valor { font: 900 clamp(32px, 3.6vw, 56px)/1 var(--scw-font-slab); white-space: nowrap; text-box: trim-both cap alphabetic; }
+.hm-natal__valor small { font-size: .44em; }
+.hm-natal__numeros p { margin: 0; font: 700 var(--scw-t-bloco, 20px)/1.3 var(--scw-font-texto); }
+.hm-natal__frase { max-width: 24ch; margin: clamp(40px, 4vw, 64px) auto 0; font: 900 var(--scw-t-h3, 28px)/1.15 var(--scw-font-slab); text-align: center; text-wrap: balance; }
+.hm-natal__nota { margin: 14px 0 0; font: 400 var(--scw-t-nota, 15px)/1.4 var(--scw-font-texto); color: var(--scw-marrom); text-align: center; }
+
+/* 06 Quem viveu conta: B11 balão do §12 */
+.hm-viveu__falas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px); }
+.hm-viveu__fala { margin: 0; display: grid; gap: 30px; align-content: start; }
+.hm-viveu__fala.is-direita { margin-top: clamp(0px, 6vw, 96px); }
+.hm-balao { position: relative; margin: 0; padding: 28px 32px 32px; border-radius: 32px; background: var(--balao); color: var(--scw-choco); }
+.hm-balao::after { content: ''; position: absolute; left: 40px; bottom: -17px; width: 30px; height: 20px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hm-balao p { margin: 0; font: 900 clamp(20px, 1.7vw, 27px)/1.25 var(--scw-font-slab); text-wrap: pretty; }
+.hm-viveu__fala figcaption { padding-left: 32px; font: 400 var(--scw-t-corpo, 17px)/1.4 var(--scw-font-texto); }
+.hm-viveu__fala figcaption b { display: block; font-weight: 700; }
+
+/* 07 Quero participar: bloco ciano, três portas */
+.hm-tres { background: var(--scw-ciano); color: var(--scw-choco); }
+.scw-raiz .hm-tres__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
+.hm-tres__lista li { display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: 14px; }
+.hm-tres__forma { display: grid; place-items: center; width: 104px; aspect-ratio: 1; margin-bottom: 6px; }
+.hm-tres__lista h3 { margin: 0; font: 900 var(--scw-t-h3, 28px)/1.1 var(--scw-font-slab); }
+.hm-tres__lista p { margin: 0 0 8px; max-width: 30ch; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
+
+/* 08 Quem faz: B14 */
+.hm-grato .hm-h2.hm-grato__titulo { margin-bottom: 10px; }
+.hm-grato__edicao { margin: 0; font: 400 var(--scw-t-corpo, 17px)/1.4 var(--scw-font-texto); color: var(--scw-marrom); }
+.hm-grato__creditos dd { min-height: 56px; }
+.scw-raiz .hm-grato__logo { height: 44px; }
+.hm-grato__ideia { max-width: 58ch; margin: clamp(36px, 4vw, 56px) 0 0; padding-top: 24px; border-top: 2px solid var(--scw-filete, rgba(61,19,8,.14)); font: 400 var(--scw-t-corpo, 17px)/1.55 var(--scw-font-texto); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-gl, .hm-como__foto { transition: none; }
+  .hm-gl__texto, .hm-gl__mascote { animation: none; }
+  .hm-gl__barras button[aria-selected='true']::after { animation: none; scale: 1 1; }
+}
+
+/* Celular (manual §15): construído para o celular. */
+@media (max-width: 760px) {
+  .hm .hm-h2 { font-size: clamp(30px, 8.4vw, 34px); }
+  .hm-como__grade { grid-template-columns: minmax(0, 1fr); }
+  .hm-como__fotos { aspect-ratio: 4 / 3; }
+  .hm-como__forma { width: 52px; }
+  .hm-como__combo { gap: 10px 18px; }
+  .hm-como__combo li { gap: 8px; font-size: 17px; }
+  .hm-como__combo .hm-como__forma { width: 46px; }
+  .hm-gl { min-height: 560px; align-items: start; padding-top: 36px; padding-bottom: 72px; }
+  .hm-gl__texto { max-width: none; gap: 16px; }
+  .hm-gl__tema { font-size: min(56px, 12vw); }
+  .hm-gl__forma { width: 118%; right: -30%; top: auto; bottom: -16%; translate: none; }
+  .hm-gl__mascote { width: 72px; top: auto; bottom: 34%; right: 6%; }
+  .hm-gl__barras { gap: 4px; bottom: 16px; }
+  .scw-raiz .hm-natal__numeros { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho); }
+  .hm-natal__numeros::-webkit-scrollbar { display: none; }
+  .hm-natal__numeros li { flex: 0 0 72%; scroll-snap-align: start; }
+  .hm-natal__forma { width: 100%; }
+  .hm-natal__valor { font-size: 38px; }
+  .hm-viveu__falas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding: 0 var(--scw-trilho) 20px; scroll-padding-inline: var(--scw-trilho); }
+  .hm-viveu__falas::-webkit-scrollbar { display: none; }
+  .hm-viveu__fala { flex: 0 0 86%; scroll-snap-align: start; }
+  .hm-viveu__fala.is-direita { margin-top: 0; }
+  .hm-balao { padding: 22px 22px 24px; }
+  .hm-balao p { font-size: 19px; }
+  .scw-raiz .hm-tres__lista { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hm-tres__lista li { grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: none; column-gap: 16px; row-gap: 6px; }
+  .hm-tres__forma { grid-row: span 3; width: 72px; margin: 0; }
+  .hm-tres__lista .scw-bt { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+  .hm-tres__lista h3 { font-size: 22px; }
+  .hm-grato__creditos { gap: 28px; }
+}

@@ -51,8 +51,9 @@ export function resolverRota (path, f = {}) {
   if (path === '/' || path === '') return f.entradaEdicao && f.edicaoPublica ? 'cartoon' : 'home'
   if (path.startsWith('/edicoes'))      return 'edicoes'
   if (path.startsWith('/sweet-awards') || path.startsWith('/historico-sweet-awards')) return 'historico-awards'
-  // Curiosidades foi descontinuada; o endereço antigo continua seguro via Edições.
-  if (path.startsWith('/curiosidades')) return 'edicoes'
+  // Menu novo (12/12): Curiosidades e Guia da Doçura, em construção por ora.
+  if (path.startsWith('/curiosidades')) return 'curiosidades'
+  if (path.startsWith('/guia-da-docura')) return 'guia'
   if (path.startsWith('/participar'))   return 'participar'
   if (path.startsWith('/apoiar'))       return 'apoiar'
   if (path.startsWith('/contato'))      return 'contato'

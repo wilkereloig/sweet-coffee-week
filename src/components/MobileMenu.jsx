@@ -1,5 +1,5 @@
 import React from 'react'
-import { NAV_LINKS, MARCA_SCW, pageColorDark, detalheEscuro, ChaveIcon } from './nav'
+import { NAV_LINKS, LETTERING_SCW, pageColor, ChaveIcon } from './nav'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/channels'
 import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { precarregar } from '../pages/carregadores'
@@ -104,11 +104,12 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
         aria-label="Menu de navegação"
         aria-hidden={fechando ? 'true' : undefined}
         ref={folhaRef}
+        style={{ '--folha-cor': pageColor(route).cor, '--folha-tinta': pageColor(route).tinta }}
       >
         <span className="scw-folha__puxador" aria-hidden="true" ref={puxadorRef} />
 
         <div className="scw-folha__topo">
-          <img src={MARCA_SCW} alt="Sweet & Coffee Week" />
+          <img src={pageColor(route).tinta === '#FEF0DD' ? '/images/scw-lettering-creme.svg' : LETTERING_SCW} alt="Sweet & Coffee Week" className="scw-folha__lettering" />
           <button type="button" className="scw-folha__fechar" onClick={onClose} aria-label="Fechar menu">
             <IconeUi nome="fechar" tamanho={20} />
           </button>
@@ -126,10 +127,9 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
                 onClick={ativo ? (e) => { e.preventDefault(); onClose() } : ir(l.href)}
                 onTouchStart={() => precarregar(l.id)}
                 onFocus={() => precarregar(l.id)}
-                style={{ '--scw-folha-cor': pageColorDark(l.id) }}
               >
                 <span className="scw-folha__item">
-                  <IconeDuplo nome={l.ic} cor="currentColor" cor2={l.id === 'contato' ? detalheEscuro(l.id) : ativo ? '#FEF0DD' : pageColorDark(l.id)} tamanho={28} />
+                  <IconeDuplo nome={l.ic} cor="currentColor" cor2="currentColor" tamanho={l.destaque ? 34 : 28} />
                   {l.label}
                 </span>
                 <IconeUi nome="seta-direita" tamanho={20} />
@@ -144,7 +144,7 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
           >
             <span className="scw-folha__item">
               <ChaveIcon tamanho={28} />
-              painel
+              Painel SCW
             </span>
             <IconeUi nome="seta-direita" tamanho={20} />
           </button>

@@ -75,7 +75,8 @@ export function UltimaEdicao({ ir }) {
         </div>
 
         <div className="hm-acoes">
-          <Botao desenho="laco" claro href="/edicoes/2026.2" onClick={ir('/edicoes/2026.2')}>{T.secundaria}</Botao>
+          <Botao desenho="medalha" className="d-awards" href="/sweet-awards" onClick={ir('/sweet-awards')}>{T.podios}</Botao>
+          <Botao desenho="laco" className="d-edicoes" href="/edicoes/2026.2" onClick={ir('/edicoes/2026.2')}>{T.secundaria}</Botao>
         </div>
       </div>
     </section>

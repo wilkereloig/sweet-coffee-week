@@ -56,7 +56,7 @@ test('prefixo e unidade saem do fato: valor novo nunca fica com unidade antiga',
   assert.equal(F.combosSold.curto, '+200 mil')
   assert.equal(F.igViews.curto, '+18 mi')
   assert.equal(F.igViews.label, '+18 milhões de visualizações')
-  assert.equal(F.igPosts.label, '+1.600 posts')
+  assert.equal(F.igPosts.label, '+1.700 publicações')
   assert.deepEqual(partesDoFato(F.revenue), { antes: '+R$ ', valor: 5, depois: ' mi' })
   // Trocou a ordem de grandeza: o texto acompanha sozinho.
   assert.equal(textoDoFato({ value: 1.2, unit: 'milhões', piso: true, moeda: true }), '+R$ 1,2 mi')

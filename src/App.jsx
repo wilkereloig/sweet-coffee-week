@@ -116,10 +116,10 @@ const INSTITUTIONAL_PREVIEW = (() => {
 // Rodapé institucional: páginas onde o SiteFooter aparece. Nunca no painel interno.
 // 'vencedores' fica de fora por ora (Awards publicado ainda não revisado com footer);
 // liberar quando o institucional/Awards forem revisados.
-const FOOTER_ROUTES = ['home', 'edicoes', 'participar', 'apoiar', 'contato', 'historico-awards', 'legal']
+const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'guia', 'legal']
 
 const LEGACY_LOVERS_PATHS = ['/mapa', '/rota', '/participantes']
-const RETIRED_PUBLIC_PATHS = ['/curiosidades']
+const RETIRED_PUBLIC_PATHS = []
 function isLegacyLoversPath(path) {
   if (path.startsWith('/lovers/painel')) return false
   return /^\/lovers(\/|$)/.test(path) || LEGACY_LOVERS_PATHS.includes(path)
@@ -182,6 +182,7 @@ export default function App() {
     const pathPorRota = {
       home: '/', edicoes: path.startsWith('/edicoes/') ? path : '/edicoes', 'historico-awards': '/sweet-awards',
       participar: '/participar', apoiar: '/apoiar', contato: '/contato',
+      curiosidades: '/curiosidades', guia: '/guia-da-docura',
       'em-breve': '/', aguarde: '/',
       legal: `/${documentoLegal(path)}`,
       cartoon: path.startsWith('/cartoon') ? path : '/cartoon',

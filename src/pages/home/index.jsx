@@ -5,22 +5,20 @@ import { Abertura } from './secoes/Abertura'
 import { UltimaEdicao } from './secoes/UltimaEdicao'
 import { Agradecimento } from './secoes/Agradecimento'
 import { ComoFunciona } from './secoes/ComoFunciona'
-import { Registros } from './secoes/Registros'
-import { Trajetoria } from './secoes/Trajetoria'
-import { Reconhecimento } from './secoes/Reconhecimento'
-import { FacaParte } from './secoes/FacaParte'
-import { Realizacao } from './secoes/Realizacao'
+import { TemaATema } from './secoes/TemaATema'
+import { NaCidade } from './secoes/NaCidade'
+import { QuemViveu } from './secoes/QuemViveu'
+import { Portas } from './secoes/Portas'
+import '../../../docs/manual-marca/scw-forma.js'
 import { useDestaqueTitulos } from './useHome'
 
 /* ============================================================================
-   Home / "O festival" — reequilíbrio de 12/10/2026 (pedido do Wilker).
-   Apresenta o festival o ano inteiro; quando houver lançamento autorizado,
-   a edição assume a abertura (destaqueEdicao.js) e o resto segue igual.
-   01 Abertura · A última edição (agradecimento e vencedores) · 02 Como funciona · 03 Em registros · 04 Trajetória (→ Edições)
-   · 05 Sweet Awards · 06 Faça parte (→ Participar, Apoiar, Contato)
-   · 07 Agradecimento e Realização (F2).
-   Texto editorial: src/data/conteudo/home.js. Fotos: fotosHome()/heroPhotos()
-   de imageLibrary.js. Dado: festivalFacts, proximaEdicao, awardsData.
+   Home / "O festival" — ordem do site cinza (home-cinza.html, Wilker 12/12),
+   visual do manual da marca (docs/manual-marca/index.html, blocos B1–B17).
+   01 Abertura · 02 Obrigado e pódio · 03 Como funciona · 04 Tema a tema (B17)
+   · 05 O festival em Natal (B6) · 06 Quem viveu conta (B11)
+   · 07 Quero participar (três portas) · 08 Quem faz o festival (B14).
+   Texto: src/data/conteudo/home.js. Dado: festivalFacts, base histórica.
    ========================================================================= */
 
 export function HomePage({ navigate }) {
@@ -46,13 +44,12 @@ export function HomePage({ navigate }) {
     <div className="hm" ref={raizRef}>
       <Abertura ir={ir} rolarPara={rolarPara} />
       <UltimaEdicao ir={ir} />
-      <ComoFunciona />
-      <Registros ir={ir} />
-      <Trajetoria ir={ir} />
-      <Reconhecimento ir={ir} />
-      <FacaParte ir={ir} />
+      <ComoFunciona ir={ir} />
+      <TemaATema ir={ir} />
+      <NaCidade />
+      <QuemViveu ir={ir} />
+      <Portas ir={ir} />
       <Agradecimento />
-      <Realizacao />
     </div>
   )
 }

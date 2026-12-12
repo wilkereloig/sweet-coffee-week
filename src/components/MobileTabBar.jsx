@@ -23,11 +23,11 @@ import { IconeDuplo } from './IconeSCW'
  */
 
 const ABAS = [
-  { id: 'home',             label: 'festival',   href: INICIO_INSTITUCIONAL, ic: 'casa' },
-  { id: 'edicoes',          label: 'edições',    href: '/edicoes',      ic: 'laco' },
-  { id: 'historico-awards', label: 'awards',     href: '/sweet-awards', ic: 'medalha' },
-  { id: 'participar',       label: 'participar', href: '/participar',   ic: 'loja' },
-  { id: 'mais',             label: 'mais',       action: 'mais',        ic: 'mais' },
+  { id: 'home',             label: 'Festival',   href: INICIO_INSTITUCIONAL, ic: 'festa' },
+  { id: 'edicoes',          label: 'Edições',    href: '/edicoes',      ic: 'laco' },
+  { id: 'historico-awards', label: 'Awards',     href: '/sweet-awards', ic: 'medalha' },
+  { id: 'participar',       label: 'Participar', href: '/participar',   ic: 'loja' },
+  { id: 'mais',             label: 'Mais',       action: 'mais',        ic: 'mais' },
 ]
 
 /** Cor do detalhe do ícone ativo: nunca a da barra (sumiria) nem a do corpo do ícone.
@@ -38,7 +38,7 @@ const DETALHE = {
 }
 
 /** Apoiar e Contato vivem dentro da folha "mais" — nessas rotas a 5ª aba acende. */
-const NA_FOLHA = ['apoiar', 'contato']
+const NA_FOLHA = ['apoiar', 'contato', 'curiosidades', 'guia']
 
 export function MobileTabBar({ route, navigate, onOpenMenu, menuOpen }) {
   const indiceAtivo = (() => {

@@ -15,15 +15,14 @@ import IconeSCW, { IconeDuplo } from './IconeSCW'
  *  `menu` é a variante usada no selo (Participar escurece p/ contraste).
  *  Apoiar (cyan) e Contato (bege) — redesign 29/07/2026. */
 export const PAGE_COLORS = {
-  home:                { cor: '#FDBB1A', tinta: '#3D1308', menu: '#FDBB1A' },
-  edicoes:             { cor: '#FF4810', tinta: '#3D1308', menu: '#FF4810' },
-  'historico-awards':  { cor: '#4D257E', tinta: '#FEF0DD', menu: '#4D257E' },
-  // Participar herdou o cyan de Apoiar e Apoiar ficou com o marrom (PATCH 01,
-  // ago/2026): as duas fecham AA na pill do menu com a própria cor, então o
-  // desvio para chocolate que o magenta exigia deixou de existir.
-  participar:          { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC' },
-  apoiar:              { cor: '#6A2C15', tinta: '#FEF0DD', menu: '#6A2C15' },
-  contato:             { cor: '#F8E4C1', tinta: '#3D1308', menu: '#F8E4C1' },
+  home:                { cor: '#3D1308', tinta: '#FEF0DD', menu: '#3D1308', det: '#F10767' },
+  edicoes:             { cor: '#FF4810', tinta: '#3D1308', menu: '#FF4810', det: '#FF4810' },
+  curiosidades:        { cor: '#FDBB1A', tinta: '#3D1308', menu: '#FDBB1A', det: '#FDBB1A' },
+  'historico-awards':  { cor: '#4D257E', tinta: '#FEF0DD', menu: '#4D257E', det: '#4D257E' },
+  participar:          { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC', det: '#01AFCC' },
+  apoiar:              { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC', det: '#01AFCC' },
+  contato:             { cor: '#F10767', tinta: '#3D1308', menu: '#F10767', det: '#F10767' },
+  guia:                { cor: '#3D1308', tinta: '#FEF0DD', menu: '#3D1308', det: '#F10767' },
 }
 
 export const pageColor = (route) => PAGE_COLORS[route] || PAGE_COLORS.home
@@ -46,14 +45,17 @@ export const detalheEscuro = (id) => (id === 'contato' ? '#F10767' : '#FEF0DD')
    (#381610) e letras creme — sobre o véu chocolate do header o disco some e
    ficam as letras; é o comportamento esperado da peça. */
 export const MARCA_SCW = '/images/logo-seal-sweet-coffee.svg'
+/* Cabeçalho B1: o lettering em chocolate sobre o creme (manual, 12/12). */
+export const LETTERING_SCW = '/images/scw-lettering.svg'
 
 export const NAV_LINKS = [
-  { id: 'home',              label: 'o festival',   href: `#${INICIO_INSTITUCIONAL}`, ic: 'casa' },
-  { id: 'edicoes',           label: 'edições',      href: '#/edicoes',      ic: 'laco' },
-  { id: 'historico-awards',  label: 'sweet awards', href: '#/sweet-awards', ic: 'medalha' },
-  { id: 'participar',        label: 'participar',   href: '#/participar',   ic: 'loja' },
-  { id: 'apoiar',            label: 'apoiar',       href: '#/apoiar',       ic: 'megafone' },
-  { id: 'contato',           label: 'contato',      href: '#/contato',      ic: 'envelope' },
+  { id: 'home',              label: 'O festival',       href: `#${INICIO_INSTITUCIONAL}`, ic: 'festa' },
+  { id: 'edicoes',           label: 'Edições',          href: '#/edicoes',          ic: 'laco' },
+  { id: 'curiosidades',      label: 'Curiosidades',     href: '#/curiosidades',     ic: 'estrela' },
+  { id: 'historico-awards',  label: 'Sweet Awards',     href: '#/sweet-awards',     ic: 'medalha' },
+  { id: 'participar',        label: 'Quero participar', href: '#/participar',       ic: 'loja' },
+  { id: 'contato',           label: 'Contato',          href: '#/contato',          ic: 'envelope' },
+  { id: 'guia',              label: 'Guia da Doçura',   href: '#/guia-da-docura',   ic: 'guia-docura', destaque: true },
 ]
 
 /** Passar o mouse mostra a cor da página — mas só amarelo e cyan têm contraste
@@ -87,7 +89,7 @@ export function AcessoTopo({ onOpenAccess, accessOpen }) {
       aria-label="Painel SCW"
     >
       <ChaveIcon />
-      <span className="scw-nav__nome">painel</span>
+      <span className="scw-nav__nome">Painel SCW</span>
     </button>
   )
 }
@@ -109,7 +111,7 @@ export function NavPrincipal({ route, aoNavegar }) {
           <a
             key={l.id}
             href={l.href}
-            className={ativo ? 'is-ativo' : undefined}
+            className={[ativo && 'is-ativo', l.destaque && 'scw-nav--guia'].filter(Boolean).join(' ') || undefined}
             aria-current={ativo ? 'page' : undefined}
             onClick={ativo ? (e) => e.preventDefault() : aoNavegar(l.href)}
             onPointerEnter={() => precarregar(l.id)}
@@ -120,8 +122,8 @@ export function NavPrincipal({ route, aoNavegar }) {
               '--scw-nav-hover': hoverColor(l.id),
             }}
           >
-            {/* Fundo escuro (véu): ícone creme; na página aberta fica só o ícone, na cor dela. */}
-            <IconeDuplo nome={l.ic} cor={ativo ? pageColorDark(l.id) : '#FEF0DD'} cor2={ativo ? detalheEscuro(l.id) : '#FDBB1A'} />
+            {/* Barra creme (B1): corpo chocolate; o detalhe do ícone cheio leva a cor da página. */}
+            <IconeDuplo nome={l.ic} cor="#3D1308" cor2={c.det} tamanho={l.destaque ? 32 : 24} />
             <span className="scw-nav__nome">{l.label}</span>
           </a>
         )
@@ -178,7 +180,7 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
       <div className="scw-header__linha">
         {!apenasAcesso && (
         <a href={`#${INICIO_INSTITUCIONAL}`} className="scw-marca" onClick={go(`#${INICIO_INSTITUCIONAL}`)}>
-          <img src={MARCA_SCW} alt="Sweet & Coffee Week" />
+          <img src={LETTERING_SCW} alt="Sweet & Coffee Week" width="222" height="221" />
         </a>
         )}
 

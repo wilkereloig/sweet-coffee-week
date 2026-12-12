@@ -1,6 +1,6 @@
 import React from 'react'
 import { INICIO_INSTITUCIONAL } from '../edicao/config'
-import { NAV_LINKS, MARCA_SCW } from './nav'
+import { NAV_LINKS } from './nav'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/channels'
 import { abrirPreferencias } from '../lib/consentimento'
 import IconeUi from './scw-icons/IconeUi'
@@ -26,6 +26,13 @@ export const LINKS_LEGAIS = [
  * marca, o Instagram e a base. Os documentos legais e as preferências de
  * cookies ficam SEMPRE (13/10/2026).
  */
+/* Colunas do rodapé B16 (site cinza, Wilker 12/12). */
+const COLUNAS = [
+  ['O festival', [['home', 'O festival'], ['edicoes', 'Edições'], ['curiosidades', 'Curiosidades'], ['historico-awards', 'Sweet Awards'], ['guia', 'Guia da Doçura']]],
+  ['Faça parte', [['participar', 'Quero participar'], ['contato', 'Contato']]],
+]
+const HREF = Object.fromEntries(NAV_LINKS.map((l) => [l.id, l.href]))
+
 export function SiteFooter({ navigate, route, semLinks = false }) {
   const ir = (href) => (e) => {
     e.preventDefault()
@@ -33,42 +40,36 @@ export function SiteFooter({ navigate, route, semLinks = false }) {
     if (typeof window !== 'undefined') window.scrollTo(0, 0)
   }
 
-  const ano = 2026 // ponytail: Date.* barrado em alguns runtimes; ano da edição atual
-
   return (
-    <footer className={'scw-footer' + (semLinks ? ' scw-footer--reduzido' : '')} role="contentinfo">
+    <footer className={'scw-footer scw-footer--b16' + (semLinks ? ' scw-footer--reduzido' : '')} role="contentinfo">
       <div className="scw-footer__topo">
-        <a href={`#${INICIO_INSTITUCIONAL}`} className="scw-footer__marca" onClick={ir(`#${INICIO_INSTITUCIONAL}`)}>
-          <img src={MARCA_SCW} alt="Sweet & Coffee Week — página inicial" />
-        </a>
+        <div className="scw-footer__id">
+          <a href={`#${INICIO_INSTITUCIONAL}`} className="scw-footer__marca" onClick={ir(`#${INICIO_INSTITUCIONAL}`)}>
+            <img src="/images/scw-lettering-creme.svg" alt="Sweet & Coffee Week, página inicial" width="222" height="221" />
+          </a>
+          <p className="scw-footer__frase">Desde 2016, um tema novo e Natal à mesa.</p>
+        </div>
 
         <div className="scw-footer__grupos">
-          {!semLinks && (
-            <nav className="scw-footer__grupo scw-footer__grupo--explore" aria-labelledby="scw-footer-explore">
-              <h2 id="scw-footer-explore" className="scw-footer__titulo">Explore</h2>
+          {!semLinks && COLUNAS.map(([titulo, itens]) => (
+            <nav className="scw-footer__grupo" aria-label={titulo} key={titulo}>
+              <h2 className="scw-footer__titulo">{titulo}</h2>
               <ul className="scw-footer__nav">
-                {NAV_LINKS.map((l) => {
-                  const ativo = route === l.id
+                {itens.map(([id, rotulo]) => {
+                  const ativo = route === id
                   return (
-                    <li key={l.id}>
-                      <a
-                        href={l.href}
-                        className={ativo ? 'is-ativo' : undefined}
-                        aria-current={ativo ? 'page' : undefined}
-                        onClick={ativo ? (e) => e.preventDefault() : ir(l.href)}
-                      >
-                        {l.label}
-                      </a>
+                    <li key={id}>
+                      <a href={HREF[id]} className={ativo ? 'is-ativo' : undefined} aria-current={ativo ? 'page' : undefined}
+                        onClick={ativo ? (e) => e.preventDefault() : ir(HREF[id])}>{rotulo}</a>
                     </li>
                   )
                 })}
               </ul>
             </nav>
-          )}
-
-          <section className="scw-footer__grupo scw-footer__grupo--contato" aria-labelledby="scw-footer-contato">
-            <h2 id="scw-footer-contato" className="scw-footer__titulo">Contato</h2>
-            <ul className="scw-footer__contato">
+          ))}
+          <section className="scw-footer__grupo" aria-labelledby="scw-footer-acompanhe">
+            <h2 id="scw-footer-acompanhe" className="scw-footer__titulo">Acompanhe</h2>
+            <ul className="scw-footer__nav">
               <li>
                 <a className="scw-footer__insta" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                   <IconeUi nome="instagram" tamanho={20} />
@@ -76,35 +77,25 @@ export function SiteFooter({ navigate, route, semLinks = false }) {
                   <span className="scw-sr">(Instagram, abre em nova aba)</span>
                 </a>
               </li>
-              {!semLinks && (
-                <li>
-                  <a className="scw-footer__fale" href="#/contato" onClick={ir('#/contato')}>Fale com a gente</a>
-                </li>
-              )}
             </ul>
           </section>
         </div>
       </div>
 
-      <nav className="scw-footer__legal" aria-label="Privacidade e termos">
-        <ul>
-          {LINKS_LEGAIS.map(([href, rotulo]) => (
-            <li key={href}>
-              <a href={`#${href}`} onClick={ir(`#${href}`)}>{rotulo}</a>
-            </li>
-          ))}
-          <li className="scw-footer__pref">
-            <button type="button" aria-haspopup="dialog" onClick={abrirPreferencias}>Preferências de cookies</button>
-          </li>
-        </ul>
-      </nav>
-
       <div className="scw-footer__base">
-        <p className="scw-footer__direitos">
-          <span>&copy; {ano} Sweet &amp; Coffee Week</span>{' '}
-          <span>Natal e Parnamirim, RN</span>
-        </p>
-        <p className="scw-footer__realiza">Realização <strong>F2 Experience</strong></p>
+        <p className="scw-footer__realiza">Realização: <strong>F2 Experience</strong></p>
+        <nav className="scw-footer__legal" aria-label="Privacidade e termos">
+          <ul>
+            {LINKS_LEGAIS.map(([href, rotulo]) => (
+              <li key={href}>
+                <a href={`#${href}`} onClick={ir(`#${href}`)}>{rotulo}</a>
+              </li>
+            ))}
+            <li className="scw-footer__pref">
+              <button type="button" aria-haspopup="dialog" onClick={abrirPreferencias}>Preferências de cookies</button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </footer>
   )

@@ -26,7 +26,9 @@ export function metaForPath(path) {
   if (p.startsWith('/edicoes'))
     return { title: `Edições | ${BASE}`, description: 'Veja a linha do tempo das edições do Sweet & Coffee Week, com temas, períodos, participantes e memórias do festival desde 2016.' }
   if (p.startsWith('/curiosidades'))
-    return { title: `Edições | ${BASE}`, description: 'Veja a linha do tempo das edições do Sweet & Coffee Week, com temas, períodos, participantes e memórias do festival desde 2016.' }
+    return { title: `Curiosidades | ${BASE}`, description: 'Todas as marcas que já passaram pelo Sweet & Coffee Week, quem mais participou e quem mais foi premiado. Página em construção.' }
+  if (p.startsWith('/guia-da-docura'))
+    return { title: `Guia da Doçura | ${BASE}`, description: 'Um guia das casas de doce, café e bolo de Natal que valem a visita, escolhidas pelo festival. Em preparação.' }
   if (p.startsWith('/sweet-awards') || p.startsWith('/historico-sweet-awards'))
     return { title: `Sweet Awards | ${BASE}`, description: 'Os premiados do Sweet Awards por edição e categoria, o Hall das casas com mais colocações e o andamento do resultado da edição mais recente do Sweet & Coffee Week.' }
   if (p.startsWith('/participar'))

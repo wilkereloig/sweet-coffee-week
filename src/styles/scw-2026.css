@@ -16,6 +16,15 @@
   --scw-roxo:         #4D257E;  /* acento — Sweet Awards */
   --scw-magenta:      #F10767;  /* destaque de título; só texto grande */
   --scw-laranja:      #FF4810;  /* acento — Edições; superfície preenchida */
+  --scw-ciano:        var(--scw-cyan);
+
+  /* --- cor por página (manual §04, 12/12) -------------------------------- */
+  --scw-pag-festival:     var(--scw-choco);
+  --scw-pag-edicoes:      var(--scw-laranja);
+  --scw-pag-curiosidades: var(--scw-amarelo);
+  --scw-pag-awards:       var(--scw-roxo);
+  --scw-pag-participar:   var(--scw-ciano);
+  --scw-pag-contato:      var(--scw-magenta);
 
   /* --- trilho e ritmo ---------------------------------------------------- */
   /* Largura útil 2200, gutter de 24 a 96 ("Caderno Institucional", 06/08/2026).
@@ -119,8 +128,9 @@
      legenda, campo) e 700 (destaque em linha). */
   --scw-font-slab:    'Nexa Slab', system-ui, sans-serif;
   --scw-font-black:   'Nexa Slab Black', 'Nexa Slab', Georgia, serif;
-  --scw-font-ui:      'nexa', 'Nexa Slab', system-ui, sans-serif;
-  --scw-font-texto:   'nexa-text', 'Nexa Slab', system-ui, sans-serif;
+  /* Nexa Slab só em título e botão; todo o resto é Nexa Text (Wilker, 12/12; manual tokens.css). */
+  --scw-font-ui:      'nexa-text', system-ui, sans-serif;
+  --scw-font-texto:   'nexa-text', system-ui, sans-serif;
   /* Nome LEGADO, mantido só enquanto as páginas migram uma a uma: aponta para a
      Slab, que é o que ele sempre significou. Quem ainda o consome (o CSS das
      páginas que não foram para as duas vozes) continua com a aparência de hoje,
@@ -148,7 +158,10 @@
    repete a cor da vizinha — cyan cobria Edições e Apoiar ao mesmo tempo, o que
    derrotava o propósito da regra. Edições virou laranja, Participar herdou o
    cyan e Apoiar o marrom. Espelho em JS: PAGE_COLORS, src/components/nav.jsx. */
-body.route-home            { --scw-pagina: #FDBB1A; --scw-pagina-tinta: #3D1308; }
+/* Home e O festival = chocolate (manual §04, 12/12); Curiosidades amarelo; Guia chocolate (provisória). */
+body.route-home            { --scw-pagina: #3D1308; --scw-pagina-tinta: #FEF0DD; }
+body.route-curiosidades    { --scw-pagina: #FDBB1A; --scw-pagina-tinta: #3D1308; }
+body.route-guia            { --scw-pagina: #3D1308; --scw-pagina-tinta: #FEF0DD; }
 body.route-edicoes         { --scw-pagina: #FF4810; --scw-pagina-tinta: #3D1308; }
 body.route-historico-awards{ --scw-pagina: #4D257E; --scw-pagina-tinta: #FEF0DD; }
 body.route-participar      { --scw-pagina: #01AFCC; --scw-pagina-tinta: #3D1308; }
@@ -2415,3 +2428,94 @@ body { margin: 0; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================================
+   Botão na cor da página de destino (manual §09, 12/12): Edições laranja,
+   Curiosidades amarelo, Sweet Awards roxo, Quero participar ciano, Contato
+   magenta, O festival chocolate. No mouse a pílula só alarga.
+   ========================================================================= */
+.scw-raiz .scw-bt.d-festival     { background: var(--scw-pag-festival);     color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+.scw-raiz .scw-bt.d-edicoes      { background: var(--scw-pag-edicoes);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }
+.scw-raiz .scw-bt.d-curiosidades { background: var(--scw-pag-curiosidades); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+.scw-raiz .scw-bt.d-awards       { background: var(--scw-pag-awards);       color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+.scw-raiz .scw-bt.d-participar   { background: var(--scw-pag-participar);   color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+.scw-raiz .scw-bt.d-contato      { background: var(--scw-pag-contato);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }
+@media (hover: hover) {
+  .scw-raiz .scw-bt[class*=' d-']:hover { background: revert-layer; }
+  .scw-raiz .scw-bt.d-festival:hover     { background: var(--scw-pag-festival);     color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+  .scw-raiz .scw-bt.d-edicoes:hover      { background: var(--scw-pag-edicoes);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }
+  .scw-raiz .scw-bt.d-curiosidades:hover { background: var(--scw-pag-curiosidades); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+  .scw-raiz .scw-bt.d-awards:hover       { background: var(--scw-pag-awards);       color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); }
+  .scw-raiz .scw-bt.d-participar:hover   { background: var(--scw-pag-participar);   color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+  .scw-raiz .scw-bt.d-contato:hover      { background: var(--scw-pag-contato);      color: var(--scw-choco); --bt-ic2: var(--scw-creme); }
+}
+/* No fundo que já tem a cor do botão, o botão fica creme (manual §09). */
+.scw-raiz .scw-bt.d-mesma, .scw-raiz .scw-bt.d-mesma:hover { background: var(--scw-creme); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+
+/* ============================================================================
+   Casca B1 (manual, 12/12): barra creme, lettering chocolate à esquerda, sem
+   sombra e sem caixa; menu em traço com o nome visível, traço e detalhe do
+   ícone na cor da página; Guia da Doçura no fim, ícone maior e sempre cheio.
+   ========================================================================= */
+.scw-header { background: var(--scw-creme); }
+.scw-header__veu { display: none; }
+.scw-header__linha { gap: 20px; padding: 14px var(--scw-trilho); }
+.scw-marca { position: static; }
+.scw-marca img { height: 66px; }
+.scw-nav { gap: 2px; font-size: 15px; }
+.scw-nav a { gap: 0; padding: 10px 10px; color: var(--scw-choco); font: 400 15px/1.3 var(--scw-font-ui); text-transform: none; }
+.scw-nav a::after { left: 10px; right: 10px; bottom: 3px; background: var(--scw-nav-cor); }
+.scw-nav a.is-ativo { color: var(--scw-choco); font-style: normal; font-weight: 700; }
+@media (hover: hover) { .scw-nav a:hover::after { transform: scaleX(1); } }
+.scw-nav__nome, .scw-nav a:focus-visible .scw-nav__nome { max-width: none; margin-left: 8px; opacity: 1; transition: none; }
+.scw-nav a.scw-nav--guia { margin-left: 8px; font-weight: 700; }
+.scw-nav a.scw-nav--guia .ic-duplo__cheio { opacity: 1; }
+.scw-nav a.scw-nav--guia .ic-duplo__contorno { opacity: 0; }
+.scw-header .scw-acesso-topo { color: var(--scw-choco); }
+/* Tela média: só o ícone; o nome abre no mouse e no foco (como antes). */
+@media (min-width: 901px) and (max-width: 1360px) {
+  .scw-nav a:not(.scw-nav--guia) .scw-nav__nome { max-width: 0; margin-left: 0; opacity: 0; transition: max-width 260ms var(--mo-ease, ease), margin-left 260ms var(--mo-ease, ease), opacity 180ms ease; }
+  .scw-nav a:not(.scw-nav--guia):focus-visible .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
+}
+@media (min-width: 901px) and (max-width: 1360px) and (hover: hover) {
+  .scw-nav a:not(.scw-nav--guia):hover .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
+}
+@media (max-width: 900px) {
+  .scw-header__linha { padding: 10px var(--scw-trilho); }
+  .scw-marca img { height: 54px; }
+}
+/* Folha do celular na cor da página aberta (B1). */
+.scw-folha { background: var(--folha-cor, var(--scw-choco)); color: var(--folha-tinta, var(--scw-creme)); }
+.scw-folha .scw-folha__puxador { background: color-mix(in srgb, currentColor 35%, transparent); }
+.scw-folha__nav a, .scw-folha__nav button { color: inherit; }
+
+/* Rodapé B16 (manual, 12/12): chocolate, lettering creme à esquerda com a
+   frase, colunas de links (uma no celular), base com realização e legais.
+   No celular ocupa a altura exata da tela. */
+.scw-footer--b16 .scw-footer__topo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
+.scw-footer--b16 .scw-footer__id { display: grid; gap: 18px; justify-items: start; }
+.scw-footer--b16 .scw-footer__marca { border-radius: 0; }
+.scw-footer--b16 .scw-footer__marca img { height: clamp(96px, 8vw, 128px); }
+.scw-footer__frase { max-width: 24ch; margin: 0; font: 400 var(--scw-t-corpo, 17px)/1.45 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 85%, transparent); }
+.scw-footer--b16 .scw-footer__grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.scw-footer--b16 .scw-footer__titulo { font: 900 17px/1.2 var(--scw-font-slab); text-transform: none; letter-spacing: 0; color: var(--scw-creme); }
+.scw-footer--b16 .scw-footer__nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.scw-footer.scw-footer--b16 .scw-footer__nav a { text-transform: none; font: 400 var(--scw-t-nota, 15px)/1.4 var(--scw-font-ui); }
+.scw-footer.scw-footer--b16 .scw-footer__nav a.is-ativo { font-style: normal; font-weight: 700; }
+.scw-footer--b16 .scw-footer__base { flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(36px, 4vw, 56px); padding-top: 20px; border-top: 2px solid color-mix(in srgb, var(--scw-creme) 18%, transparent); }
+.scw-footer--b16 .scw-footer__legal { padding-top: 0; }
+@media (max-width: 900px) {
+  .scw-footer--b16 { min-height: 100svh; display: flex; flex-direction: column; }
+  .scw-footer--b16 .scw-footer__topo { grid-template-columns: minmax(0, 1fr); }
+  .scw-footer--b16 .scw-footer__topo { gap: 22px; }
+  .scw-footer--b16 .scw-footer__marca img { height: 84px; }
+  .scw-footer--b16 .scw-footer__grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .scw-footer--b16 .scw-footer__grupo:first-child { grid-row: span 2; }
+  .scw-footer--b16 .scw-footer__nav { gap: 2px; }
+  .scw-footer.scw-footer--b16 .scw-footer__nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .scw-footer--b16 .scw-footer__legal ul { gap: 0 16px; }
+  .scw-footer--b16 .scw-footer__base { margin-top: auto; flex-direction: column; align-items: flex-start; }
+}
+.scw-folha .scw-folha__nav a, .scw-folha .scw-folha__nav button { text-transform: none; font-family: var(--scw-font-ui); }
+.scw-folha .scw-folha__nav a.is-ativo { font-style: normal; }
+.scw-header .scw-acesso-topo, .scw-aba__rotulo { text-transform: none; }

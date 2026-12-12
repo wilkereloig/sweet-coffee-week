@@ -17,13 +17,27 @@ import foto from '../../docs/manual-marca/icones/source/foto.svg?raw'
 import atendimento from '../../docs/manual-marca/icones/source/atendimento.svg?raw'
 import play from '../../docs/manual-marca/icones/source/play.svg?raw'
 import pausa from '../../docs/manual-marca/icones/source/pausa.svg?raw'
+import festa from '../../docs/manual-marca/icones/source/festa.svg?raw'
+import guiaDocura from '../../docs/manual-marca/icones/source/guia-docura.svg?raw'
+import i_manga_confeitar from '../../docs/manual-marca/icones/source/manga-confeitar.svg?raw'
+import i_coracao from '../../docs/manual-marca/icones/source/coracao.svg?raw'
+import i_pessoas from '../../docs/manual-marca/icones/source/pessoas.svg?raw'
+import i_trajeto from '../../docs/manual-marca/icones/source/trajeto.svg?raw'
+import i_pin from '../../docs/manual-marca/icones/source/pin.svg?raw'
+import i_tema from '../../docs/manual-marca/icones/source/tema.svg?raw'
+import i_lapis from '../../docs/manual-marca/icones/source/lapis.svg?raw'
+import i_instagram from '../../docs/manual-marca/icones/source/instagram.svg?raw'
+import i_edicao from '../../docs/manual-marca/icones/source/edicao.svg?raw'
+import i_seta_direita from '../../docs/manual-marca/icones/source/seta-direita.svg?raw'
+import i_seta_esquerda from '../../docs/manual-marca/icones/source/seta-esquerda.svg?raw'
 import '../../docs/manual-marca/icones.js'
 
 /* Ícones do manual (block, grade 24, duas cores): só os que a casca usa vão no
    pacote. O desenho e a 2ª cor vêm de docs/manual-marca/icones.js, a fonte única. */
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   casa, laco, medalha, loja, megafone, envelope, usuario, mais, cafe,
-  combo, cupcake, sanduiche, 'bebida-gelada': bebidaGelada, estrela, foto, atendimento, play, pausa,
+  festa, 'guia-docura': guiaDocura, combo, cupcake, sanduiche, 'bebida-gelada': bebidaGelada, estrela, foto, atendimento, play, pausa,
+  'manga-confeitar': i_manga_confeitar, 'coracao': i_coracao, 'pessoas': i_pessoas, 'trajeto': i_trajeto, 'pin': i_pin, 'tema': i_tema, 'lapis': i_lapis, 'instagram': i_instagram, 'edicao': i_edicao, 'seta-direita': i_seta_direita, 'seta-esquerda': i_seta_esquerda,
 })
 
 export default function IconeSCW({ nome, cor, cor2, tamanho = 24, contorno = false }) {

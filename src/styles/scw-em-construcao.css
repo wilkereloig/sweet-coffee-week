@@ -1,0 +1,19 @@
+/* Páginas em construção (Guia da Doçura, Curiosidades): cor da página no fundo,
+   o ícone grande na forma fluida, cortada pela borda (manual B2/B15). */
+.emc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: 32px; min-height: 78vh; padding: clamp(130px, 12vw, 180px) var(--scw-trilho) var(--scw-sec-y); overflow: hidden; }
+.emc--guia { background: var(--scw-choco); color: var(--scw-creme); }
+.emc--curiosidades { background: var(--scw-amarelo); color: var(--scw-choco); }
+.emc__titulo { max-width: 15ch; margin: 0; font: 900 var(--scw-t-h1, clamp(38px, 5vw, 88px))/.98 var(--scw-font-slab); text-wrap: balance; }
+.emc__frase { max-width: 46ch; margin: 22px 0 0; font: 400 var(--scw-t-lead, 20px)/1.5 var(--scw-font-texto); }
+.scw-raiz .emc__itens { display: grid; gap: 10px; max-width: 52ch; margin: 22px 0 0; padding: 0; list-style: none; font: 400 17px/1.5 var(--scw-font-texto); }
+.emc__itens li { display: flex; gap: 12px; }
+.emc__itens li::before { content: ''; flex: none; width: 10px; height: 10px; margin-top: .55em; border-radius: 50%; background: var(--scw-magenta); }
+.emc .hm-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.emc__icone { margin: 0; justify-self: end; margin-right: calc(var(--scw-trilho) * -1 - 12%); }
+.emc__icone scw-forma { display: grid; place-items: center; width: min(46vw, 620px); aspect-ratio: 1; }
+.emc__icone .ic { width: 34% !important; height: auto !important; aspect-ratio: 1; }
+@media (max-width: 900px) {
+  .emc { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 110px; }
+  .emc__icone { order: -1; justify-self: center; margin: 0; }
+  .emc__icone scw-forma { width: min(64vw, 280px); }
+}

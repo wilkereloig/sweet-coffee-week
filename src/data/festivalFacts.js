@@ -204,11 +204,14 @@ export const festivalFacts = {
   igInteractions:comercial({ value: 290, unit: 'mil', piso: true, sufixo: 'interações', ...JUNHO_2026, ...IG,
                   periodo: 'acumulado até a edição Lovers',
                   mede: 'curtidas, comentários, salvamentos e compartilhamentos' }),
-  igFollowers:  comercial({ value: 65, unit: 'mil', piso: true, sufixo: 'seguidores', ...JUNHO_2026, ...IG,
+  /* Perfil conferido em 12/12/2026 (print do Wilker: 71 mil seguidores, 1.775 posts). */
+  igFollowers:  comercial({ value: 70, unit: 'mil', piso: true, sufixo: 'seguidores', ...IG,
+                  apurado: 'dezembro de 2026', verificado: '2026-12',
                   periodo: 'total do perfil na data da consulta',
                   mede: 'comunidade Sweet Lovers no perfil oficial' }),
-  igPosts:      comercial({ value: 1600, unit: '', piso: true, sufixo: 'posts', ...JUNHO_2026, ...IG,
-                  periodo: 'de 2016 até a edição Lovers',
+  igPosts:      comercial({ value: 1700, unit: '', piso: true, sufixo: 'publicações', ...IG,
+                  apurado: 'dezembro de 2026', verificado: '2026-12',
+                  periodo: 'de 2016 até 12/12/2026',
                   mede: 'publicações no perfil oficial desde 2016' }),
 }
 

@@ -1,37 +1,23 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
 import { lerFonte } from './_fonte-pagina.mjs'
 import test from 'node:test'
 
-const root = new URL('../', import.meta.url)
-// Entrada de página lê a página inteira (pasta + conteúdo): tests/_fonte-pagina.mjs
 const read = (relativePath) => lerFonte(relativePath)
 
-test('Curiosidades is retired without changing the Home page', () => {
-  const app = read('src/App.jsx')
+/* Curiosidades voltou ao menu (Wilker, 12/12/2026: menu de seis páginas do
+   manual B1). Até a página existir, a rota mostra "em construção". */
+test('Curiosidades está no menu e tem rota própria (em construção)', () => {
   const nav = read('src/components/nav.jsx')
-  const home = read('src/pages/institutional/Home.jsx')
-  // A tabela de rotas saiu do App para src/lib/rotas.js (13/10/2026).
   const rotas = read('src/lib/rotas.js')
-
-  assert.doesNotMatch(app, /CuriosidadesPage|route-curiosidades|case ['"]curiosidades['"]|FOOTER_ROUTES[^\n]*curiosidades/)
-  assert.doesNotMatch(nav, /id:\s*['"]curiosidades['"]|href:\s*['"]#\/curiosidades['"]|label:\s*['"]Curiosidades['"]/) 
-  assert.match(app, /RETIRED_PUBLIC_PATHS\s*=\s*\[['"]\/curiosidades['"]\]/)
-  assert.match(app, /RETIRED_PUBLIC_PATHS[\s\S]*navigate\(['"]\/edicoes['"]\)/)
-  assert.match(rotas, /path\.startsWith\(['"]\/curiosidades['"]\)\) return ['"]edicoes['"]/)
-  assert.ok(existsSync(new URL('src/pages/institutional/Curiosidades.jsx', root)) === false)
-  assert.ok(existsSync(new URL('src/styles/curiosidades.css', root)) === false)
-  // O trabalho paralelo da Home foi concluído: o CTA de Curiosidades virou Edições
-  // (ver tests/home-refinements.test.mjs). A Home não referencia mais a rota aposentada.
-  assert.ok(!home.includes('#/curiosidades'), 'Home no longer points to the retired Curiosidades route')
+  const app = read('src/App.jsx')
+  assert.match(nav, /id:\s*'curiosidades'[^\n]*label:\s*'Curiosidades'/)
+  assert.match(rotas, /path\.startsWith\('\/curiosidades'\)\) return 'curiosidades'/)
+  assert.match(app, /RETIRED_PUBLIC_PATHS\s*=\s*\[\]/)
+  assert.match(read('src/pages/carregadores.js'), /curiosidades: \(\) => import\('\.\/em-construcao'\)/)
 })
 
-test('existing institutional CTAs no longer point to the retired page', () => {
-  const awards = read('src/pages/institutional/HistoricoAwards.jsx')
-  const editions = read('src/pages/institutional/Edicoes.jsx')
-  const meta = read('src/lib/pageMeta.js')
-
-  assert.doesNotMatch(awards, /href=['"]#\/curiosidades['"]|go\(['"]\/curiosidades['"]\)/)
-  assert.doesNotMatch(editions, /href=['"]\/curiosidades['"]|go\(['"]\/curiosidades['"]\)/)
-  assert.match(meta, /p\.startsWith\(['"]\/curiosidades['"]\)[\s\S]*Edições \|/)
+test('Guia da Doçura fecha o menu, em destaque, com página em construção', () => {
+  const nav = read('src/components/nav.jsx')
+  assert.match(nav, /id:\s*'guia'[^\n]*href:\s*'#\/guia-da-docura'[^\n]*ic:\s*'guia-docura', destaque: true/)
+  assert.match(read('src/lib/rotas.js'), /path\.startsWith\('\/guia-da-docura'\)\) return 'guia'/)
 })

@@ -1,23 +1,29 @@
 import React from 'react'
-import { AGRADECIMENTO as T } from '../../../data/conteudo/home'
+import { AGRADECIMENTO, QUEM_FAZ as T } from '../../../data/conteudo/home'
 import { LOGO_F2, MARCAS_PARCEIROS as M } from '../../../data/imageLibrary'
 
-/* 07 Agradecimento a quem fez a edição (reestruturação §7). Marcas sobre
-   branco, na versão original: nenhuma é recolorida. */
-const Logo = ({ marca, grande }) => (
-  <img className={grande ? 'hm-grato__logo hm-grato__logo--grande' : 'hm-grato__logo'} src={marca.src} alt={marca.alt}
+/* ============================================================================
+   08 Quem faz o festival (site cinza, 12/12). Manual B14 (Regra): Patrocinador,
+   Apoio e Realização, nessa ordem, em fundo branco, logos na cor original,
+   soltas, na mesma altura. Depois, quem idealizou e quem realiza.
+   ========================================================================= */
+const C = AGRADECIMENTO.creditos
+const Logo = ({ marca }) => (
+  <img className="hm-grato__logo" src={marca.src} alt={marca.alt}
     width={marca.largura} height={marca.altura} loading="lazy" decoding="async" />
 )
 
 export function Agradecimento() {
   return (
     <section className="hm-grato" aria-labelledby="hm-grato-titulo">
-      <h2 id="hm-grato-titulo" className="hm-grato__titulo">{T.titulo}</h2>
+      <h2 id="hm-grato-titulo" className="hm-h2 hm-grato__titulo">{T.titulo}</h2>
+      <p className="hm-grato__edicao">{T.edicao}</p>
       <dl className="hm-grato__creditos">
-        <div><dt>{T.creditos.patrocinador}</dt><dd><Logo marca={M.sicredi} grande /></dd></div>
-        <div><dt>{T.creditos.apoio}</dt><dd><Logo marca={M.senac} /><Logo marca={M.espacoReduzido} /></dd></div>
-        <div><dt>{T.creditos.realizacao}</dt><dd><Logo marca={LOGO_F2} /></dd></div>
+        <div><dt>{C.patrocinador}</dt><dd><Logo marca={M.sicredi} /></dd></div>
+        <div><dt>{C.apoio}</dt><dd><Logo marca={M.senac} /><Logo marca={M.espacoReduzido} /></dd></div>
+        <div><dt>{C.realizacao}</dt><dd><Logo marca={LOGO_F2} /></dd></div>
       </dl>
+      <p className="hm-grato__ideia">{T.idealizacao}</p>
     </section>
   )
 }

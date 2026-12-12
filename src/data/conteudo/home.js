@@ -251,6 +251,7 @@ export const ULTIMA_EDICAO = {
     pessoas: [['Matheus Mariz', 'matheus-mariz'], ['Maira Grazielle', 'maira-grazielle'], ['Augusto Matiass', 'augusto-matiass']],
   },
   nota: 'Empate divide a mesma colocação. Imagens dos combos são ilustrativas.',
+  podios: 'Ver todos os pódios',
   secundaria: 'Rever a edição Cartoon',
   casas: {
     titulo: (n) => `Obrigado às ${n} casas participantes.`,
@@ -262,4 +263,59 @@ export const ULTIMA_EDICAO = {
 export const AGRADECIMENTO = {
   titulo: 'Obrigado a quem fez a Cartoon acontecer.',
   creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio', realizacao: 'Realização' },
+}
+
+/* ============================================================================
+   Home do site cinza (docs/reestruturacao-2026-11/home-cinza.html), 12/12/2026.
+   Visual do manual: B10 passo a passo, B17 lâminas, B6 números, B11 balão,
+   B14 créditos. Texto aqui; dado em festivalFacts e na base histórica.
+   ========================================================================= */
+export const COMO = {
+  titulo: 'Um tema, um combo por casa, a cidade inteira provando.',
+  combo: [['Um doce', 'cupcake'], ['Um salgado', 'sanduiche'], ['Uma bebida', 'bebida-gelada']],
+  comboTexto: 'Criados pela casa para o tema da edição.',
+  ganhos: [
+    ['Para as casas', 'Uma vitrine.', 'O tema dá o assunto, o festival traz o público.', 'loja'],
+    ['Para quem prova', 'Um roteiro.', 'Casas novas para conhecer e uma nota para dar a cada combo.', 'trajeto'],
+    ['Para Natal', 'Movimento.', 'A cidade circula, descobre e conversa sobre as suas casas.', 'pin'],
+  ],
+  botao: 'Fale com a organização',
+}
+
+export const TEMAS = {
+  titulo: 'Dezessete temas. Escolha por onde começar.',
+  etiqueta: (ano) => `Edição ${ano}`,
+  ver: 'Ver a edição',
+  botoes: ['Ver todas as edições', 'Procurar uma marca'],
+}
+
+export const NATAL = {
+  titulo: 'O que 17 edições deixaram na cidade.',
+  numeros: [
+    ['combosSold', 'combos vendidos'],
+    ['revenue', 'movimentados nas casas'],
+    ['participations', 'participações de casas'],
+  ],
+  frase: 'Duas em cada três marcas voltaram para outra edição.',
+  nota: 'Totais das 17 edições, de 2016 a 2026.',
+}
+
+export const VIVEU = {
+  titulo: 'Quem viveu conta.',
+  link: 'Ouvir as casas',
+}
+
+export const PARTICIPAR = {
+  titulo: 'Feito por quem cria, quem apoia e quem prova.',
+  portas: [
+    { id: 'casa', pergunta: 'Tem uma casa?', texto: 'Crie um combo para as próximas edições.', botao: 'Quero participar', rota: '/participar', cor: 'd-mesma', desenho: 'loja' },
+    { id: 'empresa', pergunta: 'Tem uma empresa?', texto: 'Coloque a sua marca diante de quem vai às casas provar o tema.', botao: 'Quero patrocinar', rota: '/apoiar', cor: 'd-mesma', desenho: 'megafone' },
+    { id: 'lover', pergunta: 'É Sweet Lover?', texto: 'Sugira um tema, indique uma casa, diga o que achou.', botao: 'Escrever para a organização', rota: '/contato', cor: 'd-contato', desenho: 'coracao' },
+  ],
+}
+
+export const QUEM_FAZ = {
+  titulo: 'Quem fez a Cartoon acontecer.',
+  edicao: 'Edição Cartoon · novembro de 2026',
+  idealizacao: 'O Sweet & Coffee Week foi idealizado pela Eline Eulália e é realizado pela F2 Experience desde a primeira edição.',
 }
