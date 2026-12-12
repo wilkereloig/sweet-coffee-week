@@ -54,7 +54,7 @@ comercial (Guia da Doçura) entra no git.
   "o Sweet" sozinho. Exceções: Sweet Awards, Sweet Lovers, Sweet Gift.
 - Realizadora: **F2 Experience**. Categoria: **"Encantamento em Loja"**.
   Nome de edição = só o tema (Lovers, Cartoon…). Sem prefixo "S&C".
-- Público **avalia**, não "vota". **"+120 marcas"**. Edições nunca competem entre si:
+- Público **avalia**, não "vota". **"+130 marcas"**. Edições nunca competem entre si:
   nenhum número comparando edições.
 - **Rota da Doçura** = rota do mapa. **Guia da Doçura** = outro produto (anúncio de casas).
 

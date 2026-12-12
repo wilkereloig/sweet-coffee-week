@@ -50,7 +50,7 @@ conceitos longos ficam no acervo como subtítulo de campanha.
 - Falar em **"interesse"** e **"próximas edições"** — **nunca prometer participação ou
   patrocínio automático**.
 - **Não prometer função ainda indisponível ao público.**
-- **"+120 marcas"**, não "+100".
+- **"+130 marcas"** (Wilker, 12/12/2026; conta exata 131 em `festivalFacts.js`), não "+100" nem "+120".
 - **"10 anos" / "dez anos" liberado** — decisão do Eloi, 21/08/2026. A regra anterior pedia
   "desde 2016" porque o décimo aniversário só se completa em setembro de 2026; a partir desta
   data o termo pode ser usado na prosa institucional. `festivalFacts.years` segue em 10.
