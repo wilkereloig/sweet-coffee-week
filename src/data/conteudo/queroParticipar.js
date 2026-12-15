@@ -61,7 +61,9 @@ export const ALCANCE = {
 /* 04 Mosaico (B5): o público na porta. Os números dos cards são da Cartoon. */
 export const PUBLICO = {
   titulo: 'Gente que sai de casa para provar.',
-  destaque: { titulo: 'Um doce, um salgado e uma bebida.', texto: 'O combo que a sua casa cria para o tema.' },
+  /* Doce + salgado + bebida é o padrão, não regra absoluta: ações como o
+     Sweet Gift variam (CEREBRO, Marca). */
+  destaque: { titulo: 'Um combo criado para o tema.', texto: 'Em geral, um doce, um salgado e uma bebida.' },
   cards: [
     { area: 'casas', desenho: 'pessoas', numero: escrito(C.avaliadores), frase: C.avaliadores.mede, texto: 'Na edição Cartoon.' },
     { area: 'prova', desenho: 'estrela', numero: escrito(C.notaMedia), frase: 'de nota média', texto: 'Com 63% de notas 10.' },
@@ -138,7 +140,7 @@ export const FORMATOS = {
     { titulo: 'Título oficial da edição', texto: 'Um parceiro foi apresentado como o “Cinema Oficial” da edição.' },
     { titulo: 'Parceria de origem', texto: 'Instituições e fornecedores locais apoiaram uma edição temática regional.' },
   ],
-  nota: 'A organização responde com os formatos possíveis. Não há tabela de cotas no site.',
+  nota: 'A organização responde com os formatos possíveis.',
 }
 
 /* 10 Perguntas (B12): respostas da central de dúvidas (fonte única). */
