@@ -23,6 +23,8 @@ export const DEPOIMENTOS = [
 
 /* Os cinco depoimentos têm vídeo, com o mesmo slug do participante. */
 export const depoVideoSrc = (slug) => `/videos/depoimentos/${slug}.mp4`
+/* Capa: quadro de 1,5 s de cada vídeo (ffmpeg, 640 px, webp). */
+export const depoCapaSrc = (slug) => `/videos/depoimentos/${slug}.webp`
 
 /* As falas no bloco B11 (Conversa): logo de quem fala, cor do balão e o vídeo.
    Começa pelas duas do site cinza (Paneer e Mr. Cupcake), depois as outras. */
@@ -33,7 +35,7 @@ const BALOES = [
 ]
 const ORDEM_FALAS = ['paneer-patisserie', 'mr-cupcake-confeitaria', 'jolie-cafe-patisserie', 'o-maestro-cafe', 'casa-1190']
 export const FALAS = ORDEM_FALAS.map((slug) => DEPOIMENTOS.find((d) => d.slug === slug)).filter(Boolean)
-  .map((d, i) => ({ ...d, logo: logoCartoon(ARQUIVO_LOGO[d.slug] || d.slug), cor: BALOES[i % BALOES.length], video: depoVideoSrc(d.slug) }))
+  .map((d, i) => ({ ...d, logo: logoCartoon(ARQUIVO_LOGO[d.slug] || d.slug), cor: BALOES[i % BALOES.length], video: depoVideoSrc(d.slug), capa: depoCapaSrc(d.slug) }))
 
 /* ⛔ Barra final obrigatória (§10.4-b): sem ela a rota cai no fallback do SPA. */
 export const PRE_CADASTRO = PROX.preCadastro || '/quero-participar/'

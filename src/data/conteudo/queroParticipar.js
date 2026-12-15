@@ -94,7 +94,6 @@ export const DEPOIMENTOS_TXT = {
   titulo: 'Quem já participou conta.',
   escolher: 'Escolher quem fala',
   verVideo: 'Assistir ao depoimento',
-  fechar: 'Fechar',
 }
 
 /* 07 Passo a passo (B10): do interesse ao combo no balcão. */

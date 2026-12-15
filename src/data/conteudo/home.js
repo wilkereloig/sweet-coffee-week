@@ -102,7 +102,6 @@ export const NATAL = {
 
 export const VIVEU = {
   titulo: 'Quem viveu conta.',
-  link: 'Ver os depoimentos em vídeo',
   escolher: 'Escolher quem fala'
 }
 

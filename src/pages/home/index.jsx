@@ -48,7 +48,7 @@ export function HomePage({ navigate }) {
       <ComoFunciona ir={ir} />
       <TemaATema ir={ir} />
       <NaCidade />
-      <QuemViveu ir={ir} />
+      <QuemViveu />
       <Portas ir={ir} />
       <Realizadora id="hm-f2" />
       <Agradecimento />

@@ -87,7 +87,7 @@ export function ParticiparPage({ navigate }) {
 
       <section className="scw-secao scw-secao--bege" aria-labelledby="qp-falas-titulo">
         <TituloSecao id="qp-falas-titulo" desenho="depoimento" det={'#01AFCC'}>{DEPOIMENTOS_TXT.titulo}</TituloSecao>
-        <Falas id="qp-fala" falas={FALAS} rotulo={DEPOIMENTOS_TXT.escolher} verVideo={DEPOIMENTOS_TXT.verVideo} fechar={DEPOIMENTOS_TXT.fechar} />
+        <Falas id="qp-fala" falas={FALAS} rotulo={DEPOIMENTOS_TXT.escolher} verVideo={DEPOIMENTOS_TXT.verVideo} />
       </section>
 
       <Passos id="qp-passos-titulo" ancora="passos" titulo={PASSOS.titulo} passos={PASSOS.lista} />
