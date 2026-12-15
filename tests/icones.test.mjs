@@ -58,8 +58,8 @@ test('SVG de interface só nasce no registro (sem desenho solto em tela)', () =>
   // Os Olhinhos são personagem da Cartoon (manual §1.3), não ícone: o desenho tem expressões e giro próprios.
   // O cartão do voucher virtual é a arte do impresso em SVG (imagem + QR + código em mm), não ícone.
   // As três cenas dos passos da campanha são ilustrações próprias, não controles de interface.
-  // O anel do bloco Números é gráfico de dado (porcentagem), não ícone.
-  const NAO_E_ICONE = ['src/components/blocos/Numeros.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
+  // O anel do bloco Números é gráfico de dado (porcentagem), não ícone; as cenas das portas são ilustração animada.
+  const NAO_E_ICONE = ['src/components/blocos/Numeros.jsx', 'src/components/blocos/Cena.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
   const soltos = CODIGO.filter((a) => /\.jsx$/.test(a) && /<svg\b/.test(ler(a)) && !a.endsWith('scw-icons/registro.jsx') && !NAO_E_ICONE.includes(a))
   assert.deepEqual(soltos, [])
 })

@@ -19,6 +19,7 @@ import { Numeros } from '../../components/blocos/Numeros'
 import { Mosaico } from '../../components/blocos/Mosaico'
 import { Linha } from '../../components/blocos/Linha'
 import { Conversa as Falas } from '../../components/blocos/Conversa'
+import { CenaCasa, CenaApoio } from '../../components/blocos/Cena'
 import { Passos } from '../../components/blocos/Passos'
 import { Creditos } from '../../components/blocos/Creditos'
 import { FotoTexto } from '../../components/blocos/FotoTexto'
@@ -51,6 +52,7 @@ export function ParticiparPage({ navigate }) {
 
   const portas = PORTAS.lista.map((p) => ({
     ...p, tamanho: 'g', cor: 'd-participar', foto: FOTOS_PORTAS[p.id], href: `#${p.alvo}`,
+    cena: p.id === 'casa' ? <CenaCasa rotulo={p.cena} /> : <CenaApoio rotulo={p.cena} />,
     aoClicar: (e) => { setQuem(p.id); irPara(p.alvo)(e) },
   }))
 

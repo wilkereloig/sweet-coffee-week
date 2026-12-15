@@ -460,6 +460,56 @@
   .scw-num__barras-area b { font-size: 11px; }
 }
 
+/* Cenas animadas das portas (Cena.jsx, Wilker 15/12). Param no mouse, no foco,
+   fora da tela e na pausa; sem movimento, fica o quadro com tudo no lugar. */
+.scw-cena { position: absolute; inset: 0; }
+.scw-cena svg { display: block; width: 100%; height: 100%; }
+.scw-cena svg * { transform-box: fill-box; }
+.scw-cena.is-parado svg *, .scw-cena:hover svg *, .scw-cena:focus-within svg * { animation-play-state: paused !important; }
+.cn-texto { font: 900 15px/1 var(--scw-font-slab); }
+.cn-texto--g { font-size: 30px; }
+.cn-sol { transform-origin: center; animation: cn-respira 3.2s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes cn-respira { to { transform: scale(1.08) rotate(12deg); } }
+.cn-luz { transform-origin: 50% -11px; animation: cn-balanca 3s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes cn-balanca { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.cn-vapor { stroke-dasharray: 36; animation: cn-vapor 2.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+.cn-vapor--2 { animation-delay: 1.3s; }
+@keyframes cn-vapor { 0% { stroke-dashoffset: 36; opacity: 0; } 40% { opacity: 1; } 100% { stroke-dashoffset: -36; opacity: 0; } }
+.cn-braco { transform-origin: 50% 4px; transform: rotate(-58deg); animation: cn-braco 6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes cn-braco { 0%, 100% { transform: rotate(-110deg); } 35%, 60% { transform: rotate(-58deg); } 80% { transform: rotate(-110deg); } }
+.cn-doce { transform-origin: 50% 100%; animation: cn-doce 6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes cn-doce {
+  0% { transform: translateY(-36px); opacity: 0; } 10% { opacity: 1; } 35% { transform: translateY(0); }
+  39% { transform: scale(1.06, .94); } 44%, 82% { transform: none; opacity: 1; } 92% { transform: none; opacity: 0; } 100% { transform: translateY(-36px); opacity: 0; }
+}
+.cn-selo { transform-origin: center; animation: cn-selo 6s cubic-bezier(.22, 1, .36, 1) infinite; }
+@keyframes cn-selo { 0%, 38% { transform: scale(0); } 46% { transform: scale(1.14) rotate(-10deg); } 54%, 86% { transform: none; } 94%, 100% { transform: scale(0); } }
+.cn-cliente { animation: cn-cliente 6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes cn-cliente { 0% { transform: translateX(90px); opacity: 0; } 8% { opacity: 1; } 34%, 86% { transform: none; opacity: 1; } 96% { transform: none; opacity: 0; } 100% { transform: translateX(90px); opacity: 0; } }
+.cn-faixa { transform-origin: 50% 0; animation: cn-faixa 4s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes cn-faixa { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+.cn-celular { animation: cn-flutua 3s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes cn-flutua { to { transform: translateY(-5px); } }
+.cn-coracao { transform-origin: center; animation: cn-coracao 3s cubic-bezier(.22, 1, .36, 1) infinite; }
+.cn-coracao--1 { animation-delay: 1s; } .cn-coracao--2 { animation-delay: 2s; }
+@keyframes cn-coracao { 0% { transform: translateY(4px) scale(.5); opacity: 0; } 20% { opacity: 1; transform: scale(1); } 100% { transform: translateY(-26px) scale(1); opacity: 0; } }
+.cn-gente { transform: translateX(170px); animation: cn-anda 11s linear infinite; }
+@keyframes cn-anda { from { transform: translateX(-40px); } to { transform: translateX(580px); } }
+.cn-passo { animation: cn-bob .5s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes cn-bob { to { transform: translateY(-3px); } }
+.cn-perna { transform-origin: 50% 0; animation: cn-perna .5s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+.cn-perna--2 { animation-direction: alternate-reverse; }
+@keyframes cn-perna { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+.scw-raiz .scw-cena__pausa { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--scw-creme); color: var(--scw-choco); cursor: pointer; transition: transform 260ms cubic-bezier(.22, 1, .36, 1); }
+.scw-raiz .scw-cena__pausa:hover { transform: scale(1.06); }
+.scw-raiz .scw-cena__pausa:active { transform: scale(.94); }
+.scw-raiz .scw-cena__pausa:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .scw-cena svg * { animation: none !important; }
+}
+/* No celular a cena guarda 3:2 (a 2:1 da foto cortaria o chão e o céu). */
+@media (max-width: 900px) { .scw-portas__lista--par .scw-portas--g .scw-portas__foto:has(.scw-cena) { aspect-ratio: 3 / 2; } }
+
 /* Portas em card (Wilker, 15/12/2026): cada porta é um card, separado das
    outras, em todo o site. Card creme sobre a cor da página, bege sobre creme;
    sem sombra (GOSTO). A foto fica dentro, com o canto acompanhando o do card. */

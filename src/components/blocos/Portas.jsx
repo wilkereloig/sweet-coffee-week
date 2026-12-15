@@ -11,8 +11,8 @@ import { Botao } from '../Botao'
    Duas portas do mesmo peso: `par`. `clara` = sobre creme (o bloco de cor da
    página já foi usado em outra seção). `pagina` = na cor da página aberta
    (o ciano é o padrão, a cor da Home e de Quero participar).
-   Cada porta: { id, pergunta, texto, botao, botaoIcone, cor, foto, tamanho,
-   href, externo, aoClicar }.
+   Cada porta: { id, pergunta, texto, botao, botaoIcone, cor, foto, cena, tamanho,
+   href, externo, aoClicar }. `cena` (Cena.jsx) entra no lugar da foto.
    ========================================================================= */
 export function Portas({ id, titulo, desenho = 'pessoas', portas, par = false, clara = false, pagina = false, det = '#FEF0DD' }) {
   return (
@@ -21,7 +21,7 @@ export function Portas({ id, titulo, desenho = 'pessoas', portas, par = false, c
       <ul className={`scw-portas__lista${par ? ' scw-portas__lista--par' : ''}`}>
         {portas.map((p) => (
           <li key={p.id} className={`scw-portas__porta scw-portas--${p.tamanho || 'p'}`}>
-            <div className="scw-portas__foto"><FotoAcervo foto={p.foto} papel="cartao" /></div>
+            <div className="scw-portas__foto">{p.cena || <FotoAcervo foto={p.foto} papel="cartao" />}</div>
             <div className="scw-portas__texto">
               <h3>{p.pergunta}</h3>
               <p>{p.texto}</p>
