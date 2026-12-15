@@ -24,7 +24,7 @@ import { Pessoas } from '../../components/blocos/Pessoas'
 import { Ranking } from '../../components/blocos/Ranking'
 import { Chamada } from '../../components/blocos/Chamada'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
-import { fotoDoPodio, fotoSuperLover, heroPhotos, logoDaMarca } from '../../data/imageLibrary'
+import { fotoDoPodio, fotoSuperLover, heroPhotos, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
 import { ULTIMA_EDICAO } from '../../data/conteudo/home'
 import { HEROI, PODIOS, NUMEROS, COMO, LOVERS, HALL, CHAMADA } from '../../data/conteudo/sweetAwards'
 import { estatisticas, identidade, ranking } from './consulta'
@@ -40,7 +40,7 @@ const LOVERS_FOTOS = ULTIMA_EDICAO.lovers.pessoas.map(([nome, slug]) => fotoSupe
 const CONTAS = estatisticas(AWARDS_DADOS.edicoes)
 /* O ranking inteiro (Wilker, 15/12: toda a premiação fica nesta página). */
 const HALL_ITENS = ranking(AWARDS_DADOS.edicoes).map((r) => ({
-  nome: r.nome, logo: logoDaMarca(r.nome), valor: HALL.valor(r), detalhe: HALL.detalhe(r),
+  nome: r.nome, logo: logoDaMarca(r.nome), ig: instagramDaMarca(r.nome), valor: HALL.valor(r), detalhe: HALL.detalhe(r),
 }))
 
 const irPara = (id) => (e) => {
