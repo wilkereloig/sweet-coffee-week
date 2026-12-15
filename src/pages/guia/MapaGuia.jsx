@@ -49,6 +49,6 @@ export default function MapaGuia({ casas, foco, aoAbrir }) {
     m.fitBounds(b, { padding: 60, maxZoom: 14, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900 })
   }, [foco, casas])
 
-  if (erro) return <div className="gd-mapa__erro">O mapa não carregou agora. Todas as casas estão na lista acima.</div>
+  if (erro) return <div className="gd-mapa__erro">O mapa não carregou agora. As casas estão na faixa abaixo.</div>
   return <div ref={caixa} className="gd-mapa__mapa" />
 }

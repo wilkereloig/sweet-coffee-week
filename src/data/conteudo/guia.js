@@ -114,6 +114,91 @@ export const CHAMADA = {
 }
 
 export const DEMO = {
+  curta: 'Demonstração com casas fictícias',
   faixa: 'Demonstração: casas, fotos e dados fictícios, só para mostrar como o Guia vai funcionar.',
   voltar: 'Ver a página sem a demonstração',
+  sair: 'Sair',
+}
+
+/* ---------- O Guia como app (Wilker, 15/12/2026): ao entrar, a casca do site sai e
+   entra a do Guia, com abas próprias. ---------- */
+export const APP = {
+  nome: 'Guia da Doçura',
+  voltarSite: 'Voltar ao site',
+  abas: [
+    { id: 'inicio', rotulo: 'Início', desenho: 'casa' },
+    { id: 'explorar', rotulo: 'Explorar', desenho: 'busca' },
+    { id: 'mapa', rotulo: 'Mapa', desenho: 'mapa' },
+    { id: 'quero-ir', rotulo: 'Quero ir', desenho: 'coracao' },
+    { id: 'carimbos', rotulo: 'Carimbos', desenho: 'feito' },
+  ],
+  saudacao: { manha: 'Bom dia.', tarde: 'Boa tarde.', noite: 'Boa noite.' },
+  pergunta: 'O que vai ser hoje?',
+  busca: 'Buscar casa, doce ou bairro',
+  categorias: {
+    titulo: 'Tipos de casa',
+    lista: [
+      { id: 'Doceria', desenho: 'brigadeiro' },
+      { id: 'Cafeteria', desenho: 'cafe' },
+      { id: 'Confeitaria', desenho: 'fatia-de-torta' },
+      { id: 'Bolos', desenho: 'bolo' },
+      { id: 'Padaria', desenho: 'pao-de-queijo' },
+      { id: 'Sorveteria', desenho: 'sorvete' },
+      { id: 'Chocolateria', desenho: 'cookie' },
+      { id: 'Salgados', desenho: 'coxinha' },
+      { id: 'Tapiocaria', desenho: 'tapioca' },
+    ],
+  },
+  ocasioes: {
+    titulo: 'Para quê?',
+    lista: [
+      { id: 'Aniversário', desenho: 'festa', cor: '#F10767' },
+      { id: 'Presente', desenho: 'laco', cor: '#4D257E' },
+      { id: 'Café da manhã', desenho: 'espresso', cor: '#FDBB1A' },
+      { id: 'Café da tarde', desenho: 'cha', cor: '#FF4810' },
+      { id: 'Encomenda', desenho: 'delivery', cor: '#01AFCC' },
+      { id: 'Natal', desenho: 'estrela', cor: '#BE121C' },
+      { id: 'Casamento', desenho: 'coracao', cor: '#6A2C15' },
+      { id: 'Lanche', desenho: 'sanduiche', cor: '#3D1308' },
+    ],
+  },
+  abertoPerto: 'Aberto agora',
+  novas: 'Novas no Guia',
+  verTudo: 'Ver tudo',
+  sobre: { titulo: 'Como o Guia funciona', texto: 'Quem prova, como uma casa entra, o que cada selo diz.', acao: 'Saber mais' },
+  status: { aberto: 'Aberto', fechado: 'Fechado', fechaAs: 'fecha às', abreAs: 'abre às', abreDia: 'abre', hoje: 'hoje', amanha: 'amanhã' },
+  dias: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+  explorar: {
+    titulo: 'Explorar',
+    filtros: 'Filtros',
+    rapidos: [
+      { id: 'aberto', rotulo: 'Aberto agora' },
+      { id: 'perto', rotulo: 'Perto de mim' },
+      { id: 'encomenda', rotulo: 'Faz encomenda' },
+      { id: 'Sem glúten', rotulo: 'Sem glúten' },
+      { id: 'Vegano', rotulo: 'Vegano' },
+      { id: 'Sem lactose', rotulo: 'Sem lactose' },
+    ],
+    ambiente: { rotulo: 'Ambiente', opcoes: ['Para sentar', 'Balcão', 'Ao ar livre', 'Pet friendly', 'Wi-fi', 'Só encomenda'] },
+    ver: (n) => (n === 1 ? 'Ver 1 casa' : `Ver ${n} casas`),
+    resultado: (n) => (n === 1 ? '1 casa' : `${n} casas`),
+    semGeo: 'Não deu para saber onde você está. Mostrando por bairro.',
+  },
+  casa: {
+    voltar: 'Voltar',
+    compartilhar: 'Compartilhar',
+    copiado: 'Link copiado',
+    para: 'Bom para',
+    restricoes: 'A casa confirma',
+    ambiente: 'Ambiente',
+    encomenda: 'Aceita encomenda',
+    perto: 'Perto daqui',
+  },
+  mapa: { titulo: 'Mapa', semMapa: 'O mapa não carregou agora. As casas continuam na aba Explorar.' },
+  queroIr: {
+    titulo: 'Quero ir',
+    vazio: 'Toque no coração de uma casa para guardar aqui. A lista fica neste aparelho.',
+    explorar: 'Explorar casas',
+  },
+  vazioReal: 'As primeiras casas entram no Guia em breve. Cada uma só entra depois da prova.',
 }

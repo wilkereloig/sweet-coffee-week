@@ -116,7 +116,7 @@ const INSTITUTIONAL_PREVIEW = (() => {
 // Rodapé institucional: páginas onde o SiteFooter aparece. Nunca no painel interno.
 // 'vencedores' fica de fora por ora (Awards publicado ainda não revisado com footer);
 // liberar quando o institucional/Awards forem revisados.
-const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'guia', 'legal']
+const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'legal']
 
 const LEGACY_LOVERS_PATHS = ['/mapa', '/rota', '/participantes']
 const RETIRED_PUBLIC_PATHS = []
@@ -205,14 +205,17 @@ export default function App() {
   // A edição tem casca própria (src/edicao/cartoon/casca.jsx): sem cabeçalho,
   // rodapé e abas institucionais. Aviso de cookies e diálogo de acesso seguem.
   const ehEdicao = route === 'cartoon'
-  const showShell = !isInternal && !ehEdicao
+  // O Guia da Doçura é um app dentro do site (Wilker, 15/12/2026): casca e abas próprias
+  // (src/pages/guia/index.jsx), sem cabeçalho, rodapé e abas do site.
+  const ehGuia = route === 'guia'
+  const showShell = !isInternal && !ehEdicao && !ehGuia
 
   // Motor de movimento (src/hooks/useSiteMotion.js): um único ponto para todas
   // as institucionais. Fica de fora de Edições — arquivo de consulta: a coleção
   // e a galeria aparecem prontas, sem entrada encenada — e dos painéis
   // internos, que são ferramenta de trabalho.
   const conteudoRef = React.useRef(null)
-  const comMovimento = !isInternal && route !== 'edicoes' && !ehEdicao
+  const comMovimento = !isInternal && route !== 'edicoes' && !ehEdicao && !ehGuia
 
   // Trocou de página: o foco vai para o conteúdo novo (o <main>, que é
   // focável só por script). Sem isso, quem navega por teclado ou leitor de
@@ -227,7 +230,7 @@ export default function App() {
 
   return (
     <div className={`scw-raiz${showMobileNav ? ' tem-abas' : ''}`}>
-      {ehEdicao && <a href="#conteudo" className="scw-skip">Ir para o conteúdo</a>}
+      {(ehEdicao || ehGuia) && <a href="#conteudo" className="scw-skip">Ir para o conteúdo</a>}
       {showShell && (
         <>
           <a href="#conteudo" className="scw-skip">Ir para o conteúdo</a>

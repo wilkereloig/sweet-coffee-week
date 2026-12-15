@@ -108,12 +108,14 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Contato, Apoiar e `/quero-participar/` levam nota de finalidade (`NotaPrivacidade.jsx`): sem checkbox, envio nunca depende do aviso de cookies. (07-9)
 - Não preencher por suposição as pendências internas (LIA, prazo de retirada, DPO, bases legais, guarda, servidores, contratos, Turnstile, revisão jurídica). (07-9)
 
-## Guia da Doçura — `/guia-da-docura` · chocolate (cor própria ainda não definida)
-- Página em `src/pages/guia/` (index, `Ficha.jsx` folha da casa, `MapaGuia.jsx`, `icones.js`), texto em `src/data/conteudo/guia.js`, CSS `src/styles/scw-guia.css` (prefixo `gd-`).
-- Dois estados: **real** (sem casas: abertura, espera, como entra, selos, perguntas, "Pedir a avaliação" → `/contato`) e **demonstração** com `?demo` (8 casas, produtos, roteiros e notícias FICTÍCIOS de `src/data/guiaDemo.js`, faixa amarela avisando; fotos em `public/images/guia-demo/`). Sem link para o `?demo` no site; casa real entra no lugar do demo, nunca misturada.
-- Sem ranking nem níveis; filtro = botão com o filtro atual que abre folha; ficha = folha (arrasta, Esc, toca fora); "Quero ir" guarda no aparelho (`scw-guia-lista`).
-- Mapa: MapLibre 6 precisa de `setWorkerUrl(...?worker&url)` (sem isso o worker dá 404 e o mapa fica sem fundo).
-- Ícone `guia-docura` = rosquinha-bússola com agulha que procura o norte (gesto `bussola`). Selo do Guia, ícones dos selos temáticos e cor da página: pendência da marca.
+## Guia da Doçura — `/guia-da-docura/*` · app dentro do site · chocolate (cor própria ainda não definida)
+- **É um app** (Wilker, 15/12/2026): no Guia a casca do site sai (`ehGuia` em `src/App.jsx`: sem cabeçalho, rodapé, abas e botão de topo) e entra a do Guia: barra de cima ("Voltar ao site", marca, abas no computador) e abas fixas embaixo no celular: Início · Explorar · Mapa · Quero ir · Carimbos.
+- Telas com endereço próprio: `/guia-da-docura`, `/explorar` (filtros no endereço: `q`, `tipo`, `para`, `rest`, `amb`, `selo`, `aberto`, `perto`, `encomenda`), `/mapa`, `/quero-ir`, `/carimbos`, `/sobre`, `/casa/<id>`. Código: `src/pages/guia/` (`index.jsx` casca, `nucleo.js` endereço/dados/lista/horário, `partes.jsx` peças, `telas/`), texto `src/data/conteudo/guia.js` (`APP`), CSS `src/styles/scw-guia.css` (tudo sob `.gd-app-casca`, senão o reset `.scw-raiz a` vence).
+- Dois estados: **real** (sem casas: espera, como funciona, carimbos) e **demonstração** com `?demo` (18 casas, produtos, roteiros e notícias FICTÍCIOS de `src/data/guiaDemo.js`; fotos em `public/images/guia-demo/`, 11 da API OpenAI e 10 do Gemini). Sem link para o `?demo` no site; casa real entra no lugar do demo, nunca misturada.
+- Início no jeito de app de entrega: busca, tipos de casa, "Para quê?" (ocasiões em cor), aberto agora, roteiros, novas, produtos, notícias. Ordem das listas: bairro, ou mais perto com "Perto de mim" (localização só no toque). Nunca por nota: sem ranking nem níveis. Filtro = botão que abre folha.
+- Mapa: **Google Maps** (`MapaGoogle.jsx`, mesma chave e carregador da edição; o marcador é o botão). Sem chave ou chave recusada: reserva MapLibre (`MapaGuia.jsx`, precisa de `setWorkerUrl(...?worker&url)`).
+- Dado da casa: `horas {dias, abre, fecha}` dá o "Aberto · fecha às 20h"; `encomenda`, `ambiente`, `ocasioes`, `restricoes`, `selos`. "Quero ir" guarda no aparelho (`scw-guia-lista`).
+- Ícone `guia-docura` = rosquinha-bússola com agulha que procura o norte (gesto `bussola`). Selo do Guia, ícones dos selos temáticos e cor da página: pendência da marca. Em dado de texto o ícone vai em `desenho:` (o teste de ícones lê `icone:` contra o conjunto antigo).
 
 ## Descartado por não existir no código
 - `acervo/plano-site-institucional.md` (alvo de oito seções da Home): arquivo não existe. (07-1)
