@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="confeitaria bolo de andares bolo confeitado festa">
+  <path d="M12 3.5v5"/>
+  <rect x="7.5" y="8.5" width="9" height="4.5" rx="1" data-role="silhouette"/>
+  <rect x="7.5" y="8.5" width="9" height="4.5" rx="1"/>
+  <rect x="4" y="13" width="16" height="8.5" rx="2" data-role="silhouette"/>
+  <rect x="4" y="13" width="16" height="8.5" rx="2"/>
+  <path d="M7.5 17a2 2 0 0 0 3 0a2 2 0 0 0 3 0a2 2 0 0 0 3 0" data-role="detail"/>
+</svg>

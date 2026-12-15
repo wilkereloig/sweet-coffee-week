@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="espiral do bolo de rolo" data-aliases="bolos bolo de rolo fatia rocambole">
+  <circle cx="12" cy="12" r="9" data-role="silhouette"/>
+  <circle cx="12" cy="12" r="9"/>
+  <path d="M13 12a2 2 0 0 0-4 0a4 4 0 0 0 8 0" data-role="detail"/>
+</svg>

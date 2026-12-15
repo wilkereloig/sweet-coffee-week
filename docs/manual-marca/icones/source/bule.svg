@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="bico e alça do bule" data-aliases="café da tarde bule chaleira chá">
+  <circle cx="12" cy="9.5" r="1.5" data-role="silhouette"/>
+  <circle cx="12" cy="9.5" r="1.5"/>
+  <path d="M5 18a7 7 0 0 1 14 0v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" data-role="silhouette"/>
+  <path d="M5 18a7 7 0 0 1 14 0v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/>
+  <path d="M5.7 15L3 12.3"/>
+  <path d="M17.5 13h1.5a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-.5"/>
+</svg>

@@ -43,6 +43,23 @@ import i_carimbo from '../../../docs/manual-marca/icones/source/carimbo.svg?raw'
 import i_presente from '../../../docs/manual-marca/icones/source/presente.svg?raw'
 import i_arvore_natal from '../../../docs/manual-marca/icones/source/arvore-natal.svg?raw'
 import i_panetone from '../../../docs/manual-marca/icones/source/panetone.svg?raw'
+import i_docinho_forminha from '../../../docs/manual-marca/icones/source/docinho-forminha.svg?raw'
+import i_coador from '../../../docs/manual-marca/icones/source/coador.svg?raw'
+import i_bolo_andares from '../../../docs/manual-marca/icones/source/bolo-andares.svg?raw'
+import i_bolo_de_rolo from '../../../docs/manual-marca/icones/source/bolo-de-rolo.svg?raw'
+import i_pao_frances from '../../../docs/manual-marca/icones/source/pao-frances.svg?raw'
+import i_taca_sorvete from '../../../docs/manual-marca/icones/source/taca-sorvete.svg?raw'
+import i_barra_chocolate from '../../../docs/manual-marca/icones/source/barra-chocolate.svg?raw'
+import i_bandeja_salgados from '../../../docs/manual-marca/icones/source/bandeja-salgados.svg?raw'
+import i_tapioqueira from '../../../docs/manual-marca/icones/source/tapioqueira.svg?raw'
+import i_balao from '../../../docs/manual-marca/icones/source/balao.svg?raw'
+import i_nascer_do_sol from '../../../docs/manual-marca/icones/source/nascer-do-sol.svg?raw'
+import i_bule from '../../../docs/manual-marca/icones/source/bule.svg?raw'
+import i_caixa_bolo from '../../../docs/manual-marca/icones/source/caixa-bolo.svg?raw'
+import i_aliancas from '../../../docs/manual-marca/icones/source/aliancas.svg?raw'
+import i_copo_viagem from '../../../docs/manual-marca/icones/source/copo-viagem.svg?raw'
+import i_binoculos from '../../../docs/manual-marca/icones/source/binoculos.svg?raw'
+import i_mapa_rota from '../../../docs/manual-marca/icones/source/mapa-rota.svg?raw'
 
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   'curadoria': i_curadoria,
@@ -88,4 +105,21 @@ window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   'presente': i_presente,
   'arvore-natal': i_arvore_natal,
   'panetone': i_panetone,
+  'docinho-forminha': i_docinho_forminha,
+  'coador': i_coador,
+  'bolo-andares': i_bolo_andares,
+  'bolo-de-rolo': i_bolo_de_rolo,
+  'pao-frances': i_pao_frances,
+  'taca-sorvete': i_taca_sorvete,
+  'barra-chocolate': i_barra_chocolate,
+  'bandeja-salgados': i_bandeja_salgados,
+  'tapioqueira': i_tapioqueira,
+  'balao': i_balao,
+  'nascer-do-sol': i_nascer_do_sol,
+  'bule': i_bule,
+  'caixa-bolo': i_caixa_bolo,
+  'aliancas': i_aliancas,
+  'copo-viagem': i_copo_viagem,
+  'binoculos': i_binoculos,
+  'mapa-rota': i_mapa_rota,
 })

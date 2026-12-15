@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-gap="aro fino das alianças: o furo é grande de propósito" data-aliases="casamento alianças noivado bem-casado">
+  <polygon points="15.5,5.5 17.5,7.5 15.5,9.5 13.5,7.5" data-role="silhouette"/>
+  <polygon points="15.5,5.5 17.5,7.5 15.5,9.5 13.5,7.5"/>
+  <circle cx="8.5" cy="15" r="5" data-role="silhouette"/>
+  <circle cx="8.5" cy="15" r="5"/>
+  <circle cx="15.5" cy="15" r="5" data-role="silhouette"/>
+  <circle cx="15.5" cy="15" r="5"/>
+  <circle cx="8.5" cy="15" r="2" data-role="detail"/>
+  <circle cx="15.5" cy="15" r="2" data-role="detail"/>
+  <circle cx="8.5" cy="15" r="1" data-role="detail"/>
+  <circle cx="15.5" cy="15" r="1" data-role="detail"/>
+</svg>

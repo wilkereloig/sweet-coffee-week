@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="forminha de papel abre para cima" data-aliases="doceria brigadeiro docinho forminha">
+  <circle cx="12" cy="9.5" r="6.5" data-role="silhouette"/>
+  <circle cx="12" cy="9.5" r="6.5"/>
+  <path d="M12 14L19 14A1 1 0 0 1 19.95 15.32L18.6 19.32A1 1 0 0 1 17.65 20L6.35 20A1 1 0 0 1 5.4 19.32L4.05 15.32A1 1 0 0 1 5 14Z" data-role="silhouette"/>
+  <path d="M12 14L19 14A1 1 0 0 1 19.95 15.32L18.6 19.32A1 1 0 0 1 17.65 20L6.35 20A1 1 0 0 1 5.4 19.32L4.05 15.32A1 1 0 0 1 5 14Z"/>
+  <path d="M10.5 7.5h.01" data-role="detail"/>
+</svg>

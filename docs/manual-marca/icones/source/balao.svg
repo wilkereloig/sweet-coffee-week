@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="nó do balão tem lados inclinados" data-aliases="aniversário balão festa">
+  <ellipse cx="12" cy="8.5" rx="6" ry="6.5" data-role="silhouette"/>
+  <ellipse cx="12" cy="8.5" rx="6" ry="6.5"/>
+  <polygon points="12,15 14,19 10,19" data-role="silhouette"/>
+  <polygon points="12,15 14,19 10,19"/>
+  <path d="M12 19v3"/>
+  <path d="M10.5 6.5h.01" data-role="detail"/>
+</svg>
