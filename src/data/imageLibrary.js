@@ -98,6 +98,41 @@ export function editionCover(code) {
   return editionPhotos(code)[0] || null
 }
 
+/* Capa de cada edição na lista de temas da Home = um combo COMPLETO (doce,
+   salgado e bebida na mesma foto), escolhido foto a foto em 15/12/2026
+   (Wilker: "sempre use uma foto do combo completo"). Sem personagem nem marca
+   de terceiro em destaque. 2016, 2017.1 e 2018.2 não ligam foto e marca: sai
+   a foto da galeria da edição. */
+const CAPA_COMBO = {
+  '2016': '/images/edicoes/2016/02.webp',
+  '2017.1': '/images/edicoes/2017.1/02.webp',
+  '2017.2': '/images/edicoes/2017.2/combos/fritz.webp',
+  '2018.1': '/images/edicoes/2018.1/combos/parma-doces.webp',
+  '2018.2': '/images/edicoes/2018.2/09.webp',
+  '2019.1': '/images/edicoes/2019.1/combos/sodie-doces.webp',
+  '2019.2': '/images/edicoes/2019.2/combos/jana-s-cakes.webp',
+  '2020.1': '/images/edicoes/2020.1/combos/very-sugar.webp',
+  '2020.2': '/images/edicoes/2020.2/combos/very-sugar.webp',
+  '2021.1': '/images/edicoes/2021.1/combos/rafaela-fontes-chocolateria.webp',
+  '2021.2': '/images/edicoes/2021.2/combos/bell-s-cafe.webp',
+  '2022': '/images/edicoes/2022/combos/douce-di-maria.webp',
+  '2023': '/images/edicoes/2023/combos/douce-di-maria.webp',
+  '2024': '/images/edicoes/2024/combos/caramel-healthy-food.webp',
+  '2025': '/images/edicoes/2025/combos/aroma-cafe.webp',
+  '2026.1': '/images/combos/parma-doces/main.jpg',
+  '2026.2': '/images/edicoes/2026.2/combos/jolie-cafe-patisserie.webp',
+}
+
+/** Combo completo que representa a edição (com a marca, quando o acervo liga), ou a capa. */
+export function editionComboCover(code) {
+  const src = CAPA_COMBO[code]
+  if (!src) return editionCover(code)
+  const combo = editionCombos(code).find((c) => c.src === src)
+  if (combo) return combo
+  const foto = editionPhotos(code).find((f) => f.src === src)
+  return foto ? { ...foto, alt: `Combo na edição ${editionLabel(code)} do Sweet & Coffee Week` } : editionCover(code)
+}
+
 /** Recorte de N fotos da edição (mosaicos), preservando a ordem do acervo. */
 export function editionMosaic(code, n = 3) {
   return editionPhotos(code).slice(0, n)

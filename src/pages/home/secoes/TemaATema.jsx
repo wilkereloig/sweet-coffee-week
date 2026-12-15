@@ -1,8 +1,7 @@
 import React from 'react'
 import { TituloSecao } from '../../../components/TituloSecao'
 import SWEET_COFFEE_HISTORY from '../../../data/sweetCoffeeHistory'
-import { editionCover, editionPhotos, fotoPremiado } from '../../../data/imageLibrary'
-import { CARTOON_AWARDS } from '../../../data/cartoonAwardsResults'
+import { editionComboCover } from '../../../data/imageLibrary'
 import { TEMAS as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
 import { FotoAcervo } from '../../../components/FotoAcervo'
@@ -12,12 +11,12 @@ import { useMovimentoReduzido } from '../../../hooks/useCrossfade'
 /* ============================================================================
    04 Tema a tema como cardápio (Wilker 12/12: a galeria que passava as 17
    edições uma a uma "não faz sentido"). Os 17 temas ficam à vista ao mesmo
-   tempo, do mais novo ao mais antigo, para a pessoa escolher por onde começar;
+   tempo, do mais novo ao mais antigo: o histórico, cada tema leva à edição;
    no mouse ou no foco, a foto real da edição aparece ao lado, na cor do tema.
    Sem mouse em cima, a foto passa sozinha pelas edições a cada 3,5 s (Wilker
    12/12); a legenda da foto diz qual é; para no mouse, no foco, fora da tela e
    no botão de pausa. No celular, faixa que desliza com a foto de cada edição e o próximo à vista.
-   Foto: capa do acervo; na Cartoon, o Melhor Salgado premiado; na Lovers, a 2ª foto.
+   Foto: um combo completo de cada edição (Wilker 15/12), em imageLibrary.editionComboCover.
    ========================================================================= */
 
 const CORES = [
@@ -27,17 +26,7 @@ const CORES = [
 
 const nomeTema = (e) => String(e.tema || e.nome || '').replace(/^S&C\s*\/\s*/, '')
 
-const fotoDa = (e) => {
-  if (e.id === '2026.2') {
-    /* Melhor Salgado, não o Melhor Combo: este já abre o pódio logo acima (crítica 12/12). */
-    const vencedor = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Salgado')?.pod.find((p) => p.pos === 1)?.nomes[0]
-    const f = vencedor && fotoPremiado('2026.2', 'Melhor Salgado', vencedor)
-    if (f) return f
-  }
-  /* A capa da Lovers também gira no Como funciona: aqui vai a segunda foto da edição. */
-  if (e.id === '2026.1' && editionPhotos(e.id)[1]) return editionPhotos(e.id)[1]
-  return editionCover(e.id)
-}
+const fotoDa = (e) => editionComboCover(e.id)
 
 const TEMAS = [...(SWEET_COFFEE_HISTORY.edicoes || [])]
   .map((e) => ({ codigo: e.id, tema: nomeTema(e), ano: String(e.id).slice(0, 4), foto: fotoDa(e) }))

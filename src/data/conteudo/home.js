@@ -81,7 +81,8 @@ export const COMO = {
 }
 
 export const TEMAS = {
-  titulo: 'Dezessete temas. Escolha por onde começar.',
+  /* Histórico, não chamada de ação (Wilker 15/12): cada tema abre a edição. */
+  titulo: 'A história em dezessete temas, com os combos e as casas de cada edição.',
   etiqueta: (ano) => `Edição ${ano}`,
   ver: 'Ver a edição',
   botoes: ['Ver todas as edições'],
