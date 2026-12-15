@@ -26,15 +26,15 @@ export const CURIOSIDADES = {
     grupo: 'E mais',
     temas: (temas, edicoes) => ({ texto: `${temas} temas`, mede: `em ${edicoes} edições: a primeira, em 2016, não teve tema` }),
     edicoes: (n) => ({ texto: `${n}`, mede: 'edições desde 2016' }),
-    mencao: { texto: '1 Menção Honrosa', mede: 'em 2021.1 (Séries), em Encantamento em Loja, para quatro casas' },
-    nota: 'Nenhum fato compara uma edição com outra.',
   },
   marcas: {
     titulo: 'Todas as marcas que já participaram.',
     rotuloBusca: 'Procure uma marca',
     dica: 'Digite parte do nome',
     indice: 'Letras',
-    contagem: (n, total) => (n === total ? `${total} marcas` : `${n} de ${total} marcas`),
+    /* Só diz quantas achou durante a busca: contagem fixa no topo da lista,
+       não (GOSTO, viver-bem 22/11). */
+    contagem: (n, total) => (n === total ? '' : `${n} de ${total} marcas`),
     vazio: (termo) => `Nenhuma marca com “${termo}”. Tente parte do nome.`,
     edicoes: (n) => (n === 1 ? '1 edição' : `${n} edições`),
     abrir: (nome) => `Ver as edições de ${nome}`,

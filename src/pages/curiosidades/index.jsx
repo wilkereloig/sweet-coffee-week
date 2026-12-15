@@ -17,14 +17,14 @@ import { Ranking } from '../../components/blocos/Ranking'
 import { Numeros } from '../../components/blocos/Numeros'
 import { Chamada } from '../../components/blocos/Chamada'
 import festivalFacts from '../../data/festivalFacts'
-import { heroPhotos, logoDaMarca } from '../../data/imageLibrary'
+import { heroPhotos, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
 import { CURIOSIDADES as T } from '../../data/conteudo/curiosidades'
 import { marcasDoFestival, maisParticiparam, temasDiferentes, totalEdicoes } from './consulta'
 import { TodasAsMarcas } from './TodasAsMarcas'
 
 const MARCAS = marcasDoFestival()
 const VOLTARAM = maisParticiparam(MARCAS, 10).map((m) => ({
-  nome: m.nome, logo: logoDaMarca(m.nome), valor: T.voltaram.valor(m.n), detalhe: T.voltaram.detalhe(m),
+  nome: m.nome, logo: logoDaMarca(m.nome), ig: instagramDaMarca(m.nome), valor: T.voltaram.valor(m.n), detalhe: T.voltaram.detalhe(m),
 }))
 const F = festivalFacts
 const NUMEROS = [
@@ -34,7 +34,8 @@ const NUMEROS = [
 ]
 const GRUPO = {
   titulo: T.fatos.grupo,
-  itens: [T.fatos.temas(temasDiferentes(), totalEdicoes), T.fatos.edicoes(totalEdicoes), T.fatos.mencao],
+  /* A Menção Honrosa é premiação: mora no Sweet Awards (Wilker, 15/12). */
+  itens: [T.fatos.temas(temasDiferentes(), totalEdicoes), T.fatos.edicoes(totalEdicoes)],
 }
 /* As fotos das marcas nas lojas (acervo de agosto/2026). */
 const FOTOS = heroPhotos('apoiar').slice(0, 5)
@@ -62,7 +63,7 @@ export function CuriosidadesPage({ navigate }) {
         <p className="scw-ranking__nota">{T.voltaram.nota(totalEdicoes)}</p>
       </Ranking>
 
-      <Numeros id="cu-fatos-titulo" titulo={T.fatos.titulo} desenho="estrela" numeros={NUMEROS} grupo={GRUPO} nota={T.fatos.nota} pagina />
+      <Numeros id="cu-fatos-titulo" titulo={T.fatos.titulo} desenho="estrela" numeros={NUMEROS} grupo={GRUPO} pagina />
 
       <TodasAsMarcas marcas={MARCAS} navigate={navigate} />
 
