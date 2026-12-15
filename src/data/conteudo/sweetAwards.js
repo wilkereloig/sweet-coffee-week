@@ -30,6 +30,7 @@ export const PODIOS = {
   folhaTitulo: 'As edições premiadas',
   fechar: 'Fechar',
   verEdicao: 'Ver a edição',
+  verTodas: (n) => `Ver as ${n} categorias`,
   trilhas: { juri_tecnico: 'Júri Técnico', sweet_lovers: 'Sweet Lovers' },
   /* Categorias que a Cartoon não teve (as outras: conteudo/home.js). */
   categorias: { 'Melhor Sabor': ['Sabor', 'coracao'], 'Delivery/Takeaway': ['Delivery', 'trajeto'] },

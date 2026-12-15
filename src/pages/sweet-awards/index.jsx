@@ -18,7 +18,6 @@ import React from 'react'
 import { Botao } from '../../components/Botao'
 import { TituloSecao } from '../../components/TituloSecao'
 import { HeroiForma } from '../../components/blocos/HeroiForma'
-import { Podio } from '../../components/blocos/Podio'
 import { Numeros } from '../../components/blocos/Numeros'
 import { Passos } from '../../components/blocos/Passos'
 import { Pessoas } from '../../components/blocos/Pessoas'
@@ -29,7 +28,7 @@ import { fotoDoPodio, fotoSuperLover, heroPhotos, logoDaMarca } from '../../data
 import { ULTIMA_EDICAO } from '../../data/conteudo/home'
 import { HEROI, PODIOS, NUMEROS, COMO, LOVERS, HALL, CHAMADA } from '../../data/conteudo/sweetAwards'
 import { estatisticas, identidade, ranking } from './consulta'
-import { SeletorEdicao } from './SeletorEdicao'
+import { Vencedores } from './Vencedores'
 
 /* Da mais recente para a mais antiga; a primeira abre o pódio. */
 const EDICOES = AWARDS_DADOS.edicoes.slice().reverse()
@@ -72,19 +71,20 @@ export function HistoricoAwardsPage({ navigate }) {
 
       <section id="podios" className="scw-secao scw-sa-podios" aria-labelledby="sa-podios-titulo">
         <TituloSecao id="sa-podios-titulo" desenho="medalha" cor="#FEF0DD" det="#FDBB1A">{PODIOS.titulo}</TituloSecao>
+        <Vencedores
+          edicoes={EDICOES}
+          atual={code}
+          escolher={setCode}
+          categorias={CATEGORIAS}
+          trilhas={temDuas ? PODIOS.trilhas : {}}
+          fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca, identidade(marca))}
+          logoDe={logoDaMarca}
+          textos={PODIOS}
+        />
         <div className="scw-sa-podios__edicao">
-          <SeletorEdicao edicoes={EDICOES} atual={code} escolher={setCode} textos={PODIOS} />
           <p>{ed.periodo}. {ed.nota}</p>
           <a className="scw-saiba" href={`/edicoes/${code}`} onClick={ir(`/edicoes/${code}`)}>{PODIOS.verEdicao}</a>
         </div>
-        <Podio
-          cats={ed.cats}
-          categorias={CATEGORIAS}
-          trilhas={temDuas ? PODIOS.trilhas : {}}
-          chave={code}
-          fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca, identidade(marca))}
-          logoDe={logoDaMarca}
-        />
         {ed.mencao && (
           <p className="scw-sa-podios__mencao"><b>{PODIOS.mencao(ed.mencao.categoria)}</b> {ed.mencao.nomes.join(', ')}.</p>
         )}
