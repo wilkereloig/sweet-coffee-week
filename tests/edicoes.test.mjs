@@ -74,9 +74,11 @@ test('anos com duas edições se explicam sem ".1"/".2"', () => {
   }
 })
 
-test('cada edição tem capa do próprio acervo e marca oficial', () => {
+test('cada edição tem capa do próprio acervo e marca oficial', async () => {
+  const { editionCombos, editionPhotos } = await import('../src/data/imageLibrary.js')
   for (const e of A.EDICOES) {
-    assert.ok(e.capa && e.capa.src.startsWith(`/images/edicoes/${e.code}/`), `${e.code}: capa de outra edição`)
+    const daEdicao = [...editionCombos(e.code), ...editionPhotos(e.code)].map((f) => f.src)
+    assert.ok(e.capa && daEdicao.includes(e.capa.src), `${e.code}: capa de outra edição`)
     assert.ok(e.marca.logo, `${e.code}: marca da edição`)
   }
   for (const f of A.fotosAbertura()) assert.match(f.src, /^\/images\/edicoes\//)

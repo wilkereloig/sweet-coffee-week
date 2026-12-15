@@ -2,41 +2,35 @@
  * Edições — identidade editorial das 17 edições e textos de interface da página.
  *
  * Aqui só mora o que é EDITORIAL: o tema como a página o apresenta, a etapa
- * (a frase curta que acompanha o ano no detalhe) e a foto de capa escolhida
- * para a coleção. Dado histórico (período, marcas, premiação, fotos) continua
+ * (a frase curta que acompanha o ano no detalhe). Dado histórico (período, marcas, premiação, fotos) continua
  * vindo das fontes de sempre — src/data/handoff/edicoesData.js,
  * src/data/handoff/awardsData.js e src/data/imageLibrary.js — e o texto longo
  * (lead, marco, curiosidade, legado) de src/data/edicoesNarrativa.js.
  *
- * `capa` é o número da foto no acervo da edição (a ordem de editionPhotos),
- * escolhida em 13/10/2026 olhando as 190 fotos: a que melhor resume o tema,
- * alternando detalhe de combo, composição completa e registro de gente.
- * A Cartoon (2026.2, registrada em 16/11/2026) não tem registros avulsos: o
- * acervo dela são os 27 combos por marca, e a capa é um deles.
- * O índice é só uma escolha — o caminho continua sendo montado por
- * imageLibrary.editionPhotos().
+ * A capa de cada edição é uma foto de combo completo, escolhida em
+ * src/data/imageLibrary.js (editionComboCover; Wilker, 15/12/2026).
  */
 export const CENAS = [
-  { code: '2016',   tema: 'Início',              etapa: 'O primeiro circuito',  capa: 2 },
-  { code: '2017.1', tema: 'Páscoa',              etapa: 'Chocolate e presente', capa: 1 },
-  { code: '2017.2', tema: 'Doces do Mundo',      etapa: 'Viagem gastronômica',  capa: 2 },
-  { code: '2018.1', tema: 'Namorados',           etapa: 'Afeto à mesa',         capa: 12 },
-  { code: '2018.2', tema: 'Sabores da Infância', etapa: 'Memória afetiva',      capa: 9 },
-  { code: '2019.1', tema: 'Pâtisserie Francesa', etapa: 'Técnica e elegância',  capa: 1 },
-  { code: '2019.2', tema: 'Contos de Fadas',     etapa: 'Imaginação',           capa: 7 },
-  { code: '2020.1', tema: 'No Ritmo da Música',  etapa: 'Trilha sonora',        capa: 5 },
-  { code: '2020.2', tema: 'Heróis & Vilões',     etapa: 'Cultura pop',          capa: 4 },
-  { code: '2021.1', tema: 'Séries',              etapa: 'Maratona de sabores',  capa: 4 },
-  { code: '2021.2', tema: 'Terras Potiguares',   etapa: 'Identidade local',     capa: 9 },
-  { code: '2022',   tema: 'Movies',              etapa: 'Cinema',               capa: 7 },
-  { code: '2023',   tema: 'Trip',                etapa: 'Rota pelo mundo',      capa: 5 },
-  { code: '2024',   tema: 'Books',               etapa: 'Literatura e café',    capa: 8 },
-  { code: '2025',   tema: 'Celebration',         etapa: 'Festa e rito',         capa: 2 },
-  { code: '2026.1', tema: 'Lovers',              etapa: 'Especial 10 anos',     capa: 4 },
+  { code: '2016',   tema: 'Início',              etapa: 'O primeiro circuito' },
+  { code: '2017.1', tema: 'Páscoa',              etapa: 'Chocolate e presente' },
+  { code: '2017.2', tema: 'Doces do Mundo',      etapa: 'Viagem gastronômica' },
+  { code: '2018.1', tema: 'Namorados',           etapa: 'Afeto à mesa' },
+  { code: '2018.2', tema: 'Sabores da Infância', etapa: 'Memória afetiva' },
+  { code: '2019.1', tema: 'Pâtisserie Francesa', etapa: 'Técnica e elegância' },
+  { code: '2019.2', tema: 'Contos de Fadas',     etapa: 'Imaginação' },
+  { code: '2020.1', tema: 'No Ritmo da Música',  etapa: 'Trilha sonora' },
+  { code: '2020.2', tema: 'Heróis & Vilões',     etapa: 'Cultura pop' },
+  { code: '2021.1', tema: 'Séries',              etapa: 'Maratona de sabores' },
+  { code: '2021.2', tema: 'Terras Potiguares',   etapa: 'Identidade local' },
+  { code: '2022',   tema: 'Movies',              etapa: 'Cinema' },
+  { code: '2023',   tema: 'Trip',                etapa: 'Rota pelo mundo' },
+  { code: '2024',   tema: 'Books',               etapa: 'Literatura e café' },
+  { code: '2025',   tema: 'Celebration',         etapa: 'Festa e rito' },
+  { code: '2026.1', tema: 'Lovers',              etapa: 'Especial 10 anos' },
   /* `ilustrativa`: as fotos de combo da Cartoon trazem o cenário criado para o
      tema de cada casa — a galeria diz isso (§6.12: imagem que não é registro
      cru se identifica). */
-  { code: '2026.2', tema: 'Cartoon',             etapa: 'Universo da animação', capa: 1, ilustrativa: true },
+  { code: '2026.2', tema: 'Cartoon',             etapa: 'Universo da animação', ilustrativa: true },
 ]
 
 /* Vídeo de lançamento da edição no Instagram oficial (link limpo, sem parâmetro
@@ -47,8 +41,8 @@ export const LANCAMENTOS = {
 }
 
 /* Abertura da página: quatro registros de edições diferentes — um par de mãos,
-   uma mesa montada, um gesto de servir e um doce de perto. Mesma regra da
-   capa: [edição, número da foto]; o caminho sai de editionPhotos(). */
+   uma mesa montada, um gesto de servir e um doce de perto.
+   [edição, número da foto]; o caminho sai de editionPhotos(). */
 export const FOTOS_ABERTURA = [
   ['2018.2', 11],
   ['2017.1', 9],
@@ -138,6 +132,9 @@ export const PAGINA = {
     titulo: 'Todas as edições, uma a uma.',
     navegar: 'Ir para a edição',
     ver: (tema) => `Ver a edição ${tema}`,
+    /* O que a pessoa encontra ao entrar (Wilker 15/12: a lista é histórico,
+       e cada edição mostra como funcionou, os combos e quem participou). */
+    conhecer: (n) => (n ? `Ver os combos e as ${n} marcas` : 'Ver os combos e as marcas'),
     marcas: (n) => (n === 1 ? '1 marca' : `${n} marcas`),
   },
   chamada: {

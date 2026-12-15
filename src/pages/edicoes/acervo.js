@@ -4,7 +4,7 @@
  * Funções puras, sem React: tests/edicoes.test.mjs confere ordem, anos,
  * períodos, contagens, vizinhas e a leitura da rota contra a base real.
  *
- *   src/data/conteudo/edicoes.js     → tema, etapa, capa (editorial)
+ *   src/data/conteudo/edicoes.js     → tema e etapa (editorial)
  *   src/data/handoff/edicoesData.js  → período, marcas, contagem, curiosidades
  *   src/data/handoff/awardsData.js   → categorias e pódios do Sweet Awards
  *   src/data/edicoesNarrativa.js     → lead, marco, curiosidade, legado
@@ -18,7 +18,7 @@ import { CENAS, FOTOS_ABERTURA, LANCAMENTOS, PREMIACAO } from '../../data/conteu
 import { EDICOES_DADOS } from '../../data/handoff/edicoesData.js'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData.js'
 import { EDICOES_NARRATIVA } from '../../data/edicoesNarrativa.js'
-import { editionCombos, editionPhotos, videoLancamentoEdicao } from '../../data/imageLibrary.js'
+import { editionComboCover, editionCombos, editionPhotos, videoLancamentoEdicao } from '../../data/imageLibrary.js'
 import { editionMark } from '../../data/editionAssets.js'
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
@@ -43,7 +43,6 @@ function resumo(cena) {
   const d = EDICOES_DADOS[cena.code] || {}
   const ano = cena.code.slice(0, 4)
   const ordem = /\.(\d)$/.exec(cena.code)
-  const fotos = editionPhotos(cena.code)
   return {
     code: cena.code,
     tema: cena.tema,
@@ -55,7 +54,9 @@ function resumo(cena) {
     mes: mesDeInicio(d.periodo),
     n: typeof d.n === 'number' ? d.n : null,
     marca: editionMark(cena.code),
-    capa: fotos[(cena.capa || 1) - 1] || fotos[0] || null,
+    /* Capa = foto de um combo completo (doce, salgado e bebida), escolhida
+       em imageLibrary.editionComboCover (Wilker, 15/12/2026). */
+    capa: editionComboCover(cena.code),
     href: `#/edicoes/${cena.code}`,
   }
 }

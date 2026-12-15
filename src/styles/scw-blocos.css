@@ -940,7 +940,6 @@
 .scw-ed-cap__foto { display: block; aspect-ratio: 4 / 3; border-radius: var(--scw-r, 24px); overflow: hidden; background: var(--scw-creme); }
 .scw-ed-cap__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--mo-curva, cubic-bezier(.22, 1, .36, 1)); }
 .scw-ed-cap.is-vivo .scw-ed-cap__foto img, .scw-ed-cap__foto:hover img { scale: 1.04; }
-.scw-ed-cap__foto .scw-ed-cap__marca { object-fit: contain; padding: 12%; }
 .scw-ed-cap__texto { display: grid; justify-items: start; gap: 12px; }
 .scw-ed-cap__quando { margin: 0; font: 400 16px/1.3 var(--scw-font-texto); }
 .scw-ed-cap__quando b { display: inline-grid; place-items: center; min-width: 76px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--scw-choco); color: var(--scw-creme); font: 900 16px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; transition: background-color var(--mo-aba, 320ms) var(--mo-curva, ease), color var(--mo-aba, 320ms) var(--mo-curva, ease); }

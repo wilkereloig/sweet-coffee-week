@@ -10,7 +10,8 @@ import { detalhe } from '../acervo'
  * À esquerda (no celular, no alto), o trilho com o ano e o tema de cada
  * edição: fica preso ao rolar e acende a edição que está no meio da tela.
  * Tocar num ano leva ao capítulo dele. Cada capítulo traz a capa, o tema, o
- * período, o número de marcas, a frase da edição e a porta para o detalhe.
+ * período, o número de marcas, a frase da edição e a porta para o detalhe
+ * (os combos e as marcas). A capa é a foto de um combo completo.
  *
  * Só anda por escolha de quem lê: nada troca sozinho, nada captura teclado.
  * O trilho segue a rolagem por IntersectionObserver.
@@ -75,16 +76,14 @@ export function LinhaDoTempo({ edicoes, abrir }) {
           {capitulos.map((c) => (
             <li key={c.code} id={`ed-${c.code}`} data-edicao={c.code} className={`scw-ed-cap${atual === c.code ? ' is-vivo' : ''}`}>
               <a className="scw-ed-cap__foto" href={c.href.replace('#', '')} onClick={abrir(c.code)} tabIndex={-1} aria-hidden="true">
-                {c.ilustrativa && c.marca?.logo
-                  ? <img className="scw-ed-cap__marca" src={c.marca.logo} alt="" loading="lazy" decoding="async" />
-                  : <FotoAcervo foto={c.capa} papel="cartao" />}
+                <FotoAcervo foto={c.capa} papel="cartao" />
               </a>
               <div className="scw-ed-cap__texto">
                 <p className="scw-ed-cap__quando"><b>{c.code}</b> · {c.etapa}</p>
                 <h3 tabIndex={-1}>{c.tema}</h3>
                 <p className="scw-ed-cap__ficha">{c.periodo}{c.n != null ? ` · ${T.marcas(c.n)}` : ''}</p>
                 {c.lead && <p className="scw-ed-cap__lead">{c.lead}</p>}
-                <a className="scw-saiba" href={c.href.replace('#', '')} onClick={abrir(c.code)}>{T.ver(c.tema)}</a>
+                <a className="scw-saiba" href={c.href.replace('#', '')} onClick={abrir(c.code)} aria-label={`${T.ver(c.tema)}: ${T.conhecer(c.n)}`}>{T.conhecer(c.n)}</a>
               </div>
             </li>
           ))}
