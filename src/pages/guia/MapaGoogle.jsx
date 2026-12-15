@@ -37,7 +37,7 @@ function carregarGoogle() {
 
 const umaVez = (fazer) => { let ultimo = 0; return () => { const t = performance.now(); if (t - ultimo < 400) return; ultimo = t; fazer() } }
 
-export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoFalhar, eu }) {
+export default function MapaGoogle({ casas, selecionada, realce, aoSelecionar, foco, aoFalhar, eu }) {
   const caixa = React.useRef(null)
   const mapa = React.useRef(null)
   const marcadores = React.useRef(new Map())
@@ -87,11 +87,16 @@ export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoF
     }
   }, [casas, aoSelecionar, aoFalhar])
 
+  // Realce (mouse sobre o cartão, no computador) acende o pino sem mexer no mapa; escolher centraliza.
   React.useEffect(() => {
+    const ativo = realce || selecionada
     marcadores.current.forEach(({ el, mk }, id) => {
-      el.classList.toggle('is-sel', id === selecionada)
-      mk.zIndex = id === selecionada ? 10 : 1
+      el.classList.toggle('is-sel', id === ativo)
+      mk.zIndex = id === ativo ? 10 : 1
     })
+  }, [realce, selecionada, pronto])
+
+  React.useEffect(() => {
     const c = casas.find((x) => x.id === selecionada)
     if (c && mapa.current) mapa.current.panTo({ lat: c.lat, lng: c.lng })
   }, [selecionada, casas, pronto])
@@ -104,8 +109,8 @@ export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoF
     if (!alvo.length) return
     const b = new g.LatLngBounds()
     alvo.forEach((c) => b.extend({ lat: c.lat, lng: c.lng }))
-    // Folga embaixo para a faixa de casas e em cima para os botões: nenhum pino fica escondido.
-    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, { top: 72, right: 32, bottom: 170, left: 32 })
+    // Celular: folga embaixo para a faixa de casas e em cima para os botões. Computador: a lista fica fora do mapa.
+    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, window.matchMedia('(max-width: 900px)').matches ? { top: 72, right: 32, bottom: 170, left: 32 } : 64)
   }, [foco, casas, pronto])
 
   React.useEffect(() => {

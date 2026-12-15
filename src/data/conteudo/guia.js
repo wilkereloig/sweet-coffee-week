@@ -194,7 +194,7 @@ export const APP = {
     encomenda: 'Aceita encomenda',
     perto: 'Perto daqui',
   },
-  mapa: { titulo: 'Mapa', perto: 'Mostrar onde estou', semPosicao: 'Não deu para achar sua localização. Confira a permissão do navegador.', semMapa: 'O mapa não carregou agora. As casas continuam na aba Explorar.' },
+  mapa: { titulo: 'Mapa', perto: 'Mostrar onde estou', semPosicao: 'Não deu para achar sua localização. Confira a permissão do navegador.', semMapa: 'O mapa não carregou agora. As casas continuam na aba Explorar.', nenhuma: 'Nenhuma casa aberta agora nesta cidade.' },
   queroIr: {
     titulo: 'Quero ir',
     vazio: 'Toque no coração de uma casa para guardar aqui. A lista fica neste aparelho.',
