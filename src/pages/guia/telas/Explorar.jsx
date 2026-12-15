@@ -96,7 +96,9 @@ export default function Explorar({ dados, endereco, lista, alternar }) {
             {APP.explorar.filtros}{nFiltros > 0 && <span className="gd-chip__n">{nFiltros}</span>}
           </button>
           {APP.explorar.rapidos.map((r) => (
-            <button key={r.id} type="button" className="gd-chip" aria-pressed={ligado(r.id)} onClick={() => rapido(r.id)}>{r.rotulo}</button>
+            <button key={r.id} type="button" className="gd-chip gd-chip--ic" aria-pressed={ligado(r.id)} onClick={() => rapido(r.id)}>
+              <IconeSCW nome={r.desenho} cor={ligado(r.id) ? '#FEF0DD' : CHOCO} tamanho={20} contorno={!ligado(r.id)} />{r.rotulo}
+            </button>
           ))}
         </div>
         {(f.tipo.length > 0 || f.para.length > 0) && (

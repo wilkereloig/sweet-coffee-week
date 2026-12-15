@@ -60,6 +60,9 @@ import i_aliancas from '../../../docs/manual-marca/icones/source/aliancas.svg?ra
 import i_copo_viagem from '../../../docs/manual-marca/icones/source/copo-viagem.svg?raw'
 import i_binoculos from '../../../docs/manual-marca/icones/source/binoculos.svg?raw'
 import i_mapa_rota from '../../../docs/manual-marca/icones/source/mapa-rota.svg?raw'
+import i_folha from '../../../docs/manual-marca/icones/source/folha.svg?raw'
+import i_sem_gluten from '../../../docs/manual-marca/icones/source/sem-gluten.svg?raw'
+import i_sem_lactose from '../../../docs/manual-marca/icones/source/sem-lactose.svg?raw'
 
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   'curadoria': i_curadoria,
@@ -122,4 +125,7 @@ window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   'copo-viagem': i_copo_viagem,
   'binoculos': i_binoculos,
   'mapa-rota': i_mapa_rota,
+  'folha': i_folha,
+  'sem-gluten': i_sem_gluten,
+  'sem-lactose': i_sem_lactose,
 })
