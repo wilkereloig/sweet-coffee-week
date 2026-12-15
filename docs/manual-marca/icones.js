@@ -9,7 +9,7 @@
     mapa:[2,3],relogio:[2],calendario:[5],busca:[3],compartilhar:[2,3],'link-externo':[2],foto:[2],
     usuario:[2,3],sair:[2,3],engrenagem:[2],lapis:[2],lixeira:[3,4],mais:[2],upload:[2,3],download:[2,3],
     alerta:[2,3],sucesso:[2],info:[2,3],apoiador:[3,4],
-    'bebida-gelada':[3],pote:[3],combo:[4,5,8],'manga-confeitar':[2,3],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],'guia-docura':[2,3,4,5],play:[2],avaliacao:[4],curadoria:[2,3],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[4,5],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[3],novo:[2,3],festa:[3,4,5],duvidas:[2,3,4],marcas:[0,1],
+    'bebida-gelada':[3],pote:[3],combo:[4,5,8],'manga-confeitar':[2,3],pata:[2,3,4,5,6,7,8,9],acessivel:[3],folha:[3],guia:[2],'guia-docura':[2,3,6,7,8,9],play:[2],avaliacao:[4],curadoria:[2,3],atendimento:[3,4],tema:[2,3],edicao:[0,1],moedas:[0,1],compra:[2,3],apoio:[3,4],operacao:[2,3],cupcake:[4,5],'pao-de-queijo':[2],pessoas:[0,1,2,3],descobrir:[2],alcance:[0,1],trajeto:[2,3],imprensa:[2,4,5,6],feito:[2],erro:[2,3],cadeado:[3],documento:[2,3,4],depoimento:[2,3],instagram:[2,3],historico:[2],pausa:[2,3],impacto:[3],coco:[3],novo:[2,3],festa:[3,4,5],duvidas:[2,3,4],marcas:[0,1],
     'sem-gluten':[9],envelope:[2,3],loja:[0,1],megafone:[2],'sem-lactose':[4],delivery:[3,4],carro:[2],wifi:[0,1],
     brigadeiro:[2,3],donut:[2,3,4,5],'fatia-de-torta':[3,4],sorvete:[0,1],picole:[3],cookie:[2,3,4],pudim:[3],macaron:[4],
     empada:[2],pastel:[2],sanduiche:[2],tapioca:[2,3],
@@ -22,7 +22,7 @@
     'bebida-gelada':['serve'],bolo:['chama',[4,5]],brigadeiro:['salto'],busca:['olha'],cadeado:['tremor'],'cafe-gelado':['pula',[2,3,5]],cafe:['vapor',[4,5]],calendario:['folheia'],carregando:['gira'],carro:['avanca'],casa:['salto'],
     cha:['folha',[4,5]],coco:['rola'],colher:['mexe'],combo:['trio',[[0,1,2,3,4,5],[6,7,8],[9,10]]],'manga-confeitar':['aperta'],compartilhar:['diagonal'],compra:['salto'],cookie:['acende',[2,3,4]],coracao:['bate'],coxinha:['gelatina'],cupcake:['cereja',[4,5]],curadoria:['brilha'],
     delivery:['avanca'],depoimento:['fala'],descobrir:['olha'],documento:['folheia'],donut:['rola'],download:['desce',[2,3]],duvidas:['inclina'],edicao:['folheia'],empada:['aperta'],engrenagem:['gira60'],envelope:['aba',[2,3]],erro:['tremor'],
-    espresso:['vapor',[4]],estrela:['brilha'],'fatia-de-torta':['pula',[3,4]],fechar:['gira90'],feito:['carimba'],festa:['estoura'],folha:['balanca'],foto:['clique'],guia:['brilha'],'guia-docura':['rola'],historico:['volta'],impacto:['amplia'],imprensa:['folheia'],
+    espresso:['vapor',[4]],estrela:['brilha'],'fatia-de-torta':['pula',[3,4]],fechar:['gira90'],feito:['carimba'],festa:['estoura'],folha:['balanca'],foto:['clique'],guia:['brilha'],'guia-docura':['bussola',[[2,3,4,5]]],historico:['volta'],impacto:['amplia'],imprensa:['folheia'],
     info:['pulso'],instagram:['clique'],laco:['balanca'],lapis:['escreve'],'link-externo':['diagonal'],lixeira:['tampa',[2]],loja:['toldo',[0,1]],macaron:['aperta'],mais:['gira90'],mapa:['desdobra'],marcas:['brilha'],medalha:['pendulo',[2,3]],
     megafone:['fala'],menu:['desdobra'],moedas:['moeda'],novo:['brilha'],operacao:['balanca'],'pao-de-queijo':['salto'],pastel:['aperta'],pata:['passos'],pausa:['pulso'],pessoas:['acena'],picole:['inclina'],pin:['cai'],play:['avanca'],
     pote:['inclina'],pudim:['gelatina'],recolher:['sobe'],relogio:['ponteiro',[2]],sair:['avanca'],sanduiche:['aperta'],'sem-gluten':['tremor'],'sem-lactose':['tremor'],'seta-cima':['sobe'],'seta-direita':['avanca'],'seta-esquerda':['recua'],
@@ -81,7 +81,9 @@
     acende:[520,'50% 50%','0%{transform:scale(.3);opacity:0}70%{transform:scale(1.3);opacity:1}'],
     aba:[560,'50% 0%','45%{transform:scaleY(-.5)}'],
     tampa:[560,'90% 100%','45%{transform:translateY(-14%) rotate(-14deg)}'],
-    ponteiro:[700,'12px 12px','100%{transform:rotate(360deg)}']};
+    ponteiro:[700,'12px 12px','100%{transform:rotate(360deg)}'],
+    // agulha da bússola (Guia da Doçura): procura o norte balançando e assenta, como bússola de verdade
+    bussola:[1200,'12px 13.5px','16%{transform:rotate(-42deg)}34%{transform:rotate(30deg)}52%{transform:rotate(-16deg)}68%{transform:rotate(8deg)}84%{transform:rotate(-3deg)}',{curva:'cubic-bezier(.3,.1,.3,1)'}]};
   const CURVA='cubic-bezier(.2,.8,.2,1)';
   (function(){if(document.getElementById('scw-gestos'))return;
     const at=':is(.ic-anima,.bt):is(:hover,:focus-visible,.is-toca)', vivo='.ic-anima.is-vivo';
@@ -93,7 +95,7 @@
       const esc=s=>op.escalona?`${s} svg[data-gesto="${g}"][data-pecas] .gp{animation-delay:calc(var(--gi,0) * ${op.escalona}ms)}`:'';
       css+=`@media (prefers-reduced-motion:no-preference){${alvo(at)}{${anim}}${esc(at)}@media (hover:none){${alvo(vivo)}{${anim}}${esc(vivo)}}}`;
     }
-    css+='svg[data-pecas] .gp{transform-box:fill-box}svg[data-gesto="ponteiro"] .gp{transform-box:view-box}';
+    css+='svg[data-pecas] .gp{transform-box:fill-box}svg:is([data-gesto="ponteiro"],[data-gesto="bussola"]) .gp{transform-box:view-box}';
     const st=document.createElement('style');st.id='scw-gestos';st.textContent=css;document.head.append(st)})();
   const cache={};
   const fonte=n=>(window.SCW_ICONES_SRC&&window.SCW_ICONES_SRC[n]!=null?Promise.resolve(window.SCW_ICONES_SRC[n]):null)||cache[n]||(cache[n]=fetch(`/docs/manual-marca/icones/source/${n}.svg`).then(r=>r.text()));

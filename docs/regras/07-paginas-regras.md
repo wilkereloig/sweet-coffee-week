@@ -108,6 +108,13 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Contato, Apoiar e `/quero-participar/` levam nota de finalidade (`NotaPrivacidade.jsx`): sem checkbox, envio nunca depende do aviso de cookies. (07-9)
 - Não preencher por suposição as pendências internas (LIA, prazo de retirada, DPO, bases legais, guarda, servidores, contratos, Turnstile, revisão jurídica). (07-9)
 
+## Guia da Doçura — `/guia-da-docura` · chocolate (cor própria ainda não definida)
+- Página em `src/pages/guia/` (index, `Ficha.jsx` folha da casa, `MapaGuia.jsx`, `icones.js`), texto em `src/data/conteudo/guia.js`, CSS `src/styles/scw-guia.css` (prefixo `gd-`).
+- Dois estados: **real** (sem casas: abertura, espera, como entra, selos, perguntas, "Pedir a avaliação" → `/contato`) e **demonstração** com `?demo` (8 casas, produtos, roteiros e notícias FICTÍCIOS de `src/data/guiaDemo.js`, faixa amarela avisando; fotos em `public/images/guia-demo/`). Sem link para o `?demo` no site; casa real entra no lugar do demo, nunca misturada.
+- Sem ranking nem níveis; filtro = botão com o filtro atual que abre folha; ficha = folha (arrasta, Esc, toca fora); "Quero ir" guarda no aparelho (`scw-guia-lista`).
+- Mapa: MapLibre 6 precisa de `setWorkerUrl(...?worker&url)` (sem isso o worker dá 404 e o mapa fica sem fundo).
+- Ícone `guia-docura` = rosquinha-bússola com agulha que procura o norte (gesto `bussola`). Selo do Guia, ícones dos selos temáticos e cor da página: pendência da marca.
+
 ## Descartado por não existir no código
 - `acervo/plano-site-institucional.md` (alvo de oito seções da Home): arquivo não existe. (07-1)
 - "Única página pública hoje" (`PARTICIPAR_ONLY_PUBLICATION`) e Em breve "é o que está no ar": ambas as flags estão `false`. (07-4, 07-7)
