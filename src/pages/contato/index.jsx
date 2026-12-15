@@ -2,9 +2,12 @@
  * PÁGINA INSTITUCIONAL — "Contato". Função: resolver a dúvida e, quando ela não
  * se resolve, encaminhar o contato para a porta certa.
  *
- *   01 Abertura   — a busca é a ação principal; escrever é a segunda
- *   02 Dúvidas    — central de 93 perguntas em 10 assuntos (faqCentral.js)
- *   03 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
+ *   01 Abertura   — Herói B2; a busca é a ação principal, escrever é a segunda
+ *   02 Quem é você? — Portas B18 na cor da página; cada uma abre um assunto
+ *   03 Dúvidas    — central de 93 perguntas em 10 assuntos (faqCentral.js)
+ *   04 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
+ *
+ * Blocos do sistema desde 15/12/2026; a faixa de palavras saiu (como no resto do site).
  *
  * O estado da central mora aqui porque DUAS seções escrevem nele: a busca do
  * herói e a da própria central, e o "Ver dúvidas de suporte" da triagem.
@@ -15,7 +18,9 @@
 import React from 'react'
 import '../../styles/scw-contato.css'
 import FAQ_DADOS from '../../data/faqCentral'
-import { Marquee } from '../../components/Marquee'
+import { Portas } from '../../components/blocos/Portas'
+import { heroPhotos } from '../../data/imageLibrary'
+import { QUEM } from '../../data/conteudo/contato'
 import { useCentralDuvidas } from './useCentralDuvidas'
 import { rolarPara } from './rolar'
 import { Abertura } from './secoes/Abertura'
@@ -45,9 +50,8 @@ function useSchemaFaq() {
   }, [])
 }
 
-/* Faixa de palavras (14/10/2026, pedido do Wilker): os assuntos da central,
-   derivados da base como no Awards — nada digitado aqui. */
-const PALAVRAS = FAQ_DADOS.categorias.filter(([id]) => id !== 'todas').map(([, rotulo]) => rotulo)
+/* Fotos das portas: o público (contato), as casas (participar) e as marcas (apoiar). */
+const FOTOS_PORTAS = { provar: heroPhotos('contato')[2], casa: heroPhotos('participar')[0], marca: heroPhotos('apoiar')[6], problema: heroPhotos('contato')[1] }
 
 export function ContatoPage() {
   const central = useCentralDuvidas()
@@ -62,7 +66,17 @@ export function ContatoPage() {
   return (
     <>
       <Abertura central={central} />
-      <Marquee palavras={PALAVRAS} />
+      <Portas
+        id="ctt-quem-titulo"
+        titulo={QUEM.titulo}
+        desenho="pessoas"
+        par
+        pagina
+        portas={QUEM.portas.map((p) => ({
+          ...p, cor: 'scw-bt--claro', foto: FOTOS_PORTAS[p.id], href: '#ctt-resultados',
+          aoClicar: (e) => { e.preventDefault(); verAssunto(p.cat) },
+        }))}
+      />
       <Duvidas central={central} />
       <Mensagem verAssunto={verAssunto} />
     </>

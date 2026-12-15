@@ -1,21 +1,13 @@
 /*
- * 01 Abertura — a busca É a ação principal.
- *
- * A página existe para resolver dúvida e encaminhar o contato. Antes, a
- * abertura tinha dois botões que só rolavam a página ("Ver as perguntas" / "Ir
- * para o formulário"), e no celular os dois caíam embaixo do aviso de cookies.
- * Agora o campo de busca mora aqui: ele escreve no MESMO estado da central, e
- * "Buscar" leva direto à lista já filtrada, com o foco no título do resultado.
- * O formulário fica como segunda ação, em link.
- *
- * Classes `.ctt-abertura*` mantidas: scw-motion.css coreografa a entrada por
- * elas (e o motor deixa o herói de fora).
+ * 01 Abertura — Herói com a forma (B2, 15/12/2026). A busca É a ação
+ * principal: escreve no MESMO estado da central, e "Buscar" leva direto à
+ * lista já filtrada, com o foco no título do resultado. Escrever para a
+ * organização fica como segunda ação.
  */
 import React from 'react'
 import { heroPhotos } from '../../../data/imageLibrary'
-import { HeroFotos } from '../../../components/HeroFotos'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
-import Seta from '../../../components/Seta'
+import { HeroiForma } from '../../../components/blocos/HeroiForma'
+import { Botao } from '../../../components/Botao'
 import { ABERTURA } from '../../../data/conteudo/contato'
 import { TOTAL } from '../useCentralDuvidas'
 import { ancora, rolarPara } from '../rolar'
@@ -29,42 +21,30 @@ export function Abertura({ central }) {
   }
 
   return (
-    <section
-      className="scw-heroi-foto ctt-abertura"
-      aria-labelledby="ctt-titulo"
-      data-mo-fora
-    >
-      <HeroFotos fotos={HERO_FOTOS} />
-      <div className="scw-heroi-foto__texto ctt-abertura__grade">
-        <h1 id="ctt-titulo" className="scw-h1 ctt-abertura__titulo">{ABERTURA.titulo}</h1>
-        <p className="scw-hero__lead ctt-abertura__lead">
-          {ABERTURA.lead.replace('{total}', TOTAL)}
-        </p>
-        <div className="ctt-abertura__acoes">
-          <form role="search" className="ctt-procura" onSubmit={buscar}>
-            <label htmlFor="ctt-busca-heroi" className="ctt-procura__rotulo">{ABERTURA.buscaRotulo}</label>
-            <div className="ctt-procura__linha">
-              <ScwIcon nome="busca" tamanho={20} />
-              <input
-                id="ctt-busca-heroi"
-                type="search"
-                value={central.busca}
-                onChange={(e) => central.mudarBusca(e.target.value)}
-                placeholder={ABERTURA.buscaExemplo}
-                autoComplete="off"
-                enterKeyHint="search"
-              />
-              <button type="submit" className="scw-btn ctt-btn-choco ctt-procura__botao">
-                {ABERTURA.buscar}
-              </button>
-            </div>
-          </form>
-          <a href="#mensagem" onClick={ancora('mensagem')} className="ctt-abertura__escrever">
-            {ABERTURA.escrever} <Seta size={16} />
-          </a>
-        </div>
-      </div>
-    </section>
+    <HeroiForma
+      id="ctt-titulo"
+      fotos={HERO_FOTOS}
+      titulo={<>{ABERTURA.titulo[0]}<em className="scw-abre__enfase">{ABERTURA.titulo[1]}</em>{ABERTURA.titulo[2]}</>}
+      lead={ABERTURA.lead.replace('{total}', TOTAL)}
+      acoes={<div className="scw-ct-abre">
+        <form role="search" className="scw-ct-busca" onSubmit={buscar}>
+          <label htmlFor="ctt-busca-heroi">{ABERTURA.buscaRotulo}</label>
+          <div>
+            <input
+              id="ctt-busca-heroi"
+              type="search"
+              value={central.busca}
+              onChange={(e) => central.mudarBusca(e.target.value)}
+              placeholder={ABERTURA.buscaExemplo}
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+            <button type="submit" className="scw-bt d-contato">{ABERTURA.buscar}</button>
+          </div>
+        </form>
+        <Botao desenho="envelope" claro href="#mensagem" onClick={ancora('mensagem')}>{ABERTURA.escrever}</Botao>
+      </div>}
+    />
   )
 }
 

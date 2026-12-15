@@ -78,6 +78,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Nunca afirmar "enviado" sem o banco confirmar; "Proposta registrada." só então. (07-5 · 05)
 
 ## Contato — `/contato` · `#F8E4C1`
+- Blocos (15/12): Herói B2 com a busca como ação principal · Quem é você? (B18 na cor da página, 4 portas que abrem o assunto da central: sobre, participacao, parcerias, suporte) · central de dúvidas · formulário. Cor da página = magenta do manual (`--scw-pagina` #F10767, tinta chocolate); faixa de palavras saiu. (15/12)
 - Ordem: Abertura · `Marquee` · Central de dúvidas · Falar com a equipe. (07-6)
 - Abertura: a busca é a ação principal; H1 "Sua dúvida, respondida aqui." sem rótulo; lead com `{total}` real; altura do conteúdo (`min-height: 0`). (07-6 · 01)
 - Perguntas só de `src/data/faqCentral.js`; central fora do motor (`data-mo-fora`); `FAQPage` leva todas. (07-6)

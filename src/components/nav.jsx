@@ -24,7 +24,7 @@ export const PAGE_COLORS = {
   // desvio para chocolate que o magenta exigia deixou de existir.
   participar:          { cor: '#01AFCC', tinta: '#3D1308', menu: '#01AFCC' },
   apoiar:              { cor: '#6A2C15', tinta: '#FEF0DD', menu: '#6A2C15' },
-  contato:             { cor: '#F8E4C1', tinta: '#3D1308', menu: '#F8E4C1' },
+  contato:             { cor: '#F10767', tinta: '#3D1308', menu: '#F10767' },
   guia:                { cor: '#F10767', tinta: '#3D1308', menu: '#F10767' },
 }
 

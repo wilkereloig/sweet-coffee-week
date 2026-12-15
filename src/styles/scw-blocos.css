@@ -827,5 +827,16 @@
   .scw-cu-letras a { flex: none; }
 }
 
+/* ---- Contato (15/12/2026): busca no herói -------------------------------- */
+.scw-ct-abre { display: grid; justify-items: start; gap: 18px; width: 100%; }
+.scw-ct-busca { display: grid; gap: 10px; width: 100%; max-width: 560px; }
+.scw-ct-busca label { font: 900 16px/1.2 var(--scw-font-slab); }
+.scw-ct-busca > div { display: flex; gap: 8px; }
+.scw-ct-busca input { flex: 1; min-width: 0; min-height: 54px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 400 17px var(--scw-font-texto); }
+.scw-ct-busca input::placeholder { color: #7a5a4c; }
+.scw-ct-busca input:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
+.scw-ct-busca .scw-bt { flex: none; border: 0; cursor: pointer; }
+@media (max-width: 499px) { .scw-ct-busca > div { flex-direction: column; } }
+
 /* Título não some sob o cabeçalho fixo quando um link leva à seção (SISTEMA §6). */
 .scw-pg section[id], .hm section[id] { scroll-margin-top: clamp(96px, 9vw, 140px); }

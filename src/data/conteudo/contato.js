@@ -10,13 +10,26 @@
  */
 
 export const ABERTURA = {
-  titulo: 'Sua dúvida, respondida aqui.',
+  /* Site cinza (12/12): "Fale com a organização." */
+  titulo: ['Fale com ', 'a organização', '.'],
   // `{total}` vira a contagem real de perguntas da central (não é digitada).
   lead: 'Público, marcas, imprensa e parceiros: busque entre {total} respostas ou escreva para a equipe.',
   buscaRotulo: 'Buscar nas perguntas frequentes',
   buscaExemplo: 'Ex.: ingresso, lactose, patrocínio',
   buscar: 'Buscar',
   escrever: 'Escrever para a organização',
+}
+
+/* 02 Quem é você? (B18, 15/12/2026): cada porta abre o assunto certo da
+   central de dúvidas. Assuntos = ids de faqCentral.js. */
+export const QUEM = {
+  titulo: 'Quem é você?',
+  portas: [
+    { id: 'provar', pergunta: 'Vou provar', texto: 'Combos, casas, preço, horários e o que vem em cada edição.', botao: 'Ver as dúvidas', botaoIcone: 'combo', cat: 'sobre' },
+    { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Como entrar no festival, prazos e o que a casa recebe.', botao: 'Ver as dúvidas', botaoIcone: 'loja', cat: 'participacao' },
+    { id: 'marca', pergunta: 'Quero patrocinar ou sou da imprensa', texto: 'Patrocínio, apoio, imprensa e criadores de conteúdo.', botao: 'Ver as dúvidas', botaoIcone: 'megafone', cat: 'parcerias' },
+    { id: 'problema', pergunta: 'Tive um problema', texto: 'Algo não saiu como devia? Veja o que fazer e fale com a equipe.', botao: 'Ver as dúvidas', botaoIcone: 'atendimento', cat: 'suporte' },
+  ],
 }
 
 export const CENTRAL = {

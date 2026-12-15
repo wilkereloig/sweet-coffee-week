@@ -143,7 +143,7 @@ body.route-edicoes         { --scw-pagina: #FF4810; --scw-pagina-tinta: #3D1308;
 body.route-historico-awards{ --scw-pagina: #4D257E; --scw-pagina-tinta: #FEF0DD; }
 body.route-participar      { --scw-pagina: #01AFCC; --scw-pagina-tinta: #3D1308; }
 body.route-apoiar          { --scw-pagina: #6A2C15; --scw-pagina-tinta: #FEF0DD; }
-body.route-contato         { --scw-pagina: #F8E4C1; --scw-pagina-tinta: #3D1308; --scw-pagina-sobre-creme: #6A2C15; }
+body.route-contato         { --scw-pagina: #F10767; --scw-pagina-tinta: #3D1308; --scw-pagina-sobre-creme: #6A2C15; } /* magenta do manual (Wilker 11/12), desde 15/12 */
 
 /* Roxo (1,45:1) e marrom (1,53:1) não existem como TINTA sobre chocolate.
    Quando a cor dessas duas páginas aparece dentro de seção chocolate, ela entra
