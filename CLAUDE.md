@@ -81,6 +81,7 @@ comercial (Guia da Doçura) entra no git.
 | Componente, fonte única, CSS, tamanho das páginas | `docs/regras/05-arquitetura.md` |
 | Texto do site | `docs/regras/08-conteudo-e-tom.md` |
 | Visual (`src/`) | `docs/regras/06-sistema-visual-regras.md` (o resto é histórico) |
+| Página nova ou bloco do site | `docs/manual-marca/SISTEMA.md` (design system: tokens, blocos, receita por página) |
 | Uma página (`src/pages/`) | `docs/regras/07-paginas-regras.md` (o resto é histórico) |
 | Painel (`painel-app/`) | `docs/regras/10-4b-painel-regras.md` (o resto é histórico) |
 | Banco, Supabase, dependência, estrutura | `docs/regras/04-stack-e-estrutura.md` |

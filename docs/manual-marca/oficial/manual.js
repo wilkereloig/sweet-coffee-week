@@ -185,15 +185,15 @@
   const mapa = document.getElementById('pg-mapa');
   if (mapa) {
     const P = [
-      ['Festival (Home)', '/', 'pag-home', 'creme', [['B2', 'abertura: festa da cidade', 'h'], ['B6', 'a última edição: quando, números, 1º de cada categoria', 'cor'], ['B10', 'como funciona'], ['B5', 'o festival em Natal, em resumo', 'alto'], ['B11', 'vozes'], ['B7', 'tema a tema'], ['B4', 'Sweet Awards'], ['B15', 'quero participar', 'cor'], ['B14', 'quem faz o festival']]],
-      ['O festival em Natal', '/impacto', 'pag-festival', 'creme', [['B3', 'abertura e índice da página', 'h'], ['B6', 'nas casas: combos, movimento, retorno'], ['B5', 'na cidade: QR, mapas, visitantes', 'alto'], ['B7', 'na cultura: três temas que marcaram'], ['B6', 'quem prova: a nota na forma', 'cor'], ['B6', 'nas redes'], ['B8', 'na imprensa: matérias, veículo e ano'], ['—', 'de onde vêm os números'], ['B15', 'quero participar', 'esc']]],
+      ['Festival (Home)', '/', 'pag-home', 'creme', [['B2', 'abertura: festa da cidade', 'h'], ['B9', 'obrigado, Sweet Lovers, e o pódio da última edição', 'cor'], ['B5', 'como funciona', 'alto'], ['B17', 'tema a tema: as 17 edições'], ['B6', 'o que 17 edições deixaram na cidade', 'esc'], ['B11', 'quem viveu conta'], ['B18', 'três portas: casa, empresa, Sweet Lover', 'cor'], ['B14', 'as casas da edição e quem faz o festival']]],
+      ['O festival em Natal', '/impacto', 'pag-festival', 'creme', [['B3', 'abertura e índice da página', 'h'], ['B6', 'nas casas: combos, movimento, retorno, um por linha', 'esc'], ['B5', 'na cidade: QR, mapas, visitantes', 'alto'], ['B7', 'na cultura: três temas que marcaram'], ['B6', 'quem prova: a nota em faixa de números', 'cor'], ['B4', 'nas redes: os números dentro do texto'], ['B8', 'na imprensa: matérias, veículo e ano'], ['—', 'de onde vêm os números'], ['B15', 'quero participar', 'cor']]],
       ['Edições', '/edicoes', 'pag-edicoes', 'choco', [['B3', 'abertura com a linha do tempo', 'h'], ['B7', '17 capítulos, um por edição', 'alto'], ['B15', 'o próximo capítulo começa com uma casa', 'cor']]],
-      ['Edição', '/edicoes/2026-1', 'pag-edicoes', 'choco', [['B3', 'ficha: período, marcas, categorias', 'h'], ['B4', 'a história da edição'], ['B5', 'os combos da edição', 'alto'], ['—', 'as marcas da edição: logos soltas, sem posição'], ['B9', 'Sweet Awards da edição', 'cor'], ['—', 'edição anterior e próxima'], ['B15', 'dar a minha opinião']]],
+      ['Edição', '/edicoes/2026-1', 'pag-edicoes', 'choco', [['B3', 'ficha: período, marcas, categorias', 'h'], ['B4', 'a história da edição'], ['B5', 'os combos da edição', 'alto'], ['B14', 'as casas e os créditos da edição, sem posição'], ['B9', 'Sweet Awards da edição', 'cor'], ['—', 'edição anterior e próxima'], ['B15', 'dar a minha opinião']]],
       ['Curiosidades', '/curiosidades', 'pag-curiosidades', 'choco', [['B3', 'abertura com busca', 'h'], ['B8', 'as marcas que mais voltaram'], ['B8', 'as mais premiadas'], ['B4', 'alguém esteve em todas?'], ['B5', 'dez anos em fatos', 'alto'], ['—', 'todas as marcas, de A a Z'], ['B15', 'conhecer as edições', 'cor']]],
       ['Marca', '/marcas/nome', 'pag-curiosidades', 'choco', [['B3', 'logo e "esteve em N edições"', 'h'], ['—', 'as edições em que esteve'], ['B5', 'os combos', 'alto'], ['B9', 'no Sweet Awards'], ['—', 'onde acompanhar'], ['B15', 'esta é a sua casa? Painel SCW', 'cor']]],
-      ['Sweet Awards', '/sweet-awards', 'pag-awards', 'creme', [['B2', 'o prêmio que o público entrega', 'h'], ['B9', 'todos os pódios, com seletor de edição', 'cor'], ['B6', 'a última edição, avaliada por quem provou'], ['B10', 'quem prova dá a nota: os 7 critérios'], ['B4', 'Super Sweet Lover'], ['B8', 'quem mais subiu ao pódio'], ['B15', 'ver as premiadas', 'esc']]],
-      ['Quero participar', '/quero-participar', 'pag-participar', 'choco', [['B2', 'faça parte do festival', 'h'], ['—', 'duas portas: tenho uma casa · quero patrocinar ou apoiar'], ['B6', 'casas: uma edição põe a cidade para olhar', 'cor'], ['B5', 'casas: gente que sai de casa para provar', 'alto'], ['B11', 'casas: depoimentos em vídeo'], ['B10', 'casas: do interesse ao combo no balcão'], ['B14', 'marcas: quem esteve com o festival na última edição'], ['B4', 'marcas: formatos que já aconteceram'], ['B12', 'antes de registrar'], ['B13', 'formulário: sou uma casa · sou uma marca', 'cor']]],
-      ['Contato', '/contato', 'pag-contato', 'creme', [['B3', 'abertura com busca', 'h'], ['—', 'quem é você? quatro portas'], ['B12', 'vou provar'], ['B12', 'tenho uma casa'], ['B12', 'sou uma marca ou da imprensa'], ['B12', 'tive um problema'], ['B13', 'escreva para a organização', 'cor']]],
+      ['Sweet Awards', '/sweet-awards', 'pag-awards', 'creme', [['B2', 'o prêmio que o público entrega', 'h'], ['B9', 'todos os pódios: abas de categoria e seletor de edição', 'cor'], ['B6', 'a última edição, avaliada por quem provou'], ['B10', 'quem prova dá a nota: os 7 critérios'], ['B4', 'Super Sweet Lover'], ['B8', 'quem mais subiu ao pódio'], ['B15', 'ver as premiadas', 'esc']]],
+      ['Quero participar', '/quero-participar', 'pag-participar', 'choco', [['B2', 'faça parte do festival', 'h'], ['B18', 'duas portas: tenho uma casa · quero patrocinar ou apoiar'], ['B6', 'casas: uma edição põe a cidade para olhar', 'cor'], ['B5', 'casas: gente que sai de casa para provar', 'alto'], ['B11', 'casas: depoimentos em vídeo'], ['B10', 'casas: do interesse ao combo no balcão'], ['B14', 'marcas: quem esteve com o festival na última edição'], ['B4', 'marcas: formatos que já aconteceram'], ['B12', 'antes de registrar'], ['B13', 'formulário: sou uma casa · sou uma marca', 'cor']]],
+      ['Contato', '/contato', 'pag-contato', 'creme', [['B3', 'abertura com busca', 'h'], ['B18', 'quem é você? quatro portas'], ['B12', 'vou provar'], ['B12', 'tenho uma casa'], ['B12', 'sou uma marca ou da imprensa'], ['B12', 'tive um problema'], ['B13', 'escreva para a organização', 'cor']]],
       ['Página não encontrada', '/404', 'pag-home', 'creme', [['B3', 'esta página saiu do cardápio, com o mascote desconfiado', 'h'], ['—', 'botão: ir para o festival']]]
     ];
     mapa.innerHTML = P.map(([n, rota, cor, txt, bs]) => `<div class="pg" style="--p:${C(cor)};--c:${C(txt)}"><div class="pg-cab"><b>${n}</b><small>${rota}</small></div><ol>${bs.map(([c, l, k]) => `<li class="${k || ''}"><code>${c}</code>${l}</li>`).join('')}</ol></div>`).join('');
@@ -239,34 +239,125 @@
   });
 })();
 
-// B17 · galeria em lâminas: a barrinha da vez enche em 5 s (animação CSS) e, ao terminar, passa a próxima.
-// Mouse em cima, foco ou dedo na tela pausam a animação, e a contagem para junto. Sem autoplay com "menos movimento".
+// Blocos que vieram da Home (14/12): pódio com abas (B9), depoimento com logos (B11), casas em faixa (B14), lista com palco (B17).
+// Dados reais da edição Cartoon e do acervo, os mesmos do site. Tudo o que passa sozinho tem pausa, para no mouse, no foco e fora da tela.
 (() => {
-  const L = [ // edição, tema, foto real do acervo, fundo, texto
-    ['2019.1', 'Pâtisserie francesa', '/images/edicoes/2019.1/01-960.webp', 'laranja', 'choco'],
-    ['2022', 'Movies', '/images/edicoes/2022/01-960.webp', 'ciano', 'choco'],
-    ['2024', 'Books', '/images/edicoes/2024/03-960.webp', 'roxo', 'creme'],
-    ['2025', 'Celebration', '/images/edicoes/2025/01-960.webp', 'amarelo', 'choco'],
-  ];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('[data-gl]').forEach(g => {
-    const t = g.querySelector('.bk-gt'), bar = g.querySelector('.bk-gbar'), f = g.querySelector('.bk-gf');
-    let i = -1;
-    const bs = L.map((l, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `Edição ${l[0]}, ${l[1]}`); b.onclick = () => vai(k); bar.append(b); return b; });
-    const vai = k => {
-      if (k === i) return; const l = L[k], primeira = i < 0; i = k;
-      bs.forEach((b, n) => { b.setAttribute('aria-selected', n === k); b.classList.toggle('feita', n < k); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
-      g.style.setProperty('--g', `var(--scw-${l[3]})`); g.style.setProperty('--gt', `var(--scw-${l[4]})`);
-      f.setAttribute('foto', l[2]);
-      const troca = () => { t.querySelector('.tx').textContent = `Edição ${l[0]}`; t.querySelector('h4').textContent = l[1]; t.classList.remove('troca'); };
-      if (primeira) return troca();
-      t.classList.add('troca'); setTimeout(troca, 300);
+  const ic = el => window.scwDesenharIcone && window.scwDesenharIcone(el);
+  const A = '/images/awards-2026-2/', LG = A + 'logos/';
+  const visivel = (el, fn) => new IntersectionObserver(es => fn(es[0].isIntersecting), { threshold: .3 }).observe(el);
+  // botão de pausa: liga/desliga, troca o ícone e o nome lido
+  const pausa = (bt, aoMudar) => {
+    let parado = false;
+    const poe = () => { bt.innerHTML = `<i class="ic" data-ic="${parado ? 'play' : 'pausa'}" data-contorno></i>`; ic(bt.firstChild); bt.setAttribute('aria-label', `${parado ? 'Passar' : 'Pausar'} ${bt.dataset.pausa}`); bt.setAttribute('aria-pressed', parado); };
+    bt.addEventListener('click', () => { parado = !parado; poe(); aoMudar(parado); });
+    poe();
+    return { parar: () => { if (!parado) { parado = true; poe(); aoMudar(true); } } };
+  };
+
+  // B9 · pódio
+  const POD = [ // aba, ícone, nome, [lugar, casa, foto, logo]
+    ['Combo', 'combo', 'Melhor Combo', [[1, 'Marlon Vinicius', 'marlon-vinicius-combo', 'marlon-vinicius'], [2, 'Mr. Cupcake Confeitaria', 'mr-cupcake-combo', 'mr-cupcake'], [3, 'Just Food&Coffee', 'just-food-coffee-combo', 'just-food-coffee']]],
+    ['Doce', 'cupcake', 'Melhor Doce', [[1, 'Mr. Cupcake Confeitaria', 'mr-cupcake-doce', 'mr-cupcake'], [2, 'Delicato Bolos', 'delicato-bolos-doce', 'delicato-bolos'], [2, 'Marlon Vinicius', 'marlon-vinicius-doce', 'marlon-vinicius'], [3, 'Casa Alice Doceria', 'casa-alice-doceria-doce', 'casa-alice-doceria']]],
+    ['Salgado', 'sanduiche', 'Melhor Salgado', [[1, 'Bolomania', 'bolomania-salgado', 'bolomania'], [2, 'Mr. Cupcake Confeitaria', 'mr-cupcake-salgado', 'mr-cupcake'], [2, 'Sabor de Pão', 'sabor-de-pao-salgado', 'sabor-de-pao'], [3, 'O Maestro Café', 'o-maestro-cafe-salgado', 'o-maestro-cafe']]],
+    ['Bebida', 'bebida-gelada', 'Melhor Bebida', [[1, 'Marlon Vinicius', 'marlon-vinicius-bebida', 'marlon-vinicius'], [2, 'O Maestro Café', 'o-maestro-cafe-bebida', 'o-maestro-cafe'], [3, 'Caroli Douces', 'caroli-douces-bebida', 'caroli-douces'], [3, 'Sweet Duo Confeitaria', 'sweet-duo-confeitaria-bebida', 'sweet-duo-confeitaria']]],
+    ['Criatividade', 'estrela', 'Melhor Criatividade', [[1, 'Marlon Vinicius', 'marlon-vinicius-combo', 'marlon-vinicius'], [2, 'Just Food&Coffee', 'just-food-coffee-combo', 'just-food-coffee'], [3, 'Delicato Bolos', 'delicato-bolos-combo', 'delicato-bolos'], [3, 'Sweet Duo Confeitaria', 'sweet-duo-confeitaria-combo', 'sweet-duo-confeitaria']]],
+    ['Apresentação', 'foto', 'Melhor Apresentação', [[1, 'Just Food&Coffee', 'just-food-coffee-combo', 'just-food-coffee'], [1, 'Marlon Vinicius', 'marlon-vinicius-combo', 'marlon-vinicius'], [2, 'Delicato Bolos', 'delicato-bolos-combo', 'delicato-bolos'], [3, "Mariana's Confeitaria", 'marianas-confeitaria-combo', 'marianas-confeitaria']]],
+    ['Encantamento', 'loja', 'Encantamento em Loja', [[1, 'Marlon Vinicius', 'marlon-vinicius-combo', 'marlon-vinicius'], [2, 'Just Food&Coffee', 'just-food-coffee-combo', 'just-food-coffee'], [3, 'O Maestro Café', 'o-maestro-cafe-combo', 'o-maestro-cafe']]],
+    ['Atendimento', 'atendimento', 'Melhor Atendimento', [[1, 'Sabor de Pão', 'sabor-de-pao-combo', 'sabor-de-pao'], [2, 'Jolie Café Pâtisserie', 'jolie-cafe-patisserie-combo', 'jolie-cafe-patisserie'], [3, 'Delicato Bolos', 'delicato-bolos-combo', 'delicato-bolos']]],
+  ];
+  document.querySelectorAll('[data-pod]').forEach(g => {
+    const abas = g.querySelector('.pod-abas'), nome = g.querySelector('h4'), palco = g.querySelector('.pod-palco');
+    let i = -1, auto = !quieto;
+    const bs = POD.map(([curto, icone], k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+      b.innerHTML = `<i class="ic" data-ic="${icone}" data-contorno></i><span>${curto}</span>`;
+      b.onclick = () => { ps.parar(); vai(k); }; abas.append(b); return b;
+    });
+    const vai = (k, primeira) => {
+      if (k === i) return; i = k; const [, , n, itens] = POD[k];
+      bs.forEach((b, j) => {
+        const on = j === k, d = b.firstChild; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        if (on) { delete d.dataset.contorno; d.dataset.cor2 = '#F10767'; } else { d.dataset.contorno = ''; delete d.dataset.cor2; }
+        ic(d); b.querySelector('u')?.remove(); if (on && auto) b.append(document.createElement('u'));
+      });
+      nome.textContent = n;
+      palco.className = `pod-palco n${itens.length}`;
+      palco.style.setProperty('--col', itens.map(x => x[0] === 1 ? '1.45fr' : '1fr').join(' '));
+      palco.innerHTML = itens.map(([pos, casa, foto, logo], j) => `<li class="${pos === 1 ? 'p1' : ''}" style="--i:${j}"><div class="pod-foto"><img src="${A}${foto}-960.webp" alt="" loading="lazy"><img class="pod-logo" src="${LG}${logo}.webp" alt="" loading="lazy"></div><p><span class="bk-pos">${pos}</span>${casa}</p></li>`).join('');
+      if (!primeira && window.innerWidth <= 760) bs[k].scrollIntoView({ inline: 'center', block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
     };
-    if (!quieto) bar.addEventListener('animationend', e => { if (e.target.getAttribute('aria-selected') === 'true') vai((i + 1) % L.length); });
-    // celular: dedo na tela pausa; arrastar para o lado troca
-    let x0 = null;
-    g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; g.classList.add('toque'); } });
-    addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; g.classList.remove('toque'); if (Math.abs(dx) > 40) vai((i + (dx < 0 ? 1 : L.length - 1)) % L.length); });
+    const ps = pausa(g.querySelector('.pausa'), parado => { auto = !parado; g.classList.toggle('parado', parado); const b = bs[i]; b.querySelector('u')?.remove(); if (auto) b.append(document.createElement('u')); });
+    abas.addEventListener('animationend', e => { if (e.target.tagName === 'U' && auto) vai((i + 1) % POD.length); });
+    abas.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); ps.parar(); const k = (i + d + POD.length) % POD.length; vai(k); bs[k].focus(); });
+    visivel(g, v => g.classList.toggle('fora', !v));
+    g.classList.add('fora');
+    vai(0, true);
+  });
+
+  // B11 · depoimento
+  const FALAS = [ // fala real e transcrita, pessoa, casa, logo, fundo, tinta
+    ['O Sweet & Coffee Week hoje é como um carnaval das docerias de Natal. É uma oportunidade de negócio, de fazer novos amigos e conquistar novos clientes.', 'Fernando Gurgel', 'Paneer Pâtisserie', 'paneer-patisserie', 'ciano', 'choco'],
+    ['O festival abriu uma janela incrível para a gente. Ficamos mais conhecidos na cidade, ganhamos fôlego e o movimento permaneceu depois da participação.', 'César e Tiago', 'Mr. Cupcake Confeitaria', 'mr-cupcake', 'amarelo', 'choco'],
+    ['Para a Jolie, foi um divisor de águas. Foi quando a nossa coxinha realmente passou a ser conhecida em Natal, e isso mudou até a nossa história de faturamento.', 'Carol Barreto', 'Jolie Café Pâtisserie', 'jolie-cafe-patisserie', 'roxo', 'creme'],
+    ['É uma coisa avassaladora. Uma demanda que a gente não imaginava, essa avalanche de Sweet Lovers. O festival é uma grande vitrine para mostrar quem somos.', 'João Dantas', 'O Maestro Café', 'o-maestro-cafe', 'magenta', 'choco'],
+    ['Foi além das expectativas. Foram onze dias extremamente exaustivos e satisfatórios, trazendo um público diferenciado para a casa.', 'Edvan Barreto', 'Casa 1190 - Restaurant e Coffee', 'casa-1190', 'laranja', 'choco'],
+  ];
+  document.querySelectorAll('[data-cv]').forEach(g => {
+    const p = g.querySelector('.cv-balao p'), logos = g.querySelector('.cv-logos'), quem = g.querySelector('.cv-nome');
+    const bs = FALAS.map((f, k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', f[2]); b.style.setProperty('--anel', `var(--scw-${f[4]})`);
+      b.innerHTML = `<img src="${LG}${f[3]}.webp" alt="" loading="lazy">`; b.onclick = () => vai(k); logos.append(b); return b;
+    });
+    let i = 0;
+    const vai = (k, primeira) => {
+      i = k; const f = FALAS[k];
+      bs.forEach((b, j) => { b.setAttribute('aria-selected', j === k); b.tabIndex = j === k ? 0 : -1; });
+      g.style.setProperty('--b', `var(--scw-${f[4]})`); g.style.setProperty('--bt', `var(--scw-${f[5]})`); g.style.setProperty('--rabo', k);
+      p.textContent = f[0]; quem.innerHTML = `<b>${f[1]}</b>${f[2]}`;
+      if (!primeira) { p.classList.remove('entra'); p.offsetWidth; p.classList.add('entra'); }
+    };
+    logos.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (i + d + FALAS.length) % FALAS.length; vai(k); bs[k].focus(); });
+    vai(0, true);
+  });
+
+  // B14 · as casas da edição em duas filas que deslizam
+  const CASAS = [['adocee-doceria', 'Adocee Doceria'], ['boldfood-confeitaria-inclusiva', 'Boldfood Confeitaria Inclusiva'], ['bolomania', 'Bolomania'], ['caffe-basilicos', "Caffè Basilico's"], ['canutos', "Canuto's"], ['carcara', 'Carcará'], ['caroli-douces', 'Caroli Douces'], ['casa-1190', 'Casa 1190 Restaurante e Coffee'], ['casa-alice-doceria', 'Casa Alice Doceria'], ['cookitos', 'Cookitos'], ['delicato-bolos', 'Delicato Bolos'], ['diva-do-cafe', 'Diva do Café'], ['jolie-cafe-patisserie', 'Jolie Café Pâtisserie'], ['just-food-coffee', 'Just Food&Coffee'], ['maison-julie-douceur', 'Maison Julie Douceur'], ['mangai', 'Mangai'], ['marianas-confeitaria', "Mariana's Confeitaria"], ['marlon-vinicius', 'Marlon Vinicius'], ['mr-cupcake', 'Mr. Cupcake Confeitaria'], ['o-maestro-cafe', 'O Maestro Café'], ['padoca-do-bosque', 'Padoca do Bosque'], ['paneer-patisserie', 'Paneer Pâtisserie'], ['parma-doces', 'Parma Doces'], ['sabor-de-pao', 'Sabor de Pão'], ['sweet-duo-confeitaria', 'Sweet Duo Confeitaria'], ['vivianne-castro-doces', 'Vivianne Castro Doces'], ['wow-cookies', 'Wow Cookies']];
+  document.querySelectorAll('[data-fx]').forEach(g => {
+    const meio = Math.ceil(CASAS.length / 2);
+    const fila = (cs, copia) => `<ul${copia ? ' aria-hidden="true"' : ''}>${cs.map(([s, n]) => `<li><a href="#" title="${n}"${copia ? ' tabindex="-1"' : ` aria-label="${n} no Instagram"`}><img src="${LG}${s}.webp" alt="" loading="lazy"></a></li>`).join('')}</ul>`;
+    g.querySelector('.fx-filas').innerHTML = [CASAS.slice(0, meio), CASAS.slice(meio)].map(cs => `<div class="fx">${fila(cs)}${fila(cs, true)}</div>`).join('');
+    g.querySelectorAll('.fx a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+    pausa(g.querySelector('.pausa'), parado => g.classList.toggle('parado', parado));
+  });
+
+  // B17 · lista com palco
+  const TEMAS = [ // ano, tema, foto do acervo, fundo, tinta
+    ['2026', 'Cartoon', A + 'bolomania-salgado-960.webp', 'laranja', 'choco'],
+    ['2026', 'Lovers', '/images/edicoes/2026.1/02-960.webp', 'roxo', 'creme'],
+    ['2025', 'Celebration', '/images/edicoes/2025/01-960.webp', 'amarelo', 'choco'],
+    ['2024', 'Books', '/images/edicoes/2024/01-960.webp', 'ciano', 'choco'],
+    ['2023', 'Trip', '/images/edicoes/2023/01-960.webp', 'magenta', 'choco'],
+    ['2022', 'Movies', '/images/edicoes/2022/01-960.webp', 'choco', 'creme'],
+  ];
+  document.querySelectorAll('[data-lp]').forEach(g => {
+    const lista = g.querySelector('.lp-lista'), palco = g.querySelector('.lp-palco'), leg = g.querySelector('.lp-leg');
+    lista.innerHTML = TEMAS.map(([ano, tema, foto, c, cl]) => `<li><a href="#" style="--c:var(--scw-${c});--cl:var(--scw-${cl})"><img class="lp-fc" src="${foto}" alt="" loading="lazy"><span class="lp-ano">${ano}</span><span class="lp-tema">${tema}</span></a></li>`).join('');
+    const as = [...lista.querySelectorAll('a')];
+    const fotos = TEMAS.map(t => { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = t[2]; palco.prepend(im); return im; });
+    let i = -1, parado = quieto, cima = false, naTela = false;
+    const vai = k => {
+      i = k; const t = TEMAS[k];
+      as.forEach((a, j) => a.classList.toggle('da-vez', j === k)); fotos.forEach((f, j) => f.classList.toggle('on', j === k));
+      leg.style.setProperty('--c', `var(--scw-${t[3]})`); leg.style.setProperty('--cl', `var(--scw-${t[4]})`);
+      leg.firstElementChild.textContent = t[0]; leg.lastElementChild.textContent = t[1];
+    };
+    as.forEach((a, k) => { a.addEventListener('click', e => e.preventDefault()); a.addEventListener('pointerenter', () => vai(k)); a.addEventListener('focus', () => vai(k)); });
+    g.addEventListener('pointerenter', () => cima = true); g.addEventListener('pointerleave', () => cima = false);
+    g.addEventListener('focusin', () => cima = true); g.addEventListener('focusout', () => cima = false);
+    pausa(g.querySelector('.pausa'), p => parado = p);
+    visivel(g, v => naTela = v);
+    setInterval(() => { if (!parado && !cima && naTela) vai((i + 1) % TEMAS.length); }, 3500);
     vai(0);
   });
 })();

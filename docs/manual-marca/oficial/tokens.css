@@ -1,7 +1,8 @@
 /* ============================================================================
    Sweet & Coffee Week — tokens da identidade (manual de identidade visual)
-   Fonte única de cor e tipografia: o manual (index.html) e o site importam este arquivo.
-   Só o que está no manual: cor, cor por página, tipografia, grade, movimento.
+   Fonte única dos valores da marca. O manual (index.html) importa este arquivo; o site ainda repete os
+   valores em src/styles/scw-2026.css e scw-motion.css (o que falta alinhar está em SISTEMA.md).
+   Só o que está no manual: cor, cor por página, grade, cantos, toque, movimento, tipografia.
    ========================================================================= */
 
 :root {
@@ -29,7 +30,7 @@
   --scw-pag-participar:  var(--scw-ciano);   /* Quero participar: casas e marcas */
   --scw-pag-contato:     var(--scw-magenta);  /* Contato: dúvidas e formulário */
   --scw-pag-curiosidades: var(--scw-amarelo);
-  --scw-pag-home:        var(--scw-choco);   /* proposta */
+  --scw-pag-home:        var(--scw-choco);   /* aprovada pelo Wilker em 12/12 */
   --scw-destaque:        var(--scw-magenta); /* a página sobrescreve */
 
   /* --- grade e respiro (manual §06) --------------------------------------- */
@@ -38,11 +39,23 @@
   --scw-gap-bloco:   clamp(20px, 2.4vw, 32px);   /* bloco → bloco */
   --scw-gap-grade:   clamp(16px, 2vw, 28px);     /* itens da grade */
   --scw-pad-card:    24px;                       /* dentro do card */
+  --scw-trilho:      max(clamp(24px, 5vw, 96px), calc((100% - 2200px) / 2)); /* margem lateral da página */
+  /* cantos: quatro, e nenhum outro */
   --scw-r:           24px;                       /* foto, card, bloco */
+  --scw-r-cel:       18px;                       /* o mesmo canto até 760 px de largura */
+  --scw-r-peca:      16px;                       /* peça pequena que não é pílula: aba com ícone, miniatura */
+  --scw-r-balao:     36px;                       /* só o balão de fala em tamanho de bloco (26 px no celular) */
+  /* pílula = 999px (botão, campo, selo); círculo = 50% (logo de casa, número, pausa) */
+  --scw-toque:       44px;                       /* menor área de toque */
 
   /* --- movimento (manual §13) --------------------------------------------- */
   --mo-rapido: 260ms;  --mo-estado: 300ms;  --mo-entra: 620ms;  --mo-longo: 880ms;
   --mo-passo: 90ms;    --mo-passo-card: 70ms;
+  /* o que passa sozinho (§13): sempre com pausa */
+  --mo-fusao: 1200ms;  /* troca de foto por fusão */
+  --mo-foto:  3.5s;    /* tempo de cada foto no palco */
+  --mo-aba:   6s;      /* tempo de cada aba do pódio */
+  --mo-faixa: 40s;     /* uma volta da faixa de logos */
   --mo-ease:  cubic-bezier(.22, .9, .24, 1);  /* saída suave, padrão */
   --mo-mola:  cubic-bezier(.16, 1, .3, 1);    /* pouso */
   --mo-suave: cubic-bezier(.4, 0, .6, 1);     /* vai e volta, só a forma */
@@ -61,7 +74,7 @@
   --scw-t-h2:     clamp(27px, 1.6vw + 21px, 44px);
   --scw-t-h1:     clamp(38px, 4.7vw + 20.4px, 88px);
   --scw-t-ui:     16px;
-  --scw-t-nota:   15px;
+  --scw-t-nota:   15px;   /* também o menor texto do site: nada abaixo de 15 px */
   --scw-peso-titulo: 900;
   --scw-lh-titulo: .94;
   --scw-lh-corpo:  1.55;

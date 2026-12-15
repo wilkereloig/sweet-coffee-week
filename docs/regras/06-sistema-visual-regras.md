@@ -123,17 +123,9 @@ Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = ar
 - Barra de progresso exata: `transform: scaleX` com origem à esquerda, sem `transition`. (10 · 10.3)
 - Nunca `transform` em `<main>` (quebra `fixed` e `sticky`); laço contínuo em imagem usa `scale`, não `transform`. (10 · 10.3)
 
-## Divergências com o manual novo
+## Design system e divergências com o manual
 
-(`docs/manual-marca/index.html` e `oficial/tokens.css`; o site ainda não os usa, vale o do site.)
-
-- Token cyan: site `--scw-cyan`; manual `--scw-ciano` (com alias).
-- Trilho: site 2200px, gutter 24–96px; manual 1280px, gutter 24px.
-- Raios: site card 20, interno 22, seção 26; manual card 24, seção 40, campo 12, pílula 999.
-- `--scw-sec-y`: site `clamp(60px,6.4vw,104px)`; manual `clamp(64px, 6.25vw + 40px, 112px)`.
-- Texto: site H1 38–84px/.9, corpo 15,5–17px/1,6; manual H1 56–88px, corpo 16–17px/1,55.
-- Movimento: site 180/300/620/880ms, curva `.22,.9,.24,1`, entrada 22px com desfoque 6px; manual 180/420/900ms, curva `.2,.8,.2,1`, entrada 16px sem desfoque.
-- Só no manual: `--scw-filete`, `--scw-veu`, `--scw-branco`, `--scw-pag-*`, `--scw-e-1…10`, `--scw-bt-*`.
+O design system do site está em `docs/manual-marca/SISTEMA.md` (14/12/2026): tokens, onde cada bloco do manual está no código, receita de cada página, o que o site ainda diverge do manual e a lista de conferência. Página nova ou bloco novo: abrir esse arquivo antes. A lista de divergências mora só lá.
 
 ## Descartado por não existir no código
 
