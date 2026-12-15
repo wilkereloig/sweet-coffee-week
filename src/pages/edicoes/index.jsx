@@ -31,9 +31,9 @@ const H = PAGINA.heroi
 const N = PAGINA.numeros
 const ULTIMA = EDICOES[EDICOES.length - 1]
 const NUMEROS = [
-  { chave: 'edicoes', valor: festivalFacts.editions.value, mede: N.edicoes },
-  { chave: 'marcas', antes: '+', valor: 130, mede: N.marcas },
-  { chave: 'participacoes', valor: festivalFacts.participations.value, mede: N.participacoes },
+  { chave: 'edicoes', valor: festivalFacts.editions.value, mede: N.edicoes, grafico: { tipo: 'pontos', total: festivalFacts.editions.value } },
+  { chave: 'participacoes', valor: festivalFacts.participations.value, mede: N.participacoes, icone: 'manga-confeitar' },
+  { chave: 'voltam', valor: festivalFacts.returnRate.value, depois: '%', mede: N.voltam, grafico: { tipo: 'anel', pct: festivalFacts.returnRate.value } },
 ]
 
 /* A última edição aberta nesta visita. Fora do React de propósito: a página

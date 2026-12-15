@@ -129,9 +129,9 @@ export const PAGINA = {
   },
   numeros: {
     titulo: 'O festival, edição após edição.',
-    marcas: 'marcas já participaram',
     edicoes: 'edições desde 2016',
-    participacoes: 'combos criados, um por marca a cada edição',
+    participacoes: 'combos diferentes criados, um por marca a cada edição',
+    voltam: 'das marcas voltaram para outra edição',
     nota: 'Somando as edições de 2016 a 2026.',
   },
   linha: {

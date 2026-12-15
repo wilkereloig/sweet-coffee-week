@@ -283,26 +283,14 @@
 }
 
 /* ============================================================================
-   O festival em Natal: números em tipografia grande, um por linha, na faixa
-   chocolate. Unidade na cor; nada dentro de forma (Wilker 12/12).
+   Números: faixa chocolate (ou na cor da página), cada número num card com
+   gráfico (cards mais abaixo, 15/12). Nada dentro de forma (Wilker 12/12).
    ========================================================================= */
 .scw-numeros { background: var(--scw-choco); color: var(--scw-creme); }
 .scw-numeros .scw-tit { color: var(--scw-creme); }
-.scw-raiz .scw-numeros__linhas { margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
-.scw-numeros__linhas li {
-  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: baseline; gap: 24px;
-  padding: clamp(18px, 2vw, 28px) 0; border-top: 2px solid color-mix(in srgb, var(--scw-creme) 18%, transparent);
-}
-.scw-numeros__linhas li:last-child { border-bottom: 2px solid color-mix(in srgb, var(--scw-creme) 18%, transparent); }
-.scw-numeros__valor { font: 900 clamp(56px, 7vw, 112px)/.9 var(--scw-font-slab); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--scw-creme); }
-.scw-numeros__valor small { margin-left: .14em; font-size: .42em; color: var(--n); }
-.scw-numeros__mede { font: 700 clamp(18px, 1.6vw, 24px)/1.3 var(--scw-font-texto); color: var(--scw-creme); }
 .scw-numeros__frase { max-width: 26ch; margin: clamp(36px, 4vw, 56px) 0 0; font: 900 clamp(24px, 2.4vw, 34px)/1.15 var(--scw-font-slab); color: var(--scw-amarelo); text-wrap: balance; }
 .scw-numeros__nota { margin: 12px 0 0; font: 400 15px/1.4 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 75%, transparent); }
 @media (max-width: 700px) {
-  .scw-numeros__linhas li { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
-  .scw-numeros__valor { font-size: 52px; }
-  .scw-numeros__mede { font-size: 17px; }
   .scw-numeros__frase { font-size: 24px; }
 }
 
@@ -420,6 +408,58 @@
   .scw-portas__lista--par .scw-portas--g .scw-portas__foto { aspect-ratio: 2 / 1; }
 }
 
+/* B6 · Números em cards com gráfico (Wilker, 15/12/2026: "impacto sem fonte
+   gigante, com gráficos e movimento"). Card creme sobre a cor da página e sobre
+   o chocolate, bege sobre creme. O desenho já aparece pronto; com JavaScript
+   ele se monta quando a faixa entra na tela (data-estado espera → visto). */
+.scw-raiz .scw-num__painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: clamp(14px, 1.4vw, 20px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.scw-num__card { display: grid; align-content: space-between; gap: 22px; min-height: 250px; padding: clamp(20px, 2vw, 28px); border-radius: calc(var(--scw-r) + 8px); background: var(--scw-creme); color: var(--scw-choco); }
+.scw-numeros--clara .scw-num__card { background: var(--scw-bege); }
+.scw-num__card.is-largo { grid-column: span 2; }
+.scw-num__texto { display: grid; gap: 6px; }
+.scw-num__valor { font: 900 clamp(34px, 3.2vw, 48px)/1 var(--scw-font-slab); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scw-num__valor small { margin-left: .12em; font-size: .5em; color: var(--acento); }
+.scw-num__valor small.scw-num__antes { margin: 0 .08em 0 0; color: inherit; }
+.scw-num__mede { max-width: 30ch; font: 700 16px/1.35 var(--scw-font-texto); }
+.scw-num__icone { display: inline-flex; color: var(--acento); }
+/* barras: série do dia a dia, o pico com o número */
+.scw-num__barras { margin: 0; display: grid; gap: 30px; }
+.scw-num__barras-area { display: flex; align-items: flex-end; gap: clamp(4px, .6vw, 8px); height: 150px; padding-top: 28px; }
+.scw-num__barras-area span { position: relative; flex: 1; height: var(--h); border-radius: 8px 8px 3px 3px; background: color-mix(in srgb, var(--acento) 28%, transparent); transform-origin: bottom; transition: transform 900ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 55ms); }
+.scw-num__barras-area span.is-pico { background: var(--acento); }
+.scw-num__barras-area b { position: absolute; left: 50%; bottom: -22px; translate: -50% 0; font: 700 12px/1 var(--scw-font-texto); white-space: nowrap; opacity: .7; }
+.scw-num__barras-area em { position: absolute; left: 50%; top: -26px; translate: -50% 0; font: 900 14px/1 var(--scw-font-slab); font-style: normal; white-space: nowrap; color: var(--acento); }
+.scw-num__barras figcaption { font: 400 15px/1.4 var(--scw-font-texto); }
+.scw-num__painel[data-estado="espera"] .scw-num__barras-area span { transform: scaleY(0); }
+/* anel: porcentagem */
+.scw-num__anel { width: 104px; height: 104px; rotate: -90deg; }
+.scw-num__anel circle { fill: none; stroke-width: 12; }
+.scw-num__anel .trilho { stroke: color-mix(in srgb, var(--acento) 22%, transparent); }
+.scw-num__anel .cheio { stroke: var(--acento); stroke-linecap: round; stroke-dashoffset: var(--fim); transition: stroke-dashoffset 1400ms cubic-bezier(.22, 1, .36, 1); }
+.scw-num__painel[data-estado="espera"] .scw-num__anel .cheio { stroke-dashoffset: var(--c); }
+/* pontos: uma bolinha por edição */
+.scw-num__pontos { display: flex; flex-wrap: wrap; gap: 7px; max-width: 220px; }
+.scw-num__pontos span { width: 16px; height: 16px; border-radius: 50%; background: color-mix(in srgb, var(--acento) 25%, transparent); transition: scale 500ms cubic-bezier(.22, 1, .36, 1) calc(var(--i) * 45ms); }
+.scw-num__pontos span.is-cheio { background: var(--acento); }
+.scw-num__painel[data-estado="espera"] .scw-num__pontos span { scale: 0; }
+/* medidor: nota de 0 a 10 */
+.scw-num__medidor { margin: 0; display: grid; gap: 8px; }
+.scw-num__medidor > div { height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--acento) 22%, transparent); overflow: hidden; }
+.scw-num__medidor > div span { display: block; width: var(--pct); height: 100%; border-radius: inherit; background: var(--acento); transition: width 1400ms cubic-bezier(.22, 1, .36, 1); }
+.scw-num__painel[data-estado="espera"] .scw-num__medidor > div span { width: 0; }
+.scw-num__medidor figcaption { display: flex; justify-content: space-between; font: 700 12px/1 var(--scw-font-texto); opacity: .7; }
+.scw-num__medidor p { margin: 4px 0 0; font: 400 15px/1.4 var(--scw-font-texto); }
+@media (prefers-reduced-motion: reduce) {
+  .scw-num__card * { transition: none !important; }
+}
+@media (max-width: 700px) {
+  .scw-raiz .scw-num__painel { grid-template-columns: minmax(0, 1fr); }
+  .scw-num__card.is-largo { grid-column: auto; }
+  .scw-num__card { min-height: 0; }
+  .scw-num__barras-area { height: 120px; }
+  .scw-num__barras-area b { font-size: 11px; }
+}
+
 /* Portas em card (Wilker, 15/12/2026): cada porta é um card, separado das
    outras, em todo o site. Card creme sobre a cor da página, bege sobre creme;
    sem sombra (GOSTO). A foto fica dentro, com o canto acompanhando o do card. */
@@ -436,14 +476,10 @@
   .scw-portas__porta { border-radius: calc(var(--scw-r-cel, 16px) + 6px); }
 }
 
-/* Números · o "+" e o "R$" na metade do tamanho (manual §14; Wilker 14/12). */
-.scw-numeros__valor small.scw-numeros__antes { margin: 0 .1em 0 0; font-size: .5em; color: inherit; }
 /* Números · bloco na cor da página, tinta chocolate. */
 .scw-numeros--pagina { background: var(--scw-pagina, var(--scw-ciano)); color: var(--scw-choco); }
-.scw-numeros--pagina .scw-tit, .scw-numeros--pagina .scw-numeros__valor, .scw-numeros--pagina .scw-numeros__mede,
+.scw-numeros--pagina .scw-tit,
 .scw-numeros--pagina .scw-numeros__frase, .scw-numeros--pagina .scw-numeros__nota { color: var(--scw-choco); }
-.scw-numeros--pagina .scw-numeros__valor small { color: var(--scw-choco); }
-.scw-numeros--pagina .scw-numeros__linhas li { border-color: color-mix(in srgb, var(--scw-choco) 24%, transparent); }
 /* Números · segunda leva, pequena, em grade. */
 .scw-numeros__grupo { margin-top: clamp(36px, 4vw, 56px); }
 .scw-numeros__grupo h3 { margin: 0 0 18px; font: 900 var(--scw-t-bloco)/1.15 var(--scw-font-slab); }
@@ -690,11 +726,8 @@
 
 /* B6 claro: creme, números na cor da página (quando o bloco de cima já é de cor cheia). */
 .scw-numeros--clara { background: var(--scw-creme); color: var(--scw-choco); }
-.scw-numeros--clara .scw-tit, .scw-numeros--clara .scw-numeros__mede { color: var(--scw-choco); }
-.scw-numeros--clara .scw-numeros__valor { color: var(--scw-pagina, var(--scw-choco)); }
-.scw-numeros--clara .scw-numeros__valor small { color: var(--scw-choco); }
+.scw-numeros--clara .scw-tit { color: var(--scw-choco); }
 .scw-numeros--clara .scw-numeros__nota { color: color-mix(in srgb, var(--scw-choco) 72%, transparent); }
-.scw-numeros--clara .scw-numeros__linhas li { border-color: var(--scw-filete); }
 
 /* ============================================================================
    B8 · Ranking (Ponto de partida, nasceu no Sweet Awards em 15/12). Posição em

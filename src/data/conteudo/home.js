@@ -89,12 +89,14 @@ export const TEMAS = {
 
 export const NATAL = {
   titulo: 'O que 17 edições deixaram na cidade.',
+  /* [chave, o que mede, ícone]. Cada um num card (Wilker 15/12); a volta das
+     marcas virou o anel do último card. */
   numeros: [
-    ['combosSold', 'combos vendidos'],
-    ['revenue', 'movimentados nas casas'],
-    ['participations', 'participações de casas'],
+    ['combosSold', 'combos vendidos', 'combo'],
+    ['revenue', 'movimentados nas casas', 'loja'],
+    ['participations', 'combos diferentes criados pelas casas', 'manga-confeitar'],
   ],
-  frase: 'Duas em cada três marcas voltaram para outra edição.',
+  voltam: 'das marcas voltaram para outra edição',
   nota: 'Totais das 17 edições, de 2016 a 2026.',
 }
 

@@ -8,10 +8,9 @@ import { Podio } from '../../../components/blocos/Podio'
 import { Portas } from '../../../components/blocos/Portas'
 import { Chamada } from '../../../components/blocos/Chamada'
 import { AWARDS_DADOS } from '../../../data/handoff/awardsData'
-import { edicaoCartoon } from '../../../data/festivalFacts'
 import { fotoDoPodio, logoDaMarca } from '../../../data/imageLibrary'
 import { ULTIMA_EDICAO } from '../../../data/conteudo/home'
-import { PODIOS } from '../../../data/conteudo/sweetAwards'
+import { PODIOS, numero } from '../../../data/conteudo/sweetAwards'
 import { PAGINA, TEXTOS } from '../../../data/conteudo/edicoes'
 import { identidade } from '../../sweet-awards/consulta'
 import { EDICOES, detalhe, rotuloMarcas } from '../acervo'
@@ -34,7 +33,7 @@ const D = PAGINA.detalhe
 const RECENTE = EDICOES[EDICOES.length - 1].code
 const CATEGORIAS = { ...ULTIMA_EDICAO.categorias, ...PODIOS.categorias }
 /* Números só da edição que os tem publicados (edicaoCartoon, festivalFacts). */
-const NUMEROS_RECENTE = ['avaliacoes', 'avaliadores', 'notaMedia'].map((chave) => ({ chave, ...edicaoCartoon[chave], valor: edicaoCartoon[chave].value }))
+const NUMEROS_RECENTE = ['avaliacoes', 'avaliadores', 'notaMedia'].map(numero)
 
 export function Detalhe({ code, navigate }) {
   const d = React.useMemo(() => detalhe(code), [code])

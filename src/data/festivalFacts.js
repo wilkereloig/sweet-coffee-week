@@ -224,9 +224,16 @@ export const edicaoCartoon = {
   igViews:        { value: 9.82, decimais: 2, depois: ' milhões', mede: 'de visualizações no Instagram' },
   igInteractions: { value: 244827, mede: 'interações no Instagram' },
   siteVisitors:   { value: 13693, mede: 'visitantes no site, 94% pelo celular' },
+  /* Pessoas no site por dia, de 5 a 15/11 (Google Analytics, exportação de 16/11,
+     12_RELATORIO_GERAL_EDICAO/_bastidores/ga_resto.json › dia). Pico no sábado 7/11.
+     Soma dos dias ≠ visitantes únicos: quem voltou em outro dia conta de novo. */
+  sitePorDia:     { value: 1833, mede: 'pessoas no site num só dia, no sábado 7/11',
+                    serie: [['5', 1412], ['6', 1687], ['7', 1833], ['8', 1550], ['9', 1334], ['10', 1456],
+                            ['11', 1459], ['12', 1340], ['13', 1373], ['14', 1544], ['15', 1343]] },
+  notas10:        { value: 63, mede: 'das notas foram 10' },
   avaliadores:    { value: 4285, mede: 'pessoas avaliaram os combos' },
   avaliacoes:     { value: 6859, mede: 'avaliações' },
-  notaMedia:      { value: 9.2, decimais: 1, mede: 'de nota média, com 63% de notas 10' },
+  notaMedia:      { value: 9.2, decimais: 1, mede: 'de nota média, de 0 a 10' },
   leiturasQr:     { value: 9, antes: '+', depois: ' mil', mede: 'leituras de QR Code nas casas' },
   imprensa:       { value: 17, mede: 'matérias em 13 veículos de imprensa' },
 }

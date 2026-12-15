@@ -36,12 +36,19 @@ export const PORTAS = {
    os dez anos. Nunca na mesma conta: os da Cartoon são da edição. */
 export const ALCANCE = {
   titulo: 'Uma edição põe a cidade para olhar.',
-  numeros: ['igViews', 'igInteractions', 'siteVisitors'].map((chave) => ({ chave, ...C[chave], valor: C[chave].value })),
+  /* Cards com gráfico (Wilker, 15/12): Instagram em "+9 milhões" (são 9,82 mi de
+     visualizações; 244.827 é outra métrica, interações); site pelo dia de pico. */
+  numeros: [
+    { chave: 'igViews', antes: '+', valor: 9, depois: ' milhões', mede: 'de visualizações no Instagram da edição', icone: 'instagram' },
+    { chave: 'sitePorDia', valor: C.sitePorDia.value, mede: C.sitePorDia.mede,
+      grafico: { tipo: 'barras', serie: C.sitePorDia.serie.map(([rotulo, valor]) => ({ rotulo, valor })), destaque: 2, pico: 'sáb.', legenda: 'Pessoas no site por dia, de 5 a 15 de novembro. 94% pelo celular.' } },
+    { chave: 'igInteractions', valor: C.igInteractions.value, mede: 'curtidas, comentários, salvamentos e compartilhamentos', icone: 'coracao' },
+  ],
   grupo: {
     titulo: 'Em dez anos',
     itens: [
       { texto: `${F.editions.value}`, mede: 'edições' },
-      { texto: '+130', mede: 'marcas' },
+      { texto: `${F.participations.value}`, mede: 'combos diferentes criados pelas casas' },
       { texto: textoDoFato(F.combosSold, { longo: true }), mede: 'combos vendidos' },
       { texto: textoDoFato(F.revenue, { longo: true }), mede: 'movimentados nas casas' },
     ].filter((i) => i.texto),

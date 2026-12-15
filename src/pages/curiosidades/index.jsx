@@ -28,13 +28,13 @@ const VOLTARAM = maisParticiparam(MARCAS, 10).map((m) => ({
 }))
 const F = festivalFacts
 const NUMEROS = [
-  { chave: 'marcas', antes: '+', valor: 130, mede: T.fatos.marcas },
-  { chave: 'voltam', valor: F.returnRate.value, depois: '%', mede: T.fatos.voltam },
-  { chave: 'novas', valor: F.newPerEdition.value, mede: T.fatos.novas },
+  { chave: 'criacoes', valor: F.participations.value, mede: T.fatos.criacoes, icone: 'manga-confeitar' },
+  { chave: 'voltam', valor: F.returnRate.value, depois: '%', mede: T.fatos.voltam, grafico: { tipo: 'anel', pct: F.returnRate.value } },
+  { chave: 'novas', valor: F.newPerEdition.value, mede: T.fatos.novas, icone: 'loja' },
 ]
 const GRUPO = {
   titulo: T.fatos.grupo,
-  itens: [T.fatos.temas(temasDiferentes(), totalEdicoes), T.fatos.participacoes(F.participations.value), T.fatos.mencao],
+  itens: [T.fatos.temas(temasDiferentes(), totalEdicoes), T.fatos.edicoes(totalEdicoes), T.fatos.mencao],
 }
 /* As fotos das marcas nas lojas (acervo de agosto/2026). */
 const FOTOS = heroPhotos('apoiar').slice(0, 5)

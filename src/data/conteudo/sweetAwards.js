@@ -10,7 +10,10 @@
  */
 import { edicaoCartoon as C } from '../festivalFacts.js'
 
-const numero = (chave) => ({ chave, ...C[chave], valor: C[chave].value })
+const ICONES = { avaliacoes: 'estrela', avaliadores: 'pessoas' }
+/* A nota média vira medidor de 0 a 10 (Wilker 15/12: número com gráfico). */
+const GRAFICOS = { notaMedia: { tipo: 'medidor', valor: C.notaMedia.value, max: 10, legenda: `${C.notas10.value}% das notas foram 10.` } }
+export const numero = (chave) => ({ chave, ...C[chave], valor: C[chave].value, icone: ICONES[chave], grafico: GRAFICOS[chave] })
 
 /* 01 Herói (B2). */
 export const HEROI = {

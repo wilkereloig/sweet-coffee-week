@@ -156,3 +156,8 @@ Instagram. Sem o link, o estado continua em apuração.
 
 `ativo: false` em `CAPITULO_CARTOON` (`src/data/conteudo/home.js`). A Home fica com a abertura institucional e
 segue em "Como funciona", sem espaço vazio.
+
+## Números em cards (15/12/2026)
+- "+130 marcas" saiu de todas as páginas (Wilker): no lugar, `participations` (437 combos diferentes criados, uma criação por marca em cada edição).
+- Instagram da Cartoon: "+9 milhões de visualizações" (9,82 mi). As 244.827 são interações, outra métrica; nunca somar.
+- Site da Cartoon: em vez de 13.693 visitantes da edição, o dia de pico (1.833 pessoas no sábado 7/11) com a série por dia de 5 a 15/11 (`edicaoCartoon.sitePorDia`, Google Analytics de 16/11). A soma dos dias não é visitante único.
