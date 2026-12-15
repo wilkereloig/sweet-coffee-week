@@ -3,7 +3,11 @@ import { CARTOON_AWARDS } from '../../../data/cartoonAwardsResults'
 import { EDICAO_EM_DESTAQUE } from '../../../data/resultadosEdicao'
 import { ULTIMA_EDICAO as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
+import { Pessoas } from '../../../components/blocos/Pessoas'
+import { fotoSuperLover } from '../../../data/imageLibrary'
 import { GaleriaPremiados } from './GaleriaPremiados'
+
+const LOVERS = T.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome))
 
 /* ============================================================================
    02 A última edição (reestruturação, 12/12): obrigado ao público, vencedores
@@ -29,21 +33,7 @@ export function UltimaEdicao({ ir }) {
         <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />
         <p className="hm-ult__nota">{T.nota}</p>
 
-        <div className="hm-ult__lovers">
-          <h3 className="hm-ult__sub">{T.lovers.titulo}</h3>
-          <p>{T.lovers.texto}</p>
-          <ul>
-            {T.lovers.pessoas.map(([nome, slug], n) => (
-              <li key={slug} style={{ '--n': n }}>
-                <img src={`/images/awards-2026-2/lovers/${slug}-480.webp`}
-                  srcSet={`/images/awards-2026-2/lovers/${slug}-480.webp 480w, /images/awards-2026-2/lovers/${slug}-960.webp 960w`}
-                  sizes="(min-width: 1000px) 320px, 66vw" width="960" height="960" loading="lazy" decoding="async"
-                  alt={`Desenho de ${nome} com o troféu de Super Sweet Lover`} />
-                <strong>{nome}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Pessoas titulo={T.lovers.titulo} texto={T.lovers.texto} pessoas={LOVERS} />
 
         <div className="scw-acoes">
           <Botao desenho="medalha" className="d-awards" href="/sweet-awards" onClick={ir('/sweet-awards')}>{T.podios}</Botao>

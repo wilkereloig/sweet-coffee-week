@@ -22,7 +22,8 @@ const SISTEMA = 'src/styles/scw-2026.css'
 const PAGINAS = [
   ['src/pages/institutional/Home.jsx', 'src/styles/scw-home.css'],
   ['src/pages/institutional/Edicoes.jsx', 'src/styles/scw-edicoes.css'],
-  ['src/pages/institutional/HistoricoAwards.jsx', 'src/styles/scw-awards.css'],
+  /* Sweet Awards (15/12/2026) é montada com os blocos do sistema: o CSS é o
+     scw-blocos.css, importado em main.jsx, e não um arquivo da página. */
   ['src/pages/institutional/Participar.jsx', 'src/styles/scw-participar-apoiar.css'],
   ['src/pages/institutional/Apoiar.jsx', 'src/styles/scw-participar-apoiar.css'],
   ['src/pages/institutional/Contato.jsx', 'src/styles/scw-contato.css'],

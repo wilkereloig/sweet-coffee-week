@@ -1,0 +1,99 @@
+import React, { useEffect, useRef, useState } from 'react'
+import IconeSCW from '../IconeSCW'
+
+/* ============================================================================
+   B9 · Pódio por categoria (manual §15, Regra; saiu da Home em 15/12/2026).
+   Uma categoria por vez, em palco de altura fixa (nada pula na troca). A barra
+   da aba marca o tempo e, ao terminar, passa para a próxima; qualquer toque do
+   leitor para a troca automática. Sem movimento reduzido, não há troca.
+
+   cats       = [{ nome, trilha?, pod: [{ pos, nomes }] }] (awardsData / cartoonAwardsResults)
+   categorias = { 'Melhor Doce': ['Doce', 'cupcake'], … } rótulo curto + ícone
+   trilhas    = { juri_tecnico: 'Júri', sweet_lovers: 'Público' } (só onde a edição teve as duas)
+   fotoDe(cat, marca) → { src, srcSet?, alt } | null · logoDe(marca) → url | null
+   `chave` troca o conteúdo inteiro (ex.: outra edição) e volta para a 1ª aba.
+   ========================================================================= */
+export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
+  const [i, setI] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const [naTela, setNaTela] = useState(false)
+  const ref = useRef(null)
+  const toque = useRef(null)
+
+  useEffect(() => { setI(0) }, [chave])
+  useEffect(() => {
+    if (!window.IntersectionObserver) return undefined
+    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.4 })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+
+  const total = cats.length
+  const ir = (n) => { setAuto(false); setI((n + total) % total) }
+  const tecla = (e) => {
+    const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!passo) return
+    e.preventDefault()
+    const n = (i + passo + total) % total
+    ir(n)
+    ref.current.querySelectorAll('[role="tab"]')[n].focus()
+  }
+  const arrasto = (e) => {
+    const dx = e.changedTouches[0].clientX - toque.current
+    if (Math.abs(dx) > 48) ir(i + (dx < 0 ? 1 : -1))
+  }
+
+  const cat = cats[Math.min(i, total - 1)]
+  const itens = cat.pod.flatMap((p) => (p.nomes || []).map((marca) => ({ pos: p.pos, marca })))
+  const colunas = itens.map((x) => (x.pos === 1 ? '1.45fr' : '1fr')).join(' ')
+  const trilha = (c) => trilhas[c.trilha]
+  const fila = total > 8
+
+  return (
+    <div ref={ref} className={`scw-podio${fila ? ' scw-podio--fila' : ''}${naTela ? ' is-na-tela' : ''}`} style={{ '--abas': Math.min(total, 8) }}>
+      <div className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
+        {cats.map((c, n) => {
+          const [curto, icone] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, ''), 'medalha']
+          const ativa = n === i
+          return (
+            <button key={`${chave}-${n}`} type="button" role="tab" id={`scw-podio-aba-${n}`} aria-controls="scw-podio-palco"
+              aria-selected={ativa} tabIndex={ativa ? 0 : -1} className="scw-podio__aba" onClick={() => ir(n)}>
+              <IconeSCW nome={icone} cor="currentColor" cor2={ativa ? 'var(--scw-magenta)' : 'currentColor'} tamanho={28} contorno={!ativa} />
+              <span>{curto}{trilha(c) && <small>{trilha(c)}</small>}</span>
+              {ativa && auto && <i className="scw-podio__tempo" onAnimationEnd={() => setI((n + 1) % total)} />}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="scw-podio__topo">
+        <h3 className="scw-podio__nome">{cat.nome}{trilha(cat) ? ` · ${trilha(cat)}` : ''}</h3>
+        <button type="button" className="scw-podio__pausa" onClick={() => setAuto(!auto)}
+          aria-label={auto ? pausar : passar}>
+          <IconeSCW nome={auto ? 'pausa' : 'play'} cor="currentColor" tamanho={24} contorno />
+        </button>
+      </div>
+
+      <ol key={`${chave}-${cat.nome}-${i}`} id="scw-podio-palco" role="tabpanel" aria-labelledby={`scw-podio-aba-${i}`}
+        className={`scw-podio__palco is-${itens.length}`} style={{ '--colunas': colunas }}
+        onTouchStart={(e) => { toque.current = e.touches[0].clientX }} onTouchEnd={arrasto}>
+        {itens.map(({ pos, marca }, n) => {
+          const foto = fotoDe?.(cat, marca)
+          const logo = logoDe?.(marca)
+          return (
+            <li key={marca} className={pos === 1 ? 'scw-podio__item is-primeiro' : 'scw-podio__item'} style={{ '--n': n }}>
+              <div className={foto ? 'scw-podio__foto' : 'scw-podio__foto is-sem-foto'}>
+                {foto && <img src={foto.src} srcSet={foto.srcSet} sizes="(min-width: 1000px) 34vw, 60vw"
+                  width="960" height="1200" alt={foto.alt} loading="lazy" decoding="async" />}
+                {logo && <img className="scw-podio__logo" src={logo} alt="" width="320" height="320" loading="lazy" decoding="async" />}
+              </div>
+              <p><span className="scw-podio__lugar">{pos}<span className="scw-sr">º lugar</span></span> {marca}</p>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+export default Podio

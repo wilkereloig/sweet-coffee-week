@@ -31,6 +31,7 @@
 
 import { EDITION_GALLERY } from './editionGallery.js'
 import { EDITION_COMBOS } from './editionCombos.js'
+import { CARTOON_PARTICIPANTES, logoCartoon } from './cartoonParticipantes.js'
 import { focalPosition } from './focalPoints.js'
 import { BRAND_LIST, resolveParticipant } from './participantAssets.js'
 import { SWEET_COFFEE_HISTORY } from './sweetCoffeeHistory.js'
@@ -1021,4 +1022,33 @@ export function fotoPremiado(code, categoria, marca) {
     srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w`,
     alt: `${item === 'combo' ? 'Combo' : item.charAt(0).toUpperCase() + item.slice(1)} da ${marca} na edição Cartoon`,
   }
+}
+
+/** Desenho de um Super Sweet Lover da Cartoon com o troféu (placas autorizadas
+ *  pelo Wilker, 12/12/2026). Home e Sweet Awards. */
+export function fotoSuperLover(slug, nome) {
+  const base = `/images/awards-2026-2/lovers/${slug}`
+  return { nome, src: `${base}-480.webp`, srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w`, alt: `Desenho de ${nome} com o troféu de Super Sweet Lover` }
+}
+
+/** Foto do item premiado de uma marca numa edição, para o pódio (B9): a
+ *  Cartoon tem a foto de cada item (doce, salgado…); a Lovers, as fotos do
+ *  combo; as outras edições, o combo da marca naquela edição, quando o acervo
+ *  tem. Sem foto: `null` (o pódio mostra a logo). */
+export function fotoDoPodio(code, categoria, marca, slug) {
+  if (code === '2026.2') return fotoPremiado(code, categoria, marca)
+  if (code === COMBO_EDITION) return awardPhoto(marca, code)
+  const lista = EDITION_COMBOS[code] || []
+  const achado = lista.find((c) => c.marca === marca) || (slug && lista.find((c) => c.src.endsWith(`/${slug}.webp`)))
+  return achado ? { src: achado.src, alt: `Combo da ${marca} na edição ${editionLabel(code)} do Sweet & Coffee Week` } : null
+}
+
+/** Logo de uma marca do acervo para ranking e pódio: a do acervo de
+ *  participantes ou, se não houver, a da Cartoon. Sem logo: `null` (nunca
+ *  desenhar uma, A4). */
+export function logoDaMarca(nome) {
+  const p = resolveParticipant(nome)
+  if (p.logo) return p.logo
+  const casa = CARTOON_PARTICIPANTES.find((x) => x.nome === nome || (p.slug && x.slug === p.slug))
+  return casa ? logoCartoon(casa.slug) : null
 }

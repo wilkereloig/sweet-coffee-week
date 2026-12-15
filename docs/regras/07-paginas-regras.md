@@ -47,15 +47,10 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 
 ## Sweet Awards — `/sweet-awards`, `/historico-sweet-awards` · `#4D257E`
 - `sweet-awards/index.jsx` (`HistoricoAwardsPage`); contas puras em `consulta.js` (`tests/sweet-awards.test.mjs`); não criar `SweetAwards.jsx`. (07-3)
-- Ordem: Abertura · `Marquee` · Índice · Resultados · Quem dá a nota · Hall · Histórico; o índice é o único atalho. (07-3)
-- Três fontes separadas: `EDICAO_EM_DESTAQUE`, `ultimaComResultado`, histórico/Hall. (07-3)
-- Em apuração: `AberturaApuracao.jsx` (`.swa-gala`, `APURACAO`); sem pódio vazio, medalha, vencedor de exemplo, data ou contagem regressiva. (07-3)
-- Resultado publicado = pódio na base E `status` fora de `em-apuracao`; aí volta a abertura permanente com "Conheça os vencedores" (`docs/numeros-do-site.md` §8). (07-3)
-- Abertura permanente: "O prêmio que o público entrega.", banda de foto, 3 números; não renomear `.swa-hero`, `.swa-hero__texto`, `.swa-numeros`. (07-3 · 01)
-- Resultados: 8 categorias × 3 colocações com foto da peça; filtro "Ver categoria" (`aria-pressed`); 1º em coluna larga e as três fotos sempre 1:1 (1º em 4:5 está reprovado, §11). (07-3 · 02)
-- Quem dá a nota: trilha de três momentos (2019 · 2020.2–2021.2 Júri Técnico · 2022+ só Sweet Lovers); nunca dois cards gêmeos. (07-3 · 03)
-- Hall: dez participantes (`ranking(EDICOES, 10)`); ranking só entre participantes, nunca entre edições. (07-3 · 04)
-- Histórico: acordeão por edição (`aria-expanded`), pódio por trilha; marca `contain` sem máscara (`apresentacao` em `editionMark()`); alias repetido mostra "na época, “…”" (`nomeOriginal`). (07-3 · 05)
+- Montada com os blocos do sistema (15/12/2026; `docs/manual-marca/SISTEMA.md`): Herói B2 · Todos os pódios B9 com seletor de edição · Números da Cartoon B6 (claro, porque o pódio acima é roxo) · Quem prova dá a nota B10 · Super Sweet Lover (`Pessoas`) · Quem mais subiu ao pódio B8 · Chamada final B15. Texto em `src/data/conteudo/sweetAwards.js`. (site cinza)
+- Pódio: todas as edições de `AWARDS_DADOS` (só resultado publicado, A4), da mais recente para a mais antiga; o seletor abre uma folha. Foto do item por `fotoDoPodio()` (Cartoon por item, Lovers e as outras pelo combo da marca na edição); sem foto, a logo da casa. Júri Técnico e Sweet Lovers só aparecem no rótulo quando a edição teve os dois. (07-3)
+- Ranking: cinco primeiros de `ranking()`, logo por `logoDaMarca()` (sem logo no acervo, fica sem: nunca desenhar uma); o ranking completo é de Curiosidades. Nunca número comparando edições. (07-3)
+- `src/data/conteudo/sweet-awards.js` e `src/styles/scw-awards.css` são da versão anterior: o texto segue só porque `tests/sweet-awards.test.mjs` o confere; o CSS não é mais importado. (15/12)
 - Dados: pódios 2026.1 de `loversAwardsResults.js`; demais de `sweetCoffeeHistory.js`; agregado em `handoff/awardsData.js`; 2º/3º não registrados ficam ausentes. (07-3)
 
 ## Participar — `/participar` · `#01AFCC`

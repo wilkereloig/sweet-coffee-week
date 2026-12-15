@@ -596,5 +596,162 @@
   .scw-form__escolha button { justify-content: flex-start; }
 }
 
+/* ============================================================================
+   B9 · Pódio por categoria (saiu da Home, `.hm-gal`, em 15/12). Abas com o
+   ícone da categoria, a barra magenta marca os 6 s até a próxima; embaixo, o
+   pódio inteiro com a foto do item premiado. `--abas` = quantas abas cabem numa
+   linha (até 8); com mais categorias, as abas viram fila que desliza.
+   ========================================================================= */
+.scw-podio { max-width: 1120px; margin: 0 auto; }
+.scw-podio__abas { display: grid; grid-template-columns: repeat(var(--abas, 8), minmax(0, 1fr)); gap: 8px; }
+.scw-raiz .scw-podio__aba { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 12px 2px 14px; border: 0; border-radius: var(--scw-r-peca); overflow: hidden; background: rgba(255, 240, 219, .1); color: var(--scw-creme); font: 700 13px/1.1 var(--scw-font-ui); cursor: pointer; transition: background var(--mo-rapido) var(--mo-ease), color var(--mo-rapido) var(--mo-ease), transform var(--mo-rapido) var(--mo-ease); }
+.scw-podio__aba span { font-size: 15px; }
+.scw-podio__aba small { display: block; margin-top: 2px; font: 700 13px/1 var(--scw-font-ui); opacity: .8; }
+.scw-raiz .scw-podio__aba:hover { transform: translateY(-3px); }
+.scw-raiz .scw-podio__aba[aria-selected="true"] { background: var(--scw-creme); color: var(--scw-choco); }
+.scw-raiz .scw-podio__aba[aria-selected="true"] .ic { animation: hm-salta .5s cubic-bezier(.3, 1.6, .5, 1); }
+.scw-podio__tempo { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--scw-magenta); transform-origin: left; transform: scaleX(0); animation: hm-tempo var(--mo-aba, 6s) linear forwards paused; }
+.scw-podio.is-na-tela .scw-podio__tempo { animation-play-state: running; }
+.scw-podio.is-na-tela:has(.scw-podio__palco:hover) .scw-podio__tempo { animation-play-state: paused; }
+.scw-podio__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 16px; }
+.scw-podio__nome { margin: 0; font: 900 clamp(26px, 2.8vw, 40px)/1.1 var(--scw-font-slab); color: var(--scw-amarelo); text-wrap: balance; }
+.scw-raiz .scw-podio__pausa { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 240, 219, .14); color: var(--scw-creme); cursor: pointer; }
+.scw-raiz .scw-podio__palco { display: grid; grid-template-columns: var(--colunas); grid-template-rows: minmax(0, 1fr); gap: 14px; height: clamp(360px, 40vw, 500px); margin: 0; padding: 0; list-style: none; }
+.scw-podio__item { display: flex; flex-direction: column; min-width: 0; min-height: 0; animation: hm-entra .55s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--n) * 90ms); }
+.scw-podio__foto { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; border-radius: var(--scw-r); }
+.scw-raiz .scw-podio__foto > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform var(--mo-entra) var(--mo-ease); }
+.scw-raiz .scw-podio__item:hover .scw-podio__foto > img:first-child { transform: scale(1.05); }
+.scw-raiz .scw-podio__logo { position: absolute; top: 8px; left: 8px; width: clamp(42px, 26%, 80px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--scw-creme); animation: hm-salta .6s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--n) * 90ms + 250ms); }
+/* Sem foto do item no acervo: a logo da casa no meio, num fundo um tom acima. */
+.scw-podio__foto.is-sem-foto { display: grid; place-items: center; background: rgba(255, 240, 219, .1); }
+.scw-raiz .scw-podio__foto.is-sem-foto .scw-podio__logo { position: static; width: clamp(72px, 40%, 140px); background: #fff; object-fit: contain; }
+.scw-podio__item p { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; min-height: 2.6em; font: 700 15px/1.3 var(--scw-font-ui); }
+.scw-podio__lugar { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-top: -3px; border-radius: 50%; background: var(--scw-creme); color: var(--scw-choco); font: 900 15px/1 var(--scw-font-slab); }
+.scw-podio__item.is-primeiro .scw-podio__lugar { background: var(--scw-amarelo); }
+.scw-podio--fila .scw-podio__abas { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.scw-podio--fila .scw-podio__abas::-webkit-scrollbar { display: none; }
+.scw-raiz .scw-podio--fila .scw-podio__aba { flex: 0 0 116px; scroll-snap-align: start; }
+
+/* Pessoas em destaque (os Super Sweet Lovers: Home e Sweet Awards). */
+.scw-pessoas { margin-top: clamp(48px, 5vw, 88px); text-align: center; }
+.scw-pessoas__tit { margin: 0; font: 900 clamp(28px, 3vw, 44px)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.scw-pessoas > p { margin: 10px 0 0; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--scw-font-ui); }
+.scw-raiz .scw-pessoas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: center; gap: clamp(14px, 2vw, 28px); margin: 28px 0 0; padding: 0; list-style: none; }
+.scw-pessoas li { animation: hm-boia 5s ease-in-out infinite; animation-delay: calc(var(--n) * -1.6s); }
+.scw-raiz .scw-pessoas img { display: block; width: 100%; height: auto; border-radius: var(--scw-r); }
+.scw-pessoas strong { display: block; margin-top: 12px; font: 900 clamp(18px, 1.6vw, 22px)/1.2 var(--scw-font-slab); }
+
+@media (max-width: 999px) {
+  .scw-podio__abas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .scw-raiz .scw-podio__aba { padding: 8px 0 10px; font-size: 11px; letter-spacing: -.01em; }
+  .scw-raiz .scw-podio__palco { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); height: 560px; gap: 10px; }
+  .scw-raiz .scw-podio__palco.is-3 { grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .scw-podio__palco.is-3 .is-primeiro { grid-column: 1 / -1; }
+  .scw-podio__item p { gap: 6px; }
+  .scw-raiz .scw-pessoas ul { display: flex; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--scw-trilho) * -1); padding: 12px var(--scw-trilho) 4px; }
+  .scw-pessoas li { flex: 0 0 66%; scroll-snap-align: center; }
+}
+@media (max-width: 700px) {
+  .scw-raiz .scw-podio__abas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); }
+  .scw-podio__abas::-webkit-scrollbar { display: none; }
+  .scw-raiz .scw-podio__aba, .scw-raiz .scw-podio--fila .scw-podio__aba { flex: none; flex-direction: row; gap: 6px; padding: 10px 14px; font-size: 15px; }
+  .scw-raiz .scw-podio__palco { height: 440px; }
+  .scw-pessoas li { flex-basis: 46%; }
+  .scw-pessoas strong { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scw-podio__item, .scw-raiz .scw-podio__logo, .scw-pessoas li, .scw-podio__tempo, .scw-raiz .scw-podio__aba .ic { animation: none; }
+}
+
+/* B6 claro: creme, números na cor da página (quando o bloco de cima já é de cor cheia). */
+.scw-numeros--clara { background: var(--scw-creme); color: var(--scw-choco); }
+.scw-numeros--clara .scw-tit, .scw-numeros--clara .scw-numeros__mede { color: var(--scw-choco); }
+.scw-numeros--clara .scw-numeros__valor { color: var(--scw-pagina, var(--scw-choco)); }
+.scw-numeros--clara .scw-numeros__valor small { color: var(--scw-choco); }
+.scw-numeros--clara .scw-numeros__nota { color: color-mix(in srgb, var(--scw-choco) 72%, transparent); }
+.scw-numeros--clara .scw-numeros__linhas li { border-color: var(--scw-filete); }
+
+/* ============================================================================
+   B8 · Ranking (Ponto de partida, nasceu no Sweet Awards em 15/12). Posição em
+   círculo cheio, logo solta, nome e o valor à direita; o 1º um pouco maior.
+   ========================================================================= */
+.scw-ranking__apoio { max-width: 60ch; margin: calc(var(--scw-gap-cabeca, 24px) * -.5) 0 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
+.scw-raiz .scw-ranking__lista { display: grid; gap: 0; max-width: 1040px; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.scw-ranking__lista li { display: grid; grid-template-columns: 52px 72px minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 2vw, 24px); padding: 14px 0; border-top: 2px solid var(--scw-filete); }
+.scw-ranking__lista li:last-child { border-bottom: 2px solid var(--scw-filete); }
+.scw-ranking__pos { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--scw-choco); color: var(--scw-creme); font: 900 20px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
+.scw-ranking__lista li.is-primeiro .scw-ranking__pos { width: 52px; height: 52px; background: var(--scw-amarelo); color: var(--scw-choco); font-size: 24px; }
+.scw-ranking__logo { display: grid; place-items: center; width: 72px; height: 72px; }
+.scw-raiz .scw-ranking__logo img { width: 100%; height: 100%; border-radius: 50%; background: #fff; object-fit: contain; }
+.scw-ranking__nome { font: 900 clamp(20px, 2vw, 28px)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-ranking__valor { display: grid; justify-items: end; gap: 2px; text-align: right; }
+.scw-ranking__valor b { font: 900 clamp(20px, 2vw, 28px)/1 var(--scw-font-slab); color: var(--scw-pagina, var(--scw-choco)); white-space: nowrap; }
+.scw-ranking__valor small { font: 400 15px/1.3 var(--scw-font-texto); white-space: nowrap; }
+.scw-ranking__nota { max-width: 60ch; margin: 18px 0 0; font: 400 15px/1.45 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-choco) 72%, transparent); }
+.scw-ranking .scw-saiba { display: inline-block; margin-top: 18px; }
+@media (max-width: 700px) {
+  .scw-ranking__lista li { grid-template-columns: 44px 48px minmax(0, 1fr); row-gap: 4px; }
+  .scw-ranking__logo { width: 48px; height: 48px; }
+  .scw-ranking__valor { grid-column: 3; justify-items: start; text-align: left; }
+  .scw-ranking__nome { font-size: 19px; }
+  .scw-ranking__valor b { font-size: 17px; }
+}
+
+/* ============================================================================
+   B15 · Chamada final (Ponto de partida, nasceu no Sweet Awards em 15/12).
+   ========================================================================= */
+.scw-chamada__banner { position: relative; display: grid; align-items: center; min-height: clamp(260px, 26vw, 340px); padding: clamp(32px, 4vw, 56px) clamp(24px, 4vw, 56px); padding-right: clamp(200px, 30vw, 380px); border-radius: var(--scw-r); overflow: hidden; background: var(--chamada); color: var(--scw-creme); }
+.scw-chamada__texto { position: relative; z-index: 1; display: grid; justify-items: start; gap: 22px; max-width: 640px; }
+.scw-chamada__tit { margin: 0; font: 900 clamp(30px, 3.6vw, 52px)/1.05 var(--scw-font-slab); text-wrap: balance; }
+.scw-chamada__marca { position: absolute; top: 50%; right: clamp(24px, 4vw, 56px); width: clamp(120px, 14vw, 180px); aspect-ratio: 1; translate: 0 -50%; }
+.scw-chamada__forma { position: absolute; inset: -95%; }
+.scw-chamada__forma scw-forma { display: block; width: 100%; height: 100%; }
+.scw-chamada__marca .ic { position: relative; width: 100% !important; height: 100% !important; }
+.scw-raiz .scw-chamada__link { color: var(--scw-creme); font-size: 15px; }
+@media (max-width: 700px) {
+  .scw-chamada__banner { align-items: start; min-height: 420px; padding: 28px 24px 200px; }
+  .scw-chamada__marca { top: auto; bottom: 28px; right: 24px; width: 112px; translate: none; }
+}
+
+/* ============================================================================
+   Sweet Awards (página): pódios em roxo com o seletor de edição; como funciona.
+   ========================================================================= */
+.scw-sa-podios { background: var(--scw-roxo); color: var(--scw-creme); }
+.scw-sa-podios .scw-tit { color: var(--scw-creme); }
+/* Na página, o pódio segue a margem das seções (na Home ele fica centrado em 1120). */
+.scw-sa-podios .scw-podio, .scw-sa-podios .scw-sa-podios__edicao, .scw-sa-podios .scw-sa-podios__nota { max-width: none; }
+.scw-sa-podios__edicao { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: 1120px; margin: 0 auto clamp(24px, 3vw, 36px); }
+.scw-sa-podios__edicao p { flex: 1 1 30ch; margin: 0; font: 400 15px/1.45 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 82%, transparent); }
+.scw-raiz .scw-sa-podios .scw-saiba { color: var(--scw-creme); }
+.scw-sa-podios__nota { max-width: 1120px; margin: 14px auto 0; font: 400 15px/1.5 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 82%, transparent); }
+.scw-raiz .scw-sa-edicao { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px 0 18px; border: 0; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 900 16px/1 var(--scw-font-slab); cursor: pointer; transition: transform var(--mo-rapido) var(--mo-ease), background var(--mo-rapido) var(--mo-ease); }
+.scw-raiz .scw-sa-edicao:hover { background: var(--scw-amarelo); transform: scale(1.03); }
+.scw-raiz .scw-sa-edicao:active { transform: scale(.965); }
+.scw-sa-edicao span b { margin-right: 4px; }
+.scw-sa-folha { width: min(92vw, 460px); max-height: 86dvh; margin: auto; padding: 0; border: 0; border-radius: var(--scw-r); background: var(--scw-roxo); color: var(--scw-creme); overflow: auto; }
+.scw-sa-folha::backdrop { background: var(--scw-veu); }
+.scw-sa-folha[open] { animation: scw-folha-sobe var(--mo-entra) var(--mo-mola); }
+.scw-sa-folha__dentro { display: grid; gap: 16px; padding: 24px; }
+.scw-sa-folha h3 { margin: 0; font: 900 24px/1.1 var(--scw-font-slab); }
+.scw-raiz .scw-sa-folha ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.scw-raiz .scw-sa-folha li button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 10px 16px; border: 0; border-radius: var(--scw-r-peca); background: rgba(255, 240, 219, .1); color: var(--scw-creme); font: 900 17px/1.2 var(--scw-font-slab); text-align: left; cursor: pointer; transition: background var(--mo-rapido) var(--mo-ease); }
+.scw-sa-folha li button span { font: 700 15px/1 var(--scw-font-texto); opacity: .85; }
+.scw-raiz .scw-sa-folha li button:hover { background: rgba(255, 240, 219, .2); }
+.scw-raiz .scw-sa-folha li button[aria-pressed="true"] { background: var(--scw-creme); color: var(--scw-choco); }
+.scw-raiz .scw-sa-folha__fechar { justify-self: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: transparent; color: var(--scw-creme); font: 900 16px/1 var(--scw-font-slab); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 700px) {
+  .scw-sa-folha { width: 100vw; max-width: none; margin: auto 0 0; border-radius: var(--scw-r) var(--scw-r) 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-sa-folha[open] { animation: none; } }
+.scw-sa-como { max-width: 920px; margin-top: clamp(32px, 4vw, 48px); }
+.scw-sa-como__combo { margin: 0 0 clamp(24px, 3vw, 36px); font: 700 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
+.scw-sa-como h3 { margin: 0 0 12px; font: 900 var(--scw-t-bloco, 24px)/1.15 var(--scw-font-slab); }
+.scw-raiz .scw-sa-como dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--scw-gap-grade, 24px); margin: 0; }
+.scw-sa-como dt { font: 900 18px/1.2 var(--scw-font-slab); color: var(--scw-pagina, var(--scw-choco)); }
+.scw-sa-como dd { margin: 4px 0 0; font: 400 16px/1.45 var(--scw-font-texto); }
+.scw-sa-como .scw-saiba { display: inline-block; margin-top: 24px; }
+@media (max-width: 700px) { .scw-raiz .scw-sa-como dl { grid-template-columns: 1fr; gap: 16px; } }
+.scw-sa-lovers .scw-pessoas { margin-top: 0; }
+
 /* Título não some sob o cabeçalho fixo quando um link leva à seção (SISTEMA §6). */
 .scw-pg section[id], .hm section[id] { scroll-margin-top: clamp(96px, 9vw, 140px); }

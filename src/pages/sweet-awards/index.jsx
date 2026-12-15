@@ -1,82 +1,121 @@
 /*
- * PÁGINA INSTITUCIONAL — Sweet Awards (redesign 2026, reorganizada em 12/10/2026).
- * Rotas públicas: #/sweet-awards e #/historico-sweet-awards (route 'historico-awards').
- * Entrada compatível: src/pages/institutional/HistoricoAwards.jsx (só reexporta).
+ * SWEET AWARDS (`/sweet-awards`, roxo). Rotas #/sweet-awards e
+ * #/historico-sweet-awards (route 'historico-awards'); entrada compatível em
+ * src/pages/institutional/HistoricoAwards.jsx. Montada com os blocos do sistema
+ * em 15/12/2026 (docs/manual-marca/SISTEMA.md; src/components/blocos/).
  *
- * A página é de CONSULTA, e cada coisa tem um caminho só:
- *   01 Abertura          — título, lead e três números (secoes/Abertura); enquanto a
- *                          edição em destaque está em apuração, a abertura é a
- *                          da expectativa (secoes/AberturaApuracao)
- *      Índice            — atalho para as quatro áreas abaixo (secoes/Indice)
- *   02 Resultados        — a última edição com resultado PUBLICADO: pódios com foto
- *                          e filtro de categoria (secoes/Resultados)
- *   03 Quem dá a nota    — trilha de três momentos (secoes/QuemDaANota)
- *   04 Hall              — os dez mais premiados (secoes/Hall)
- *   05 Histórico         — acordeão por edição + "antes de 2019" (secoes/Historico)
+ * Ordem (manual §16, estrutura do site cinza):
+ * 01 Herói (B2) · 02 Todos os pódios com seletor de edição (B9) · 03 A última
+ * edição em números (B6) · 04 Quem prova dá a nota (B10) · 05 Super Sweet
+ * Lover · 06 Quem mais subiu ao pódio (B8) · 07 Chamada final (B15).
  *
- * DADOS — nada é inventado nem copiado: `awardsData.js` deriva da fonte a cada
- * import; as contas e consultas são funções puras em `consulta.js`, testadas em
- * tests/sweet-awards.test.mjs contra o acervo oficial (§9.1, §9.4). Texto
- * editorial em src/data/conteudo/sweet-awards.js. Fotos só pelo sistema central
- * (imageLibrary.js): foto de casa premiada só existe onde o vínculo marca↔combo
- * existe (edição Lovers); no histórico, o resultado aparece sem fotografia.
- *
- * Identidade INSTITUCIONAL (chocolate + creme + roxo da página, medalhas por
- * colocação). Nunca o KV da edição Lovers — nada de --lovers-*, .kv-lovers.
+ * DADOS: nada digitado aqui. Pódios de awardsData.js (todas as edições
+ * premiadas); contas em consulta.js (testadas em tests/sweet-awards.test.mjs);
+ * fotos e logos em imageLibrary.js; texto em src/data/conteudo/sweetAwards.js.
  */
 import React from 'react'
-import '../../styles/scw-awards.css'
+import { Botao } from '../../components/Botao'
+import { TituloSecao } from '../../components/TituloSecao'
+import { HeroiForma } from '../../components/blocos/HeroiForma'
+import { Podio } from '../../components/blocos/Podio'
+import { Numeros } from '../../components/blocos/Numeros'
+import { Passos } from '../../components/blocos/Passos'
+import { Pessoas } from '../../components/blocos/Pessoas'
+import { Ranking } from '../../components/blocos/Ranking'
+import { Chamada } from '../../components/blocos/Chamada'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
-import { Marquee } from '../../components/Marquee'
-import { RESULTADOS } from '../../data/resultadosEdicao'
-import { SECOES as SECOES_FIXAS, ORDEM_SECOES, TRILHA, textoResultados } from '../../data/conteudo/sweet-awards'
-import { separarEdicoes, estatisticas, ranking, indiceDaPagina, ultimaComResultado } from './consulta'
-import { Abertura } from './secoes/Abertura'
-import { AberturaApuracao } from './secoes/AberturaApuracao'
-import { Indice } from './secoes/Indice'
-import { Resultados } from './secoes/Resultados'
-import { QuemDaANota } from './secoes/QuemDaANota'
-import { Hall } from './secoes/Hall'
-import { Historico } from './secoes/Historico'
+import { fotoDoPodio, fotoSuperLover, heroPhotos, logoDaMarca } from '../../data/imageLibrary'
+import { ULTIMA_EDICAO } from '../../data/conteudo/home'
+import { HEROI, PODIOS, NUMEROS, COMO, LOVERS, HALL, CHAMADA } from '../../data/conteudo/sweetAwards'
+import { estatisticas, identidade, ranking } from './consulta'
+import { SeletorEdicao } from './SeletorEdicao'
 
-/* Derivações estáticas: AWARDS_DADOS não muda em runtime. */
-const EDICOES = AWARDS_DADOS.edicoes
-/* A seção de resultados mostra a última edição com resultado PUBLICADO —
-   derivada da base, nunca digitada. A edição em DESTAQUE (resultadosEdicao.js)
-   pode estar em apuração: aí ela ganha a abertura e os resultados abaixo são
-   os anteriores. Publicado o resultado, as duas são a mesma edição. */
-const { recente, historico } = separarEdicoes(EDICOES, ultimaComResultado(EDICOES))
-const EM_APURACAO = RESULTADOS.awards.estado === 'em-apuracao'
-const DESTAQUE_PUBLICADO = !!recente && recente.code === RESULTADOS.code
-const ANOS = historico.map((e) => e.code.slice(0, 4)).sort()
-const SECOES = {
-  ...SECOES_FIXAS,
-  resultados: recente
-    ? { ...SECOES_FIXAS.resultados, ...textoResultados(recente, { anterior: EM_APURACAO }) }
-    : SECOES_FIXAS.resultados,
-  historico: { ...SECOES_FIXAS.historico, rotulo: SECOES_FIXAS.historico.rotulo(ANOS[0], ANOS[ANOS.length - 1]) },
+/* Da mais recente para a mais antiga; a primeira abre o pódio. */
+const EDICOES = AWARDS_DADOS.edicoes.slice().reverse()
+const RECENTE = EDICOES[0]
+const CATEGORIAS = { ...ULTIMA_EDICAO.categorias, ...PODIOS.categorias }
+/* O herói usa as fotos da entrega que a Quero participar não usa. */
+const FOTOS_HEROI = heroPhotos('historico-awards').slice(3)
+const LOVERS_FOTOS = ULTIMA_EDICAO.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome))
+const CONTAS = estatisticas(AWARDS_DADOS.edicoes)
+const HALL_ITENS = ranking(AWARDS_DADOS.edicoes, 5).map((r) => ({
+  nome: r.nome, logo: logoDaMarca(r.nome), valor: HALL.valor(r), detalhe: HALL.detalhe(r),
+}))
+
+const irPara = (id) => (e) => {
+  e.preventDefault()
+  document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
-const NUMEROS = estatisticas(EDICOES)
-const HALL = ranking(EDICOES, 10)
-const INDICE = indiceDaPagina({ secoes: SECOES, ordem: ORDEM_SECOES, recente, historico, hall: HALL, trilha: TRILHA })
 
-/* Faixa de palavras: as categorias da edição em destaque, derivadas da base
-   (pedido do Wilke, 21/08/2026). É reforço de tom, aria-hidden. */
-const PALAVRAS = recente ? recente.cats.map((c) => c.nome) : []
+export function HistoricoAwardsPage({ navigate }) {
+  const [code, setCode] = React.useState(RECENTE.code)
+  const ed = EDICOES.find((e) => e.code === code)
+  const temDuas = ed.cats.some((c) => c.trilha === 'juri_tecnico')
+  const ir = (rota) => (e) => { e.preventDefault(); navigate?.(rota) }
+  const verVencedores = (e) => { setCode(RECENTE.code); irPara('podios')(e) }
 
-export function HistoricoAwardsPage() {
   return (
-    <>
-      {EM_APURACAO
-        ? <AberturaApuracao numeros={NUMEROS} destaque={RESULTADOS} temAnteriores={!!recente} />
-        : <Abertura numeros={NUMEROS} destaquePublicado={DESTAQUE_PUBLICADO} />}
-      <Marquee palavras={PALAVRAS} />
-      <Indice itens={INDICE} />
-      {recente && <Resultados edicao={recente} secao={SECOES.resultados} />}
-      <QuemDaANota />
-      <Hall hall={HALL} />
-      <Historico edicoes={historico} secao={SECOES.historico} />
-    </>
+    <div className="scw-pg scw-pg--awards">
+      <HeroiForma
+        id="sa-titulo"
+        fotos={FOTOS_HEROI}
+        titulo={<>{HEROI.titulo.antes}<em className="scw-abre__enfase">{HEROI.titulo.destaque}</em>{HEROI.titulo.depois}</>}
+        lead={HEROI.lead}
+        acoes={<>
+          <Botao desenho="medalha" className="d-awards" href="#podios" onClick={verVencedores}>{HEROI.acao(RECENTE.tema)}</Botao>
+          <Botao desenho="estrela" claro href="#como" onClick={irPara('como')}>{HEROI.secundaria}</Botao>
+        </>}
+      />
+
+      <section id="podios" className="scw-secao scw-sa-podios" aria-labelledby="sa-podios-titulo">
+        <TituloSecao id="sa-podios-titulo" desenho="medalha" cor="#FEF0DD" det="#FDBB1A">{PODIOS.titulo}</TituloSecao>
+        <div className="scw-sa-podios__edicao">
+          <SeletorEdicao edicoes={EDICOES} atual={code} escolher={setCode} textos={PODIOS} />
+          <p>{ed.periodo}. {ed.nota}</p>
+          <a className="scw-saiba" href={`/edicoes/${code}`} onClick={ir(`/edicoes/${code}`)}>{PODIOS.verEdicao}</a>
+        </div>
+        <Podio
+          cats={ed.cats}
+          categorias={CATEGORIAS}
+          trilhas={temDuas ? PODIOS.trilhas : {}}
+          chave={code}
+          fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca, identidade(marca))}
+          logoDe={logoDaMarca}
+        />
+        <p className="scw-sa-podios__nota">{PODIOS.nota}{code === '2026.2' ? ` ${PODIOS.ilustrativas}` : ''}</p>
+      </section>
+
+      <Numeros id="sa-numeros-titulo" titulo={NUMEROS.titulo} desenho="estrela" numeros={NUMEROS.numeros} nota={NUMEROS.nota} clara />
+
+      <Passos id="sa-como-titulo" ancora="como" className="scw-secao--bege" titulo={COMO.titulo} desenho="pessoas" passos={COMO.passos}>
+        <div className="scw-sa-como">
+          <p className="scw-sa-como__combo">{COMO.combo}</p>
+          <h3>{COMO.historiaTitulo}</h3>
+          <dl>{COMO.historia.map((h) => <div key={h.quando}><dt>{h.quando}</dt><dd>{h.texto}</dd></div>)}</dl>
+          <a className="scw-saiba" href="/contato" onClick={ir('/contato')}>{COMO.perguntas}</a>
+        </div>
+      </Passos>
+
+      <section className="scw-secao scw-sa-lovers" aria-labelledby="sa-lovers-titulo">
+        <TituloSecao id="sa-lovers-titulo" desenho="coracao">{LOVERS.titulo}</TituloSecao>
+        <Pessoas texto={LOVERS.texto} pessoas={LOVERS_FOTOS} />
+      </section>
+
+      <Ranking id="sa-hall-titulo" className="scw-secao--bege" titulo={HALL.titulo} apoio={HALL.apoio(CONTAS)} itens={HALL_ITENS}>
+        <p className="scw-ranking__nota">{HALL.nota}</p>
+        <a className="scw-saiba" href="/curiosidades" onClick={ir('/curiosidades')}>{HALL.completo}</a>
+      </Ranking>
+
+      <Chamada
+        id="sa-chamada-titulo"
+        titulo={CHAMADA.titulo}
+        desenho="medalha"
+        det="#FDBB1A"
+        acao={<Botao claro href="/curiosidades" onClick={ir('/curiosidades')}>{CHAMADA.acao}</Botao>}
+      >
+        <a className="scw-saiba scw-chamada__link" href="/contato" onClick={ir('/contato')}>{CHAMADA.escrever}</a>
+      </Chamada>
+    </div>
   )
 }
 

@@ -7,9 +7,9 @@ import IconeSCW from '../IconeSCW'
    assunto do passo dentro do círculo. O número vai no título. Círculo de número
    e ícone empilhados foi reprovado. No celular, um passo embaixo do outro, com
    o marcador à esquerda.
-   `passos` = [{ desenho, titulo, texto }].
+   `passos` = [{ desenho, titulo, texto }]; `children` vem depois da lista.
    ========================================================================= */
-export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto', det = '#F10767', passos }) {
+export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto', det = '#F10767', passos, children }) {
   return (
     <section id={ancora} className={`scw-secao scw-passos ${className}`.trim()} aria-labelledby={id}>
       <TituloSecao id={id} desenho={desenho} det={det}>{titulo}</TituloSecao>
@@ -22,6 +22,7 @@ export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto'
           </li>
         ))}
       </ol>
+      {children}
     </section>
   )
 }

@@ -1,0 +1,31 @@
+import React from 'react'
+import { TituloSecao } from '../TituloSecao'
+
+/* ============================================================================
+   B8 · Ranking (manual §15, Ponto de partida). A posição num círculo cheio, sem
+   contorno, com o número no centro e o mesmo desenho em toda a lista; a logo,
+   quando há, fica solta, sem caixa. Curiosidades e Sweet Awards.
+   `itens` = [{ nome, logo?, valor, detalhe? }] já na ordem; `apoio` = uma linha
+   embaixo do título; `children` = o que vem depois da lista (link, nota).
+   ========================================================================= */
+export function Ranking({ id, ancora, className = '', titulo, desenho = 'medalha', det = '#F10767', apoio, itens, children }) {
+  return (
+    <section id={ancora} className={`scw-secao scw-ranking ${className}`.trim()} aria-labelledby={id}>
+      <TituloSecao id={id} desenho={desenho} det={det}>{titulo}</TituloSecao>
+      {apoio && <p className="scw-ranking__apoio">{apoio}</p>}
+      <ol className="scw-ranking__lista">
+        {itens.map((it, n) => (
+          <li key={it.nome} className={n === 0 ? 'is-primeiro' : undefined} style={{ '--n': n }}>
+            <span className="scw-ranking__pos" aria-hidden="true">{n + 1}</span>
+            <span className="scw-ranking__logo">{it.logo && <img src={it.logo} alt="" width="160" height="160" loading="lazy" decoding="async" />}</span>
+            <span className="scw-ranking__nome"><span className="scw-sr">{n + 1}º lugar: </span>{it.nome}</span>
+            <span className="scw-ranking__valor"><b>{it.valor}</b>{it.detalhe && <small>{it.detalhe}</small>}</span>
+          </li>
+        ))}
+      </ol>
+      {children}
+    </section>
+  )
+}
+
+export default Ranking

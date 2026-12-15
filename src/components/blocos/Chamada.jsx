@@ -1,0 +1,38 @@
+import React from 'react'
+import '../../../docs/manual-marca/scw-forma.js'
+import IconeSCW from '../IconeSCW'
+
+/* ============================================================================
+   B15 · Chamada final (manual §15, Ponto de partida). Fecha a página com uma
+   frase e o botão sem ícone, na cor da página. O ícone vai grande e cheio,
+   encostado na margem da direita, no meio da altura do texto (no celular, no
+   canto de baixo), com a forma fluida centrada nele e cortada pela borda. No
+   mouse (no celular, quando o banner chega ao meio da tela) a forma acelera e o
+   ícone faz o gesto uma vez. Uma chamada por página.
+   ========================================================================= */
+export function Chamada({ id, className = '', titulo, desenho, cor = 'var(--scw-pagina, #4D257E)', det = '#F10767', acao, children }) {
+  const ref = React.useRef(null)
+  React.useEffect(() => {
+    if (!window.IntersectionObserver) return undefined
+    const io = new IntersectionObserver(([e]) => ref.current?.classList.toggle('is-vivo', e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <section className={`scw-secao scw-chamada ${className}`.trim()} aria-labelledby={id}>
+      <div ref={ref} className="scw-chamada__banner ic-anima" style={{ '--chamada': cor }}>
+        <div className="scw-chamada__texto">
+          <h2 id={id} className="scw-chamada__tit">{titulo}</h2>
+          {acao}
+          {children}
+        </div>
+        <span className="scw-chamada__marca" aria-hidden="true">
+          <span className="scw-chamada__forma"><scw-forma cor="rgba(255, 240, 219, .14)" /></span>
+          <IconeSCW nome={desenho} cor="#FEF0DD" cor2={det} tamanho="100%" />
+        </span>
+      </div>
+    </section>
+  )
+}
+
+export default Chamada

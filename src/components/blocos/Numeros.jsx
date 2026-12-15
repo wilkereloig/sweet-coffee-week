@@ -14,7 +14,7 @@ import { useContagem } from '../../hooks/useContagem'
    ========================================================================= */
 const CORES = ['var(--scw-amarelo)', 'var(--scw-ciano)', 'var(--scw-magenta)']
 
-export function Numeros({ id, titulo, desenho = 'pin', numeros, frase, nota, grupo, pagina = false }) {
+export function Numeros({ id, titulo, desenho = 'pin', numeros, frase, nota, grupo, pagina = false, clara = false }) {
   const faixa = React.useRef(null)
   /* Constante por montagem: a contagem não reinicia a cada render. */
   const alvos = React.useMemo(() => numeros.map((n) => Math.round(n.valor * 10 ** (n.decimais || 0))), [numeros])
@@ -22,8 +22,8 @@ export function Numeros({ id, titulo, desenho = 'pin', numeros, frase, nota, gru
   const escrever = (n, i) => (contagens[i] / 10 ** (n.decimais || 0))
     .toLocaleString('pt-BR', { minimumFractionDigits: n.decimais || 0, maximumFractionDigits: n.decimais || 0 })
   return (
-    <section className={`scw-secao scw-numeros${pagina ? ' scw-numeros--pagina' : ''}`} aria-labelledby={id}>
-      <TituloSecao id={id} desenho={desenho} cor={pagina ? '#3D1308' : '#FEF0DD'} det={pagina ? '#FEF0DD' : '#FDBB1A'}>{titulo}</TituloSecao>
+    <section className={`scw-secao scw-numeros${pagina ? ' scw-numeros--pagina' : ''}${clara ? ' scw-numeros--clara' : ''}`} aria-labelledby={id}>
+      <TituloSecao id={id} desenho={desenho} cor={pagina || clara ? '#3D1308' : '#FEF0DD'} det={pagina ? '#FEF0DD' : clara ? '#F10767' : '#FDBB1A'}>{titulo}</TituloSecao>
       <ul className="scw-numeros__linhas" ref={faixa}>
         {numeros.map((n, i) => (
           <li key={n.chave} style={{ '--n': CORES[i % CORES.length] }}>
