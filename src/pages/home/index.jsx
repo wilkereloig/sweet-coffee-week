@@ -9,6 +9,7 @@ import { TemaATema } from './secoes/TemaATema'
 import { NaCidade } from './secoes/NaCidade'
 import { QuemViveu } from './secoes/QuemViveu'
 import { Portas } from './secoes/Portas'
+import { Realizadora } from '../../components/blocos/Realizadora'
 import '../../../docs/manual-marca/scw-forma.js'
 import { useDestaqueTitulos } from './useHome'
 
@@ -49,6 +50,7 @@ export function HomePage({ navigate }) {
       <NaCidade />
       <QuemViveu ir={ir} />
       <Portas ir={ir} />
+      <Realizadora id="hm-f2" />
       <Agradecimento />
     </div>
   )

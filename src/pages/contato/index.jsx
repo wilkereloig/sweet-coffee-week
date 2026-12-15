@@ -5,7 +5,8 @@
  *   01 Abertura   — Herói B2; a busca é a ação principal, escrever é a segunda
  *   02 Quem é você? — Portas B18 na cor da página; cada uma abre um assunto
  *   03 Dúvidas    — central de 93 perguntas em 10 assuntos (faqCentral.js)
- *   04 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
+ *   04 Quem realiza — a F2 Experience, no sistema visual dela (Wilker 15/12)
+ *   05 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
  *
  * Blocos do sistema desde 15/12/2026; a faixa de palavras saiu (como no resto do site).
  *
@@ -19,6 +20,7 @@ import React from 'react'
 import '../../styles/scw-contato.css'
 import FAQ_DADOS from '../../data/faqCentral'
 import { Portas } from '../../components/blocos/Portas'
+import { Realizadora } from '../../components/blocos/Realizadora'
 import { heroPhotos } from '../../data/imageLibrary'
 import { QUEM } from '../../data/conteudo/contato'
 import { useCentralDuvidas } from './useCentralDuvidas'
@@ -78,6 +80,7 @@ export function ContatoPage() {
         }))}
       />
       <Duvidas central={central} />
+      <Realizadora id="ctt-f2" comContato />
       <Mensagem verAssunto={verAssunto} />
     </>
   )
