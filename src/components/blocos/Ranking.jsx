@@ -1,4 +1,5 @@
 import React from 'react'
+import { inicialDe } from './inicial'
 import { TituloSecao } from '../TituloSecao'
 
 /* ============================================================================
@@ -17,7 +18,7 @@ export function Ranking({ id, ancora, className = '', titulo, desenho = 'medalha
         {itens.map((it, n) => (
           <li key={it.nome} className={n === 0 ? 'is-primeiro' : undefined} style={{ '--n': n }}>
             <span className="scw-ranking__pos" aria-hidden="true">{n + 1}</span>
-            <span className="scw-ranking__logo">{it.logo && <img src={it.logo} alt="" width="160" height="160" loading="lazy" decoding="async" />}</span>
+            <span className="scw-ranking__logo">{it.logo ? <img src={it.logo} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span className="scw-inicial" aria-hidden="true">{inicialDe(it.nome)}</span>}</span>
             <span className="scw-ranking__nome"><span className="scw-sr">{n + 1}º lugar: </span>{it.nome}</span>
             <span className="scw-ranking__valor"><b>{it.valor}</b>{it.detalhe && <small>{it.detalhe}</small>}</span>
           </li>

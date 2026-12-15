@@ -3,6 +3,8 @@ import { TituloSecao } from '../../components/TituloSecao'
 import { CURIOSIDADES } from '../../data/conteudo/curiosidades'
 import { EDICOES } from '../edicoes/acervo'
 import { buscar, letraDe } from './consulta'
+import { instagramDaMarca } from '../../data/imageLibrary'
+import IconeSCW from '../../components/IconeSCW'
 
 /*
  * TODAS AS MARCAS, DE A A Z — as que já participaram, com busca por parte do
@@ -57,11 +59,16 @@ export function TodasAsMarcas({ marcas, navigate }) {
                       <span>{m.nome}</span><small>{T.edicoes(m.n)}</small>
                     </button>
                     {aqui && (
-                      <ul id={id} className="scw-cu-eds">
-                        {m.edicoes.map((c) => (
-                          <li key={c}><a href={`/edicoes/${c}`} onClick={ir(`/edicoes/${c}`)}><b>{c}</b> {TEMA[c] || ''}</a></li>
-                        ))}
-                      </ul>
+                      <div id={id}>
+                        <ul className="scw-cu-eds">
+                          {m.edicoes.map((c) => (
+                            <li key={c}><a href={`/edicoes/${c}`} onClick={ir(`/edicoes/${c}`)}><b>{c}</b> {TEMA[c] || ''}</a></li>
+                          ))}
+                        </ul>
+                        {(() => { const ig = instagramDaMarca(m.nome); return ig && (
+                          <a className="scw-ig" href={ig.href} target="_blank" rel="noopener noreferrer"><IconeSCW nome="instagram" tamanho={18} />{ig.arroba}</a>
+                        ) })()}
+                      </div>
                     )}
                   </li>
                 )

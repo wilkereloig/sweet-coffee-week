@@ -861,5 +861,16 @@
   .scw-f2__simbolo { width: clamp(200px, 56vw, 300px); right: -40px; bottom: -40px; }
 }
 
+/* Card com a inicial, no lugar da logo que o acervo não tem (15/12/2026) */
+.scw-inicial { display: grid; place-items: center; width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--scw-bege); color: var(--scw-choco); font: 900 clamp(20px, 2.4vw, 32px)/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
+.scw-raiz .scw-podio__logo.scw-inicial { font-size: clamp(18px, 2vw, 30px); }
+.scw-raiz .scw-podio__foto.is-sem-foto .scw-podio__logo.scw-inicial { font-size: clamp(32px, 4vw, 56px); }
+
+/* Instagram da marca, onde ela aparece (15/12/2026) */
+.scw-ig { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: inherit; font: 700 15px var(--scw-font-texto); text-decoration: underline 2px transparent; text-underline-offset: 4px; transition: text-decoration-color 280ms cubic-bezier(.22, 1, .36, 1); }
+.scw-ig:hover, .scw-ig:focus-visible { text-decoration-color: currentColor; }
+.scw-ig--so { display: block; flex-basis: 100%; min-height: 0; margin: 2px 0 0; font-weight: 400; font-size: 15px; overflow-wrap: anywhere; }
+.edx-marcas__lista li:has(.scw-ig--so) { flex-wrap: wrap; }
+
 /* Título não some sob o cabeçalho fixo quando um link leva à seção (SISTEMA §6). */
 .scw-pg section[id], .hm section[id] { scroll-margin-top: clamp(96px, 9vw, 140px); }

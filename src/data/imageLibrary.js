@@ -34,6 +34,7 @@ import { EDITION_COMBOS } from './editionCombos.js'
 import { CARTOON_PARTICIPANTES, logoCartoon } from './cartoonParticipantes.js'
 import { focalPosition } from './focalPoints.js'
 import { BRAND_LIST, resolveParticipant } from './participantAssets.js'
+import { LOGOS_ACERVO } from './logosAcervo.js'
 import { SWEET_COFFEE_HISTORY } from './sweetCoffeeHistory.js'
 import { VARIANTES } from './imageVariants.js'
 import { MUNDO_EDICAO } from './mundoEdicao.js'
@@ -1050,5 +1051,16 @@ export function logoDaMarca(nome) {
   const p = resolveParticipant(nome)
   if (p.logo) return p.logo
   const casa = CARTOON_PARTICIPANTES.find((x) => x.nome === nome || (p.slug && x.slug === p.slug))
-  return casa ? logoCartoon(casa.slug) : null
+  if (casa) return logoCartoon(casa.slug)
+  return LOGOS_ACERVO[nome] || null
+}
+
+/** Instagram da marca (Wilker, 15/12/2026): o perfil de hoje, do cadastro do
+    acervo ou do painel da Cartoon; sem cadastro, null (nunca adivinhar, A4).
+    Devolve { arroba, href }. */
+export function instagramDaMarca(nome) {
+  const p = resolveParticipant(nome)
+  const casa = CARTOON_PARTICIPANTES.find((x) => x.nome === nome || (p.slug && x.slug === p.slug))
+  const bruto = String(p.instagram || casa?.instagram || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '')
+  return bruto ? { arroba: `@${bruto}`, href: `https://www.instagram.com/${bruto}/` } : null
 }

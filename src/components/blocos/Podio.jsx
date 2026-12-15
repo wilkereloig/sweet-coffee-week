@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { inicialDe } from './inicial'
 import IconeSCW from '../IconeSCW'
 
 /* ============================================================================
@@ -85,7 +86,8 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
               <div className={foto ? 'scw-podio__foto' : 'scw-podio__foto is-sem-foto'}>
                 {foto && <img src={foto.src} srcSet={foto.srcSet} sizes="(min-width: 1000px) 34vw, 60vw"
                   width="960" height="1200" alt={foto.alt} loading="lazy" decoding="async" />}
-                {logo && <img className="scw-podio__logo" src={logo} alt="" width="320" height="320" loading="lazy" decoding="async" />}
+                {logo ? <img className="scw-podio__logo" src={logo} alt="" width="320" height="320" loading="lazy" decoding="async" />
+                  : <span className="scw-podio__logo scw-inicial" aria-hidden="true">{inicialDe(marca)}</span>}
               </div>
               <p><span className="scw-podio__lugar">{pos}<span className="scw-sr">º lugar</span></span> {marca}</p>
             </li>

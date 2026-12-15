@@ -78,6 +78,7 @@ export function resolveParticipant(name) {
     slug: p ? p.slug : null,
     logo: p ? p.logo : null,
     brandColor: p ? p.brandColor : null,
+    instagram: p && p.instagram ? p.instagram : null,
     fallback: initialsOf(name),
   }
 }

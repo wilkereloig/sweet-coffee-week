@@ -2,6 +2,7 @@ import React from 'react'
 import { resolveParticipant } from '../../../data/participantAssets'
 import { TEXTOS } from '../../../data/conteudo/edicoes'
 import { rotuloMarcas } from '../acervo'
+import { instagramDaMarca } from '../../../data/imageLibrary'
 
 /*
  * MARCAS PARTICIPANTES — seção própria, lista tipográfica em colunas, nomes
@@ -38,6 +39,9 @@ export function Participantes({ participantes, n, code }) {
                   ? <img className="edx-marcas__logo" src={p.logo} alt="" loading="lazy" decoding="async" />
                   : <span className="edx-marcas__logo edx-marcas__iniciais" aria-hidden="true">{p.fallback}</span>)}
                 <span>{nome}</span>
+                {(() => { const ig = instagramDaMarca(nome); return ig && (
+                  <a className="scw-ig scw-ig--so" href={ig.href} target="_blank" rel="noopener noreferrer">{ig.arroba}</a>
+                ) })()}
               </li>
             )
           })}

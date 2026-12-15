@@ -52,6 +52,10 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - `src/data/conteudo/sweet-awards.js` e `src/styles/scw-awards.css` são da versão anterior: o texto segue só porque `tests/sweet-awards.test.mjs` o confere; o CSS não é mais importado. (15/12)
 - Dados: pódios 2026.1 de `loversAwardsResults.js`; demais de `sweetCoffeeHistory.js`; agregado em `handoff/awardsData.js`; 2º/3º não registrados ficam ausentes. (07-3)
 
+## Logo e Instagram das marcas (Wilker, 15/12)
+- Logo: `logoDaMarca()` procura no cadastro, na Cartoon e em `src/data/logosAcervo.js` (66 logos achadas nos arquivos das edições no Dropbox, conferidas uma a uma, arquivo de origem ao lado). Sem logo → card com a inicial (`components/blocos/inicial.js`, classe `.scw-inicial`), nunca logo inventada.
+- Instagram: `instagramDaMarca()` (cadastro ou painel da Cartoon) aparece onde a marca aparece (Curiosidades A–Z, participantes da edição); sem cadastro, nada.
+
 ## Curiosidades — `/curiosidades` · `#FDBB1A`
 - Só curiosidades; a premiação mora no Sweet Awards (Wilker, 15/12). Blocos (15/12): Herói B2 · As marcas que mais voltaram B8 (dez primeiros de `maisParticiparam()`, empate na mesma posição) · Dez anos em fatos B6 na cor da página · Todas as marcas de A a Z com busca sem acento e índice de letras (tocar abre as edições da marca) · Chamada B15. Contas em `src/pages/curiosidades/consulta.js` (`tests/curiosidades.test.mjs`); texto em `src/data/conteudo/curiosidades.js`. Nunca número comparando edições.
 
