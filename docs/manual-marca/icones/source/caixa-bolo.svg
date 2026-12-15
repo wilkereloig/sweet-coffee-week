@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="encomenda caixa de bolo pedido para levar">
-  <path d="M9 9V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V9"/>
-  <rect x="4" y="9" width="16" height="12" rx="2" data-role="silhouette"/>
-  <rect x="4" y="9" width="16" height="12" rx="2"/>
-  <path d="M9 17.5a3 3 0 0 1 6 0Z" data-role="detail"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="tampa levantada, inclinada ao abrir a caixa" data-waive-gap="borda da caixa corta o bolo: o bolo está dentro da caixa" data-aliases="encomenda caixa de bolo pedido para levar">
+  <path d="M10.756 3.999L17.524 2.689A1 1 0 0 1 18.695 3.475L18.903 4.513A1 1 0 0 1 18.112 5.691L4.576 8.311A1 1 0 0 1 3.405 7.525L3.197 6.487A1 1 0 0 1 3.988 5.309Z" data-role="silhouette"/>
+  <path d="M10.756 3.999L17.524 2.689A1 1 0 0 1 18.695 3.475L18.903 4.513A1 1 0 0 1 18.112 5.691L4.576 8.311A1 1 0 0 1 3.405 7.525L3.197 6.487A1 1 0 0 1 3.988 5.309Z"/>
+  <path d="M6.5 17V13.5a5.5 3 0 0 1 11 0V17Z" data-role="silhouette"/>
+  <path d="M6.5 17V13.5a5.5 3 0 0 1 11 0V17Z"/>
+  <rect x="3" y="15" width="18" height="6.5" rx="2" data-role="silhouette"/>
+  <rect x="3" y="15" width="18" height="6.5" rx="2"/>
+  <path d="M4 15h16" data-role="detail"/>
 </svg>
