@@ -753,5 +753,8 @@
 @media (max-width: 700px) { .scw-raiz .scw-sa-como dl { grid-template-columns: 1fr; gap: 16px; } }
 .scw-sa-lovers .scw-pessoas { margin-top: 0; }
 
+.scw-sa-podios__mencao { margin: 18px 0 0; font: 400 16px/1.5 var(--scw-font-texto); }
+.scw-raiz .scw-ranking__mais { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+
 /* Título não some sob o cabeçalho fixo quando um link leva à seção (SISTEMA §6). */
 .scw-pg section[id], .hm section[id] { scroll-margin-top: clamp(96px, 9vw, 140px); }

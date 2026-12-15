@@ -32,6 +32,7 @@ export const PODIOS = {
   categorias: { 'Melhor Sabor': ['Sabor', 'coracao'], 'Delivery/Takeaway': ['Delivery', 'trajeto'] },
   nota: 'Empate divide a mesma colocação.',
   ilustrativas: 'As imagens da Cartoon são ilustrativas.',
+  mencao: (categoria) => `Menção honrosa em ${categoria}:`,
 }
 
 /* 03 A última edição em números (B6). */
@@ -71,13 +72,16 @@ export const HALL = {
   apoio: ({ marcas, premios, edicoes }) => `${marcas} marcas, ${premios} colocações, ${edicoes} edições premiadas.`,
   valor: (r) => `${r.total} prêmios`,
   detalhe: (r) => `${r.p1} de 1º lugar`,
-  completo: 'Ver o ranking completo em Curiosidades',
+  inicio: 10,
+  todas: (n) => `Ver as ${n} marcas premiadas`,
+  menos: 'Ver só as dez primeiras',
   nota: 'Soma de 1º, 2º e 3º lugares, do Júri Técnico e dos Sweet Lovers. Menção honrosa não conta.',
 }
 
-/* 07 Chamada final (B15). */
+/* 07 Chamada final (B15). A premiação inteira mora nesta página (Wilker,
+   15/12): a chamada leva a casa ao próximo pódio. */
 export const CHAMADA = {
-  titulo: 'Cada marca premiada tem uma história no festival.',
-  acao: 'Ver as marcas premiadas',
+  titulo: 'O próximo pódio começa com uma casa.',
+  acao: 'Quero participar',
   escrever: 'Tem algo a dizer sobre o festival? Escreva para a organização',
 }

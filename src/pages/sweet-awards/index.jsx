@@ -7,7 +7,8 @@
  * Ordem (manual §16, estrutura do site cinza):
  * 01 Herói (B2) · 02 Todos os pódios com seletor de edição (B9) · 03 A última
  * edição em números (B6) · 04 Quem prova dá a nota (B10) · 05 Super Sweet
- * Lover · 06 Quem mais subiu ao pódio (B8) · 07 Chamada final (B15).
+ * Lover · 06 Quem mais subiu ao pódio, ranking inteiro (B8) · 07 Chamada final (B15).
+ * Toda a premiação mora aqui, não em Curiosidades (Wilker, 15/12/2026).
  *
  * DADOS: nada digitado aqui. Pódios de awardsData.js (todas as edições
  * premiadas); contas em consulta.js (testadas em tests/sweet-awards.test.mjs);
@@ -38,7 +39,8 @@ const CATEGORIAS = { ...ULTIMA_EDICAO.categorias, ...PODIOS.categorias }
 const FOTOS_HEROI = heroPhotos('historico-awards').slice(3)
 const LOVERS_FOTOS = ULTIMA_EDICAO.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome))
 const CONTAS = estatisticas(AWARDS_DADOS.edicoes)
-const HALL_ITENS = ranking(AWARDS_DADOS.edicoes, 5).map((r) => ({
+/* O ranking inteiro (Wilker, 15/12: toda a premiação fica nesta página). */
+const HALL_ITENS = ranking(AWARDS_DADOS.edicoes).map((r) => ({
   nome: r.nome, logo: logoDaMarca(r.nome), valor: HALL.valor(r), detalhe: HALL.detalhe(r),
 }))
 
@@ -49,6 +51,7 @@ const irPara = (id) => (e) => {
 
 export function HistoricoAwardsPage({ navigate }) {
   const [code, setCode] = React.useState(RECENTE.code)
+  const [todas, setTodas] = React.useState(false)
   const ed = EDICOES.find((e) => e.code === code)
   const temDuas = ed.cats.some((c) => c.trilha === 'juri_tecnico')
   const ir = (rota) => (e) => { e.preventDefault(); navigate?.(rota) }
@@ -82,6 +85,9 @@ export function HistoricoAwardsPage({ navigate }) {
           fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca, identidade(marca))}
           logoDe={logoDaMarca}
         />
+        {ed.mencao && (
+          <p className="scw-sa-podios__mencao"><b>{PODIOS.mencao(ed.mencao.categoria)}</b> {ed.mencao.nomes.join(', ')}.</p>
+        )}
         <p className="scw-sa-podios__nota">{PODIOS.nota}{code === '2026.2' ? ` ${PODIOS.ilustrativas}` : ''}</p>
       </section>
 
@@ -101,9 +107,12 @@ export function HistoricoAwardsPage({ navigate }) {
         <Pessoas texto={LOVERS.texto} pessoas={LOVERS_FOTOS} />
       </section>
 
-      <Ranking id="sa-hall-titulo" className="scw-secao--bege" titulo={HALL.titulo} apoio={HALL.apoio(CONTAS)} itens={HALL_ITENS}>
+      <Ranking id="sa-hall-titulo" ancora="ranking" className="scw-secao--bege" titulo={HALL.titulo} apoio={HALL.apoio(CONTAS)}
+        itens={todas ? HALL_ITENS : HALL_ITENS.slice(0, HALL.inicio)}>
+        <button type="button" className="scw-saiba scw-ranking__mais" aria-expanded={todas} onClick={() => setTodas(!todas)}>
+          {todas ? HALL.menos : HALL.todas(HALL_ITENS.length)}
+        </button>
         <p className="scw-ranking__nota">{HALL.nota}</p>
-        <a className="scw-saiba" href="/curiosidades" onClick={ir('/curiosidades')}>{HALL.completo}</a>
       </Ranking>
 
       <Chamada
@@ -111,7 +120,7 @@ export function HistoricoAwardsPage({ navigate }) {
         titulo={CHAMADA.titulo}
         desenho="medalha"
         det="#FDBB1A"
-        acao={<Botao claro href="/curiosidades" onClick={ir('/curiosidades')}>{CHAMADA.acao}</Botao>}
+        acao={<Botao claro href="/participar" onClick={ir('/participar')}>{CHAMADA.acao}</Botao>}
       >
         <a className="scw-saiba scw-chamada__link" href="/contato" onClick={ir('/contato')}>{CHAMADA.escrever}</a>
       </Chamada>
