@@ -114,3 +114,51 @@ export const TEXTOS = {
   anterior: 'Edição anterior',
   proxima: 'Próxima edição',
 }
+
+/* ---------------------------------------------------------------------------
+   Página montada com os blocos do sistema (15/12/2026; docs/manual-marca/SISTEMA.md).
+   Edições = página dinâmica e interativa com todas as edições, a história e
+   tudo de cada uma (Wilker, 15/12). Os números vêm de festivalFacts.js.
+   ------------------------------------------------------------------------- */
+export const PAGINA = {
+  heroi: {
+    titulo: ['Dez anos, ', 'uma história', ' por edição.'],
+    lead: 'A cada edição, um tema novo, e cada casa o transforma em doce, salgado e bebida. Escolha um ano e entre na história.',
+    comecar: 'Começar em 2016',
+    ultima: (tema) => `Ir para a ${tema}`,
+  },
+  numeros: {
+    titulo: 'O festival, edição após edição.',
+    marcas: 'marcas já participaram',
+    edicoes: 'edições desde 2016',
+    participacoes: 'combos criados, um por marca a cada edição',
+    nota: 'Somando as edições de 2016 a 2026.',
+  },
+  linha: {
+    titulo: 'Todas as edições, uma a uma.',
+    navegar: 'Ir para a edição',
+    ver: (tema) => `Ver a edição ${tema}`,
+    marcas: (n) => (n === 1 ? '1 marca' : `${n} marcas`),
+  },
+  chamada: {
+    titulo: 'A próxima história começa com uma casa.',
+    acao: 'Quero participar',
+  },
+  /* Detalhe de uma edição. */
+  detalhe: {
+    todas: 'Todas as edições',
+    podio: 'Ver o pódio',
+    numeros: (tema) => `A ${tema} em números.`,
+    notaNumeros: (tema, periodo) => `Na edição ${tema}, ${periodo}.`,
+    premiacao: 'Sweet Awards desta edição',
+    semPremio: 'Esta edição não teve premiação: o Sweet Awards nasceu em 2019.',
+    todoAwards: 'Ver todos os pódios no Sweet Awards',
+    vizinhas: 'Antes e depois desta edição',
+    anterior: 'Edição anterior',
+    proxima: 'Próxima edição',
+    verAnterior: 'Ver a anterior',
+    verProxima: 'Ver a próxima',
+    sugestao: (tema) => `Esteve na ${tema}? Conte para a organização.`,
+    escrever: 'Escrever para a organização',
+  },
+}

@@ -10,7 +10,7 @@ import IconeSCW from '../IconeSCW'
    mouse (no celular, quando o banner chega ao meio da tela) a forma acelera e o
    ícone faz o gesto uma vez. Uma chamada por página.
    ========================================================================= */
-export function Chamada({ id, className = '', titulo, desenho, cor = 'var(--scw-pagina, #4D257E)', det = '#F10767', acao, children }) {
+export function Chamada({ id, className = '', titulo, desenho, cor = 'var(--scw-pagina, #4D257E)', tinta = '#FEF0DD', det = '#F10767', acao, children }) {
   const ref = React.useRef(null)
   React.useEffect(() => {
     if (!window.IntersectionObserver) return undefined
@@ -20,15 +20,15 @@ export function Chamada({ id, className = '', titulo, desenho, cor = 'var(--scw-
   }, [])
   return (
     <section className={`scw-secao scw-chamada ${className}`.trim()} aria-labelledby={id}>
-      <div ref={ref} className="scw-chamada__banner ic-anima" style={{ '--chamada': cor }}>
+      <div ref={ref} className="scw-chamada__banner ic-anima" style={{ '--chamada': cor, '--chamada-tinta': tinta }}>
         <div className="scw-chamada__texto">
           <h2 id={id} className="scw-chamada__tit">{titulo}</h2>
           {acao}
           {children}
         </div>
         <span className="scw-chamada__marca" aria-hidden="true">
-          <span className="scw-chamada__forma"><scw-forma cor="rgba(255, 240, 219, .14)" /></span>
-          <IconeSCW nome={desenho} cor="#FEF0DD" cor2={det} tamanho="100%" />
+          <span className="scw-chamada__forma"><scw-forma cor={tinta === '#FEF0DD' ? 'rgba(255, 240, 219, .14)' : 'rgba(61, 19, 8, .1)'} /></span>
+          <IconeSCW nome={desenho} cor={tinta} cor2={det} tamanho="100%" />
         </span>
       </div>
     </section>

@@ -35,15 +35,13 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 
 ## Edições — `/edicoes`, `/edicoes/<código>` · `#FF4810`
 - Duas camadas, MESMA rota `'edicoes'` (`resolverRota`); `codigoDaRota()` só aceita código do acervo, senão mostra a coleção; analytics registra `/edicoes`. (07-2 · Rota)
-- Visão geral: herói fotográfico laranja, H1 "Cada edição, uma nova história à mesa.", sem rótulo nem faixa de palavras; `FOTOS_ABERTURA` em crossfade. (07-2)
-- Coleção por ano, recente → estreia; rótulo de `quando()` ("1ª do ano · abril"), nunca de ".1"/".2". (07-2)
-- Grade de 4 colunas (2 abaixo de 1180px) com subgrid; ao mudar edições por ano, rodar `tests/edicoes.test.mjs`. (07-2)
-- Cartão = capa 1:1 (`capa` em `conteudo/edicoes.js`) + legenda, sem caixa; nenhuma cor muda por edição; só capas carregam na visão geral. (07-2)
-- Detalhe: topo bege (tema em `<h1>` com foco) · `GaleriaEdicao` · História · Marcas · Sweet Awards · Continuidade; `Lancamento` só onde `videoLancamentoEdicao()` e `LANCAMENTOS` trazem arquivo, capa e link. (07-2)
+- Página dinâmica e interativa com todas as edições e tudo de cada uma (Wilker, 15/12). Montada com os blocos do sistema (15/12): Herói B2 (`FOTOS_ABERTURA`) · Números B6 na cor da página · Linha do tempo · Chamada B15. Texto em `PAGINA` (`conteudo/edicoes.js`). (site cinza)
+- Linha do tempo (`secoes/LinhaDoTempo.jsx`): as 17 edições de 2016 à mais recente; trilho preso ao rolar (à esquerda no computador, faixa no alto no celular) acende a edição do meio da tela; capítulo = capa (Cartoon: a marca da edição, as fotos são ilustrativas) + ano · etapa, tema, período e marcas, frase da edição, porta para o detalhe. Nada troca sozinho. (15/12)
+- Detalhe: Herói B2 (tema em `<h1>` com foco, frase, ficha) · História B4 + curiosidades · Números B6 (só a mais recente) · `GaleriaEdicao` · Sweet Awards B9 em chocolate (pódio inteiro, `fotoDoPodio`) · Marcas · `Lancamento` · Antes e depois B18 na cor da página · Chamada de sugestão B15 (só a mais recente). (15/12)
 - Galeria: um combo por marca (`editionCombos()`), nota "X das N marcas têm foto", visor quadrado `cover`, nota de ilustrativa, sem autoplay; ampliada em `<dialog>` (foco, Tab preso, ←/→, Esc). (07-2)
 - Teclado: a página NÃO captura setas/PageUp/PageDown/Home/End; `teclaDaGaleria` só com foco em `data-teclas-proprias`. (07-2)
 - Marcas: 18 visíveis + "Mostrar as N marcas"; logo só na Lovers (2026.1). (07-2)
-- Sweet Awards só quando houve; sem premiação: "Sem premiação nesta edição"; `em-apuracao`: "Premiação em apuração" (`PremiacaoEmApuracao`), sem pódio. (07-2)
+- Sweet Awards: sempre a seção; sem premiação, a frase "Esta edição não teve premiação" em fundo claro; `em-apuracao`: o texto de apuração, sem pódio. (15/12)
 
 ## Sweet Awards — `/sweet-awards`, `/historico-sweet-awards` · `#4D257E`
 - `sweet-awards/index.jsx` (`HistoricoAwardsPage`); contas puras em `consulta.js` (`tests/sweet-awards.test.mjs`); não criar `SweetAwards.jsx`. (07-3)

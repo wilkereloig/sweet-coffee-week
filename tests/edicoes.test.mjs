@@ -149,7 +149,7 @@ test('premiação: com e sem registro ficam diferentes', () => {
 
 test('a página não captura teclas nem gestos na janela', () => {
   const pasta = 'src/pages/edicoes'
-  const arquivos = ['index.jsx', 'secoes/Colecao.jsx', 'secoes/NavAnos.jsx', 'secoes/Detalhe.jsx', 'secoes/GaleriaEdicao.jsx']
+  const arquivos = ['index.jsx', 'secoes/LinhaDoTempo.jsx', 'secoes/Detalhe.jsx', 'secoes/GaleriaEdicao.jsx']
   for (const f of arquivos) {
     // só o código: o comentário que diz "sem autoplay" não conta
     const fonte = readFileSync(`${pasta}/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
