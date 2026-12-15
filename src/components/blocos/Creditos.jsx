@@ -31,8 +31,11 @@ function Faixa({ casas }) {
   )
 }
 
+/* Peso visual parecido entre as logos (Wilker, 15/12/2026): a altura cai com a
+   proporção (potência 0,62), e `escala` acerta a logo de traço muito pesado, para a logo comprida não ficar maior que as outras. */
+const alturaVisual = (m) => Math.round(Math.min(56, 107 * (m.escala || 1) / Math.pow(m.largura / m.altura, 0.62)))
 const Logo = ({ marca }) => (
-  <img className="scw-creditos__logo" src={marca.src} alt={marca.alt}
+  <img className="scw-creditos__logo" src={marca.src} alt={marca.alt} style={{ height: alturaVisual(marca) }}
     width={marca.largura} height={marca.altura} loading="lazy" decoding="async" />
 )
 

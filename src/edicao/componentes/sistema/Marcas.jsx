@@ -5,7 +5,7 @@
  * Fica acima do rodapé em todas as páginas.
  */
 import React from 'react'
-import { LOGO_F2, MARCAS_PARCEIROS as M } from '../../../data/imageLibrary'
+import { LOGO_F2_MAGENTA as LOGO_F2, MARCAS_PARCEIROS as M } from '../../../data/imageLibrary'
 import { MARCAS as T } from '../../cartoon/textos.js'
 
 const Logo = ({ marca, className }) => <img className={className} src={marca.src} alt={marca.alt} width={marca.largura} height={marca.altura} loading="lazy" decoding="async" />
