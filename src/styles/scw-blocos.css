@@ -180,10 +180,33 @@
 /* 07 Agradecimento: quem fez a edição, marcas sobre branco. */
 .scw-creditos { padding: clamp(56px, 6vw, 104px) var(--scw-trilho); background: var(--scw-branco); color: var(--scw-choco); }
 .scw-creditos__titulo { margin: 0; max-width: 18ch; font: 900 clamp(32px, 3.6vw, 56px)/1.05 var(--scw-font-slab); }
-.scw-creditos__creditos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px clamp(40px, 6vw, 96px); margin: clamp(32px, 3.5vw, 48px) 0 0; }
-.scw-creditos__creditos dt { margin-bottom: 14px; font: 700 15px/1 var(--scw-font-ui); }
-.scw-creditos__creditos dd { display: flex; flex-wrap: wrap; align-items: center; gap: 24px clamp(40px, 4vw, 64px); margin: 0; }
-.scw-raiz .scw-creditos__logo { height: 44px; width: auto; }
+
+/* Créditos em grade (Wilker 15/12: "faz outro rodapé, isso tá muito ruim"): uma
+   faixa entre dois filetes, cada logo na sua casa de mesma altura, o rótulo em cima
+   do grupo e um filete arredondado entre os grupos. Toda logo leva ao parceiro. */
+.scw-creditos__creditos { display: grid; grid-template-columns: repeat(var(--casas), minmax(0, 1fr)); margin: clamp(32px, 3.5vw, 48px) 0 0; border-block: 2px solid var(--scw-filete); }
+.scw-creditos__grupo { position: relative; display: grid; grid-column: span var(--n); grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: auto 1fr; padding: 22px 0 0; }
+.scw-creditos__grupo + .scw-creditos__grupo::before { content: ''; position: absolute; left: -1px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: var(--scw-filete); }
+.scw-creditos__grupo dt { grid-column: 1 / -1; padding-inline: clamp(16px, 2vw, 28px); font: 700 15px/1 var(--scw-font-ui); color: var(--scw-marrom); }
+.scw-creditos__casa { margin: 0; min-height: clamp(112px, 10vw, 148px); }
+.scw-creditos__casa > a, .scw-creditos__casa > img { position: relative; display: grid; place-items: center; height: 100%; padding: 18px clamp(16px, 2vw, 28px) 26px; border-radius: var(--scw-r); color: var(--scw-choco); text-decoration: none; transition: background-color 320ms cubic-bezier(.22, 1, .36, 1); }
+.scw-raiz .scw-creditos__logo { width: auto; max-width: 100%; transition: transform 420ms cubic-bezier(.22, 1, .36, 1); }
+.scw-creditos__seta { position: absolute; right: 14px; bottom: 14px; display: inline-flex; opacity: 0; transform: translateX(-6px); transition: opacity 320ms cubic-bezier(.22, 1, .36, 1), transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.scw-creditos__casa > a:is(:hover, :focus-visible) { background: var(--scw-creme); }
+.scw-creditos__casa > a:is(:hover, :focus-visible) .scw-creditos__logo { transform: scale(1.05); }
+.scw-creditos__casa > a:is(:hover, :focus-visible) .scw-creditos__seta { opacity: 1; transform: none; }
+.scw-creditos__casa > a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: -3px; }
+.scw-creditos__casa > a:active .scw-creditos__logo { transform: scale(.97); }
+/* Celular: o grupo de duas logos ocupa a linha inteira; os de uma ficam lado a lado. */
+@media (max-width: 760px) {
+  .scw-creditos__creditos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scw-creditos__grupo { grid-column: span 1; grid-template-columns: minmax(0, 1fr); }
+  .scw-creditos__grupo.is-varias { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--scw-filete); order: 3; }
+  .scw-creditos__grupo.is-varias::before { display: none; }
+  .scw-creditos__casa { min-height: 104px; }
+  .scw-creditos__seta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-creditos__casa > a .scw-creditos__logo, .scw-creditos__seta { transition: none; } }
 
 /* ============================================================================
    Home do site cinza com o manual (12/12/2026): seções 03 a 08.
@@ -209,14 +232,11 @@
 /* 08 Quem faz: B14 */
 .scw-creditos .scw-tit.scw-creditos__titulo { margin-bottom: 10px; }
 .scw-creditos__edicao { margin: 0; font: 400 17px/1.4 var(--scw-font-texto); color: var(--scw-marrom); }
-.scw-creditos__creditos dd { min-height: 56px; }
-.scw-raiz .scw-creditos__logo { height: 44px; }
-.scw-creditos__ideia { max-width: 58ch; margin: clamp(36px, 4vw, 56px) 0 0; padding-top: 24px; border-top: 2px solid var(--scw-filete, var(--scw-filete)); font: 400 17px/1.55 var(--scw-font-texto); }
+.scw-creditos__ideia { max-width: 58ch; margin: 24px 0 0; font: 400 16px/1.55 var(--scw-font-texto); color: var(--scw-marrom); }
 
 /* Celular (manual §15): construído para o celular. */
 @media (max-width: 760px) {
   .scw-raiz .scw-tit { font-size: clamp(30px, 8.4vw, 34px); }
-  .scw-creditos__creditos { gap: 28px; }
 }
 
 /* ============================================================================
@@ -559,6 +579,16 @@
   .scw-conversa--video { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .scw-conversa__tela, .scw-conversa__capa img { animation: none; transition: none; } }
+/* A fala inteira no balão (Wilker 15/12): texto menor que a frase curta; ao vivo, a
+   palavra que ainda vai ser dita fica clara, a dita volta à tinta e a do momento
+   ganha um marcador creme atrás. Só na primeira vez que o vídeo toca. */
+.scw-conversa__balao.is-fala p { font-size: clamp(18px, 1.55vw, 23px); line-height: 1.38; }
+.scw-conversa__balao.is-fala span { border-radius: 6px; transition: opacity 260ms cubic-bezier(.22, 1, .36, 1), background-color 260ms cubic-bezier(.22, 1, .36, 1); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.scw-conversa__balao.is-ao-vivo span { opacity: .38; }
+.scw-conversa__balao.is-ao-vivo span.is-dita { opacity: 1; }
+.scw-conversa__balao.is-ao-vivo span.is-agora { opacity: 1; background: color-mix(in srgb, var(--balao-tinta) 18%, transparent); }
+@media (max-width: 760px) { .scw-conversa__balao.is-fala p { font-size: 17px; } }
+
 
 /* Mosaico · número grande no card (os cards da Quero participar levam dado). */
 .scw-mosaico__num { display: block; font-size: 1.7em; line-height: 1; margin-bottom: .12em; font-variant-numeric: tabular-nums; }

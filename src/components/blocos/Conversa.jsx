@@ -9,12 +9,43 @@ import IconeSCW from '../IconeSCW'
    Com vídeo (Wilker, 15/12/2026: "a gente tem vídeos do pessoal falando, vamos
    usar"), o depoimento gravado fica ao lado do balão, com capa e play: toca ali
    mesmo, com som e controles. Trocar de fala para o vídeo e volta para a capa.
+   `texto` = [[segundo, 'palavra'], …]: a fala inteira, transcrita do vídeo. O balão
+   mostra tudo; na primeira vez que o vídeo toca, a palavra dita ganha destaque e a
+   que ainda vai ser dita fica clara, acompanhando a voz (Wilker, 15/12). Depois
+   dessa vez, ou com movimento reduzido, o texto fica inteiro, sem acompanhar.
    ========================================================================= */
+
+/* Índice da palavra que está sendo dita, lido do vídeo a cada quadro. */
+function useFalaAoVivo(videoRef, texto, ativo) {
+  const [dita, setDita] = React.useState(-1)
+  React.useEffect(() => {
+    const v = videoRef.current
+    if (!ativo || !v || !texto) return undefined
+    let raf = 0
+    const passo = () => {
+      const t = v.currentTime
+      let i = -1
+      while (i + 1 < texto.length && texto[i + 1][0] <= t + 0.05) i += 1
+      setDita(i)
+      raf = requestAnimationFrame(passo)
+    }
+    raf = requestAnimationFrame(passo)
+    return () => cancelAnimationFrame(raf)
+  }, [videoRef, texto, ativo])
+  return dita
+}
 export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = 'Assistir ao depoimento' }) {
   const [atual, setAtual] = React.useState(0)
   const [tocando, setTocando] = React.useState(false)
+  const [acompanhando, setAcompanhando] = React.useState(false)
+  const [lidas, setLidas] = React.useState(() => new Set())
+  const videoRef = React.useRef(null)
   const d = falas[atual]
-  const escolher = (i) => { setAtual(i); setTocando(false) }
+  const reduzido = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  const escolher = (i) => { setAtual(i); setTocando(false); setAcompanhando(false) }
+  const tocar = () => { setTocando(true); setAcompanhando(Boolean(d.texto) && !reduzido && !lidas.has(d.slug)) }
+  const terminou = () => { setAcompanhando(false); setLidas((l) => new Set(l).add(d.slug)) }
+  const dita = useFalaAoVivo(videoRef, d.texto, tocando && acompanhando)
   const mover = (e) => {
     const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
     if (!n) return
@@ -29,9 +60,9 @@ export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = '
       {temVideo && (
         <div className="scw-conversa__tela" key={d.slug}>
           {d.video && (tocando
-            ? <video src={d.video} poster={d.capa} controls autoPlay playsInline aria-label={`${d.pessoa}, ${d.marca}`} />
+            ? <video ref={videoRef} src={d.video} poster={d.capa} controls autoPlay playsInline onEnded={terminou} aria-label={`${d.pessoa}, ${d.marca}`} />
             : (
-              <button type="button" className="scw-conversa__capa" onClick={() => setTocando(true)}>
+              <button type="button" className="scw-conversa__capa" onClick={tocar}>
                 {d.capa && <img src={d.capa} alt="" width="640" height="640" loading="lazy" decoding="async" />}
                 <span className="scw-conversa__play"><IconeSCW nome="play" cor="currentColor" cor2="#FEF0DD" tamanho={26} />{verVideo}<span className="scw-sr">: {d.pessoa}, {d.marca}</span></span>
               </button>
@@ -39,8 +70,10 @@ export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = '
         </div>
       )}
       <div className="scw-conversa__fala">
-        <blockquote className="scw-conversa__balao" key={d.slug} id={id} aria-live="polite">
-          <p>{d.frase.replace(/^“|”$/g, '')}</p>
+        <blockquote className={`scw-conversa__balao${d.texto ? ' is-fala' : ''}${acompanhando ? ' is-ao-vivo' : ''}`} key={d.slug} id={id} aria-live={acompanhando ? 'off' : 'polite'}>
+          {d.texto
+            ? <p>{d.texto.map(([, w], i) => <React.Fragment key={i}><span className={i === dita ? 'is-agora' : i < dita ? 'is-dita' : undefined}>{w}</span>{' '}</React.Fragment>)}</p>
+            : <p>{d.frase.replace(/^“|”$/g, '')}</p>}
         </blockquote>
         <figcaption className="scw-conversa__quem">
           <div className="scw-conversa__logos" role="tablist" aria-label={rotulo} onKeyDown={mover}>

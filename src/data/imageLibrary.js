@@ -506,14 +506,15 @@ export const MARCA_SWEET_AWARDS = { src: '/images/sweet-awards/marca-creme.svg',
     (Wilker, 15/12/2026), do vetor original, só com as cores separadas. */
 /** Toda magenta: a camada da edição segue com ela (fundo dela não é branco). */
 export const LOGO_F2_MAGENTA = { src: '/images/logo-f2experience.svg', largura: 694, altura: 89, alt: 'F2 Experience' }
-export const LOGO_F2 = { src: '/images/marcas/f2-experience-cor.svg', largura: 694, altura: 89, alt: 'F2 Experience' }
+export const LOGO_F2 = { src: '/images/marcas/f2-experience-cor.svg', largura: 694, altura: 89, alt: 'F2 Experience', href: 'https://www.f2experience.com.br/' }
 
 /* Patrocínio e apoio da edição 2026.2. Sicredi = arquivo original, versão preferencial positiva: só sobre branco
-   (manual de identidade p. 16-17; em outro fundo é a versão Box de Reserva). Mínimo digital: 80 px de largura. */
+   (manual de identidade p. 16-17; em outro fundo é a versão Box de Reserva). Mínimo digital: 80 px de largura.
+   `href` = endereço oficial de cada um (toda logo leva ao parceiro, Wilker 15/12/2026). */
 export const MARCAS_PARCEIROS = {
-  sicredi: { src: '/images/marcas-edicoes/2026.2/parceiros/sicredi.svg', largura: 629, altura: 161, alt: 'Sicredi' },
-  senac: { src: '/images/marcas-edicoes/2026.2/parceiros/senac.png', largura: 480, altura: 76, alt: 'Senac' },
-  espacoReduzido: { src: '/images/marcas-edicoes/2026.2/parceiros/espaco-reduzido.png', largura: 640, altura: 66, alt: 'Espaço Reduzido', escala: 0.85 }, // traço pesado: um pouco menor
+  sicredi: { src: '/images/marcas-edicoes/2026.2/parceiros/sicredi.svg', largura: 629, altura: 161, alt: 'Sicredi', href: 'https://www.sicredi.com.br/' },
+  senac: { src: '/images/marcas-edicoes/2026.2/parceiros/senac.png', largura: 480, altura: 76, alt: 'Faculdade Senac RN e Senac', href: 'https://www.rn.senac.br/' },
+  espacoReduzido: { src: '/images/marcas-edicoes/2026.2/parceiros/espaco-reduzido.png', largura: 640, altura: 66, alt: 'Espaço Reduzido', escala: 0.85, href: 'https://www.instagram.com/espacoreduzido/' }, // traço pesado: um pouco menor; sem site, só o Instagram (conferido 15/12)
 }
 
 /* Créditos da última edição (Cartoon), na ordem do manual B14: Patrocinador, Apoio e

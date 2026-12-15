@@ -4,6 +4,7 @@
  * e `semRepetir` (usado por Apoiar). O texto da página mora em queroParticipar.js
  * (14/12/2026: a página antiga, de seis seções, saiu).
  */
+import { FALA_DEPOIMENTOS } from './depoimentosFala.js'
 import { proximaEdicao as PROX } from '../proximaEdicao.js'
 import { logoCartoon } from '../cartoonParticipantes.js'
 
@@ -35,7 +36,7 @@ const BALOES = [
 ]
 const ORDEM_FALAS = ['paneer-patisserie', 'mr-cupcake-confeitaria', 'jolie-cafe-patisserie', 'o-maestro-cafe', 'casa-1190']
 export const FALAS = ORDEM_FALAS.map((slug) => DEPOIMENTOS.find((d) => d.slug === slug)).filter(Boolean)
-  .map((d, i) => ({ ...d, logo: logoCartoon(ARQUIVO_LOGO[d.slug] || d.slug), cor: BALOES[i % BALOES.length], video: depoVideoSrc(d.slug), capa: depoCapaSrc(d.slug) }))
+  .map((d, i) => ({ ...d, logo: logoCartoon(ARQUIVO_LOGO[d.slug] || d.slug), cor: BALOES[i % BALOES.length], video: depoVideoSrc(d.slug), capa: depoCapaSrc(d.slug), texto: FALA_DEPOIMENTOS[d.slug] }))
 
 /* ⛔ Barra final obrigatória (§10.4-b): sem ela a rota cai no fallback do SPA. */
 export const PRE_CADASTRO = PROX.preCadastro || '/quero-participar/'
