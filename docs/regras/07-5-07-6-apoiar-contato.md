@@ -88,9 +88,9 @@ respostas", **saiu em 20/08/2026**.
 ⛔ **A regra antiga "Contato é página simples, SEM hero" está superada** — a página abre
 com herói compacto e banda de foto no mobile.
 
-**Central de dúvidas: 93 perguntas em 10 assuntos** — Sobre o festival 9 · Edição atual 7
+**Central de dúvidas: 94 perguntas em 10 assuntos** — Sobre o festival 9 · Edição atual 7
 · Combos 10 · Atendimento 10 · Ingredientes e acessibilidade 7 · Rota da Doçura 9 · Sweet
-Awards 13 · Participação 13 · Parcerias 8 · Suporte 7 (conferido em 13/10/2026).
+Awards 13 · Participação 14 · Parcerias 8 · Suporte 7 (conferido em 14/12/2026).
 **Fonte única das perguntas: `src/data/faqCentral.js`** (import default em
 `src/pages/contato/index.jsx`). A central fica **fora do motor de movimento**
 (`data-mo-fora`): quem chega para consultar não espera animação.
@@ -98,7 +98,7 @@ Awards 13 · Participação 13 · Parcerias 8 · Suporte 7 (conferido em 13/10/2
 - **Entrada "Comece por aqui"** (`COMECE` em `conteudo/contato.js`): seleção editorial
   de oito perguntas — é o que a lista mostra antes de qualquer escolha.
 - **"Todas" e o resultado da busca entram de 10 em 10, com "Mostrar mais"**
-  (`LISTA = { inicial: 10, passo: 10 }`): 93 acordeões de uma vez eram uma parede. Um
+  (`LISTA = { inicial: 10, passo: 10 }`): 94 acordeões de uma vez eram uma parede. Um
   assunto escolhido (7 a 13 perguntas) aparece inteiro. O schema `FAQPage` leva as 93,
   inclusive as que a lista ainda não mostrou.
 - **Só a primeira resposta abre sozinha** (eram duas).
@@ -107,7 +107,7 @@ Awards 13 · Participação 13 · Parcerias 8 · Suporte 7 (conferido em 13/10/2
 exporta `FAQ_CATEGORIES`, `FAQ_ITEMS` e **`CONTACT_SUBJECTS`**, e é o `CONTACT_SUBJECTS`
 que alimenta a triagem do formulário, importado por
 `src/pages/contato/secoes/Mensagem.jsx` e por `src/lib/contactRequest.js`. **São duas coisas diferentes que a documentação antiga
-confundia:** `faqCentral.js` são as 93 perguntas; `contactFaq.js` são os assuntos do
+confundia:** `faqCentral.js` são as 94 perguntas; `contactFaq.js` são os assuntos do
 formulário. **Não remover.** O que sobra dele — `FAQ_CATEGORIES` e `FAQ_ITEMS`, a lista
 de perguntas antiga — é que está morto, e some quando alguém confirmar que ninguém
 importa esses dois nomes.

@@ -11,8 +11,8 @@ import FAQ_DADOS from '../src/data/faqCentral.js'
 
 const { categorias, perguntas, links } = FAQ_DADOS
 
-test('93 perguntas em 10 assuntos (+ "todas" no índice)', () => {
-  assert.equal(perguntas.length, 93)
+test('94 perguntas em 10 assuntos (+ "todas" no índice)', () => {
+  assert.equal(perguntas.length, 94)
   assert.equal(categorias.length, 11)
   assert.equal(categorias[0][0], 'todas')
 })

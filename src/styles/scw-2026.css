@@ -6,25 +6,10 @@
    ========================================================================= */
 
 :root {
-  /* --- paleta (fechada em nove cores — patch 29/07/2026) ------------------ */
-  --scw-creme:        #FEF0DD;  /* fundo base, texto sobre chocolate */
-  --scw-bege:         #F8E4C1;  /* alternância de seção, chips */
-  --scw-choco:        #3D1308;  /* tinta principal, seções escuras */
-  --scw-marrom:       #6A2C15;  /* texto de apoio, rótulos */
-  --scw-amarelo:      #FDBB1A;  /* acento — O festival */
-  --scw-cyan:         #01AFCC;  /* acento — Participar; anel de foco */
-  --scw-roxo:         #4D257E;  /* acento — Sweet Awards */
-  --scw-magenta:      #F10767;  /* destaque de título; só texto grande */
-  --scw-laranja:      #FF4810;  /* acento — Edições; superfície preenchida */
-  --scw-ciano:        var(--scw-cyan);
+  /* Paleta, cor por página, respiro, trilho e fontes: docs/manual-marca/oficial/tokens.css
+     (fonte única, importada em main.jsx antes deste arquivo). Aqui só o que é do site. */
 
   /* --- cor por página (manual §04, 12/12) -------------------------------- */
-  --scw-pag-festival:     var(--scw-choco);
-  --scw-pag-edicoes:      var(--scw-laranja);
-  --scw-pag-curiosidades: var(--scw-amarelo);
-  --scw-pag-awards:       var(--scw-roxo);
-  --scw-pag-participar:   var(--scw-ciano);
-  --scw-pag-contato:      var(--scw-magenta);
 
   /* --- trilho e ritmo ---------------------------------------------------- */
   /* Largura útil 2200, gutter de 24 a 96 ("Caderno Institucional", 06/08/2026).
@@ -33,16 +18,11 @@
      O que segura a leitura NÃO é mais o trilho — é a medida de linha por papel
      (.scw-corpo 62ch, .scw-h2 22ch, .scw-h1 17ch). Alargar o trilho sem esses
      tetos daria linha de 200 caracteres. */
-  --scw-trilho:       max(clamp(24px, 5vw, 96px), calc((100% - 2200px) / 2));
-  --scw-sec-y:        clamp(60px, 6.4vw, 104px);
   --scw-sec-y-compacta: clamp(44px, 4.8vw, 76px);
   /* Vocabulário de respiro INTERNO da seção (PATCH-layout-e-responsivo, ago/2026).
      O ritmo entre seções continua sendo --scw-sec-y; estes três são o de dentro.
      Gap novo entre blocos usa um destes — px cravado é o que faz Home, Edições e
      Awards não casarem. */
-  --scw-gap-cabeca:   clamp(34px, 3.8vw, 56px);   /* cabeça de seção → primeiro bloco */
-  --scw-gap-bloco:    clamp(20px, 2.4vw, 32px); /* bloco → bloco dentro da seção */
-  --scw-gap-grade:    clamp(16px, 2vw, 28px);   /* entre cards da mesma grade */
   --scw-hero-topo:    clamp(216px, 19vw, 252px);
   /* Altura de herói — uma só para as seis páginas (pedido do Wilke,
      21/08/2026). Antes cada uma media o que o conteúdo pedia e elas variavam
@@ -126,11 +106,8 @@
      eles: Slab 900 (título, numeral, ênfase) · Slab 800 (chamada curta em card)
      · Nexa 700 (rótulo, botão, menu, nome, dado) · Nexa Text 400 (corpo,
      legenda, campo) e 700 (destaque em linha). */
-  --scw-font-slab:    'Nexa Slab', system-ui, sans-serif;
   --scw-font-black:   'Nexa Slab Black', 'Nexa Slab', Georgia, serif;
   /* Nexa Slab só em título e botão; todo o resto é Nexa Text (Wilker, 12/12; manual tokens.css). */
-  --scw-font-ui:      'nexa-text', system-ui, sans-serif;
-  --scw-font-texto:   'nexa-text', system-ui, sans-serif;
   /* Nome LEGADO, mantido só enquanto as páginas migram uma a uma: aponta para a
      Slab, que é o que ele sempre significou. Quem ainda o consome (o CSS das
      páginas que não foram para as duas vozes) continua com a aparência de hoje,
@@ -2469,7 +2446,7 @@ body { margin: 0; }
 .scw-footer--b16 .scw-footer__id { display: grid; gap: 18px; justify-items: start; }
 .scw-footer--b16 .scw-footer__marca { border-radius: 0; }
 .scw-footer--b16 .scw-footer__marca img { height: clamp(96px, 8vw, 128px); }
-.scw-footer__frase { max-width: 24ch; margin: 0; font: 400 var(--scw-t-corpo, 17px)/1.45 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 85%, transparent); }
+.scw-footer__frase { max-width: 24ch; margin: 0; font: 400 17px/1.45 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 85%, transparent); }
 .scw-footer--b16 .scw-footer__grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
 .scw-footer--b16 .scw-footer__titulo { font: 900 17px/1.2 var(--scw-font-slab); text-transform: none; letter-spacing: 0; color: var(--scw-creme); }
 .scw-footer--b16 .scw-footer__nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }

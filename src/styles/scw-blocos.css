@@ -1,0 +1,600 @@
+/* Blocos do sistema (docs/manual-marca/SISTEMA.md §3 e §5): seções usadas por mais de uma página.
+   Nasceram na Home (hm-*) e subiram em 14/12/2026. Componentes em src/components/blocos/. */
+/* Prefixado: o reset `.scw-raiz a { color: inherit }` (0,1,1) venceria. */
+
+.scw-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ============================================================================
+   01 Abertura — o festival (ou a edição em destaque, mesma grade)
+   Texto à esquerda, fotos à direita. Não é herói de tela cheia: a altura é a
+   do conteúdo, e a seção seguinte aparece na primeira dobra.
+   ========================================================================= */
+
+.scw-abre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: center;
+  /* A reserva de topo do sistema (§6.7): a logo transborda metade abaixo do
+     cabeçalho, e nada do herói pode encostar nela. */
+  padding: var(--scw-hero-topo) var(--scw-trilho) clamp(56px, 5.6vw, 96px);
+  background: var(--scw-choco);
+  color: var(--scw-creme);
+}
+
+/* Forma fluida do selo como recorte de foto (Wilker, 11/12): gigante, na
+   metade direita, cortada pela borda da seção. O texto fica acima dela. */
+.scw-heroi-forma { position: relative; overflow: hidden; }
+.scw-heroi-forma .scw-abre__texto { position: relative; z-index: 2; max-width: min(590px, 41vw); } /* o texto nunca encosta na foto (§08) */
+.scw-abre__forma {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 45vw;
+  width: max(84vw, 1080px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.scw-abre__forma scw-forma { display: block; width: 100%; height: 100%; }
+@media (max-width: 999px) {
+  .scw-heroi-forma { padding-top: calc(91vw + 28px); }
+  .scw-heroi-forma .scw-abre__texto { max-width: none; }
+  /* Centro da forma na borda de cima da tela: só a metade de baixo aparece,
+     a foto é recortada só para esse campo (metade de baixo), sem área escondida. */
+  .scw-abre__forma { top: -91vw; bottom: auto; left: -21vw; width: 182vw; transform: none; }
+}
+
+.scw-abre__titulo {
+  margin-top: clamp(18px, 2vw, 26px);
+  color: var(--scw-creme);
+}
+.scw-abre__enfase { color: var(--scw-magenta); font-style: italic; }
+
+.scw-abre__lead {
+  max-width: 44ch;
+  margin: clamp(18px, 2vw, 26px) 0 0;
+  color: color-mix(in srgb, var(--scw-creme) 90%, transparent);
+  font: 400 clamp(17px, 1.4vw, 21px)/1.5 var(--scw-font-ui);
+  text-wrap: pretty;
+}
+.scw-abre .scw-acoes { margin-top: clamp(26px, 2.8vw, 36px); }
+
+/* Ficha: o que o festival é em três linhas (a próxima edição só com o que
+   proximaEdicao.js confirma). */
+.scw-abre__ficha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: start;
+  gap: 14px clamp(24px, 3vw, 48px);
+  margin: clamp(30px, 3.2vw, 44px) 0 0;
+  padding-top: clamp(20px, 2vw, 26px);
+  border-top: 1px solid color-mix(in srgb, var(--scw-creme) 20%, transparent);
+}
+.scw-abre__ficha dt {
+  font: 700 11px/1.2 var(--scw-font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--scw-creme) 72%, transparent);
+}
+.scw-abre__ficha dd {
+  margin: 7px 0 0;
+  font: 700 15.5px/1.3 var(--scw-font-ui);
+  color: var(--scw-creme);
+}
+
+/* Fotos: pessoas em primeiro plano, o combo em recorte redondo sobreposto. */
+.scw-abre__fotos { position: relative; }
+
+/* Celular: foto no topo, largura cheia (§6.9), texto embaixo na chapa. */
+@media (max-width: 999px) {
+  .scw-abre {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .scw-abre__fotos {
+    order: -1;
+    margin: 0 calc(-1 * var(--scw-trilho)) 22px;
+  }
+/* A pausa sai do canto direito (onde pousa o combo) para o esquerdo, e a
+     legenda começa depois dela — só quando há pausa (sem movimento, não há). */
+  .scw-abre .scw-pausa-fotos { left: var(--scw-trilho); right: auto; bottom: 10px; }
+}
+
+/* ============================================================================
+   01 Abertura — modo EDIÇÃO (destaqueEdicao.js ligado, 13/10/2026)
+   Cara própria da edição: chapa amarela com o fundo ilustrado (gerado com o
+   vídeo de lançamento como referência), tinta chocolate, lettering oficial do
+   tema como maior peso e o vídeo num cartão vertical sobre o centro dos raios.
+   O KV fica só aqui; o resto da Home segue institucional.
+   Altura do conteúdo, nunca tela cheia: a seção seguinte segue à vista.
+   ========================================================================= */
+.scw-abre--edicao {
+  background-color: var(--scw-amarelo);
+  color: var(--scw-choco);
+}
+.scw-abre--edicao.tem-fundo {
+  background-image: var(--fundo);
+  background-size: cover;
+  /* Os doces moram na borda direita do desenho: ancorar ali. */
+  background-position: 100% 50%;
+}
+/* Só acima de 1000px: fora da media query esta regra viria depois da coluna
+   única do celular e venceria por ordem (mesma especificidade). */
+@media (min-width: 1000px) {
+  .scw-abre--edicao { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+}
+.scw-abre--edicao .scw-acoes { margin-top: clamp(20px, 2.2vw, 30px); }
+@media (max-width: 999px) {
+  .scw-abre--edicao { padding-top: var(--scw-hero-topo); padding-bottom: clamp(40px, 8vw, 64px); }
+  /* Atrás do texto, só a área calma (à esquerda) do fundo. */
+  .scw-abre--edicao.tem-fundo { background-image: var(--fundo-mobile); background-position: 0% 50%; }
+  .scw-abre--edicao .scw-abre__fotos {
+    order: 0;
+    margin: clamp(28px, 6vw, 40px) 0 0;
+    padding: clamp(28px, 7vw, 44px) 16px;
+    border-radius: var(--scw-r-secao);
+    background-color: var(--scw-choco);
+  }
+}
+/* ≤900px a logo volta ao fluxo (52px, §6.7): a reserva de topo encolhe. */
+@media (max-width: 900px) {
+  .scw-abre--edicao { padding-top: 100px; }
+}
+
+@media (max-width: 520px) {
+  .scw-abre__ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .scw-abre__ficha > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* Cada ingrediente percorre quatro desenhos da família, um por quarto de um
+   ciclo de 8,8s. Só a opacidade muda: nada sai do fluxo. */
+@keyframes scwIcnCiclo {
+    0% { opacity: 0; transform: scale(.9); }
+    3% { opacity: 1; transform: scale(1); }
+   25% { opacity: 1; transform: scale(1); }
+   29% { opacity: 0; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+@keyframes f2Pulse { 0%, 100% { opacity: .055 } 50% { opacity: .1 } }
+.scw-faixa { display: flex; width: max-content; margin-inline: auto; }
+.scw-raiz .scw-faixa__trilho { flex: none; display: flex; gap: 14px; margin: 0; padding: 7px 7px; list-style: none; animation: hm-corre var(--mo-faixa) linear infinite; }
+.scw-faixa + .scw-faixa .scw-faixa__trilho { animation-direction: reverse; }
+.scw-faixa:hover .scw-faixa__trilho, .scw-faixa:focus-within .scw-faixa__trilho { animation-play-state: paused; }
+.scw-faixa a { display: block; width: clamp(72px, 7vw, 100px); border-radius: 50%; }
+.scw-faixa a:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 2px; }
+.scw-faixa img { display: block; width: 100%; height: auto; border-radius: 50%; transition: transform var(--mo-rapido) var(--mo-ease); }
+.scw-faixa a:hover img { transform: scale(1.1); }
+
+@keyframes hm-tempo { to { transform: scaleX(1); } }
+@keyframes hm-entra { from { opacity: 0; transform: translateY(28px) scale(.94); } }
+@keyframes hm-salta { from { transform: scale(.3); } }
+@keyframes hm-pulsa { 0%, 100% { transform: scale(1); } 6% { transform: scale(1.05); } 12% { transform: scale(1); } 18% { transform: scale(1.04); } 24% { transform: scale(1); } }
+@keyframes hm-boia { 50% { transform: translateY(-10px); } }
+@keyframes hm-corre { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .scw-faixa { width: auto; overflow-x: auto; }
+  .scw-raiz .scw-faixa__trilho { animation: none; }
+  .scw-faixa__trilho.is-copia { display: none; }
+}
+
+/* 07 Agradecimento: quem fez a edição, marcas sobre branco. */
+.scw-creditos { padding: clamp(56px, 6vw, 104px) var(--scw-trilho); background: var(--scw-branco); color: var(--scw-choco); }
+.scw-creditos__titulo { margin: 0; max-width: 18ch; font: 900 clamp(32px, 3.6vw, 56px)/1.05 var(--scw-font-slab); }
+.scw-creditos__creditos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px clamp(40px, 6vw, 96px); margin: clamp(32px, 3.5vw, 48px) 0 0; }
+.scw-creditos__creditos dt { margin-bottom: 14px; font: 700 15px/1 var(--scw-font-ui); }
+.scw-creditos__creditos dd { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin: 0; }
+.scw-raiz .scw-creditos__logo { height: 44px; width: auto; }
+
+/* ============================================================================
+   Home do site cinza com o manual (12/12/2026): seções 03 a 08.
+   Título sozinho abrindo a seção (sem sobretítulo), sem sombra, sem caixa.
+   ========================================================================= */
+.scw-raiz .scw-tit { max-width: 20ch; margin: 0 0 var(--scw-gap-cabeca); font: 900 clamp(30px, 3.4vw, 52px)/1.02 var(--scw-font-slab); color: inherit; text-wrap: balance; }
+.scw-saiba { display: inline-flex; margin-top: 28px; padding: 6px 2px 10px; font: 900 16px var(--scw-font-slab); color: inherit; text-decoration: underline 3px var(--scw-magenta); text-underline-offset: 8px; text-decoration-skip-ink: none; transition: text-underline-offset var(--mo-rapido) var(--mo-ease); }
+.scw-saiba:hover, .scw-saiba:focus-visible { text-underline-offset: 11px; }
+
+/* 07 Quero participar: bloco ciano, três portas */
+.scw-portas { background: var(--scw-ciano); color: var(--scw-choco); }
+.scw-portas--clara { background: var(--scw-creme); }
+
+/* 08 Quem faz: B14 */
+.scw-creditos .scw-tit.scw-creditos__titulo { margin-bottom: 10px; }
+.scw-creditos__edicao { margin: 0; font: 400 17px/1.4 var(--scw-font-texto); color: var(--scw-marrom); }
+.scw-creditos__creditos dd { min-height: 56px; }
+.scw-raiz .scw-creditos__logo { height: 44px; }
+.scw-creditos__ideia { max-width: 58ch; margin: clamp(36px, 4vw, 56px) 0 0; padding-top: 24px; border-top: 2px solid var(--scw-filete, var(--scw-filete)); font: 400 17px/1.55 var(--scw-font-texto); }
+
+/* Celular (manual §15): construído para o celular. */
+@media (max-width: 760px) {
+  .scw-raiz .scw-tit { font-size: clamp(30px, 8.4vw, 34px); }
+  .scw-creditos__creditos { gap: 28px; }
+}
+
+/* ============================================================================
+   Como funciona em mosaico (manual B5 e §11, Wilker 12/12). A grade nunca se
+   mexe: o movimento acontece dentro de cada casa.
+   ========================================================================= */
+.scw-mosaico {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(150px, 16vw, 230px);
+  grid-template-areas:
+    "principal principal combo gente"
+    "principal principal casas gente"
+    "combo2 publico publico prova"
+    "combo2 natal grupo grupo";
+}
+.scw-mosaico > * { position: relative; border-radius: var(--scw-r); overflow: hidden; }
+.scw-mosaico--principal { grid-area: principal; } .scw-mosaico--combo { grid-area: combo; } .scw-mosaico--gente { grid-area: gente; }
+.scw-mosaico--casas { grid-area: casas; } .scw-mosaico--prova { grid-area: prova; } .scw-mosaico--natal { grid-area: natal; }
+.scw-mosaico--combo2 { grid-area: combo2; } .scw-mosaico--publico { grid-area: publico; } .scw-mosaico--grupo { grid-area: grupo; }
+.scw-mosaico__ft { background: var(--scw-creme); }
+.scw-mosaico__ft img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale var(--mo-entra) var(--mo-suave); }
+.scw-mosaico__camada { position: absolute; inset: 0; opacity: 0; transition: opacity var(--mo-fusao) var(--mo-ease); }
+.scw-mosaico__camada.is-ativa { opacity: 1; }
+.scw-mosaico__ft:hover img, .scw-mosaico__ft.is-vivo img { scale: 1.045; }
+.scw-mosaico__ft .scw-pausa-fotos { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+.scw-mosaico__ct {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+  padding: 22px 22px 24px; background: var(--mos-cor); color: var(--mos-tinta);
+}
+.scw-mosaico__ct > .ic-duplo, .scw-mosaico__trio { margin-bottom: auto; }
+.scw-mosaico__trio { display: flex; align-items: flex-end; gap: 6px; }
+.scw-mosaico__ct b { font: 900 clamp(19px, 1.7vw, 26px)/1.08 var(--scw-font-slab); text-wrap: balance; }
+.scw-mosaico__ct em { font-style: normal; display: block; }
+.scw-mosaico--casas em { color: var(--scw-amarelo); }
+.scw-mosaico--prova em { color: var(--scw-magenta); }
+.scw-mosaico__ct p { margin: 0; font: 400 15px/1.4 var(--scw-font-texto); }
+.scw-mosaico__ct:is(:hover, .is-vivo) .ic-duplo__cheio { opacity: 1; }
+.scw-mosaico__ct:is(:hover, .is-vivo) .ic-duplo__contorno { opacity: 0; }
+.scw-mosaico__acao { position: absolute; left: 20px; bottom: 20px; z-index: 2; }
+.scw-mosaico.is-cascata > * { opacity: 0; translate: 0 28px; transition: opacity var(--mo-entra) var(--mo-ease), translate var(--mo-entra) var(--mo-mola), clip-path var(--mo-longo) var(--mo-mola); }
+.scw-mosaico.is-cascata > .scw-mosaico__ft { clip-path: inset(100% 0 0 0 round 24px); }
+.scw-mosaico.is-cascata > .is-in { opacity: 1; translate: 0 0; }
+.scw-mosaico.is-cascata > .scw-mosaico__ft.is-in { clip-path: inset(0 0 0 0 round 24px); }
+@media (max-width: 1180px) { .scw-mosaico__ct p { display: none; }
+}
+@media (max-width: 700px) {
+  .scw-mosaico {
+    gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 136px;
+    grid-template-areas: "principal principal" "principal principal" "combo casas" "prova natal";
+  }
+  .scw-mosaico > * { border-radius: var(--scw-r-cel); }
+  .scw-mosaico--gente, .scw-mosaico--combo2, .scw-mosaico--publico, .scw-mosaico--grupo { display: none; }
+  .scw-mosaico__ct { padding: 14px 14px 16px; gap: 6px; }
+  .scw-mosaico__ct b { font-size: 16px; }
+  .scw-mosaico__ct .ic-duplo svg, .scw-mosaico__trio svg { width: 28px; height: 28px; }
+  .scw-mosaico__trio svg:first-child { width: 34px; height: 34px; }
+  .scw-mosaico__acao { left: 12px; bottom: 12px; }
+  .scw-mosaico__ft .scw-pausa-fotos { top: 12px; right: 12px; bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scw-mosaico > *, .scw-mosaico img, .scw-mosaico__camada { transition: none !important; opacity: 1; translate: none !important; clip-path: none !important; scale: none !important; }
+  .scw-mosaico__camada:not(.is-ativa) { opacity: 0; }
+}
+
+/* ============================================================================
+   O festival em Natal: números em tipografia grande, um por linha, na faixa
+   chocolate. Unidade na cor; nada dentro de forma (Wilker 12/12).
+   ========================================================================= */
+.scw-numeros { background: var(--scw-choco); color: var(--scw-creme); }
+.scw-numeros .scw-tit { color: var(--scw-creme); }
+.scw-raiz .scw-numeros__linhas { margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.scw-numeros__linhas li {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: baseline; gap: 24px;
+  padding: clamp(18px, 2vw, 28px) 0; border-top: 2px solid color-mix(in srgb, var(--scw-creme) 18%, transparent);
+}
+.scw-numeros__linhas li:last-child { border-bottom: 2px solid color-mix(in srgb, var(--scw-creme) 18%, transparent); }
+.scw-numeros__valor { font: 900 clamp(56px, 7vw, 112px)/.9 var(--scw-font-slab); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--scw-creme); }
+.scw-numeros__valor small { margin-left: .14em; font-size: .42em; color: var(--n); }
+.scw-numeros__mede { font: 700 clamp(18px, 1.6vw, 24px)/1.3 var(--scw-font-texto); color: var(--scw-creme); }
+.scw-numeros__frase { max-width: 26ch; margin: clamp(36px, 4vw, 56px) 0 0; font: 900 clamp(24px, 2.4vw, 34px)/1.15 var(--scw-font-slab); color: var(--scw-amarelo); text-wrap: balance; }
+.scw-numeros__nota { margin: 12px 0 0; font: 400 15px/1.4 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-creme) 75%, transparent); }
+@media (max-width: 700px) {
+  .scw-numeros__linhas li { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  .scw-numeros__valor { font-size: 52px; }
+  .scw-numeros__mede { font-size: 17px; }
+  .scw-numeros__frase { font-size: 24px; }
+}
+
+/* ============================================================================
+   Quem viveu conta como conversa (Wilker 12/12): balão grande + as logos das
+   casas como quem fala; o rabo do balão aponta para a logo escolhida.
+   ========================================================================= */
+.scw-conversa { --logo: 92px; --passo: calc(var(--logo) + 16px); margin: 0; max-width: 980px; }
+.scw-conversa__balao {
+  position: relative; margin: 0 0 30px; padding: clamp(26px, 3vw, 44px) clamp(26px, 3.4vw, 52px);
+  border-radius: var(--scw-r-balao); background: var(--balao); color: var(--balao-tinta);
+  transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease);
+}
+.scw-conversa__balao::after {
+  content: ''; position: absolute; bottom: -20px; width: 34px; height: 22px; background: inherit;
+  left: calc(var(--rabo) * var(--passo) + var(--logo) / 2 - 8px);
+  clip-path: polygon(0 0, 100% 0, 18% 100%); transition: left var(--mo-estado) var(--mo-mola);
+}
+.scw-conversa__balao p { margin: 0; font: 900 clamp(22px, 2.4vw, 36px)/1.22 var(--scw-font-slab); text-wrap: pretty; animation: scw-conversa-entra var(--mo-estado) var(--mo-mola) both; }
+@keyframes scw-conversa-entra { from { opacity: 0; translate: 0 10px; } }
+.scw-conversa__quem { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+.scw-conversa__logos { display: flex; gap: 16px; }
+.scw-conversa__logos button {
+  width: var(--logo); height: var(--logo); padding: 4px; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; opacity: .8;
+  transition: opacity var(--mo-rapido) var(--mo-ease), background-color var(--mo-rapido) var(--mo-ease), scale var(--mo-rapido) var(--mo-mola);
+}
+.scw-conversa__logos button img { width: 100%; height: 100%; border-radius: 50%; background: var(--scw-branco); object-fit: contain; display: block; }
+.scw-conversa__logos button:hover { opacity: .9; }
+.scw-conversa__logos button[aria-selected='true'] { opacity: 1; background: var(--anel); }
+.scw-conversa__logos button:active { scale: .96; }
+.scw-conversa__logos button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 6px; }
+.scw-conversa__nome { font: 400 17px/1.4 var(--scw-font-texto); }
+.scw-conversa__nome b { display: block; font-weight: 700; }
+@media (max-width: 700px) {
+  .scw-conversa { --logo: 54px; --passo: calc(var(--logo) + 10px); }
+  .scw-conversa__logos { gap: 10px; }
+  .scw-conversa__balao { border-radius: 26px; }
+  .scw-conversa__balao p { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scw-conversa__balao p { animation: none; }
+  .scw-conversa__balao::after, .scw-conversa__balao, .scw-conversa__logos button { transition: none; }
+}
+/* Ícone do assunto antes do título (Wilker 12/12). */
+.scw-raiz .scw-tit--ic { display: flex; align-items: flex-start; gap: .28em; max-width: 22ch; }
+.scw-tit__ic { flex: none; width: .92em; height: .92em; margin-top: .04em; }
+.scw-tit__ic svg { width: 100%; height: 100%; display: block; }
+.scw-raiz .scw-abre__ficha dt { font-size: 15px; }
+/* Toque de 44 px no link solto (análise dev 12/12). */
+.scw-raiz .scw-saiba { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 700px) {
+  .scw-faixas { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); }
+  .scw-faixas::-webkit-scrollbar { display: none; }
+  .scw-faixas .scw-faixa { width: max-content; overflow: visible; margin: 0; }
+  .scw-faixas .scw-faixa a { width: 64px; }
+}
+
+/* Crítica 12/12 · contraste: no amarelo o destaque fica na tinta; no magenta o texto vira texto grande (3:1). */
+.scw-mosaico--prova em { color: var(--mos-tinta); }
+.scw-mosaico--combo b { font-size: max(19px, 1em); }
+.scw-mosaico--combo p { font: 700 19px/1.3 var(--scw-font-texto); }
+/* Crítica 12/12 · as casas abrem Quem fez a Cartoon acontecer, com pausa nas faixas. */
+.scw-creditos__casas { position: relative; margin: clamp(32px, 3.5vw, 48px) 0 clamp(40px, 4.5vw, 64px); }
+.scw-creditos__casas h3 { margin: 0; font: 900 clamp(22px, 2vw, 28px)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-creditos__casas > p { margin: 8px 0 20px; font: 400 17px/1.5 var(--scw-font-texto); }
+.scw-creditos__casas .scw-faixa { margin-inline: 0; }
+.scw-creditos__casas.is-parado .scw-faixa__trilho { animation-play-state: paused; }
+.scw-creditos .scw-creditos__pausa { top: 0; right: 0; bottom: auto; }
+@media (max-width: 999px), (prefers-reduced-motion: reduce) { .scw-creditos .scw-creditos__pausa { display: none; }
+}
+/* Crítica 12/12 · Portas com foto real: a casa grande à esquerda, empresa e Sweet Lover empilhados. */
+.scw-raiz .scw-portas__lista { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: clamp(24px, 2.6vw, 40px); margin: 0; padding: 0; list-style: none; }
+.scw-portas__porta { display: grid; gap: 18px; align-content: start; }
+.scw-portas--g { grid-row: span 2; }
+.scw-portas--p{ grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; }
+.scw-portas__foto { position: relative; overflow: hidden; border-radius: var(--scw-r); aspect-ratio: 4 / 3; }
+.scw-portas--g .scw-portas__foto { aspect-ratio: 5 / 4; }
+.scw-portas__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scw-portas__texto { display: grid; justify-items: start; gap: 10px; }
+.scw-portas__porta h3 { margin: 0; font: 900 28px/1.1 var(--scw-font-slab); text-wrap: balance; }
+.scw-portas--g h3 { font-size: clamp(30px, 3vw, 44px); }
+.scw-portas__porta p { margin: 0 0 6px; max-width: 34ch; font: 400 17px/1.5 var(--scw-font-texto); }
+@media (max-width: 900px) {
+  .scw-raiz .scw-portas__lista { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .scw-portas--g { grid-row: auto; }
+  .scw-portas--g .scw-portas__foto { aspect-ratio: 16 / 9; }
+  .scw-portas__porta { gap: 14px; }
+  .scw-portas--p{ grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 16px; }
+  .scw-portas--p .scw-portas__foto{ aspect-ratio: 1; border-radius: var(--scw-r-cel); }
+  .scw-portas__porta h3 { font-size: 22px; }
+  .scw-portas--g h3 { font-size: 28px; }
+  .scw-portas--p .scw-portas__texto{ display: contents; }
+  .scw-portas--p{ row-gap: 6px; }
+  .scw-portas--p .scw-portas__foto{ grid-row: 1 / span 2; }
+  .scw-portas--p .scw-bt{ grid-column: 1 / -1; justify-self: start; margin-top: 10px; }
+}
+/* Crítica 12/12 · logos dos depoimentos mais visíveis (eram 55%) e com cara de botão no mouse. */
+.scw-conversa__logos button:hover { opacity: 1; scale: 1.06; }
+
+/* ---------------------------------------------------------------------------
+   Variações que nasceram na Quero participar (14/12/2026)
+   ------------------------------------------------------------------------ */
+/* Raiz de página do sistema: o que a Home tinha em `.hm`. */
+.scw-pg { background: var(--scw-creme); color: var(--scw-choco); }
+/* A palavra de destaque do herói leva a cor da página (a Home fica no magenta). */
+.scw-pg .scw-abre__enfase { color: var(--scw-pagina-destaque, var(--scw-magenta)); }
+
+/* Portas · duas do mesmo peso, lado a lado. */
+.scw-raiz .scw-portas__lista--par { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+.scw-portas__lista--par .scw-portas--g { grid-row: auto; }
+.scw-portas__lista--par .scw-portas--g .scw-portas__foto { aspect-ratio: 3 / 2; }
+@media (max-width: 900px) {
+  .scw-raiz .scw-portas__lista--par { grid-template-columns: minmax(0, 1fr); }
+  .scw-portas__lista--par .scw-portas--g .scw-portas__foto { aspect-ratio: 2 / 1; }
+}
+
+/* Números · o "+" e o "R$" na metade do tamanho (manual §14; Wilker 14/12). */
+.scw-numeros__valor small.scw-numeros__antes { margin: 0 .1em 0 0; font-size: .5em; color: inherit; }
+/* Números · bloco na cor da página, tinta chocolate. */
+.scw-numeros--pagina { background: var(--scw-pagina, var(--scw-ciano)); color: var(--scw-choco); }
+.scw-numeros--pagina .scw-tit, .scw-numeros--pagina .scw-numeros__valor, .scw-numeros--pagina .scw-numeros__mede,
+.scw-numeros--pagina .scw-numeros__frase, .scw-numeros--pagina .scw-numeros__nota { color: var(--scw-choco); }
+.scw-numeros--pagina .scw-numeros__valor small { color: var(--scw-choco); }
+.scw-numeros--pagina .scw-numeros__linhas li { border-color: color-mix(in srgb, var(--scw-choco) 24%, transparent); }
+/* Números · segunda leva, pequena, em grade. */
+.scw-numeros__grupo { margin-top: clamp(36px, 4vw, 56px); }
+.scw-numeros__grupo h3 { margin: 0 0 18px; font: 900 var(--scw-t-bloco)/1.15 var(--scw-font-slab); }
+.scw-numeros__grupo ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--scw-gap-grade); margin: 0; padding: 0; list-style: none; }
+.scw-numeros__grupo li { display: grid; gap: 4px; align-content: start; }
+.scw-numeros__grupo b { font: 900 clamp(26px, 2.6vw, 40px)/1 var(--scw-font-slab); white-space: nowrap; }
+.scw-numeros__grupo span { font: 400 var(--scw-t-corpo)/1.35 var(--scw-font-texto); }
+@media (max-width: 760px) {
+  .scw-numeros__grupo ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .scw-numeros__grupo b { font-size: 24px; }
+}
+
+/* Depoimento · o vídeo abre numa folha (manual §13). */
+.scw-conversa__video { margin-top: 18px; border: 0; background: none; cursor: pointer; }
+.scw-folha-video { width: min(92vw, 420px); max-height: 92dvh; margin: auto; padding: 0; border: 0; border-radius: var(--scw-r); background: var(--scw-choco); color: var(--scw-creme); overflow: hidden; }
+.scw-folha-video::backdrop { background: var(--scw-veu); }
+.scw-folha-video[open] { animation: scw-folha-sobe var(--mo-entra) var(--mo-mola); }
+.scw-folha-video__dentro { display: grid; justify-items: center; gap: 16px; padding: 16px; }
+.scw-folha-video video { display: block; width: 100%; max-height: 72dvh; border-radius: var(--scw-r-peca); background: var(--scw-choco); }
+@keyframes scw-folha-sobe { from { opacity: 0; translate: 0 40px; } }
+@media (prefers-reduced-motion: reduce) { .scw-folha-video[open] { animation: none; } }
+
+/* Mosaico · número grande no card (os cards da Quero participar levam dado). */
+.scw-mosaico__num { display: block; font-size: 1.7em; line-height: 1; margin-bottom: .12em; font-variant-numeric: tabular-nums; }
+
+/* ============================================================================
+   Linha · uma sequência no tempo, todos os momentos na mesma linha (nasceu na
+   Quero participar, 14/12/2026; Ponto de partida).
+   ========================================================================= */
+.scw-linha__cabeca { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--scw-gap-grade); }
+.scw-raiz .scw-linha .scw-tit { margin-bottom: 14px; }
+.scw-linha__apoio { max-width: 44ch; margin: 0 0 var(--scw-gap-cabeca); font: 400 var(--scw-t-lead)/1.5 var(--scw-font-texto); }
+.scw-linha__setas { flex: none; display: flex; gap: 10px; }
+.scw-linha__setas button {
+  display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%;
+  background: var(--scw-choco); color: var(--scw-creme); cursor: pointer;
+  transition: opacity var(--mo-rapido) var(--mo-ease), scale var(--mo-rapido) var(--mo-mola);
+}
+.scw-linha__setas button:disabled { opacity: .28; cursor: default; }
+.scw-linha__setas button:not(:disabled):active { scale: .965; }
+.scw-linha__setas button:focus-visible, .scw-linha__trilho:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
+.scw-raiz .scw-linha__trilho {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 23%, 320px);
+  margin: 0 calc(var(--scw-trilho) * -1); padding: 0 var(--scw-trilho); list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho);
+  scrollbar-width: none;
+}
+.scw-linha__trilho::-webkit-scrollbar { display: none; }
+.scw-linha__trilho li { position: relative; padding-right: clamp(20px, 2.4vw, 36px); scroll-snap-align: start; }
+/* A linha passa por trás dos círculos e fecha com ponta redonda nas duas pontas. */
+.scw-linha__trilho li::before { content: ""; position: absolute; top: 30px; left: 0; right: 0; height: 4px; background: var(--scw-choco); }
+.scw-linha__trilho li:first-child::before { left: 32px; }
+.scw-linha__trilho li:last-child::before { right: auto; width: 0; }
+.scw-linha__marco { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--scw-pagina, var(--scw-amarelo)); }
+.scw-linha__trilho h3 { margin: 18px 0 6px; font: 900 var(--scw-t-bloco)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-linha__trilho p { max-width: 28ch; margin: 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: pretty; }
+@media (max-width: 760px) {
+  .scw-linha__setas { display: none; }
+  .scw-raiz .scw-linha__trilho { grid-auto-columns: 74%; }
+}
+
+/* ============================================================================
+   B10 · Passo a passo: o ícone no círculo é o único marcador; número no título.
+   ========================================================================= */
+.scw-raiz .scw-passos__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 64px) var(--scw-gap-grade); margin: 0; padding: 0; list-style: none; }
+.scw-passos__lista li { display: grid; justify-items: start; align-content: start; gap: 8px; }
+.scw-passos__marco { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 10px; border-radius: 50%; background: var(--scw-amarelo); }
+.scw-passos__lista h3 { margin: 0; font: 900 var(--scw-t-h3)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.scw-passos__n { font-style: italic; }
+.scw-passos__lista p { max-width: 34ch; margin: 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: pretty; }
+@media (max-width: 900px) { .scw-raiz .scw-passos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .scw-raiz .scw-passos__lista { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .scw-passos__lista li { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
+  .scw-passos__marco { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; }
+  .scw-passos__marco svg { width: 26px; height: 26px; }
+  .scw-passos__lista p { grid-column: 2; }
+}
+
+/* ============================================================================
+   B4 · Foto e texto: foto em dois terços, texto no terço, alinhado ao pé.
+   ========================================================================= */
+.scw-foto-texto__grade { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: var(--scw-gap-grade) clamp(24px, 3.4vw, 56px); }
+.scw-foto-texto__grade--inverso { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.scw-foto-texto__grade--inverso .scw-foto-texto__foto { order: 2; }
+.scw-foto-texto__foto { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--scw-r); }
+.scw-foto-texto__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scw-foto-texto__lista { display: grid; gap: 18px; margin: 0; }
+.scw-foto-texto__lista dt { font: 900 var(--scw-t-bloco)/1.15 var(--scw-font-slab); }
+.scw-foto-texto__lista dd { margin: 4px 0 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); }
+.scw-foto-texto__mais { margin-top: var(--scw-gap-cabeca); }
+.scw-foto-texto__mais h3 { margin: 0 0 18px; font: 900 var(--scw-t-h3)/1.1 var(--scw-font-slab); }
+.scw-raiz .scw-foto-texto__mais ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--scw-gap-grade); margin: 0; padding: 0; list-style: none; }
+.scw-foto-texto__mais li { padding: 16px 0 18px; border-top: 2px solid var(--scw-filete); font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); }
+.scw-foto-texto__mais li b { display: block; margin-bottom: 2px; font: 900 var(--scw-t-bloco)/1.2 var(--scw-font-slab); }
+.scw-foto-texto__mais > p { max-width: var(--scw-medida); margin: 18px 0 24px; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); }
+@media (max-width: 900px) {
+  .scw-foto-texto__grade, .scw-foto-texto__grade--inverso { grid-template-columns: minmax(0, 1fr); }
+  .scw-foto-texto__grade--inverso .scw-foto-texto__foto { order: 0; }
+  .scw-foto-texto__foto { aspect-ratio: 4 / 3; border-radius: var(--scw-r-cel); }
+  /* Celular: lista de itens iguais vira faixa que desliza, com o próximo aparecendo. */
+  .scw-raiz .scw-foto-texto__mais ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 0; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
+  .scw-foto-texto__mais ul::-webkit-scrollbar { display: none; }
+  .scw-foto-texto__mais li { padding-right: 20px; scroll-snap-align: start; }
+}
+
+/* ============================================================================
+   B12 · Perguntas: linha fina, sem caixa; o "+" vira "−" e a resposta abre em 300 ms.
+   ========================================================================= */
+.scw-raiz .scw-perguntas__lista { max-width: 920px; margin: 0; padding: 0; list-style: none; border-bottom: 2px solid var(--scw-filete); }
+.scw-perguntas__lista li { border-top: 2px solid var(--scw-filete); }
+.scw-perguntas__lista h3 { margin: 0; }
+.scw-perguntas__lista button {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 72px; padding: 16px 0;
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  font: 900 var(--scw-t-bloco)/1.2 var(--scw-font-slab);
+}
+.scw-perguntas__lista button:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 2px; border-radius: var(--scw-r-peca); }
+.scw-perguntas__sinal { flex: none; position: relative; width: 22px; height: 22px; }
+.scw-perguntas__sinal::before, .scw-perguntas__sinal::after { content: ""; position: absolute; top: 9px; left: 0; width: 22px; height: 4px; border-radius: 999px; background: var(--scw-magenta); transition: rotate var(--mo-estado) var(--mo-mola); }
+.scw-perguntas__sinal::after { rotate: 90deg; }
+.is-aberta .scw-perguntas__sinal::after { rotate: 0deg; }
+.scw-perguntas__resposta { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--mo-estado) var(--mo-ease); }
+.is-aberta > .scw-perguntas__resposta { grid-template-rows: 1fr; }
+.scw-perguntas__resposta > div { overflow: hidden; }
+.scw-perguntas__resposta p { max-width: var(--scw-medida); margin: 0 0 20px; font: 400 var(--scw-t-corpo)/var(--scw-lh-corpo) var(--scw-font-texto); }
+.scw-perguntas__fecho { display: grid; justify-items: start; gap: 4px; margin-top: 24px; }
+.scw-perguntas__fecho p { margin: 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); }
+.scw-perguntas__fecho .scw-saiba { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .scw-perguntas__resposta, .scw-perguntas__sinal::after { transition: none; } }
+
+/* ============================================================================
+   B13 · Formulário: campo em pílula de 54 px, rótulo sempre visível em cima,
+   erro em texto embaixo; escolha em pílulas com ícone. Bloco na cor da página.
+   ========================================================================= */
+.scw-conversa-final { background: var(--scw-pagina, var(--scw-ciano)); color: var(--scw-choco); }
+.scw-form__escolha { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(24px, 3vw, 36px); }
+.scw-form__escolha button {
+  --escolha-det: var(--scw-creme);
+  display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 24px 0 18px;
+  border: 2px solid var(--scw-choco); border-radius: 999px; background: transparent; color: var(--scw-choco);
+  font: 900 var(--scw-t-ui)/1 var(--scw-font-slab); cursor: pointer;
+  transition: background-color var(--mo-rapido) var(--mo-ease), color var(--mo-rapido) var(--mo-ease), scale var(--mo-rapido) var(--mo-mola);
+}
+.scw-form__escolha button.is-on { --escolha-det: var(--scw-amarelo); background: var(--scw-choco); color: var(--scw-creme); }
+.scw-form__escolha button:active { scale: .965; }
+.scw-form__escolha button:focus-visible, .scw-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 3px; }
+.scw-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px var(--scw-gap-grade); max-width: 880px; }
+.scw-form__campo { display: grid; align-content: start; gap: 8px; }
+.scw-form__campo--largo, .scw-form__fim { grid-column: 1 / -1; }
+.scw-form__campo label { font: 700 var(--scw-t-ui)/1.2 var(--scw-font-ui); }
+.scw-form__campo label small { font-weight: 400; font-size: var(--scw-t-nota); }
+.scw-form :is(input, select, textarea) {
+  width: 100%; height: 54px; padding: 0 22px; border: 2px solid transparent; border-radius: 999px;
+  background: var(--scw-creme); color: var(--scw-choco); font: 400 var(--scw-t-ui)/1.2 var(--scw-font-texto);
+}
+.scw-form textarea { height: auto; min-height: 112px; padding: 16px 22px; border-radius: var(--scw-r); resize: vertical; line-height: 1.5; }
+.scw-form [aria-invalid="true"] { border-color: var(--scw-choco); }
+.scw-form__erro { margin: 0; font: 700 var(--scw-t-nota)/1.35 var(--scw-font-texto); }
+.scw-form__fim { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px; }
+.scw-form__fim button { border: 0; cursor: pointer; padding: 0 28px; }
+.scw-form__fim button:disabled { opacity: .6; cursor: progress; }
+.scw-form__casa { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 18px; max-width: 46ch; }
+.scw-form__casa p { margin: 0; font: 400 var(--scw-t-lead)/1.5 var(--scw-font-texto); }
+.scw-form__casa small, .scw-form__privacidade { font: 400 var(--scw-t-nota)/1.5 var(--scw-font-texto); }
+.scw-form__privacidade { max-width: var(--scw-medida); margin: clamp(28px, 3vw, 40px) 0 0; }
+.scw-form__privacidade a { display: inline-block; padding: 12px 0; color: inherit; font-weight: 700; text-decoration: underline 2px; text-underline-offset: 4px; }
+.scw-form__feito { display: grid; justify-items: start; gap: 8px; max-width: 46ch; }
+.scw-form__feito h3 { margin: 8px 0 0; font: 900 var(--scw-t-h3)/1.1 var(--scw-font-slab); }
+.scw-form__feito p { margin: 0; font: 400 var(--scw-t-lead)/1.5 var(--scw-font-texto); }
+.scw-form__feito .scw-saiba { border: 0; background: none; cursor: pointer; }
+@media (max-width: 760px) {
+  .scw-form { grid-template-columns: minmax(0, 1fr); }
+  .scw-form__escolha { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .scw-form__escolha button { justify-content: flex-start; }
+}
+
+/* Título não some sob o cabeçalho fixo quando um link leva à seção (SISTEMA §6). */
+.scw-pg section[id], .hm section[id] { scroll-margin-top: clamp(96px, 9vw, 140px); }

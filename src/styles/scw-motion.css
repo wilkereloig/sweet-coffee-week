@@ -22,20 +22,7 @@
    ========================================================================= */
 
 :root {
-  /* ---- Ritmo (§19). Uma escala, quatro degraus ------------------------- */
-  --mo-rapido: 180ms;   /* botão, link, ícone — resposta imediata */
-  --mo-estado: 300ms;   /* mudança de estado, hover de card, acordeão */
-  --mo-entra:  620ms;   /* entrada de texto, bloco e card */
-  --mo-longo:  880ms;   /* herói e imagem grande */
-
-  /* Intervalo entre itens de uma mesma sequência */
-  --mo-passo: 90ms;     /* rótulo → título → texto → foto → grade → ação */
-  --mo-passo-card: 70ms;/* card a card dentro de uma grade */
-
-  /* ---- Curvas ---------------------------------------------------------- */
-  --mo-ease:  cubic-bezier(.22, .9, .24, 1);   /* saída suave (= --scw-ease) */
-  --mo-mola:  cubic-bezier(.16, 1, .3, 1);     /* chegada que "pousa" */
-  --mo-suave: cubic-bezier(.4, 0, .6, 1);      /* laços lentos, ida e volta */
+  /* Ritmo, intervalos e curvas (--mo-*): docs/manual-marca/oficial/tokens.css, importado em main.jsx. */
 
   /* ---- Deslocamento e foco (§3: título mais marcante que parágrafo) ---- */
   --mo-y:        22px;
@@ -136,23 +123,23 @@
    Estado → título → lead → ações → ficha; as fotos surgem por trás e o combo
    pousa por último. O ponto do selo pulsa três vezes e para (convite finito,
    não laço). */
-.hm-abre .hm-abre__pessoas { animation: moSurge var(--mo-longo) var(--mo-ease) both; }
-.hm-abre .hm-abre__estado  { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 140ms both; }
-.hm-abre .hm-abre__titulo  { animation: moSobe var(--mo-longo) var(--mo-mola) 240ms both; }
-.hm-abre .hm-ed__data      { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 340ms both; }
-.hm-abre .hm-ed__video     { animation: moSurge var(--mo-longo) var(--mo-ease) 300ms both; }
-.hm-abre .hm-abre__lead    { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 420ms both; }
-.hm-abre .hm-acoes         { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 540ms both; }
-.hm-abre .hm-abre__ficha,
-.hm-abre .hm-abre__legenda { animation: moSurge var(--mo-entra) var(--mo-ease) 760ms both; }
+.scw-abre .scw-abre__pessoas { animation: moSurge var(--mo-longo) var(--mo-ease) both; }
+.scw-abre .scw-abre__estado  { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 140ms both; }
+.scw-abre .scw-abre__titulo  { animation: moSobe var(--mo-longo) var(--mo-mola) 240ms both; }
+.scw-abre .hm-ed__data      { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 340ms both; }
+.scw-abre .hm-ed__video     { animation: moSurge var(--mo-longo) var(--mo-ease) 300ms both; }
+.scw-abre .scw-abre__lead    { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 420ms both; }
+.scw-abre .scw-acoes         { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 540ms both; }
+.scw-abre .scw-abre__ficha,
+.scw-abre .scw-abre__legenda { animation: moSurge var(--mo-entra) var(--mo-ease) 760ms both; }
 
 /* Lettering da edição (CARTOON): um "boing" de desenho animado a cada 3,6s,
    depois da entrada do título — achata, estica, pousa e fica parado o resto
    do ciclo. Pedido do Wilker (13/10/2026). É o único laço da abertura (o vídeo
    só toca por escolha), e usa as propriedades `scale`/`rotate`/`translate`,
    não `transform`, para não brigar com a entrada do título (§10.3). Com
-   movimento reduzido, `.hm-abre *` já zera a animação (bloco no fim). */
-.hm-abre .hm-ed__tema:not(.hm-ed__tema--texto) {
+   movimento reduzido, `.scw-abre *` já zera a animação (bloco no fim). */
+.scw-abre .hm-ed__tema:not(.hm-ed__tema--texto) {
   transform-origin: 50% 85%;
   animation: moBoing 3600ms var(--mo-suave) 1400ms infinite both;
 }
@@ -503,7 +490,7 @@ main.page-enter { animation: moPagina 300ms var(--mo-ease) both; }
   /* Heróis, laços de respiração, menu e transição de página: sem movimento,
      conteúdo já no estado final. */
   .scw-hero *,
-  .hm-abre *,
+  .scw-abre *,
   .pa-hero *,
   .ctt-abertura *,
   .swa-hero *,
@@ -521,7 +508,7 @@ main.page-enter { animation: moPagina 300ms var(--mo-ease) both; }
   }
   /* As fotos empilhadas do herói continuam trocando por opacidade — só a ativa
      é visível, senão as quatro apareceriam sobrepostas. */
-  .hm-abre__foto:not(.is-ativa) { opacity: 0; }
+  .scw-abre__foto:not(.is-ativa) { opacity: 0; }
 
   .scw-btn:hover,
   .scw-btn:hover svg,

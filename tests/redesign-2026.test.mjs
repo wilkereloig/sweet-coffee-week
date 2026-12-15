@@ -125,7 +125,8 @@ test('as 6 rotas definem a cor da página', () => {
 
 test('trilho único de 2200px é o da casca e o das seções', () => {
   const sistema = ler(SISTEMA)
-  assert.match(sistema, /--scw-trilho:\s*max\(clamp\(24px,\s*5vw,\s*96px\),\s*calc\(\(100% - 2200px\) \/ 2\)\)/)
+  /* O token mora na fonte única da marca desde 14/12/2026 (SISTEMA.md §2). */
+  assert.match(ler('docs/manual-marca/oficial/tokens.css'), /--scw-trilho:\s*max\(clamp\(24px,\s*5vw,\s*96px\),\s*calc\(\(100% - 2200px\) \/ 2\)\)/)
   assert.match(sistema, /\.scw-secao\s*\{[^}]*padding:[^}]*var\(--scw-trilho\)/s)
   assert.match(sistema, /\.scw-header__linha\s*\{[^}]*var\(--scw-trilho\)/s)
 })

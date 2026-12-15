@@ -1,5 +1,5 @@
 import React from 'react'
-import { TituloSecao } from '../TituloSecao'
+import { TituloSecao } from '../../../components/TituloSecao'
 import SWEET_COFFEE_HISTORY from '../../../data/sweetCoffeeHistory'
 import { editionCover, editionPhotos, fotoPremiado } from '../../../data/imageLibrary'
 import { CARTOON_AWARDS } from '../../../data/cartoonAwardsResults'
@@ -119,7 +119,7 @@ export function TemaATema({ ir }) {
           {!reduzido && <PausaFotos pausado={pausado} alternar={() => setPausado((p) => !p)} />}
         </div>
       </div>
-      <div className="hm-acoes hm-temas__acoes">
+      <div className="scw-acoes hm-temas__acoes">
         <Botao desenho="laco" className="d-edicoes" href="/edicoes" onClick={ir('/edicoes')}>{T.botoes[0]}</Botao>
       </div>
     </section>

@@ -177,7 +177,7 @@ src/
                 sendo a página inteira
   data/         sweetCoffeeHistory.js, loversAwardsResults.js, participants.js,
                 sweetAwards.js, participantAssets.js, editionAssets.js,
-                faqCentral.js (93 dúvidas), imageLibrary.js,
+                faqCentral.js (94 dúvidas), imageLibrary.js,
                 imageVariants.js (GERADO — não editar à mão),
                 handoff/{edicoesData,awardsData}.js,
                 destaqueEdicao.js (destaque de edição na Home; desligado)

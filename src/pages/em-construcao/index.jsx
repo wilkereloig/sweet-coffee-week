@@ -17,7 +17,7 @@ function Pagina({ qual, navigate }) {
         <h1 className="emc__titulo">{t.titulo}</h1>
         <p className="emc__frase">{t.frase}</p>
         {t.itens && <ul className="emc__itens">{t.itens.map((x) => <li key={x}>{x}</li>)}</ul>}
-        <div className="hm-acoes">
+        <div className="scw-acoes">
           <Botao desenho="megafone" className="d-mesma" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{t.instagram}</Botao>
           {t.casa && <Botao desenho="loja" className="d-participar" href="/participar" onClick={ir('/participar')}>{t.casa}</Botao>}
           {t.edicoes && <Botao desenho="laco" className="d-edicoes" href="/edicoes" onClick={ir('/edicoes')}>{t.edicoes}</Botao>}

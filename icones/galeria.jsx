@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import '../src/styles/fonts-nexa-slab.css'
+import '../docs/manual-marca/oficial/tokens.css'
 import '../src/styles/scw-2026.css'
 import './galeria.css'
 import INTERFACE from '../src/components/scw-icons/gerado/interface'

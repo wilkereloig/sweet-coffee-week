@@ -59,7 +59,9 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Dados: pódios 2026.1 de `loversAwardsResults.js`; demais de `sweetCoffeeHistory.js`; agregado em `handoff/awardsData.js`; 2º/3º não registrados ficam ausentes. (07-3)
 
 ## Participar — `/participar` · `#01AFCC`
-- `participar/index.jsx` + `secoes/`; `comum.jsx` (`HeroPa`, `Cabeca`, `Destaque`, `BarraAcao`, `irPara`) dividido com Apoiar; CSS `scw-participar-apoiar.css` (`.pa-`). (07-4)
+- Página **Quero participar** (casas + marcas, 14/12/2026): `participar/index.jsx` monta 11 seções com os blocos do sistema (`src/components/blocos/`, CSS `scw-blocos.css`, guia `docs/manual-marca/SISTEMA.md`): herói B2 · duas portas B18 · números B6 (ciano) · mosaico B5 · linha da campanha (`Linha`, bloco novo) · depoimentos B11 com vídeo em folha · passo a passo B10 · marcas B14 · foto e texto B4 · perguntas B12 · conversa B13. Texto em `data/conteudo/queroParticipar.js`; números da edição em `festivalFacts.js` (`edicaoCartoon`), nunca somados aos do festival.
+- Formulário: a marca escreve na página (`usePropostaApoio`, mesmo contrato de Apoiar); a casa segue para `/quero-participar/` (registro com verificação anti-robô). `comum.jsx` e `scw-participar-apoiar.css` (`.pa-`) seguem com Apoiar. (07-4)
+- Bloco usado pela segunda vez sai de `pages/<página>/` e vira `components/blocos/` com classe `scw-*` e dados por propriedade; nunca copiar `hm-*`. Tokens: só os de `docs/manual-marca/oficial/tokens.css` (importado em `main.jsx`).
 - Ordem: Abertura · `Marquee` · Depoimentos · Para quem é e como funciona · O que oferece · Depois do pré-cadastro · Próximo passo + barra fixa. (07-4)
 - Abertura: "Sua marca na *próxima edição.*", H1 + lead + duas ações e nada mais ("Fazer pré-cadastro", "Ver como funciona" → `#como-funciona`); edição de `proximaEdicao.js`. (07-4 · 01)
 - Depoimentos: vídeo sob demanda, nunca autoplay; um por vez (`.pa-palco`), marcas em abas `role="tablist"`; só marcas com depoimento em vídeo; não voltar à faixa de cards nem à grade 3×2. (07-4)

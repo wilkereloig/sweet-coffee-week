@@ -32,7 +32,7 @@ export function metaForPath(path) {
   if (p.startsWith('/sweet-awards') || p.startsWith('/historico-sweet-awards'))
     return { title: `Sweet Awards | ${BASE}`, description: 'Os premiados do Sweet Awards por edição e categoria, o Hall das casas com mais colocações e o andamento do resultado da edição mais recente do Sweet & Coffee Week.' }
   if (p.startsWith('/participar'))
-    return { title: `Participar | Interesse nas próximas edições do ${BASE}`, description: 'Docerias, cafeterias, confeitarias, restaurantes e marcas gastronômicas podem demonstrar interesse em participar das próximas edições do Sweet & Coffee Week.' }
+    return { title: `Quero participar | Casas e marcas nas próximas edições do ${BASE}`, description: 'Cafeterias, docerias, confeitarias e restaurantes registram o interesse em participar das próximas edições do Sweet & Coffee Week. Marcas conhecem os formatos de patrocínio e apoio.' }
   if (p.startsWith('/apoiar'))
     return { title: `Apoiar | Patrocínio e parcerias ${BASE}`, description: 'Conheça oportunidades de apoio, patrocínio e ativação de marca no Sweet & Coffee Week, festival gastronômico que movimenta Natal e conecta marcas aos Sweet Lovers.' }
   if (p.startsWith('/privacidade'))

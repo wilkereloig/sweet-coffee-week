@@ -215,4 +215,20 @@ export const festivalFacts = {
                   mede: 'publicações no perfil oficial desde 2016' }),
 }
 
+/* Edição Cartoon (2026.2, 05 a 15/11/2026): números da EDIÇÃO, publicados só como
+   "na edição Cartoon", nunca somados aos totais do festival nem comparados com outra
+   edição (§8). Fonte: docs/cartoon-2026-2/22-encerramento-da-edicao.md e acervo §17
+   (banco do painel, avaliações conferidas em 11/12/2026; Instagram da campanha).
+   Números da edição, não de cada casa. */
+export const edicaoCartoon = {
+  igViews:        { value: 9.82, decimais: 2, depois: ' milhões', mede: 'de visualizações no Instagram' },
+  igInteractions: { value: 244827, mede: 'interações no Instagram' },
+  siteVisitors:   { value: 13693, mede: 'visitantes no site, 94% pelo celular' },
+  avaliadores:    { value: 4285, mede: 'pessoas avaliaram os combos' },
+  avaliacoes:     { value: 6859, mede: 'avaliações' },
+  notaMedia:      { value: 9.2, decimais: 1, mede: 'de nota média, com 63% de notas 10' },
+  leiturasQr:     { value: 9, antes: '+', depois: ' mil', mede: 'leituras de QR Code nas casas' },
+  imprensa:       { value: 17, mede: 'matérias em 13 veículos de imprensa' },
+}
+
 export default festivalFacts

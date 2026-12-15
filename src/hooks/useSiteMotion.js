@@ -40,7 +40,7 @@ import { useEffect } from 'react'
    preencher ou consultar não espera uma entrada animada para começar (§6.15). */
 const FORA =
   '[data-mo-fora], form, .ctt-perguntas, .ctt-cats, ' +
-  '.scw-hero, .hm-abre, .pa-hero, .ctt-abertura, .swa-hero, ' +
+  '.scw-hero, .scw-abre, .pa-hero, .ctt-abertura, .swa-hero, ' +
   '.scw-marquee, .scw-header, .scw-folha, .scw-abas'
 
 /* Rótulo de seção: reinicia a contagem da sequência. */
