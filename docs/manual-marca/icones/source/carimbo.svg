@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="carimbo carimbos cartela fidelidade">
+  <circle cx="12" cy="5" r="2.5" data-role="silhouette"/>
+  <circle cx="12" cy="5" r="2.5"/>
+  <path d="M12 7L13 7A1 1 0 0 1 14 8L14 12A1 1 0 0 1 13 13L11 13A1 1 0 0 1 10 12L10 8A1 1 0 0 1 11 7Z" data-role="silhouette"/>
+  <path d="M12 12L17 12A2 2 0 0 1 19 14L19 15A2 2 0 0 1 17 17L7 17A2 2 0 0 1 5 15L5 14A2 2 0 0 1 7 12Z" data-role="silhouette"/>
+  <path d="M12 12L17 12A2 2 0 0 1 19 14L19 15A2 2 0 0 1 17 17L7 17A2 2 0 0 1 5 15L5 14A2 2 0 0 1 7 12Z"/>
+  <path d="M5 21h14"/>
+</svg>

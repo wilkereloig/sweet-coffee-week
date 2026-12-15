@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-angle="toldo abre para os lados, como na fachada" data-aliases="início vitrine loja fachada toldo doceria casa">
+  <path d="M3 8L4.5 3H19.5L21 8a3 3 0 0 1-4.5 0a3 3 0 0 1-4.5 0a3 3 0 0 1-4.5 0a3 3 0 0 1-4.5 0Z" data-role="silhouette"/>
+  <path d="M3 8L4.5 3H19.5L21 8a3 3 0 0 1-4.5 0a3 3 0 0 1-4.5 0a3 3 0 0 1-4.5 0a3 3 0 0 1-4.5 0Z"/>
+  <path d="M12 13L17 13A2 2 0 0 1 19 15L19 19A2 2 0 0 1 17 21L7 21A2 2 0 0 1 5 19L5 15A2 2 0 0 1 7 13Z" data-role="silhouette"/>
+  <path d="M12 13L17 13A2 2 0 0 1 19 15L19 19A2 2 0 0 1 17 21L7 21A2 2 0 0 1 5 19L5 15A2 2 0 0 1 7 13Z"/>
+  <path d="M10 21v-1.5a2 2 0 0 1 4 0V21" data-role="detail"/>
+</svg>

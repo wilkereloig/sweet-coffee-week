@@ -35,13 +35,13 @@ export function Coracao({ salva, alternar, nome, claro = false }) {
       aria-label={`${salva ? FICHA.salva : FICHA.salvar}: ${nome}`}
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternar() }}
     >
-      <IconeSCW key={salva ? 'cheio' : 'contorno'} nome="coracao" cor={salva ? DET : CHOCO} contorno={!salva} tamanho={22} />
+      <IconeSCW key={salva ? 'cheio' : 'contorno'} nome="pin-coracao" cor={CHOCO} cor2={salva ? DET : CHOCO} contorno={!salva} tamanho={24} />
     </button>
   )
 }
 
 /** Cartão da casa. `linha`: foto à esquerda (listas); padrão: foto em cima (faixas). */
-export function CartaoCasa({ casa, linha = false, salva, alternar, dist }) {
+export function CartaoCasa({ casa, linha = false, salva, alternar, dist, extra }) {
   const href = link('casa', { id: casa.id })
   return (
     <article className={`gd-cartao${linha ? ' gd-cartao--linha' : ''}`}>
@@ -51,7 +51,7 @@ export function CartaoCasa({ casa, linha = false, salva, alternar, dist }) {
           <span className="gd-cartao__nome">{casa.nome}</span>
           <span className="gd-cartao__meta">{casa.tipo} · {casa.bairro}{dist != null ? ` · ${km(dist)}` : ''}</span>
           <Situacao casa={casa} />
-          {linha && <span className="gd-cartao__pedir">{casa.pedir[0]}</span>}
+          {extra || (linha && <span className="gd-cartao__pedir">{casa.pedir[0]}</span>)}
         </span>
       </a>
       {alternar && <Coracao salva={salva} alternar={() => alternar(casa.id)} nome={casa.nome} />}

@@ -10,7 +10,7 @@ export default function QueroIr({ dados, lista, alternar }) {
   const href = link('explorar')
   return (
     <div className="gd-tela gd-quero">
-      <h1 className="gd-h1 gd-h1--tela"><IconeSCW nome="coracao" cor={CHOCO} cor2={DET} tamanho={30} />{APP.queroIr.titulo}</h1>
+      <h1 className="gd-h1 gd-h1--tela"><IconeSCW nome="pin-coracao" cor={CHOCO} cor2={DET} tamanho={30} />{APP.queroIr.titulo}</h1>
       {casas.length ? (
         <ul className="gd-lista">{casas.map((c) => <li key={c.id}><CartaoCasa casa={c} linha salva alternar={alternar} /></li>)}</ul>
       ) : (

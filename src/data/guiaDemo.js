@@ -175,6 +175,25 @@ export const CASAS_DEMO = [
   },
 ]
 
+// Natal (fictício): o que cada casa faz para a época, prazo de encomenda e para quê
+// serve (ceia ou presente). Alimenta a tela /guia-da-docura/natal.
+const NATAL_DEMO = {
+  'casa-pinha': { itens: ['Panetone de frutas', 'Chocotone', 'Torta natalina'], ate: '20/12', grupos: ['ceia', 'presente'], dia24: 'Aberta no dia 24 até as 15h' },
+  'dona-celeste': { itens: ['Torta de nozes', 'Pavê de chocolate'], ate: '19/12', grupos: ['ceia'] },
+  'rolo-da-cidade-alta': { itens: ['Bolo de rolo inteiro de goiaba', 'Bolo de rolo de doce de leite'], ate: '22/12', grupos: ['ceia', 'presente'], dia24: 'Aberta no dia 24 até as 13h' },
+  'fornada-redinha': { itens: ['Rabanada assada', 'Pão de Natal com frutas'], ate: '23/12', grupos: ['ceia'], dia24: 'Aberta no dia 24 até as 12h' },
+  'cacau-do-morcego': { itens: ['Caixa de bombons de caju', 'Árvore de chocolate 70%'], ate: '22/12', grupos: ['presente'] },
+  'flor-de-sal': { itens: ['Caixa de Natal com 16 brigadeiros'], ate: '21/12', grupos: ['presente'] },
+  'atelie-lua': { itens: ['Camafeu de nozes', 'Bem-casado de Natal'], ate: '18/12', grupos: ['presente'] },
+  'mare-mansa': { itens: ['Cocada em pote de vidro'], ate: '22/12', grupos: ['presente'] },
+}
+CASAS_DEMO.forEach((c) => {
+  const n = NATAL_DEMO[c.id]
+  if (!n) return
+  c.natal = n
+  if (!c.ocasioes.includes('Natal')) c.ocasioes = [...c.ocasioes, 'Natal']
+})
+
 export const PRODUTOS_DEMO = [
   { id: 'bolo-celeste', nome: 'Bolo de chocolate com ganache', casa: 'dona-celeste', foto: F('produto-bolo-celeste'), alt: 'Bolo de chocolate inteiro com ganache e morangos', texto: 'O bolo de aniversário que a cidade encomenda: úmido, com cacau de verdade.' },
   { id: 'torta-cocada', nome: 'Torta de cocada queimada', casa: 'mare-mansa', foto: F('produto-torta-cocada'), alt: 'Torta de cocada queimada inteira com uma fatia retirada', texto: 'Massa fina, coco tostado na hora e o doce na medida.' },

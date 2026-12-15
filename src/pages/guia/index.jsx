@@ -26,6 +26,7 @@ import Mapa from './telas/Mapa'
 import QueroIr from './telas/QueroIr'
 import Carimbos from './telas/Carimbos'
 import Sobre from './telas/Sobre'
+import Natal from './telas/Natal'
 import './icones'
 import '../../styles/scw-guia.css'
 
@@ -45,7 +46,7 @@ function Aba({ aba, ativa, n }) {
 }
 
 function Topo({ tela, demo, navigate, veioDeDentro }) {
-  const interna = tela === 'casa' || tela === 'sobre'
+  const interna = tela === 'casa' || tela === 'sobre' || tela === 'natal'
   const inicio = link('inicio')
   const voltar = (e) => {
     e.preventDefault()
@@ -98,6 +99,7 @@ export function GuiaPage({ navigate }) {
     else if (tela === 'quero-ir') conteudo = <QueroIr {...props} />
     else if (tela === 'carimbos') conteudo = <Carimbos {...props} />
     else if (tela === 'sobre') conteudo = <Sobre {...props} />
+    else if (tela === 'natal') conteudo = <Natal {...props} />
     else conteudo = <Inicio {...props} />
   }
 

@@ -5,7 +5,7 @@ import { irPara } from '../../router'
 import { APP } from '../../data/conteudo/guia'
 
 export const BASE = '/guia-da-docura'
-const TELAS = ['explorar', 'mapa', 'quero-ir', 'carimbos', 'sobre', 'casa']
+const TELAS = ['explorar', 'mapa', 'quero-ir', 'carimbos', 'sobre', 'casa', 'natal']
 
 const temDemo = () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('demo')
 

@@ -126,11 +126,11 @@ export const APP = {
   nome: 'Guia da Doçura',
   voltarSite: 'Voltar ao site',
   abas: [
-    { id: 'inicio', rotulo: 'Início', desenho: 'casa' },
+    { id: 'inicio', rotulo: 'Início', desenho: 'vitrine' },
     { id: 'explorar', rotulo: 'Explorar', desenho: 'busca' },
     { id: 'mapa', rotulo: 'Mapa', desenho: 'mapa' },
-    { id: 'quero-ir', rotulo: 'Quero ir', desenho: 'coracao' },
-    { id: 'carimbos', rotulo: 'Carimbos', desenho: 'feito' },
+    { id: 'quero-ir', rotulo: 'Quero ir', desenho: 'pin-coracao' },
+    { id: 'carimbos', rotulo: 'Carimbos', desenho: 'carimbo' },
   ],
   saudacao: { manha: 'Bom dia.', tarde: 'Boa tarde.', noite: 'Boa noite.' },
   pergunta: 'O que vai ser hoje?',
@@ -153,11 +153,11 @@ export const APP = {
     titulo: 'Para quê?',
     lista: [
       { id: 'Aniversário', desenho: 'festa', cor: '#F10767' },
-      { id: 'Presente', desenho: 'laco', cor: '#4D257E' },
+      { id: 'Presente', desenho: 'presente', cor: '#4D257E' },
       { id: 'Café da manhã', desenho: 'espresso', cor: '#FDBB1A' },
       { id: 'Café da tarde', desenho: 'cha', cor: '#FF4810' },
       { id: 'Encomenda', desenho: 'delivery', cor: '#01AFCC' },
-      { id: 'Natal', desenho: 'estrela', cor: '#BE121C' },
+      { id: 'Natal', desenho: 'arvore-natal', cor: '#BE121C' },
       { id: 'Casamento', desenho: 'coracao', cor: '#6A2C15' },
       { id: 'Lanche', desenho: 'sanduiche', cor: '#3D1308' },
     ],
@@ -201,4 +201,21 @@ export const APP = {
     explorar: 'Explorar casas',
   },
   vazioReal: 'As primeiras casas entram no Guia em breve. Cada uma só entra depois da prova.',
+}
+
+/** Natal no Guia (temporada): aparece só quando alguma casa tem `natal` no dado. */
+export const NATAL = {
+  chamada: 'Natal no Guia',
+  chamadaTexto: 'Sobremesa da ceia, presentes doces e os prazos de encomenda.',
+  titulo: 'Natal no Guia',
+  lead: 'Onde encomendar a sobremesa da ceia e o que dar de presente, nas casas que a equipe provou.',
+  prazosTitulo: 'Encomende a tempo',
+  prazosTexto: 'Último dia para pedir em cada casa.',
+  grupos: [
+    { id: 'ceia', nome: 'Para a ceia', desenho: 'panetone' },
+    { id: 'presente', nome: 'Presentes doces', desenho: 'presente' },
+  ],
+  roteiro: 'presentes',
+  ate: (d) => `Pedidos até ${d}`,
+  naCasa: 'No Natal',
 }

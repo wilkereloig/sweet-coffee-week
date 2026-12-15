@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="panetone panettone natal padaria">
+  <path d="M5 9a7 7 0 0 1 14 0Z" data-role="silhouette"/>
+  <path d="M5 9a7 7 0 0 1 14 0Z"/>
+  <path d="M12 13L17 13A2 2 0 0 1 19 15L19 19.5A2 2 0 0 1 17 21.5L7 21.5A2 2 0 0 1 5 19.5L5 15A2 2 0 0 1 7 13Z" data-role="silhouette"/>
+  <path d="M12 13L17 13A2 2 0 0 1 19 15L19 19.5A2 2 0 0 1 17 21.5L7 21.5A2 2 0 0 1 5 19.5L5 15A2 2 0 0 1 7 13Z"/>
+  <path d="M9 13v8.5" data-role="detail"/>
+  <path d="M15 13v8.5" data-role="detail"/>
+</svg>

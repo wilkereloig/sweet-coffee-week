@@ -37,6 +37,12 @@ import i_seta_direita from '../../../docs/manual-marca/icones/source/seta-direit
 import i_envelope from '../../../docs/manual-marca/icones/source/envelope.svg?raw'
 import i_loja from '../../../docs/manual-marca/icones/source/loja.svg?raw'
 import i_guia_docura from '../../../docs/manual-marca/icones/source/guia-docura.svg?raw'
+import i_vitrine from '../../../docs/manual-marca/icones/source/vitrine.svg?raw'
+import i_pin_coracao from '../../../docs/manual-marca/icones/source/pin-coracao.svg?raw'
+import i_carimbo from '../../../docs/manual-marca/icones/source/carimbo.svg?raw'
+import i_presente from '../../../docs/manual-marca/icones/source/presente.svg?raw'
+import i_arvore_natal from '../../../docs/manual-marca/icones/source/arvore-natal.svg?raw'
+import i_panetone from '../../../docs/manual-marca/icones/source/panetone.svg?raw'
 
 window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   'curadoria': i_curadoria,
@@ -76,4 +82,10 @@ window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
   'envelope': i_envelope,
   'loja': i_loja,
   'guia-docura': i_guia_docura,
+  'vitrine': i_vitrine,
+  'pin-coracao': i_pin_coracao,
+  'carimbo': i_carimbo,
+  'presente': i_presente,
+  'arvore-natal': i_arvore_natal,
+  'panetone': i_panetone,
 })

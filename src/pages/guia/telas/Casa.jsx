@@ -2,7 +2,7 @@
    compartilhar. Foto inteira no topo, nunca texto por cima. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
-import { APP, FICHA } from '../../../data/conteudo/guia'
+import { APP, FICHA, NATAL } from '../../../data/conteudo/guia'
 import { link, situacao, distancia } from '../nucleo'
 import { SelosDaCasa, Coracao, CartaoCasa, Faixa, CHOCO, DET, aoClicarLink } from '../partes'
 
@@ -52,11 +52,19 @@ export default function Casa({ dados, id, lista, alternar }) {
             <IconeSCW nome="trajeto" cor="#FEF0DD" cor2="#FEF0DD" tamanho={24} /><span>{FICHA.chegar}</span>
           </a>
           <button type="button" className="gd-acao" aria-pressed={lista.includes(casa.id)} onClick={() => alternar(casa.id)}>
-            <IconeSCW key={lista.includes(casa.id) ? 'c' : 'o'} nome="coracao" cor={lista.includes(casa.id) ? DET : CHOCO} contorno={!lista.includes(casa.id)} tamanho={24} />
+            <IconeSCW key={lista.includes(casa.id) ? 'c' : 'o'} nome="pin-coracao" cor={CHOCO} cor2={lista.includes(casa.id) ? DET : CHOCO} contorno={!lista.includes(casa.id)} tamanho={24} />
             <span>{lista.includes(casa.id) ? FICHA.salva : FICHA.salvar}</span>
           </button>
           <Compartilhar casa={casa} />
         </div>
+
+        {casa.natal && (
+          <section className="gd-casa__bloco gd-casa__natal">
+            <h2 className="gd-h3"><IconeSCW nome="arvore-natal" cor="#BE121C" cor2="#FDBB1A" tamanho={24} />{NATAL.naCasa}</h2>
+            <ul className="gd-casa__pedir">{casa.natal.itens.map((p) => <li key={p}>{p}</li>)}</ul>
+            <p className="gd-casa__prazo">{NATAL.ate(casa.natal.ate)}{casa.natal.dia24 ? ` · ${casa.natal.dia24}` : ''}</p>
+          </section>
+        )}
 
         <section className="gd-casa__bloco">
           <h2 className="gd-h3">{FICHA.porque}</h2>

@@ -2,7 +2,7 @@
    produtos e notícias. Sem casas (estado real), mostra a espera e como funciona. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
-import { APP, ABERTURA, ESPERA, ROTEIROS, PRODUTOS, NOTICIAS, DEMO } from '../../../data/conteudo/guia'
+import { APP, ABERTURA, ESPERA, ROTEIROS, PRODUTOS, NOTICIAS, DEMO, NATAL } from '../../../data/conteudo/guia'
 import { INSTAGRAM_URL } from '../../../config/channels'
 import { link, ir, saudacao, estaAberta } from '../nucleo'
 import { CartaoCasa, Faixa, CHOCO, DET, aoClicarLink } from '../partes'
@@ -48,7 +48,7 @@ function Ocasioes() {
       <h2 id="gd-ocas-t" className="gd-h2"><IconeSCW nome="festa" cor={CHOCO} cor2={DET} tamanho={26} />{APP.ocasioes.titulo}</h2>
       <ul className="gd-ocas__grade">
         {APP.ocasioes.lista.map((o) => {
-          const href = link('explorar', { para: o.id })
+          const href = o.id === 'Natal' ? link('natal') : link('explorar', { para: o.id })
           return (
             <li key={o.id}>
               <a href={href} onClick={aoClicarLink(href)} className="gd-oca" style={{ '--gd-oca': o.cor, '--gd-oca-txt': CLARAS.includes(o.cor) ? CHOCO : CREME }}>
@@ -117,6 +117,17 @@ function Noticias({ noticias }) {
   )
 }
 
+function ChamadaNatal() {
+  const href = link('natal')
+  return (
+    <a href={href} onClick={aoClicarLink(href)} className="gd-natal-chamada">
+      <IconeSCW nome="arvore-natal" cor={CREME} cor2="#FDBB1A" tamanho={48} />
+      <span><strong>{NATAL.chamada}</strong><span>{NATAL.chamadaTexto}</span></span>
+      <IconeSCW nome="seta-direita" cor={CREME} tamanho={24} />
+    </a>
+  )
+}
+
 function CartaoSobre() {
   const href = link('sobre')
   return (
@@ -155,6 +166,7 @@ export default function Inicio({ dados, lista, alternar }) {
         <h1 className="gd-h1">{APP.pergunta}</h1>
         <Busca />
       </header>
+      {casas.some((c) => c.natal) && <ChamadaNatal />}
       <Categorias />
       <Ocasioes />
       {abertas.length > 0 && (

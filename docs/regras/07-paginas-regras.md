@@ -115,7 +115,9 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Início no jeito de app de entrega: busca, tipos de casa, "Para quê?" (ocasiões em cor), aberto agora, roteiros, novas, produtos, notícias. Ordem das listas: bairro, ou mais perto com "Perto de mim" (localização só no toque). Nunca por nota: sem ranking nem níveis. Filtro = botão que abre folha.
 - Mapa: **Google Maps** (`MapaGoogle.jsx`, mesma chave e carregador da edição; o marcador é o botão). Sem chave ou chave recusada: reserva MapLibre (`MapaGuia.jsx`, precisa de `setWorkerUrl(...?worker&url)`).
 - Dado da casa: `horas {dias, abre, fecha}` dá o "Aberto · fecha às 20h"; `encomenda`, `ambiente`, `ocasioes`, `restricoes`, `selos`. "Quero ir" guarda no aparelho (`scw-guia-lista`).
-- Ícone `guia-docura` = rosquinha-bússola com agulha que procura o norte (gesto `bussola`). Selo do Guia, ícones dos selos temáticos e cor da página: pendência da marca. Em dado de texto o ícone vai em `desenho:` (o teste de ícones lê `icone:` contra o conjunto antigo).
+- **Natal no Guia** (temporada, Wilker 15/12): `/guia-da-docura/natal` com prazos de encomenda, "Para a ceia", "Presentes doces" e o roteiro de presentes; chamada vermelha (#BE121C, só na época) no Início e bloco "No Natal" na casa. Tudo sai do campo `natal {itens, ate, grupos, dia24}` da casa; sem ele, nada aparece.
+- **Ícones próprios do Guia** (Wilker 15/12: "pare de reutilizar ícones"): `vitrine` (Início), `pin-coracao` (Quero ir), `carimbo`, `presente`, `arvore-natal`, `panetone`, desenhados no conjunto do manual (`docs/manual-marca/icones/source/`). Faltam os das categorias, das outras ocasiões, Explorar e Mapa.
+- Ícone `guia-docura` = bússola: círculo com agulha em losango cujas pontas passam do círculo, norte na 2ª cor (gesto `bussola`, gira pelo centro). Selo do Guia, ícones dos selos temáticos e cor da página: pendência da marca. Em dado de texto o ícone vai em `desenho:` (o teste de ícones lê `icone:` contra o conjunto antigo).
 
 ## Descartado por não existir no código
 - `acervo/plano-site-institucional.md` (alvo de oito seções da Home): arquivo não existe. (07-1)
