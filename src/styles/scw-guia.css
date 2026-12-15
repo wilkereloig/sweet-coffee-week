@@ -310,6 +310,14 @@ html:is([data-gd-sentido="direita"], [data-gd-sentido="esquerda"])::view-transit
 .gd-app-casca .gd-sobre-cartao, .gd-app-casca .gd-natal-chamada, .gd-app-casca .gd-rot { transition: transform 160ms var(--mo-ease); }
 .gd-app-casca :is(.gd-sobre-cartao, .gd-natal-chamada):active { transform: scale(.98); }
 
+.gd-app-casca .gd-quero__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.gd-app-casca .gd-quero__grupo + .gd-quero__grupo { margin-top: 32px; }
+.gd-app-casca .gd-quero__sub { font: 900 18px/1.1 var(--scw-font-slab); margin: 0 0 14px; }
+.gd-app-casca .gd-quero__aviso { position: fixed; z-index: 40; left: 0; right: 0; bottom: calc(var(--gd-abas-h) + 16px + env(safe-area-inset-bottom)); display: grid; justify-items: center; padding: 0 var(--gd-trilho); pointer-events: none; }
+.gd-app-casca .gd-quero__balao { pointer-events: auto; display: flex; align-items: center; gap: 16px; margin: 0; max-width: 480px; padding: 8px 8px 8px 20px; border-radius: 28px; background: var(--scw-choco); color: var(--scw-creme); font-size: 15px; animation: gd-sobe 320ms cubic-bezier(.22, 1, .36, 1); }
+.gd-app-casca .gd-quero__balao button { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--scw-amarelo); color: var(--scw-choco); font: 900 14px/1 var(--scw-font-slab); cursor: pointer; }
+@keyframes gd-sobe { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .gd-app-casca .gd-quero__balao { animation: none; } }
 .gd-app-casca .gd-vazio--ilustrado { justify-items: center; text-align: center; margin: 8px auto 24px; padding-top: 16px; }
 .gd-app-casca .gd-vazio__ic { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--scw-bege); }
 
@@ -386,7 +394,8 @@ html:is([data-gd-sentido="direita"], [data-gd-sentido="esquerda"])::view-transit
   .gd-app-casca .gd-folha__painel { width: min(460px, 100%); max-height: none; height: 100%; border-radius: var(--scw-r) 0 0 var(--scw-r); animation-name: gd-entra; }
   .gd-app-casca .gd-folha__alca { display: none; }
   .gd-app-casca .gd-folha__topo { padding-top: 24px; }
-  .gd-app-casca .gd-carimbos-tela, .gd-app-casca .gd-quero, .gd-app-casca .gd-sobre { max-width: 760px; }
+  .gd-app-casca .gd-carimbos-tela, .gd-app-casca .gd-sobre { max-width: 760px; }
+  .gd-app-casca .gd-quero__aviso { bottom: 32px; }
   @keyframes gd-entra { from { transform: translateX(100%); } }
 }
 

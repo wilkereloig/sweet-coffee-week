@@ -200,6 +200,11 @@ export const APP = {
     vazio: 'Toque no coração de uma casa para guardar aqui. A lista fica neste aparelho.',
     explorar: 'Explorar casas',
     sugestao: 'Para começar',
+    noMapa: 'Ver no mapa',
+    abertas: 'Abertas agora',
+    fechadas: 'Fechadas agora',
+    tirada: (nome) => `${nome} saiu da lista.`,
+    desfazer: 'Desfazer',
   },
   vazioReal: 'As primeiras casas entram no Guia em breve. Cada uma só entra depois da prova.',
 }
