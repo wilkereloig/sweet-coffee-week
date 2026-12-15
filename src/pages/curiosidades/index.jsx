@@ -1,0 +1,81 @@
+/*
+ * CURIOSIDADES (`/curiosidades`, amarelo) — montada com os blocos do sistema
+ * em 15/12/2026 (docs/manual-marca/SISTEMA.md). Só curiosidades: a premiação
+ * mora no Sweet Awards (Wilker, 15/12/2026).
+ *
+ * Ordem: 01 Herói (B2) · 02 As marcas que mais voltaram (B8) · 03 Dez anos em
+ * fatos (B6, na cor da página) · 04 Todas as marcas, de A a Z, com busca ·
+ * 05 Chamada final (B15).
+ *
+ * Dados: contas em ./consulta.js (tests/curiosidades.test.mjs); números de
+ * festivalFacts.js; texto em src/data/conteudo/curiosidades.js.
+ */
+import React from 'react'
+import { Botao } from '../../components/Botao'
+import { HeroiForma } from '../../components/blocos/HeroiForma'
+import { Ranking } from '../../components/blocos/Ranking'
+import { Numeros } from '../../components/blocos/Numeros'
+import { Chamada } from '../../components/blocos/Chamada'
+import festivalFacts from '../../data/festivalFacts'
+import { heroPhotos, logoDaMarca } from '../../data/imageLibrary'
+import { CURIOSIDADES as T } from '../../data/conteudo/curiosidades'
+import { marcasDoFestival, maisParticiparam, temasDiferentes, totalEdicoes } from './consulta'
+import { TodasAsMarcas } from './TodasAsMarcas'
+
+const MARCAS = marcasDoFestival()
+const VOLTARAM = maisParticiparam(MARCAS, 10).map((m) => ({
+  nome: m.nome, logo: logoDaMarca(m.nome), valor: T.voltaram.valor(m.n), detalhe: T.voltaram.detalhe(m),
+}))
+const F = festivalFacts
+const NUMEROS = [
+  { chave: 'marcas', antes: '+', valor: 130, mede: T.fatos.marcas },
+  { chave: 'voltam', valor: F.returnRate.value, depois: '%', mede: T.fatos.voltam },
+  { chave: 'novas', valor: F.newPerEdition.value, mede: T.fatos.novas },
+]
+const GRUPO = {
+  titulo: T.fatos.grupo,
+  itens: [T.fatos.temas(temasDiferentes(), totalEdicoes), T.fatos.participacoes(F.participations.value), T.fatos.mencao],
+}
+/* As fotos das marcas nas lojas (acervo de agosto/2026). */
+const FOTOS = heroPhotos('apoiar').slice(0, 5)
+const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export function CuriosidadesPage({ navigate }) {
+  const ir = (rota) => (e) => { e.preventDefault(); navigate?.(rota) }
+  const irPara = (id) => (e) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: reduz() ? 'auto' : 'smooth' }) }
+
+  return (
+    <div className="scw-pg scw-pg--curiosidades">
+      <HeroiForma
+        id="cu-titulo"
+        fotos={FOTOS}
+        titulo={<>{T.heroi.titulo[0]}<em className="scw-abre__enfase">{T.heroi.titulo[1]}</em>{T.heroi.titulo[2]}</>}
+        lead={T.heroi.lead}
+        acoes={<>
+          <Botao desenho="estrela" className="d-curiosidades" href="#marcas" onClick={irPara('marcas')}>{T.heroi.procurar}</Botao>
+          <Botao desenho="loja" claro href="#voltaram" onClick={irPara('voltaram')}>{T.heroi.voltaram}</Botao>
+        </>}
+      />
+
+      <Ranking id="cu-voltaram-titulo" ancora="voltaram" className="scw-secao--bege" titulo={T.voltaram.titulo} desenho="loja"
+        apoio={T.voltaram.apoio(totalEdicoes)} itens={VOLTARAM}>
+        <p className="scw-ranking__nota">{T.voltaram.nota(totalEdicoes)}</p>
+      </Ranking>
+
+      <Numeros id="cu-fatos-titulo" titulo={T.fatos.titulo} desenho="estrela" numeros={NUMEROS} grupo={GRUPO} nota={T.fatos.nota} pagina />
+
+      <TodasAsMarcas marcas={MARCAS} navigate={navigate} />
+
+      <Chamada
+        id="cu-chamada-titulo"
+        titulo={T.chamada.titulo}
+        desenho="loja"
+        tinta="#3D1308"
+        det="#F10767"
+        acao={<Botao desenho="loja" claro href="/participar" onClick={ir('/participar')}>{T.chamada.acao}</Botao>}
+      />
+    </div>
+  )
+}
+
+export default CuriosidadesPage

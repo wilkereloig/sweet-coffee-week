@@ -52,6 +52,9 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - `src/data/conteudo/sweet-awards.js` e `src/styles/scw-awards.css` são da versão anterior: o texto segue só porque `tests/sweet-awards.test.mjs` o confere; o CSS não é mais importado. (15/12)
 - Dados: pódios 2026.1 de `loversAwardsResults.js`; demais de `sweetCoffeeHistory.js`; agregado em `handoff/awardsData.js`; 2º/3º não registrados ficam ausentes. (07-3)
 
+## Curiosidades — `/curiosidades` · `#FDBB1A`
+- Só curiosidades; a premiação mora no Sweet Awards (Wilker, 15/12). Blocos (15/12): Herói B2 · As marcas que mais voltaram B8 (dez primeiros de `maisParticiparam()`, empate na mesma posição) · Dez anos em fatos B6 na cor da página · Todas as marcas de A a Z com busca sem acento e índice de letras (tocar abre as edições da marca) · Chamada B15. Contas em `src/pages/curiosidades/consulta.js` (`tests/curiosidades.test.mjs`); texto em `src/data/conteudo/curiosidades.js`. Nunca número comparando edições.
+
 ## Participar — `/participar` · `#01AFCC`
 - Página **Quero participar** (casas + marcas, 14/12/2026): `participar/index.jsx` monta 11 seções com os blocos do sistema (`src/components/blocos/`, CSS `scw-blocos.css`, guia `docs/manual-marca/SISTEMA.md`): herói B2 · duas portas B18 · números B6 (ciano) · mosaico B5 · linha da campanha (`Linha`, bloco novo) · depoimentos B11 com vídeo em folha · passo a passo B10 · marcas B14 · foto e texto B4 · perguntas B12 · conversa B13. Texto em `data/conteudo/queroParticipar.js`; números da edição em `festivalFacts.js` (`edicaoCartoon`), nunca somados aos do festival.
 - Formulário: a marca escreve na página (`usePropostaApoio`, mesmo contrato de Apoiar); a casa segue para `/quero-participar/` (registro com verificação anti-robô). `comum.jsx` e `scw-participar-apoiar.css` (`.pa-`) seguem com Apoiar. (07-4)
