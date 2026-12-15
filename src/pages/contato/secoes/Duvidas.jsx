@@ -24,7 +24,7 @@ const LINKS = FAQ_DADOS.links
 // Rotas reais do App para FAQ_DADOS.links[*].rota.
 const ROTAS = {
   participar: '/participar',
-  apoiar: '/apoiar',
+  apoiar: '/participar', // patrocínio e apoio moram em Quero participar desde 12/12
   awards: '/sweet-awards',
   edicoes: '/edicoes',
 }

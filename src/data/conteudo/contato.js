@@ -99,9 +99,9 @@ export const CAMINHOS = [
     cor: 'var(--scw-marrom)',
     tinta: 'var(--scw-creme)',
     titulo: 'Quero apoiar ou patrocinar o festival.',
-    texto: 'Patrocínio, ativação de marca, mídia e brindes: a proposta entra pela página Apoiar.',
-    link: 'Ir para Apoiar',
-    rota: '/apoiar',
+    texto: 'Patrocínio, ativação de marca, mídia e brindes: a proposta entra pela página Quero participar.',
+    link: 'Ir para Quero participar',
+    rota: '/participar',
   },
   {
     chave: 'pedido',

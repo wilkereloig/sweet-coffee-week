@@ -420,6 +420,22 @@
   .scw-portas__lista--par .scw-portas--g .scw-portas__foto { aspect-ratio: 2 / 1; }
 }
 
+/* Portas em card (Wilker, 15/12/2026): cada porta é um card, separado das
+   outras, em todo o site. Card creme sobre a cor da página, bege sobre creme;
+   sem sombra (GOSTO). A foto fica dentro, com o canto acompanhando o do card. */
+.scw-portas__porta { padding: clamp(12px, 1.2vw, 16px); padding-bottom: clamp(20px, 2vw, 28px); border-radius: calc(var(--scw-r) + 8px); background: var(--scw-creme); color: var(--scw-choco); }
+.scw-portas--clara .scw-portas__porta { background: var(--scw-bege); }
+.scw-portas__texto { padding-inline: clamp(6px, .8vw, 12px); }
+.scw-portas--p.scw-portas__porta { padding-bottom: clamp(12px, 1.2vw, 16px); }
+.scw-portas__foto img { transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.scw-portas__porta:hover .scw-portas__foto img, .scw-portas__porta:focus-within .scw-portas__foto img { transform: scale(1.04); }
+/* Botão creme dentro do card creme sumiria: vai para a cor da página. */
+.scw-raiz .scw-portas__porta :is(.scw-bt--claro, .scw-bt.d-mesma) { background: var(--scw-pagina); color: var(--scw-pagina-tinta, var(--scw-choco)); }
+@media (prefers-reduced-motion: reduce) { .scw-portas__foto img { transition: none; } }
+@media (max-width: 900px) {
+  .scw-portas__porta { border-radius: calc(var(--scw-r-cel, 16px) + 6px); }
+}
+
 /* Números · o "+" e o "R$" na metade do tamanho (manual §14; Wilker 14/12). */
 .scw-numeros__valor small.scw-numeros__antes { margin: 0 .1em 0 0; font-size: .5em; color: inherit; }
 /* Números · bloco na cor da página, tinta chocolate. */
