@@ -22,7 +22,6 @@ body.gd-app { background: var(--scw-creme); }
 .gd-app-casca .gd-abas { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--scw-creme); border-top: 1px solid var(--scw-filete); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
 .gd-app-casca .gd-aba { display: grid; justify-items: center; gap: 3px; min-height: 52px; padding-top: 4px; color: var(--scw-choco); text-decoration: none; font: 700 12px/1.1 var(--scw-font-texto); -webkit-tap-highlight-color: transparent; }
 .gd-app-casca .gd-aba__ic { position: relative; display: grid; place-items: center; width: 52px; height: 32px; border-radius: 999px; transition: background var(--mo-rapido) var(--mo-ease); }
-.gd-app-casca .gd-aba.is-ativa .gd-aba__ic { background: var(--scw-choco); }
 .gd-app-casca .gd-aba.is-ativa { font-weight: 900; }
 .gd-app-casca .gd-aba__n { position: absolute; top: -3px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--scw-magenta); color: var(--scw-creme); font: 900 11px/18px var(--scw-font-slab); text-align: center; }
 .gd-app-casca .gd-aba:active .gd-aba__ic { transform: scale(.94); }
@@ -138,8 +137,9 @@ body.gd-app { background: var(--scw-creme); }
 .gd-app-casca .gd-espera p { margin: 8px 0 0; line-height: 1.5; }
 
 /* ---------- explorar ---------- */
-.gd-app-casca .gd-explorar__fixo { position: sticky; top: 61px; z-index: 20; background: var(--scw-creme); padding: 14px 0 10px; display: grid; gap: 10px; margin: 0 calc(-1 * var(--gd-trilho)); padding-inline: var(--gd-trilho); }
-.tem-demo .gd-explorar__fixo { top: calc(61px + 37px); }
+.gd-app-casca .gd-explorar__fixo { position: sticky; top: var(--gd-topo-off, 61px); transition: top 280ms var(--mo-ease); z-index: 20; background: var(--scw-creme); padding: 14px 0 10px; display: grid; gap: 10px; margin: 0 calc(-1 * var(--gd-trilho)); padding-inline: var(--gd-trilho); }
+.gd-app-casca.tem-demo { --gd-topo-off: 98px; }
+.gd-app-casca.topo-some { --gd-topo-off: 0px; }
 .gd-app-casca .gd-explorar__conta { font-size: 14px; font-weight: 700; margin: 6px 0 10px; }
 .gd-app-casca .gd-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 
@@ -195,9 +195,6 @@ body.gd-app { background: var(--scw-creme); }
 .gd-app-casca .gd-mapa__item { scroll-snap-align: center; background: var(--scw-creme); border-radius: var(--scw-r-peca); padding: 10px; border: 2px solid transparent; transition: border-color var(--mo-rapido) var(--mo-ease); }
 .gd-app-casca .gd-mapa__item.is-sel { border-color: var(--scw-choco); }
 .gd-app-casca .gd-mapa__item .gd-cartao--linha .gd-cartao__link { grid-template-columns: 84px 1fr; }
-.gd-app-casca .gd-pin { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--scw-choco); border: 2px solid var(--scw-creme); cursor: pointer; transition: background var(--mo-rapido) var(--mo-ease), transform var(--mo-rapido) var(--mo-ease); }
-.gd-app-casca .gd-pin span { transform: rotate(45deg); font: 900 15px/1 var(--scw-font-slab); color: var(--scw-creme); }
-.gd-app-casca .gd-pin.is-sel { background: var(--scw-magenta); transform: rotate(-45deg) scale(1.2); }
 .gd-app-casca .gd-mapa-falha { padding: 24px; }
 
 /* ---------- quero ir, carimbos, sobre ---------- */
@@ -256,6 +253,66 @@ body.gd-app { background: var(--scw-creme); }
   .gd-app-casca .gd-natal__paradas { grid-template-columns: repeat(3, 1fr); }
 }
 
+
+/* ---------- app: transições, abas, topo, toques (Wilker 15/12: "construída como aplicativo") ---------- */
+.gd-app-casca .gd-topo { view-transition-name: gd-topo; transition: transform 280ms var(--mo-ease); }
+.gd-app-casca.topo-some .gd-topo { transform: translateY(-100%); }
+.gd-app-casca .gd-app-conteudo { view-transition-name: gd-tela; }
+.gd-app-casca .gd-abas { view-transition-name: gd-abas; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(gd-tela) { animation-duration: 340ms; }
+html[data-gd-sentido="frente"]::view-transition-old(gd-tela) { animation: 200ms cubic-bezier(.4, 0, 1, 1) both gd-vt-sai-esq; }
+html[data-gd-sentido="frente"]::view-transition-new(gd-tela) { animation: 340ms cubic-bezier(.22, 1, .36, 1) 60ms both gd-vt-entra-dir; }
+html[data-gd-sentido="volta"]::view-transition-old(gd-tela) { animation: 200ms cubic-bezier(.4, 0, 1, 1) both gd-vt-sai-dir; }
+html[data-gd-sentido="volta"]::view-transition-new(gd-tela) { animation: 340ms cubic-bezier(.22, 1, .36, 1) 60ms both gd-vt-entra-esq; }
+html:is([data-gd-sentido="direita"], [data-gd-sentido="esquerda"])::view-transition-old(gd-tela) { animation: 120ms linear both gd-vt-some; }
+html:is([data-gd-sentido="direita"], [data-gd-sentido="esquerda"])::view-transition-new(gd-tela) { animation: 300ms cubic-bezier(.22, 1, .36, 1) 90ms both gd-vt-surge; }
+::view-transition-group(gd-foto) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-image-pair(gd-foto) { isolation: auto; }
+::view-transition-old(gd-foto), ::view-transition-new(gd-foto) { animation: none; mix-blend-mode: normal; height: 100%; object-fit: cover; overflow: clip; }
+@keyframes gd-vt-sai-esq { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes gd-vt-entra-dir { from { opacity: 0; transform: translateX(32px); } }
+@keyframes gd-vt-sai-dir { to { opacity: 0; transform: translateX(32px); } }
+@keyframes gd-vt-entra-esq { from { opacity: 0; transform: translateX(-32px); } }
+@keyframes gd-vt-some { to { opacity: 0; } }
+@keyframes gd-vt-surge { from { opacity: 0; transform: scale(.985); } }
+
+.gd-app-casca .gd-abas__marca { position: absolute; left: 4px; top: 10px; width: calc((100% - 8px) / 5); height: 32px; display: grid; place-items: center; transform: translateX(calc(var(--gd-aba-i) * 100%)); transition: transform 420ms cubic-bezier(.22, 1, .36, 1), opacity 200ms var(--mo-ease); pointer-events: none; }
+.gd-app-casca .gd-abas__marca span { width: 52px; height: 32px; border-radius: 999px; background: var(--scw-choco); transition: transform 200ms var(--mo-ease); }
+.gd-app-casca .gd-abas__marca.is-fora { opacity: 0; }
+.gd-app-casca .gd-abas__marca.is-fora span { transform: scale(.6); }
+.gd-app-casca .gd-aba { position: relative; z-index: 1; }
+.gd-app-casca .gd-aba__n { animation: gd-pop 420ms cubic-bezier(.22, 1, .36, 1); }
+.gd-app-casca .gd-coracao.is-agora.is-salva .ic { animation: gd-pop 460ms cubic-bezier(.22, 1, .36, 1); }
+@keyframes gd-pop { 0% { transform: scale(.4); } 55% { transform: scale(1.18); } 100% { transform: none; } }
+
+.gd-app-casca .gd-cartao__link { transition: transform 160ms var(--mo-ease); }
+.gd-app-casca .gd-cartao__link:active { transform: scale(.98); }
+.gd-app-casca .gd-sobre-cartao, .gd-app-casca .gd-natal-chamada, .gd-app-casca .gd-rot { transition: transform 160ms var(--mo-ease); }
+.gd-app-casca :is(.gd-sobre-cartao, .gd-natal-chamada):active { transform: scale(.98); }
+
+.gd-app-casca .gd-vazio--ilustrado { justify-items: center; text-align: center; margin: 8px auto 24px; padding-top: 16px; }
+.gd-app-casca .gd-vazio__ic { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: var(--scw-bege); }
+
+/* ---------- mapa: pinos com o tipo da casa, nome no escolhido, onde estou ---------- */
+.gd-app-casca .gd-pin { position: relative; display: grid; place-items: center; cursor: pointer; }
+.gd-app-casca .gd-pin__selo { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--scw-choco); border: 2px solid var(--scw-creme); transition: transform 300ms cubic-bezier(.22, 1, .36, 1), background 200ms var(--mo-ease), width 260ms cubic-bezier(.22, 1, .36, 1), height 260ms cubic-bezier(.22, 1, .36, 1); transform-origin: 50% 100%; }
+.gd-app-casca .gd-pin.is-aberta .gd-pin__selo::after { content: ""; position: absolute; top: -2px; right: -2px; width: 12px; height: 12px; border-radius: 50%; background: #1FA65A; border: 2px solid var(--scw-creme); }
+.gd-app-casca .gd-pin__nome { position: absolute; bottom: calc(100% + 8px); left: 50%; max-width: 180px; padding: 7px 12px; border-radius: 999px; background: var(--scw-choco); color: var(--scw-creme); font: 900 13px/1 var(--scw-font-slab); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translate(-50%, 6px) scale(.9); transition: opacity 200ms var(--mo-ease), transform 300ms cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+.gd-app-casca .gd-pin.is-sel .gd-pin__selo { background: var(--scw-magenta); transform: scale(1.22); }
+.gd-app-casca .gd-pin.is-sel .gd-pin__nome { opacity: 1; transform: translate(-50%, -6px); }
+.gd-app-casca .is-longe .gd-pin:not(.is-sel) .gd-pin__selo { width: 18px; height: 18px; border-width: 2px; }
+.gd-app-casca .is-longe .gd-pin:not(.is-sel) .gd-pin__selo .ic { opacity: 0; width: 0 !important; }
+.gd-app-casca .is-longe .gd-pin:not(.is-sel).is-aberta .gd-pin__selo::after { width: 8px; height: 8px; top: -3px; right: -3px; border-width: 1px; }
+.gd-app-casca .gd-pin__selo .ic { transition: opacity 200ms var(--mo-ease); }
+.gd-app-casca .gd-eu { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--scw-ciano); border: 3px solid var(--scw-branco); box-sizing: border-box; animation: gd-eu 2s var(--mo-ease) infinite; }
+@keyframes gd-eu { 0% { outline: 0 solid color-mix(in srgb, var(--scw-ciano) 50%, transparent); } 100% { outline: 18px solid transparent; } }
+.gd-app-casca .gd-mapa__eu { position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--scw-choco); background: var(--scw-creme); cursor: pointer; transition: transform 160ms var(--mo-ease); }
+.gd-app-casca .gd-mapa__eu:active { transform: scale(.92); }
+.gd-app-casca .gd-mapa__aviso { position: absolute; z-index: 2; top: 70px; left: var(--gd-trilho); right: var(--gd-trilho); margin: 0; padding: 12px 16px; border-radius: var(--scw-r-peca); background: var(--scw-bege); font-size: 14px; }
+.gd-app-casca .gd-mapa__item { transition: border-color var(--mo-rapido) var(--mo-ease), transform 300ms cubic-bezier(.22, 1, .36, 1); }
+.gd-app-casca .gd-mapa__item:not(.is-sel) { transform: scale(.96); }
+
 /* ---------- computador ---------- */
 @media (min-width: 901px) {
   .gd-app-casca { --gd-abas-h: 0px; }
@@ -286,6 +343,7 @@ body.gd-app { background: var(--scw-creme); }
   .gd-app-casca .gd-mapa__topo { position: absolute; z-index: 2; top: 0; left: 0; right: 0; padding: 14px; }
   .gd-app-casca .gd-mapa { grid-template-rows: 1fr; }
   .gd-app-casca .gd-mapa__faixa { grid-auto-columns: 360px; }
+  .gd-app-casca .gd-mapa__eu { top: 76px; right: 14px; }
   .gd-app-casca .gd-folha { align-items: stretch; justify-content: flex-end; }
   .gd-app-casca .gd-folha__painel { width: min(460px, 100%); max-height: none; height: 100%; border-radius: var(--scw-r) 0 0 var(--scw-r); animation-name: gd-entra; }
   .gd-app-casca .gd-folha__alca { display: none; }
@@ -295,6 +353,9 @@ body.gd-app { background: var(--scw-creme); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .gd-app-casca .gd-eu, .gd-app-casca .gd-aba__n, .gd-app-casca .gd-coracao .ic { animation: none; }
+  .gd-app-casca .gd-abas__marca, .gd-app-casca .gd-topo, .gd-app-casca .gd-pin__selo, .gd-app-casca .gd-pin__nome, .gd-app-casca .gd-mapa__item { transition: none; }
   .gd-app-casca .gd-folha, .gd-app-casca .gd-folha__painel, .gd-app-casca .gd-cartela__selo { animation: none; }
   .gd-app-casca .gd-cartao__foto img { transition: none; }
 }

@@ -2,8 +2,9 @@
    casa na faixa; tocar no cartão abre a casa. Google Maps; sem ele, o mapa reserva. */
 import React from 'react'
 import { APP } from '../../../data/conteudo/guia'
-import { estaAberta } from '../nucleo'
-import { CartaoCasa } from '../partes'
+import IconeSCW from '../../../components/IconeSCW'
+import { estaAberta, usePosicao } from '../nucleo'
+import { CartaoCasa, CHOCO } from '../partes'
 import MapaGoogle from '../MapaGoogle'
 
 const MapaReserva = React.lazy(() => import('../MapaGuia'))
@@ -15,11 +16,12 @@ export default function Mapa({ dados, lista, alternar }) {
   const [sel, setSel] = React.useState(null)
   const [reserva, setReserva] = React.useState(false)
   const trilho = React.useRef(null)
+  const { pos, falhou, pedir } = usePosicao()
 
   const casas = React.useMemo(() => dados.casas.filter((c) => !soAbertas || estaAberta(c)), [dados.casas, soAbertas])
   const naCidade = casas.filter((c) => c.cidade === cidade)
   const escolher = React.useCallback((id) => setSel(id), [])
-  const falhou = React.useCallback(() => setReserva(true), [])
+  const falhouMapa = React.useCallback(() => setReserva(true), [])
 
   React.useEffect(() => {
     if (!sel) return
@@ -51,8 +53,14 @@ export default function Mapa({ dados, lista, alternar }) {
         {reserva ? (
           <React.Suspense fallback={null}><MapaReserva casas={naCidade} foco={cidade} aoAbrir={escolher} /></React.Suspense>
         ) : (
-          <MapaGoogle casas={casas} selecionada={sel} aoSelecionar={escolher} foco={cidade} aoFalhar={falhou} />
+          <MapaGoogle casas={casas} selecionada={sel} aoSelecionar={escolher} foco={cidade} aoFalhar={falhouMapa} eu={pos} />
         )}
+        {!reserva && (
+          <button type="button" className="gd-mapa__eu" onClick={pedir} aria-label={APP.mapa.perto}>
+            <IconeSCW nome="pin" cor={CHOCO} cor2="#F10767" tamanho={22} />
+          </button>
+        )}
+        {falhou && <p className="gd-mapa__aviso" role="status">{APP.mapa.semPosicao}</p>}
       </div>
       <div ref={trilho} className="gd-mapa__faixa">
         {naCidade.map((c) => (

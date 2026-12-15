@@ -4,6 +4,12 @@
    avisa `aoFalhar` e a tela usa o mapa reserva (MapaGuia, MapLibre).
    O marcador é o botão (gmpClickable): o Google engole clique de filho focável. */
 import React from 'react'
+import { createRoot } from 'react-dom/client'
+import IconeSCW from '../../components/IconeSCW'
+import { APP } from '../../data/conteudo/guia'
+import { estaAberta } from './nucleo'
+
+const DESENHO = Object.fromEntries(APP.categorias.lista.map((c) => [c.id, c.desenho]))
 
 const CHAVE = import.meta.env.VITE_GOOGLE_MAPS_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
@@ -29,13 +35,13 @@ function carregarGoogle() {
   return carregando
 }
 
-const iniciais = (nome) => nome.split(' ').map((p) => p[0]).filter((l) => /[A-ZÁÉÓ]/.test(l)).slice(0, 2).join('')
 const umaVez = (fazer) => { let ultimo = 0; return () => { const t = performance.now(); if (t - ultimo < 400) return; ultimo = t; fazer() } }
 
-export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoFalhar }) {
+export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoFalhar, eu }) {
   const caixa = React.useRef(null)
   const mapa = React.useRef(null)
   const marcadores = React.useRef(new Map())
+  const meu = React.useRef(null)
   const [pronto, setPronto] = React.useState(false)
 
   React.useEffect(() => {
@@ -48,24 +54,34 @@ export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoF
       const { AdvancedMarkerElement } = await g.importLibrary('marker')
       const m = new Map(caixa.current, {
         center: { lat: -5.82, lng: -35.2 }, zoom: 12, mapId: MAP_ID,
-        disableDefaultUI: true, zoomControl: true, gestureHandling: 'greedy', clickableIcons: false,
+        disableDefaultUI: true, zoomControl: !window.matchMedia('(max-width: 900px)').matches, gestureHandling: 'greedy', clickableIcons: false,
       })
       mapa.current = m
+      // Longe (cidade inteira), os pinos viram pontos para não se amontoarem; perto, o ícone do tipo.
+      const densidade = () => caixa.current?.classList.toggle('is-longe', (m.getZoom() ?? 12) < 14)
+      m.addListener('zoom_changed', densidade)
+      densidade()
       casas.forEach((c) => {
+        // Pino = selo redondo com o ícone do tipo da casa; o nome aparece quando escolhida.
         const el = document.createElement('span')
-        el.className = 'gd-pin'
-        el.innerHTML = `<span>${iniciais(c.nome)}</span>`
+        el.className = `gd-pin${estaAberta(c) ? ' is-aberta' : ''}`
+        const raiz = createRoot(el)
+        raiz.render(<><span className="gd-pin__selo"><IconeSCW nome={DESENHO[c.tipo] || 'guia-docura'} cor="#FEF0DD" cor2="#FEF0DD" tamanho={20} /></span><span className="gd-pin__nome">{c.nome}</span></>)
         const mk = new AdvancedMarkerElement({ map: m, position: { lat: c.lat, lng: c.lng }, content: el, title: `${c.nome}, ${c.bairro}`, gmpClickable: true })
         const tocar = umaVez(() => aoSelecionar(c.id))
         mk.addListener('click', tocar)
         mk.addEventListener?.('gmp-click', tocar)
-        marcadores.current.set(c.id, { mk, el })
+        marcadores.current.set(c.id, { mk, el, raiz })
       })
+      const ponto = document.createElement('span')
+      ponto.className = 'gd-eu'
+      meu.current = new AdvancedMarkerElement({ map: null, position: { lat: 0, lng: 0 }, content: ponto, title: 'Você está aqui', zIndex: 20 })
       setPronto(true)
     }).catch(() => aoFalhar?.())
     return () => {
       vivo = false
-      marcadores.current.forEach(({ mk }) => { mk.map = null })
+      marcadores.current.forEach(({ mk, raiz }) => { mk.map = null; setTimeout(() => raiz.unmount()) })
+      if (meu.current) meu.current.map = null
       marcadores.current.clear()
       avisarFalha = null
     }
@@ -88,8 +104,18 @@ export default function MapaGoogle({ casas, selecionada, aoSelecionar, foco, aoF
     if (!alvo.length) return
     const b = new g.LatLngBounds()
     alvo.forEach((c) => b.extend({ lat: c.lat, lng: c.lng }))
-    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, 56)
+    // Folga embaixo para a faixa de casas e em cima para os botões: nenhum pino fica escondido.
+    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, { top: 72, right: 32, bottom: 170, left: 32 })
   }, [foco, casas, pronto])
+
+  React.useEffect(() => {
+    const m = mapa.current
+    if (!m || !meu.current || !eu) return
+    meu.current.position = eu
+    meu.current.map = m
+    m.panTo(eu)
+    if (m.getZoom() < 14) m.setZoom(14)
+  }, [eu, pronto])
 
   return <div ref={caixa} className="gd-mapa__mapa" role="region" aria-label="Mapa das casas do Guia" />
 }

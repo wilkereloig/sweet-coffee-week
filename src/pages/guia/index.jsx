@@ -18,7 +18,7 @@ import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
 import { APP, DEMO } from '../../data/conteudo/guia'
 import { useEndereco, useDados, useLista, link, BASE } from './nucleo'
-import { CHOCO, DET, aoClicarLink } from './partes'
+import { CHOCO, DET, aoClicarLink, tocarGesto } from './partes'
 import Inicio from './telas/Inicio'
 import Explorar from './telas/Explorar'
 import Casa from './telas/Casa'
@@ -32,17 +32,80 @@ import '../../styles/scw-guia.css'
 
 const CREME = '#FEF0DD'
 
+function useCelular() {
+  const q = '(max-width: 900px)'
+  const [sim, setSim] = React.useState(() => window.matchMedia(q).matches)
+  React.useEffect(() => {
+    const m = window.matchMedia(q)
+    const f = () => setSim(m.matches)
+    m.addEventListener('change', f)
+    return () => m.removeEventListener('change', f)
+  }, [])
+  return sim
+}
+
 function Aba({ aba, ativa, n }) {
   const href = link(aba.id)
   return (
-    <a href={href} onClick={aoClicarLink(href)} className={`gd-aba${ativa ? ' is-ativa' : ''}`} aria-current={ativa ? 'page' : undefined}>
+    <a href={href} onClick={aoClicarLink(href)} onPointerDown={tocarGesto} className={`gd-aba ic-anima${ativa ? ' is-ativa' : ''}`} aria-current={ativa ? 'page' : undefined}>
       <span className="gd-aba__ic">
         <IconeSCW key={ativa ? 'cheio' : 'contorno'} nome={aba.desenho} cor={ativa ? CREME : CHOCO} cor2={ativa ? DET : CHOCO} contorno={!ativa} tamanho={26} />
-        {n > 0 && <span className="gd-aba__n">{n}</span>}
+        {n > 0 && <span key={n} className="gd-aba__n">{n}</span>}
       </span>
       <span className="gd-aba__rotulo">{aba.rotulo}</span>
     </a>
   )
+}
+
+/** Abas de baixo: o marcador desliza até a aba aberta (some fora das abas). */
+function Abas({ tela, lista }) {
+  const i = APP.abas.findIndex((a) => a.id === tela)
+  return (
+    <nav className="gd-abas" aria-label={APP.nome} style={{ '--gd-aba-i': Math.max(i, 0) }}>
+      <span className={`gd-abas__marca${i < 0 ? ' is-fora' : ''}`} aria-hidden="true"><span /></span>
+      {APP.abas.map((a) => <Aba key={a.id} aba={a} ativa={tela === a.id} n={a.id === 'quero-ir' ? lista.length : 0} />)}
+    </nav>
+  )
+}
+
+/** Topo some ao rolar para baixo e volta ao subir (celular; como app). */
+function useTopoSome(ligado) {
+  const [some, setSome] = React.useState(false)
+  React.useEffect(() => {
+    if (!ligado) { setSome(false); return undefined }
+    let ultimo = window.scrollY
+    let quadro = 0
+    const rolou = () => {
+      if (quadro) return
+      quadro = requestAnimationFrame(() => {
+        quadro = 0
+        const y = window.scrollY
+        const d = y - ultimo
+        if (Math.abs(d) < 6) return
+        setSome(d > 0 && y > 140)
+        ultimo = y
+      })
+    }
+    window.addEventListener('scroll', rolou, { passive: true })
+    return () => { window.removeEventListener('scroll', rolou); cancelAnimationFrame(quadro) }
+  }, [ligado])
+  return some
+}
+
+/** Cor da barra do celular e modo "app" quando o Guia vai para a tela inicial. */
+function useCascaDeApp() {
+  React.useEffect(() => {
+    const metas = [['theme-color', '#FEF0DD'], ['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', APP.nome], ['apple-mobile-web-app-status-bar-style', 'default']]
+    const antes = metas.map(([n, v]) => {
+      let el = document.querySelector(`meta[name="${n}"]`)
+      const criado = !el
+      if (criado) { el = document.createElement('meta'); el.name = n; document.head.append(el) }
+      const velho = el.content
+      el.content = v
+      return () => { if (criado) el.remove(); else el.content = velho }
+    })
+    return () => antes.forEach((f) => f())
+  }, [])
 }
 
 function Topo({ tela, demo, navigate, veioDeDentro }) {
@@ -89,6 +152,9 @@ export function GuiaPage({ navigate }) {
     return () => document.body.classList.remove('gd-app')
   }, [])
   React.useEffect(() => { passos.current += 1 }, [tela, id])
+  useCascaDeApp()
+  const celular = useCelular()
+  const topoSome = useTopoSome(celular && tela !== 'mapa')
 
   const props = { dados, endereco, lista, alternar, navigate }
   let conteudo = null
@@ -104,12 +170,10 @@ export function GuiaPage({ navigate }) {
   }
 
   return (
-    <div className={`gd-app-casca gd-app-casca--${tela}${dados?.demo ? ' tem-demo' : ''}`}>
+    <div className={`gd-app-casca gd-app-casca--${tela}${dados?.demo ? ' tem-demo' : ''}${topoSome ? ' topo-some' : ''}`}>
       <Topo tela={tela} demo={dados?.demo} navigate={navigate} veioDeDentro={passos.current > 1} />
       <div className="gd-app-conteudo" key={`${tela}-${id || ''}`}>{conteudo}</div>
-      <nav className="gd-abas" aria-label={APP.nome}>
-        {APP.abas.map((a) => <Aba key={a.id} aba={a} ativa={tela === a.id} n={a.id === 'quero-ir' ? lista.length : 0} />)}
-      </nav>
+      <Abas tela={tela} lista={lista} />
     </div>
   )
 }

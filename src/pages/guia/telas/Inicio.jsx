@@ -5,7 +5,7 @@ import IconeSCW from '../../../components/IconeSCW'
 import { APP, ABERTURA, ESPERA, ROTEIROS, PRODUTOS, NOTICIAS, DEMO, NATAL } from '../../../data/conteudo/guia'
 import { INSTAGRAM_URL } from '../../../config/channels'
 import { link, ir, saudacao, estaAberta } from '../nucleo'
-import { CartaoCasa, Faixa, CHOCO, DET, aoClicarLink } from '../partes'
+import { CartaoCasa, Faixa, CHOCO, DET, aoClicarLink, tocarGesto } from '../partes'
 
 function Busca() {
   const [t, setT] = React.useState('')
@@ -26,7 +26,7 @@ function Categorias() {
           const href = link('explorar', { tipo: c.id })
           return (
             <li key={c.id}>
-              <a href={href} onClick={aoClicarLink(href)} className="gd-cat">
+              <a href={href} onClick={aoClicarLink(href)} onPointerDown={tocarGesto} className="gd-cat ic-anima">
                 <span className="gd-cat__ic"><IconeSCW nome={c.desenho} cor={CHOCO} cor2={DET} tamanho={34} /></span>
                 <span className="gd-cat__nome">{c.id}</span>
               </a>
@@ -51,7 +51,7 @@ function Ocasioes() {
           const href = o.id === 'Natal' ? link('natal') : link('explorar', { para: o.id })
           return (
             <li key={o.id}>
-              <a href={href} onClick={aoClicarLink(href)} className="gd-oca" style={{ '--gd-oca': o.cor, '--gd-oca-txt': CLARAS.includes(o.cor) ? CHOCO : CREME }}>
+              <a href={href} onClick={aoClicarLink(href)} onPointerDown={tocarGesto} className="gd-oca ic-anima" style={{ '--gd-oca': o.cor, '--gd-oca-txt': CLARAS.includes(o.cor) ? CHOCO : CREME }}>
                 <IconeSCW nome={o.desenho} cor={CLARAS.includes(o.cor) ? CHOCO : CREME} cor2={CLARAS.includes(o.cor) ? CHOCO : CREME} tamanho={30} />
                 <span>{o.id}</span>
               </a>

@@ -1,6 +1,7 @@
 /* Núcleo do Guia: endereço das telas, dados (real × demonstração), lista "Quero ir",
    horário e distância. Sem DOM além do necessário; as telas importam daqui. */
 import React from 'react'
+import { flushSync } from 'react-dom'
 import { irPara } from '../../router'
 import { APP } from '../../data/conteudo/guia'
 
@@ -28,10 +29,32 @@ export function link(tela = 'inicio', { id, ...params } = {}) {
 export const ir = (tela, opcoes) => irPara(link(tela, opcoes))
 
 /** Re-renderiza quando o endereço muda (o roteador do site avisa por popstate). */
+/* Ordem das telas para a transição saber o sentido: aba para aba desliza para o lado
+   da aba; entrar numa casa (ou Natal, Sobre) avança; sair dela volta. */
+const ORDEM = { inicio: 0, explorar: 1, mapa: 2, 'quero-ir': 3, carimbos: 4 }
+const FUNDA = new Set(['casa', 'natal', 'sobre'])
+function sentido(de, para) {
+  if (de.tela === para.tela && de.id === para.id) return null
+  if (FUNDA.has(para.tela)) return 'frente'
+  if (FUNDA.has(de.tela)) return 'volta'
+  return (ORDEM[para.tela] ?? 0) >= (ORDEM[de.tela] ?? 0) ? 'direita' : 'esquerda'
+}
+const semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 export function useEndereco() {
   const [end, setEnd] = React.useState(lerEndereco)
+  const atual = React.useRef(end)
   React.useEffect(() => {
-    const mudou = () => setEnd(lerEndereco())
+    const mudou = () => {
+      if (!window.location.pathname.startsWith(BASE)) return
+      const novo = lerEndereco()
+      const dir = sentido(atual.current, novo)
+      atual.current = novo
+      if (!dir || !document.startViewTransition || semMovimento()) { setEnd(novo); return }
+      document.documentElement.dataset.gdSentido = dir
+      const t = document.startViewTransition(() => { flushSync(() => setEnd(novo)); window.scrollTo(0, 0) })
+      t.finished.finally(() => { delete document.documentElement.dataset.gdSentido })
+    }
     window.addEventListener('popstate', mudou)
     return () => window.removeEventListener('popstate', mudou)
   }, [])

@@ -7,6 +7,22 @@ import { link, situacao, km } from './nucleo'
 
 export const CHOCO = '#3D1308'
 export const DET = '#F10767'
+/** Toque num ícone toca o gesto dele (o mesmo do mouse; manual §08). Vai no pai `.ic-anima`. */
+export function tocarGesto(e) {
+  const el = e.currentTarget
+  el.classList.remove('is-toca'); void el.offsetWidth; el.classList.add('is-toca')
+  window.clearTimeout(el._gdToca); el._gdToca = window.setTimeout(() => el.classList.remove('is-toca'), 1300)
+}
+
+/** Abre a casa levando a foto do cartão até o topo da casa (transição de app). */
+function abrirCasa(e, href) {
+  e.preventDefault()
+  const img = e.currentTarget.querySelector('img')
+  if (img && document.startViewTransition) img.style.viewTransitionName = 'gd-foto'
+  window.history.pushState(null, '', href)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 const SELO = Object.fromEntries(SELOS.tematicos.map((s) => [s.id, s]))
 
 export function SelosDaCasa({ selos, pequeno = false }) {
@@ -27,13 +43,14 @@ export function Situacao({ casa }) {
 }
 
 export function Coracao({ salva, alternar, nome, claro = false }) {
+  const [tocou, setTocou] = React.useState(false)
   return (
     <button
       type="button"
-      className={`gd-coracao${salva ? ' is-salva' : ''}${claro ? ' gd-coracao--claro' : ''}`}
+      className={`gd-coracao ic-anima${salva ? ' is-salva' : ''}${tocou ? ' is-agora' : ''}${claro ? ' gd-coracao--claro' : ''}`}
       aria-pressed={salva}
       aria-label={`${salva ? FICHA.salva : FICHA.salvar}: ${nome}`}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternar() }}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTocou(true); alternar() }}
     >
       <IconeSCW key={salva ? 'cheio' : 'contorno'} nome="pin-coracao" cor={CHOCO} cor2={salva ? DET : CHOCO} contorno={!salva} tamanho={24} />
     </button>
@@ -45,7 +62,7 @@ export function CartaoCasa({ casa, linha = false, salva, alternar, dist, extra }
   const href = link('casa', { id: casa.id })
   return (
     <article className={`gd-cartao${linha ? ' gd-cartao--linha' : ''}`}>
-      <a href={href} className="gd-cartao__link" onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', href); window.dispatchEvent(new PopStateEvent('popstate')) }}>
+      <a href={href} className="gd-cartao__link" onClick={(e) => abrirCasa(e, href)}>
         <span className="gd-cartao__foto"><img src={casa.foto.mini} alt="" loading="lazy" decoding="async" /></span>
         <span className="gd-cartao__txt">
           <span className="gd-cartao__nome">{casa.nome}</span>

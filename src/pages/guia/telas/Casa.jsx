@@ -37,7 +37,7 @@ export default function Casa({ dados, id, lista, alternar }) {
   return (
     <article className="gd-tela gd-casa">
       <div className="gd-casa__foto">
-        <img src={casa.foto.src} alt={casa.alt} />
+        <img src={casa.foto.src} alt={casa.alt} style={{ viewTransitionName: 'gd-foto' }} />
         <Coracao salva={lista.includes(casa.id)} alternar={() => alternar(casa.id)} nome={casa.nome} claro />
       </div>
 
