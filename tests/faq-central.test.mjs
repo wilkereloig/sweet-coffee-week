@@ -11,9 +11,10 @@ import FAQ_DADOS from '../src/data/faqCentral.js'
 
 const { categorias, perguntas, links } = FAQ_DADOS
 
-test('94 perguntas em 10 assuntos (+ "todas" no índice)', () => {
-  assert.equal(perguntas.length, 94)
-  assert.equal(categorias.length, 11)
+test('85 perguntas em 9 assuntos (+ "todas" no índice), sem a Rota da Doçura', () => {
+  assert.equal(perguntas.length, 85)
+  assert.equal(categorias.length, 10)
+  assert.ok(!perguntas.some((q) => q.cat === 'rota'), 'a Rota voltou sem revisão do texto')
   assert.equal(categorias[0][0], 'todas')
 })
 

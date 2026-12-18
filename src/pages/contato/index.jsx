@@ -4,7 +4,7 @@
  *
  *   01 Abertura   — Herói B2; a busca é a ação principal, escrever é a segunda
  *   02 Quem é você? — Portas B18 na cor da página; cada uma abre um assunto
- *   03 Dúvidas    — central de 93 perguntas em 10 assuntos (faqCentral.js)
+ *   03 Dúvidas    — central de perguntas por assunto (faqCentral.js)
  *   04 Quem realiza — a F2 Experience, no sistema visual dela (Wilker 15/12)
  *   05 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
  *
@@ -13,7 +13,7 @@
  * O estado da central mora aqui porque DUAS seções escrevem nele: a busca do
  * herói e a da própria central, e o "Ver dúvidas de suporte" da triagem.
  *
- * Casca (cabeçalho, rodapé, abas) é global (App.jsx); a cor da página (bege)
+ * Casca (cabeçalho, rodapé, abas) é global (App.jsx); a cor da página (magenta)
  * vem de `body.route-contato` → `--scw-pagina`/`--scw-heroi`.
  */
 import React from 'react'
@@ -29,7 +29,7 @@ import { Abertura } from './secoes/Abertura'
 import { Duvidas } from './secoes/Duvidas'
 import { Mensagem } from './secoes/Mensagem'
 
-/* Schema FAQPage — da MESMA fonte que a tela, com as 93 perguntas (inclusive as
+/* Schema FAQPage — da MESMA fonte que a tela, com todas as perguntas (inclusive as
    que a lista ainda não mostrou: "Mostrar mais" é apresentação, não conteúdo). */
 function useSchemaFaq() {
   React.useEffect(() => {

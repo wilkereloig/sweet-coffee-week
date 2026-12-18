@@ -1,4 +1,4 @@
-/* Central de dúvidas do Sweet & Coffee Week — 93 perguntas em 10 assuntos.
+/* Central de dúvidas do Sweet & Coffee Week — 85 perguntas em 9 assuntos à vista.
    Origem: design_handoff_site_institucional/faq-dados.js (conteúdo novo do redesign 2026).
    Fonte única: alimenta a interface (busca, filtros, accordions) e o schema FAQPage.
    Dados que mudam a cada edição ficam em EDICAO; links ficam em LINKS. */
@@ -24,8 +24,8 @@ const FAQ_DADOS = (function () {
   };
 
   var LINKS = {
-    participar: { rota: 'participar', label: 'Ir para a página Participar' },
-    apoiar: { rota: 'apoiar', label: 'Ir para a página Apoiar' },
+    participar: { rota: 'participar', label: 'Ir para Quero participar' },
+    apoiar: { rota: 'apoiar', label: 'Ir para Quero participar' },
     contato: { rota: 'contato', label: 'Falar com a organização' },
     awards: { rota: 'awards', label: 'Ver o histórico do Sweet Awards' },
     edicoes: { rota: 'edicoes', label: 'Ver o histórico de edições' },
@@ -270,7 +270,7 @@ const FAQ_DADOS = (function () {
 
     // ---------- Participação de estabelecimentos ----------
     { id: 'como-demonstrar-interesse-em-participar', cat: 'participacao', p: 'Como uma marca gastronômica demonstra interesse em participar?',
-      r: ['A marca registra o interesse pelo formulário da página Participar, para as próximas edições, ou fala com a organização pelo canal indicado. Quando um novo processo de seleção abrir, a equipe envia as orientações.'],
+      r: ['A marca registra o interesse pelo formulário da página Quero participar, para as próximas edições, ou fala com a organização pelo canal indicado. Quando um novo processo de seleção abrir, a equipe envia as orientações.'],
       k: ['participar', 'inscricao', 'pre-cadastro', 'marca', 'interesse'], link: 'participar' },
     { id: 'quais-tipos-de-negocios', cat: 'participacao', p: 'Quais tipos de negócios podem participar?',
       r: ['A seleção pode incluir cafeterias, docerias, confeitarias, restaurantes, sorveterias, padarias, marcas autorais e outros negócios gastronômicos compatíveis com a proposta da edição.'],
@@ -399,7 +399,15 @@ const FAQ_DADOS = (function () {
     q.r = d.r;
   });
 
-  return { edicao: EDICAO, links: LINKS, aviso: AVISO, categorias: CATEGORIAS, perguntas: P };
+  /* Rota da Doçura fora da tela, da busca e do schema: as respostas falam de uma
+     ação com passaporte, e a Rota hoje é o mapa da edição (plano 01 §9). O texto
+     fica guardado; para voltar, revisar e tirar 'rota' daqui. */
+  var OCULTOS = ['rota'];
+  return {
+    edicao: EDICAO, links: LINKS, aviso: AVISO,
+    categorias: CATEGORIAS.filter(function (c) { return OCULTOS.indexOf(c[0]) < 0; }),
+    perguntas: P.filter(function (q) { return OCULTOS.indexOf(q.cat) < 0; }),
+  };
 })();
 
 export { FAQ_DADOS }

@@ -1,5 +1,5 @@
 /*
- * 02 Central de dúvidas — 93 perguntas em 10 assuntos (src/data/faqCentral.js).
+ * 02 Central de dúvidas — as perguntas, por assunto (src/data/faqCentral.js).
  *
  * Fica FORA do motor de movimento (`data-mo-fora`): quem chega para consultar
  * não espera uma entrada animada para começar (§6.15).
@@ -15,6 +15,7 @@ import React from 'react'
 import FAQ_DADOS from '../../../data/faqCentral'
 import ScwIcon from '../../../components/scw-icons/ScwIcon'
 import Seta from '../../../components/Seta'
+import { TituloSecao } from '../../../components/TituloSecao'
 import { CENTRAL } from '../../../data/conteudo/contato'
 import { ASSUNTOS, rotuloCat } from '../useCentralDuvidas'
 import { ancora } from '../rolar'
@@ -96,12 +97,7 @@ export function Duvidas({ central }) {
       aria-labelledby="ctt-duvidas-titulo"
       data-mo-fora
     >
-      <div className="ctt-cabeca">
-        <h2 id="ctt-duvidas-titulo" className="scw-h2 ctt-cabeca__titulo">
-          {CENTRAL.titulo[0]}
-          <span className="ctt-sem-quebra"><em className="ctt-destaque">{CENTRAL.titulo[1]}</em>{CENTRAL.titulo[2]}</span>
-        </h2>
-      </div>
+      <TituloSecao id="ctt-duvidas-titulo" desenho="depoimento">{CENTRAL.titulo}</TituloSecao>
 
       <div className="ctt-colunas">
         <div className="ctt-lateral">

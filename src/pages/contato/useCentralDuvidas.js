@@ -11,7 +11,7 @@
  * O que é novo (12/10/2026):
  *  · a entrada é "Comece por aqui" (seleção editorial, conteudo/contato.js);
  *  · "Todas" e o resultado da busca entram de 10 em 10 ("Mostrar mais") —
- *    93 acordeões de uma vez eram uma parede, não uma consulta;
+ *    dezenas de acordeões de uma vez eram uma parede, não uma consulta;
  *  · só a PRIMEIRA resposta abre sozinha (eram duas).
  */
 import React from 'react'
@@ -28,7 +28,7 @@ const PERGUNTAS_COMECE = COMECE.perguntas
   .map((id) => PERGUNTAS.find((q) => q.id === id))
   .filter(Boolean)
 
-/* Índice na ordem de consulta: a entrada, os dez assuntos e "Todas" por
+/* Índice na ordem de consulta: a entrada, os assuntos e "Todas" por
    último — a lista inteira é o recurso, não o começo. */
 export const ASSUNTOS = [
   { id: COMECE.id, rotulo: COMECE.rotulo, n: PERGUNTAS_COMECE.length },

@@ -86,6 +86,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Blocos (15/12): Herói B2 com a busca como ação principal · Quem é você? (B18 na cor da página, 4 portas que abrem o assunto da central: sobre, participacao, parcerias, suporte) · central de dúvidas · formulário. Cor da página = magenta do manual (`--scw-pagina` #F10767, tinta chocolate); faixa de palavras saiu. (15/12)
 - Ordem: Abertura · `Marquee` · Central de dúvidas · Falar com a equipe. (07-6)
 - Abertura: a busca é a ação principal; H1 "Sua dúvida, respondida aqui." sem rótulo; lead com `{total}` real; altura do conteúdo (`min-height: 0`). (07-6 · 01)
+- Títulos com ícone (`TituloSecao`), rótulos sem caixa alta; as nove da Rota da Doçura ficam ocultas em `faqCentral.js` (`OCULTOS`); "Sugestão ou opinião" é o nome na tela, o banco recebe "Sugestão ou feedback" (`NOME_ASSUNTO`). (18/12)
 - Perguntas só de `src/data/faqCentral.js`; central fora do motor (`data-mo-fora`); `FAQPage` leva todas. (07-6)
 - Lista: "Comece por aqui" (`COMECE`) por padrão; "Todas" e busca de 10 em 10 com "Mostrar mais" (`LISTA`); só a primeira resposta abre sozinha. (07-6)
 - `contactFaq.js` NÃO é morto: `CONTACT_SUBJECTS` alimenta o formulário (`Mensagem.jsx`, `lib/contactRequest.js`). (07-6)

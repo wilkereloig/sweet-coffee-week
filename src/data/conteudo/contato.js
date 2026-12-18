@@ -2,7 +2,7 @@
  * Página Contato — texto EDITORIAL e configuração da consulta.
  *
  * O que NÃO mora aqui, de propósito:
- *  · as 93 perguntas e respostas → src/data/faqCentral.js (fonte única; também
+ *  · as perguntas e respostas → src/data/faqCentral.js (fonte única; também
  *    gera o schema FAQPage). Nenhuma resposta é copiada para cá;
  *  · os assuntos do formulário → CONTACT_SUBJECTS em src/data/contactFaq.js
  *    (são os que o banco aceita — validateContact recusa qualquer outro);
@@ -33,9 +33,8 @@ export const QUEM = {
 }
 
 export const CENTRAL = {
-  rotulo: 'Central de dúvidas',
   /* Sem "o que mais perguntam": não há medição de frequência (A4). */
-  titulo: ['As respostas, ', 'por assunto', '.'],
+  titulo: 'As respostas, por assunto.',
   buscaRotulo: 'Buscar uma dúvida',
   buscaExemplo: 'Palavra ou assunto',
   assuntos: 'Assuntos',
@@ -67,20 +66,19 @@ export const COMECE = {
   ],
 }
 
-/* "Todas" e o resultado da busca podem passar de 90 itens: entram de 10 em 10.
+/* "Todas" e o resultado da busca podem passar de 80 itens: entram de 10 em 10.
    Um assunto escolhido (7 a 13 perguntas) aparece inteiro. */
 export const LISTA = { inicial: 10, passo: 10 }
 
 export const MENSAGEM = {
-  rotulo: 'Falar com a equipe',
-  titulo: ['Escreva para a ', 'organização', '.'],
+  titulo: 'Escreva para a organização.',
   lead: 'A equipe responde em dias úteis.',
   caminhosRotulo: 'Antes de escrever',
   diretoTexto: 'Prefere mensagem direta?',
 }
 
 /* Triagem: cada assunto na porta certa. A cor do disco é a do DESTINO (§6.2):
-   Participar = cyan, Apoiar = marrom. Suporte fica nesta página, então leva uma
+   Quero participar = cyan nas casas e marrom nas marcas. Suporte fica nesta página, então leva uma
    terceira cor do ciclo — nunca a mesma de um irmão (§6.3). */
 export const CAMINHOS = [
   {
@@ -89,8 +87,8 @@ export const CAMINHOS = [
     cor: 'var(--scw-cyan)',
     tinta: 'var(--scw-choco)',
     titulo: 'Quero participar com a minha casa.',
-    texto: 'O registro de interesse para as próximas edições fica na página Participar. A participação passa por curadoria.',
-    link: 'Ir para Participar',
+    texto: 'O registro de interesse para as próximas edições fica na página Quero participar. A participação passa por curadoria.',
+    link: 'Ir para Quero participar',
     rota: '/participar',
   },
   {
@@ -114,6 +112,10 @@ export const CAMINHOS = [
     assunto: 'suporte',
   },
 ]
+
+/* Nome do assunto na tela quando difere do que o banco aceita (a lista é
+   validada na função do Supabase; trocar lá exige migração). Plano 01 §9. */
+export const NOME_ASSUNTO = { 'Sugestão ou feedback': 'Sugestão ou opinião' }
 
 export const FORMULARIO = {
   titulo: 'Imprensa, correções, sugestões e demais assuntos',
