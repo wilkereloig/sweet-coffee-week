@@ -1072,3 +1072,30 @@
 
 /* Título não some sob o cabeçalho fixo quando um link leva à seção (SISTEMA §6). */
 .scw-pg section[id], .hm section[id] { scroll-margin-top: clamp(96px, 9vw, 140px); }
+
+/* ============================================================================
+   Dois lados (Quero participar, Wilker 18/12): quem é você. O lado apontado se
+   abre; a foto não muda de escala brusca e o texto tem largura fixa.
+   ========================================================================= */
+.scw-lados { background: var(--scw-creme); color: var(--scw-choco); }
+.scw-raiz .scw-lados__lista { display: flex; margin: 0; padding: 0; list-style: none; border-radius: var(--scw-r); overflow: hidden; }
+.scw-lados__lado { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; background: var(--lado-cor); color: var(--lado-tinta); transition: flex-grow var(--mo-entra) var(--mo-ease); }
+.scw-lados__foto { position: relative; overflow: hidden; height: clamp(270px, 27vw, 480px); }
+.scw-lados__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale var(--mo-longo) var(--mo-ease); }
+.scw-lados__texto { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(24px, 2.6vw, 44px); }
+.scw-lados__texto h3 { margin: 0; width: 10.4em; max-width: 100%; font: 900 clamp(25px, 2.9vw, 52px)/1.02 var(--scw-font-slab); text-wrap: balance; }
+.scw-lados__texto p { margin: 0 0 10px; width: 30ch; max-width: 100%; font: 400 clamp(17px, 1.3vw, 20px)/1.45 var(--scw-font-texto); }
+.scw-lados__texto .scw-bt { margin-top: auto; }
+@media (hover: hover) and (min-width: 901px) {
+  .scw-lados__lado:hover { flex-grow: 1.4; }
+  .scw-lados__lado:hover .scw-lados__foto img { scale: 1.04; }
+}
+@media (min-width: 901px) { .scw-lados__lado:has(:focus-visible) { flex-grow: 1.4; } }
+@media (max-width: 900px) {
+  .scw-raiz .scw-lados__lista { flex-direction: column; gap: 16px; border-radius: 0; overflow: visible; }
+  .scw-lados__lado { flex: none; border-radius: var(--scw-r-cel); overflow: hidden; }
+  .scw-lados__foto { height: auto; aspect-ratio: 4 / 3; }
+  .scw-lados__texto { padding: 22px 20px 24px; gap: 10px; }
+  .scw-lados__texto h3 { width: auto; font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-lados__lado, .scw-lados__foto img { transition: none; } }

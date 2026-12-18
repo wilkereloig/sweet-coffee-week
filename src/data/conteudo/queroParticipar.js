@@ -23,14 +23,12 @@ export const HEROI = {
   secundaria: 'Como funciona',
 }
 
-/* 02 Duas portas (B18): cada uma leva ao seu trecho da página. */
+/* 02 Dois lados: cada uma leva ao seu trecho da página. */
 export const PORTAS = {
   titulo: 'Quem é você nessa história?',
   lista: [
-    { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e entre na vitrine do festival.', botao: 'Ver como funciona', botaoIcone: 'loja', alvo: 'casas',
-      cena: 'Desenho animado de uma casa participante: atrás do balcão, a confeiteira monta o combo do tema e uma cliente chega.' },
-    { id: 'marca', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Ver formatos', botaoIcone: 'megafone', alvo: 'marcas',
-      cena: 'Desenho animado de uma marca apoiadora: a faixa com a marca na rua, gente passando com o combo e a marca no Instagram do festival.' },
+    { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e entre na vitrine do festival.', botao: 'Ver como funciona', botaoIcone: 'loja', alvo: 'casas' },
+    { id: 'marca', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Ver formatos', botaoIcone: 'megafone', alvo: 'marcas' },
   ],
 }
 

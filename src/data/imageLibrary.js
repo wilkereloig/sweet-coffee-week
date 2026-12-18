@@ -922,7 +922,7 @@ const QUERO_PARTICIPAR = {
   ],
   portas: {
     casa: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
-    marca: { src: '/images/lovers-publico/04.jpg', alt: `Grupo de Sweet Lovers reunido ${LOVERS}`, position: 'center 45%' },
+    marca: { src: '/images/momentos/10.jpg', alt: 'Grupo comemora de braços para o alto, com o telão do Sweet & Coffee Week e da marca apoiadora ao fundo, na edição Terras Potiguares', position: 'center 14%' },
   },
   mosaico: {
     principal: [

@@ -4,7 +4,7 @@
  * os blocos do sistema (docs/manual-marca/SISTEMA.md; src/components/blocos/).
  *
  * Ordem (manual §16, estrutura do site cinza):
- * 01 Herói (B2) · 02 Duas portas (B18) · 03 Números (B6, na cor da página) ·
+ * 01 Herói (B2) · 02 Dois lados (DoisLados) · 03 Números (B6, na cor da página) ·
  * 04 O público na porta (B5) · 05 Como a casa aparece (Linha) · 06 Depoimentos
  * em vídeo (B11) · 07 Passo a passo (B10) · 08 Marcas da última edição (B14) ·
  * 09 Onde a marca aparece (B4) · 10 Perguntas (B12) · 11 Conversa (B13).
@@ -14,12 +14,11 @@ import React from 'react'
 import { Botao } from '../../components/Botao'
 import { TituloSecao } from '../../components/TituloSecao'
 import { HeroiForma } from '../../components/blocos/HeroiForma'
-import { Portas } from '../../components/blocos/Portas'
+import { DoisLados } from '../../components/blocos/DoisLados'
 import { Numeros } from '../../components/blocos/Numeros'
 import { Mosaico } from '../../components/blocos/Mosaico'
 import { Linha } from '../../components/blocos/Linha'
 import { Conversa as Falas } from '../../components/blocos/Conversa'
-import { CenaCasa, CenaApoio } from '../../components/blocos/Cena'
 import { Passos } from '../../components/blocos/Passos'
 import { Creditos } from '../../components/blocos/Creditos'
 import { FotoTexto } from '../../components/blocos/FotoTexto'
@@ -36,6 +35,10 @@ const FOTOS_HEROI = fotosQueroParticipar('heroi')
 const FOTOS_PORTAS = fotosQueroParticipar('portas')
 const FOTOS_MOSAICO = fotosQueroParticipar('mosaico')
 
+const CORES_LADO = {
+  casa: { cor: 'var(--scw-choco)', tinta: 'var(--scw-creme)' },
+  marca: { cor: 'var(--scw-amarelo)', tinta: 'var(--scw-choco)' },
+}
 const CORES_CARD = {
   casas: { cor: 'var(--scw-choco)', tinta: '#FEF0DD', det: '#FDBB1A' },
   prova: { cor: 'var(--scw-amarelo)', tinta: '#3D1308', det: '#F10767' },
@@ -50,9 +53,8 @@ export function ParticiparPage({ navigate }) {
   const ir = (rota) => (e) => { e.preventDefault(); navigate?.(rota) }
   const conversar = (id) => (e) => { setQuem(id); irPara('conversa')(e) }
 
-  const portas = PORTAS.lista.map((p) => ({
-    ...p, tamanho: 'g', cor: 'd-participar', foto: FOTOS_PORTAS[p.id], href: `#${p.alvo}`,
-    cena: p.id === 'casa' ? <CenaCasa rotulo={p.cena} /> : <CenaApoio rotulo={p.cena} />,
+  const lados = PORTAS.lista.map((p) => ({
+    ...p, ...CORES_LADO[p.id], foto: FOTOS_PORTAS[p.id], href: `#${p.alvo}`,
     aoClicar: (e) => { setQuem(p.id); irPara(p.alvo)(e) },
   }))
 
@@ -69,7 +71,7 @@ export function ParticiparPage({ navigate }) {
         </>}
       />
 
-      <Portas id="qp-portas-titulo" titulo={PORTAS.titulo} portas={portas} par clara det={'#01AFCC'} />
+      <DoisLados id="qp-portas-titulo" titulo={PORTAS.titulo} lados={lados} det={'#01AFCC'} />
 
       <Numeros id="qp-alcance-titulo" titulo={ALCANCE.titulo} desenho="alcance" numeros={ALCANCE.numeros} grupo={ALCANCE.grupo} nota={ALCANCE.nota} pagina />
 
