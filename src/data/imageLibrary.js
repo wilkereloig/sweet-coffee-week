@@ -914,15 +914,36 @@ export function kitTemaEdicao(slug) {
 /* Quero participar (14/12/2026): só foto real, cada uma num lugar só da página.
    Casas com a equipe e os prêmios no herói; o público da Lovers no mosaico. */
 const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
+/* Itens de combos reais da edição Lovers, recortados das fotos de `combos/` (18/12/2026). */
+export const RECORTES = {
+  'coracao-doce': { src: '/images/recortes/coracao-doce.webp', w: 640, h: 760 },
+  'coracao-salgado': { src: '/images/recortes/coracao-salgado.webp', w: 760, h: 748 },
+  'coracao-bebida': { src: '/images/recortes/coracao-bebida.webp', w: 553, h: 760 },
+  'cafe-doce': { src: '/images/recortes/cafe-doce.webp', w: 752, h: 760 },
+  'cafe-salgado': { src: '/images/recortes/cafe-salgado.webp', w: 760, h: 634 },
+  'cafe-bebida': { src: '/images/recortes/cafe-bebida.webp', w: 760, h: 619 },
+  'jardim-doce': { src: '/images/recortes/jardim-doce.webp', w: 731, h: 760 },
+  'jardim-salgado': { src: '/images/recortes/jardim-salgado.webp', w: 555, h: 760 },
+  'jardim-bebida': { src: '/images/recortes/jardim-bebida.webp', w: 334, h: 760 },
+  'burger': { src: '/images/recortes/burger.webp', w: 760, h: 713 },
+  'suco': { src: '/images/recortes/suco.webp', w: 431, h: 760 },
+  'torta': { src: '/images/recortes/torta.webp', w: 760, h: 631 },
+}
 const QUERO_PARTICIPAR = {
   heroi: [
     { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 45%' },
     { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe de uma casa participante com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
   ],
-  portas: {
-    casa: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
-    marca: { src: '/images/momentos/10.jpg', alt: 'Grupo comemora de braços para o alto, com o telão do Sweet & Coffee Week e da marca apoiadora ao fundo, na edição Terras Potiguares', position: 'center 14%' },
+  /* O feed dos números: um combo de cada edição, da 1ª à Lovers (sem personagem de terceiros). */
+  feed: ['2016/02', '2017.1/01', '2017.2/02', '2018.1/01', '2018.2/02', '2019.1/02', '2019.2/01', '2020.1/01', '2021.1/01', '2021.2/02', '2022/01', '2023/02', '2024/02', '2025/02']
+    .map((f) => `/images/edicoes/${f}.webp`).concat('/images/combos/paneer-patisserie/main.jpg'),
+  post: '/images/combos/oli-gastro/photo-03.jpg',
+  casa: {
+    antes: { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
+    combo: { src: '/images/combos/parma-doces/photo-09.jpg', alt: 'Calda de chocolate sendo despejada no doce do combo da Parma Doces na edição Lovers', position: 'center 55%' },
+    durante: { src: '/images/sweet-lovers/03.jpg', alt: 'Eline Eulália com Sweet Lovers e o mapa do festival numa casa participante', position: 'center 55%' },
+    depois: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
   },
   mosaico: {
     principal: [

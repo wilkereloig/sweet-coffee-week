@@ -198,6 +198,13 @@ export const festivalFacts = {
   igViews:      comercial({ value: 18, unit: 'milhões', piso: true, sufixo: 'de visualizações', ...JUNHO_2026, ...IG,
                   periodo: 'acumulado até a edição Lovers',
                   mede: 'visualizações do conteúdo do festival e das marcas' }),
+  /* Perfil inteiro, somado das exportações do Business Suite (ig_anos.py, 17/11/2026):
+     42.150.745 = posts 31.492.967 + stories 10.657.778. O Instagram só informa
+     visualizações desde outubro de 2024. Não somar com `igViews` nem com a Cartoon. */
+  igViewsPerfil:comercial({ value: 42, unit: 'milhões', piso: true, sufixo: 'de visualizações', ...IG,
+                  apurado: 'novembro de 2026', verificado: '2026-11',
+                  periodo: 'de outubro de 2024 a 16/11/2026',
+                  mede: 'visualizações de posts e stories do perfil oficial' }),
   igReach:      comercial({ value: 200, unit: 'mil', piso: true, sufixo: 'de alcance', ...JUNHO_2026, ...IG,
                   periodo: 'acumulado até a edição Lovers',
                   mede: 'contas alcançadas — métrica distinta de visualizações' }),

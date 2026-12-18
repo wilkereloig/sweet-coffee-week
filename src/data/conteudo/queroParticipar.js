@@ -7,7 +7,7 @@
  * Nada aqui é dado: os números vêm de festivalFacts.js (os do festival e os da
  * edição Cartoon), as falas de participar.js e as respostas de faqCentral.js.
  */
-import { festivalFacts as F, edicaoCartoon as C, textoDoFato } from '../festivalFacts.js'
+import { festivalFacts as F, edicaoCartoon as C, partesDoFato } from '../festivalFacts.js'
 import FAQ from '../faqCentral.js'
 
 const br = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
@@ -26,34 +26,24 @@ export const HEROI = {
 /* 02 Dois lados: cada uma leva ao seu trecho da página. */
 export const PORTAS = {
   titulo: 'Quem é você nessa história?',
+  marca: 'Sua marca',
   lista: [
-    { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e entre na vitrine do festival.', botao: 'Ver como funciona', botaoIcone: 'loja', alvo: 'casas' },
-    { id: 'marca', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Ver formatos', botaoIcone: 'megafone', alvo: 'marcas' },
+    { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e entre na vitrine do festival.', botao: 'Ver como funciona', botaoIcone: 'loja', alvo: 'casas',
+      cena: 'Combos reais da edição Lovers se montam um depois do outro, cada um com doce, salgado e bebida.' },
+    { id: 'marca', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Ver formatos', botaoIcone: 'megafone', alvo: 'marcas',
+      cena: 'A peça Sua marca aparece num post no celular, num display de mesa e na vitrine de uma casa.' },
   ],
 }
 
-/* 03 Números (B6). Em destaque, a última edição nas redes e no site; embaixo,
-   os dez anos. Nunca na mesma conta: os da Cartoon são da edição. */
+/* 03 Números vivos: os três que importam (Wilker, 18/12): visualizações no
+   Instagram, combos vendidos e o valor movimentado nas casas. */
+const vivo = (fato, mede) => ({ ...partesDoFato(fato, { longo: true }), mede })
 export const ALCANCE = {
-  titulo: 'Uma edição põe a cidade para olhar.',
-  /* Cards com gráfico (Wilker, 15/12): Instagram em "+9 milhões" (são 9,82 mi de
-     visualizações; 244.827 é outra métrica, interações); site pelo dia de pico. */
-  numeros: [
-    { chave: 'igViews', antes: '+', valor: 9, depois: ' milhões', mede: 'de visualizações no Instagram da edição', icone: 'instagram' },
-    { chave: 'sitePorDia', valor: C.sitePorDia.value, mede: C.sitePorDia.mede,
-      grafico: { tipo: 'barras', serie: C.sitePorDia.serie.map(([rotulo, valor]) => ({ rotulo, valor })), destaque: 2, pico: 'sáb.', legenda: 'Pessoas no site por dia, de 5 a 15 de novembro. 94% pelo celular.' } },
-    { chave: 'igInteractions', valor: C.igInteractions.value, mede: 'curtidas, comentários, salvamentos e compartilhamentos', icone: 'coracao' },
-  ],
-  grupo: {
-    titulo: 'Em dez anos',
-    itens: [
-      { texto: `${F.editions.value}`, mede: 'edições' },
-      { texto: `${F.participations.value}`, mede: 'combos diferentes criados pelas casas' },
-      { texto: textoDoFato(F.combosSold, { longo: true }), mede: 'combos vendidos' },
-      { texto: textoDoFato(F.revenue, { longo: true }), mede: 'movimentados nas casas' },
-    ].filter((i) => i.texto),
-  },
-  nota: `Em destaque, a edição Cartoon, de novembro de 2026. Dez anos: as ${F.editions.value} edições, de ${F.firstYear} a 2026.`,
+  titulo: 'O público vê, prova e compra.',
+  vistas: vivo(F.igViewsPerfil, 'de visualizações no Instagram do festival'),
+  combos: vivo(F.combosSold, 'combos vendidos'),
+  valor: vivo(F.revenue, 'movimentados nas casas'),
+  nota: `Visualizações ${F.igViewsPerfil.periodo}. Combos e valor: estimativa da organização para as ${F.editions.value} edições, de ${F.firstYear} a 2026.`,
 }
 
 /* 04 Mosaico (B5): o público na porta. Os números dos cards são da Cartoon. */
@@ -69,26 +59,19 @@ export const PUBLICO = {
   ],
 }
 
-/* 05 Linha da campanha: como a casa aparece, do mistério do tema ao relatório
-   (passo a passo contado pelo Wilker em 12/12; os dois compromissos, campanha
-   e relatório, confirmados por ele em 18/11/2026). Ativações como a Caça aos
-   Carimbos variam por edição e não entram como promessa. */
+/* 05 Como a casa aparece: quatro momentos com foto (Wilker, 18/12: o percurso de
+   nove tópicos era longo e só texto). Os dois compromissos, campanha e relatório,
+   foram confirmados por ele em 18/11/2026. Ativações variam por edição e não entram
+   como promessa. */
 export const CAMPANHA = {
   titulo: 'Como a sua casa aparece.',
   apoio: 'Toda casa participante aparece na campanha da edição.',
   momentos: [
-    { desenho: 'descobrir', titulo: 'Antes do tema', texto: 'Posts no Instagram deixam o público tentando descobrir o tema.' },
-    { desenho: 'megafone', titulo: 'Confirmada', texto: 'A sua casa ganha um post próprio com uma dica do tema, mais o post da sua marca e um em colaboração.' },
-    { desenho: 'play', titulo: 'Lançamento', texto: 'Um vídeo temático com a Eline Eulália, fundadora do festival, mostra todos os combos.' },
-    { desenho: 'foto', titulo: 'O seu combo', texto: 'Um fotógrafo contratado pelo festival vai à sua casa. Saem os posts do combo, de cada item e dos detalhes.' },
-    { desenho: 'mapa', titulo: 'Na Rota da Doçura', texto: 'A sua casa entra no mapa interativo da edição, com endereço e informações.' },
-    { desenho: 'imprensa', titulo: 'Press kit', texto: 'Influenciadores e pessoas conhecidas da região recebem um kit criado para o tema e mostram o festival nas redes.' },
-    { desenho: 'loja', titulo: 'Durante o festival', texto: 'A Eline visita a sua casa e grava um reel explicando o seu combo.' },
-    { desenho: 'trofeu', titulo: 'Sweet Awards', texto: 'Depois da edição, a organização apura as avaliações do público e divulga os melhores.' },
-    { desenho: 'documento', titulo: 'Relatório', texto: 'A sua casa recebe o relatório das avaliações que recebeu.' },
+    { foto: 'antes', titulo: 'Antes da edição', texto: 'O público tenta descobrir o tema. A sua casa ganha um post com uma dica, o post da sua marca e um em colaboração.' },
+    { foto: 'combo', titulo: 'O seu combo', texto: 'Um fotógrafo contratado pelo festival vai à sua casa. Saem posts do combo, de cada item e dos detalhes, e o combo entra no vídeo de lançamento.' },
+    { foto: 'durante', titulo: 'Durante o festival', texto: 'A Eline Eulália, fundadora, visita a sua casa e grava um reel do combo. A casa entra no mapa da edição, e influenciadores recebem o press kit e mostram o festival.' },
+    { foto: 'depois', titulo: 'Depois', texto: 'O Sweet Awards divulga os melhores pelas avaliações do público, e a sua casa recebe o relatório das avaliações que recebeu.' },
   ],
-  anterior: 'Momento anterior',
-  proximo: 'Próximo momento',
 }
 
 /* 06 Depoimentos (B11): as falas vêm de participar.js (FALAS). */

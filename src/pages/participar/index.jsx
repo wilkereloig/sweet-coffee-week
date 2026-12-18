@@ -4,8 +4,8 @@
  * os blocos do sistema (docs/manual-marca/SISTEMA.md; src/components/blocos/).
  *
  * Ordem (manual §16, estrutura do site cinza):
- * 01 Herói (B2) · 02 Dois lados (DoisLados) · 03 Números (B6, na cor da página) ·
- * 04 O público na porta (B5) · 05 Como a casa aparece (Linha) · 06 Depoimentos
+ * 01 Herói (B2) · 02 Dois lados (DoisLados) · 03 Números vivos (NumerosVivos) ·
+ * 04 O público na porta (B5) · 05 Como a casa aparece (Abertas) · 06 Depoimentos
  * em vídeo (B11) · 07 Passo a passo (B10) · 08 Marcas da última edição (B14) ·
  * 09 Onde a marca aparece (B4) · 10 Perguntas (B12) · 11 Conversa (B13).
  * Texto em src/data/conteudo/queroParticipar.js; nenhum dado digitado aqui.
@@ -15,9 +15,10 @@ import { Botao } from '../../components/Botao'
 import { TituloSecao } from '../../components/TituloSecao'
 import { HeroiForma } from '../../components/blocos/HeroiForma'
 import { DoisLados } from '../../components/blocos/DoisLados'
-import { Numeros } from '../../components/blocos/Numeros'
+import { PalcoCasa, PalcoMarca } from '../../components/blocos/Palco'
+import { NumerosVivos } from '../../components/blocos/NumerosVivos'
 import { Mosaico } from '../../components/blocos/Mosaico'
-import { Linha } from '../../components/blocos/Linha'
+import { Abertas } from '../../components/blocos/Abertas'
 import { Conversa as Falas } from '../../components/blocos/Conversa'
 import { Passos } from '../../components/blocos/Passos'
 import { Creditos } from '../../components/blocos/Creditos'
@@ -32,7 +33,8 @@ import { Conversa } from './secoes/Conversa'
 import { irPara } from './comum'
 
 const FOTOS_HEROI = fotosQueroParticipar('heroi')
-const FOTOS_PORTAS = fotosQueroParticipar('portas')
+const FOTOS_CASA = fotosQueroParticipar('casa')
+const MOMENTOS = CAMPANHA.momentos.map((m) => ({ ...m, foto: FOTOS_CASA[m.foto] }))
 const FOTOS_MOSAICO = fotosQueroParticipar('mosaico')
 
 const CORES_LADO = {
@@ -54,7 +56,9 @@ export function ParticiparPage({ navigate }) {
   const conversar = (id) => (e) => { setQuem(id); irPara('conversa')(e) }
 
   const lados = PORTAS.lista.map((p) => ({
-    ...p, ...CORES_LADO[p.id], foto: FOTOS_PORTAS[p.id], href: `#${p.alvo}`,
+    ...p, ...CORES_LADO[p.id],
+    palco: p.id === 'casa' ? <PalcoCasa rotulo={p.cena} /> : <PalcoMarca rotulo={p.cena} marca={PORTAS.marca} foto={fotosQueroParticipar('post')} />,
+    href: `#${p.alvo}`,
     aoClicar: (e) => { setQuem(p.id); irPara(p.alvo)(e) },
   }))
 
@@ -73,7 +77,7 @@ export function ParticiparPage({ navigate }) {
 
       <DoisLados id="qp-portas-titulo" titulo={PORTAS.titulo} lados={lados} det={'#01AFCC'} />
 
-      <Numeros id="qp-alcance-titulo" titulo={ALCANCE.titulo} desenho="alcance" numeros={ALCANCE.numeros} grupo={ALCANCE.grupo} nota={ALCANCE.nota} pagina />
+      <NumerosVivos id="qp-alcance-titulo" titulo={ALCANCE.titulo} vistas={ALCANCE.vistas} combos={ALCANCE.combos} valor={ALCANCE.valor} fotos={fotosQueroParticipar('feed')} nota={ALCANCE.nota} />
 
       <Mosaico
         id="qp-publico-titulo"
@@ -87,7 +91,7 @@ export function ParticiparPage({ navigate }) {
         fotos={FOTOS_MOSAICO}
       />
 
-      <Linha id="qp-campanha-titulo" titulo={CAMPANHA.titulo} apoio={CAMPANHA.apoio} momentos={CAMPANHA.momentos} anterior={CAMPANHA.anterior} proximo={CAMPANHA.proximo} />
+      <Abertas id="qp-campanha-titulo" titulo={CAMPANHA.titulo} apoio={CAMPANHA.apoio} momentos={MOMENTOS} />
 
       <section className="scw-secao scw-secao--bege" aria-labelledby="qp-falas-titulo">
         <TituloSecao id="qp-falas-titulo" desenho="depoimento" det={'#01AFCC'}>{DEPOIMENTOS_TXT.titulo}</TituloSecao>

@@ -51,6 +51,7 @@ edições**. A Cartoon (17ª) **não está** em nenhum deles. Cada fato carrega 
 | `combosSold` | +200 mil | combos vendidos | piso das 17 edições, de 2016 à Cartoon | estimativa por edição validada pela F2 (12/12/2026) | confirmado em dezembro de 2026 | Home (Trajetória), Participar, Apoiar, `/em-breve` |
 | `revenue` | +R$ 5 mi | movimentação direta no caixa das marcas | piso das 17 edições, de 2016 à Cartoon | estimativa por edição validada pela F2 (12/12/2026) | confirmado em dezembro de 2026 | Home (Trajetória), Participar, Apoiar, `/em-breve` |
 | `igViews` | +18 mi | visualizações do conteúdo do festival e das marcas | acumulado até a edição Lovers | painel do Instagram oficial | confirmado até junho de 2026 | Home (Trajetória), Apoiar |
+| `igViewsPerfil` | +42 mi | visualizações de posts e stories do perfil oficial inteiro (42.150.745) | out/2024 a 16/11/2026 (o Instagram não informa visualização antes disso) | exportações do Meta Business Suite somadas por `ig_anos.py` | confirmado em novembro de 2026 | Quero participar. Nunca somar com `igViews` nem com a Cartoon |
 | `igReach` | +200 mil | contas alcançadas | acumulado até a edição Lovers | painel do Instagram oficial | confirmado até junho de 2026 | Apoiar |
 | `igInteractions` | +290 mil | curtidas, comentários, salvamentos e compartilhamentos | acumulado até a edição Lovers | painel do Instagram oficial | confirmado até junho de 2026 | Apoiar |
 | `igFollowers` | +65 mil | seguidores do perfil | total na data da consulta | painel do Instagram oficial | confirmado em junho de 2026 | Apoiar |
