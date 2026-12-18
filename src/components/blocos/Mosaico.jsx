@@ -8,8 +8,9 @@ import { useCrossfade } from '../../hooks/useCrossfade'
 /* ============================================================================
    B5 · Mosaico (manual §15 e §11, Regra). Foto e card de cor na mesma grade,
    canto 24, respiro 16, cerca de 2/3 de foto. Movimento do manual: as casas
-   entram em cascata e a foto se abre de baixo para cima; a casa no meio da
-   tela (ou no mouse) dá zoom leve na foto e enche o ícone do card; as fotos
+   entram em cascata e a foto se abre de baixo para cima; no mouse, a forma do
+   selo cresce do ícone do card e a foto se aproxima acompanhando o cursor (no
+   toque, vale para a casa no meio da tela); as fotos
    da casa principal trocam devagar, em fusão, com pausa. A grade nunca se mexe.
    Um mosaico por página.
    `principal` = fotos da casa grande; `acao` = botão dentro dela (nó).
@@ -43,11 +44,21 @@ function useMosaico(ref, reduzido) {
       casas.forEach((c) => c.classList.toggle('is-vivo', c === melhor && d < innerHeight * 0.35))
     }
     const pede = () => { if (!quadro) quadro = requestAnimationFrame(vivo) }
+    /* Foto acompanha o cursor: posição dentro da casa, de -1 a 1. */
+    const segue = (e) => {
+      const ft = e.pointerType === 'mouse' && e.target.closest('.scw-mosaico__ft')
+      if (!ft) return
+      const r = ft.getBoundingClientRect()
+      ft.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(2))
+      ft.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(2))
+    }
+    grade.addEventListener('pointermove', segue, { passive: true })
     addEventListener('scroll', pede, { passive: true })
     addEventListener('resize', pede)
     return () => {
       io.disconnect()
       cancelAnimationFrame(quadro)
+      grade.removeEventListener('pointermove', segue)
       removeEventListener('scroll', pede)
       removeEventListener('resize', pede)
     }
