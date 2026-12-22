@@ -8,6 +8,9 @@ import IconeSCW from '../IconeSCW'
    da aba marca o tempo e, ao terminar, passa para a próxima; qualquer toque do
    leitor para a troca automática. Sem movimento reduzido, não há troca.
 
+   Cada foto fica em cima do seu degrau: 1º amarelo e mais alto, 2º creme, 3º
+   laranja; empate = degraus iguais. Sobem do último para o primeiro (Wilker 22/12).
+
    cats       = [{ nome, trilha?, pod: [{ pos, nomes }] }] (awardsData / cartoonAwardsResults)
    categorias = { 'Melhor Doce': ['Doce', 'cupcake'], … } rótulo curto + ícone
    trilhas    = { juri_tecnico: 'Júri', sweet_lovers: 'Público' } (só onde a edição teve as duas)
@@ -82,14 +85,14 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
           const foto = fotoDe?.(cat, marca)
           const logo = logoDe?.(marca)
           return (
-            <li key={marca} className={pos === 1 ? 'scw-podio__item is-primeiro' : 'scw-podio__item'} style={{ '--n': n }}>
+            <li key={marca} className={`scw-podio__item is-lugar-${pos}${pos === 1 ? ' is-primeiro' : ''}`} style={{ '--n': itens.length - 1 - n }}>
               <div className={foto ? 'scw-podio__foto' : 'scw-podio__foto is-sem-foto'}>
                 {foto && <img src={foto.src} srcSet={foto.srcSet} sizes="(min-width: 1000px) 34vw, 60vw"
                   width="960" height="1200" alt={foto.alt} loading="lazy" decoding="async" />}
                 {logo ? <img className="scw-podio__logo" src={logo} alt="" width="320" height="320" loading="lazy" decoding="async" />
                   : <span className="scw-podio__logo scw-inicial" aria-hidden="true">{inicialDe(marca)}</span>}
               </div>
-              <p><span className="scw-podio__lugar">{pos}<span className="scw-sr">º lugar</span></span> {marca}</p>
+              <p className="scw-podio__degrau"><span className="scw-podio__lugar">{pos}º<span className="scw-sr"> lugar: </span></span><span>{marca}</span></p>
             </li>
           )
         })}

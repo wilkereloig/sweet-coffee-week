@@ -374,7 +374,7 @@
 .hm-ult__apoio { max-width: 56ch; margin: clamp(14px, 1.6vw, 22px) auto 0; font: 400 clamp(16px, 1.35vw, 20px)/1.5 var(--scw-font-ui); }
 .hm-ult__palco { padding: clamp(32px, 4vw, 64px) var(--scw-trilho) clamp(48px, 5vw, 88px); }
 
-.hm-ult__nota { max-width: 1120px; margin: 14px auto 0; font: 400 14px/1.5 var(--scw-font-ui); opacity: .85; }
+.hm-ult__nota { max-width: 1120px; margin: 24px auto 0; font: 400 14px/1.5 var(--scw-font-ui); opacity: .85; }
 
 .hm-ult__casas { margin-top: clamp(48px, 5vw, 88px); text-align: center; }
 .hm-ult__casas > p { margin: 10px 0 0; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--scw-font-ui); }
