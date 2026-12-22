@@ -2,36 +2,52 @@ import React from 'react'
 import { fotosHome } from '../../../data/imageLibrary'
 import { COMO as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
-import { Mosaico } from '../../../components/blocos/Mosaico'
+import { FotoAcervo } from '../../../components/FotoAcervo'
+import { TituloSecao } from '../../../components/TituloSecao'
+import IconeSCW from '../../../components/IconeSCW'
 
 /* ============================================================================
-   03 Como funciona em mosaico (Wilker 12/12): o bloco B5 do sistema
-   (components/blocos/Mosaico.jsx). Cada card é um assunto: o combo e o que
-   cada um ganha. O botão leva a Quero participar: quem entendeu o festival e
-   tem casa quer entrar (análise produto 12/12).
+   03 Como funciona (Wilker 22/12: "vamos melhorar essa aqui"; o mosaico de
+   fotos e cards soltos não explicava o festival). O caminho de um combo de
+   verdade, em quatro passos: o tema, o combo, a mesa do público e o prêmio.
+   Tudo real e da mesma edição: o combo d'O Maestro Café na Lovers, 1º lugar em
+   Melhor Combo (a placa aparece na foto). Fotos inteiras, na mesma altura, cada
+   uma com a sua proporção; uma onda liga um passo ao outro. No celular, faixa
+   que desliza. CSS: `.hm-caminho*` em scw-home.css.
    ========================================================================= */
-const CORES = [
-  { area: 'casas', cor: 'var(--scw-choco)', tinta: '#FEF0DD', det: '#FDBB1A' },
-  { area: 'prova', cor: 'var(--scw-amarelo)', tinta: '#3D1308', det: '#F10767' },
-  { area: 'natal', cor: 'var(--scw-ciano)', tinta: '#3D1308', det: '#FEF0DD' },
-]
-const CARDS = T.ganhos.map(([quem, o, texto, icone], i) => ({ ...CORES[i], icone, texto, titulo: <>{quem}: <em>{o}</em></> }))
-const DESTAQUE = { cor: 'var(--scw-magenta)', tinta: '#3D1308', icones: T.combo.map(([, icone]) => icone), titulo: T.comboTitulo, texto: T.comboTexto }
-
 export function ComoFunciona({ ir }) {
-  const m = fotosHome('mosaicoComo')
+  const fotos = fotosHome('caminho')
+  const lista = React.useRef(null)
+  const [visto, setVisto] = React.useState(() => typeof IntersectionObserver === 'undefined')
+  React.useEffect(() => {
+    if (visto || !lista.current) return undefined
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisto(true) }, { threshold: 0.25 })
+    io.observe(lista.current)
+    return () => io.disconnect()
+  }, [visto])
+
   return (
-    <Mosaico
-      id="hm-como-titulo"
-      ancora="festival"
-      className="scw-secao--bege hm-como"
-      titulo={T.titulo}
-      principal={fotosHome('combos')}
-      acao={<Botao desenho="loja" className="d-participar" href="/participar" onClick={ir('/participar')}>{T.botao}</Botao>}
-      destaque={DESTAQUE}
-      cards={CARDS}
-      fotos={m}
-    />
+    <section id="festival" className="scw-secao scw-secao--bege hm-como" aria-labelledby="hm-como-titulo">
+      <TituloSecao id="hm-como-titulo" desenho="combo">{T.titulo}</TituloSecao>
+      <p className="hm-caminho__apoio">{T.apoio}</p>
+      <ol ref={lista} className="hm-caminho" data-visto={visto || undefined}>
+        {T.passos.map((p, i) => {
+          const f = fotos[p.id]
+          return (
+            <li key={p.id} className={`hm-caminho__passo is-${p.id}`} style={{ '--r': f.proporcao, '--i': i }}>
+              <div className="hm-caminho__foto"><FotoAcervo foto={f} /></div>
+              <div className="hm-caminho__fio" aria-hidden="true"><span className="hm-caminho__marco"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></span></div>
+              <h3>{i + 1}. {p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          )
+        })}
+      </ol>
+      <div className="scw-acoes hm-caminho__acoes">
+        <Botao desenho="loja" className="d-participar" href="/participar" onClick={ir('/participar')}>{T.botao}</Botao>
+        <a className="scw-saiba" href="/edicoes/2026.1" onClick={ir('/edicoes/2026.1')}>{T.edicao}</a>
+      </div>
+    </section>
   )
 }
 

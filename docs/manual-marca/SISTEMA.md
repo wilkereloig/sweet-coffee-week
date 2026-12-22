@@ -46,7 +46,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B2 Herói com a forma | Regra · na Home | `pages/home/secoes/Abertura.jsx` · `.hm-abre--forma` · `<scw-forma>` | `scw-heroi-forma` |
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
-| B5 Mosaico | Regra · na Home | `ComoFunciona.jsx` · `.hm-mos` · `useMosaico`, `useCrossfade` | `scw-mosaico` |
+| B5 Mosaico | Regra · em Quero participar | `blocos/Mosaico.jsx` · `useMosaico`, `useCrossfade` | `scw-mosaico` |
 | B6 Números | Ponto de partida · na Home (um por linha) | `NaCidade.jsx` · `.hm-natal` · `useContagem` · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | não construído | `scw-ranking` |

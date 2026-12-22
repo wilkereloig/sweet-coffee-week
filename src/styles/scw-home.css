@@ -401,6 +401,46 @@
    Tema a tema como cardápio (Wilker 12/12): os 17 temas à vista; a foto da
    edição apontada aparece ao lado, na cor do tema. Celular: faixa que desliza.
    ========================================================================= */
+/* ============================================================================
+   Como funciona: o caminho de um combo (Wilker 22/12). Fotos inteiras na mesma
+   altura: a largura de cada passo é a proporção da foto (--r).
+   ========================================================================= */
+.hm-caminho__apoio { max-width: 46ch; margin: calc(var(--scw-gap-cabeca, 24px) * -.5) 0 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: balance; }
+.scw-raiz .hm-caminho { display: flex; gap: 16px; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; list-style: none; }
+.hm-caminho__passo { position: relative; flex: var(--r) 1 0; min-width: 0; }
+.hm-caminho__foto { position: relative; aspect-ratio: var(--r); overflow: hidden; border-radius: 24px; background: var(--scw-amarelo); }
+.hm-caminho__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scw-raiz .is-tema .hm-caminho__foto img { box-sizing: border-box; padding: 9%; object-fit: contain; }
+.hm-caminho__fio { position: relative; margin: 18px 0 14px; }
+.hm-caminho__marco { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--scw-amarelo); }
+/* A onda sai de um marcador e chega no seguinte. */
+.hm-caminho__passo:not(:last-child) .hm-caminho__fio::after {
+  content: ''; position: absolute; left: 70px; right: -6px; top: 24px; height: 12px;
+  background: var(--scw-choco);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6Q7 -2 14 6T28 6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 50% / 28px 12px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6Q7 -2 14 6T28 6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 50% / 28px 12px repeat-x;
+}
+.hm-caminho__passo h3 { margin: 0; padding-right: 14px; font: 900 clamp(20px, 1.6vw, 24px)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.hm-caminho__passo > p { max-width: 34ch; margin: 8px 0 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .hm-caminho__acoes { align-items: center; gap: 14px 28px; margin-top: clamp(28px, 3vw, 44px); }
+.scw-raiz .hm-caminho__acoes .scw-saiba { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-caminho__passo .hm-caminho__fio::after { clip-path: inset(-4px 100% -4px 0); transition: clip-path 620ms var(--mo-ease, ease-out) calc(var(--i) * 420ms + 260ms); }
+  .hm-caminho[data-visto] .hm-caminho__fio::after { clip-path: inset(-4px 0 -4px 0); }
+  .hm-caminho__marco { scale: .4; opacity: 0; transition: scale 460ms var(--mo-mola, ease-out) calc(var(--i) * 420ms), opacity 260ms ease-out calc(var(--i) * 420ms); }
+  .hm-caminho[data-visto] .hm-caminho__marco { scale: 1; opacity: 1; }
+  .is-tema .hm-caminho__foto img { rotate: -40deg; transition: rotate 1100ms var(--mo-ease, ease-out); }
+  .hm-caminho[data-visto] .is-tema .hm-caminho__foto img { rotate: 0deg; }
+}
+
+@media (max-width: 900px) {
+  .scw-raiz .hm-caminho { gap: 14px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hm-caminho::-webkit-scrollbar { display: none; }
+  .hm-caminho__passo { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; }
+  .hm-caminho__foto { aspect-ratio: 1; }
+}
+
 .hm-temas { background: var(--scw-creme); }
 .hm-temas__acoes { margin-top: clamp(28px, 3vw, 44px); }
 .hm-cardapio { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }

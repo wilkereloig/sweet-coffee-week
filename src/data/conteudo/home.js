@@ -63,16 +63,18 @@ export const ULTIMA_EDICAO = {
    ========================================================================= */
 export const COMO = {
   titulo: 'Um tema, um combo por casa, a cidade inteira provando.',
-  combo: [['Um doce', 'cupcake'], ['Um salgado', 'sanduiche'], ['Uma bebida', 'bebida-gelada']],
-  /* Padrão, não regra: ações como o Sweet Gift variam (Wilker 15/12). */
-  comboTitulo: 'Um combo criado para o tema.',
-  comboTexto: 'Em geral, um doce, um salgado e uma bebida, feitos pela casa.',
-  ganhos: [
-    ['Para as casas', 'Uma vitrine.', 'O tema dá o assunto, o festival traz o público.', 'loja'],
-    ['Para quem prova', 'Um roteiro.', 'Casas novas para conhecer e uma nota para dar a cada combo.', 'trajeto'],
-    ['Para Natal', 'Movimento.', 'A cidade circula, descobre e conversa sobre as suas casas.', 'pin'],
+  /* Um caso real do começo ao fim (Wilker 22/12). Pódio conferido em
+     awardsData.js, edição 2026.1. */
+  apoio: 'Veja como foi com o combo d’O Maestro Café na edição Lovers.',
+  passos: [
+    { id: 'tema', desenho: 'tema', titulo: 'O festival lança um tema', texto: 'Cada edição tem o seu. A Lovers convidou as casas a recriar temas de edições passadas.' },
+    /* Padrão, não regra: ações como o Sweet Gift variam (Wilker 15/12). */
+    { id: 'combo', desenho: 'manga-confeitar', titulo: 'Cada casa cria um combo', texto: 'Em geral, um doce, um salgado e uma bebida, feitos só para aquela edição.' },
+    { id: 'mesa', desenho: 'estrela', titulo: 'A cidade prova e avalia', texto: 'O público vai de casa em casa e dá nota para cada combo que experimenta.' },
+    { id: 'premio', desenho: 'trofeu', titulo: 'As notas viram prêmio', texto: 'No Sweet Awards, O Maestro levou o 1º lugar em Melhor Combo.' },
   ],
   botao: 'Quero participar',
+  edicao: 'Ver a edição Lovers',
 }
 
 export const TEMAS = {

@@ -412,26 +412,16 @@ const HOME = {
      sem marca de terceiro em destaque). Troca em fusão na forma fluida. */
   heroiCombos: [['2017.1', '01'], ['2019.1', '10'], ['2016', '04'], ['2017.2', '03'], ['2019.2', '05'], ['2019.1', '01']]
     .map(([code, n]) => fotoEdicao(code, n, 'Combo')),
-  /* 02 Como funciona — combos completos de casas diferentes (doce, salgado e
-     bebida à vista), em crossfade. Marca na legenda: o vínculo é do acervo
-     combos/ da Lovers. Nenhuma repete o herói (Canuto's, Basilico's, Maestro).
-     Escolhidas (14/10/2026) por manter o combo inteiro nos DOIS cortes da
-     moldura — 4:5 no desktop e 4:3 no celular; as horizontais perdiam itens. */
-  combos: ['paneer-patisserie', 'just-food-coffee', 'casa-de-taipa-tapiocaria', 'adocee-doceria', 'wow-cookies']
-    .map((slug) => ({
-      ...comboMain(slug),
-      legenda: `${BRAND_LIST.find((b) => b.slug === slug).name} · ${editionLabel(COMBO_EDITION)}`,
-    })),
-  /* Como funciona em mosaico (manual B5, Wilker 12/12): gente provando e mais
-     um combo inteiro ao lado dos cards. `publico` troca em fusão. */
-  mosaicoComo: {
-    gente: { src: '/images/lovers-publico/06.jpg', alt: 'Amigas posando juntas durante a edição Lovers do Sweet & Coffee Week', position: 'center 40%' },
-    combo: comboMain('jolie-cafe-patisserie'),
-    publico: [
-      { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
-      { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
-    ],
-    grupo: { src: '/images/lovers-publico/04.jpg', alt: 'Grupo de Sweet Lovers reunido durante a edição Lovers do Sweet & Coffee Week', position: 'center 45%' },
+  /* Como funciona (Wilker 22/12): um combo real do tema ao prêmio, tudo da
+     Lovers. A mesa do público tem os mesmos três itens da foto do combo, e a
+     placa de Melhor Combo aparece na mão da equipe. `proporcao` = a da foto. */
+  caminho: {
+    tema: { src: '/images/marcas-edicoes/2026.1/logo.png', alt: 'Selo da edição Lovers, especial de 10 anos do Sweet & Coffee Week', proporcao: 0.75 },
+    combo: {
+      src: '/images/combos/o-maestro-cafe/photo-09.jpg', alt: 'Combo d’O Maestro Café na edição Lovers: sanduíche, torta de morango e bebida vermelha com chantili', position: '46% center', proporcao: 1.5,
+    },
+    mesa: { src: '/images/lovers-publico/08.jpg', alt: 'Quatro Sweet Lovers à mesa com os combos da edição Lovers', position: 'center 70%', proporcao: 1 },
+    premio: { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com a Eline Eulália e as placas do Sweet Awards, entre elas a de 1º lugar em Melhor Combo', position: 'center 42%', proporcao: 0.75 },
   },
   /* 03 Em registros — a casa do depoimento, com os prêmios. */
   /* Portas (crítica 12/12): cada público com a sua foto real, no lugar do ícone. */
