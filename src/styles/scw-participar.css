@@ -26,6 +26,13 @@
 /* Sem encolher no clique: o transform prenderia o ::after no botão e o clique na foto se perderia. */
 .scw-raiz .qp-porta .scw-bt:active { transform: none; }
 .qp-porta .scw-bt::after { content: ''; position: absolute; inset: 0; }
+/* No mouse o botão vira chocolate: o amarelo do botão claro sumia na porta amarela. */
+@media (hover: hover) { .scw-raiz .qp-porta .scw-bt:hover { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); } }
+/* Lado a lado, título e texto ocupam duas linhas nas duas portas: fotos, títulos, textos e botões na mesma linha. */
+@media (min-width: 1001px) {
+  .scw-raiz .qp-porta :is(h2, p) { min-height: 2lh; }
+  .scw-raiz .qp-porta--casas h2 { max-width: 9ch; }
+}
 @media (hover: hover) and (min-width: 1001px) { .scw-raiz .qp-portas > .qp-porta:is(:hover, :has(:focus-visible)) { flex-grow: 1.18; } }
 .qp-porta:has(:focus-visible) { outline: 4px solid var(--scw-choco); outline-offset: -8px; }
 .qp-porta .scw-bt:focus-visible { outline: none; }
