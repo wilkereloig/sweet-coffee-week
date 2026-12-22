@@ -48,6 +48,7 @@
     "test:edicoes": "node --test tests/edicoes.test.mjs tests/edicoes-teclado.test.mjs",
     "test:edicoes-navegador": "node tests/edicoes-navegador.mjs",
     "test:awards-navegador": "node tests/awards-navegador.mjs",
+    "test:contato-navegador": "node tests/contato-navegador.mjs",
     "test:participar-navegador": "node tests/participar-navegador.mjs",
     "test:motion": "node tests/motion.mjs",
     "design:snapshot": "node tests/snapshot-design.mjs",

@@ -89,18 +89,16 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Proposta (`#proposta`, `data-mo-fora`): `submit_support_interest` via `lib/enviarFormulario.js`, lógica em `lib/supportInterest.js`; ao menos um contato (e-mail ou WhatsApp); erro junto do campo. (07-5 · 05)
 - Nunca afirmar "enviado" sem o banco confirmar; "Proposta registrada." só então. (07-5 · 05)
 
-## Contato — `/contato` · `#F8E4C1`
-- **Quem realiza** (Wilker, 15/12): seção da F2 Experience (`components/blocos/Realizadora.jsx`, texto em `conteudo/realizadora.js`) no sistema visual DA F2 (preto, magenta #E50053, caixa alta, símbolo saindo da borda, botão reto), antes do formulário (com "Toda mensagem… chega à equipe da F2") e na Home antes do agradecimento. Logo e símbolo dos vetores originais.
-- Blocos (15/12): Herói B2 com a busca como ação principal · Quem é você? (B18 na cor da página, 4 portas que abrem o assunto da central: sobre, participacao, parcerias, suporte) · central de dúvidas · formulário. Cor da página = magenta do manual (`--scw-pagina` #F10767, tinta chocolate); faixa de palavras saiu. (15/12)
-- Ordem: Abertura com a única busca (botão redondo da lupa ao lado do campo) · Quem é você? · Central de dúvidas · Falar com a equipe · F2 Experience. (22/12)
-- Abertura: a busca é a ação principal; H1 "Sua dúvida, respondida aqui." sem rótulo; lead com `{total}` real; altura do conteúdo (`min-height: 0`). (07-6 · 01)
-- Títulos com ícone (`TituloSecao`), rótulos sem caixa alta; as nove da Rota da Doçura ficam ocultas em `faqCentral.js` (`OCULTOS`); "Sugestão ou opinião" é o nome na tela, o banco recebe "Sugestão ou feedback" (`NOME_ASSUNTO`). (18/12)
-- Perguntas só de `src/data/faqCentral.js`; central fora do motor (`data-mo-fora`); `FAQPage` leva todas. (07-6)
-- Lista: "Comece por aqui" (`COMECE`) por padrão; "Todas" e busca de 10 em 10 com "Mostrar mais" (`LISTA`); só a primeira resposta abre sozinha. (07-6)
-- `contactFaq.js` NÃO é morto: `CONTACT_SUBJECTS` alimenta o formulário (`Mensagem.jsx`, `lib/contactRequest.js`). (07-6)
-- `mapa`, `regulamentoRota`, `regulamentoAwards`, `areaAvaliacao`, `pressKit` de `faqCentral.js` ficam `null` até existir a próxima edição; `null` = sem link. (07-6)
-- Falar com a equipe (`#mensagem`): triagem "Antes de escrever" ao lado do formulário (antes dele no celular); erro junto do campo (`aria-invalid` + `aria-describedby`), foco no primeiro, `noValidate`. (07-6 · 03)
-- Sem sucesso falso: `submitContact` só confirma com gravação; na falha, o texto fica. (07-6 · 03)
+## Contato — `/contato` · `#F10767`
+- Um caminho só (22/12): escolher o assunto → ver as respostas dele → escrever ali mesmo, com o assunto já preenchido. Substitui herói com busca + quatro portas + central por assunto + triagem + formulário.
+- Abertura (`.ctt-abre`): os seis assuntos em card com foto (`ASSUNTOS` em `conteudo/contato.js`, fotos em `fotosContato`), o escolhido em amarelo; busca ao lado do título. No celular os seis cabem acima da barra de abas e a busca vem depois deles.
+- Respostas: só de `src/data/faqCentral.js`. Toda pergunta aparece em algum assunto (`tests/faq-central.test.mjs`); "Vou provar" tem abas por tema; antes de escolher, "Comece por aqui" (`COMECE`, seleção editorial, nunca "as mais buscadas"). Sete à vista e "Mostrar todas"; uma aberta por vez, nenhuma abre sozinha. A busca troca a lista no mesmo lugar.
+- Caminho melhor que escrever vem antes das perguntas (`caminho`): casa e marca vão para o formulário próprio em Quero participar; problema com pedido, primeiro com a casa que vendeu.
+- Mensagem (`#mensagem`): balão amarelo, porque quem fala é a pessoa. Assunto preenchido pela escolha, dica do que contar por assunto; erro junto do campo (`aria-invalid` + `aria-describedby`), foco no primeiro, `noValidate`; "enviada" só com a gravação confirmada; falha não apaga o texto.
+- "Sugestão ou opinião" é o nome na tela, o banco recebe "Sugestão ou feedback" (`NOME_ASSUNTO`). `contactFaq.js` NÃO é morto: `CONTACT_SUBJECTS` alimenta o formulário.
+- As nove da Rota da Doçura ficam ocultas em `faqCentral.js` (`OCULTOS`); `mapa`, `regulamentoRota`, `regulamentoAwards`, `areaAvaliacao`, `pressKit` ficam `null` = sem link; `FAQPage` leva todas as perguntas. (07-6)
+- **Quem realiza** (Wilker, 15/12): seção da F2 Experience (`components/blocos/Realizadora.jsx`, texto em `conteudo/realizadora.js`) no sistema visual DA F2, fechando a página (com "Toda mensagem… chega à equipe da F2") e na Home. Logo e símbolo dos vetores originais.
+- Teste: `npm run test:contato-navegador` (o envio é respondido no teste, nada chega ao banco).
 
 ## Em breve — `/em-breve`
 - `institutional/EmBreve.jsx`; gate `COMING_SOON_PUBLICATION` (não mexer, A3); única página com `motion-system.css` + `useRevealOnScroll.js`; não tocar sem pedido. (07-7)

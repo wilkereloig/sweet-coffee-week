@@ -157,14 +157,6 @@
 .pa-hero .pa-hero__lead     { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 420ms both; }
 .pa-hero .pa-hero__acoes    { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 540ms both; }
 
-/* --- Contato (abertura compacta) ----------------------------------------- */
-.ctt-abertura .scw-hero-banda      { animation: moSurge var(--mo-longo) var(--mo-ease) both; }
-.ctt-abertura .ctt-abertura__titulo { animation: moSobe var(--mo-entra) var(--mo-mola) 230ms both; }
-.ctt-abertura .ctt-abertura__lead   { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 360ms both; }
-/* As ações fecham a sequência, como nos outros heróis. O atraso de 470ms era
-   do bloco de apoio à direita, que saiu quando a abertura virou coluna única. */
-.ctt-abertura .ctt-abertura__acoes  { animation: moSobeCurto var(--mo-entra) var(--mo-mola) 470ms both; }
-
 /* --- Sweet Awards --------------------------------------------------------
    A banda de foto surge; o texto não anima. A escada da vitrine dos
    vencedores saiu com ela em 06/08/2026 — o pódio agora se monta na seção 02. */
@@ -211,25 +203,21 @@
 }
 
 /* Links de texto com seta (o vocabulário `__cta` / `__link` se repete no site) */
-.hm-link svg,
-.ctt-porta__link svg { transition: transform var(--mo-estado) var(--mo-mola); }
+.hm-link svg { transition: transform var(--mo-estado) var(--mo-mola); }
 
 @media (hover: hover) {
-  .hm-link:hover svg,
-  .ctt-porta__link:hover svg { transform: translateX(5px); }
+  .hm-link:hover svg { transform: translateX(5px); }
 }
 
 /* Card sem link não recebe hover: elevação sem destino é decoração (§5) e
    promete uma ação que não existe. Os cards com destino que levantavam
-   (`.hm-rota`, `.ctt-porta`) saíram das páginas em out/2026. */
+   (`.hm-rota`) saíram das páginas em out/2026. */
 
 /* Linhas e botões que abrem conteúdo (matérias, acordeões) */
 .hm-materia,
 .hm-linha,
-.ctt-item__botao,
 .swa-edicao__botao { transition: background var(--mo-estado) var(--mo-ease), color var(--mo-rapido) var(--mo-ease); }
-.swa-edicao__seta,
-.ctt-item__sinal { transition: transform var(--mo-estado) var(--mo-mola); }
+.swa-edicao__seta { transition: transform var(--mo-estado) var(--mo-mola); }
 
 /* Toque: onde não há ponteiro, o hover vira resposta ao apertar (§5, §21).
    Este bloco não precisa mais desfazer hover um a um — desde ago/2026 TODA
@@ -246,7 +234,6 @@
   .scw-btn:active,
   .hm-materia:active,
   .hm-linha:active,
-  .ctt-item__botao:active,
   .swa-edicao__botao:active,
   .edx-cartao:active,
   .edx-seq__item:active,
@@ -260,18 +247,12 @@
   .scw-topo:active { transform: scale(.94); }
 
   /* pílulas e anos: só o suficiente para acusar o toque sem parecer que caiu */
-  .ctt-cat:active,
-  .ctt-limpar:active,
   .edx-anos__ano:active,
   .scw-aba:active { transform: scale(.96); }
 
   /* links de texto com filete ou seta: não escalam (o texto borra), escurecem */
   .hm-link:active,
   .hm-imprensa__toggle:active,
-  .ctt-porta__link:active,
-  .ctt-item__link:active,
-  .ctt-ok__acao:active,
-  .ctt-direto a:active,
   .f2-realiza__cta:active,
   .scw-footer__nav a:active,
   .scw-footer__insta:active,
@@ -492,7 +473,6 @@ main.page-enter { animation: moPagina 300ms var(--mo-ease) both; }
   .scw-hero *,
   .scw-abre *,
   .pa-hero *,
-  .ctt-abertura *,
   .swa-hero *,
   .scw-folha__nav > a,
   .scw-folha.is-fechando,

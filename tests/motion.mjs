@@ -33,7 +33,7 @@ const TELAS = [
   { nome: 'celular', w: 390, h: 844, phone: true },
 ]
 const TITULO_HEROI =
-  '.aw-abre h1, .scw-hero__titulo, .scw-abre__titulo, .pa-hero__titulo, .ctt-abertura__titulo, .swa-hero .scw-h1, ' +
+  '.aw-abre h1, .scw-hero__titulo, .scw-abre__titulo, .pa-hero__titulo, .ctt-abre h1, .swa-hero .scw-h1, ' +
   '.ed-linha .scw-h1'
 
 const falhas = []

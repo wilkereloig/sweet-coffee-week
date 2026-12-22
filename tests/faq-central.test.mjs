@@ -71,3 +71,25 @@ test('"Comece por aqui" só aponta para perguntas que existem', async () => {
   for (const id of COMECE.perguntas) assert.ok(ids.has(id), `id inexistente em COMECE: ${id}`)
   assert.equal(new Set(COMECE.perguntas).size, COMECE.perguntas.length, 'id repetido em COMECE')
 })
+
+/* Contato (22/12/2026): a página só mostra perguntas por assunto. Pergunta fora
+   de todos os assuntos existiria no código e nunca na tela. */
+test('toda pergunta aparece em um assunto do Contato, com envio aceito pelo banco', async () => {
+  const { ASSUNTOS } = await import('../src/data/conteudo/contato.js')
+  const { CONTACT_SUBJECTS } = await import('../src/data/contactFaq.js')
+  const { respostasDoAssunto } = await import('../src/pages/contato/respostas.js')
+  const vistas = new Set()
+  for (const a of ASSUNTOS) {
+    assert.ok(CONTACT_SUBJECTS.includes(a.envio), `envio desconhecido em "${a.id}": ${a.envio}`)
+    if (a.perguntas) assert.equal(respostasDoAssunto(a).length, a.perguntas.length, `id inexistente em "${a.id}"`)
+    for (const tema of a.cats || [null]) for (const q of respostasDoAssunto(a, tema)) vistas.add(q.id)
+  }
+  assert.deepEqual(perguntas.filter((q) => !vistas.has(q.id)).map((q) => q.id), [])
+})
+
+test('a busca do Contato ignora acento e exige todos os termos', async () => {
+  const { buscarRespostas } = await import('../src/pages/contato/respostas.js')
+  assert.ok(buscarRespostas('patrocinio').some((q) => q.id === 'como-patrocinar-ou-apoiar'))
+  assert.equal(buscarRespostas('  ').length, 0)
+  assert.equal(buscarRespostas('lactose zzz').length, 0)
+})

@@ -39,8 +39,8 @@ import { useEffect } from 'react'
    Formulário e central de dúvidas ficam FORA, não "em bloco": quem chega para
    preencher ou consultar não espera uma entrada animada para começar (§6.15). */
 const FORA =
-  '[data-mo-fora], form, .ctt-perguntas, .ctt-cats, ' +
-  '.scw-hero, .scw-abre, .pa-hero, .ctt-abertura, .swa-hero, ' +
+  '[data-mo-fora], form, ' +
+  '.scw-hero, .scw-abre, .pa-hero, .swa-hero, ' +
   '.scw-marquee, .scw-header, .scw-folha, .scw-abas'
 
 /* Rótulo de seção: reinicia a contagem da sequência. */
@@ -51,12 +51,11 @@ const GRADE =
   'ul, ol, dl, [data-mo-sequencia], ' +
   '.hm-ingredientes, .hm-mosaico, .hm-voz, .hm-festival, ' +
   '.pa-palco__marcas, .pa-numeros, .pa-onde, ' +
-  '.ctt-colunas, ' +
   '.swa-cats, .swa-edicoes, .swa-podio, .swa-hall, .swa-hist-cats, .swa-trilha'
 
 /* Listas longas ou de leitura concentrada: entram como bloco único, sem
    sequência item a item. */
-const SEM_SEQUENCIA = '[data-mo-bloco], .ctt-perguntas, .ctt-cats, .pa-veiculos, .swa-edicao__cats, #hm-materias'
+const SEM_SEQUENCIA = '[data-mo-bloco], .pa-veiculos, .swa-edicao__cats, #hm-materias'
 
 /* Tudo que pode receber entrada própria. A ordem aqui não importa: o filtro de
    profundidade abaixo é que decide quem sobra. */

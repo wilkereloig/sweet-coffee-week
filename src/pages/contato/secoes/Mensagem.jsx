@@ -1,164 +1,80 @@
 /*
- * 03 Falar com a equipe — a triagem e o formulário na MESMA seção.
- *
- * Eram duas seções seguidas: "Cada assunto tem uma porta certa" (três cards) e
- * "Não achou sua resposta? Escreva para a gente" (formulário) — que repetia a
- * chamada "Não encontrou sua dúvida?" da central logo acima. Agora a triagem é
- * a coluna "Antes de escrever", ao lado do formulário (embaixo dele não: no
- * celular ela vem ANTES, que é quando ela evita uma mensagem no lugar errado).
- *
- * Formulário: rótulo real em cada campo, erro junto do campo (aria-invalid +
- * aria-describedby), estado de envio, sucesso e falha. Só diz "enviada" quando
- * a gravação confirma (useFormularioContato → submitContact).
+ * A mensagem, num balão: aqui quem fala é a pessoa. Rótulo real em cada campo,
+ * erro junto do campo, e "enviada" só quando a gravação confirma
+ * (useFormularioContato → submitContact).
  */
 import React from 'react'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../../config/channels'
 import { CONTACT_SUBJECTS } from '../../../data/contactFaq'
-import ScwIcon from '../../../components/IconeSite'
-import Seta from '../../../components/Seta'
+import IconeSCW from '../../../components/IconeSCW'
 import { NotaPrivacidade } from '../../../components/NotaPrivacidade'
-import { TituloSecao } from '../../../components/TituloSecao'
-import { CAMINHOS, FORMULARIO as F, MENSAGEM, NOME_ASSUNTO } from '../../../data/conteudo/contato'
+import { FORMULARIO as F, NOME_ASSUNTO } from '../../../data/conteudo/contato'
 import { idCampo, useFormularioContato } from '../useFormularioContato'
 
-function Campo({ chave, form, erros, mudarCampo, cheio, children }) {
+const LinkInstagram = () => <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{INSTAGRAM_HANDLE}</a>
+
+function Campo({ chave, form, erros, mudarCampo, dica, children }) {
+  const id = idCampo(chave)
   const erro = erros[chave]
-  const idErro = `${idCampo(chave)}-erro`
-  const props = {
-    id: idCampo(chave),
-    name: chave,
-    value: form[chave],
-    onChange: mudarCampo(chave),
-    required: true,
-    'aria-invalid': erro ? true : undefined,
-    'aria-describedby': erro ? idErro : undefined,
-  }
+  const descricao = [dica && `${id}-dica`, erro && `${id}-erro`].filter(Boolean).join(' ')
   return (
-    <div className={`scw-campo ctt-campo${cheio ? ' ctt-campo--full' : ''}${erro ? ' is-erro' : ''}`}>
-      <label htmlFor={idCampo(chave)}>{F.campos[chave].rotulo}</label>
-      {children(props)}
-      {erro && (
-        <span id={idErro} className="ctt-campo__erro">
-          <ScwIcon nome="erro" tamanho={16} />
-          {erro}
-        </span>
-      )}
+    <div className="scw-form__campo scw-form__campo--largo">
+      <label htmlFor={id}>{F.campos[chave].rotulo}</label>
+      {dica && <p className="ctt-dica" id={`${id}-dica`}>{dica}</p>}
+      {children({
+        id, name: chave, value: form[chave], onChange: mudarCampo(chave), required: true,
+        'aria-invalid': erro ? true : undefined, 'aria-describedby': descricao || undefined,
+      })}
+      {erro && <p className="scw-form__erro" id={`${id}-erro`}>{erro}</p>}
     </div>
   )
 }
 
-function Formulario() {
-  const { form, erros, estado, mudarCampo, enviar, recomecar } = useFormularioContato()
+export function Mensagem({ assunto }) {
+  const { form, erros, estado, mudarCampo, definirAssunto, enviar, recomecar } = useFormularioContato()
   const okRef = React.useRef(null)
-  React.useEffect(() => { if (estado === 'ok' && okRef.current) okRef.current.focus() }, [estado])
-
-  if (estado === 'ok') {
-    return (
-      <div className="ctt-ok" role="status" tabIndex={-1} ref={okRef}>
-        <span className="ctt-ok__selo" aria-hidden="true"><ScwIcon nome="feito" tamanho={24} /></span>
-        <strong>{F.okTitulo}</strong>
-        <p>{F.okTexto}</p>
-        <button type="button" className="scw-btn ctt-ok__acao" onClick={recomecar}>{F.okDeNovo}</button>
-      </div>
-    )
-  }
+  const envio = assunto?.envio
+  React.useEffect(() => { if (envio) definirAssunto(envio) }, [envio, definirAssunto])
+  React.useEffect(() => { if (estado === 'ok') okRef.current?.focus() }, [estado])
 
   const enviando = estado === 'enviando'
   const base = { form, erros, mudarCampo }
   const c = F.campos
   return (
-    <form className="ctt-form" onSubmit={enviar} noValidate aria-busy={enviando || undefined} aria-labelledby="ctt-form-titulo">
-      <p id="ctt-form-titulo" className="ctt-form__titulo">{F.titulo}</p>
-      <p className="ctt-form__obrigatorio">{F.obrigatorio}</p>
-      <div className="ctt-form__grade">
-        <Campo chave="name" {...base}>
-          {(p) => <input {...p} placeholder={c.name.exemplo} autoComplete={c.name.autoComplete} />}
-        </Campo>
-        <Campo chave="email" {...base}>
-          {(p) => <input {...p} type="email" inputMode="email" placeholder={c.email.exemplo} autoComplete={c.email.autoComplete} />}
-        </Campo>
-        <Campo chave="subject" cheio {...base}>
-          {(p) => (
-            <select {...p}>
-              <option value="">{c.subject.vazio}</option>
-              {CONTACT_SUBJECTS.map((a) => <option key={a} value={a}>{NOME_ASSUNTO[a] || a}</option>)}
-            </select>
-          )}
-        </Campo>
-        <Campo chave="message" cheio {...base}>
-          {(p) => <textarea {...p} rows={5} placeholder={c.message.exemplo} />}
-        </Campo>
-      </div>
-
-      {estado === 'erro' && (
-        <p className="ctt-form__aviso" role="alert">
-          <ScwIcon nome="alerta" tamanho={20} />
-          <span>
-            {F.erro}{' '}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{INSTAGRAM_HANDLE}</a>.
-          </span>
-        </p>
+    <div id="mensagem" className="ctt-mensagem">
+      {estado === 'ok' ? (
+        <div className="ctt-mensagem__balao scw-form__feito" role="status" tabIndex={-1} ref={okRef}>
+          <IconeSCW nome="sucesso" cor="#3D1308" cor2="#FEF0DD" tamanho={48} />
+          <h3>{F.okTitulo}</h3>
+          <p>{F.okTexto}</p>
+          <button type="button" className="scw-saiba" onClick={recomecar}>{F.okDeNovo}</button>
+        </div>
+      ) : (
+        <div className="ctt-mensagem__balao">
+          <h2 id="ctt-form-titulo" tabIndex={-1}>{F.titulo}</h2>
+          <p className="ctt-mensagem__prazo">{F.prazo}</p>
+          <form className="scw-form" onSubmit={enviar} noValidate aria-busy={enviando || undefined} aria-labelledby="ctt-form-titulo">
+            <Campo chave="subject" {...base}>
+              {(p) => (
+                <select {...p}>
+                  <option value="">{c.subject.vazio}</option>
+                  {CONTACT_SUBJECTS.map((a) => <option key={a} value={a}>{NOME_ASSUNTO[a] || a}</option>)}
+                </select>
+              )}
+            </Campo>
+            <Campo chave="message" dica={assunto?.envio === form.subject ? assunto?.dica : null} {...base}>{(p) => <textarea {...p} rows={4} />}</Campo>
+            <Campo chave="name" {...base}>{(p) => <input {...p} type="text" autoComplete={c.name.autoComplete} />}</Campo>
+            <Campo chave="email" {...base}>{(p) => <input {...p} type="email" inputMode="email" autoComplete={c.email.autoComplete} />}</Campo>
+            <div className="scw-form__fim">
+              <button type="submit" className="scw-bt d-contato" disabled={enviando}>{enviando ? F.enviando : F.enviar}</button>
+              {estado === 'erro' && <p className="scw-form__erro" role="alert">{F.erro} <LinkInstagram />.</p>}
+            </div>
+          </form>
+          <NotaPrivacidade className="ctt-mensagem__nota" texto={F.nota} />
+        </div>
       )}
-
-      <div className="ctt-form__pe">
-        <NotaPrivacidade className="ctt-form__nota" texto={F.nota} />
-        <button type="submit" className="scw-btn ctt-btn-choco ctt-enviar" disabled={enviando}>
-          {enviando ? F.enviando : F.enviar} <Seta size={17} />
-        </button>
-      </div>
-      <p className="scw-sr" role="status">{enviando ? F.enviandoAviso : ''}</p>
-    </form>
-  )
-}
-
-export function Mensagem({ verAssunto }) {
-  return (
-    <section id="mensagem" className="ctt-sec ctt-sec--bege ctt-falar" aria-labelledby="ctt-mensagem-titulo">
-      <div className="ctt-falar__cabeca">
-        <TituloSecao id="ctt-mensagem-titulo" desenho="envelope">{MENSAGEM.titulo}</TituloSecao>
-        <p className="ctt-falar__lead">{MENSAGEM.lead}</p>
-      </div>
-
-      <div className="ctt-falar__grade">
-        <div className="ctt-caminhos">
-          <p id="ctt-caminhos-rotulo" className="ctt-caminhos__rotulo">{MENSAGEM.caminhosRotulo}</p>
-          <ul className="ctt-caminhos__lista" aria-labelledby="ctt-caminhos-rotulo">
-            {CAMINHOS.map((k) => (
-              <li key={k.chave} className="ctt-caminho">
-                <span className="scw-disco ctt-caminho__ic" style={{ '--c': k.cor, '--tinta': k.tinta }} aria-hidden="true">
-                  <ScwIcon nome={k.icone} tamanho={32} cor={k.tinta} cor2={k.apoio} />
-                </span>
-                <div className="ctt-caminho__texto">
-                  <strong>{k.titulo}</strong>
-                  <span>{k.texto}</span>
-                  {k.rota ? (
-                    <a className="ctt-porta__link" href={`#${k.rota}`}>{k.link} <Seta size={16} /></a>
-                  ) : (
-                    <a
-                      className="ctt-porta__link"
-                      href="#perguntas"
-                      onClick={(e) => { e.preventDefault(); verAssunto(k.assunto) }}
-                    >
-                      {k.link} <Seta size={16} />
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="ctt-direto">
-            <span>{MENSAGEM.diretoTexto}</span>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-              <ScwIcon nome="instagram" tamanho={24} /> {INSTAGRAM_HANDLE}
-            </a>
-          </p>
-        </div>
-
-        <div className="ctt-falar__form" data-mo-fora>
-          <Formulario />
-        </div>
-      </div>
-    </section>
+      <p className="ctt-mensagem__direto">{F.direto} <LinkInstagram /></p>
+    </div>
   )
 }
 

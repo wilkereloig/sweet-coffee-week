@@ -314,13 +314,6 @@ const HEROES = {
     { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 45%', mobilePosition: 'center 45%' },
     { src: '/images/participantes-lojas/10.jpg', alt: 'Visita a uma loja participante do Sweet & Coffee Week', position: 'center 30%', mobilePosition: 'center 30%' },
   ],
-  /* Portas de "Quem é você?" no Contato: gente do festival, sem personagem. */
-  contatoPortas: [
-    { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
-    { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
-    { src: '/images/momentos/01.jpg', alt: 'Eline Eulália com convidados diante de uma mesa de doces', position: 'center 35%' },
-    { src: '/images/sweet-lovers/04.jpg', alt: 'Sweet Lovers durante uma edição do Sweet & Coffee Week', position: 'center 55%' },
-  ],
   'historico-awards': [
     { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 55%', mobilePosition: 'center 40%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe d’O Maestro Café reunida com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 60%', mobilePosition: 'center 45%' },
@@ -983,6 +976,20 @@ const QUERO_PARTICIPAR = {
   },
   marcas: [{ src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' }],
 }
+/* Os seis assuntos do Contato: gente do festival, sem personagem em destaque. */
+const FOTOS_CONTATO = {
+  provar: { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 62%' },
+  casa: { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: '46% 60%' },
+  marca: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa em uma casa participante do Sweet & Coffee Week', position: 'center 60%' },
+  imprensa: { src: '/images/imprensa/01.jpg', alt: 'Wow Cookies em estúdio de TV, na cobertura de imprensa do Sweet & Coffee Week', position: 'center 30%' },
+  problema: { src: '/images/sweet-lovers/04.jpg', alt: 'Sweet Lovers durante uma edição do Sweet & Coffee Week', position: '50% 50%' },
+  opiniao: { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos em uma casa participante do Sweet & Coffee Week', position: '50% 38%' },
+}
+/** Foto de um assunto do Contato (ids de conteudo/contato.js), ou `null`. */
+export function fotosContato(id) {
+  return FOTOS_CONTATO[id] || null
+}
+
 export function fotosQueroParticipar(chave) {
   return QUERO_PARTICIPAR[chave]
 }

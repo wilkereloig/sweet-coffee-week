@@ -1,583 +1,101 @@
 /* ============================================================================
-   Contato — central de dúvidas e formulário (abertura e portas: scw-blocos.css)
-   Página em src/pages/contato/ (uma seção por arquivo). Só tokens/paleta de
-   `scw-2026.css`; nenhuma cor nova. Duas vozes (§6.5): Slab nos títulos, Nexa
-   (`--scw-font-ui`) na interface, Nexa Text (`--scw-font-texto`) na leitura —
-   migrado do alias legado `--scw-font` em 12/10/2026.
-
-   ⚠️ O reset `.scw-raiz a { color: inherit }` (0,1,1) vence classe solta
-   (0,1,0): toda cor de link aqui vem prefixada por `.scw-raiz` (§10.1).
+   Contato — escolher o assunto, ver as respostas, escrever ali (22/12/2026).
+   Prefixo `.ctt-`. Regras: docs/regras/07-paginas-regras.md.
    ========================================================================= */
 
-/* --- seções --------------------------------------------------------------- */
-.ctt-sec { padding: var(--scw-sec-y) var(--scw-trilho); }
-.ctt-sec--creme { background: var(--scw-creme); }
-.ctt-sec--bege  { background: var(--scw-bege); }
-.ctt-sec[id] { scroll-margin-top: clamp(120px, 14vw, 200px); }
+/* --- abertura: seis assuntos com foto -------------------------------------- */
+.ctt-abre { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 2.6vw, 44px); padding: 196px var(--scw-trilho) clamp(36px, 4vw, 64px); background: var(--scw-magenta); color: var(--scw-creme); }
+.ctt-abre__topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.scw-raiz .ctt-abre h1 { margin: 0; max-width: 13ch; font: 900 clamp(44px, 5.2vw, 96px)/.98 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
+.scw-raiz .ctt-abre h1:focus, .scw-raiz :is(#ctt-respostas-titulo, #ctt-form-titulo):focus { outline: 0; box-shadow: none; }
+.ctt-abre h1 em { color: var(--scw-amarelo); font-style: italic; }
+.ctt-busca { flex: 0 1 400px; min-width: 0; }
+.ctt-busca label { display: block; margin-bottom: 10px; font: 900 19px/1.2 var(--scw-font-slab); }
+.ctt-busca > div { position: relative; }
+.scw-raiz .ctt-busca input { width: 100%; height: 60px; padding: 0 68px 0 24px; border: 0; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 400 17px var(--scw-font-texto); }
+.ctt-busca input::placeholder { color: var(--scw-marrom); opacity: 1; }
+.ctt-busca input::-webkit-search-cancel-button { display: none; }
+.ctt-busca button { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--scw-amarelo); cursor: pointer; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
+.ctt-busca button:active { scale: .95; }
+.scw-raiz .ctt-busca :is(input, button):focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
 
-/* Botão do sistema em tamanho "linha" (46px). */
-.ctt-btn-mini { min-height: 46px; padding: 13px 20px; font-size: 14px; }
-.scw-raiz .ctt-btn-choco { background: var(--scw-choco); color: var(--scw-creme); }
-@media (hover: hover) {
-  .scw-raiz .ctt-btn-choco:hover { background: var(--scw-marrom); }
-}
-.scw-raiz .ctt-btn-choco:active { transform: translateY(1px); }
+.scw-raiz .ctt-assuntos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.1vw, 18px); margin: 0; padding: 0; list-style: none; }
+.scw-raiz .ctt-assuntos button { display: grid; grid-template: auto 1fr / minmax(0, 1fr); width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: var(--scw-r); background: var(--scw-creme); color: var(--scw-choco); text-align: left; cursor: pointer; transition: background-color var(--mo-estado, 300ms) var(--mo-ease), scale var(--mo-estado, 300ms) var(--mo-ease); }
+.ctt-assuntos__foto { display: block; aspect-ratio: 1; overflow: hidden; }
+.scw-raiz .ctt-assuntos__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--mo-ease); }
+.ctt-assuntos__nome { display: flex; align-items: center; gap: 10px; min-height: 84px; padding: 12px 14px; }
+.ctt-assuntos__nome > :first-child { flex: none; }
+.ctt-assuntos__nome b { min-width: 0; font: 900 clamp(17px, 1.35vw, 22px)/1.08 var(--scw-font-slab); letter-spacing: -.01em; text-wrap: balance; }
+.scw-raiz .ctt-assuntos button:hover img { scale: 1.05; }
+.scw-raiz .ctt-assuntos button:active { scale: .975; }
+.scw-raiz .ctt-assuntos button[aria-pressed="true"] { background: var(--scw-amarelo); }
+.scw-raiz .ctt-assuntos button:focus-visible { outline: 4px solid var(--scw-choco); outline-offset: 3px; }
 
-/* Seta dos links de texto: avança no hover, como a do botão (§6.15). */
-.ctt-ponte__link svg,
-.ctt-item__link svg { transition: transform var(--mo-estado) var(--mo-mola); }
-@media (hover: hover) {
-  .ctt-ponte__link:hover svg,
-  .ctt-item__link:hover svg { transform: translateX(4px); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .ctt-ponte__link svg,
-  .ctt-item__link svg { transition: none; }
-}
+/* --- respostas à esquerda, mensagem à direita ------------------------------- */
+.ctt-respostas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 40%); align-items: start; gap: clamp(32px, 5vw, 104px); padding: clamp(48px, 5vw, 88px) var(--scw-trilho); background: var(--scw-creme); color: var(--scw-choco); scroll-margin-top: 90px; }
+.ctt-respostas__lado { min-width: 0; }
+.ctt-respostas__topo { scroll-margin-top: 170px; }
+.scw-raiz .ctt-respostas__topo .scw-tit { margin: 0 0 clamp(18px, 2vw, 28px); }
+.scw-raiz .ctt-respostas__conta { max-width: 52ch; margin: 0 0 24px; font: 400 18px/1.5 var(--scw-font-texto); }
+.ctt-caminho { display: grid; justify-items: start; gap: 16px; margin-bottom: 24px; padding: 22px 24px; border-radius: var(--scw-r); background: var(--scw-bege); }
+.scw-raiz .ctt-caminho p { max-width: 54ch; margin: 0; font: 700 18px/1.4 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .ctt-temas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.ctt-temas button { min-height: 44px; padding: 6px 18px; border: 0; border-radius: 999px; background: var(--scw-bege); color: var(--scw-choco); font: 700 16px/1.2 var(--scw-font-texto); cursor: pointer; transition: background-color var(--mo-estado, 300ms) var(--mo-ease), color var(--mo-estado, 300ms) var(--mo-ease); }
+.ctt-temas button:hover { background: color-mix(in srgb, var(--scw-amarelo) 45%, var(--scw-bege)); }
+.ctt-temas button[aria-pressed="true"] { background: var(--scw-choco); color: var(--scw-creme); }
+.ctt-temas button:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 2px; }
+.ctt-respostas .scw-perguntas__lista button { font-size: clamp(18px, 1.35vw, 22px); min-height: 66px; }
+.ctt-respostas .scw-perguntas__resposta .scw-saiba { margin: 0; }
+.ctt-respostas__foto { overflow: hidden; border-radius: var(--scw-r); }
+.scw-raiz .ctt-respostas__foto img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; }
+.ctt-respostas__fim { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 18px; }
+.scw-raiz .ctt-respostas__fim .scw-saiba { margin: 0; border: 0; background: none; cursor: pointer; }
 
-/* ============================================================================
-   02 Central de dúvidas — índice editorial + resultados
-   ========================================================================= */
-.ctt-colunas {
-  display: grid;
-  grid-template-columns: minmax(220px, 268px) minmax(0, 1fr);
-  gap: clamp(24px, 2.8vw, 52px);
-  align-items: start;
-}
-.ctt-lateral {
-  display: grid;
-  gap: 22px;
-  min-width: 0;
-  position: sticky;
-  top: 116px;
-}
-/* ⚠️ min-width: 0 nos filhos da grade: sem ele o invólucro cresce até a largura
-   da fita de chips (~2.000px) e a fita deixa de rolar — no celular os últimos
-   assuntos ficavam inalcançáveis, cortados pelo `overflow-x: clip` da raiz. */
-.ctt-busca,
-.ctt-assuntos { min-width: 0; }
-.ctt-lateral__rotulo {
-  display: block;
-  margin: 0 0 6px;
-  font: 700 15px/1.25 var(--scw-font-ui);
-  color: var(--scw-marrom);
-}
+/* A mensagem é um balão: aqui quem fala é a pessoa. */
+.ctt-mensagem { position: sticky; top: 176px; min-width: 0; scroll-margin-top: 170px; }
+.ctt-mensagem__balao { position: relative; max-width: none; padding: clamp(24px, 2.4vw, 40px); border-radius: var(--scw-r-balao); background: var(--scw-amarelo); color: var(--scw-choco); }
+.ctt-mensagem__balao:focus { outline: 0; }
+.ctt-mensagem__balao::after { content: ''; position: absolute; bottom: -21px; left: 56px; width: 38px; height: 22px; background: inherit; clip-path: polygon(0 0, 100% 0, 18% 100%); }
+.scw-raiz .ctt-mensagem h2 { margin: 0; font: 900 clamp(26px, 2.1vw, 36px)/1.05 var(--scw-font-slab); letter-spacing: -.02em; text-wrap: balance; }
+.scw-raiz .ctt-mensagem__prazo { margin: 8px 0 20px; font: 400 17px/1.4 var(--scw-font-texto); }
+.ctt-mensagem .scw-form { gap: 14px; }
+.scw-raiz .ctt-mensagem .scw-form__fim button { justify-content: center; padding-inline: 28px; }
+.ctt-mensagem .scw-form__campo { gap: 6px; }
+.scw-raiz .ctt-dica { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); }
+.ctt-mensagem__nota { display: block; margin-top: 14px; font: 400 15px/1.5 var(--scw-font-texto); }
+.ctt-mensagem :is(.ctt-mensagem__nota, .ctt-mensagem__direto, .scw-form__erro) a { color: inherit; font-weight: 700; text-decoration: underline 2px; text-underline-offset: 4px; }
+.scw-raiz .ctt-mensagem__direto { margin: 34px 0 0; font: 400 17px/1.4 var(--scw-font-texto); }
+.ctt-mensagem__direto a { display: inline-block; padding: 11px 0; }
+/* Notebook baixo: o formulário não cabe na tela, então rola com a página. */
+@media (max-height: 900px) { .ctt-mensagem { position: relative; top: auto; } }
 
-/* Busca da central = linha com traço inferior. A altura é do <input> (44px),
-   não do contêiner: clicar no padding de um flex não foca o campo (§10.2). */
-.ctt-busca__linha {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 2px;
-  border-bottom: 2px solid var(--scw-choco);
-  color: var(--scw-marrom);
+/* --- celular e tablet ------------------------------------------------------ */
+@media (max-width: 1000px) {
+  .ctt-abre { padding: 146px var(--scw-trilho) 28px; gap: 20px; }
+  /* No celular a escolha vem logo depois do título; a busca fecha a abertura. */
+  .ctt-abre__topo { display: contents; }
+  .ctt-assuntos { order: 1; }
+  .ctt-busca { order: 2; }
+  .scw-raiz .ctt-abre h1 { max-width: none; font-size: clamp(34px, 9.6vw, 68px); }
+  .ctt-busca label { margin-bottom: 8px; font-size: 18px; }
+  .scw-raiz .ctt-busca input { height: 54px; }
+  .ctt-busca button { top: 5px; right: 5px; width: 44px; height: 44px; }
+  .scw-raiz .ctt-assuntos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+  .scw-raiz .ctt-assuntos button { border-radius: var(--scw-r-cel); }
+  .ctt-assuntos__foto { aspect-ratio: 2.3; }
+  .ctt-assuntos__nome { min-height: 60px; padding: 8px 8px 8px 10px; gap: 8px; }
+  .ctt-assuntos__nome > :first-child { width: 26px; height: 26px; }
+  .ctt-assuntos__nome b { font-size: 16px; }
+  .ctt-respostas__foto { display: none; } /* já está no card; aqui vai direto ao formulário */
+  .ctt-respostas { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 36px 44px; scroll-margin-top: 70px; }
+  .ctt-respostas__topo { scroll-margin-top: 130px; }
+  .ctt-mensagem { position: relative; top: auto; scroll-margin-top: 120px; }
+  .ctt-mensagem__balao { padding: 24px 20px; border-radius: 26px; }
+  .ctt-caminho { padding: 18px 20px; border-radius: var(--scw-r-cel); }
+  .scw-raiz .ctt-temas { flex-wrap: nowrap; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scrollbar-width: none; }
+  .ctt-temas::-webkit-scrollbar { display: none; }
+  .ctt-temas li { flex: none; }
 }
-.ctt-busca__linha > svg { flex: 0 0 auto; }
-.ctt-busca__linha input {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--scw-choco);
-  font: 400 16px/1.2 var(--scw-font-texto);
-}
-.ctt-busca__linha input::placeholder { color: color-mix(in srgb, var(--scw-marrom) 80%, transparent); }
-
-.ctt-cats {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-}
-/* Sem `flex:0 0 auto` os chips colapsam quando a lista vira linha no celular. */
-.ctt-cats > li { flex: 0 0 auto; min-width: 0; list-style: none; }
-
-.ctt-cat {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
-  width: 100%;
-  min-height: 44px;
-  padding: 12px 2px 11px;
-  border: 0;
-  border-bottom: 1px solid var(--scw-filete);
-  border-radius: 0;
-  background: transparent;
-  color: var(--scw-marrom);
-  font: 400 15px/1.25 var(--scw-font-ui);
-  text-align: left;
-  cursor: pointer;
-  transition: var(--scw-transicao);
-}
-@media (hover: hover) {
-  .ctt-cat:hover { color: var(--scw-choco); }
-}
-/* Ativo por PESO + sublinhado (a Nexa só tem 400 e 700) — nunca só cor. */
-.ctt-cat.is-ativa {
-  color: var(--scw-choco);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-  /* Bege (cor desta página) sobre creme dá 1,1:1 — vai a variante "sobre creme". */
-  text-decoration-color: var(--scw-pagina-sobre-creme);
-}
-.ctt-cat__n {
-  flex: 0 0 auto;
-  font: 700 13px/1 var(--scw-font-ui);
-  font-variant-numeric: tabular-nums;
-  color: var(--scw-marrom);
-}
-
-.ctt-resultados { min-width: 0; scroll-margin-top: clamp(120px, 14vw, 200px); }
-.ctt-resultados__topo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
-  margin: 0 0 14px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--scw-filete);
-}
-.ctt-resultados__titulo {
-  margin: 0;
-  font: 900 clamp(20px, 1.8vw, 26px)/1.1 var(--scw-font-black);
-  letter-spacing: -.03em;
-  color: var(--scw-choco);
-}
-/* Recebe foco por script ("Buscar", "Ver dúvidas de suporte") — foco de
-   leitura, não de controle: sem anel, como o #conteudo da casca. */
-.scw-raiz .ctt-resultados .ctt-resultados__titulo:focus-visible { outline: none; }
-.ctt-resultados__contagem {
-  margin: 0;
-  font: 700 14px/1.3 var(--scw-font-ui);
-  color: var(--scw-marrom);
-  overflow-wrap: anywhere;
-}
-.ctt-limpar {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-left: auto;
-  padding: 8px 16px;
-  border: 1px solid color-mix(in srgb, var(--scw-choco) 22%, transparent);
-  border-radius: 999px;
-  background: var(--scw-creme);
-  color: var(--scw-choco);
-  font: 700 13px/1 var(--scw-font-ui);
-  cursor: pointer;
-  transition: var(--scw-transicao);
-}
-@media (hover: hover) {
-  .ctt-limpar:hover { border-color: var(--scw-choco); }
-}
-
-/* Perguntas: 2 colunas onde cabem duas de 300px, 1 no resto. */
-.ctt-perguntas {
-  list-style: none;
-  display: grid;
-  align-items: start;
-  align-content: start;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, calc((100% - 12px) / 2))), 1fr));
-}
-.ctt-item {
-  border-radius: var(--scw-r);
-  overflow: hidden;
-  border: 1px solid var(--scw-filete);
-  background: var(--scw-creme);
-  transition: border-color var(--mo-estado) var(--mo-ease);
-}
-/* Aberta = filete marrom. Sem sombra: o estado é de cor, não de relevo (§6.16). */
-.ctt-item.is-aberta { border-color: var(--scw-marrom); }
-.ctt-item__h { margin: 0; font: inherit; }
-.ctt-item__botao {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  width: 100%;
-  min-height: 64px;
-  padding: 14px clamp(16px, 1.7vw, 22px);
-  border: 0;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .ctt-item__botao:hover { background: color-mix(in srgb, var(--scw-choco) 4%, transparent); }
-}
-.ctt-item__texto { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ctt-item__cat {
-  font: 400 14px/1.2 var(--scw-font-ui);
-  color: var(--scw-marrom);
-}
-.ctt-item__pergunta {
-  font: 900 clamp(15px, 1.3vw, 17.5px)/1.26 var(--scw-font-black);
-  letter-spacing: -.022em;
-  color: var(--scw-choco);
-  text-wrap: pretty;
-  overflow-wrap: anywhere;
-}
-.ctt-item__sinal {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--scw-bege);
-  color: var(--scw-choco);
-}
-.ctt-item.is-aberta .ctt-item__sinal {
-  background: var(--scw-choco);
-  color: var(--scw-creme);
-  transform: rotate(180deg);
-}
-.ctt-item__corpo {
-  display: grid;
-  gap: 11px;
-  padding: 0 clamp(16px, 1.7vw, 22px) clamp(16px, 1.8vw, 22px);
-}
-.ctt-item__corpo[hidden] { display: none; }
-.ctt-item__corpo p {
-  margin: 0;
-  max-width: 62ch;
-  font: 400 clamp(15px, 1.1vw, 16.5px)/1.6 var(--scw-font-texto);
-  color: var(--scw-marrom);
-  text-wrap: pretty;
-}
-.scw-raiz .ctt-item__link {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 7px;
-  min-height: 44px;
-  color: var(--scw-choco);
-  font: 700 14px/1.2 var(--scw-font-ui);
-  text-decoration: underline;
-  text-decoration-color: var(--scw-marrom);
-  text-underline-offset: 4px;
-}
-
-/* "Mostrar mais" — lista longa entra em partes, não em parede. */
-.ctt-mais {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  margin-top: 16px;
-  padding: 0 20px;
-  border: 1.5px solid var(--scw-marrom);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--scw-choco);
-  font: 700 14px/1 var(--scw-font-ui);
-  cursor: pointer;
-  transition: var(--scw-transicao);
-}
-.ctt-mais__resto { font: 400 14px/1 var(--scw-font-ui); color: var(--scw-marrom); }
-@media (hover: hover) {
-  .ctt-mais:hover { background: var(--scw-choco); border-color: var(--scw-choco); color: var(--scw-creme); }
-  .ctt-mais:hover .ctt-mais__resto { color: var(--scw-creme); }
-}
-.ctt-mais:active { transform: translateY(1px); }
-
-/* Busca sem resultado — moldura editorial, nunca área em branco. */
-.ctt-vazio {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-  max-width: 620px;
-  padding: clamp(22px, 2.4vw, 30px);
-  border: 1px dashed color-mix(in srgb, var(--scw-choco) 22%, transparent);
-  border-radius: var(--scw-r);
-  background: var(--scw-creme);
-}
-.ctt-vazio b {
-  font: 900 clamp(18px, 1.7vw, 22px)/1.15 var(--scw-font-black);
-  letter-spacing: -.03em;
-  color: var(--scw-choco);
-}
-.ctt-vazio p { margin: 0; font: 400 15px/1.6 var(--scw-font-texto); color: var(--scw-marrom); text-wrap: pretty; }
-.ctt-vazio__acoes { display: flex; flex-wrap: wrap; gap: 10px; }
-
-/* Ponte para o formulário: uma linha, não mais um bloco chocolate — a seção
-   seguinte já é o formulário, e o bloco repetia a chamada dela. */
-.ctt-ponte {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-  margin: clamp(24px, 2.6vw, 34px) 0 0;
-  padding-top: clamp(16px, 1.8vw, 22px);
-  border-top: 1px solid var(--scw-filete);
-}
-.ctt-ponte b { font: 700 16px/1.3 var(--scw-font-ui); color: var(--scw-choco); }
-.scw-raiz .ctt-ponte__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--scw-choco);
-  font: 700 15px/1.2 var(--scw-font-ui);
-  text-decoration: underline;
-  text-decoration-color: var(--scw-marrom);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-}
-
-/* ============================================================================
-   03 Falar com a equipe — triagem + formulário
-   ========================================================================= */
-.ctt-falar__cabeca { margin-bottom: clamp(28px, 3.2vw, 48px); }
-.ctt-falar__lead {
-  margin: 16px 0 0;
-  max-width: 52ch;
-  font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--scw-font-ui);
-  color: var(--scw-marrom);
-  text-wrap: pretty;
-}
-.ctt-falar__grade {
-  display: grid;
-  gap: clamp(28px, 3.6vw, 40px);
-  align-items: start;
-}
-@media (min-width: 1000px) {
-  .ctt-falar__grade {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(40px, 5vw, 96px);
-  }
-}
-
-.ctt-caminhos__rotulo {
-  margin: 0 0 4px;
-  font: 700 15px/1.25 var(--scw-font-ui);
-  color: var(--scw-marrom);
-}
-.ctt-caminhos__lista { list-style: none; margin: 0; padding: 0; }
-/* Linha de lista com filete, não card: a ação é o link, e card sem destino
-   próprio não sobe (§6.15, regra 6). */
-.ctt-caminho {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 16px;
-  padding: clamp(18px, 2vw, 24px) 0;
-  border-bottom: 1px solid var(--scw-filete);
-}
-.ctt-caminho__ic { --tam: 48px; }
-.ctt-caminho__texto { display: grid; gap: 6px; justify-items: start; min-width: 0; }
-.ctt-caminho__texto strong {
-  font: 900 clamp(18px, 1.5vw, 21px)/1.15 var(--scw-font-black);
-  letter-spacing: -.025em;
-  color: var(--scw-choco);
-  text-wrap: balance;
-}
-.ctt-caminho__texto span {
-  max-width: 46ch;
-  font: 400 15px/1.55 var(--scw-font-texto);
-  color: var(--scw-marrom);
-  text-wrap: pretty;
-}
-.scw-raiz .ctt-porta__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--scw-choco);
-  font: 700 15px/1.2 var(--scw-font-ui);
-  text-decoration: underline;
-  text-decoration-color: var(--scw-marrom);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-}
-
-.ctt-direto {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  margin: clamp(18px, 2vw, 24px) 0 0;
-}
-.ctt-direto span { font: 400 15px/1.4 var(--scw-font-texto); color: var(--scw-marrom); }
-.scw-raiz .ctt-direto a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--scw-choco);
-  font: 700 15px/1 var(--scw-font-ui);
-}
-@media (hover: hover) {
-  .scw-raiz .ctt-direto a:hover { color: var(--scw-marrom); }
-}
-
-/* --- formulário ------------------------------------------------------------ */
-.ctt-form,
-.ctt-ok {
-  padding: clamp(22px, 2.8vw, 40px);
-  border: 1px solid var(--scw-filete);
-  border-radius: var(--scw-r);
-  background: var(--scw-creme);
-}
-.ctt-form__titulo {
-  margin: 0;
-  max-width: 28ch;
-  font: 900 clamp(20px, 1.8vw, 26px)/1.1 var(--scw-font-black);
-  letter-spacing: -.03em;
-  color: var(--scw-choco);
-  text-wrap: balance;
-}
-.ctt-form__obrigatorio { margin: 8px 0 0; font: 400 14px/1.4 var(--scw-font-texto); color: var(--scw-marrom); }
-.ctt-form__grade {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(14px, 1.6vw, 20px);
-  margin-top: clamp(18px, 2vw, 26px);
-}
-.ctt-campo--full { grid-column: 1 / -1; }
-/* Rótulo real (<label for>), no desenho do .scw-campo > span do sistema. */
-.ctt-campo > label {
-  font: 700 15px/1.25 var(--scw-font-ui);
-  color: var(--scw-marrom);
-}
-.ctt-campo.is-erro input,
-.ctt-campo.is-erro select,
-.ctt-campo.is-erro textarea {
-  border-color: var(--scw-choco);
-  box-shadow: inset 0 0 0 1px var(--scw-choco);   /* filete de 2px sem pular 1px de layout */
-}
-/* Mensagem de erro do campo: tinta chocolate (o magenta não fecha 4,5:1 em
-   texto pequeno); a cor vai no ícone, que é grafismo (3,8:1 ≥ 3:1). */
-.scw-campo > .ctt-campo__erro {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 700 14px/1.35 var(--scw-font-ui);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--scw-choco);
-}
-.ctt-campo__erro > svg { flex: 0 0 auto; color: var(--scw-magenta); }
-
-.ctt-form__aviso {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: clamp(16px, 1.8vw, 22px) 0 0;
-  padding: 14px 16px;
-  border-radius: var(--scw-r-peca);
-  background: var(--scw-bege);
-  color: var(--scw-choco);
-  font: 700 15px/1.5 var(--scw-font-ui);
-}
-.ctt-form__aviso > svg { flex: 0 0 auto; margin-top: 2px; color: var(--scw-magenta); }
-.scw-raiz .ctt-form__aviso a { color: var(--scw-choco); text-decoration: underline; text-underline-offset: 3px; }
-.ctt-form__pe {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 20px;
-  margin-top: clamp(20px, 2.2vw, 28px);
-}
-.ctt-form__nota { max-width: 40ch; font: 400 14px/1.5 var(--scw-font-texto); color: var(--scw-marrom); }
-.scw-raiz .ctt-form__nota a { font-weight: 700; color: var(--scw-choco); text-decoration: underline; text-underline-offset: 3px; }
-
-.ctt-ok { text-align: center; }
-.scw-raiz .ctt-falar .ctt-ok:focus-visible { outline: none; }
-.ctt-ok__selo {
-  display: inline-grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  background: var(--scw-cyan);
-  color: var(--scw-choco);
-}
-.ctt-ok strong {
-  display: block;
-  font: 900 clamp(24px, 2.4vw, 32px)/1 var(--scw-font-black);
-  letter-spacing: -.03em;
-  color: var(--scw-choco);
-}
-.ctt-ok p {
-  margin: 14px auto 0;
-  max-width: 44ch;
-  font: 400 16px/1.55 var(--scw-font-texto);
-  color: var(--scw-marrom);
-}
-.scw-raiz .ctt-ok__acao {
-  min-height: 48px;
-  margin-top: 24px;
-  padding: 13px 24px;
-  border: 1.5px solid var(--scw-choco);
-  background: transparent;
-  color: var(--scw-choco);
-  font-size: 14px;
-}
-@media (hover: hover) {
-  .scw-raiz .ctt-ok__acao:hover { background: var(--scw-choco); color: var(--scw-creme); }
-}
-
-/* ============================================================================
-   Celular / tablet (≤900px: a casca vira aplicativo)
-   ========================================================================= */
-@media (max-width: 900px) {
-  .ctt-colunas { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .ctt-lateral { position: static; gap: 16px; }
-  /* O cabeçalho do celular sai de cena ao rolar (§6.15): não há o que reservar. */
-  .ctt-resultados { scroll-margin-top: 20px; }
-  /* Fita de assuntos: rola na horizontal, com contenção — sem isso o arrasto
-     encadeava no documento e virava o gesto de voltar do iOS. O chip seguinte
-     cortado na borda é a afordância de "tem mais". */
-  .ctt-cats {
-    flex-direction: row;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scroll-snap-type: x proximity;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scroll-padding-inline: 4px;
-    scrollbar-width: none;
-  }
-  .ctt-cats::-webkit-scrollbar { display: none; }
-  .ctt-cat {
-    width: auto;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 7px;
-    padding: 11px 16px;
-    border: 1px solid color-mix(in srgb, var(--scw-choco) 22%, transparent);
-    border-radius: 999px;
-    background: var(--scw-creme);
-    font-size: 14px;
-    white-space: nowrap;
-    scroll-snap-align: start;
-  }
-  .ctt-cat.is-ativa {
-    border-color: var(--scw-choco);
-    background: var(--scw-choco);
-    color: var(--scw-creme);
-    text-decoration: none;
-  }
-  .ctt-cat.is-ativa .ctt-cat__n { color: var(--scw-creme); }
-  .ctt-perguntas { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 560px) {
-  .ctt-form__grade { grid-template-columns: 1fr; }
-  .ctt-form__pe .scw-btn { width: 100%; justify-content: center; }
-}
+@media (min-width: 1001px) and (max-width: 1360px) { .ctt-assuntos__nome { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 104px; } }
+@media (min-width: 640px) and (max-width: 1000px) { .scw-raiz .ctt-assuntos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .ctt-abre *, .ctt-temas button { transition: none !important; } }

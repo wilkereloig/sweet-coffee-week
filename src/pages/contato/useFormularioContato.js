@@ -15,7 +15,7 @@ import { EMPTY_CONTACT, submitContact } from '../../lib/contactRequest'
 import { criarEnvioProtegido } from '../../lib/enviarFormulario'
 
 // Ordem dos campos na tela — é a ordem em que o foco procura o primeiro erro.
-const ORDEM = ['name', 'email', 'subject', 'message']
+const ORDEM = ['subject', 'message', 'name', 'email']
 
 export const idCampo = (chave) => `ctt-campo-${chave}`
 
@@ -39,6 +39,12 @@ export function useFormularioContato() {
     if (estado === 'erro') setEstado('idle')
   }
 
+  /* Escolher o assunto na abertura preenche o campo; o que já foi escrito fica. */
+  const definirAssunto = React.useCallback((valor) => {
+    setForm((f) => ({ ...f, subject: valor }))
+    setErros(({ subject: _, ...resto }) => resto)
+  }, [])
+
   const enviar = async (e) => {
     e.preventDefault()
     if (estado === 'enviando') return
@@ -46,7 +52,7 @@ export function useFormularioContato() {
     const res = await submitContact(form, rpc)
     if (res.ok) {
       setErros({})
-      setForm(EMPTY_CONTACT)
+      setForm((f) => ({ ...EMPTY_CONTACT, subject: f.subject }))
       setEstado('ok')
       return
     }
@@ -63,8 +69,8 @@ export function useFormularioContato() {
 
   const recomecar = () => {
     setEstado('idle')
-    requestAnimationFrame(() => document.getElementById(idCampo('name'))?.focus())
+    requestAnimationFrame(() => document.getElementById(idCampo('message'))?.focus())
   }
 
-  return { form, erros, estado, mudarCampo, enviar, recomecar }
+  return { form, erros, estado, mudarCampo, definirAssunto, enviar, recomecar }
 }

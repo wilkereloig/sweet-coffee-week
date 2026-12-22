@@ -939,18 +939,6 @@
   .scw-cu-letras a { flex: none; }
 }
 
-/* ---- Contato (15/12/2026): busca no herói -------------------------------- */
-.scw-ct-abre { display: grid; justify-items: start; gap: 18px; width: 100%; }
-.scw-ct-busca { display: grid; gap: 10px; width: 100%; max-width: 560px; }
-.scw-ct-busca label { font: 900 16px/1.2 var(--scw-font-slab); }
-.scw-ct-busca > div { display: flex; gap: 8px; }
-.scw-ct-busca input { flex: 1; min-width: 0; min-height: 54px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 400 17px var(--scw-font-texto); }
-.scw-ct-busca input::placeholder { color: #7a5a4c; }
-.scw-ct-busca input:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
-.scw-ct-busca .scw-bt { flex: none; border: 0; cursor: pointer; }
-.scw-ct-lupa { flex: none; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: var(--scw-magenta); cursor: pointer; transition: scale 260ms var(--mo-ease); }
-.scw-ct-lupa:active { scale: .95; }
-.scw-ct-lupa:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; }
 
 /* ---- Quem realiza: a F2 Experience no sistema visual DELA (15/12/2026) ---- */
 .scw-f2 { --f2-magenta: #E50053; --f2-preto: #050506; position: relative; overflow: hidden; background: var(--f2-preto); color: #fff; padding: clamp(64px, 8vw, 128px) var(--scw-trilho, clamp(20px, 5vw, 72px)); }

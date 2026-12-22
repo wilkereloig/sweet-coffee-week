@@ -1,51 +1,44 @@
 /*
- * 01 Abertura — Herói com a forma (B2, 15/12/2026). A busca É a ação
- * principal: escreve no MESMO estado da central, e "Buscar" leva direto à
- * lista já filtrada, com o foco no título do resultado. Escrever para a
- * organização fica como segunda ação.
+ * 01 Abertura — a escolha do assunto É a página: seis fotos com o nome do
+ * assunto, e a busca para quem já sabe a palavra. Escolher leva às respostas e
+ * ao formulário, que já vai com o assunto preenchido.
  */
 import React from 'react'
-import { heroPhotos } from '../../../data/imageLibrary'
-import { HeroiForma } from '../../../components/blocos/HeroiForma'
+import { fotosContato } from '../../../data/imageLibrary'
+import { FotoAcervo } from '../../../components/FotoAcervo'
 import IconeSCW from '../../../components/IconeSCW'
-import { Botao } from '../../../components/Botao'
-import { ABERTURA } from '../../../data/conteudo/contato'
-import { TOTAL } from '../useCentralDuvidas'
-import { ancora, rolarPara } from '../rolar'
+import { ABERTURA as T, ASSUNTOS } from '../../../data/conteudo/contato'
 
-const HERO_FOTOS = heroPhotos('contato')
-
-export function Abertura({ central }) {
-  const buscar = (e) => {
-    e.preventDefault()
-    rolarPara('ctt-resultados', 'ctt-resultados-titulo')
-  }
-
+export function Abertura({ assunto, escolher, busca, mudarBusca, verBusca }) {
   return (
-    <HeroiForma
-      id="ctt-titulo"
-      fotos={HERO_FOTOS}
-      titulo={<>{ABERTURA.titulo[0]}<em className="scw-abre__enfase">{ABERTURA.titulo[1]}</em>{ABERTURA.titulo[2]}</>}
-      lead={ABERTURA.lead.replace('{total}', TOTAL)}
-      acoes={<div className="scw-ct-abre">
-        <form role="search" className="scw-ct-busca" onSubmit={buscar}>
-          <label htmlFor="ctt-busca-heroi">{ABERTURA.buscaRotulo}</label>
+    <section id="ctt-assuntos" className="ctt-abre" aria-labelledby="ctt-titulo" data-mo-fora>
+      <div className="ctt-abre__topo">
+        <h1 id="ctt-titulo" tabIndex={-1}>{T.titulo[0]}<em>{T.titulo[1]}</em></h1>
+        <form role="search" className="ctt-busca" onSubmit={(e) => { e.preventDefault(); verBusca() }}>
+          <label htmlFor="ctt-busca">{T.buscaRotulo}</label>
           <div>
             <input
-              id="ctt-busca-heroi"
-              type="search"
-              value={central.busca}
-              onChange={(e) => central.mudarBusca(e.target.value)}
-              placeholder={ABERTURA.buscaExemplo}
-              autoComplete="off"
-              enterKeyHint="search"
+              id="ctt-busca" type="search" value={busca} placeholder={T.buscaExemplo}
+              onChange={(e) => mudarBusca(e.target.value)} autoComplete="off" enterKeyHint="search"
             />
-            <button type="submit" className="scw-ct-lupa" aria-label={ABERTURA.buscar}><IconeSCW nome="busca" cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></button>
+            <button type="submit" aria-label={T.buscar}><IconeSCW nome="busca" cor="#3D1308" cor2="#F10767" tamanho={30} /></button>
           </div>
         </form>
-        <Botao desenho="envelope" claro href="#mensagem" onClick={ancora('mensagem')}>{ABERTURA.escrever}</Botao>
-      </div>}
-    />
+      </div>
+      <ul className="ctt-assuntos" aria-label={T.escolha}>
+        {ASSUNTOS.map((a) => (
+          <li key={a.id}>
+            <button type="button" aria-pressed={assunto === a.id} onClick={() => escolher(a.id)}>
+              <span className="ctt-assuntos__foto"><FotoAcervo foto={fotosContato(a.id)} papel="cartao" alt="" prioridade /></span>
+              <span className="ctt-assuntos__nome">
+                <IconeSCW nome={a.icone} cor="#3D1308" cor2="#F10767" tamanho={34} />
+                <b>{a.rotulo}</b>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

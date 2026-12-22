@@ -76,7 +76,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
 | Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | B9 aberto (todas as categorias à vista) | só resultados, sem outros blocos |
 | Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
-| Contato `/contato` | B18 | B3 com busca, B12, B13 |
+| Contato `/contato` | B18 (seis assuntos), B12, B13 em balão | busca ao lado do título |
 
 Ordem sugerida: **Quero participar** primeiro (é a que converte e a que mais reaproveita), depois **Sweet Awards**, **Edições** e **Edição**, **Curiosidades** e **Marca**, **O festival em Natal**, **Contato**. Em cada uma, os blocos "Ponto de partida" são mostrados ao Wilker antes de virar regra.
 
