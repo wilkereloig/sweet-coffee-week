@@ -819,6 +819,12 @@
 .scw-raiz .scw-pessoas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: center; gap: clamp(14px, 2vw, 28px); margin: 28px 0 0; padding: 0; list-style: none; }
 .scw-pessoas li { animation: hm-boia 5s ease-in-out infinite; animation-delay: calc(var(--n) * -1.6s); }
 .scw-raiz .scw-pessoas img { display: block; width: 100%; height: auto; border-radius: var(--scw-r); }
+/* A foto real na largura dos três desenhos, com a legenda na base colorida do pódio. */
+.scw-pessoas__registro { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); max-width: 1016px; margin: clamp(32px, 3.4vw, 48px) auto 0; border-radius: var(--scw-r); overflow: hidden; background: var(--scw-amarelo); color: var(--scw-choco); text-align: left; }
+.scw-raiz .scw-pessoas .scw-pessoas__registro img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.scw-pessoas__registro figcaption { display: grid; align-content: center; gap: 12px; padding: clamp(20px, 2.4vw, 36px); }
+.scw-pessoas__registro b { font: 900 clamp(24px, 2.4vw, 34px)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.scw-pessoas__registro span { font: 400 17px/1.5 var(--scw-font-texto); text-wrap: pretty; }
 .scw-pessoas strong { display: block; margin-top: 12px; font: 900 clamp(18px, 1.6vw, 22px)/1.2 var(--scw-font-slab); }
 
 @media (max-width: 999px) {
@@ -840,6 +846,7 @@
   .scw-podio__degrau { flex: 1 1 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; height: auto; padding: 0 18px; font-size: 18px; }
   .scw-podio__lugar { font-size: 48px; }
   .scw-raiz .scw-podio__logo { width: 48px; }
+  .scw-pessoas__registro { grid-template-columns: minmax(0, 1fr); }
   .scw-pessoas li { flex-basis: 46%; }
   .scw-pessoas strong { font-size: 16px; }
 }

@@ -1119,6 +1119,13 @@ export function fotoSuperLover(slug, nome) {
   return { nome, src: `${base}-480.webp`, srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w`, alt: `Desenho de ${nome} com o troféu de Super Sweet Lover` }
 }
 
+/** Entrega das placas aos Super Sweet Lovers (foto do Wilker, 22/12/2026). */
+export const fotoEntregaLovers = {
+  src: '/images/awards-2026-2/lovers/entrega-placas-720.webp',
+  srcSet: '/images/awards-2026-2/lovers/entrega-placas-480.webp 480w, /images/awards-2026-2/lovers/entrega-placas-720.webp 720w',
+  largura: 720, altura: 560,
+}
+
 /** Foto do item premiado de uma marca numa edição, para o pódio (B9): a
  *  Cartoon tem a foto de cada item (doce, salgado…); a Lovers, as fotos do
  *  combo; as outras edições, o combo da marca naquela edição, quando o acervo

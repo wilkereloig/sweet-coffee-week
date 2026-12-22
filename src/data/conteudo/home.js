@@ -46,6 +46,11 @@ export const ULTIMA_EDICAO = {
     titulo: 'Super Sweet Lovers',
     texto: 'Quem mais visitou as casas na Caça aos Carimbos.',
     pessoas: [['Matheus Mariz', 'matheus-mariz'], ['Maira Grazielle', 'maira-grazielle'], ['Augusto Matiass', 'augusto-matiass']],
+    entrega: {
+      titulo: 'Um encontro com a Eline.',
+      texto: 'Maira Grazielle e Matheus Mariz foram convidados para sair com a Eline Eulália, idealizadora do festival, e receberam a placa e a foto com o próprio desenho. O Marlon Vinicius preparou um lanche especial de Natal para eles.',
+      alt: 'Maira Grazielle, à esquerda, e Matheus Mariz, à direita, seguram a placa de Super Sweet Lover e a foto com o próprio desenho; entre os dois, a Eline Eulália',
+    },
   },
   podios: 'Ver todos os pódios',
   secundaria: 'Rever a edição Cartoon',

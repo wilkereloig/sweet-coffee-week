@@ -5,8 +5,9 @@ import React from 'react'
    o desenho e o nome. Na Home e no Sweet Awards. Três por linha; no celular,
    faixa que desliza com a próxima aparecendo.
    `pessoas` = [{ nome, src, srcSet, alt }].
+   `registro` = { foto, titulo, texto, alt } (opcional): a foto real embaixo dos desenhos (Wilker 22/12).
    ========================================================================= */
-export function Pessoas({ titulo, texto, pessoas, nivel = 3, id }) {
+export function Pessoas({ titulo, texto, pessoas, registro, nivel = 3, id }) {
   const Tit = `h${nivel}`
   return (
     <div className="scw-pessoas">
@@ -21,6 +22,13 @@ export function Pessoas({ titulo, texto, pessoas, nivel = 3, id }) {
           </li>
         ))}
       </ul>
+      {registro && (
+        <figure className="scw-pessoas__registro">
+          <img src={registro.foto.src} srcSet={registro.foto.srcSet} sizes="(min-width: 1000px) 640px, 92vw"
+            width={registro.foto.largura} height={registro.foto.altura} loading="lazy" decoding="async" alt={registro.alt} />
+          <figcaption><b>{registro.titulo}</b><span>{registro.texto}</span></figcaption>
+        </figure>
+      )}
     </div>
   )
 }

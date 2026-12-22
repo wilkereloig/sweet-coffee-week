@@ -4,7 +4,7 @@ import { EDICAO_EM_DESTAQUE } from '../../../data/resultadosEdicao'
 import { ULTIMA_EDICAO as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
 import { Pessoas } from '../../../components/blocos/Pessoas'
-import { fotoSuperLover } from '../../../data/imageLibrary'
+import { fotoEntregaLovers, fotoSuperLover } from '../../../data/imageLibrary'
 import { GaleriaPremiados } from './GaleriaPremiados'
 import { Agradecimento } from './Agradecimento'
 
@@ -33,7 +33,7 @@ export function UltimaEdicao({ ir }) {
       <div className="hm-ult__palco">
         <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />
 
-        <Pessoas titulo={T.lovers.titulo} texto={T.lovers.texto} pessoas={LOVERS} />
+        <Pessoas titulo={T.lovers.titulo} texto={T.lovers.texto} pessoas={LOVERS} registro={{ ...T.lovers.entrega, foto: fotoEntregaLovers }} />
 
         <div className="scw-acoes">
           <Botao desenho="medalha" className="d-awards" href="/sweet-awards" onClick={ir('/sweet-awards')}>{T.podios}</Botao>
