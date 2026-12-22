@@ -8,8 +8,8 @@ import IconeSCW from '../IconeSCW'
    da aba marca o tempo e, ao terminar, passa para a próxima; qualquer toque do
    leitor para a troca automática. Sem movimento reduzido, não há troca.
 
-   Cada foto fica em cima do seu degrau: 1º amarelo e mais alto, 2º creme, 3º
-   laranja; empate = degraus iguais. Sobem do último para o primeiro (Wilker 22/12).
+   Cards do mesmo tamanho; o lugar aparece no número e na cor da base: 1º amarelo,
+   2º creme, 3º laranja. Entram do último para o primeiro (Wilker 22/12).
 
    cats       = [{ nome, trilha?, pod: [{ pos, nomes }] }] (awardsData / cartoonAwardsResults)
    categorias = { 'Melhor Doce': ['Doce', 'cupcake'], … } rótulo curto + ícone
@@ -49,7 +49,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
 
   const cat = cats[Math.min(i, total - 1)]
   const itens = cat.pod.flatMap((p) => (p.nomes || []).map((marca) => ({ pos: p.pos, marca })))
-  const colunas = itens.map((x) => (x.pos === 1 ? '1.45fr' : '1fr')).join(' ')
+  const colunas = `repeat(${itens.length}, minmax(0, 1fr))`
   const trilha = (c) => trilhas[c.trilha]
   const fila = total > 8
 
@@ -85,7 +85,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
           const foto = fotoDe?.(cat, marca)
           const logo = logoDe?.(marca)
           return (
-            <li key={marca} className={`scw-podio__item is-lugar-${pos}${pos === 1 ? ' is-primeiro' : ''}`} style={{ '--n': itens.length - 1 - n }}>
+            <li key={marca} className={`scw-podio__item is-lugar-${pos}`} style={{ '--n': itens.length - 1 - n }}>
               <div className={foto ? 'scw-podio__foto' : 'scw-podio__foto is-sem-foto'}>
                 {foto && <img src={foto.src} srcSet={foto.srcSet} sizes="(min-width: 1000px) 34vw, 60vw"
                   width="960" height="1200" alt={foto.alt} loading="lazy" decoding="async" />}
