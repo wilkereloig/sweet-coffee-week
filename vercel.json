@@ -155,6 +155,10 @@
       "destination": "/"
     },
     {
+      "source": "/curiosidades/:path*",
+      "destination": "/"
+    },
+    {
       "source": "/participar",
       "destination": "/"
     },

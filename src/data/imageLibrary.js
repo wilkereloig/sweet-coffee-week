@@ -989,6 +989,31 @@ export function fotosHome(chave) {
   return HOME[chave]
 }
 
+/* Curiosidades (22/12/2026): convite, teste, nota e mural. O teste usa `alt`
+   próprio na página, para a descrição da foto não entregar a resposta. */
+const daEdicao = (code, n) => editionPhotos(code)[n - 1]
+export function fotosCuriosidades(parte) {
+  const solta = (src, alt, position = 'center') => ({ src: `/images/${src}`, alt, position })
+  return {
+    convite: () => ({
+      teste: [daEdicao('2025', 2), daEdicao('2019.1', 2), daEdicao('2016', 8)],
+      direto: solta('lovers-publico/07.jpg', 'Sweet Lovers à mesa numa casa participante', 'center 62%'),
+    }),
+    teste: () => ({
+      ano: daEdicao('2016', 1), tema: daEdicao('2017.1', 2), mesa: daEdicao('2019.2', 3),
+      mais: solta('lovers-publico/08.jpg', '', 'center 60%'), coxinha: daEdicao('2025', 2), pontas: daEdicao('2016', 6),
+      awards: solta('awards-entrega/01.jpg', '', 'center 30%'), falso: solta('lovers-publico/03.jpg', '', 'center 60%'),
+      gift: solta('sweet-gift/02.jpg', ''), combos: daEdicao('2018.1', 1),
+    }),
+    nota: () => solta('lovers-publico/08.jpg', 'Sweet Lovers à mesa com os combos do festival', 'center 60%'),
+    mural: () => ({
+      2016: daEdicao('2016', 4), '2017.2': daEdicao('2017.2', 5), '2019.1': daEdicao('2019.1', 2),
+      '2019.2': daEdicao('2019.2', 3), '2020.1': daEdicao('2020.1', 5), '2021.2': daEdicao('2021.2', 2), 2022: { ...daEdicao('2022', 7), position: 'center 88%' },
+      2023: daEdicao('2023', 2), 2024: daEdicao('2024', 8), '2026.1': daEdicao('2026.1', 3),
+    }),
+  }[parte]()
+}
+
 /** Fotos do herói de uma rota (podem entrar em crossfade). Vazio = sem foto. */
 export function heroPhotos(rota) {
   return HEROES[rota] || []

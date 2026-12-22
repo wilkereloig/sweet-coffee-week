@@ -25,8 +25,10 @@ export function metaForPath(path) {
     return { title: `Cartoon · 5 a 15 de novembro | ${BASE}`, description: 'A edição Cartoon do Sweet & Coffee Week: as casas participantes, os combos e onde encontrar cada uma, de 5 a 15 de novembro em Natal.' }
   if (p.startsWith('/edicoes'))
     return { title: `Edições | ${BASE}`, description: 'Veja a linha do tempo das edições do Sweet & Coffee Week, com temas, períodos, participantes e memórias do festival desde 2016.' }
+  if (p.startsWith('/curiosidades/teste'))
+    return { title: `Quanto você conhece do festival? | ${BASE}`, description: 'Dez perguntas sobre dez anos de Sweet & Coffee Week, com a sua nota no fim.' }
   if (p.startsWith('/curiosidades'))
-    return { title: `Curiosidades | ${BASE}`, description: 'Todas as marcas que já passaram pelo Sweet & Coffee Week, quem mais participou e quem mais foi premiado. Página em construção.' }
+    return { title: `Curiosidades | ${BASE}`, description: 'Faça o teste sobre o festival ou veja direto as histórias das edições e todas as casas que já passaram pelo Sweet & Coffee Week.' }
   if (p.startsWith('/guia-da-docura'))
     return { title: `Guia da Doçura | ${BASE}`, description: 'Um guia das casas de doce, café e bolo de Natal que valem a visita, escolhidas pelo festival. Em preparação.' }
   if (p.startsWith('/sweet-awards') || p.startsWith('/historico-sweet-awards'))

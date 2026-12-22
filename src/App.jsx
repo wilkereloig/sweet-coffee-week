@@ -160,7 +160,7 @@ export default function App() {
   const Pagina = PAGINAS[route] || PAGINAS.home
   // Edições lê o caminho: /edicoes é a coleção, /edicoes/<código> o detalhe
   // de uma edição — as duas na mesma rota, sem remontar a página.
-  const propsDaPagina = route === 'edicoes' || route === 'cartoon'
+  const propsDaPagina = route === 'edicoes' || route === 'cartoon' || route === 'curiosidades'
     ? { navigate, path }
     : route === 'legal' ? { navigate, documento: documentoLegal(path) }
     : route === 'em-breve' || route === 'aguarde' ? {} : { navigate }
@@ -182,7 +182,7 @@ export default function App() {
     const pathPorRota = {
       home: '/', edicoes: path.startsWith('/edicoes/') ? path : '/edicoes', 'historico-awards': '/sweet-awards',
       participar: '/participar', apoiar: '/apoiar', contato: '/contato',
-      curiosidades: '/curiosidades', guia: '/guia-da-docura',
+      curiosidades: path.startsWith('/curiosidades/') ? path : '/curiosidades', guia: '/guia-da-docura',
       'em-breve': '/', aguarde: '/',
       legal: `/${documentoLegal(path)}`,
       cartoon: path.startsWith('/cartoon') ? path : '/cartoon',

@@ -37,20 +37,38 @@ export function maisParticiparam(marcas, limite = 10) {
   return lista.filter((m) => m.pos <= limite)
 }
 
-/* Os joguinhos (Wilker 22/12): três perguntas com quatro opções e uma resposta
-   só, em ordem alfabética. tests/curiosidades.test.mjs confere a resposta única. */
-export function jogos(marcas, edicoes = EDICOES) {
-  const abc = (l) => l.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
-  const ordem = maisParticiparam(marcas, marcas.length).map((m) => ({ ...m, ano: String(m.edicoes[0]).slice(0, 4) }))
-  const mais = ordem.slice(0, 4)
-  const primeira = String(edicoes[0].id).slice(0, 4)
-  const resto = ordem.slice(4)
-  const temas = edicoes.filter((e) => e.tema).map((e) => ({ nome: e.tema, edicao: e.id, ano: String(e.id).slice(0, 4) }))
+/* O teste (Wilker 22/12): dez perguntas, quatro opções, uma resposta só. As
+   certas saem da base; tests/curiosidades.test.mjs confere cada uma. */
+export function teste(marcas, edicoes = EDICOES) {
+  const abc = (l) => l.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { numeric: true }))
+  const tema = (id) => ({ nome: edicoes.find((e) => e.id === id).tema, edicao: id })
+  const temas = (certa, ...outras) => abc([{ ...tema(certa), certa: true }, ...outras.map(tema)])
+  const casa = (nome) => ({ ...marcas.find((m) => m.nome === nome), marca: true })
+  const ordem = maisParticiparam(marcas, marcas.length)
+  const [primeira, ultima] = [edicoes[0].id, edicoes[edicoes.length - 1].id]
+  const pontas = marcas.filter((m) => m.edicoes.includes(primeira) && m.edicoes.includes(ultima))
+  const ano = Number(String(primeira).slice(0, 4))
+  const total = marcas.reduce((t, m) => t + m.n, 0)
+  const numeros = (certo, difs) => abc([0, ...difs].map((d) => ({ nome: String(certo + d), certa: d === 0 })))
+  const frases = (certa, ...outras) => abc([{ nome: certa, certa: true }, ...outras.map((nome) => ({ nome }))])
   return [
-    { id: 'mais', opcoes: abc(mais.map((m) => ({ ...m, certa: m.pos === 1 }))) },
-    { id: 'primeira', opcoes: abc([resto.find((m) => m.ano === primeira), ...resto.filter((m) => m.ano !== primeira).slice(0, 3)].map((m) => ({ ...m, certa: m.ano === primeira }))) },
-    { id: 'tema', opcoes: abc([temas[0], ...['2018.1', '2018.2', '2019.2'].map((id) => temas.find((t) => t.edicao === id))].map((t, i) => ({ ...t, certa: i === 0 }))) },
+    { id: 'ano', opcoes: numeros(ano, [-4, -2, 2]) },
+    { id: 'tema', opcoes: temas(edicoes.find((e) => e.tema).id, '2018.1', '2018.2', '2019.2') },
+    { id: 'mesa', opcoes: temas('2019.2', '2018.1', '2024', '2026.1') },
+    { id: 'mais', opcoes: abc(ordem.slice(0, 4).map((m) => ({ ...m, marca: true, certa: m.pos === 1 }))) },
+    { id: 'coxinha', opcoes: temas('2025', '2018.2', '2017.1', '2021.2') },
+    { id: 'pontas', opcoes: abc([...pontas.map((m) => ({ ...m, marca: true, certa: true })), ...['Bocaditos', 'Cecília Mindêlo', 'Mr. Cupcake Confeitaria'].map(casa)]) },
+    { id: 'awards', opcoes: temas('2019.1', '2018.1', '2019.2', '2021.1') },
+    { id: 'falso', opcoes: frases('Circo', 'Books', 'Séries', 'Trip') },
+    { id: 'gift', opcoes: frases('O combo para presentear', 'Um cartão de pontos', 'Um concurso de bolos', 'Um sorteio de Natal') },
+    { id: 'combos', opcoes: numeros(total, [-300, -200, 400]) },
   ]
+}
+
+/* Os três momentos da página, pelo endereço. */
+export function momentoDaRota(path = '') {
+  const m = /^\/curiosidades\/(teste|todas)\/?$/.exec(String(path).split(/[?#]/)[0])
+  return m ? m[1] : 'convite'
 }
 
 /* Letra do índice: sem acento, maiúscula; número ou símbolo vai para "#". */
