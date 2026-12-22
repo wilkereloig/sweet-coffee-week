@@ -36,5 +36,6 @@ test('a abertura da Home é a do festival (o destaque de edição está desligad
   assert.equal(destaqueEdicao.ativo, false)
   const index = ler('src/pages/home/index.jsx')
   assert.match(index, /<Abertura[^>]*\/>\s*<UltimaEdicao/, 'o obrigado da última edição vem logo depois da abertura')
-  assert.doesNotMatch(index, /Encerramento|CapituloCartoon/)
+  assert.doesNotMatch(index, /Encerramento|CapituloCartoon|Agradecimento/)
+  assert.match(ler('src/pages/home/secoes/UltimaEdicao.jsx'), /<Pessoas[\s\S]*<Agradecimento \/>/, 'casas e parceiros fecham a seção da Cartoon, abaixo dos Lovers')
 })

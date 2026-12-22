@@ -11,6 +11,7 @@ import IconeSCW from '../IconeSCW'
    `casas` = { titulo, texto, lista: [{ slug, nome, instagram, logo }] } (opcional).
    `creditos` = [{ rotulo, marcas: [{ src, alt, largura, altura, href }] }]: uma grade, cada
    logo na sua casa, o rótulo em cima do grupo, filete entre os grupos (Wilker 15/12).
+   `nivel` 3 = o bloco entra dentro de outra seção (Home, a Cartoon; Wilker 22/12).
    ========================================================================= */
 
 /* A segunda cópia só fecha o laço da animação: fora da leitura e do teclado. */
@@ -55,16 +56,18 @@ const Logo = ({ marca }) => {
   )
 }
 
-export function Creditos({ id, titulo, desenho = 'coracao', det = '#F10767', edicao, casas, creditos, rodape, ancora }) {
+export function Creditos({ id, titulo, desenho = 'coracao', det = '#F10767', edicao, casas, creditos, rodape, ancora, nivel = 2 }) {
+  const Raiz = nivel > 2 ? 'div' : 'section'
+  const SubTit = `h${nivel + 1}`
   const [parado, setParado] = React.useState(false)
   const metade = casas ? Math.ceil(casas.lista.length / 2) : 0
   return (
-    <section id={ancora} className="scw-creditos" aria-labelledby={id}>
-      <TituloSecao id={id} desenho={desenho} det={det} className="scw-creditos__titulo">{titulo}</TituloSecao>
+    <Raiz id={ancora} className="scw-creditos" role={nivel > 2 ? 'group' : undefined} aria-labelledby={id}>
+      <TituloSecao nivel={nivel} id={id} desenho={desenho} det={det} className="scw-creditos__titulo">{titulo}</TituloSecao>
       {edicao && <p className="scw-creditos__edicao">{edicao}</p>}
       {casas && (
         <div className={`scw-creditos__casas${parado ? ' is-parado' : ''}`}>
-          <h3>{casas.titulo}</h3>
+          <SubTit>{casas.titulo}</SubTit>
           <p>{casas.texto}</p>
           <div className="scw-faixas">
             <Faixa casas={casas.lista.slice(0, metade)} />
@@ -82,7 +85,7 @@ export function Creditos({ id, titulo, desenho = 'coracao', det = '#F10767', edi
         ))}
       </dl>
       {rodape && <p className="scw-creditos__ideia">{rodape}</p>}
-    </section>
+    </Raiz>
   )
 }
 

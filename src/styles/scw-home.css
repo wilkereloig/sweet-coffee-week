@@ -380,6 +380,11 @@
 .hm-ult__casas > p { margin: 10px 0 0; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--scw-font-ui); }
 
 .hm-ult__casas > p { margin-bottom: 24px; }
+/* Quem fez a Cartoon acontecer fecha a seção da edição (Wilker 22/12): títulos no eixo do resto da seção. */
+.scw-raiz .hm-ult .scw-creditos__titulo { justify-content: center; max-width: none; font-size: clamp(28px, 3vw, 44px); }
+.hm-ult :is(.scw-creditos__edicao, .scw-creditos__casas > :is(h4, p), .scw-creditos__ideia) { text-align: center; }
+.hm-ult .scw-creditos__ideia { margin-inline: auto; }
+@media (max-width: 700px) { .scw-raiz .hm-ult .scw-creditos__titulo { flex-direction: column; align-items: center; text-align: center; } }
 .hm-ult .scw-acoes { justify-content: center; margin-top: clamp(36px, 4vw, 56px); }
 
 @media (max-width: 999px) {

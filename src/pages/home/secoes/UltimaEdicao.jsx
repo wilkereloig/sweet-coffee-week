@@ -6,13 +6,14 @@ import { Botao } from '../../../components/Botao'
 import { Pessoas } from '../../../components/blocos/Pessoas'
 import { fotoSuperLover } from '../../../data/imageLibrary'
 import { GaleriaPremiados } from './GaleriaPremiados'
+import { Agradecimento } from './Agradecimento'
 
 const LOVERS = T.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome))
 
 /* ============================================================================
    02 A última edição (reestruturação, 12/12): obrigado ao público, vencedores
-   do Sweet Awards em galeria por categoria e Super Sweet Lovers. As casas foram
-   para o fim, em Quem fez a Cartoon acontecer (crítica 12/12: um obrigado a menos).
+   do Sweet Awards em galeria por categoria e Super Sweet Lovers; logo
+   abaixo, Quem fez a Cartoon acontecer (Wilker 22/12: uma seção só sobre a Cartoon).
    Troca de edição por EDICAO_EM_DESTAQUE (resultadosEdicao.js).
    ========================================================================= */
 
@@ -40,6 +41,8 @@ export function UltimaEdicao({ ir }) {
           <Botao desenho="laco" className="d-edicoes" href="/edicoes/2026.2" onClick={ir('/edicoes/2026.2')}>{T.secundaria}</Botao>
         </div>
       </div>
+
+      <Agradecimento />
     </section>
   )
 }

@@ -3,7 +3,6 @@ import '../../styles/scw-home.css'
 import { useMovimentoReduzido } from '../../hooks/useCrossfade'
 import { Abertura } from './secoes/Abertura'
 import { UltimaEdicao } from './secoes/UltimaEdicao'
-import { Agradecimento } from './secoes/Agradecimento'
 import { ComoFunciona } from './secoes/ComoFunciona'
 import { TemaATema } from './secoes/TemaATema'
 import { NaCidade } from './secoes/NaCidade'
@@ -16,9 +15,9 @@ import { useDestaqueTitulos } from './useHome'
 /* ============================================================================
    Home / "O festival" — ordem do site cinza (home-cinza.html, Wilker 12/12),
    visual do manual da marca (docs/manual-marca/index.html, blocos B1–B17).
-   01 Abertura · 02 Obrigado e pódio · 03 Como funciona · 04 Tema a tema (B17)
+   01 Abertura · 02 A Cartoon (pódio, Lovers, casas e parceiros) · 03 Como funciona · 04 Tema a tema (B17)
    · 05 O festival em Natal (B6) · 06 Quem viveu conta (B11)
-   · 07 Quero participar (três portas) · 08 Quem faz o festival (B14).
+   · 07 Quero participar (três portas) · 08 F2 Experience.
    Texto: src/data/conteudo/home.js. Dado: festivalFacts, base histórica.
    ========================================================================= */
 
@@ -51,7 +50,6 @@ export function HomePage({ navigate }) {
       <QuemViveu />
       <Portas ir={ir} />
       <Realizadora id="hm-f2" />
-      <Agradecimento />
     </div>
   )
 }
