@@ -105,8 +105,8 @@ export const VIVEU = {
 export const PARTICIPAR = {
   titulo: 'E você, entra por qual porta?',
   portas: [
-    { id: 'casa', pergunta: 'Tem uma casa?', texto: 'Crie um combo para as próximas edições.', botao: 'Quero participar', rota: '/participar', botaoIcone: 'loja', cor: 'd-participar', desenho: 'loja' },
-    { id: 'empresa', pergunta: 'Tem uma empresa?', texto: 'Coloque a sua marca diante de quem vai às casas provar o tema.', botao: 'Quero patrocinar', rota: '/participar', cor: 'd-participar', desenho: 'megafone', botaoIcone: 'megafone' },
+    { id: 'casa', pergunta: 'Tem uma casa?', texto: 'Crie um combo para as próximas edições.', botao: 'Quero participar', rota: '/participar/casas', botaoIcone: 'loja', cor: 'd-participar', desenho: 'loja' },
+    { id: 'empresa', pergunta: 'Tem uma empresa?', texto: 'Coloque a sua marca diante de quem vai às casas provar o tema.', botao: 'Quero patrocinar', rota: '/participar/marcas', cor: 'd-participar', desenho: 'megafone', botaoIcone: 'megafone' },
     /* Porta do público (análise produto 12/12): entre edições, o que o Sweet Lover quer é acompanhar. */
     { id: 'lover', pergunta: 'É Sweet Lover?', texto: 'Acompanhe o festival e saiba primeiro quando a próxima edição for anunciada.', botao: 'Seguir no Instagram', rota: 'https://www.instagram.com/sweetcoffeeweek/', externo: true, cor: '', desenho: 'coracao', botaoIcone: 'instagram' },
   ],

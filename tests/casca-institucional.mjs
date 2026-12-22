@@ -135,9 +135,9 @@ async function cookies(navegador) {
         // aviso é a navegação por ano, que abre a coleção. No celular (14/10/2026)
         // o herói é o compartilhado (§6.9) e a faixa de anos começa logo abaixo
         // dele — vale o título, como em todo herói sem ação (retanguloAcao).
-        const anos = await retanguloDe(page, '.edx-anos')
+        const anos = await retanguloDe(page, '.ed-regua li')
         if (!anos) falha(`${rot}: navegação por ano não encontrada`)
-        // no desktop é uma coluna de 11 anos: basta o primeiro estar na dobra
+        // a régua (22/12/2026) corre no rodapé da linha do tempo: vale o primeiro ano
         else if (anos.top + 44 > h) falha(`${rot}: navegação por ano abaixo da dobra (y=${Math.round(anos.top)})`)
         else if (cruza(aviso, anos)) falha(`${rot}: o aviso cobre a navegação por ano`)
       } else {
@@ -170,7 +170,7 @@ async function rotasDiferidas(navegador) {
     const erros = []
     page.on('pageerror', (e) => erros.push(e.message))
     await page.goto(`${BASE}/?preview=1#/`, { waitUntil: 'networkidle' })
-    for (const rota of ['/sweet-awards', '/participar', '/apoiar', '/contato', '/edicoes', '/festival']) {
+    for (const rota of ['/sweet-awards', '/participar/casas', '/apoiar', '/contato', '/edicoes', '/festival']) {
       await page.evaluate((r) => { window.location.hash = `#${r}` }, rota)
       await page.waitForFunction(() => !document.querySelector('.scw-carregando'), null, { timeout: 15000 })
       await page.waitForTimeout(500)
@@ -217,9 +217,9 @@ async function movimentoETimers(navegador) {
   const reduzido = await navegador.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
   await reduzido.addInitScript(() => localStorage.setItem('scw_privacidade', JSON.stringify({ v: 1, analise: false, em: Date.now(), ate: Date.now() + 864e5 * 180 })))
   let page = await reduzido.newPage()
-  await page.goto(`${BASE}/?preview=1#/participar`, { waitUntil: 'networkidle' })
+  await page.goto(`${BASE}/?preview=1#/participar/casas`, { waitUntil: 'networkidle' })
   const r = await page.evaluate(() => ({
-    camadas: document.querySelectorAll('.scw-hero-banda__foto').length,
+    camadas: document.querySelectorAll('.scw-heroi-forma .scw-abre__forma').length,
     pausa: document.querySelectorAll('.scw-pausa-fotos').length,
     motor: document.documentElement.classList.contains('scw-mo-on'),
   }))
@@ -243,7 +243,7 @@ async function movimentoETimers(navegador) {
     window.__relogiosHeroi = () => [...pendentes.values()].filter((ms) => ms === 6200).length
   })
   page = await normal.newPage()
-  await page.goto(`${BASE}/?preview=1#/participar`, { waitUntil: 'networkidle' })
+  await page.goto(`${BASE}/?preview=1#/participar/casas`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(400)
   const conta = () => page.evaluate(() => window.__relogiosHeroi())
   if ((await conta()) < 1) falha('com movimento: o crossfade do herói não agendou a troca')

@@ -325,7 +325,7 @@ async function telas (nav) {
     await page.keyboard.press('Escape')
     for (const doc of ['privacidade', 'cookies', 'termos', 'uso-de-imagem']) {
       await page.goto(`${BASE}/#/${doc}`, { waitUntil: 'networkidle' })
-      await page.locator('.cookie-consent__btn--aceitar').click().catch(() => {})
+      await page.locator('.cookie-consent__btn--aceitar').click({ timeout: 1500 }).catch(() => {})
       await parada(page, 400)
       const sw = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       if (sw > 0) falha(`${nome} /${doc}: rolagem horizontal de ${sw}px`)

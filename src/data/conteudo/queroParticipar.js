@@ -1,41 +1,48 @@
 /*
- * QUERO PARTICIPAR (rota /participar): texto e listas editoriais da página que
- * junta as casas e as marcas que patrocinam ou apoiam (Wilker, 12/12/2026).
- * Estrutura e texto aprovados: docs/reestruturacao-2026-11/site-cinza/quero-participar.html.
+ * QUERO PARTICIPAR: texto e listas editoriais. Desde 22/12/2026 (Wilker: "divida
+ * bem essa página para ter essa diferença clara") são três endereços:
+ *   /participar         → ENTRADA: a escolha
+ *   /participar/casas   → CASAS: vende a participação, até o registro de interesse
+ *   /participar/marcas  → MARCAS_PG: patrocínio e apoio, até a proposta
  * Desenho: manual da marca §15 e §16; blocos em src/components/blocos/.
  *
  * Nada aqui é dado: os números vêm de festivalFacts.js (os do festival e os da
  * edição Cartoon), as falas de participar.js e as respostas de faqCentral.js.
  */
-import { festivalFacts as F, edicaoCartoon as C, partesDoFato } from '../festivalFacts.js'
+import { festivalFacts as F, edicaoCartoon as C, partesDoFato, textoDoFato } from '../festivalFacts.js'
 import FAQ from '../faqCentral.js'
 
 const br = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
 const escrito = (f) => `${f.antes || ''}${br(f.value, f.decimais)}${f.depois || ''}`
 
-/* 01 Herói. "Próximas edições" (Wilker, 03/11/2026): a participação é sobre as
-   que vêm; nenhuma data aparece antes de a edição ser anunciada. O lead é a
-   voz da página no manual §02 (de dono para dono). */
-export const HEROI = {
+/* Entrada. "Próximas edições" (Wilker, 03/11/2026): a participação é sobre as
+   que vêm; nenhuma data aparece antes de a edição ser anunciada. */
+export const ENTRADA = {
   titulo: { antes: 'Faça parte das ', destaque: 'próximas edições', depois: '.' },
-  lead: 'Você cria o combo. O festival leva a cidade até a sua porta.',
-  acao: 'Quero participar',
-  secundaria: 'Como funciona',
-}
-
-/* 02 Dois lados: cada uma leva ao seu trecho da página. */
-export const PORTAS = {
-  titulo: 'Quem é você nessa história?',
-  marca: 'Sua marca',
-  lista: [
-    { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e entre na vitrine do festival.', botao: 'Ver como funciona', botaoIcone: 'loja', alvo: 'casas',
-      cena: 'Combos reais da edição Lovers entram um depois do outro, cada um na sua cena.' },
-    { id: 'marca', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Ver formatos', botaoIcone: 'megafone', alvo: 'marcas',
-      cena: 'A peça Sua marca aparece num post no celular, num display de mesa e na vitrine de uma casa.' },
+  lead: 'São dois jeitos de entrar. Escolha o seu.',
+  portas: [
+    { id: 'casas', rota: '/participar/casas', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e receba a cidade na sua porta.', botao: 'Como participar', icone: 'loja' },
+    { id: 'marcas', rota: '/participar/marcas', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Como apoiar', icone: 'megafone' },
   ],
 }
 
-/* 03 Números vivos: os três que importam (Wilker, 18/12): visualizações no
+/* Heróis das duas páginas e a troca de caminho no fim de cada uma. */
+export const CASAS = {
+  titulo: { antes: 'A cidade ', destaque: 'na porta', depois: ' da sua casa.' },
+  lead: 'Você cria um combo para o tema. O festival leva o público para provar.',
+  acao: 'Registrar interesse',
+  secundaria: 'Como funciona',
+  troca: { titulo: 'Sua empresa quer patrocinar ou apoiar?', botao: 'Como apoiar', rota: '/participar/marcas', icone: 'megafone' },
+}
+export const MARCAS_PG = {
+  titulo: { antes: 'Sua marca onde a cidade ', destaque: 'prova', depois: '.' },
+  lead: 'No celular, na mesa e na vitrine das casas do festival.',
+  acao: 'Enviar proposta',
+  secundaria: 'Onde a marca aparece',
+  troca: { titulo: 'Você tem uma casa e quer criar um combo?', botao: 'Como participar', rota: '/participar/casas', icone: 'loja' },
+}
+
+/* Números vivos: os três que importam (Wilker, 18/12): visualizações no
    Instagram, combos vendidos e o valor movimentado nas casas. */
 const vivo = (fato, mede) => ({ ...partesDoFato(fato, { longo: true }), mede })
 export const ALCANCE = {
@@ -49,9 +56,7 @@ export const ALCANCE = {
 /* 04 Mosaico (B5): o público na porta. Os números dos cards são da Cartoon. */
 export const PUBLICO = {
   titulo: 'Gente que sai de casa para provar.',
-  /* Doce + salgado + bebida é o padrão, não regra absoluta: ações como o
-     Sweet Gift variam (CEREBRO, Marca). */
-  destaque: { titulo: 'Um combo criado para o tema.', texto: 'Em geral, um doce, um salgado e uma bebida.' },
+  destaque: { numero: textoDoFato(F.revenue, { longo: true }), frase: 'movimentados nas casas', texto: `Estimativa da organização para as ${F.editions.value} edições.` },
   cards: [
     { area: 'casas', desenho: 'pessoas', numero: escrito(C.avaliadores), frase: C.avaliadores.mede, texto: 'Na edição Cartoon.' },
     { area: 'prova', desenho: 'estrela', numero: escrito(C.notaMedia), frase: 'de nota média', texto: 'Com 63% de notas 10.' },
@@ -97,8 +102,8 @@ export const PASSOS = {
 /* 08 Marcas (B14): quem esteve com o festival na última edição. Números da
    ação do Sicredi só entram com autorização dele. */
 export const MARCAS = {
-  titulo: 'Sua marca diante de quem sai de casa para provar.',
-  edicao: 'Quem esteve com o festival na edição Cartoon, de 05 a 15 de novembro de 2026.',
+  titulo: 'Quem já esteve com o festival.',
+  edicao: 'Na edição Cartoon, de 05 a 15 de novembro de 2026.',
   creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio', realizacao: 'Realização' },
 }
 
@@ -106,13 +111,15 @@ export const MARCAS = {
    (exemplos reais, sem nome de parceiro: docs/regras/09-dado-do-festival.md §9.6). */
 export const FORMATOS = {
   titulo: 'Do feed ao balcão das casas.',
+  marca: 'Sua marca',
+  cena: 'A peça Sua marca aparece num post no celular, num display de mesa e na vitrine de uma casa.',
   onde: [
     { titulo: 'No digital', texto: 'Posts e stories, reels, site oficial e página de participantes.' },
     { titulo: 'Nas casas', texto: 'Display de mesa, adesivo de vitrine, mapa do festival e materiais impressos.' },
     { titulo: 'Relacionamento', texto: 'Press kit para influenciadores da região, vouchers e brindes, ações com Sweet Lovers.' },
     { titulo: 'Sweet Awards', texto: 'Premiação, cards de resultado e conteúdo dos vencedores.' },
   ],
-  listaTitulo: 'Formatos que já aconteceram',
+  listaTitulo: 'O que marcas já fizeram aqui.',
   lista: [
     { titulo: 'Benefício cruzado', texto: 'O cupom fiscal do combo dava desconto num cinema parceiro.' },
     { titulo: 'Sorteio para o público', texto: 'Curtir a publicação de um participante valia a chance de ganhar uma máquina de café.' },
@@ -121,14 +128,13 @@ export const FORMATOS = {
     { titulo: 'Título oficial da edição', texto: 'Um parceiro foi apresentado como o “Cinema Oficial” da edição.' },
     { titulo: 'Parceria de origem', texto: 'Instituições e fornecedores locais apoiaram uma edição temática regional.' },
   ],
-  nota: 'A organização responde com os formatos possíveis.',
 }
 
 /* 10 Perguntas (B12): respostas da central de dúvidas (fonte única). */
 const IDS = [
   'quais-tipos-de-negocios', 'e-obrigatorio-ter-loja-fisica', 'pre-cadastro-garante-participacao',
-  'existe-taxa-de-participacao', 'precisa-criar-combo-exclusivo', 'casa-recebe-relatorio-das-avaliacoes',
-  'como-patrocinar-ou-apoiar', 'tipos-de-parceria',
+  'como-os-participantes-sao-selecionados', 'existe-taxa-de-participacao', 'precisa-criar-combo-exclusivo',
+  'casa-recebe-relatorio-das-avaliacoes',
 ]
 export const PERGUNTAS = {
   titulo: 'Antes de registrar.',
@@ -138,22 +144,23 @@ export const PERGUNTAS = {
   jaParticipou: { texto: 'Sua casa já esteve em uma edição?', painel: 'Abrir o Painel SCW' },
 }
 
-/* 11 Formulário (B13): uma conversa, duas entradas. A casa segue para o
-   registro de interesse (página própria, com a verificação anti-robô); a marca
-   escreve aqui mesmo. Campos e opções da marca: src/lib/supportInterest.js. */
+/* Fecho de cada página. A casa segue para o registro de interesse (página
+   própria, com a verificação anti-robô); a marca escreve aqui mesmo. Campos e
+   opções da marca: src/lib/supportInterest.js. */
 export const CONVERSA = {
-  titulo: 'Comece a conversa.',
-  voce: 'Você',
-  opcoes: [
-    { id: 'casa', rotulo: 'Tenho uma casa', desenho: 'loja' },
-    { id: 'marca', rotulo: 'Quero patrocinar ou apoiar', desenho: 'megafone' },
-  ],
   casa: {
-    texto: 'O registro leva dois minutos: você, a sua casa e o contato. A organização chama quando a próxima seleção abrir.',
+    titulo: 'Registre o interesse da sua casa.',
+    texto: 'Sete respostas, cerca de dois minutos. A organização chama quando a próxima seleção abrir.',
+    pede: [
+      { titulo: 'Sobre você', itens: 'Nome, WhatsApp e e-mail.' },
+      { titulo: 'Sobre a casa', itens: 'Nome, tipo, Instagram e cidade.' },
+    ],
     botao: 'Registrar interesse',
     nota: 'Registrar interesse não garante vaga.',
   },
   marca: {
+    titulo: 'Conte como a sua marca quer entrar.',
+    texto: 'A organização responde com os formatos possíveis.',
     campos: {
       nome: 'Seu nome', empresa: 'Empresa ou marca', email: 'E-mail', whatsapp: 'WhatsApp',
       segmento: 'Segmento', interesse: 'Tipo de apoio', mensagem: 'Conte como a sua marca quer apoiar',
@@ -161,7 +168,7 @@ export const CONVERSA = {
     escolha: 'Escolha',
     opcional: 'opcional',
     contato: 'Informe pelo menos um contato: e-mail ou WhatsApp.',
-    enviar: 'Enviar',
+    enviar: 'Enviar proposta',
     enviando: 'Enviando…',
     erro: 'Não foi possível enviar agora. Tente de novo em instantes.',
     sucesso: { titulo: 'Recebemos.', texto: 'A organização responde pelo contato que você deixou.', outra: 'Enviar outra mensagem' },

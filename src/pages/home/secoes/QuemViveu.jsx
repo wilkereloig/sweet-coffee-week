@@ -16,7 +16,7 @@ export function QuemViveu({ ir }) {
     <section className="scw-secao scw-secao--bege hm-viveu" aria-labelledby="hm-viveu-titulo">
       <TituloSecao id="hm-viveu-titulo" desenho="depoimento" det={'#01AFCC'}>{T.titulo}</TituloSecao>
       <Conversa id="hm-conversa-fala" falas={FALAS} rotulo={T.escolher} rostos />
-      <div className="scw-acoes hm-viveu__acao"><Botao desenho="loja" className="d-participar" href="/participar" onClick={ir('/participar')}>{T.botao}</Botao></div>
+      <div className="scw-acoes hm-viveu__acao"><Botao desenho="loja" className="d-participar" href="/participar/casas" onClick={ir('/participar/casas')}>{T.botao}</Botao></div>
     </section>
   )
 }

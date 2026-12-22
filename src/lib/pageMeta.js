@@ -33,6 +33,10 @@ export function metaForPath(path) {
     return { title: `Guia da Doçura | ${BASE}`, description: 'Um guia das casas de doce, café e bolo de Natal que valem a visita, escolhidas pelo festival. Em preparação.' }
   if (p.startsWith('/sweet-awards') || p.startsWith('/historico-sweet-awards'))
     return { title: `Sweet Awards | ${BASE}`, description: 'Os premiados do Sweet Awards por edição e categoria, o Hall das casas com mais colocações e o andamento do resultado da edição mais recente do Sweet & Coffee Week.' }
+  if (p.startsWith('/participar/casas'))
+    return { title: `Minha casa no festival | Quero participar | ${BASE}`, description: 'O que a sua cafeteria, doceria, confeitaria ou restaurante ganha ao participar do Sweet & Coffee Week, como funciona e como registrar o interesse.' }
+  if (p.startsWith('/participar/marcas'))
+    return { title: `Patrocinar ou apoiar | Quero participar | ${BASE}`, description: 'Onde a sua marca aparece no Sweet & Coffee Week, o que outras empresas já fizeram e como enviar uma proposta de patrocínio ou apoio.' }
   if (p.startsWith('/participar'))
     return { title: `Quero participar | Casas e marcas nas próximas edições do ${BASE}`, description: 'Cafeterias, docerias, confeitarias e restaurantes registram o interesse em participar das próximas edições do Sweet & Coffee Week. Marcas conhecem os formatos de patrocínio e apoio.' }
   if (p.startsWith('/apoiar'))

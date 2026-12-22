@@ -27,14 +27,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const PORT = 5209
 const BASE = `http://localhost:${PORT}`
 
-const ROTAS = ['/festival', '/participar', '/apoiar', '/contato', '/sweet-awards', '/edicoes']
+const ROTAS = ['/festival', '/participar/casas', '/participar/marcas', '/apoiar', '/contato', '/sweet-awards', '/edicoes']
 const TELAS = [
   { nome: 'desktop', w: 1440, h: 900 },
   { nome: 'celular', w: 390, h: 844, phone: true },
 ]
 const TITULO_HEROI =
   '.scw-hero__titulo, .scw-abre__titulo, .pa-hero__titulo, .ctt-abertura__titulo, .swa-hero .scw-h1, ' +
-  '.edx-abre__titulo'
+  '.ed-linha .scw-h1'
 
 const falhas = []
 

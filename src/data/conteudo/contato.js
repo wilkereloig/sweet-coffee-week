@@ -88,7 +88,7 @@ export const CAMINHOS = [
     titulo: 'Quero participar com a minha casa.',
     texto: 'O registro de interesse para as próximas edições fica na página Quero participar. A participação passa por curadoria.',
     link: 'Ir para Quero participar',
-    rota: '/participar',
+    rota: '/participar/casas',
   },
   {
     chave: 'empresa',
@@ -99,7 +99,7 @@ export const CAMINHOS = [
     titulo: 'Quero apoiar ou patrocinar o festival.',
     texto: 'Patrocínio, ativação de marca, mídia e brindes: a proposta entra pela página Quero participar.',
     link: 'Ir para Quero participar',
-    rota: '/participar',
+    rota: '/participar/marcas',
   },
   {
     chave: 'pedido',

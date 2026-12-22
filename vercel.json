@@ -163,6 +163,10 @@
       "destination": "/"
     },
     {
+      "source": "/participar/:path*",
+      "destination": "/"
+    },
+    {
       "source": "/apoiar",
       "destination": "/"
     },

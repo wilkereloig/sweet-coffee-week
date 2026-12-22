@@ -1,21 +1,15 @@
 import React from 'react'
 import { TituloSecao } from '../../../components/TituloSecao'
-import { Botao } from '../../../components/Botao'
 import IconeSCW from '../../../components/IconeSCW'
 import { CONVERSA as T } from '../../../data/conteudo/queroParticipar'
-import { PRE_CADASTRO } from '../../../data/conteudo/participar'
 import { SEGMENTOS, INTERESSES } from '../../../lib/supportInterest'
 import { usePropostaApoio } from '../../apoiar/usePropostaApoio'
 
 /* ============================================================================
-   11 Comece a conversa (manual B13). Uma seção, duas entradas:
-   · a casa segue para o registro de interesse (/quero-participar/, página
-     própria com a verificação anti-robô; ⛔ barra final obrigatória, §10.4-b);
-   · a marca escreve aqui. O contrato de envio é o de sempre: validação e
-     gravação em src/lib/supportInterest.js, porta anti-robô em
-     src/lib/enviarFormulario.js (usePropostaApoio).
-   Campo em pílula de 54 px, rótulo sempre visível em cima, erro em texto
-   embaixo do campo; as opções de escolha são pílulas com ícone.
+   A proposta da marca (manual B13). O contrato de envio é o de sempre: validação
+   e gravação em src/lib/supportInterest.js, porta anti-robô em
+   src/lib/enviarFormulario.js (usePropostaApoio). Campo em pílula de 54 px,
+   rótulo sempre visível em cima, erro em texto embaixo do campo.
    ========================================================================= */
 function Campo({ id, rotulo, erro, opcional, children }) {
   return (
@@ -68,30 +62,19 @@ function FormMarca() {
   )
 }
 
-export function Conversa({ quem, escolher, ir }) {
+export function Proposta({ ir }) {
   return (
-    <section id="conversa" className="scw-secao scw-conversa-final" aria-labelledby="qp-conversa-titulo">
-      <TituloSecao id="qp-conversa-titulo" desenho="envelope" det={'#FEF0DD'}>{T.titulo}</TituloSecao>
-      <div className="scw-form__escolha" role="radiogroup" aria-label={T.voce}>
-        {T.opcoes.map((o) => (
-          <button key={o.id} type="button" role="radio" aria-checked={quem === o.id} className={quem === o.id ? 'is-on' : undefined} onClick={() => escolher(o.id)}>
-            <IconeSCW nome={o.desenho} cor="currentColor" cor2="var(--escolha-det)" tamanho={26} contorno={quem !== o.id} />
-            {o.rotulo}
-          </button>
-        ))}
+    <section id="proposta" className="scw-secao scw-conversa-final qp-proposta" aria-labelledby="qp-proposta-titulo">
+      <div>
+        <TituloSecao id="qp-proposta-titulo" desenho="envelope" det="#FEF0DD">{T.marca.titulo}</TituloSecao>
+        <p className="qp-registro__lead">{T.marca.texto}</p>
       </div>
-      {quem === 'casa' ? (
-        <div className="scw-form__casa">
-          <p>{T.casa.texto}</p>
-          <Botao desenho="loja" className="d-mesma" href={PRE_CADASTRO}>{T.casa.botao}</Botao>
-          <small>{T.casa.nota}</small>
-        </div>
-      ) : <FormMarca />}
-      <p className="scw-form__privacidade">
-        {T.privacidade} <a href="/privacidade" onClick={ir('/privacidade')}>{T.politica}</a>.
-      </p>
+      <div>
+        <FormMarca />
+        <p className="scw-form__privacidade">{T.privacidade} <a href="/privacidade" onClick={ir('/privacidade')}>{T.politica}</a>.</p>
+      </div>
     </section>
   )
 }
 
-export default Conversa
+export default Proposta

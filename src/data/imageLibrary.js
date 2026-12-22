@@ -949,12 +949,14 @@ export function kitTemaEdicao(slug) {
    Casas com a equipe e os prêmios no herói; o público da Lovers no mosaico. */
 const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
 const QUERO_PARTICIPAR = {
-  /* Combo inteiro, na cena dele: nunca item recortado (Wilker, 22/12/2026). */
-  palcoCasa: ['caffe-basilicos', 'just-food-coffee', 'wow-cookies'].map(comboMain),
+  /* A escolha (Wilker, 22/12): gente de casa participante × o palco com a marca do parceiro. */
+  portas: {
+    casas: { src: '/images/momentos/08.jpg', alt: 'Equipe d’O Maestro Café reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 55%' },
+    marcas: { src: '/images/momentos/10.jpg', alt: 'Participantes comemorando no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 40%' },
+  },
   palcoMesa: { src: '/images/combos/douce-di-maria/main.jpg', position: 'center 70%' },
   palcoVitrine: { src: '/images/lovers-publico/07.jpg', position: 'center 45%' },
   heroi: [
-    { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 45%' },
     { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe de uma casa participante com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
   ],
@@ -970,16 +972,15 @@ const QUERO_PARTICIPAR = {
   },
   mosaico: {
     principal: [
-      { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
       { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos numa casa participante do Sweet & Coffee Week', position: 'center 35%' },
-      { src: '/images/lovers-publico/06.jpg', alt: `Amigas posando juntas ${LOVERS}`, position: 'center 40%' },
+      { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
     ],
     gente: { src: '/images/lovers-publico/10.jpg', alt: `Amigas posando numa casa participante ${LOVERS}`, position: 'center 35%' },
     combo: comboMain('just-food-coffee'),
     publico: [{ src: '/images/lovers-publico/05.jpg', alt: `Família posando numa casa participante ${LOVERS}`, position: 'center 40%' }],
     grupo: { src: '/images/sweet-gift/02.jpg', alt: 'Morango sendo mergulhado no creme de chocolate em um combo do Sweet & Coffee Week', position: 'center 55%' },
   },
-  marcas: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
+  marcas: [{ src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' }],
 }
 export function fotosQueroParticipar(chave) {
   return QUERO_PARTICIPAR[chave]
