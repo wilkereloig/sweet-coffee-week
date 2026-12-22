@@ -513,18 +513,28 @@
 /* Quero participar: três portas que se abrem (Wilker 22/12). */
 .hm-portas { background: var(--scw-ciano); color: var(--scw-choco); }
 .scw-raiz .hm-portas__lista { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.hm-porta { display: grid; grid-template-rows: clamp(300px, 27vw, 420px) 1fr; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--scw-r); background: var(--scw-creme); transition: flex-grow 620ms cubic-bezier(.22, 1, .36, 1); }
+.hm-porta { display: grid; grid-template-rows: clamp(300px, 27vw, 420px) 1fr; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--scw-r); background: var(--scw-creme); }
+/* A entrada da página (scw-motion, data-mo-grade) troca a `transition` dos filhos da lista: aqui vão as duas juntas. */
+.scw-raiz .hm-portas__lista > .hm-porta { transition: flex-grow 900ms cubic-bezier(.45, .05, .25, 1) 60ms, opacity var(--mo-entra) var(--mo-ease) calc(var(--mo-j, 0) * var(--mo-passo-card)), transform var(--mo-entra) var(--mo-mola) calc(var(--mo-j, 0) * var(--mo-passo-card)); }
 .hm-porta--empresa { background: var(--scw-amarelo); }
 .hm-porta--lover { background: var(--scw-magenta); }
 .hm-porta__foto { overflow: hidden; }
 .scw-raiz .hm-porta__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hm-porta__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(22px, 2.2vw, 34px); }
-.scw-raiz .hm-porta h3 { margin: 0; font: 900 clamp(26px, 2.4vw, 38px)/1.08 var(--scw-font-slab); color: inherit; }
+.scw-raiz .hm-porta h3 { margin: 0; font: 900 clamp(24px, 2.1vw, 34px)/1.08 var(--scw-font-slab); color: inherit; }
 .hm-porta p { max-width: 32ch; margin: 0 0 8px; font: 400 clamp(17px, 1.25vw, 19px)/1.45 var(--scw-font-texto); }
 .hm-porta--lover p { font-weight: 700; font-size: 19px; }
 .hm-porta .scw-bt { margin-top: auto; }
 .hm-porta--casa .scw-bt { background: var(--scw-ciano); }
-@media (hover: hover) and (min-width: 901px) { .hm-porta:hover, .hm-porta:focus-within { flex-grow: 1.35; } }
+/* A porta só revela mais da cena: a foto já tem a largura da porta aberta e o texto,
+   a da porta mais estreita, então nada dá zoom nem muda de linha no caminho. */
+@media (min-width: 901px) {
+  .scw-raiz .hm-portas__lista { container-type: inline-size; }
+  .hm-porta__foto { position: relative; }
+  .scw-raiz .hm-porta__foto img { position: absolute; top: 0; left: 50%; width: calc((100cqw - 32px) * 1.2 / 3.2); max-width: none; translate: -50% 0; }
+  .hm-porta__texto { box-sizing: border-box; width: calc((100cqw - 32px) / 3.2); }
+}
+@media (hover: hover) and (min-width: 901px) { .hm-porta:hover, .hm-porta:has(:focus-visible) { flex-grow: 1.2; } }
 
 @media (max-width: 900px) {
   .scw-raiz .hm-portas__lista { gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
@@ -543,4 +553,4 @@
   .hm-cid__card { padding: 16px; font-size: 16px; }
   .hm-cid__card strong { font-size: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { .hm-porta, .scw-raiz .hm-cid__foto img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .scw-raiz .hm-portas__lista > .hm-porta, .scw-raiz .hm-cid__foto img { transition: none; } }

@@ -1275,7 +1275,9 @@
 /* B11 com rostos: as capas dos vídeos lado a lado; a escolhida abre (Wilker 22/12). */
 .scw-rostos { --alvo: clamp(290px, 30vw, 440px); --vao: 16px; --lado: calc((100% - var(--alvo) - (var(--n) - 1) * var(--vao)) / (var(--n) - 1)); margin: 0; }
 .scw-raiz .scw-rostos__lista { display: flex; gap: var(--vao); height: var(--alvo); margin: 0 0 34px; padding: 0; list-style: none; }
-.scw-rostos__lista li { position: relative; flex: 0 0 var(--lado); min-width: 0; overflow: hidden; border-radius: var(--scw-r); background: var(--scw-choco); transition: flex-basis 620ms cubic-bezier(.22, 1, .36, 1); }
+.scw-rostos__lista li { position: relative; flex: 0 0 var(--lado); min-width: 0; overflow: hidden; border-radius: var(--scw-r); background: var(--scw-choco); }
+/* Junta com a entrada da página, que troca a `transition` dos filhos da lista (scw-motion). */
+.scw-raiz .scw-rostos__lista > li { transition: flex-basis 900ms cubic-bezier(.45, .05, .25, 1), opacity var(--mo-entra) var(--mo-ease) calc(var(--mo-j, 0) * var(--mo-passo-card)), transform var(--mo-entra) var(--mo-mola) calc(var(--mo-j, 0) * var(--mo-passo-card)); }
 .scw-rostos__lista li[data-aberto] { flex-basis: var(--alvo); }
 .scw-raiz .scw-rostos__lista button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .scw-rostos__lista button:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: -6px; border-radius: var(--scw-r); }
@@ -1285,7 +1287,7 @@
 .scw-raiz .scw-rostos__logo { position: absolute; left: 10px; bottom: 12px; width: min(64px, 100% - 20px); height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--scw-branco); object-fit: contain; }
 .scw-rostos__lista button:hover .scw-conversa__play { padding-inline: 28px 34px; }
 .scw-rostos .scw-conversa__balao { margin-bottom: 20px; }
-.scw-rostos .scw-conversa__balao::after { bottom: auto; top: -20px; left: calc(var(--rabo) * (var(--lado) + var(--vao)) + var(--alvo) / 2 - 17px); clip-path: polygon(18% 0, 100% 100%, 0 100%); transition: left 620ms cubic-bezier(.22, 1, .36, 1); }
+.scw-rostos .scw-conversa__balao::after { bottom: auto; top: -20px; left: calc(var(--rabo) * (var(--lado) + var(--vao)) + var(--alvo) / 2 - 17px); clip-path: polygon(18% 0, 100% 100%, 0 100%); transition: left 900ms cubic-bezier(.45, .05, .25, 1); }
 .scw-rostos .scw-conversa__balao p { max-width: 74ch; }
 .scw-rostos__quem { display: flex; align-items: center; gap: 14px; font: 400 17px/1.4 var(--scw-font-texto); }
 .scw-raiz .scw-rostos__quem img { width: 56px; height: 56px; border-radius: 50%; background: var(--scw-branco); object-fit: contain; }
@@ -1293,13 +1295,14 @@
 @media (max-width: 760px) {
   .scw-rostos { --vao: 8px; --lado: calc((100% - (var(--n) - 2) * var(--vao)) / (var(--n) - 1)); }
   .scw-raiz .scw-rostos__lista { flex-wrap: wrap; height: auto; margin-bottom: 30px; }
-  .scw-rostos__lista li { aspect-ratio: 1; border-radius: 16px; transition: none; }
+  .scw-rostos__lista li { aspect-ratio: 1; border-radius: 16px; }
+  .scw-raiz .scw-rostos__lista > li { transition: none; }
   .scw-rostos__lista li[data-aberto] { flex-basis: 100%; order: 1; border-radius: var(--scw-r-cel); }
   .scw-raiz .scw-rostos__logo { left: 6px; bottom: 6px; width: 30px; }
   .scw-rostos .scw-conversa__balao { padding: 20px 22px; }
   .scw-rostos .scw-conversa__balao::after { left: 36px; }
 }
-@media (prefers-reduced-motion: reduce) { .scw-rostos__lista li, .scw-rostos__capa { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .scw-raiz .scw-rostos__lista > li, .scw-rostos__capa { transition: none; } }
 
 /* Curiosidades: os joguinhos (Wilker 22/12). Estado em data-*, porque a entrada da página usa className. */
 .cu-jogo { background: var(--scw-choco); color: var(--scw-creme); }
