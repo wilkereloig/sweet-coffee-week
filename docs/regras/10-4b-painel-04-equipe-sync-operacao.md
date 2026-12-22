@@ -249,8 +249,7 @@ busca, CSV), estilo em `styles/qr.css`, testes em `tests/painel-app-qr.test.mjs`
 Marca envia o `/preencher` → entra no cadastro e em Social media › Participantes sem ninguém clicar em "Aplicar", com texto revisado
 pela API do Claude e UMA notificação (com push) que abre a ficha em Participantes. Migration `20261125_preenchimento_automatico.sql`
 (✅ aplicada pelo MCP do claude.ai; teste `supabase/testes/preenchimento-automatico.sql` → `TESTE_OK`; reversão em `supabase/reverter/`),
-edge function `supabase/functions/processar-preenchimento/` (✅ no ar, `--no-verify-jwt`, com `claude-sonnet-5-5`;
-⚠️ no repo já está em `claude-opus-5-6` desde 22/12/2026, deploy pendente).
+edge function `supabase/functions/processar-preenchimento/` (✅ no ar, `--no-verify-jwt`, modelo `claude-opus-5-6` desde 22/12/2026, v8).
 - ⚠️ **Nasce DESLIGADO:** `admin_config.preenchimento_automatico = false`. Ligar = `update public.admin_config set preenchimento_automatico = true;`
   DEPOIS de criar o secret `ANTHROPIC_API_KEY` (Supabase › Project Settings › Edge Functions › Secrets; só o Wilker mexe na chave).
   Ligado, o aviso antigo "enviou o formulário… revise e aplique" deixa de sair no envio (senão são dois avisos).
