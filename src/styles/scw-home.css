@@ -486,3 +486,69 @@
 @media (prefers-reduced-motion: reduce) { .hm-selos__todas scw-forma { transition: none; } }
 
 .hm-viveu .scw-saiba { display: inline-block; margin-top: clamp(28px, 3vw, 40px); }
+
+/* Prévia de Curiosidades: a aposta (Wilker 22/12). */
+.hm-adv { background: var(--scw-amarelo); }
+.scw-raiz .hm-adv__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin: 0; padding: 0; list-style: none; }
+.hm-adv__lista button { display: grid; justify-items: center; align-content: start; gap: 14px; width: 100%; height: 100%; padding: clamp(18px, 2vw, 30px) 14px; border: 0; border-radius: var(--scw-r); background: var(--scw-creme); color: var(--scw-choco); font: inherit; text-align: center; cursor: pointer; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease), transform var(--mo-estado) var(--mo-ease); }
+.hm-adv__lista button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 3px; }
+.scw-raiz .hm-adv__lista img { width: min(150px, 74%); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; transition: scale var(--mo-estado) var(--mo-ease); }
+@media (hover: hover) { .hm-adv__lista button:hover img { scale: 1.06; } }
+.hm-adv__lista button:active { transform: scale(.97); }
+.hm-adv__nome { font: 900 clamp(18px, 1.6vw, 24px)/1.12 var(--scw-font-slab); text-wrap: balance; }
+.hm-adv__conta { display: grid; justify-items: center; gap: 8px; font: 700 16px/1.2 var(--scw-font-texto); opacity: 0; transition: opacity var(--mo-estado) var(--mo-ease); }
+[data-aberta] .hm-adv__conta { opacity: 1; }
+.hm-adv__pontos { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 158px; }
+.hm-adv__pontos i { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, currentColor 18%, transparent); }
+[data-aberta] .hm-adv__pontos .is-cheio { background: var(--scw-magenta); transition: background-color var(--mo-estado) var(--mo-ease) calc(var(--i) * 45ms); }
+[data-certa] button { background: var(--scw-choco); color: var(--scw-creme); }
+[data-certa] .hm-adv__pontos .is-cheio { background: var(--scw-amarelo); }
+.hm-adv__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(24px, 2.6vw, 36px); }
+.hm-adv__fim p { margin: 0; font: 900 clamp(20px, 1.9vw, 28px)/1.2 var(--scw-font-slab); }
+
+/* Prévia do Sweet Awards: a estante de troféus (Wilker 22/12). */
+.hm-est { background: var(--scw-roxo); color: var(--scw-creme); }
+.hm-est__legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: calc(var(--scw-gap-cabeca, 24px) * -.4) 0 clamp(28px, 3vw, 44px); font: 400 var(--scw-t-corpo)/1.4 var(--scw-font-texto); }
+.hm-est__legenda span { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.hm-est__legenda .ic { width: 28px !important; height: 28px !important; }
+.scw-raiz .hm-est__lista { display: grid; gap: clamp(26px, 2.6vw, 38px); margin: 0; padding: 0; list-style: none; }
+.hm-est__lista li { display: grid; grid-template-columns: clamp(84px, 8vw, 116px) minmax(0, 1fr); align-items: end; gap: clamp(16px, 2vw, 30px); }
+.scw-raiz .hm-est__lista img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
+.hm-est__lista li > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px 16px; }
+.scw-raiz .hm-est__lista h3 { margin: 0; font: 900 clamp(20px, 1.9vw, 28px)/1.1 var(--scw-font-slab); color: inherit; }
+.hm-est__total { font: 700 16px/1.2 var(--scw-font-texto); }
+.hm-est__trofeus { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--maior), minmax(0, 1fr)); padding: 0 6px; border-bottom: 10px solid var(--scw-marrom); border-radius: 0 0 5px 5px; }
+.hm-est__trofeus span { aspect-ratio: 1; margin: 0 -6%; }
+.hm-est .ic svg { display: block; width: 100%; height: 100%; }
+.hm-est .scw-acoes, .hm-perg .scw-acoes { margin-top: clamp(30px, 3.2vw, 48px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-est__trofeus span { opacity: 0; translate: 0 -26px; }
+  [data-visto] .hm-est__trofeus span { opacity: 1; translate: 0 0; transition: opacity 260ms var(--mo-ease) calc(var(--i) * 38ms), translate 520ms var(--mo-mola, var(--mo-ease)) calc(var(--i) * 38ms); }
+}
+
+/* Prévia de Contato: as dúvidas em balão (Wilker 22/12). */
+.hm-perg { background: var(--scw-magenta); color: var(--scw-choco); }
+.scw-raiz .hm-perg__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px clamp(18px, 2vw, 30px); margin: 0; padding: 0; list-style: none; }
+.hm-perg__lista a { position: relative; display: grid; align-items: center; height: 100%; padding: 28px 36px; border-radius: 32px; background: var(--scw-creme); color: var(--scw-choco); font: 900 clamp(18px, 1.9vw, 28px)/1.2 var(--scw-font-slab); text-decoration: none; transition: background-color var(--mo-estado) var(--mo-ease), translate var(--mo-estado) var(--mo-ease); }
+.hm-perg__lista a::after { content: ""; position: absolute; left: 34px; top: calc(100% - 1px); width: 26px; height: 18px; background: inherit; clip-path: polygon(0 0, 100% 0, 12% 100%); }
+.hm-perg__lista li:nth-child(even) a::after { left: auto; right: 34px; clip-path: polygon(0 0, 100% 0, 88% 100%); }
+.hm-perg__lista a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 3px; }
+@media (hover: hover) { .hm-perg__lista a:hover { background: var(--scw-amarelo); translate: 0 -4px; } }
+
+@media (max-width: 700px) {
+  .scw-raiz .hm-adv__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hm-adv__lista button { gap: 10px; padding: 16px 8px; }
+  .scw-raiz .hm-adv__lista img { width: 92px; }
+  .hm-adv__pontos { max-width: 132px; gap: 3px; }
+  .hm-adv__pontos i { width: 11px; height: 11px; }
+  .hm-est__lista li { align-items: start; }
+  .scw-raiz .hm-est__lista { gap: 24px; }
+  .hm-est__lista li > div { grid-template-columns: 1fr; gap: 4px; }
+  .scw-raiz .hm-est__lista li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .hm-est__trofeus { grid-template-columns: repeat(11, minmax(0, 1fr)); margin-top: 6px; padding: 0 2px; }
+  .hm-perg__lista a { padding: 16px 20px; border-radius: 24px; }
+  .scw-raiz .hm-perg__lista { display: flex; flex-wrap: wrap; gap: 26px 12px; }
+  .scw-raiz .hm-est__lista li:nth-child(4) { display: none; }
+  .hm-perg__lista li:nth-child(even) { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hm-adv__lista button, .scw-raiz .hm-adv__lista img, .hm-adv__conta, .hm-perg__lista a { transition: none; } }

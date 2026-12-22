@@ -83,6 +83,38 @@ export const TEMAS = {
   botoes: ['Ver as 17 edições'],
 }
 
+/* Prévias das outras páginas (Wilker 22/12): título que dá vontade de entrar. */
+export const ADIVINHE = {
+  titulo: (n, total) => `Uma casa esteve em ${n} das ${total} edições. Qual?`,
+  dica: 'Toque na logo em que você aposta.',
+  edicoes: (n) => `${n} edições`,
+  acertou: (nome) => `Acertou! É a ${nome}.`,
+  errou: (nome) => `Quase! É a ${nome}.`,
+  botao: 'Ver mais curiosidades',
+}
+
+export const ESTANTE = {
+  titulo: 'Quem tem a estante mais cheia de troféus?',
+  legenda: 'Cada troféu é um lugar no pódio.',
+  lugar: (l) => `${l}º lugar`,
+  total: (n) => `${n} vezes no pódio`,
+  detalhe: (r) => `: ${r.p1} em 1º, ${r.p2} em 2º e ${r.p3} em 3º lugar.`,
+  botao: 'Ver todos os vencedores',
+}
+
+export const PERGUNTE = {
+  titulo: 'O que você quer saber?',
+  perguntas: [
+    ['quando-acontece-a-proxima-edicao', 'Quando acontece a próxima edição?'],
+    ['o-combo-fica-disponivel-depois', 'O combo fica disponível depois do encerramento?'],
+    ['quem-pode-votar', 'Quem avalia os combos?'],
+    ['preciso-comprar-ingresso', 'Preciso comprar ingresso?'],
+    ['posso-montar-um-roteiro', 'Posso montar um roteiro com vários participantes?'],
+    ['criancas-podem-participar', 'Crianças podem participar?'],
+  ],
+  botao: 'Escrever para a organização',
+}
+
 export const NATAL = {
   titulo: 'O que 17 edições deixaram na cidade.',
   /* [chave, o que mede, ícone]. Cada um num card (Wilker 15/12); a volta das
@@ -97,12 +129,12 @@ export const NATAL = {
 }
 
 export const VIVEU = {
-  titulo: 'Quem viveu conta.',
+  titulo: 'E para as casas, vale a pena? Quem viveu conta.',
   escolher: 'Escolher quem fala'
 }
 
 export const PARTICIPAR = {
-  titulo: 'Feito por quem cria, quem apoia e quem prova.',
+  titulo: 'E você, entra por qual porta?',
   portas: [
     { id: 'casa', pergunta: 'Tem uma casa?', texto: 'Crie um combo para as próximas edições.', botao: 'Quero participar', rota: '/participar', botaoIcone: 'loja', cor: 'd-participar', desenho: 'loja' },
     { id: 'empresa', pergunta: 'Tem uma empresa?', texto: 'Coloque a sua marca diante de quem vai às casas provar o tema.', botao: 'Quero patrocinar', rota: '/participar', cor: 'd-participar', desenho: 'megafone', botaoIcone: 'megafone' },
