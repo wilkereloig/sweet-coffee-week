@@ -374,7 +374,6 @@
 .hm-ult__apoio { max-width: 56ch; margin: clamp(14px, 1.6vw, 22px) auto 0; font: 400 clamp(16px, 1.35vw, 20px)/1.5 var(--scw-font-ui); }
 .hm-ult__palco { padding: clamp(32px, 4vw, 64px) var(--scw-trilho) clamp(48px, 5vw, 88px); }
 
-.hm-ult__nota { max-width: 1120px; margin: 24px auto 0; font: 400 14px/1.5 var(--scw-font-ui); opacity: .85; }
 
 .hm-ult__casas { margin-top: clamp(48px, 5vw, 88px); text-align: center; }
 .hm-ult__casas > p { margin: 10px 0 0; font: 400 clamp(16px, 1.3vw, 19px)/1.5 var(--scw-font-ui); }
@@ -450,7 +449,7 @@
 .hm-cardapio__palco .scw-pausa-fotos { position: absolute; right: 14px; top: 14px; z-index: 2; }
 .hm-cardapio__camada img { pointer-events: none; }
 /* Letra mínima de 15 px na Home (análise dev 12/12: rótulos de 11 a 14 px). */
-.hm .hm-ult__nota, .hm .hm-cardapio__ano, .hm .hm-cardapio__legenda b { font-size: 15px; }
+.hm .hm-cardapio__ano, .hm .hm-cardapio__legenda b { font-size: 15px; }
 /* Obrigado mais curto no celular (análise produto 12/12: era 2,7 telas). */
 @media (max-width: 700px) {
 

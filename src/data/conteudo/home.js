@@ -47,7 +47,6 @@ export const ULTIMA_EDICAO = {
     texto: 'Quem mais visitou as casas na Caça aos Carimbos.',
     pessoas: [['Matheus Mariz', 'matheus-mariz'], ['Maira Grazielle', 'maira-grazielle'], ['Augusto Matiass', 'augusto-matiass']],
   },
-  nota: 'Empate divide a mesma colocação. Imagens dos combos são ilustrativas.',
   podios: 'Ver todos os pódios',
   secundaria: 'Rever a edição Cartoon',
   casas: {

@@ -32,7 +32,6 @@ export function UltimaEdicao({ ir }) {
 
       <div className="hm-ult__palco">
         <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />
-        <p className="hm-ult__nota">{T.nota}</p>
 
         <Pessoas titulo={T.lovers.titulo} texto={T.lovers.texto} pessoas={LOVERS} />
 
