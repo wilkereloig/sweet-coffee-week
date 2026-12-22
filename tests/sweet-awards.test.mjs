@@ -219,3 +219,38 @@ test('todo ícone citado no conteúdo existe no sistema (ícone ausente some sem
   // Toda categoria da edição em destaque tem ícone próprio, não o padrão.
   for (const c of recente.cats) assert.ok(T.ICONE_CATEGORIA[c.nome], `${c.nome} sem ícone`)
 })
+
+/* Página só de resultados (Wilker, 22/12/2026). */
+const { fotoDoPodio } = await import('../src/data/imageLibrary.js')
+const R = await import('../src/pages/sweet-awards/consulta.js')
+const { AWARDS_DADOS: PREMIACAO } = await import('../src/data/handoff/awardsData.js')
+const { existsSync } = await import('node:fs')
+
+test('cada edição mostra todas as suas categorias, sem nome repetido no mesmo júri', () => {
+  for (const e of PREMIACAO.edicoes) {
+    const grupos = R.gruposDaEdicao(e.cats)
+    assert.equal(grupos.flatMap((g) => g.cats).length, e.cats.length, e.code)
+    assert.deepEqual(grupos.map((g) => g.trilha), e.cats.some((c) => c.trilha === 'juri_tecnico') ? ['sweet_lovers', 'juri_tecnico'] : ['sweet_lovers'], e.code)
+    for (const g of grupos) assert.equal(new Set(g.cats.map((c) => c.nome)).size, g.cats.length, `${e.code} ${g.trilha}`)
+  }
+})
+
+test('foto do pódio: item no Doce, Salgado e Bebida; combo nas outras; arquivo existe', () => {
+  const semFoto = new Set()
+  for (const e of PREMIACAO.edicoes) for (const c of R.catsComNome(e.cats)) for (const p of c.pod) for (const marca of p.nomes) {
+    const f = fotoDoPodio(e.code, c.nome, marca)
+    if (!f) { semFoto.add(`${e.code} ${marca}`); continue }
+    const item = { 'Melhor Doce': 'doce', 'Melhor Salgado': 'salgado', 'Melhor Bebida': 'bebida' }[c.nome] || 'combo'
+    assert.ok(f.src.endsWith(`-${item}-960.webp`), `${e.code} ${c.nome} ${marca}: ${f.src}`)
+    for (const src of [f.src, f.src.replace('-960.', '-480.')]) assert.ok(existsSync(`public${src}`), src)
+  }
+  /* Sem foto confirmada, o card mostra a logo (A4). */
+  assert.deepEqual([...semFoto], ['2020.1 Casa dos Salgados Gourmet'])
+})
+
+test('link de cada edição premiada; código desconhecido abre a mais recente', () => {
+  assert.equal(R.edicaoDaRota('/sweet-awards/2021.1', PREMIACAO.edicoes), '2021.1')
+  assert.equal(R.edicaoDaRota('/sweet-awards/2023/?a=1', PREMIACAO.edicoes), '2023')
+  assert.equal(R.edicaoDaRota('/sweet-awards/2017.1', PREMIACAO.edicoes), null)
+  assert.equal(R.edicaoDaRota('/sweet-awards', PREMIACAO.edicoes), null)
+})

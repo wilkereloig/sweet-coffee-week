@@ -179,3 +179,27 @@ export function indiceDaPagina({ secoes, ordem, recente, historico, hall, trilha
     resumo: resumo[chave] || '',
   }))
 }
+
+/** Código da edição num caminho `/sweet-awards/<código>`, ou null. */
+export function edicaoDaRota(path = '', edicoes = []) {
+  const m = /^\/sweet-awards\/([^/?#]+)\/?$/.exec(String(path).split(/[?#]/)[0])
+  return m && edicoes.some((e) => e.code === m[1]) ? m[1] : null
+}
+
+/** Duas categorias com o mesmo nome no mesmo júri (Take Away e Delivery, em
+ *  2020.1) voltam ao nome que tiveram na edição. */
+export function catsComNome(cats) {
+  return cats.map((c) => {
+    const repete = cats.some((o) => o !== c && o.nome === c.nome && o.trilha === c.trilha)
+    return repete ? { ...c, nome: c.nomeOriginal || c.nome } : c
+  })
+}
+
+/** Um grupo por júri, o público primeiro; edição de um júri só, um grupo. */
+export function gruposDaEdicao(cats) {
+  const nomeadas = catsComNome(cats)
+  const juri = nomeadas.filter((c) => c.trilha === 'juri_tecnico')
+  const grupos = [{ trilha: 'sweet_lovers', cats: nomeadas.filter((c) => c.trilha !== 'juri_tecnico') }]
+  if (juri.length) grupos.push({ trilha: 'juri_tecnico', cats: juri })
+  return grupos.filter((g) => g.cats.length).map((g, i, t) => ({ ...g, ultimo: i === t.length - 1 }))
+}

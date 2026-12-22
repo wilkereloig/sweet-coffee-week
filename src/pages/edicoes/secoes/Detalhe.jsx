@@ -7,7 +7,7 @@ import { fotoDoPodio, logoDaMarca } from '../../../data/imageLibrary'
 import { ULTIMA_EDICAO } from '../../../data/conteudo/home'
 import { PODIOS, numero } from '../../../data/conteudo/sweetAwards'
 import { PAGINA } from '../../../data/conteudo/edicoes'
-import { identidade } from '../../sweet-awards/consulta'
+import { catsComNome } from '../../sweet-awards/consulta'
 import { EDICOES, detalhe, identificacao, rotuloMarcas } from '../acervo'
 import { GaleriaEdicao } from './GaleriaEdicao'
 import { Participantes } from './Participantes'
@@ -102,11 +102,11 @@ export function Detalhe({ code, navigate }) {
       {awards && (
         <Capitulo id="podio" titulo={D.venceu} fundo="choco">
           <Podio
-            cats={awards.cats}
+            cats={catsComNome(awards.cats)}
             categorias={CATEGORIAS}
             trilhas={duasTrilhas ? PODIOS.trilhas : {}}
             chave={code}
-            fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca, identidade(marca))}
+            fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)}
             logoDe={logoDaMarca}
           />
           {awards.mencao && (

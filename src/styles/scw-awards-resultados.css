@@ -1,0 +1,104 @@
+/* ============================================================================
+   Sweet Awards — só os resultados, edição por edição (22/12/2026).
+   Prefixo `.aw-`. Regras: docs/regras/07-paginas-regras.md.
+   ========================================================================= */
+.scw-pg--awards { background: var(--scw-roxo); color: var(--scw-creme); }
+
+/* --- abertura ------------------------------------------------------------ */
+.aw-abre { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 196px var(--scw-trilho) clamp(36px, 4vw, 64px); }
+.scw-raiz .aw-abre h1 { margin: 0; max-width: 12ch; font: 900 clamp(48px, 6vw, 108px)/.98 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
+.aw-abre h1 > span { white-space: nowrap; }
+.aw-abre h1 em { color: var(--scw-amarelo); font-style: italic; }
+.scw-raiz .aw-abre img { flex: none; width: clamp(180px, 19vw, 340px); height: auto; }
+
+/* --- a estante das edições ----------------------------------------------- */
+.aw-estante { background: var(--scw-creme); color: var(--scw-choco); }
+.scw-raiz .aw-estante ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 16px var(--scw-trilho); list-style: none; }
+.scw-raiz .aw-estante a { display: grid; justify-items: center; align-content: start; gap: 4px; height: 100%; padding: 12px 4px 14px; border-radius: var(--scw-r-peca); color: inherit; font: 700 15px/1.15 var(--scw-font-texto); text-align: center; text-decoration: none; transition: background-color var(--mo-estado, 300ms) var(--mo-ease); }
+.scw-raiz .aw-estante img { width: min(100%, 84px); height: 64px; margin-bottom: 6px; object-fit: contain; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
+.aw-estante b { text-wrap: balance; }
+.aw-estante span { font-weight: 400; }
+.scw-raiz .aw-estante a:hover { background: var(--scw-bege); }
+.scw-raiz .aw-estante a:hover img { scale: 1.08; }
+.scw-raiz .aw-estante a[aria-current] { background: var(--scw-amarelo); }
+.scw-raiz .aw-estante a:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: -3px; }
+
+/* --- um grupo: a guia à esquerda, os pódios à direita -------------------- */
+.aw-resultado { scroll-margin-top: 90px; }
+.aw-grupo { --aw-det: var(--scw-amarelo); display: grid; grid-template-columns: minmax(220px, 22fr) 78fr; gap: clamp(32px, 4vw, 80px); padding: clamp(48px, 5vw, 88px) var(--scw-trilho); }
+.aw-grupo--juri_tecnico { background: var(--scw-choco); }
+.aw-guia { position: sticky; top: 196px; align-self: start; }
+.scw-raiz .aw-guia h2 { margin: 0; font: 900 clamp(32px, 3.1vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; }
+.scw-raiz .aw-resultado :is(h2, h3):focus { outline: 0; box-shadow: none; }
+.aw-guia__trilha { display: block; margin-top: 10px; font: 900 clamp(20px, 1.7vw, 28px)/1.1 var(--scw-font-slab); letter-spacing: -.01em; color: var(--scw-amarelo); }
+.scw-raiz .aw-guia > p { margin: 10px 0 0; font: 400 16px/1.4 var(--scw-font-texto); text-wrap: balance; }
+.scw-raiz .aw-guia ul { display: grid; margin: clamp(16px, 2.6vh, 28px) 0 0 -12px; padding: 0; list-style: none; }
+.scw-raiz .aw-guia a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 14px 4px 12px; border-radius: 999px; color: var(--scw-creme); font: 700 17px/1.2 var(--scw-font-texto); text-decoration: none; transition: background-color var(--mo-estado, 300ms) var(--mo-ease), color var(--mo-estado, 300ms) var(--mo-ease); }
+.scw-raiz .aw-guia a:hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); }
+.scw-raiz .aw-guia a[aria-current] { --aw-det: var(--scw-magenta); background: var(--scw-amarelo); color: var(--scw-choco); }
+.scw-raiz .aw-guia a:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 0; }
+
+.aw-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 4vw, 64px); min-width: 0; }
+.aw-cat { min-width: 0; scroll-margin-top: 172px; }
+.scw-raiz .aw-cat h3 { margin: 0 0 18px; font: 900 clamp(26px, 2.3vw, 42px)/1.05 var(--scw-font-slab); letter-spacing: -.02em; text-wrap: balance; }
+.scw-raiz .aw-podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); margin: 0; padding: 0; list-style: none; }
+.scw-raiz .aw-podio.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.aw-podio { position: relative; } /* prende o texto de leitor de tela (absoluto) dentro da faixa */
+.aw-card { --chao: var(--scw-creme); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--scw-r); background: var(--chao); color: var(--scw-choco); }
+.aw-card.is-lugar-1 { --chao: var(--scw-amarelo); }
+.aw-card.is-lugar-3 { --chao: var(--scw-laranja); }
+.aw-card__foto { position: relative; height: clamp(220px, 20.5vw, 400px); overflow: hidden; }
+.scw-raiz .aw-card__foto > img:first-child:not(.aw-card__logo) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: scale 600ms var(--mo-ease); }
+.scw-raiz .aw-card:hover .aw-card__foto > img:first-child:not(.aw-card__logo) { scale: 1.04; }
+.scw-raiz .aw-card__logo { position: absolute; left: 12px; bottom: 12px; width: clamp(56px, 4.8vw, 84px); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
+.aw-card__foto.is-sem-foto { display: grid; place-items: center; background: var(--scw-bege); }
+.scw-raiz .aw-card__foto.is-sem-foto .aw-card__logo { position: static; width: 58%; max-height: 80%; }
+.aw-card__logo.scw-inicial { display: grid; place-items: center; font: 900 clamp(24px, 2vw, 36px)/1 var(--scw-font-slab); }
+.scw-raiz .aw-card p { display: flex; align-items: center; gap: 14px; min-height: 92px; margin: 0; padding: 12px 18px; font: 700 clamp(16px, 1.25vw, 20px)/1.2 var(--scw-font-texto); text-wrap: balance; }
+.aw-card p b { flex: none; font: 900 clamp(38px, 3.4vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-box: trim-both cap alphabetic; }
+.aw-card p span:last-child { min-width: 0; }
+
+.scw-raiz .aw-mencao ul { display: flex; flex-wrap: wrap; gap: 16px 36px; margin: 0; padding: 0; list-style: none; }
+.aw-mencao li { display: flex; align-items: center; gap: 12px; font: 700 18px/1.2 var(--scw-font-texto); }
+.scw-raiz .aw-mencao li > :first-child { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--scw-choco); object-fit: contain; }
+.scw-raiz .aw-nota { margin: 0; font: 400 16px/1.5 var(--scw-font-texto); }
+
+/* --- Super Sweet Lovers (Cartoon) e a troca de edição --------------------- */
+.aw-lovers { padding: clamp(56px, 6vw, 96px) var(--scw-trilho); background: var(--scw-creme); color: var(--scw-choco); }
+.aw-lovers .scw-pessoas { margin-top: 0; }
+.aw-troca { display: grid; gap: 24px; padding: clamp(56px, 6vw, 96px) var(--scw-trilho); background: var(--scw-bege); color: var(--scw-choco); }
+.scw-raiz .aw-troca h2 { margin: 0; font: 900 clamp(32px, 3.6vw, 64px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; }
+.aw-troca__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+
+/* Tela larga: seis no mesmo pódio (dois empates) ficam em duas linhas de três. */
+@media (min-width: 1001px) and (max-width: 1180px) { .scw-raiz .aw-podio.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1001px) and (max-height: 760px) { .scw-raiz .aw-guia a { min-height: 36px; font-size: 16px; } .aw-guia { top: 150px; } }
+
+/* --- celular e tablet: o pódio desliza com o dedo ------------------------- */
+@media (max-width: 1000px) {
+  .aw-abre { padding: 138px var(--scw-trilho) 28px; align-items: center; gap: 16px; }
+  .scw-raiz .aw-abre h1 { font-size: clamp(30px, 8.6vw, 64px); }
+  .scw-raiz .aw-abre img { width: clamp(76px, 22vw, 190px); }
+  .scw-raiz .aw-estante ul { grid-auto-columns: 104px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; scroll-padding-inline: var(--scw-trilho); }
+  .aw-estante ul::-webkit-scrollbar, .aw-podio::-webkit-scrollbar, .aw-guia ul::-webkit-scrollbar { display: none; }
+  .aw-grupo { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 36px 44px; }
+  .aw-guia { position: static; min-width: 0; }
+  .scw-raiz .aw-guia h2 { font-size: clamp(36px, 10vw, 60px); }
+  .aw-guia__trilha { font-size: 24px; }
+  .scw-raiz .aw-guia ul { display: flex; gap: 8px; margin: 18px calc(var(--scw-trilho) * -1) 0; padding: 0 var(--scw-trilho); overflow-x: auto; scrollbar-width: none; }
+  .aw-guia li { flex: none; }
+  .scw-raiz .aw-guia a:not([aria-current]) { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); }
+  .scw-raiz .aw-guia a { font-size: 16px; white-space: nowrap; }
+  .aw-lista { gap: 40px; }
+  .aw-cat { scroll-margin-top: 120px; }
+  .scw-raiz .aw-cat h3 { margin-bottom: 14px; font-size: 27px; }
+  .scw-raiz .aw-podio, .scw-raiz .aw-podio.is-4 { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
+  .aw-card { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; border-radius: var(--scw-r-cel); }
+  .aw-card__foto { height: min(64vw, 290px); }
+  .scw-raiz .aw-card p { min-height: 88px; padding: 10px 16px; font-size: 18px; }
+  .aw-card p b { font-size: 46px; }
+  .scw-raiz .aw-mencao ul { display: grid; gap: 14px; }
+  .aw-troca__acoes { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .aw-card img, .aw-estante img { transition: none !important; } }

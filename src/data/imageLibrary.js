@@ -31,6 +31,7 @@
 
 import { EDITION_GALLERY } from './editionGallery.js'
 import { EDITION_COMBOS } from './editionCombos.js'
+import { AWARDS_FOTOS } from './awardsFotos.js'
 import { CARTOON_PARTICIPANTES, logoCartoon } from './cartoonParticipantes.js'
 import { focalPosition } from './focalPoints.js'
 import { BRAND_LIST, resolveParticipant } from './participantAssets.js'
@@ -1149,15 +1150,19 @@ export const fotoEntregaLovers = {
 }
 
 /** Foto do item premiado de uma marca numa edição, para o pódio (B9): a
- *  Cartoon tem a foto de cada item (doce, salgado…); a Lovers, as fotos do
- *  combo; as outras edições, o combo da marca naquela edição, quando o acervo
- *  tem. Sem foto: `null` (o pódio mostra a logo). */
-export function fotoDoPodio(code, categoria, marca, slug) {
+ *  Cartoon tem as próprias; as outras saem do acervo, conferidas uma a uma
+ *  (scripts/awards-fotos.json). Doce, Salgado e Bebida mostram o item; as
+ *  demais categorias, o combo da casa. Sem foto: `null` (o pódio mostra a logo). */
+export function fotoDoPodio(code, categoria, marca) {
   if (code === '2026.2') return fotoPremiado(code, categoria, marca)
-  if (code === COMBO_EDITION) return awardPhoto(marca, code)
-  const lista = EDITION_COMBOS[code] || []
-  const achado = lista.find((c) => c.marca === marca) || (slug && lista.find((c) => c.src.endsWith(`/${slug}.webp`)))
-  return achado ? { src: achado.src, alt: `Combo da ${marca} na edição ${editionLabel(code)} do Sweet & Coffee Week` } : null
+  const item = ITEM_PREMIADO[categoria] || 'combo'
+  const base = AWARDS_FOTOS[code]?.[`${marca}|${item}`]
+  if (!base) return null
+  return {
+    src: `${base}-960.webp`,
+    srcSet: `${base}-480.webp 480w, ${base}-960.webp 960w`,
+    alt: `${item.charAt(0).toUpperCase() + item.slice(1)} de ${marca} na edição ${editionLabel(code)} do Sweet & Coffee Week`,
+  }
 }
 
 /** Logo de uma marca do acervo para ranking e pódio: a do acervo de

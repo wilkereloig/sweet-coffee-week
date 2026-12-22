@@ -31,8 +31,12 @@ export function metaForPath(path) {
     return { title: `Curiosidades | ${BASE}`, description: 'Faça o teste sobre o festival ou veja direto as histórias das edições e todas as casas que já passaram pelo Sweet & Coffee Week.' }
   if (p.startsWith('/guia-da-docura'))
     return { title: `Guia da Doçura | ${BASE}`, description: 'Um guia das casas de doce, café e bolo de Natal que valem a visita, escolhidas pelo festival. Em preparação.' }
+  const premiada = /^\/sweet-awards\/([^/?#]+)/.exec(p)
+  const cenaPremiada = premiada && CENAS.find((c) => c.code === premiada[1])
+  if (cenaPremiada)
+    return { title: `${cenaPremiada.tema} (${cenaPremiada.code.slice(0, 4)}) · Sweet Awards | ${BASE}`, description: `Quem venceu o Sweet Awards na edição ${cenaPremiada.tema} do Sweet & Coffee Week: 1º, 2º e 3º lugares de cada categoria, com foto.` }
   if (p.startsWith('/sweet-awards') || p.startsWith('/historico-sweet-awards'))
-    return { title: `Sweet Awards | ${BASE}`, description: 'Os premiados do Sweet Awards por edição e categoria, o Hall das casas com mais colocações e o andamento do resultado da edição mais recente do Sweet & Coffee Week.' }
+    return { title: `Sweet Awards | ${BASE}`, description: 'Quem venceu o Sweet Awards em cada edição do Sweet & Coffee Week: 1º, 2º e 3º lugares de cada categoria, com a foto do que foi premiado.' }
   if (p.startsWith('/participar/casas'))
     return { title: `Minha casa no festival | Quero participar | ${BASE}`, description: 'O que a sua cafeteria, doceria, confeitaria ou restaurante ganha ao participar do Sweet & Coffee Week, como funciona e como registrar o interesse.' }
   if (p.startsWith('/participar/marcas'))
