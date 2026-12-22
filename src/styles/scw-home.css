@@ -442,58 +442,48 @@
 }
 
 .hm-temas { background: var(--scw-creme); }
-.hm-temas__acoes { margin-top: clamp(28px, 3vw, 44px); }
-.hm-cardapio { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.scw-raiz .hm-cardapio__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(9, auto); column-gap: 24px; margin: 0; padding: 0; list-style: none; }
-.hm-cardapio__lista li { border-top: 2px solid var(--scw-filete); }
-.hm-cardapio__lista a {
-  display: flex; align-items: baseline; gap: 14px; padding: 12px 14px; margin: 4px -14px 0;
-  border-radius: var(--scw-r-peca); color: var(--scw-choco); text-decoration: none;
-  transition: background-color var(--mo-rapido) var(--mo-ease), color var(--mo-rapido) var(--mo-ease);
-}
-.hm-cardapio__ano { flex: none; width: 3.2em; font: 700 14px/1 var(--scw-font-texto); font-variant-numeric: tabular-nums; opacity: .7; }
-.hm-cardapio__tema { font: 900 clamp(19px, 1.6vw, 26px)/1.1 var(--scw-font-slab); text-wrap: balance; }
-.hm-cardapio__lista a.is-atual, .hm-cardapio__lista a:focus-visible { background: var(--c); color: var(--cl); }
-.hm-cardapio__lista a.is-atual .hm-cardapio__ano { opacity: 1; }
-.hm-cardapio__lista a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
-.hm-cardapio__foto-cel { display: none; }
-.hm-cardapio__palco { position: sticky; top: 110px; aspect-ratio: 1 / 1.04; border-radius: var(--scw-r); overflow: hidden; background: var(--tc); transition: background-color var(--mo-estado) var(--mo-ease); }
-.hm-cardapio__camada { position: absolute; inset: 0; opacity: 0; transition: opacity var(--mo-entra) var(--mo-ease); }
-.hm-cardapio__camada.is-ativa { opacity: 1; }
-.hm-cardapio__camada img { width: 100%; height: 100%; object-fit: cover; }
-.hm-cardapio__legenda {
-  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: baseline; gap: 12px;
-  padding: 16px 20px; background: var(--tc); color: var(--tt); font: 900 20px/1.15 var(--scw-font-slab);
-  transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease);
-}
-.hm-cardapio__legenda b { font: 700 14px/1 var(--scw-font-texto); }
-@media (max-width: 900px) {
-  .hm-cardapio { display: block; }
-  .hm-cardapio__palco { display: none; }
-  .scw-raiz .hm-cardapio__lista {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho);
-  }
-  .hm-cardapio__lista::-webkit-scrollbar { display: none; }
-  .hm-cardapio__lista li { flex: 0 0 70%; border: 0; scroll-snap-align: start; }
-  .hm-cardapio__lista a { display: grid; gap: 4px; margin: 0; padding: 0 0 14px; border-radius: var(--scw-r-cel); overflow: hidden; background: var(--c); color: var(--cl); }
-  .hm-cardapio__foto-cel { display: block; aspect-ratio: 4 / 4.4; margin-bottom: 10px; }
-  .hm-cardapio__foto-cel img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hm-cardapio__ano, .hm-cardapio__tema { padding-inline: 16px; }
-  .hm-cardapio__ano { width: auto; opacity: 1; }
-  .hm-cardapio__tema { font-size: 22px; }
-
-}
-@media (prefers-reduced-motion: reduce) {
-  .hm-cardapio__camada, .hm-cardapio__palco, .hm-cardapio__legenda, .hm-cardapio__lista a { transition: none; }
-
-}
-.hm-viveu .scw-saiba { display: inline-block; margin-top: clamp(28px, 3vw, 40px); }
-.hm-cardapio__palco .scw-pausa-fotos { position: absolute; right: 14px; top: 14px; z-index: 2; }
-.hm-cardapio__camada img { pointer-events: none; }
-/* Letra mínima de 15 px na Home (análise dev 12/12: rótulos de 11 a 14 px). */
-.hm .hm-cardapio__ano, .hm .hm-cardapio__legenda b { font-size: 15px; }
-/* Obrigado mais curto no celular (análise produto 12/12: era 2,7 telas). */
+/* A coleção dos selos (Wilker 22/12): 17 edições + a porta da página = 18 casas,
+   6 por fila no computador. */
+.hm-selos__cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(28px, 3vw, 44px); }
+.scw-raiz .hm-selos__cabeca .scw-tit { margin: 0; }
+.hm-selos__cabeca .scw-pausa-fotos { position: static; flex: none; }
+.scw-raiz .hm-selos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 40px) clamp(16px, 2.2vw, 34px); margin: 0; padding: 0; list-style: none; }
+.hm-selos a { display: grid; justify-items: center; gap: 4px; color: var(--scw-choco); text-align: center; text-decoration: none; border-radius: 24px; }
+.hm-selos a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 6px; }
+.hm-selos__peca { position: relative; display: grid; place-items: center; width: 88%; aspect-ratio: 1; margin-bottom: 8px; }
+.hm-selos__selo { position: absolute; inset: calc(50% * (1 - var(--e))); display: grid; place-items: center; transition: opacity 260ms var(--mo-ease), scale var(--mo-estado) var(--mo-ease), rotate var(--mo-estado) var(--mo-ease); }
+.hm-selos__selo.is-choco { border-radius: 50%; background: var(--scw-choco); }
+.scw-raiz .hm-selos__selo img { width: 100%; height: 100%; object-fit: contain; }
+.scw-raiz .hm-selos__selo.is-choco img { width: 74%; height: 74%; }
+.hm-selos__selo.is-alto { inset: auto 7% 3%; }
+.scw-raiz .hm-selos__selo.is-alto img { height: auto; }
+.hm-selos__foto { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; clip-path: circle(0 at 50% 50%); transition: clip-path 620ms var(--mo-ease); }
+.scw-raiz .hm-selos__foto img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.12; transition: scale 900ms var(--mo-ease); }
+.is-aberto .hm-selos__foto { clip-path: circle(75% at 50% 50%); }
+.scw-raiz .is-aberto .hm-selos__foto img { scale: 1; }
+.is-aberto .hm-selos__selo { scale: .82; rotate: 14deg; opacity: 0; transition-delay: 160ms, 0ms, 0ms; }
+.hm-selos__acao { display: none; }
+.hm-selos__tema { font: 900 clamp(16px, 1.35vw, 20px)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.hm-selos__ano { font: 400 15px/1.3 var(--scw-font-texto); font-variant-numeric: tabular-nums; }
+.hm-selos__todas .hm-selos__peca > * { grid-area: 1 / 1; }
+.hm-selos__todas scw-forma { width: 90%; height: 90%; transition: rotate 700ms var(--mo-ease); }
+.hm-selos__todas svg { position: relative; }
+@media (hover: hover) { .hm-selos__todas a:hover scw-forma { rotate: 30deg; } }
+@media (max-width: 900px) { .scw-raiz .hm-selos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-
+  .scw-raiz .hm-selos {
+    grid-template: repeat(3, auto) / none; grid-auto-flow: column; grid-auto-columns: 29%; gap: 20px 12px;
+    margin-inline: calc(var(--scw-trilho) * -1); padding: 18px var(--scw-trilho) 4px; scroll-padding-inline: var(--scw-trilho);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .hm-selos::-webkit-scrollbar { display: none; }
+  .hm-selos li { scroll-snap-align: start; }
+  .hm-selos__cabeca { margin-bottom: 8px; }
+  .hm-selos__peca { width: 100%; }
+  .scw-raiz .hm-selos__todas { display: none; }
+  .scw-raiz .hm-selos__acao { display: flex; margin-top: 24px; }
+  .hm-selos__foto { border-radius: 18px; }
 }
+@media (prefers-reduced-motion: reduce) { .hm-selos__selo, .hm-selos__foto, .scw-raiz .hm-selos__foto img, .hm-selos__todas scw-forma { transition: none; } }
+
+.hm-viveu .scw-saiba { display: inline-block; margin-top: clamp(28px, 3vw, 40px); }

@@ -58,7 +58,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B14 Casas e créditos | Regra · na Home | `Agradecimento.jsx` · `.hm-grato` + `blocos/Casas.jsx` | `scw-casas`, `scw-creditos` |
 | B15 Chamada final | Ponto de partida | não construído | `scw-chamada` |
 | B16 Rodapé | Ponto de partida · no site | `SiteFooter.jsx` · `.scw-footer--b16` | já é do sistema |
-| B17 Lista com palco | Ponto de partida · na Home | `TemaATema.jsx` · `.hm-cardapio` | `scw-lista-palco` |
+| B17 Lista com palco | Ponto de partida · fora da Home desde 22/12 (virou a coleção dos selos, `TemaATema.jsx` · `.hm-selos`) | sem uso no site | `scw-lista-palco` |
 | B18 Portas | Ponto de partida · na Home | `Portas.jsx` · `.hm-tres` | `scw-portas` |
 
 Peças que já são do sistema: `Botao.jsx` (`.scw-bt` + `d-<destino>`), `IconeSCW.jsx` (conjunto de duas cores: fonte `icones/scw/`, `npm run icones:scw`; o §08 do manual ainda mostra o anterior), `PausaFotos` (em `HeroFotos.jsx`), `FotoAcervo.jsx`, `TituloSecao.jsx` (ainda dentro de `pages/home/`; sobe para `components/` na primeira página nova).

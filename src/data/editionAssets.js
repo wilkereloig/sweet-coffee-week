@@ -48,11 +48,15 @@ const EXISTING_MARKS = {
      2021.1 tem "SÉRIES" em branco/cinza claro; sem fundo escuro, a palavra do
      tema desaparece. Nenhuma outra recebe placa. Com superfície, a escala vale
      para o disco inteiro (ele é o selo visível), não só para a arte.
+   - `alto`: o enfeite sai por cima do disco (orelhas, castelo); em lista, o
+     disco fica do tamanho dos outros e o enfeite passa da caixa.
    Sem entrada = escala 1, sem superfície. Hoje só o Awards lê este campo;
    Edições usa apenas `logo`. */
 const APRESENTACAO = {
   '2016':   { escala: 0.9 },
+  '2017.1': { alto: true },
   '2019.1': { escala: 0.9 },
+  '2019.2': { alto: true },
   '2020.1': { escala: 0.9 },
   '2021.1': { escala: 0.9, superficie: 'choco' },
   '2021.2': { escala: 0.9 },
