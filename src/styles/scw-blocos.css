@@ -1271,3 +1271,66 @@
 
 /* A faixa que desliza ancora os textos .sr dos cards; sem isto eles alargavam a pagina (22/12). */
 .scw-sv__cards { position: relative; }
+
+/* B11 com rostos: as capas dos vídeos lado a lado; a escolhida abre (Wilker 22/12). */
+.scw-rostos { --alvo: clamp(290px, 30vw, 440px); --vao: 16px; --lado: calc((100% - var(--alvo) - (var(--n) - 1) * var(--vao)) / (var(--n) - 1)); margin: 0; }
+.scw-raiz .scw-rostos__lista { display: flex; gap: var(--vao); height: var(--alvo); margin: 0 0 34px; padding: 0; list-style: none; }
+.scw-rostos__lista li { position: relative; flex: 0 0 var(--lado); min-width: 0; overflow: hidden; border-radius: var(--scw-r); background: var(--scw-choco); transition: flex-basis 620ms cubic-bezier(.22, 1, .36, 1); }
+.scw-rostos__lista li[data-aberto] { flex-basis: var(--alvo); }
+.scw-raiz .scw-rostos__lista button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.scw-rostos__lista button:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: -6px; border-radius: var(--scw-r); }
+.scw-raiz .scw-rostos__capa, .scw-rostos__lista video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scw-rostos__capa { transition: scale 700ms cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) { .scw-rostos__lista button:hover .scw-rostos__capa { scale: 1.04; } }
+.scw-raiz .scw-rostos__logo { position: absolute; left: 10px; bottom: 12px; width: min(64px, 100% - 20px); height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--scw-branco); object-fit: contain; }
+.scw-rostos__lista button:hover .scw-conversa__play { padding-inline: 28px 34px; }
+.scw-rostos .scw-conversa__balao { margin-bottom: 20px; }
+.scw-rostos .scw-conversa__balao::after { bottom: auto; top: -20px; left: calc(var(--rabo) * (var(--lado) + var(--vao)) + var(--alvo) / 2 - 17px); clip-path: polygon(18% 0, 100% 100%, 0 100%); transition: left 620ms cubic-bezier(.22, 1, .36, 1); }
+.scw-rostos .scw-conversa__balao p { max-width: 74ch; }
+.scw-rostos__quem { display: flex; align-items: center; gap: 14px; font: 400 17px/1.4 var(--scw-font-texto); }
+.scw-raiz .scw-rostos__quem img { width: 56px; height: 56px; border-radius: 50%; background: var(--scw-branco); object-fit: contain; }
+.scw-rostos__quem b { display: block; }
+@media (max-width: 760px) {
+  .scw-rostos { --vao: 8px; --lado: calc((100% - (var(--n) - 2) * var(--vao)) / (var(--n) - 1)); }
+  .scw-raiz .scw-rostos__lista { flex-wrap: wrap; height: auto; margin-bottom: 30px; }
+  .scw-rostos__lista li { aspect-ratio: 1; border-radius: 16px; transition: none; }
+  .scw-rostos__lista li[data-aberto] { flex-basis: 100%; order: 1; border-radius: var(--scw-r-cel); }
+  .scw-raiz .scw-rostos__logo { left: 6px; bottom: 6px; width: 30px; }
+  .scw-rostos .scw-conversa__balao { padding: 20px 22px; }
+  .scw-rostos .scw-conversa__balao::after { left: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-rostos__lista li, .scw-rostos__capa { transition: none; } }
+
+/* Curiosidades: os joguinhos (Wilker 22/12). Estado em data-*, porque a entrada da página usa className. */
+.cu-jogo { background: var(--scw-choco); color: var(--scw-creme); }
+.scw-raiz .cu-jogo__pergunta { max-width: 60ch; margin: 0 0 clamp(22px, 2.4vw, 34px); font: 700 clamp(20px, 1.9vw, 28px)/1.25 var(--scw-font-texto); color: inherit; outline: 0; }
+.scw-raiz .cu-jogo__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; animation: scw-conversa-entra var(--mo-estado) var(--mo-ease) both; }
+.cu-jogo__lista button { display: grid; justify-items: center; align-content: start; gap: 14px; width: 100%; height: 100%; padding: clamp(18px, 2vw, 30px) 14px; border: 0; border-radius: var(--scw-r); background: var(--scw-creme); color: var(--scw-choco); font: inherit; text-align: center; cursor: pointer; transition: background-color var(--mo-estado) var(--mo-ease), scale var(--mo-estado) var(--mo-ease); }
+.cu-jogo__lista button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
+.cu-jogo__lista button:active { scale: .97; }
+.cu-jogo__lista[data-aberta] button { cursor: default; scale: 1; }
+.scw-raiz .cu-jogo__lista img { width: min(150px, 74%); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; transition: scale var(--mo-estado) var(--mo-ease); }
+.scw-raiz .cu-jogo__lista img.is-selo { border-radius: 0; background: none; }
+@media (hover: hover) { .cu-jogo__lista:not([data-aberta]) button:hover img { scale: 1.06; } }
+.cu-jogo__nome { font: 900 clamp(18px, 1.6vw, 24px)/1.12 var(--scw-font-slab); text-wrap: balance; }
+.cu-jogo__conta { display: grid; justify-items: center; gap: 8px; font: 700 16px/1.2 var(--scw-font-texto); opacity: 0; transition: opacity var(--mo-estado) var(--mo-ease); }
+[data-aberta] .cu-jogo__conta { opacity: 1; }
+.cu-jogo__pontos { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 158px; }
+.cu-jogo__pontos i { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, currentColor 18%, transparent); }
+[data-aberta] .cu-jogo__pontos .is-cheio { background: var(--scw-magenta); transition: background-color var(--mo-estado) var(--mo-ease) calc(var(--i) * 45ms); }
+[data-certa] button { background: var(--scw-amarelo); }
+[data-certa] .cu-jogo__pontos .is-cheio { background: var(--scw-choco); }
+[data-aposta]:not([data-certa]) button { background: var(--scw-bege); }
+.cu-jogo__fim { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; min-height: 54px; margin-top: clamp(22px, 2.4vw, 34px); }
+.cu-jogo__fim p { flex: 1 1 300px; margin: 0; font: 900 clamp(20px, 1.7vw, 26px)/1.2 var(--scw-font-slab); }
+.cu-jogo__passos { display: flex; gap: 8px; }
+.cu-jogo__passos i { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--scw-creme) 28%, transparent); }
+.cu-jogo__passos .is-cheio { background: var(--scw-amarelo); }
+@media (max-width: 700px) {
+  .scw-raiz .cu-jogo__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cu-jogo__lista button { gap: 10px; padding: 16px 8px; }
+  .scw-raiz .cu-jogo__lista img { width: 88px; }
+  .cu-jogo__pontos { max-width: 132px; gap: 3px; }
+  .cu-jogo__pontos i { width: 11px; height: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-raiz .cu-jogo__lista { animation: none; } .cu-jogo__lista button, .scw-raiz .cu-jogo__lista img, .cu-jogo__conta { transition: none; } }

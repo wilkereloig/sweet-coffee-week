@@ -16,7 +16,6 @@
  */
 import React from 'react'
 import FAQ_DADOS from '../../data/faqCentral'
-import { duvidaPedida, esquecerDuvida } from '../../data/duvidaPedida'
 import { normalizeText } from '../../lib/contactRequest'
 import { CENTRAL, COMECE, LISTA } from '../../data/conteudo/contato'
 
@@ -57,24 +56,11 @@ export function filtrarPerguntas(cat, busca) {
 }
 
 export function useCentralDuvidas() {
-  /* Veio de um balão da Home: abre no assunto e na resposta daquela pergunta. */
-  const [pedida] = React.useState(() => PERGUNTAS.find((q) => q.id === duvidaPedida()) || null)
-  const [cat, setCat] = React.useState(pedida ? pedida.cat : CAT_PADRAO)
+  const [cat, setCat] = React.useState(CAT_PADRAO)
   const [busca, setBusca] = React.useState('')
   // null = estado inicial da lista: a primeira resposta abre sozinha.
-  const [abertos, setAbertos] = React.useState(pedida ? [pedida.id] : null)
+  const [abertos, setAbertos] = React.useState(null)
   const [limite, setLimite] = React.useState(LISTA.inicial)
-
-  React.useEffect(() => {
-    if (!pedida) return undefined
-    const t = setTimeout(() => {
-      esquecerDuvida()
-      const el = document.getElementById(`faq-b-${pedida.id}`)
-      el?.focus({ preventScroll: true })
-      el?.scrollIntoView({ block: 'center' })
-    }, 700)
-    return () => clearTimeout(t)
-  }, [pedida])
 
   const buscando = busca.trim() !== ''
   const lista = filtrarPerguntas(cat, busca)

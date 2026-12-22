@@ -1,24 +1,39 @@
 import React from 'react'
+import { TituloSecao } from '../../../components/TituloSecao'
+import { FotoAcervo } from '../../../components/FotoAcervo'
+import { Botao } from '../../../components/Botao'
 import { PARTICIPAR as T } from '../../../data/conteudo/home'
 import { fotosHome } from '../../../data/imageLibrary'
-import { Portas as BlocoPortas } from '../../../components/blocos/Portas'
 
 /* ============================================================================
-   07 Quero participar (site cinza, 12/12; crítica 12/12): as três portas da
-   Home no bloco B18 do sistema (components/blocos/Portas.jsx). A casa (quem
-   converte) é a porta grande; empresa e Sweet Lover se empilham ao lado.
+   Quero participar (refeita em 22/12, pedido do Wilker): três portas do mesmo
+   tamanho, cada uma com a sua cor e a foto real daquela gente. No mouse ou no
+   foco a porta se abre (alarga) e as vizinhas cedem; no celular, faixa que
+   desliza. CSS: `.hm-porta*` em scw-home.css.
    ========================================================================= */
 const FOTOS = fotosHome('portas')
 
 export function Portas({ ir }) {
-  const portas = T.portas.map((p) => ({
-    ...p,
-    foto: FOTOS[p.id],
-    tamanho: p.id === 'casa' ? 'g' : 'p',
-    href: p.rota,
-    aoClicar: p.externo ? undefined : ir(p.rota),
-  }))
-  return <BlocoPortas id="hm-tres-titulo" titulo={T.titulo} portas={portas} />
+  return (
+    <section className="scw-secao hm-portas" aria-labelledby="hm-tres-titulo">
+      <TituloSecao id="hm-tres-titulo" desenho="pessoas" det="#FEF0DD">{T.titulo}</TituloSecao>
+      <ul className="hm-portas__lista">
+        {T.portas.map((p) => {
+          const fora = p.externo ? { target: '_blank', rel: 'noopener noreferrer' } : { onClick: ir(p.rota) }
+          return (
+            <li key={p.id} className={`hm-porta hm-porta--${p.id}`}>
+              <div className="hm-porta__foto"><FotoAcervo foto={FOTOS[p.id]} papel="cartao" /></div>
+              <div className="hm-porta__texto">
+                <h3>{p.pergunta}</h3>
+                <p>{p.texto}</p>
+                <Botao desenho={p.botaoIcone} claro href={p.rota} {...fora}>{p.botao}</Botao>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
 }
 
 export default Portas

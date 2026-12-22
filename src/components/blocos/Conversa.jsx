@@ -34,7 +34,9 @@ function useFalaAoVivo(videoRef, texto, ativo) {
   }, [videoRef, texto, ativo])
   return dita
 }
-export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = 'Assistir ao depoimento' }) {
+/* `rostos` (Wilker 22/12, Home): em vez das logos, as capas dos cinco vídeos lado a
+   lado; a escolhida abre e vira o player, e o balão embaixo aponta para ela. */
+export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = 'Assistir ao depoimento', rostos = false }) {
   const [atual, setAtual] = React.useState(0)
   const [tocando, setTocando] = React.useState(false)
   const [acompanhando, setAcompanhando] = React.useState(false)
@@ -55,6 +57,37 @@ export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = '
     e.currentTarget.querySelectorAll('button')[i]?.focus()
   }
   const temVideo = falas.some((x) => x.video)
+  const balao = (
+    <blockquote className={`scw-conversa__balao${d.texto ? ' is-fala' : ''}${acompanhando ? ' is-ao-vivo' : ''}`} key={d.slug} id={id} aria-live={acompanhando ? 'off' : 'polite'}>
+      {d.texto
+        ? <p>{d.texto.map(([, w], i) => <React.Fragment key={i}><span className={i === dita ? 'is-agora' : i < dita ? 'is-dita' : undefined}>{w}</span>{' '}</React.Fragment>)}</p>
+        : <p>{d.frase.replace(/^“|”$/g, '')}</p>}
+    </blockquote>
+  )
+  if (rostos) {
+    return (
+      <figure className="scw-rostos" style={{ '--balao': d.cor[0], '--balao-tinta': d.cor[1], '--rabo': atual, '--n': falas.length }}>
+        <ul className="scw-rostos__lista" aria-label={rotulo}>
+          {falas.map((x, i) => (
+            <li key={x.slug} data-aberto={i === atual || undefined}>
+              {i === atual && tocando
+                ? <video ref={videoRef} src={x.video} poster={x.capa} controls autoPlay playsInline onEnded={terminou} aria-label={`${x.pessoa}, ${x.marca}`} />
+                : (
+                  <button type="button" aria-label={i === atual ? `${verVideo}: ${x.pessoa}, ${x.marca}` : `${x.pessoa}, ${x.marca}`} aria-controls={id} onClick={() => (i === atual ? tocar() : escolher(i))}>
+                    <img className="scw-rostos__capa" src={x.capa} style={x.foco ? { objectPosition: x.foco } : undefined} alt="" width="640" height="640" loading="lazy" decoding="async" />
+                    {i === atual
+                      ? <span className="scw-conversa__play"><IconeSCW nome="play" cor="currentColor" cor2="#FEF0DD" tamanho={26} />{verVideo}</span>
+                      : <img className="scw-rostos__logo" src={x.logo} alt="" width="160" height="160" loading="lazy" decoding="async" />}
+                  </button>
+                )}
+            </li>
+          ))}
+        </ul>
+        {balao}
+        <figcaption className="scw-rostos__quem"><img src={d.logo} alt="" width="160" height="160" /><span><b>{d.pessoa}</b>{d.marca}</span></figcaption>
+      </figure>
+    )
+  }
   return (
     <figure className={`scw-conversa${temVideo ? ' scw-conversa--video' : ''}`} style={{ '--balao': d.cor[0], '--balao-tinta': d.cor[1], '--rabo': atual }}>
       {temVideo && (
@@ -70,11 +103,7 @@ export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = '
         </div>
       )}
       <div className="scw-conversa__fala">
-        <blockquote className={`scw-conversa__balao${d.texto ? ' is-fala' : ''}${acompanhando ? ' is-ao-vivo' : ''}`} key={d.slug} id={id} aria-live={acompanhando ? 'off' : 'polite'}>
-          {d.texto
-            ? <p>{d.texto.map(([, w], i) => <React.Fragment key={i}><span className={i === dita ? 'is-agora' : i < dita ? 'is-dita' : undefined}>{w}</span>{' '}</React.Fragment>)}</p>
-            : <p>{d.frase.replace(/^“|”$/g, '')}</p>}
-        </blockquote>
+        {balao}
         <figcaption className="scw-conversa__quem">
           <div className="scw-conversa__logos" role="tablist" aria-label={rotulo} onKeyDown={mover}>
             {falas.map((x, i) => (

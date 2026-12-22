@@ -36,7 +36,7 @@ const BALOES = [
 ]
 const ORDEM_FALAS = ['paneer-patisserie', 'mr-cupcake-confeitaria', 'jolie-cafe-patisserie', 'o-maestro-cafe', 'casa-1190']
 export const FALAS = ORDEM_FALAS.map((slug) => DEPOIMENTOS.find((d) => d.slug === slug)).filter(Boolean)
-  .map((d, i) => ({ ...d, logo: logoCartoon(ARQUIVO_LOGO[d.slug] || d.slug), cor: BALOES[i % BALOES.length], video: depoVideoSrc(d.slug), capa: depoCapaSrc(d.slug), texto: FALA_DEPOIMENTOS[d.slug] }))
+  .map((d, i) => ({ ...d, logo: logoCartoon(ARQUIVO_LOGO[d.slug] || d.slug), cor: BALOES[i % BALOES.length], video: depoVideoSrc(d.slug), capa: depoCapaSrc(d.slug), texto: FALA_DEPOIMENTOS[d.slug], foco: d.slug === 'mr-cupcake-confeitaria' ? '12% center' : undefined }))
 
 /* ⛔ Barra final obrigatória (§10.4-b): sem ela a rota cai no fallback do SPA. */
 export const PRE_CADASTRO = PROX.preCadastro || '/quero-participar/'

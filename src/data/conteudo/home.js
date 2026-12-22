@@ -83,54 +83,23 @@ export const TEMAS = {
   botoes: ['Ver as 17 edições'],
 }
 
-/* Prévias das outras páginas (Wilker 22/12): título que dá vontade de entrar. */
-export const ADIVINHE = {
-  titulo: (n, total) => `Uma casa esteve em ${n} das ${total} edições. Qual?`,
-  dica: 'Toque na logo em que você aposta.',
-  edicoes: (n) => `${n} edições`,
-  acertou: (nome) => `Acertou! É a ${nome}.`,
-  errou: (nome) => `Quase! É a ${nome}.`,
-  botao: 'Ver mais curiosidades',
-}
-
-export const ESTANTE = {
-  titulo: 'Quem tem a estante mais cheia de troféus?',
-  legenda: 'Cada troféu é um lugar no pódio.',
-  lugar: (l) => `${l}º lugar`,
-  total: (n) => `${n} vezes no pódio`,
-  detalhe: (r) => `: ${r.p1} em 1º, ${r.p2} em 2º e ${r.p3} em 3º lugar.`,
-  botao: 'Ver todos os vencedores',
-}
-
-export const PERGUNTE = {
-  titulo: 'O que você quer saber?',
-  perguntas: [
-    ['quando-acontece-a-proxima-edicao', 'Quando acontece a próxima edição?'],
-    ['o-combo-fica-disponivel-depois', 'O combo fica disponível depois do encerramento?'],
-    ['quem-pode-votar', 'Quem avalia os combos?'],
-    ['preciso-comprar-ingresso', 'Preciso comprar ingresso?'],
-    ['posso-montar-um-roteiro', 'Posso montar um roteiro com vários participantes?'],
-    ['criancas-podem-participar', 'Crianças podem participar?'],
-  ],
-  botao: 'Escrever para a organização',
-}
-
 export const NATAL = {
-  titulo: 'O que 17 edições deixaram na cidade.',
-  /* [chave, o que mede, ícone]. Cada um num card (Wilker 15/12); a volta das
-     marcas virou o anel do último card. */
+  titulo: 'O que acontece em Natal quando o festival chega?',
+  /* [chave do fato, o que mede]. Cada um ao lado da foto que ele conta (Wilker 22/12). */
   numeros: [
-    ['combosSold', 'combos vendidos', 'combo'],
-    ['revenue', 'movimentados nas casas', 'loja'],
-    ['participations', 'combos diferentes criados pelas casas', 'manga-confeitar'],
+    ['combosSold', 'combos vendidos'],
+    ['participations', 'combos diferentes criados pelas casas'],
+    ['revenue', 'movimentados nas casas'],
+    ['returnRate', 'das marcas voltaram para outra edição'],
   ],
-  voltam: 'das marcas voltaram para outra edição',
+  botao: 'Ver mais curiosidades',
   nota: 'Totais das 17 edições, de 2016 a 2026.',
 }
 
 export const VIVEU = {
-  titulo: 'E para as casas, vale a pena? Quem viveu conta.',
-  escolher: 'Escolher quem fala'
+  titulo: 'Vale a pena para as casas? Quem viveu\u00a0conta.',
+  escolher: 'Escolher quem fala',
+  botao: 'Quero viver isso'
 }
 
 export const PARTICIPAR = {

@@ -3,7 +3,7 @@
  * em 15/12/2026 (docs/manual-marca/SISTEMA.md). Só curiosidades: a premiação
  * mora no Sweet Awards (Wilker, 15/12/2026).
  *
- * Ordem: 01 Herói (B2) · 02 As marcas que mais voltaram (B8) · 03 Dez anos em
+ * Ordem: 01 Herói (B2) · os joguinhos (Wilker 22/12) · 02 As marcas que mais voltaram (B8) · 03 Dez anos em
  * fatos (B6, na cor da página) · 04 Todas as marcas, de A a Z, com busca ·
  * 05 Chamada final (B15).
  *
@@ -19,10 +19,12 @@ import { Chamada } from '../../components/blocos/Chamada'
 import festivalFacts from '../../data/festivalFacts'
 import { heroPhotos, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
 import { CURIOSIDADES as T } from '../../data/conteudo/curiosidades'
-import { marcasDoFestival, maisParticiparam, temasDiferentes, totalEdicoes } from './consulta'
+import { marcasDoFestival, maisParticiparam, temasDiferentes, totalEdicoes, jogos } from './consulta'
+import { Jogos } from './Jogos'
 import { TodasAsMarcas } from './TodasAsMarcas'
 
 const MARCAS = marcasDoFestival()
+const JOGOS = jogos(MARCAS)
 const VOLTARAM = maisParticiparam(MARCAS, 10).map((m) => ({
   nome: m.nome, pos: m.pos, logo: logoDaMarca(m.nome), ig: instagramDaMarca(m.nome), valor: T.voltaram.valor(m.n), detalhe: T.voltaram.detalhe(m),
 }))
@@ -57,6 +59,8 @@ export function CuriosidadesPage({ navigate }) {
           <Botao desenho="loja" claro href="#voltaram" onClick={irPara('voltaram')}>{T.heroi.voltaram}</Botao>
         </>}
       />
+
+      <Jogos jogos={JOGOS} />
 
       <Ranking id="cu-voltaram-titulo" ancora="voltaram" className="scw-secao--bege" titulo={T.voltaram.titulo} desenho="loja"
         apoio={T.voltaram.apoio(totalEdicoes)} itens={VOLTARAM}>

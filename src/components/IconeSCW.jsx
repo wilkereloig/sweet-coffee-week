@@ -80,15 +80,6 @@ export default function IconeSCW({ nome, cor = 'currentColor', cor2, tamanho = 2
   )
 }
 
-/* O desenho sem gesto e sem observador, no tamanho da caixa: para repetir muitos lado a lado. */
-export function IconeParado({ nome, cor, cor2 }) {
-  return (
-    <i className="ic" aria-hidden="true" style={{ width: '100%', height: '100%', '--e': cor, '--c': cor2, '--tom': tom(cor) }}>
-      <svg className="scw-ico" viewBox="0 0 48 48" focusable="false" dangerouslySetInnerHTML={{ __html: DESENHOS[nome] }} />
-    </i>
-  )
-}
-
 /* Item que tem estado: em repouso fica em dois tons; aberto, no mouse ou no foco ganha
    a cor (icones-scw/icones.css). No botão a cor fica sempre. */
 export function IconeDuplo(props) {

@@ -4,6 +4,23 @@
  * mora no Sweet Awards (Wilker, 15/12/2026). Os números saem de
  * festivalFacts.js e de src/pages/curiosidades/consulta.js; nada digitado.
  */
+export const JOGOS = {
+  titulo: 'Você conhece bem o festival?',
+  passo: (n, total) => `Pergunta ${n} de ${total}.`,
+  perguntas: {
+    mais: (certa, total) => `Uma casa esteve em ${certa.n} das ${total} edições. Qual?`,
+    primeira: () => 'Qual destas casas já estava na primeira edição, em 2016?',
+    tema: () => 'A primeira edição não teve tema. Qual foi o primeiro?',
+  },
+  respostas: { mais: (o) => `${o.n} edições`, primeira: (o) => `Desde ${o.ano}`, tema: (o) => `${o.ano}` },
+  dica: 'Toque na sua aposta.',
+  acertou: (nome) => `Acertou: ${nome}!`,
+  errou: (nome) => `Quase! A resposta é ${nome}.`,
+  placar: (n, total) => (n === total ? 'Você acertou todas.' : `Você acertou ${n} de ${total}.`),
+  proxima: 'Próxima pergunta',
+  denovo: 'Jogar de novo',
+}
+
 export const CURIOSIDADES = {
   heroi: {
     titulo: ['Curiosidades ', 'do festival', '.'],
