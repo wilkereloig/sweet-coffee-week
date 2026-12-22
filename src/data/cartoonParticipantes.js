@@ -1,5 +1,6 @@
 /* As 27 casas da Cartoon (2026.2): nome, arquivo da logo oficial em
-   /images/awards-2026-2/logos/ e Instagram (dados publicados da edição). */
+   /images/awards-2026-2/logos/ e Instagram (dados publicados da edição).
+   `folga`: logo que encosta na borda do arquivo e pede margem dentro do círculo. */
 export const CARTOON_PARTICIPANTES = [
   { nome: 'Adocee Doceria', slug: 'adocee-doceria', instagram: 'adoceedoceriaecreperia' },
   { nome: 'Boldfood Confeitaria Inclusiva', slug: 'boldfood-confeitaria-inclusiva', instagram: 'boldfood_' },
@@ -20,7 +21,7 @@ export const CARTOON_PARTICIPANTES = [
   { nome: 'Mariana\'s Confeitaria', slug: 'marianas-confeitaria', instagram: 'marianasconfeitariaa' },
   { nome: 'Marlon Vinicius', slug: 'marlon-vinicius', instagram: 'marlonconfeitaria' },
   { nome: 'Mr. Cupcake Confeitaria', slug: 'mr-cupcake', instagram: 'mrcupcakeconfeitaria' },
-  { nome: 'O Maestro Café', slug: 'o-maestro-cafe', instagram: 'omaestrocafe' },
+  { nome: 'O Maestro Café', slug: 'o-maestro-cafe', instagram: 'omaestrocafe', folga: true },
   { nome: 'Padoca do Bosque', slug: 'padoca-do-bosque', instagram: 'padocadobosque' },
   { nome: 'Paneer Pâtisserie', slug: 'paneer-patisserie', instagram: 'paneernatal' },
   { nome: 'Parma Doces', slug: 'parma-doces', instagram: 'parmadoces' },

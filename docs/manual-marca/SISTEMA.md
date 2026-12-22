@@ -55,7 +55,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |
 | B12 Perguntas | Ponto de partida | não construído no desenho novo | `scw-perguntas` |
 | B13 Formulário | Ponto de partida | não construído no desenho novo | `scw-form` |
-| B14 Casas e créditos | Regra · na Home | `Agradecimento.jsx` · `.hm-grato`, `.hm-faixa` | `scw-casas`, `scw-creditos` |
+| B14 Casas e créditos | Regra · na Home | `Agradecimento.jsx` · `.hm-grato` + `blocos/Casas.jsx` | `scw-casas`, `scw-creditos` |
 | B15 Chamada final | Ponto de partida | não construído | `scw-chamada` |
 | B16 Rodapé | Ponto de partida · no site | `SiteFooter.jsx` · `.scw-footer--b16` | já é do sistema |
 | B17 Lista com palco | Ponto de partida · na Home | `TemaATema.jsx` · `.hm-cardapio` | `scw-lista-palco` |

@@ -54,16 +54,6 @@ export const ULTIMA_EDICAO = {
   },
   podios: 'Ver todos os pódios',
   secundaria: 'Rever a edição Cartoon',
-  casas: {
-    titulo: (n) => `Obrigado às ${n} casas participantes.`,
-    texto: 'Toque na logo para seguir no Instagram.',
-  },
-}
-
-/* --- 07 Agradecimento ------------------------------------------------------ */
-export const AGRADECIMENTO = {
-  titulo: 'Obrigado a quem fez a Cartoon acontecer.',
-  creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio', realizacao: 'Realização' },
 }
 
 /* ============================================================================
@@ -123,6 +113,7 @@ export const PARTICIPAR = {
 
 export const QUEM_FAZ = {
   titulo: 'Quem fez a Cartoon acontecer.',
-  edicao: 'Edição Cartoon · novembro de 2026',
-  idealizacao: 'O Sweet & Coffee Week foi idealizado pela Eline Eulália e é realizado pela F2 Experience desde a primeira edição.',
+  texto: (n) => `Obrigado às ${n} casas que criaram os combos e às marcas que apoiaram a edição.`,
+  dica: 'Toque na logo para seguir a casa no Instagram.',
+  creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio', realizacao: 'Realização' },
 }
