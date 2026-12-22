@@ -15,7 +15,7 @@
 // Deploy: --no-verify-jwt (o gatilho do banco chama sem JWT; a porta é o id).
 // =============================================================================
 
-const MODELO = 'claude-sonnet-5-5'
+const MODELO = 'claude-opus-5-6'
 const MAX_TEXTOS = 80
 const MAX_CARACTERES = 24000
 
@@ -61,11 +61,13 @@ async function revisar(chave: string, textos: Texto[]): Promise<Revisao[]> {
   const cabem = entrada.filter((t) => (total += t.original.length) <= MAX_CARACTERES)
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'x-api-key': chave, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    headers: { 'x-api-key': chave, 'anthropic-version': '2023-06-01', 'anthropic-beta': 'server-side-fallback-2026-07-01', 'content-type': 'application/json' },
     signal: AbortSignal.timeout(90_000),
     body: JSON.stringify({
       model: MODELO,
-      max_tokens: 8192,
+      max_tokens: 16000, // o raciocínio (sempre ligado no Opus 5.6) conta neste limite
+      output_config: { effort: 'medium' },
+      fallbacks: 'default', // recusa do classificador de segurança: a própria API refaz em outro modelo
       system: SISTEMA,
       tools: [{
         name: 'devolver_revisoes',
@@ -85,12 +87,14 @@ async function revisar(chave: string, textos: Texto[]): Promise<Revisao[]> {
           required: ['revisoes'],
         },
       }],
-      // Sem `tool_choice` forçado: o claude-sonnet-5-5 responde 400 ("tool_choice type tool/any not supported"). A instrução do sistema pede a ferramenta.
+      // Sem `tool_choice` forçado: o claude-opus-5-6 responde 400 ("tool_choice type tool/any not supported"). A instrução do sistema pede a ferramenta.
       messages: [{ role: 'user', content: JSON.stringify({ textos: cabem }) }],
     }),
   })
   if (!r.ok) throw new Error(`anthropic: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`)
   const corpo = await r.json()
+  // Recusa ou resposta cortada (max_tokens) vem com HTTP 200: descarta tudo, nunca grava revisão pela metade.
+  if (corpo.stop_reason !== 'tool_use' && corpo.stop_reason !== 'end_turn') throw new Error(`anthropic: parou em ${corpo.stop_reason}`)
   const blocos = (corpo.content || []) as { type: string; input?: { revisoes?: unknown }; text?: string }[]
   const uso = blocos.find((b) => b.type === 'tool_use')
   let lista = uso && uso.input && uso.input.revisoes

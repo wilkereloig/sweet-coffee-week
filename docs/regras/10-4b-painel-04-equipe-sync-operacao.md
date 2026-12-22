@@ -249,7 +249,8 @@ busca, CSV), estilo em `styles/qr.css`, testes em `tests/painel-app-qr.test.mjs`
 Marca envia o `/preencher` → entra no cadastro e em Social media › Participantes sem ninguém clicar em "Aplicar", com texto revisado
 pela API do Claude e UMA notificação (com push) que abre a ficha em Participantes. Migration `20261125_preenchimento_automatico.sql`
 (✅ aplicada pelo MCP do claude.ai; teste `supabase/testes/preenchimento-automatico.sql` → `TESTE_OK`; reversão em `supabase/reverter/`),
-edge function `supabase/functions/processar-preenchimento/` (✅ no ar, `--no-verify-jwt`, modelo `claude-sonnet-5-5`).
+edge function `supabase/functions/processar-preenchimento/` (✅ no ar, `--no-verify-jwt`, com `claude-sonnet-5-5`;
+⚠️ no repo já está em `claude-opus-5-6` desde 22/12/2026, deploy pendente).
 - ⚠️ **Nasce DESLIGADO:** `admin_config.preenchimento_automatico = false`. Ligar = `update public.admin_config set preenchimento_automatico = true;`
   DEPOIS de criar o secret `ANTHROPIC_API_KEY` (Supabase › Project Settings › Edge Functions › Secrets; só o Wilker mexe na chave).
   Ligado, o aviso antigo "enviou o formulário… revise e aplique" deixa de sair no envio (senão são dois avisos).
@@ -282,7 +283,7 @@ perderam o limite e o contador. Fica um TETO TÉCNICO de **5.000 caracteres** (`
 documento inteiro não estourar o cadastro nem o texto de post. Migration `20261127_descricoes_sem_limite.sql` (✅ aplicada, testada
 com rollback). Os NOMES (80) e a "proposta editorial" (2.000) seguem como eram. ⚠️ Quem ainda tem o painel/formulário antigo aberto
 continua com o limite de tela antigo até recarregar.
-- **Sem `tool_choice` forçado (03/11):** o `claude-sonnet-5-5` responde 400 ("tool_choice type tool/any not supported") — a função pede a ferramenta pela instrução do sistema e, se vier texto, lê o JSON dele. 1º teste real da API: Casa Alice Doceria, 3 campos revisados ("Cafe carioca" → "Café carioca", "ninho" → "Ninho", pontuação do combo), sem mudar informação.
+- **Sem `tool_choice` forçado (03/11):** o `claude-sonnet-5-5` e o `claude-opus-5-6` respondem 400 ("tool_choice type tool/any not supported") — a função pede a ferramenta pela instrução do sistema e, se vier texto, lê o JSON dele. 1º teste real da API: Casa Alice Doceria, 3 campos revisados ("Cafe carioca" → "Café carioca", "ninho" → "Ninho", pontuação do combo), sem mudar informação.
 - **Revisar tudo (03/11, Wilker: "revise todos os dados"):** `POST {"revisar_participacao":"<id>"}` revisa UMA participação sem aplicar envio nem notificar; só manda à API os textos SEM revisão para o original de hoje (`sistema_textos_sem_revisao`, migration `20261128_textos_sem_revisao.sql`) — as 133 revisões do Word e as automáticas ficam. Rodado nas 27 participações da edição: 12 campos novos em 8 marcas, 0 erro. Revisão que mexe em NOME de produto (ex.: "Burguer" → "Burger") é desfeita à mão: o prompt só autoriza corrigir grafia, e o modelo às vezes decide que estilo é erro.
 
 #### Vouchers virtuais — 04/11/2026 (pedido do Wilker)
