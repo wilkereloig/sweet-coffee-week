@@ -435,7 +435,6 @@ const HOME = {
     combosSold: { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 62%' },
     participations: [['2017.2', '02'], ['2018.2', '02'], ['2019.1', '02'], ['2021.2', '02'], ['2023', '02'], ['2025', '02']].map(([c, n]) => fotoEdicao(c, n, 'Combo')),
     revenue: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
-    returnRate: { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 55%' },
   },
   jolie: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
   /* 03 Em registros — pessoas, casas, combos e detalhe, alternados. */

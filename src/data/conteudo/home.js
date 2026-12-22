@@ -84,13 +84,13 @@ export const TEMAS = {
 }
 
 export const NATAL = {
-  titulo: 'O que acontece em Natal quando o festival chega?',
-  /* [chave do fato, o que mede]. Cada um ao lado da foto que ele conta (Wilker 22/12). */
+  titulo: 'Quanto cabe em 17 edições?',
+  /* Número por extenso, com os zeros (Wilker 22/12). A comparação usa a capacidade
+     da Arena das Dunas, 31.375 lugares: 200.000 ÷ 31.375 = 6,3. */
   numeros: [
-    ['combosSold', 'combos vendidos'],
-    ['participations', 'combos diferentes criados pelas casas'],
-    ['revenue', 'movimentados nas casas'],
-    ['returnRate', 'das marcas voltaram para outra edição'],
+    { chave: 'combosSold', mede: 'combos vendidos', escala: 'Daria para pôr um combo em cada cadeira da Arena das Dunas, seis\u00a0vezes.' },
+    { chave: 'revenue', mede: 'no caixa das casas', escala: 'Vendas nas docerias, cafés e restaurantes que participaram.' },
+    { chave: 'participations', mede: 'combos diferentes criados pelas casas' },
   ],
   botao: 'Ver mais curiosidades',
   nota: 'Totais das 17 edições, de 2016 a 2026.',
