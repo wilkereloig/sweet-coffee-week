@@ -7,6 +7,7 @@
 import React from 'react'
 import { heroPhotos } from '../../../data/imageLibrary'
 import { HeroiForma } from '../../../components/blocos/HeroiForma'
+import IconeSCW from '../../../components/IconeSCW'
 import { Botao } from '../../../components/Botao'
 import { ABERTURA } from '../../../data/conteudo/contato'
 import { TOTAL } from '../useCentralDuvidas'
@@ -39,7 +40,7 @@ export function Abertura({ central }) {
               autoComplete="off"
               enterKeyHint="search"
             />
-            <button type="submit" className="scw-bt d-contato">{ABERTURA.buscar}</button>
+            <button type="submit" className="scw-ct-lupa" aria-label={ABERTURA.buscar}><IconeSCW nome="busca" cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></button>
           </div>
         </form>
         <Botao desenho="envelope" claro href="#mensagem" onClick={ancora('mensagem')}>{ABERTURA.escrever}</Botao>

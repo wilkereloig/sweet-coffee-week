@@ -18,7 +18,7 @@ import { CENAS, FOTOS_ABERTURA, LANCAMENTOS, PREMIACAO } from '../../data/conteu
 import { EDICOES_DADOS } from '../../data/handoff/edicoesData.js'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData.js'
 import { EDICOES_NARRATIVA } from '../../data/edicoesNarrativa.js'
-import { editionComboCover, editionCombos, editionPhotos, videoLancamentoEdicao } from '../../data/imageLibrary.js'
+import { editionComboCover, editionCombos, editionHero, editionPhotos, videoLancamentoEdicao } from '../../data/imageLibrary.js'
 import { editionMark } from '../../data/editionAssets.js'
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
@@ -164,8 +164,12 @@ export function detalhe(code) {
     // da edição (2016, 2017.1, 2018.2), sem atribuir participante.
     ...(() => {
       const combos = editionCombos(code)
-      return combos.length ? { fotos: combos, porMarca: true } : { fotos: editionPhotos(code), porMarca: false }
+      /* Abre no combo da capa e nos da abertura; os outros seguem em ordem alfabética. */
+      const frente = [editionComboCover(code), ...editionHero(code)].map((f) => f?.src)
+      const lugar = (c) => (frente.indexOf(c.src) + 1 || frente.length + 1)
+      return combos.length ? { fotos: combos.slice().sort((a, b) => lugar(a) - lugar(b)), porMarca: true } : { fotos: editionPhotos(code), porMarca: false }
     })(),
+    fotosHeroi: editionHero(code),
     narrativa: EDICOES_NARRATIVA[code] || {},
     curiosidades: (d.curiosidades || []).filter(semPreco),
     participantes: d.participantes || [],

@@ -1,5 +1,5 @@
 import React from 'react'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 
 /*
  * Catálogo legado `I` — ADAPTADOR do registro de ícones v3 (14/10/2026).

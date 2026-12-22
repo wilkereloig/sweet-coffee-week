@@ -13,7 +13,7 @@
  */
 import React from 'react'
 import FAQ_DADOS from '../../../data/faqCentral'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../../components/IconeSite'
 import Seta from '../../../components/Seta'
 import { TituloSecao } from '../../../components/TituloSecao'
 import { CENTRAL } from '../../../data/conteudo/contato'
@@ -101,21 +101,6 @@ export function Duvidas({ central }) {
 
       <div className="ctt-colunas">
         <div className="ctt-lateral">
-          <div role="search" className="ctt-busca">
-            <label htmlFor="ctt-busca" className="ctt-lateral__rotulo">{CENTRAL.buscaRotulo}</label>
-            <div className="ctt-busca__linha">
-              <ScwIcon nome="busca" tamanho={20} />
-              <input
-                id="ctt-busca"
-                type="search"
-                value={c.busca}
-                onChange={(e) => c.mudarBusca(e.target.value)}
-                placeholder={CENTRAL.buscaExemplo}
-                autoComplete="off"
-                enterKeyHint="search"
-              />
-            </div>
-          </div>
           <div role="group" aria-labelledby="ctt-assuntos-rotulo" className="ctt-assuntos">
             <p id="ctt-assuntos-rotulo" className="ctt-lateral__rotulo">{CENTRAL.assuntos}</p>
             <ul className="ctt-cats">

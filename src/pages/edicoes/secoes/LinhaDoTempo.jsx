@@ -5,9 +5,11 @@ import { PAGINA } from '../../../data/conteudo/edicoes'
 import { detalhe } from '../acervo'
 
 /*
- * LINHA DO TEMPO — as 17 edições, uma a uma, de 2016 à mais recente.
+ * LINHA DO TEMPO — as 17 edições, uma a uma, da mais recente a 2016.
+ * No celular, grade de cards curtos (foto, código e tema); o texto fica na
+ * página da edição.
  *
- * À esquerda (no celular, no alto), o trilho com o ano e o tema de cada
+ * À esquerda (só no computador), o trilho com o ano e o tema de cada
  * edição: fica preso ao rolar e acende a edição que está no meio da tela.
  * Tocar num ano leva ao capítulo dele. Cada capítulo traz a capa, o tema, o
  * período, o número de marcas, a frase da edição e a porta para o detalhe

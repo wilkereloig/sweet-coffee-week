@@ -5,7 +5,7 @@ import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { precarregar } from '../pages/carregadores'
 import { LINKS_LEGAIS } from './SiteFooter'
 import { abrirPreferencias } from '../lib/consentimento'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 import { IconeDuplo } from './IconeSCW'
 
 /*

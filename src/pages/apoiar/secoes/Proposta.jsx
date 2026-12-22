@@ -1,6 +1,6 @@
 import React from 'react'
 import { Seta } from '../../../components/Seta'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../../components/IconeSite'
 import { SEGMENTOS, INTERESSES } from '../../../lib/supportInterest'
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../../../config/channels'
 import { PROPOSTA as P } from '../../../data/conteudo/apoiar'

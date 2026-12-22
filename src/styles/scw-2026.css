@@ -580,11 +580,7 @@ body { margin: 0; }
   .scw-raiz .scw-bt:hover { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); padding: 0 34px 0 26px; }
   .scw-raiz .scw-bt--claro:hover { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
   .scw-raiz .scw-bt--escuro:hover { background: var(--scw-creme); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
-  .scw-bt:hover .ic-duplo__cheio { opacity: 1; }
-  .scw-bt:hover .ic-duplo__contorno { opacity: 0; }
 }
-.scw-bt:focus-visible .ic-duplo__cheio { opacity: 1; }
-.scw-bt:focus-visible .ic-duplo__contorno { opacity: 0; }
 .scw-raiz .scw-bt:active { transform: scale(.965); }
 @media (prefers-reduced-motion: reduce) {
   .scw-raiz .scw-bt { transition: background-color 240ms, color 240ms; }
@@ -743,30 +739,9 @@ body { margin: 0; }
   font-style: italic;
 }
 .scw-nav a.is-ativo::after { transform: scaleX(1); }
-/* Ícone em dois estados (Wilker, 11/12): contorno em repouso (lê bem pequeno);
-   cheio em duas cores quando o item está aberto ou recebe o mouse/foco. */
-.ic-duplo { display: inline-grid; flex: 0 0 auto; }
-.ic-duplo > span { grid-area: 1 / 1; display: inline-flex; transition: opacity 180ms ease; }
-.ic-duplo__cheio { opacity: 0; }
-.scw-nav a.is-ativo .ic-duplo__cheio,
-.scw-nav a:focus-visible .ic-duplo__cheio,
-.scw-acesso-topo:focus-visible .ic-duplo__cheio,
-.scw-abas .scw-aba.is-ativa .ic-duplo__cheio,
-.scw-folha__nav a.is-ativo .ic-duplo__cheio,
-.scw-folha__nav a:active .ic-duplo__cheio,
-.scw-folha__nav button:active .ic-duplo__cheio { opacity: 1; }
-.scw-nav a.is-ativo .ic-duplo__contorno,
-.scw-nav a:focus-visible .ic-duplo__contorno,
-.scw-acesso-topo:focus-visible .ic-duplo__contorno,
-.scw-abas .scw-aba.is-ativa .ic-duplo__contorno,
-.scw-folha__nav a.is-ativo .ic-duplo__contorno,
-.scw-folha__nav a:active .ic-duplo__contorno,
-.scw-folha__nav button:active .ic-duplo__contorno { opacity: 0; }
+/* Ícone em dois estados: src/components/icones-scw/icones.css. */
 @media (hover: hover) {
-  .scw-nav a:hover .ic-duplo__cheio, .scw-acesso-topo:hover .ic-duplo__cheio { opacity: 1; }
-  .scw-nav a:hover .ic-duplo__contorno, .scw-acesso-topo:hover .ic-duplo__contorno { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .ic-duplo > span { transition: none; } }
 /* Só o ícone; o nome abre ao passar o mouse ou focar e recolhe ao sair (Wilker, 11/12). */
 .scw-nav__nome {
   display: inline-block;
@@ -2432,8 +2407,6 @@ body { margin: 0; }
 /* Menu aprovado (M3 traço sobre o véu) com os itens novos (12/12): nomes com
    maiúscula no começo; Guia da Doçura por último, ícone maior e sempre cheio. */
 .scw-nav a, .scw-header .scw-acesso-topo { text-transform: none; }
-.scw-nav a.scw-nav--guia .ic-duplo__cheio { opacity: 1; }
-.scw-nav a.scw-nav--guia .ic-duplo__contorno { opacity: 0; }
 /* Folha do celular na cor da página aberta (B1). */
 .scw-folha { background: var(--folha-cor, var(--scw-choco)); color: var(--folha-tinta, var(--scw-creme)); }
 .scw-folha .scw-folha__puxador { background: color-mix(in srgb, currentColor 35%, transparent); }
@@ -2442,7 +2415,7 @@ body { margin: 0; }
 /* Rodapé B16 (manual, 12/12): chocolate, lettering creme à esquerda com a
    frase, colunas de links (uma no celular), base com realização e legais.
    No celular ocupa a altura exata da tela. */
-.scw-footer--b16 .scw-footer__topo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
+.scw-footer--b16 .scw-footer__topo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; padding-bottom: 0; border-bottom: 0; }
 .scw-footer--b16 .scw-footer__id { display: grid; gap: 18px; justify-items: start; }
 .scw-footer--b16 .scw-footer__marca { border-radius: 0; }
 .scw-footer--b16 .scw-footer__marca img { height: clamp(96px, 8vw, 128px); }
@@ -2476,4 +2449,9 @@ body { margin: 0; }
 /* Crítica 12/12 · atalho de teclado visível em qualquer página: o reset de link herdava a cor do fundo. */
 .scw-raiz .scw-skip { background: var(--scw-amarelo); color: var(--scw-choco); font-size: 15px; }
 /* Crítica 12/12 · no celular o @ do Instagram cabe na coluna (transbordava 21 px). */
-@media (max-width: 900px) { .scw-footer.scw-footer--b16 .scw-footer__insta { white-space: normal; overflow-wrap: anywhere; min-width: 0; } }
+@media (max-width: 900px) { .scw-footer.scw-footer--b16 .scw-footer__insta { white-space: nowrap; min-width: 0; gap: 6px; }
+  .scw-footer--b16 .scw-footer__grupos { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); column-gap: 16px; } }
+/* 22/12 · o chocolate do rodapé vai até o fim da tela: cobre a reserva da barra de abas. */
+@media (max-width: 900px) {
+  .tem-abas .scw-footer.scw-footer--b16 { margin-bottom: calc(-76px - var(--scw-safe-b)); padding-bottom: calc(108px + var(--scw-safe-b) + var(--scw-aviso-h, 0px)); }
+}

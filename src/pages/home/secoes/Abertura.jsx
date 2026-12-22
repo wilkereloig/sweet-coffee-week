@@ -8,7 +8,7 @@ import { ABERTURA as T } from '../../../data/conteudo/home'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
 import { Botao } from '../../../components/Botao'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../../components/IconeSite'
 
 /* ============================================================================
    01 Abertura — dois modos, uma decisão só: `destaqueValido()`.

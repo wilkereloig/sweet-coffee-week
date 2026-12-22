@@ -1,5 +1,5 @@
 import React from 'react'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../../components/IconeSite'
 import { TEXTOS } from '../../../data/conteudo/edicoes'
 
 /*

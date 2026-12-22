@@ -1,6 +1,6 @@
 import React from 'react'
 import { analisePermitida, salvarPreferencia } from '../lib/consentimento'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 
 /*
  * Diálogo "Preferências de cookies" (13/10/2026).

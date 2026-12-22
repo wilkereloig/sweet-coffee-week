@@ -25,7 +25,7 @@
 import React from 'react'
 import { fotoAte, srcSet, SIZES } from '../data/imageLibrary'
 import { useCrossfade } from '../hooks/useCrossfade'
-import ScwIcon from './scw-icons/ScwIcon'
+import ScwIcon from './IconeSite'
 
 /* Largura em pixels de tela que a área pede agora — a largura REAL da caixa
    (medida, não suposta), para o pré-carregamento

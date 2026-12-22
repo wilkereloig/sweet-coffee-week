@@ -14,7 +14,7 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
  * outras, o nome em tipografia — nunca a logo de hoje colada numa edição de
  * anos atrás, que pode ter tido outra marca.
  */
-const LIMITE = 18
+const LIMITE = 24 // só recolhe quando sobra bastante coisa
 const COM_LOGO = new Set(['2026.1'])
 
 export function Participantes({ participantes, n, code }) {
@@ -38,7 +38,7 @@ export function Participantes({ participantes, n, code }) {
                 {p && (p.logo
                   ? <img className="edx-marcas__logo" src={p.logo} alt="" loading="lazy" decoding="async" />
                   : <span className="edx-marcas__logo edx-marcas__iniciais" aria-hidden="true">{p.fallback}</span>)}
-                <span>{nome}</span>
+                <span className="edx-marcas__nome">{nome}</span>
                 {(() => { const ig = instagramDaMarca(nome); return ig && (
                   <a className="scw-ig scw-ig--so" href={ig.href} target="_blank" rel="noopener noreferrer">{ig.arroba}</a>
                 ) })()}

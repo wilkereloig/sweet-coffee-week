@@ -7,12 +7,16 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { INTERFACE, EXPRESSIVA, ALIASES, FAMILIAS, existe, temDesenho, canonico } from './_icones.mjs'
 import { ANATOMIA_COMBO } from '../src/components/scw-icons/anatomia-combo.js'
+import BASE from '../src/components/icones-scw/gerado/base.js'
+import GUIA from '../src/components/icones-scw/gerado/guia.js'
 import { iconeEdicao } from '../src/data/imageLibrary.js'
 
 const RAIZ = new URL('..', import.meta.url)
 const ler = (rel) => readFileSync(new URL(rel, RAIZ), 'utf8')
 const arquivos = (pasta, ext) => readdirSync(new URL(pasta, RAIZ), { recursive: true })
   .map(String).map((a) => pasta + a.replace(/\\/g, '/')).filter((a) => ext.test(a))
+/* O institucional (fora da edição e do painel) usa o conjunto de duas cores. */
+const noSite = (a, n) => a.startsWith('src/') && !!(BASE[n] || GUIA[n])
 const CODIGO = [...arquivos('src/', /\.(jsx|js)$/), ...arquivos('painel-app/src/', /\.(jsx|js)$/)]
   .filter((a) => !a.includes('/scw-icons/gerado/') && !a.endsWith('scw-icons-v2.js'))
 
@@ -25,7 +29,7 @@ test('todo nome citado no código existe — nenhum ícone vazio', () => {
   for (const a of CODIGO) {
     const txt = ler(a)
     for (const m of txt.matchAll(/<(?:ScwIcon|IconeUi|Icone)\b[^>]*?\bnome="([a-z0-9/-]+)"/g)) if (!existe(m[1])) faltam.push(a + ': ' + m[1])
-    for (const m of txt.matchAll(/\bicone(?:=|: )["']([a-z0-9/-]+)["']/g)) if (!existe(m[1]) && !(a.startsWith('src/edicao/cartoon/') && iconeEdicao(m[1]))) faltam.push(a + ': ' + m[1])
+    for (const m of txt.matchAll(/\bicone(?:=|: )["']([a-z0-9/-]+)["']/g)) if (!existe(m[1]) && !(a.startsWith('src/edicao/') ? iconeEdicao(m[1]) : noSite(a, m[1]))) faltam.push(a + ': ' + m[1])
     for (const m of txt.matchAll(/\bi: '([a-z0-9/-]+)'/g)) if (!existe(m[1])) faltam.push(a + ': ' + m[1])
   }
   assert.deepEqual(faltam, [])
@@ -59,7 +63,7 @@ test('SVG de interface só nasce no registro (sem desenho solto em tela)', () =>
   // O cartão do voucher virtual é a arte do impresso em SVG (imagem + QR + código em mm), não ícone.
   // As três cenas dos passos da campanha são ilustrações próprias, não controles de interface.
   // O anel do bloco Números é gráfico de dado (porcentagem), não ícone; as cenas das portas (Cena, Palco) são ilustração animada.
-  const NAO_E_ICONE = ['src/components/blocos/Numeros.jsx', 'src/components/blocos/Cena.jsx', 'src/components/blocos/Palco.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
+  const NAO_E_ICONE = ['src/components/IconeSCW.jsx', 'src/components/blocos/Numeros.jsx', 'src/components/blocos/Cena.jsx', 'src/components/blocos/Palco.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
   const soltos = CODIGO.filter((a) => /\.jsx$/.test(a) && /<svg\b/.test(ler(a)) && !a.endsWith('scw-icons/registro.jsx') && !NAO_E_ICONE.includes(a))
   assert.deepEqual(soltos, [])
 })

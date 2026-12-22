@@ -61,7 +61,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B17 Lista com palco | Ponto de partida · na Home | `TemaATema.jsx` · `.hm-cardapio` | `scw-lista-palco` |
 | B18 Portas | Ponto de partida · na Home | `Portas.jsx` · `.hm-tres` | `scw-portas` |
 
-Peças que já são do sistema: `Botao.jsx` (`.scw-bt` + `d-<destino>`), `IconeSCW.jsx` (lê `icones/source/*.svg` desta pasta), `PausaFotos` (em `HeroFotos.jsx`), `FotoAcervo.jsx`, `TituloSecao.jsx` (ainda dentro de `pages/home/`; sobe para `components/` na primeira página nova).
+Peças que já são do sistema: `Botao.jsx` (`.scw-bt` + `d-<destino>`), `IconeSCW.jsx` (conjunto de duas cores: fonte `icones/scw/`, `npm run icones:scw`; o §08 do manual ainda mostra o anterior), `PausaFotos` (em `HeroFotos.jsx`), `FotoAcervo.jsx`, `TituloSecao.jsx` (ainda dentro de `pages/home/`; sobe para `components/` na primeira página nova).
 
 ## 4 · Receita de cada página
 

@@ -5,13 +5,13 @@
  *   01 Abertura   — Herói B2; a busca é a ação principal, escrever é a segunda
  *   02 Quem é você? — Portas B18 na cor da página; cada uma abre um assunto
  *   03 Dúvidas    — central de perguntas por assunto (faqCentral.js)
- *   04 Quem realiza — a F2 Experience, no sistema visual dela (Wilker 15/12)
- *   05 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
+ *   04 Mensagem   — triagem ("Antes de escrever") + formulário, lado a lado
+ *   05 Quem realiza — a F2 Experience, no sistema visual dela (Wilker 15/12)
  *
  * Blocos do sistema desde 15/12/2026; a faixa de palavras saiu (como no resto do site).
  *
- * O estado da central mora aqui porque DUAS seções escrevem nele: a busca do
- * herói e a da própria central, e o "Ver dúvidas de suporte" da triagem.
+ * O estado da central mora aqui porque a busca (uma só, no herói), as portas e
+ * o "Ver dúvidas de suporte" da triagem escrevem nele.
  *
  * Casca (cabeçalho, rodapé, abas) é global (App.jsx); a cor da página (magenta)
  * vem de `body.route-contato` → `--scw-pagina`/`--scw-heroi`.
@@ -52,8 +52,8 @@ function useSchemaFaq() {
   }, [])
 }
 
-/* Fotos das portas: o público (contato), as casas (participar) e as marcas (apoiar). */
-const FOTOS_PORTAS = { provar: heroPhotos('contato')[2], casa: heroPhotos('participar')[0], marca: heroPhotos('apoiar')[6], problema: heroPhotos('contato')[1] }
+const [provar, casa, marca, problema] = heroPhotos('contatoPortas')
+const FOTOS_PORTAS = { provar, casa, marca, problema }
 
 export function ContatoPage() {
   const central = useCentralDuvidas()
@@ -80,8 +80,8 @@ export function ContatoPage() {
         }))}
       />
       <Duvidas central={central} />
-      <Realizadora id="ctt-f2" comContato />
       <Mensagem verAssunto={verAssunto} />
+      <Realizadora id="ctt-f2" comContato />
     </>
   )
 }

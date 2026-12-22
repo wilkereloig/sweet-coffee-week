@@ -123,6 +123,31 @@ const CAPA_COMBO = {
   '2026.2': '/images/edicoes/2026.2/combos/jolie-cafe-patisserie.webp',
 }
 
+/** Os combos completos do acervo institucional (sem a Cartoon), um por edição. */
+export const combosPorEdicao = () => Object.entries(CAPA_COMBO).filter(([c]) => c !== '2026.2').map(([, src]) => src)
+
+/* Abertura da página da edição: dois combos completos, sem personagem nem marca
+   de terceiro em destaque, diferentes da capa (que ilustra a história logo
+   abaixo). Escolhidos foto a foto em 22/12/2026. */
+const ABERTURA_EDICAO = {
+  '2016': ['08', '05'], '2017.1': ['05', '09'], '2018.2': ['06', '02'],
+  '2017.2': ['chocolateria-sandra-maia', 'cecilia-mindelo'], '2018.1': ['a-doceria', 'cecilia-mindelo'],
+  '2019.1': ['caffeina', 'boca-d-agua'], '2019.2': ['caroli-douces', 'boca-d-agua'],
+  '2020.1': ['bocaditos', 'cecilia-mindelo'], '2020.2': ['atelier-mine-confeitaria', 'casa-de-taipa-tapiocaria'],
+  '2021.1': ['bocaditos', 'cafe-brigadeiro'], '2021.2': ['bocaditos', 'caroli-douces'],
+  '2022': ['cafe-leviz', 'bell-s-cafe'], '2023': ['daniel-bezerra', 'carcara'],
+  '2024': ['carcara', 'bolomania'], '2025': ['canuto-s', 'casa-bauducco'],
+  '2026.1': ['caffe-basilicos', 'wow-cookies'], '2026.2': ['caffe-basilico-s', 'casa-1190-restaurant-e-coffee'],
+}
+
+/** Fotos da abertura de uma edição; sem escolha registrada, a capa. */
+export function editionHero(code) {
+  const todas = [...editionCombos(code), ...editionPhotos(code)]
+  const fotos = (ABERTURA_EDICAO[code] || [])
+    .map((n) => todas.find((f) => f.src.includes(`/${n}.`) || f.src.includes(`/${n}/`))).filter(Boolean)
+  return fotos.length ? fotos : [editionComboCover(code)].filter(Boolean)
+}
+
 /** Combo completo que representa a edição (com a marca, quando o acervo liga), ou a capa. */
 export function editionComboCover(code) {
   const src = CAPA_COMBO[code]
@@ -282,6 +307,19 @@ const HEROES = {
      21/08/2026). Cinco das seis são retrato de 960px: no herói largo elas
      sobem de escala e mostram só a faixa central, por isso cada `position`
      mira a altura onde estão os rostos e as placas. */
+  /* Marcas em Curiosidades: equipe e público, sem personagem famoso (22/12/2026). */
+  curiosidades: [
+    { src: '/images/participantes-lojas/11.jpg', alt: 'Visita a uma loja participante do Sweet & Coffee Week', position: 'center 30%', mobilePosition: 'center 30%' },
+    { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 45%', mobilePosition: 'center 45%' },
+    { src: '/images/participantes-lojas/10.jpg', alt: 'Visita a uma loja participante do Sweet & Coffee Week', position: 'center 30%', mobilePosition: 'center 30%' },
+  ],
+  /* Portas de "Quem é você?" no Contato: gente do festival, sem personagem. */
+  contatoPortas: [
+    { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
+    { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
+    { src: '/images/momentos/01.jpg', alt: 'Eline Eulália com convidados diante de uma mesa de doces', position: 'center 35%' },
+    { src: '/images/sweet-lovers/04.jpg', alt: 'Sweet Lovers durante uma edição do Sweet & Coffee Week', position: 'center 55%' },
+  ],
   'historico-awards': [
     { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 55%', mobilePosition: 'center 40%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe d’O Maestro Café reunida com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 60%', mobilePosition: 'center 45%' },
@@ -914,22 +952,11 @@ export function kitTemaEdicao(slug) {
 /* Quero participar (14/12/2026): só foto real, cada uma num lugar só da página.
    Casas com a equipe e os prêmios no herói; o público da Lovers no mosaico. */
 const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
-/* Itens de combos reais da edição Lovers, recortados das fotos de `combos/` (18/12/2026). */
-export const RECORTES = {
-  'coracao-doce': { src: '/images/recortes/coracao-doce.webp', w: 640, h: 760 },
-  'coracao-salgado': { src: '/images/recortes/coracao-salgado.webp', w: 760, h: 748 },
-  'coracao-bebida': { src: '/images/recortes/coracao-bebida.webp', w: 553, h: 760 },
-  'cafe-doce': { src: '/images/recortes/cafe-doce.webp', w: 752, h: 760 },
-  'cafe-salgado': { src: '/images/recortes/cafe-salgado.webp', w: 760, h: 634 },
-  'cafe-bebida': { src: '/images/recortes/cafe-bebida.webp', w: 760, h: 619 },
-  'jardim-doce': { src: '/images/recortes/jardim-doce.webp', w: 731, h: 760 },
-  'jardim-salgado': { src: '/images/recortes/jardim-salgado.webp', w: 555, h: 760 },
-  'jardim-bebida': { src: '/images/recortes/jardim-bebida.webp', w: 334, h: 760 },
-  'burger': { src: '/images/recortes/burger.webp', w: 760, h: 713 },
-  'suco': { src: '/images/recortes/suco.webp', w: 431, h: 760 },
-  'torta': { src: '/images/recortes/torta.webp', w: 760, h: 631 },
-}
 const QUERO_PARTICIPAR = {
+  /* Combo inteiro, na cena dele: nunca item recortado (Wilker, 22/12/2026). */
+  palcoCasa: ['caffe-basilicos', 'just-food-coffee', 'wow-cookies'].map(comboMain),
+  palcoMesa: { src: '/images/combos/douce-di-maria/main.jpg', position: 'center 70%' },
+  palcoVitrine: { src: '/images/lovers-publico/07.jpg', position: 'center 45%' },
   heroi: [
     { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 45%' },
     { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },

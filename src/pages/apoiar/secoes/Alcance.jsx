@@ -1,5 +1,5 @@
 import React from 'react'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../../components/IconeSite'
 import { ALCANCE as A } from '../../../data/conteudo/apoiar'
 import { Cabeca, Destaque } from '../../participar/comum'
 

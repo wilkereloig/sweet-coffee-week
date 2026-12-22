@@ -30,6 +30,8 @@ import { Detalhe } from './secoes/Detalhe'
 const H = PAGINA.heroi
 const N = PAGINA.numeros
 const ULTIMA = EDICOES[EDICOES.length - 1]
+/* A lista começa pela edição mais recente. */
+const RECENTES = EDICOES.slice().reverse()
 const NUMEROS = [
   { chave: 'edicoes', valor: festivalFacts.editions.value, mede: N.edicoes, grafico: { tipo: 'pontos', total: festivalFacts.editions.value } },
   { chave: 'participacoes', valor: festivalFacts.participations.value, mede: N.participacoes, icone: 'manga-confeitar' },
@@ -69,7 +71,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
 
   const comecar = (e) => {
     e.preventDefault()
-    document.getElementById(`ed-${EDICOES[0].code}`)?.scrollIntoView({ behavior: reduz() ? 'auto' : 'smooth' })
+    document.getElementById('linha')?.scrollIntoView({ behavior: reduz() ? 'auto' : 'smooth' })
   }
 
   return (
@@ -80,14 +82,14 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
         titulo={<>{H.titulo[0]}<em className="scw-abre__enfase">{H.titulo[1]}</em>{H.titulo[2]}</>}
         lead={H.lead}
         acoes={<>
-          <Botao desenho="edicao" className="d-edicoes" href={`#ed-${EDICOES[0].code}`} onClick={comecar}>{H.comecar}</Botao>
+          <Botao desenho="edicao" className="d-edicoes" href="#linha" onClick={comecar}>{H.comecar}</Botao>
           <Botao desenho="seta-direita" claro href={`/edicoes/${ULTIMA.code}`} onClick={abrir(ULTIMA.code)}>{H.ultima(ULTIMA.tema)}</Botao>
         </>}
       />
 
       <Numeros id="ed-numeros-titulo" titulo={N.titulo} desenho="edicao" numeros={NUMEROS} nota={N.nota} pagina />
 
-      <LinhaDoTempo edicoes={EDICOES} abrir={abrir} />
+      <LinhaDoTempo edicoes={RECENTES} abrir={abrir} />
 
       <Chamada
         id="ed-chamada-titulo"

@@ -1,0 +1,24 @@
+/* Como o ícone se comporta no site. Desenho e gesto: gerado/ (npm run icones:scw). */
+.ic[data-ic] { display: inline-flex; flex: 0 0 auto; line-height: 0; font-style: normal; --c: var(--viva); }
+.ic[data-repouso] { --c: var(--ic-estado, var(--ic-repouso, var(--tom))); }
+.ic .scw-ico { width: 100%; height: 100%; }
+.ic :is(.c, .sc, .e, .se) { transition: fill 280ms cubic-bezier(.35, 0, .25, 1), stroke 280ms cubic-bezier(.35, 0, .25, 1); }
+.ic-duplo { display: inline-flex; flex: 0 0 auto; }
+
+/* Tom de repouso por superfície: mistura do traço com o fundo, sempre opaca. */
+.scw-nav, .scw-acesso-topo { --ic-repouso: #D2AE98; }
+.scw-podio__aba { --ic-repouso: color-mix(in srgb, currentColor 50%, var(--podio-chao, var(--scw-roxo))); }
+.scw-ed-podio { --podio-chao: var(--scw-choco); }
+.scw-abas, .scw-folha { --ic-repouso: color-mix(in srgb, currentColor 48%, var(--folha-cor, var(--scw-pagina, var(--scw-choco)))); }
+
+/* Aberto, no mouse e no foco: a cor viva. */
+.scw-bt .ic[data-repouso],
+.scw-mosaico__ct .ic[data-repouso],
+.scw-nav a:is(.is-ativo, .scw-nav--guia, :focus-visible) .ic[data-repouso],
+.scw-acesso-topo:focus-visible .ic[data-repouso],
+.scw-abas .scw-aba.is-ativa .ic[data-repouso],
+.scw-folha__nav :is(a.is-ativo, a:active, button:active) .ic[data-repouso] { --ic-estado: var(--viva); }
+@media (hover: hover) {
+  .scw-nav a:hover .ic[data-repouso], .scw-acesso-topo:hover .ic[data-repouso] { --ic-estado: var(--viva); }
+}
+@media (prefers-reduced-motion: reduce) { .ic :is(.c, .sc, .e, .se) { transition: none; } }

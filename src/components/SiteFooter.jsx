@@ -3,7 +3,7 @@ import { INICIO_INSTITUCIONAL } from '../edicao/config'
 import { NAV_LINKS } from './nav'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/channels'
 import { abrirPreferencias } from '../lib/consentimento'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 
 /* Documentos legais: ficam no rodapé de toda página, inclusive com a
    navegação reduzida (`semLinks`) — nunca no menu principal. */

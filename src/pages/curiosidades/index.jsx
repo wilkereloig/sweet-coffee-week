@@ -24,7 +24,7 @@ import { TodasAsMarcas } from './TodasAsMarcas'
 
 const MARCAS = marcasDoFestival()
 const VOLTARAM = maisParticiparam(MARCAS, 10).map((m) => ({
-  nome: m.nome, logo: logoDaMarca(m.nome), ig: instagramDaMarca(m.nome), valor: T.voltaram.valor(m.n), detalhe: T.voltaram.detalhe(m),
+  nome: m.nome, pos: m.pos, logo: logoDaMarca(m.nome), ig: instagramDaMarca(m.nome), valor: T.voltaram.valor(m.n), detalhe: T.voltaram.detalhe(m),
 }))
 const F = festivalFacts
 const NUMEROS = [
@@ -37,8 +37,8 @@ const GRUPO = {
   /* A Menção Honrosa é premiação: mora no Sweet Awards (Wilker, 15/12). */
   itens: [T.fatos.temas(temasDiferentes(), totalEdicoes), T.fatos.edicoes(totalEdicoes)],
 }
-/* As fotos das marcas nas lojas (acervo de agosto/2026). */
-const FOTOS = heroPhotos('apoiar').slice(0, 5)
+/* As marcas nas lojas, sem personagem famoso. */
+const FOTOS = heroPhotos('curiosidades')
 const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function CuriosidadesPage({ navigate }) {

@@ -1,5 +1,5 @@
 import React from 'react'
-import IconeUi from '../../components/scw-icons/IconeUi'
+import IconeUi from '../../components/IconeSite'
 
 /* Glifos de controle de Edições — ADAPTADORES do registro de ícones v3
    (14/10/2026). A seta "para a frente" é a peça comum `Seta`; aqui ficam a de

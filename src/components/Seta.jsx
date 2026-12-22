@@ -1,5 +1,5 @@
 import React from 'react'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 
 /* Seta de ação ("ir para") dos botões e links do institucional — adaptador do
    registro de ícones (v3). `size` antigo encaixa na escala: até 17 → 16, acima

@@ -14,7 +14,7 @@
 import React from 'react'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../../../config/channels'
 import { CONTACT_SUBJECTS } from '../../../data/contactFaq'
-import ScwIcon from '../../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../../components/IconeSite'
 import Seta from '../../../components/Seta'
 import { NotaPrivacidade } from '../../../components/NotaPrivacidade'
 import { TituloSecao } from '../../../components/TituloSecao'
@@ -126,7 +126,7 @@ export function Mensagem({ verAssunto }) {
             {CAMINHOS.map((k) => (
               <li key={k.chave} className="ctt-caminho">
                 <span className="scw-disco ctt-caminho__ic" style={{ '--c': k.cor, '--tinta': k.tinta }} aria-hidden="true">
-                  <ScwIcon nome={k.icone} tamanho={24} />
+                  <ScwIcon nome={k.icone} tamanho={32} cor={k.tinta} cor2={k.apoio} />
                 </span>
                 <div className="ctt-caminho__texto">
                   <strong>{k.titulo}</strong>

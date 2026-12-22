@@ -57,7 +57,7 @@ export function ParticiparPage({ navigate }) {
 
   const lados = PORTAS.lista.map((p) => ({
     ...p, ...CORES_LADO[p.id],
-    palco: p.id === 'casa' ? <PalcoCasa rotulo={p.cena} /> : <PalcoMarca rotulo={p.cena} marca={PORTAS.marca} foto={fotosQueroParticipar('post')} />,
+    palco: p.id === 'casa' ? <PalcoCasa rotulo={p.cena} fotos={fotosQueroParticipar('palcoCasa')} /> : <PalcoMarca rotulo={p.cena} marca={PORTAS.marca} post={fotosQueroParticipar('post')} mesa={fotosQueroParticipar('palcoMesa')} vitrine={fotosQueroParticipar('palcoVitrine')} />,
     href: `#${p.alvo}`,
     aoClicar: (e) => { setQuem(p.id); irPara(p.alvo)(e) },
   }))

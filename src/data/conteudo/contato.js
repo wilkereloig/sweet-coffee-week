@@ -35,8 +35,6 @@ export const QUEM = {
 export const CENTRAL = {
   /* Sem "o que mais perguntam": não há medição de frequência (A4). */
   titulo: 'As respostas, por assunto.',
-  buscaRotulo: 'Buscar uma dúvida',
-  buscaExemplo: 'Palavra ou assunto',
   assuntos: 'Assuntos',
   tituloBusca: 'Resultado da busca',
   tituloTodas: 'Todas as perguntas',
@@ -86,6 +84,7 @@ export const CAMINHOS = [
     icone: 'loja',
     cor: 'var(--scw-cyan)',
     tinta: 'var(--scw-choco)',
+    apoio: 'var(--scw-creme)',
     titulo: 'Quero participar com a minha casa.',
     texto: 'O registro de interesse para as próximas edições fica na página Quero participar. A participação passa por curadoria.',
     link: 'Ir para Quero participar',
@@ -96,6 +95,7 @@ export const CAMINHOS = [
     icone: 'apoio',
     cor: 'var(--scw-marrom)',
     tinta: 'var(--scw-creme)',
+    apoio: 'var(--scw-amarelo)',
     titulo: 'Quero apoiar ou patrocinar o festival.',
     texto: 'Patrocínio, ativação de marca, mídia e brindes: a proposta entra pela página Quero participar.',
     link: 'Ir para Quero participar',
@@ -106,6 +106,7 @@ export const CAMINHOS = [
     icone: 'compra',
     cor: 'var(--scw-amarelo)',
     tinta: 'var(--scw-choco)',
+    apoio: 'var(--scw-creme)',
     titulo: 'Tive um problema com um pedido.',
     texto: 'Pagamento, entrega, troca e produto são tratados pelo estabelecimento que fez a venda. Fale primeiro com ele.',
     link: 'Ver dúvidas de suporte',

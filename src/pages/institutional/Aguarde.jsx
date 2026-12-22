@@ -10,7 +10,7 @@
  * header/nav/rodapé normais, só o botão de Acesso reduzido.
  */
 import { MARCA_SCW } from '../../components/nav'
-import ScwIcon from '../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../components/IconeSite'
 import { festivalFacts as F } from '../../data/festivalFacts'
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../../config/channels'
 import '../../styles/scw-aguarde.css'

@@ -4,17 +4,17 @@ import IconeSCW from '../IconeSCW'
 import { PausaFotos } from '../HeroFotos'
 import { useCiclo } from '../../hooks/useCiclo'
 import { useContagem } from '../../hooks/useContagem'
-import { RECORTES, fotoAte } from '../../data/imageLibrary'
+import { combosPorEdicao, fotoAte } from '../../data/imageLibrary'
 
 /* ============================================================================
    Números vivos (Wilker, 18/12: os três que importam são visualizações no
    Instagram, combos vendidos e o valor movimentado nas casas). Cada número tem
    uma cena que é o próprio dado acontecendo: as fotos das edições rolando como
-   o feed, os combos passando no balcão e a nota saindo do caixa.
+   o feed, a foto de um combo de cada edição passando e a nota saindo do caixa.
    `vistas` | `combos` | `valor` = { antes, valor, depois, mede }.
    Um botão de pausa para as três; para sozinho fora da tela e no mouse.
    ========================================================================= */
-const BALCAO = ['coracao-doce', 'cafe-bebida', 'burger', 'jardim-bebida', 'torta', 'coracao-salgado', 'suco', 'cafe-doce', 'jardim-salgado', 'coracao-bebida', 'jardim-doce']
+const BALCAO = combosPorEdicao()
 const NOTA = ['cupcake', 'sanduiche', 'bebida-gelada']
 
 function Texto({ n, valor, children }) {
@@ -47,7 +47,7 @@ export function NumerosVivos({ id, titulo, desenho = 'alcance', vistas, combos, 
         <article className="scw-nv__card scw-nv__card--combos">
           <Texto n={combos} valor={b} />
           <div className="scw-nv__balcao" aria-hidden="true">
-            <div>{[...BALCAO, ...BALCAO].map((n, i) => <img key={i} src={RECORTES[n].src} width={RECORTES[n].w} height={RECORTES[n].h} alt="" loading="lazy" decoding="async" />)}</div>
+            <div>{[...BALCAO, ...BALCAO].map((n, i) => <img key={i} src={fotoAte(n, 480)} alt="" loading="lazy" decoding="async" />)}</div>
           </div>
         </article>
         <article className="scw-nv__card scw-nv__card--valor">

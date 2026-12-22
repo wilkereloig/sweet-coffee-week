@@ -29,7 +29,7 @@ export const PORTAS = {
   marca: 'Sua marca',
   lista: [
     { id: 'casa', pergunta: 'Tenho uma casa', texto: 'Crie um combo para o tema e entre na vitrine do festival.', botao: 'Ver como funciona', botaoIcone: 'loja', alvo: 'casas',
-      cena: 'Combos reais da edição Lovers se montam um depois do outro, cada um com doce, salgado e bebida.' },
+      cena: 'Combos reais da edição Lovers entram um depois do outro, cada um na sua cena.' },
     { id: 'marca', pergunta: 'Quero patrocinar ou apoiar', texto: 'Coloque a sua marca diante de quem sai de casa para provar.', botao: 'Ver formatos', botaoIcone: 'megafone', alvo: 'marcas',
       cena: 'A peça Sua marca aparece num post no celular, num display de mesa e na vitrine de uma casa.' },
   ],

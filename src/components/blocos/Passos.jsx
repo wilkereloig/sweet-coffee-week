@@ -16,7 +16,7 @@ export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto'
       <ol className="scw-passos__lista">
         {passos.map((p, i) => (
           <li key={p.titulo}>
-            <span className="scw-passos__marco" aria-hidden="true"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></span>
+            <span className="scw-passos__marco" aria-hidden="true"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={36} /></span>
             <h3><span className="scw-passos__n">{i + 1}.</span> {p.titulo}</h3>
             <p>{p.texto}</p>
           </li>

@@ -44,8 +44,8 @@ export const LANCAMENTOS = {
    uma mesa montada, um gesto de servir e um doce de perto.
    [edição, número da foto]; o caminho sai de editionPhotos(). */
 export const FOTOS_ABERTURA = [
-  ['2018.2', 11],
   ['2017.1', 9],
+  ['2018.2', 11],
   ['2023', 6],
   ['2025', 8],
 ]
@@ -118,7 +118,7 @@ export const PAGINA = {
   heroi: {
     titulo: ['Dez anos, ', 'uma história', ' por edição.'],
     lead: 'A cada edição, um tema novo, e cada casa o transforma em doce, salgado e bebida. Escolha um ano e entre na história.',
-    comecar: 'Começar em 2016',
+    comecar: 'Escolher uma edição',
     ultima: (tema) => `Ir para a ${tema}`,
   },
   numeros: {

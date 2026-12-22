@@ -1,5 +1,5 @@
 import React from 'react'
-import ScwIcon from './scw-icons/ScwIcon'
+import ScwIcon from './IconeSite'
 
 /*
  * Rotulo — o rótulo de seção (.scw-rotulo), com ícone opcional de 20px

@@ -12,7 +12,7 @@ import { entrarComoContaOrganizacao, RECADO } from '../lib/orgAccess'
 import { entrarComoMarca, RECADO as RECADO_MARCA } from '../lib/marcaAccess'
 import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { instalarPainel } from '../hooks/useInstallPrompt'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 
 /*
  * Tela de acesso — refeita em 22/08/2026 a pedido do Eloi, em três frentes:

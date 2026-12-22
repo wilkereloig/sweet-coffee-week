@@ -1,70 +1,87 @@
 import React from 'react'
-import casa from '../../docs/manual-marca/icones/source/casa.svg?raw'
-import laco from '../../docs/manual-marca/icones/source/laco.svg?raw'
-import medalha from '../../docs/manual-marca/icones/source/medalha.svg?raw'
-import loja from '../../docs/manual-marca/icones/source/loja.svg?raw'
-import megafone from '../../docs/manual-marca/icones/source/megafone.svg?raw'
-import envelope from '../../docs/manual-marca/icones/source/envelope.svg?raw'
-import usuario from '../../docs/manual-marca/icones/source/usuario.svg?raw'
-import mais from '../../docs/manual-marca/icones/source/mais.svg?raw'
-import cafe from '../../docs/manual-marca/icones/source/cafe.svg?raw'
-import combo from '../../docs/manual-marca/icones/source/combo.svg?raw'
-import cupcake from '../../docs/manual-marca/icones/source/cupcake.svg?raw'
-import sanduiche from '../../docs/manual-marca/icones/source/sanduiche.svg?raw'
-import bebidaGelada from '../../docs/manual-marca/icones/source/bebida-gelada.svg?raw'
-import estrela from '../../docs/manual-marca/icones/source/estrela.svg?raw'
-import foto from '../../docs/manual-marca/icones/source/foto.svg?raw'
-import atendimento from '../../docs/manual-marca/icones/source/atendimento.svg?raw'
-import play from '../../docs/manual-marca/icones/source/play.svg?raw'
-import pausa from '../../docs/manual-marca/icones/source/pausa.svg?raw'
-import festa from '../../docs/manual-marca/icones/source/festa.svg?raw'
-import guiaDocura from '../../docs/manual-marca/icones/source/guia-docura.svg?raw'
-import i_manga_confeitar from '../../docs/manual-marca/icones/source/manga-confeitar.svg?raw'
-import i_coracao from '../../docs/manual-marca/icones/source/coracao.svg?raw'
-import i_pessoas from '../../docs/manual-marca/icones/source/pessoas.svg?raw'
-import i_trajeto from '../../docs/manual-marca/icones/source/trajeto.svg?raw'
-import i_depoimento from '../../docs/manual-marca/icones/source/depoimento.svg?raw'
-import i_pin from '../../docs/manual-marca/icones/source/pin.svg?raw'
-import i_tema from '../../docs/manual-marca/icones/source/tema.svg?raw'
-import i_lapis from '../../docs/manual-marca/icones/source/lapis.svg?raw'
-import i_instagram from '../../docs/manual-marca/icones/source/instagram.svg?raw'
-import i_edicao from '../../docs/manual-marca/icones/source/edicao.svg?raw'
-import i_seta_direita from '../../docs/manual-marca/icones/source/seta-direita.svg?raw'
-import i_seta_esquerda from '../../docs/manual-marca/icones/source/seta-esquerda.svg?raw'
-import '../../docs/manual-marca/icones.js'
+import BASE from './icones-scw/gerado/base'
+import './icones-scw/gerado/base.css'
+import './icones-scw/icones.css'
 
-/* Ícones do manual (block, grade 24, duas cores): só os que a casca usa vão no
-   pacote. O desenho e a 2ª cor vêm de docs/manual-marca/icones.js, a fonte única. */
-window.SCW_ICONES_SRC = Object.assign(window.SCW_ICONES_SRC || {}, {
-  casa, laco, medalha, loja, megafone, envelope, usuario, mais, cafe,
-  festa, 'guia-docura': guiaDocura, combo, cupcake, sanduiche, 'bebida-gelada': bebidaGelada, estrela, foto, atendimento, play, pausa,
-  'manga-confeitar': i_manga_confeitar, 'coracao': i_coracao, 'pessoas': i_pessoas, 'trajeto': i_trajeto, 'depoimento': i_depoimento, 'pin': i_pin, 'tema': i_tema, 'lapis': i_lapis, 'instagram': i_instagram, 'edicao': i_edicao, 'seta-direita': i_seta_direita, 'seta-esquerda': i_seta_esquerda,
-})
+/* Ícones do festival (Wilker, 22/12): duas cores, um desenho e um gesto por ícone.
+   Fonte: icones/scw/ → `npm run icones:scw`. `cor` = a parte forte do objeto
+   (chocolate no claro, creme no escuro); `cor2` = o corpo, na cor viva.
+   `contorno` = em repouso: a cor viva dá lugar a um tom do próprio ícone
+   (--ic-repouso, definida pela superfície em icones-scw/icones.css). */
+const DESENHOS = { ...BASE }
+/** O Guia da Doçura soma o conjunto dele quando a página abre. */
+export function somarIcones(mais) { Object.assign(DESENHOS, mais) }
 
-export default function IconeSCW({ nome, cor, cor2, tamanho = 24, contorno = false }) {
+const DISCO = '<circle class="c" cx="24" cy="24" r="20.6"/>'
+const CREMES = ['#fef0dd', '#ffffff', '#f8e4c1']
+/* Uma cor só: o corpo vira um tom dela, senão as peças se fundem. */
+function tom(cor) {
+  if (!cor || cor === 'currentColor') return 'var(--ic-repouso, color-mix(in srgb, currentColor 45%, var(--scw-creme)))'
+  return `color-mix(in srgb, ${cor} 48%, ${CREMES.includes(cor.toLowerCase()) ? '#3D1308' : '#FEF0DD'})`
+}
+
+const mouse = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
+const ALVO = 'a, button, [role="tab"], .ic-anima, .scw-mosaico__ct, .scw-tit, li, article'
+const fim = new WeakMap()
+/** Toca o gesto uma vez; durante o gesto, novo pedido não recomeça. */
+export function tocarIcone(el) {
+  if (!el || el.classList.contains('vai')) return
+  el.classList.add('vai')
+  fim.set(el, setTimeout(() => el.classList.remove('vai'), 1700))
+}
+const tocarEm = (alvo) => {
+  const ics = alvo.querySelectorAll('.ic[data-ic]')
+  if (ics.length <= 4) ics.forEach(tocarIcone)
+}
+let olho = null
+if (typeof document !== 'undefined' && !window.__scwIcones) {
+  window.__scwIcones = true
+  document.addEventListener(mouse ? 'pointerover' : 'pointerdown', (e) => {
+    const alvo = e.target.closest?.(ALVO)
+    if (alvo && !(e.relatedTarget && alvo.contains(e.relatedTarget))) tocarEm(alvo)
+  }, { passive: true })
+  document.addEventListener('focusin', (e) => { if (e.target.matches?.(':focus-visible')) tocarEm(e.target) })
+}
+/* Ao rolar: no toque, o ícone que chega ao meio da tela; no mouse, o do título, uma vez. */
+const observar = (el) => {
+  olho ||= new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return
+    tocarIcone(e.target)
+    if (mouse) olho.unobserve(e.target)
+  }), { rootMargin: mouse ? '-15% 0px -25% 0px' : '-40% 0px -40% 0px' })
+  olho.observe(el)
+  return () => olho.unobserve(el)
+}
+
+export default function IconeSCW({ nome, cor = 'currentColor', cor2, tamanho = 24, contorno = false, titulo, className = '' }) {
   const ref = React.useRef(null)
-  React.useEffect(() => { window.scwDesenharIcone?.(ref.current) }, [nome, cor, cor2])
+  const id = React.useId().replace(/\W/g, '')
+  const svg = DESENHOS[nome]
+  if (!svg && import.meta.env.DEV) console.error('[icone] sem desenho: ' + nome)
+  React.useEffect(() => {
+    const el = ref.current
+    if (!el || (mouse && !el.closest('.scw-tit'))) return undefined
+    return observar(el)
+  }, [])
+  /* Controle numa cor só (seta, pausa, mais): sai o disco, fica o sinal, grande. O botão já é o disco. */
+  const so = !cor2 && svg?.includes(DISCO)
+  const viva = cor2 && cor2 !== cor ? cor2 : tom(cor)
   return (
     <i
       ref={ref}
-      className="ic"
+      className={`ic ${className}`.trim()}
       data-ic={nome}
-      data-cor={cor}
-      data-cor2={cor2 || cor}
-      data-contorno={contorno ? '' : undefined}
-      style={{ width: tamanho, height: tamanho, display: 'inline-flex', flex: '0 0 auto' }}
-      aria-hidden="true"
-    />
+      data-repouso={contorno ? '' : undefined}
+      style={{ width: tamanho, height: tamanho, '--e': cor, '--viva': viva, '--tom': tom(cor) }}
+      {...(titulo ? { role: 'img', 'aria-label': titulo } : { 'aria-hidden': true })}
+    >
+      <svg className={`scw-ico i-${nome}`} viewBox={so ? '7 7 34 34' : '0 0 48 48'} focusable="false" dangerouslySetInnerHTML={{ __html: (so ? svg.replace(DISCO, '') : svg || '').replace(/ID/g, id) }} />
+    </i>
   )
 }
 
-/* Par contorno + cheio: o contorno lê bem em repouso; o cheio, em duas cores,
-   aparece quando o item está aberto ou recebe o mouse (CSS em .ic-duplo). */
-export function IconeDuplo({ nome, cor, cor2, tamanho = 24 }) {
-  return (
-    <span className="ic-duplo" aria-hidden="true">
-      <span className="ic-duplo__contorno"><IconeSCW nome={nome} cor={cor} cor2={cor2} tamanho={tamanho} contorno /></span>
-      <span className="ic-duplo__cheio"><IconeSCW nome={nome} cor={cor} cor2={cor2} tamanho={tamanho} /></span>
-    </span>
-  )
+/* Item que tem estado: em repouso fica em dois tons; aberto, no mouse ou no foco ganha
+   a cor (icones-scw/icones.css). No botão a cor fica sempre. */
+export function IconeDuplo(props) {
+  return <span className="ic-duplo" aria-hidden="true"><IconeSCW {...props} contorno /></span>
 }

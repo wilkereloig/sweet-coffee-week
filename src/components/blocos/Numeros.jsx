@@ -20,6 +20,8 @@ import { useMovimentoReduzido } from '../../hooks/useCrossfade'
    Tudo aparece pronto sem JavaScript ou com movimento reduzido.
    ========================================================================= */
 const ACENTOS = ['var(--scw-magenta)', 'var(--scw-ciano)', 'var(--scw-laranja)', 'var(--scw-roxo)']
+/* Corpo do ícone: cor viva que aparece no card creme (roxo escurece demais). */
+const ICONE = ['#F10767', '#01AFCC', '#FF4810', '#FDBB1A']
 const fmt = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d })
 
 function useVisto(ref) {
@@ -100,7 +102,7 @@ export function Numeros({ id, titulo, desenho = 'pin', numeros, frase, nota, gru
           const D = n.grafico && DESENHOS[n.grafico.tipo]
           return (
             <li key={n.chave} className={`scw-num__card${n.grafico?.tipo === 'barras' ? ' is-largo' : ''}`} style={{ '--acento': ACENTOS[i % ACENTOS.length] }}>
-              {D ? <D g={n.grafico} /> : n.icone && <span className="scw-num__icone" aria-hidden="true"><IconeSCW nome={n.icone} tamanho={48} cor="currentColor" cor2={clara ? "#F8E4C1" : "#FEF0DD"} /></span>}
+              {D ? <D g={n.grafico} /> : n.icone && <span className="scw-num__icone" aria-hidden="true"><IconeSCW nome={n.icone} tamanho={48} cor="#3D1308" cor2={ICONE[i % ICONE.length]} /></span>}
               <div className="scw-num__texto">
                 <strong className="scw-num__valor">
                   {n.antes && <small className="scw-num__antes">{n.antes.trim()}</small>}

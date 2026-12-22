@@ -1,5 +1,5 @@
 import React from 'react'
-import IconeUi from './scw-icons/IconeUi'
+import IconeUi from './IconeSite'
 
 /*
  * Botão "Topo" — redesign 2026 (patch 29/07/2026). Só o ícone desde 18/09/2026.

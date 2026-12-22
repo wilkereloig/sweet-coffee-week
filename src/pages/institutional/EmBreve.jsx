@@ -40,7 +40,7 @@
  */
 import React from 'react'
 import { MARCA_SCW } from '../../components/nav'
-import ScwIcon from '../../components/scw-icons/ScwIcon'
+import ScwIcon from '../../components/IconeSite'
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll'
 import { festivalFacts, partesDoFato } from '../../data/festivalFacts'
 import { SWEET_COFFEE_HISTORY } from '../../data/sweetCoffeeHistory'

@@ -67,8 +67,13 @@ export function Detalhe({ code, navigate }) {
     <article className="scw-pg scw-pg--edicoes scw-ed-det" aria-labelledby="ed-det-titulo">
       <HeroiForma
         id="ed-det-titulo"
-        fotos={d.fotos.slice(0, 6)}
-        titulo={d.tema}
+        fotos={d.fotosHeroi}
+        titulo={d.marca.logo ? (
+          <span className="scw-ed-titulo">
+            <img src={d.marca.logo} alt="" className={d.marca.apresentacao.superficie ? 'is-choco' : undefined} />
+            <span>{d.tema}</span>
+          </span>
+        ) : d.tema}
         lead={d.narrativa.lead}
         ficha={[
           ['Período', d.periodo || 'Não registrado no acervo'],

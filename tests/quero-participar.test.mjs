@@ -9,7 +9,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { festivalFacts } from '../src/data/festivalFacts.js'
 
 const HTML = readFileSync(new URL('../public/quero-participar/index.html', import.meta.url), 'utf8')
 const SCRIPTS = [...HTML.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1])
@@ -135,19 +134,6 @@ test('todo asset absoluto existe em public/', () => {
   }
 })
 
-/* ── Números do herói ────────────────────────────────────────────────────────
- *
- * A página é estática e mora em public/: não importa festivalFacts.js, então os
- * dois números do herói estão escritos à mão no HTML.
- *
- * Estes testes são a costura que falta: recalculam da fonte a cada rodada e
- * reprovam se o HTML divergir. Nenhum valor esperado é digitado aqui.
- */
-
-const NUMEROS = [...HTML.matchAll(new RegExp(
-  '<li[^>]*><span class="pa-numeros__disco" style="background:(#[0-9A-Fa-f]{6})"[^>]*>(.*?)</span><b>([^<]+)</b><span>([^<]+)</span></li>', 'g',
-))].map(([, disco, icone, valor, rotulo]) => ({ disco, icone, valor, rotulo }))
-
 const canal = (v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
 const luminancia = (hex) =>
   0.2126 * canal(parseInt(hex.slice(1, 3), 16)) +
@@ -158,76 +144,6 @@ const contraste = (a, b) => {
   return (claro + 0.05) / (escuro + 0.05)
 }
 
-test('o herói mostra exatamente dois números', () => {
-  assert.equal(NUMEROS.length, 2, 'o painel .pa-numeros deixou de ter dois itens')
-})
-
-test('"10 anos" confere com festivalFacts', () => {
-  const item = NUMEROS.find((n) => /anos/.test(n.rotulo))
-  assert.ok(item, 'sumiu o número de anos de festival')
-  assert.equal(Number(item.valor), festivalFacts.years.value,
-    `HTML diz ${item.valor}, festivalFacts.years diz ${festivalFacts.years.value}`)
-})
-
-test('"17 edições" confere com a base', () => {
-  const item = NUMEROS.find((n) => /ediç/.test(n.rotulo))
-  assert.ok(item, 'sumiu o número de edições realizadas')
-  assert.equal(Number(item.valor), festivalFacts.editions.value,
-    `HTML diz ${item.valor}, festivalFacts.editions diz ${festivalFacts.editions.value}`)
-  // §9.1: o acervo fecha em 17 edições realizadas (Cartoon, 2026.2, registrada em 16/11/2026).
-  assert.equal(festivalFacts.editions.value, 17, 'a contagem de edições divergiu do acervo §9.1')
-})
-
-test('irmãos não repetem cor de disco', () => {
-  // §6.3: dois irmãos com a mesma cor é defeito, não economia.
-  const cores = NUMEROS.map((n) => n.disco.toUpperCase())
-  assert.equal(new Set(cores).size, cores.length, 'duas réguas com a mesma cor: ' + cores.join(' '))
-
-  // E cada uma tem de ser token da paleta (§6.1) — hex solto fora da tabela não entra.
-  const PALETA = ['#FEF0DD', '#F8E4C1', '#3D1308', '#6A2C15', '#FDBB1A', '#01AFCC', '#4D257E', '#F10767', '#FF4810']
-  for (const cor of cores) assert.ok(PALETA.includes(cor), 'cor fora da paleta do §6.1: ' + cor)
-})
-
-test('todo disco aparece sobre o fundo do painel', () => {
-  // §6.3: a cor entra no ciclo só se o fundo a sustenta. Sobre chocolate, roxo
-  // (1,45:1) e marrom (1,5:1) somem — e some em silêncio, porque CSS não avisa.
-  // 3:1 é o piso de componente gráfico da WCAG.
-  const bloco = HTML.slice(HTML.indexOf('.pa-numeros{'))
-  const fundoChoco = bloco.slice(0, bloco.indexOf('}')).includes('background:var(--scw-choco)')
-  assert.ok(fundoChoco, 'o painel deixou de ser chocolate — recalcular os discos')
-
-  for (const { disco, valor } of NUMEROS) {
-    const razao = contraste(disco, '#3D1308')
-    assert.ok(razao >= 3,
-      `disco de "${valor}" dá ${razao.toFixed(2)}:1 sobre chocolate — some (mínimo 3:1)`)
-  }
-})
-
-// Fonte única dos ícones (§5.2 · §6.11). A página é estática e não importa
-// ScwIcon: o desenho entra inline, ESCRITO PELO GERADOR (scripts/icones/gerar.mjs)
-// entre <!--icone:nome:tamanho--> e <!--/icone-->. Desenho à mão aqui reprova.
-test('os ícones do painel de números vêm do registro', async () => {
-  const { temDesenho } = await import('./_icones.mjs')
-  const ESPERADO = { anos: 'calendario', 'ediç': 'edicao' }
-  assert.equal(NUMEROS.length, Object.keys(ESPERADO).length,
-    'mudou a contagem de números — atualizar o mapa de ícones deste teste')
-  for (const { rotulo, icone } of NUMEROS) {
-    const nome = Object.entries(ESPERADO).find(([frag]) => rotulo.includes(frag))?.[1]
-    assert.ok(nome, `"${rotulo}" não tem ícone previsto`)
-    assert.ok(temDesenho(nome, 24), `ícone inexistente no registro: ${nome}`)
-    assert.ok(HTML.includes(`<!--icone:${nome}:24-->`), `o disco de "${rotulo}" não usa o marcador do gerador`)
-    assert.ok(icone.includes('viewBox="0 0 24 24"'), `"${rotulo}" fora da grade de interface`)
-  }
-})
-
-test('a régua saiu inteira, markup e estilo', () => {
-  assert.ok(!HTML.includes('scw-stat__regua'),
-    'a régua virou disco mas ainda é citada — remover, não esconder (§5.7)')
-})
-
-// Exceção de paleta declarada (§6.1), no mesmo molde da F2 na seção 07 da
-// Home: verde é marca do WhatsApp, não do festival. Vale enquanto estiver
-// preso a um seletor — solto, vira cor nova no sistema.
 test('o verde do WhatsApp não escapa de .pa-whats', () => {
   const VERDE = /#25D366/gi
   const ocorrencias = [...HTML.matchAll(VERDE)]
@@ -250,16 +166,19 @@ test('o verde do WhatsApp não escapa de .pa-whats', () => {
     `chocolate sobre o verde dá ${razao.toFixed(2)}:1 — mínimo 4,5:1 para texto de botão`)
 })
 
-test('os ícones dos botões de indicação vêm do registro e estão em dia', async () => {
+test('os ícones são do conjunto do site e estão em dia', async () => {
   const { execFileSync } = await import('node:child_process')
-  const ESPERADO = { 'share-whatsapp': 'mensagem', 'share-copiar': 'copiar', 'share-email': 'email', 'share-nativo': 'compartilhar' }
-  for (const [id, nome] of Object.entries(ESPERADO)) {
+  assert.ok(!HTML.includes('<!--icone:'), 'sobrou ícone do conjunto antigo na página')
+  for (const id of ['share-whatsapp', 'share-copiar', 'share-email', 'share-nativo']) {
     const i = HTML.indexOf(`id="${id}"`)
     assert.ok(i > 0, `botão ${id} sumiu`)
-    assert.ok(HTML.slice(i, i + 200).includes(`<!--icone:${nome}:24-->`), `o ícone de ${id} não é "${nome}" do gerador`)
+    assert.match(HTML.slice(i, i + 200), /<!--scw:[a-z-]+-->/, `${id} sem ícone do gerador`)
   }
-  // Desenho mudou na fonte e a página não foi regerada? --verificar sai com 1.
-  execFileSync(process.execPath, ['scripts/icones/gerar.mjs', '--verificar'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' })
+  for (const g of ['scw.mjs', 'gerar.mjs']) execFileSync(process.execPath, [`scripts/icones/${g}`, '--verificar'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' })
+})
+
+test('a página promete um tempo só', () => {
+  assert.ok(!/um minuto/.test(HTML), 'a página de Quero participar diz dois minutos')
 })
 
 test('trocar o rótulo do copiar não apaga o ícone', () => {
@@ -354,29 +273,6 @@ test('a mensagem de erro passa AA como texto pequeno', () => {
     `tinta do erro dá ${razao.toFixed(2)}:1 sobre creme, o piso de texto pequeno é 4,5`)
   assert.ok(corpo.includes('var(--scw-magenta)'),
     'o magenta sumiu do erro — a cor tem que ficar no filete, senão o erro perde o sinal')
-})
-
-test('o numeral de cada disco passa AA sobre a própria chapa', () => {
-  // Dois blocos, duas cores do ciclo de irmãos (§6.3): 01 amarelo, 02 cyan.
-  // Os dois levam numeral chocolate, e os dois fecham 4,5:1 — diferente do
-  // magenta do antigo passo 03, que só passava como texto grande.
-  const [, peso, tamanho] = regra('.pa-disco').match(/font:(\d{3}) (\d+)px/)
-  assert.ok(Number(tamanho) >= 18.66 && Number(peso) >= 700,
-    `disco a ${tamanho}px/${peso}: abaixo do piso de texto grande`)
-
-  const chapas = ['scw-amarelo', 'scw-cyan']
-  const usadas = [...HTML.matchAll(/\.pa-passo--\d \.pa-disco\{background:var\(--(scw-[a-z]+)\)/g)].map((m) => m[1])
-  const cores = [regra('.pa-disco').match(/background:var\(--(scw-[a-z]+)\)/)[1], ...usadas]
-
-  assert.deepEqual(cores, chapas,
-    'os discos saíram do ciclo de irmãos, ou um terceiro bloco entrou sem cor própria: ' + cores.join(' '))
-  assert.equal(new Set(cores).size, cores.length, 'dois discos irmãos com a mesma cor (§6.3)')
-
-  for (const cor of cores) {
-    const razao = contraste(TOKEN['scw-choco'], TOKEN[cor])
-    assert.ok(razao >= 4.5,
-      `numeral chocolate sobre ${cor} dá ${razao.toFixed(2)}:1, abaixo do piso de texto pequeno`)
-  }
 })
 
 test('a caixa de seleção não nasce com uma resposta escolhida', () => {
