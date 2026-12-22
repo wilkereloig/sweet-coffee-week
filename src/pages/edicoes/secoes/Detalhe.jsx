@@ -70,7 +70,7 @@ export function Detalhe({ code, navigate }) {
         fotos={d.fotosHeroi}
         titulo={d.marca.logo ? (
           <span className="scw-ed-titulo">
-            <img src={d.marca.logo} alt="" className={d.marca.apresentacao.superficie ? 'is-choco' : undefined} />
+            <img src={d.marca.logoNoEscuro} alt="" />
             <span>{d.tema}</span>
           </span>
         ) : d.tema}

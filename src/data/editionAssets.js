@@ -25,7 +25,8 @@ const EXISTING_MARKS = {
   '2019.2': '/images/marcas-edicoes/2019.2/logo.png',
   '2020.1': '/images/marcas-edicoes/2020.1/logo.png',
   '2020.2': '/images/marcas-edicoes/2020.2/logo.png',
-  '2021.1': '/images/marcas-edicoes/2021.1/logo.png',
+  // Séries: no site claro, "WEEK", "SÉRIES" e a moldura vão em preto (Wilker 22/12); a original, clara, fica para fundo escuro.
+  '2021.1': '/images/marcas-edicoes/2021.1/logo-preta.png',
   '2021.2': '/images/marcas-edicoes/2021.2/logo.png',
   '2022':   '/images/marcas-edicoes/2022/logo.png',
   '2023':   '/images/marcas-edicoes/2023/logo.png',
@@ -37,6 +38,9 @@ const EXISTING_MARKS = {
   '2026.2': '/images/marcas-edicoes/2026.2/selo/selo-cartoon-960.webp',
 }
 
+// Versão para fundo escuro, só de quem precisa.
+const MARCA_NO_ESCURO = { '2021.1': '/images/marcas-edicoes/2021.1/logo.png' }
+
 /* Apresentação de cada marca quando ela aparece em lista (histórico do Sweet
    Awards, 14/10/2026). A caixa é igual para todas, mas a presença óptica não:
    - `escala` (0–1, nunca acima de 1 — ampliar cortaria a arte): os selos
@@ -44,13 +48,9 @@ const EXISTING_MARKS = {
      maiores que os selos com ornamentos em volta (2017.2, 2018.x, 2024),
      cujo disco ocupa só ~70% do arquivo. A 2022 é um quadrado opaco de cor
      cheia — a mais pesada de todas — e desce para 0,86.
-   - `superficie`: só quando o arquivo transparente some no cartão creme. A
-     2021.1 tem "SÉRIES" em branco/cinza claro; sem fundo escuro, a palavra do
-     tema desaparece. Nenhuma outra recebe placa. Com superfície, a escala vale
-     para o disco inteiro (ele é o selo visível), não só para a arte.
    - `alto`: o enfeite sai por cima do disco (orelhas, castelo); em lista, o
      disco fica do tamanho dos outros e o enfeite passa da caixa.
-   Sem entrada = escala 1, sem superfície. Hoje só o Awards lê este campo;
+   Sem entrada = escala 1. Hoje só o Awards lê este campo;
    Edições usa apenas `logo`. */
 const APRESENTACAO = {
   '2016':   { escala: 0.9 },
@@ -58,7 +58,6 @@ const APRESENTACAO = {
   '2019.1': { escala: 0.9 },
   '2019.2': { alto: true },
   '2020.1': { escala: 0.9 },
-  '2021.1': { escala: 0.9, superficie: 'choco' },
   '2021.2': { escala: 0.9 },
   '2022':   { escala: 0.86 },
   '2025':   { escala: 0.9 },
@@ -74,8 +73,9 @@ export function editionMark(code) {
     title: e ? e.label : code,
     theme: e ? e.theme : code,
     logo: EXISTING_MARKS[code] || null,
+    logoNoEscuro: MARCA_NO_ESCURO[code] || EXISTING_MARKS[code] || null,
     fallback: e ? e.theme : code,
     expectedPath: `/images/marcas-edicoes/${code}/logo.png`,
-    apresentacao: { escala: 1, superficie: null, ...APRESENTACAO[code] },
+    apresentacao: { escala: 1, ...APRESENTACAO[code] },
   }
 }

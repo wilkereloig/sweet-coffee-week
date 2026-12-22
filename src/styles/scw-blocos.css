@@ -1243,7 +1243,6 @@
 /* Página da edição: a marca da própria edição ao lado do tema. */
 .scw-ed-titulo { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); }
 .scw-ed-titulo img { flex: none; width: clamp(84px, 9.4vw, 156px); aspect-ratio: 1; object-fit: contain; }
-.scw-ed-titulo img.is-choco { padding: 6px; border-radius: 50%; background: var(--scw-choco); }
 
 /* Edições no celular: grade de cards curtos; o card inteiro abre a edição. */
 @media (max-width: 760px) {
