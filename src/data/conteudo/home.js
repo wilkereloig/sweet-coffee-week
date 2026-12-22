@@ -78,9 +78,9 @@ export const COMO = {
 }
 
 export const TEMAS = {
-  /* Histórico, não chamada de ação (Wilker 15/12): cada selo abre a edição. */
-  titulo: 'Dezessete edições, um selo para cada uma.',
-  botoes: ['Ver todas as edições'],
+  /* Título curioso, que convida a entrar nas edições (Wilker 22/12). */
+  titulo: 'Já viramos filme, livro e conto de fadas. Por\u00a0qual\u00a0você começa?',
+  botoes: ['Ver as 17 edições'],
 }
 
 export const NATAL = {
