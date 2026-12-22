@@ -37,15 +37,15 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Não voltar: Rotas, Ciclo de quatro etapas, cartão "preço único", "Como participar"/"Por que participar"/"Apoio" como seções. (07-1)
 
 ## Edições — `/edicoes`, `/edicoes/<código>` · `#FF4810`
-- Duas camadas, MESMA rota `'edicoes'` (`resolverRota`); `codigoDaRota()` só aceita código do acervo, senão mostra a coleção; analytics registra `/edicoes`. (07-2 · Rota)
-- Página dinâmica e interativa com todas as edições e tudo de cada uma (Wilker, 15/12). Montada com os blocos do sistema (15/12): Herói B2 (`FOTOS_ABERTURA`) · Números B6 na cor da página · Linha do tempo · Chamada B15. Texto em `PAGINA` (`conteudo/edicoes.js`). (site cinza)
-- Linha do tempo (`secoes/LinhaDoTempo.jsx`): as 17 edições, da mais recente à estreia (22/12); no computador, trilho preso à esquerda e capítulos; no celular, sem trilho, grade de duas colunas com cartões curtos (foto, código, tema), a primeira em largura cheia, cartão inteiro clicável. Nada troca sozinho.
-- Detalhe: Herói B2 (tema em `<h1>` com foco, frase, ficha) · História B4 + curiosidades · Números B6 (só a mais recente) · `GaleriaEdicao` · Sweet Awards B9 em chocolate (pódio inteiro, `fotoDoPodio`) · Marcas · `Lancamento` · Antes e depois B18 na cor da página · Chamada de sugestão B15 (só a mais recente). (15/12)
+- Duas camadas, MESMA rota `'edicoes'` (`resolverRota`); `codigoDaRota()` só aceita código do acervo, senão mostra a linha; analytics registra `/edicoes`. (07-2 · Rota)
+- **`/edicoes` é uma linha do tempo que se percorre, não uma página de seções** (Wilker, 22/12): abertura → 17 edições, da estreia (2016) à mais recente → convite para participar. `secoes/LinhaDoTempo.jsx`, CSS `scw-edicoes-linha.css` (`.ed-`), texto em `PAGINA` (`conteudo/edicoes.js`). Sem bloco de números.
+- Computador (`data-modo="palco"`, ≥1001 px, altura ≥600 px, com movimento): a tela fica presa e a rolagem anda o tempo para o lado. Celular, tela baixa ou movimento reduzido (`"faixa"`): faixa nativa com o dedo, na altura da tela. Nada troca sozinho. Foto carrega só perto da edição aberta.
+- Dentro da fita, margem é `--ed-margem` (pela janela); `--scw-trilho` é porcentagem e estoura.
+- **Régua dos anos** (`secoes/Regua.jsx`): um ponto por edição, na base da linha e de cada edição; leva a qualquer uma. Ao voltar de uma edição, a linha reabre nela, com foco no nome.
+- **Cada edição conta a sua história** (Wilker, 22/12), em capítulos presos a uma linha: capa (foto, ano, tema, frase, datas) · O que marcou · Histórias desta edição · Os combos · Quem venceu · marcas · lançamento (se houver vídeo) · O que ficou · a edição seguinte. Capítulo sem registro não aparece (sem premiação, sem "Quem venceu").
 - Galeria: um combo por marca (`editionCombos()`), nota "X das N marcas têm foto", visor quadrado `cover`, nota de ilustrativa, sem autoplay; ampliada em `<dialog>` (foco, Tab preso, ←/→, Esc). (07-2)
 - Teclado: a página NÃO captura setas/PageUp/PageDown/Home/End; `teclaDaGaleria` só com foco em `data-teclas-proprias`. (07-2)
 - Marcas: todas à vista até 24, acima disso botão "Mostrar"; no celular uma por linha (logo, nome, @). (22/12)
-- Abertura do detalhe: logo da edição ao lado do tema e fotos limpas de combo (`editionHero()` em `imageLibrary.js`). (22/12)
-- Sweet Awards: sempre a seção; sem premiação, a frase "Esta edição não teve premiação" em fundo claro; `em-apuracao`: o texto de apuração, sem pódio. (15/12)
 
 ## Sweet Awards — `/sweet-awards`, `/historico-sweet-awards` · `#4D257E`
 - `sweet-awards/index.jsx` (`HistoricoAwardsPage`); contas puras em `consulta.js` (`tests/sweet-awards.test.mjs`); não criar `SweetAwards.jsx`. (07-3)

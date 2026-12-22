@@ -970,56 +970,13 @@
 .scw-sa-podios__mencao { margin: 18px 0 0; font: 400 16px/1.5 var(--scw-font-texto); }
 .scw-raiz .scw-ranking__mais { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 
-/* ---- Edições (15/12/2026): linha do tempo das 17 edições e detalhe -------- */
-.scw-ed-linha__grade { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
-.scw-ed-trilho { position: sticky; top: clamp(120px, 10vw, 156px); }
-.scw-ed-trilho ol { display: grid; gap: 2px; max-height: calc(100vh - 200px); overflow-y: auto; margin: 0; padding: 4px 18px 4px 0; list-style: none; }
 /* Barra de rolagem de dentro do site (Wilker, 18/12): fio redondo, na cor da página, sem
    setas nem trilho branco. O Firefox não desenha a forma e fica só com as cores. */
-.scw-ed-trilho ol::-webkit-scrollbar, .scw-raiz .edx-gal__miniaturas::-webkit-scrollbar { width: 8px; height: 8px; }
-.scw-ed-trilho ol::-webkit-scrollbar-button, .scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-.scw-ed-trilho ol::-webkit-scrollbar-track, .scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-track { border-radius: 999px; background: rgba(61, 19, 8, .1); }
-.scw-ed-trilho ol::-webkit-scrollbar-thumb, .scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--scw-pagina, #FF4810); }
-.scw-ed-trilho ol::-webkit-scrollbar-thumb:hover, .scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-thumb:hover { background: var(--scw-choco); }
-@supports not selector(::-webkit-scrollbar) { .scw-ed-trilho ol { scrollbar-width: thin; scrollbar-color: var(--scw-pagina, #FF4810) transparent; } }
-.scw-ed-trilho a { display: grid; grid-template-columns: 68px 1fr; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border-radius: 999px; color: inherit; text-decoration: none; font: 400 15px/1.2 var(--scw-font-texto); transition: background-color var(--mo-aba, 320ms) var(--mo-curva, cubic-bezier(.22, 1, .36, 1)), color var(--mo-aba, 320ms) var(--mo-curva, cubic-bezier(.22, 1, .36, 1)); }
-.scw-ed-trilho a b { font: 900 15px/1 var(--scw-font-slab); }
-.scw-ed-trilho a:hover, .scw-ed-trilho a:focus-visible { background: rgba(255, 72, 16, .14); }
-.scw-ed-trilho a[aria-current] { background: var(--scw-pagina, #FF4810); color: var(--scw-pagina-tinta, #3D1308); }
-.scw-ed-caps { display: grid; gap: clamp(48px, 6vw, 88px); margin: 0; padding: 0; list-style: none; }
-.scw-ed-cap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: center; }
-.scw-ed-cap__foto { display: block; aspect-ratio: 4 / 3; border-radius: var(--scw-r, 24px); overflow: hidden; background: var(--scw-creme); }
-.scw-ed-cap__foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--mo-curva, cubic-bezier(.22, 1, .36, 1)); }
-.scw-ed-cap.is-vivo .scw-ed-cap__foto img, .scw-ed-cap__foto:hover img { scale: 1.04; }
-.scw-ed-cap__texto { display: grid; justify-items: start; gap: 12px; }
-.scw-ed-cap__quando { margin: 0; font: 400 16px/1.3 var(--scw-font-texto); }
-.scw-ed-cap__quando b { display: inline-grid; place-items: center; min-width: 76px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--scw-choco); color: var(--scw-creme); font: 900 16px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; transition: background-color var(--mo-aba, 320ms) var(--mo-curva, ease), color var(--mo-aba, 320ms) var(--mo-curva, ease); }
-.scw-ed-cap.is-vivo .scw-ed-cap__quando b { background: var(--scw-pagina, #FF4810); color: var(--scw-pagina-tinta, #3D1308); }
-.scw-ed-cap h3 { margin: 0; font: 900 clamp(30px, 3.4vw, 46px)/1.05 var(--scw-font-slab); text-wrap: balance; outline-offset: 6px; }
-.scw-ed-cap__ficha { margin: 0; font: 700 16px/1.4 var(--scw-font-texto); }
-.scw-ed-cap__lead { margin: 0; max-width: 52ch; font: 400 17px/1.55 var(--scw-font-texto); text-wrap: pretty; }
-.scw-ed-cap .scw-saiba { margin-top: 4px; }
-.scw-ed-curios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 32px; margin: clamp(32px, 4vw, 48px) 0 0; }
-.scw-ed-curios dt { font: 900 18px/1.2 var(--scw-font-slab); }
-.scw-ed-curios dd { margin: 6px 0 0; font: 400 16px/1.5 var(--scw-font-texto); }
-.scw-ed-galeria .edx-gal { padding: 0; background: none; }
-.scw-ed-podio__nota { max-width: 70ch; margin: 0 0 24px; font: 400 16px/1.5 var(--scw-font-texto); }
-.scw-ed-podio .scw-podio + .scw-ed-podio__nota { margin-top: 24px; }
-.scw-ed-podio .scw-saiba { margin-top: 8px; }
-@media (max-width: 899px) {
-  .scw-ed-linha__grade { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .scw-ed-trilho { top: 0; z-index: 2; margin: 0 calc(-1 * var(--scw-trilho, 20px)); padding: 10px 0; background: var(--scw-bege); }
-  .scw-ed-trilho ol { display: flex; gap: 8px; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 0 var(--scw-trilho, 20px); scroll-snap-type: x proximity; scrollbar-width: none; }
-  .scw-ed-trilho ol::-webkit-scrollbar { display: none; }
-  .scw-ed-trilho li { flex: none; scroll-snap-align: center; }
-  .scw-ed-trilho a { grid-template-columns: auto auto; padding: 6px 16px; background: var(--scw-creme); }
-  .scw-ed-cap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .scw-ed-cap h3 { font-size: 32px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scw-ed-cap__foto img, .scw-ed-trilho a, .scw-ed-cap__quando b { transition: none; }
-  .scw-ed-cap.is-vivo .scw-ed-cap__foto img, .scw-ed-cap__foto:hover img { scale: none; }
-}
+.scw-raiz .edx-gal__miniaturas::-webkit-scrollbar { width: 8px; height: 8px; }
+.scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-track { border-radius: 999px; background: rgba(61, 19, 8, .1); }
+.scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--scw-pagina, #FF4810); }
+.scw-raiz .edx-gal__miniaturas::-webkit-scrollbar-thumb:hover { background: var(--scw-choco); }
 
 /* ---- Curiosidades (15/12/2026): todas as marcas, com busca ---------------- */
 .scw-cu-busca { display: grid; grid-template-columns: minmax(0, 520px) auto; align-items: end; gap: 10px 24px; margin-bottom: 24px; }
@@ -1240,27 +1197,6 @@
   .scw-portas--p .scw-bt { grid-column: auto; margin-top: 8px; padding: 0 18px 0 12px; gap: 8px; }
 }
 
-/* Página da edição: a marca da própria edição ao lado do tema. */
-.scw-ed-titulo { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 28px); }
-.scw-ed-titulo img { flex: none; width: clamp(84px, 9.4vw, 156px); aspect-ratio: 1; object-fit: contain; }
-
-/* Edições no celular: grade de cards curtos; o card inteiro abre a edição. */
-@media (max-width: 760px) {
-  .scw-ed-trilho { display: none; }
-  .scw-raiz .scw-ed-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  .scw-ed-cap { position: relative; gap: 10px; align-content: start; }
-  .scw-ed-cap:first-child { grid-column: 1 / -1; }
-  .scw-ed-cap__foto { border-radius: var(--scw-r-cel); }
-  .scw-ed-cap:first-child .scw-ed-cap__foto { aspect-ratio: 3 / 2; }
-  .scw-ed-cap__texto { gap: 4px; }
-  .scw-ed-cap__quando { font-size: 0; }
-  .scw-ed-cap__quando b, .scw-ed-cap.is-vivo .scw-ed-cap__quando b { display: inline; min-width: 0; min-height: 0; padding: 0; background: none; color: inherit; font: 400 16px/1.2 var(--scw-font-texto); }
-  .scw-ed-cap h3 { font-size: 21px; line-height: 1.1; }
-  .scw-ed-cap:first-child h3 { font-size: 28px; }
-  .scw-ed-cap__ficha, .scw-ed-cap__lead { display: none; }
-  .scw-ed-cap .scw-saiba { position: absolute; inset: 0; margin: 0; padding: 0; font-size: 0; background: none; border-radius: var(--scw-r-cel); }
-  .scw-ed-cap .scw-saiba::before, .scw-ed-cap .scw-saiba::after { display: none; }
-}
 
 /* Marcas participantes: logo, nome e @ no mesmo bloco; no celular, uma por linha. */
 .edx-marcas__lista li:has(.scw-ig--so) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 0; }

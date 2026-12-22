@@ -1,95 +1,161 @@
 import React from 'react'
-import { TituloSecao } from '../../../components/TituloSecao'
+import { Botao } from '../../../components/Botao'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { PAGINA } from '../../../data/conteudo/edicoes'
-import { detalhe } from '../acervo'
+import { EDICOES, detalhe, identificacao } from '../acervo'
+import { Regua } from './Regua'
 
 /*
- * LINHA DO TEMPO — as 17 edições, uma a uma, da mais recente a 2016.
- * No celular, grade de cards curtos (foto, código e tema); o texto fica na
- * página da edição.
+ * LINHA DO TEMPO — a página inteira é a linha: abertura, as 17 edições da
+ * estreia à mais recente, e o fecho (Wilker, 22/12/2026).
  *
- * À esquerda (só no computador), o trilho com o ano e o tema de cada
- * edição: fica preso ao rolar e acende a edição que está no meio da tela.
- * Tocar num ano leva ao capítulo dele. Cada capítulo traz a capa, o tema, o
- * período, o número de marcas, a frase da edição e a porta para o detalhe
- * (os combos e as marcas). A capa é a foto de um combo completo.
+ * Computador ("palco"): a tela fica presa e a rolagem comum da página anda o
+ * tempo para o lado. Celular, movimento reduzido e janela baixa ("faixa"): a
+ * mesma linha é uma faixa nativa, que anda com o dedo.
  *
  * Só anda por escolha de quem lê: nada troca sozinho, nada captura teclado.
- * O trilho segue a rolagem por IntersectionObserver.
+ * O foco do teclado numa edição fora da tela leva a linha até ela.
  */
+const H = PAGINA.heroi
 const T = PAGINA.linha
-const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const F = PAGINA.chamada
+const LEITURA = 0.35          // ponto da janela que decide qual edição está aberta
+const RITMO = 0.62            // quanto da distância lateral a rolagem gasta
+const PALCO = '(min-width: 1001px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)'
+const ULTIMA = EDICOES[EDICOES.length - 1]
+const CAPITULOS = EDICOES.map((e) => ({ ...e, lead: detalhe(e.code).narrativa.lead }))
+const prende = (v, a, b) => Math.min(b, Math.max(a, v))
 
-export function LinhaDoTempo({ edicoes, abrir }) {
-  const capitulos = React.useMemo(() => edicoes.map((e) => ({ ...e, lead: detalhe(e.code).narrativa.lead })), [edicoes])
-  const [atual, setAtual] = React.useState(capitulos[0]?.code)
-  const trilho = React.useRef(null)
+export function LinhaDoTempo({ abrir, ir, voltarPara }) {
+  const [palco, setPalco] = React.useState(() => matchMedia(PALCO).matches)
+  const [atual, setAtual] = React.useState(null)
+  const [perto, setPerto] = React.useState(voltarPara ? EDICOES.findIndex((e) => e.code === voltarPara) : 0)
+  const secao = React.useRef(null)
+  const janela = React.useRef(null)
+  const fita = React.useRef(null)
+  const regua = React.useRef(null)
 
   React.useEffect(() => {
-    const vistos = new Map()
-    const obs = new IntersectionObserver((itens) => {
-      itens.forEach((i) => vistos.set(i.target.dataset.edicao, i.isIntersecting))
-      const primeiro = capitulos.find((c) => vistos.get(c.code))
-      if (primeiro) setAtual(primeiro.code)
-    }, { rootMargin: '-40% 0px -55% 0px' })
-    document.querySelectorAll('.scw-ed-cap[data-edicao]').forEach((el) => obs.observe(el))
-    return () => obs.disconnect()
-  }, [capitulos])
+    const m = matchMedia(PALCO)
+    const troca = () => setPalco(m.matches)
+    m.addEventListener('change', troca)
+    return () => m.removeEventListener('change', troca)
+  }, [])
 
-  /* O ano aceso fica à vista dentro do trilho, sem rolar a página. */
+  const passos = () => [...fita.current.querySelectorAll('[data-edicao]')]
+  const sobra = () => fita.current.scrollWidth - janela.current.clientWidth
+
+  /* Leva a linha até a edição `i` (-1 = abertura). */
+  const levar = React.useCallback((i, suave = true) => {
+    const alvo = i < 0 ? 0 : passos()[i].offsetLeft
+    const x = prende(alvo, 0, sobra())
+    const behavior = suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'
+    if (palco) window.scrollTo({ top: secao.current.offsetTop + x * RITMO, behavior })
+    else janela.current.scrollTo({ left: x, behavior })
+  }, [palco])
+
+  React.useLayoutEffect(() => {
+    let quadro = 0
+    const s = secao.current
+    const j = janela.current
+    const f = fita.current
+    const medir = () => {
+      s.style.height = palco ? `${j.offsetHeight + sobra() * RITMO + regua.current.offsetHeight}px` : ''
+      if (!palco) f.style.translate = ''
+      andar()
+    }
+    const andar = () => {
+      quadro = 0
+      const total = sobra()
+      const x = palco ? prende((window.scrollY - s.offsetTop) / RITMO, 0, total) : j.scrollLeft
+      if (palco) f.style.translate = `${-x}px 0`
+      const itens = passos()
+      const larg = itens[0].offsetWidth
+      const folga = (j.clientWidth * LEITURA) / larg
+      const lugar = (x - itens[0].offsetLeft) / larg + folga
+      const n = prende(Math.floor(lugar), -1, itens.length - 1)
+      /* A foto corre um pouco mais devagar que a linha. */
+      if (palco) itens.forEach((el, k) => { if (Math.abs(lugar - folga - k) < 1.6) el.style.setProperty('--desvio', prende(lugar - folga - k, -1, 1).toFixed(3)) })
+      regua.current.style.setProperty('--p', prende((lugar - folga) / (itens.length - 1), 0, 1).toFixed(4))
+      setAtual(n < 0 ? null : EDICOES[n].code)
+      setPerto(Math.max(0, n))
+    }
+    const pedir = () => { if (!quadro) quadro = requestAnimationFrame(andar) }
+    const obs = new ResizeObserver(medir)
+    obs.observe(j)
+    obs.observe(f)
+    medir()
+    const fonte = palco ? window : j
+    fonte.addEventListener('scroll', pedir, { passive: true })
+    return () => { obs.disconnect(); fonte.removeEventListener('scroll', pedir); cancelAnimationFrame(quadro) }
+  }, [palco])
+
+  /* Voltando de uma edição: a linha reabre nela, com o foco no nome. Duas
+     voltas de quadro, porque o roteador ainda rola a página ao topo. */
   React.useEffect(() => {
-    const t = trilho.current
-    const b = t && t.querySelector(`[data-ano="${CSS.escape(atual || '')}"]`)
-    if (!t || !b) return
-    const caixa = t.getBoundingClientRect()
-    const item = b.getBoundingClientRect()
-    t.scrollTo({
-      left: t.scrollLeft + item.left - caixa.left - (caixa.width - item.width) / 2,
-      top: t.scrollTop + item.top - caixa.top - (caixa.height - item.height) / 2,
-      behavior: reduz() ? 'auto' : 'smooth',
-    })
-  }, [atual])
+    if (!voltarPara) return undefined
+    const i = EDICOES.findIndex((e) => e.code === voltarPara)
+    let vivo = true
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!vivo || i < 0) return
+      levar(i, false)
+      document.querySelector(`#ed-${CSS.escape(voltarPara)} h2`)?.focus({ preventScroll: true })
+    }))
+    return () => { vivo = false }
+  }, [])
 
-  const irPara = (code) => (e) => {
+  const irPara = (code, i) => (e) => {
     e.preventDefault()
-    const alvo = document.getElementById(`ed-${code}`)
-    if (!alvo) return
-    alvo.scrollIntoView({ behavior: reduz() ? 'auto' : 'smooth', block: 'start' })
-    alvo.querySelector('h3')?.focus({ preventScroll: true })
+    levar(i)
+    document.querySelector(`#ed-${CSS.escape(code)} h2`)?.focus({ preventScroll: true })
+  }
+  const aoFocar = (e) => {
+    if (!palco || !e.target.matches(':focus-visible') || e.target.tagName === 'H2') return
+    const el = e.target.closest('[data-edicao]')
+    if (el) levar(passos().indexOf(el))
+    else if (e.target.closest('.ed-abre')) levar(-1)
+    else if (e.target.closest('.ed-fecho')) levar(EDICOES.length - 1)
   }
 
   return (
-    <section id="linha" className="scw-secao scw-secao--bege scw-ed-linha" aria-labelledby="ed-linha-titulo">
-      <TituloSecao id="ed-linha-titulo" desenho="edicao">{T.titulo}</TituloSecao>
-      <div className="scw-ed-linha__grade">
-        <nav className="scw-ed-trilho" aria-label={T.navegar}>
-          <ol ref={trilho}>
-            {capitulos.map((c) => (
-              <li key={c.code}>
-                <a href={`#ed-${c.code}`} data-ano={c.code} aria-current={atual === c.code ? 'step' : undefined} onClick={irPara(c.code)}>
-                  <b>{c.code}</b><span>{c.tema}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <ol className="scw-ed-caps">
-          {capitulos.map((c) => (
-            <li key={c.code} id={`ed-${c.code}`} data-edicao={c.code} className={`scw-ed-cap${atual === c.code ? ' is-vivo' : ''}`}>
-              <a className="scw-ed-cap__foto" href={c.href.replace('#', '')} onClick={abrir(c.code)} tabIndex={-1} aria-hidden="true">
-                <FotoAcervo foto={c.capa} papel="cartao" />
-              </a>
-              <div className="scw-ed-cap__texto">
-                <p className="scw-ed-cap__quando"><b>{c.code}</b> · {c.etapa}</p>
-                <h3 tabIndex={-1}>{c.tema}</h3>
-                <p className="scw-ed-cap__ficha">{c.periodo}{c.n != null ? ` · ${T.marcas(c.n)}` : ''}</p>
-                {c.lead && <p className="scw-ed-cap__lead">{c.lead}</p>}
-                <a className="scw-saiba" href={c.href.replace('#', '')} onClick={abrir(c.code)} aria-label={`${T.ver(c.tema)}: ${T.conhecer(c.n)}`}>{T.conhecer(c.n)}</a>
+    <section ref={secao} className="ed-linha" data-modo={palco ? 'palco' : 'faixa'} aria-labelledby="ed-titulo">
+      <div className="ed-linha__preso">
+        <div className="ed-linha__janela" ref={janela}>
+          <div className="ed-linha__fita" ref={fita} onFocus={aoFocar}>
+            <header className="ed-abre">
+              <h1 id="ed-titulo" className="scw-h1">{H.titulo[0]}<em>{H.titulo[1]}</em>{H.titulo[2]}</h1>
+              <p>{H.lead}</p>
+              <div className="ed-abre__acoes">
+                <Botao desenho="edicao" className="d-edicoes" href={`/edicoes/${EDICOES[0].code}`} onClick={irPara(EDICOES[0].code, 0)}>{H.comecar}</Botao>
+                <Botao desenho="seta-direita" claro href={`/edicoes/${ULTIMA.code}`} onClick={irPara(ULTIMA.code, EDICOES.length - 1)}>{H.ultima(ULTIMA.tema)}</Botao>
               </div>
-            </li>
-          ))}
-        </ol>
+            </header>
+            <ol className="ed-passos">
+              {CAPITULOS.map((c, i) => (
+                <li key={c.code} id={`ed-${c.code}`} data-edicao={c.code} className="ed-passo">
+                  <a className="ed-passo__foto" href={`/edicoes/${c.code}`} onClick={abrir(c.code)} tabIndex={-1} aria-hidden="true">
+                    {Math.abs(i - perto) <= 2 && <FotoAcervo foto={c.capa} papel="cheia" prioridade alt="" />}
+                  </a>
+                  <div className="ed-passo__texto">
+                    <p className="ed-passo__ano"><b>{c.ano}</b><span>{identificacao(c)}</span></p>
+                    <div className="ed-passo__nome">
+                      {c.marca.logo && <img src={c.marca.logo} alt="" loading="lazy" decoding="async" />}
+                      <h2 tabIndex={-1}>{c.tema}</h2>
+                    </div>
+                    <p className="ed-passo__lead">{c.lead}</p>
+                    <p className="ed-passo__ficha">{c.periodo}{c.n != null ? ` · ${T.marcas(c.n)}` : ''}</p>
+                    <Botao desenho="edicao" className="d-edicoes" href={`/edicoes/${c.code}`} onClick={abrir(c.code)} aria-label={T.ver(c.tema)}>{T.entrar}</Botao>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="ed-fecho">
+              <h2 className="scw-h1">{F.titulo}</h2>
+              <Botao desenho="loja" claro href="/participar" onClick={ir('/participar')}>{F.acao}</Botao>
+            </div>
+          </div>
+        </div>
+        <Regua ref={regua} atual={atual} ir={irPara} />
       </div>
     </section>
   )

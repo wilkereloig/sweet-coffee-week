@@ -81,8 +81,6 @@ test('cada edição tem capa do próprio acervo e marca oficial', async () => {
     assert.ok(e.capa && daEdicao.includes(e.capa.src), `${e.code}: capa de outra edição`)
     assert.ok(e.marca.logo, `${e.code}: marca da edição`)
   }
-  for (const f of A.fotosAbertura()) assert.match(f.src, /^\/images\/edicoes\//)
-  assert.equal(A.fotosAbertura().length, 4)
 })
 
 test('rota: código válido abre o detalhe; o resto é a visão geral', () => {
@@ -151,12 +149,22 @@ test('premiação: com e sem registro ficam diferentes', () => {
 
 test('a página não captura teclas nem gestos na janela', () => {
   const pasta = 'src/pages/edicoes'
-  const arquivos = ['index.jsx', 'secoes/LinhaDoTempo.jsx', 'secoes/Detalhe.jsx', 'secoes/GaleriaEdicao.jsx']
+  const arquivos = ['index.jsx', 'secoes/LinhaDoTempo.jsx', 'secoes/Regua.jsx', 'secoes/Detalhe.jsx', 'secoes/GaleriaEdicao.jsx']
   for (const f of arquivos) {
     // só o código: o comentário que diz "sem autoplay" não conta
     const fonte = readFileSync(`${pasta}/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
     assert.doesNotMatch(fonte, /window\.addEventListener\(\s*['"]key/, `${f}: teclado na janela`)
     assert.doesNotMatch(fonte, /onPointerDown|onTouchStart/, `${f}: arraste`)
     assert.doesNotMatch(fonte, /setInterval|autoplay/i, `${f}: troca automática`)
+  }
+})
+
+test('cada edição tem o que a história pede: marco, histórias e o que ficou', () => {
+  for (const e of A.EDICOES) {
+    const d = A.detalhe(e.code)
+    assert.ok(d.narrativa.lead && d.narrativa.marco, `${e.code}: lead e marco`)
+    assert.ok(d.curiosidades.length > 0, `${e.code}: histórias`)
+    // A Cartoon acabou de encerrar: o que ficou ainda não foi escrito.
+    if (e.code !== '2026.2') assert.ok(d.narrativa.legado, `${e.code}: o que ficou`)
   }
 })

@@ -14,7 +14,7 @@
  * edição em campanha não entra: ela mora em src/data/destaqueEdicao.js e na
  * Home até encerrar, e só então é registrada em sweetCoffeeHistory.js.
  */
-import { CENAS, FOTOS_ABERTURA, LANCAMENTOS, PREMIACAO } from '../../data/conteudo/edicoes.js'
+import { CENAS, LANCAMENTOS, PREMIACAO } from '../../data/conteudo/edicoes.js'
 import { EDICOES_DADOS } from '../../data/handoff/edicoesData.js'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData.js'
 import { EDICOES_NARRATIVA } from '../../data/edicoesNarrativa.js'
@@ -146,10 +146,6 @@ function premiacaoDa(code) {
       : PREMIACAO[status] || PREMIACAO['nao-encontrada'],
   }
 }
-
-/** Fotos da abertura da página, resolvidas pelo sistema de imagens. */
-export const fotosAbertura = () =>
-  FOTOS_ABERTURA.map(([code, n]) => editionPhotos(code)[n - 1]).filter(Boolean)
 
 /** Tudo o que o detalhe de uma edição mostra. */
 export function detalhe(code) {
