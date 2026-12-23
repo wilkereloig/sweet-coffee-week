@@ -709,7 +709,6 @@
   font: 700 13px/1 var(--scw-font-ui);
   color: var(--scw-marrom);
 }
-.edx-marcas__mais { margin-top: var(--scw-gap-bloco); }
 
 @media (max-width: 600px) {
   .edx-marcas__lista { columns: 2; column-gap: 16px; }

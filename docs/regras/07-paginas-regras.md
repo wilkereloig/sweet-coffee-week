@@ -46,7 +46,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - **Régua dos anos** (`secoes/Regua.jsx`): um ponto por edição, presa na base (acima das abas no celular); reserva a altura com `useReservaDaBase`. Margem da página é `--ed-margem`.
 - Galeria: um combo por marca (`editionCombos()`), nota "X das N marcas têm foto", visor quadrado `cover`, nota de ilustrativa, sem autoplay; ampliada em `<dialog>` (foco, Tab preso, ←/→, Esc). (07-2)
 - Teclado: a página NÃO captura setas/PageUp/PageDown/Home/End; `teclaDaGaleria` só com foco em `data-teclas-proprias`. (07-2)
-- Marcas: 12 à vista, acima disso botão "Mostrar"; no celular uma por linha (logo, nome, @). (22/12)
+- Marcas: todas à vista, sem botão de abrir (Wilker 23/12); no celular uma por linha (logo, nome, @). (22/12)
 
 ## Sweet Awards — `/sweet-awards`, `/historico-sweet-awards` · `#4D257E`
 - `sweet-awards/index.jsx` (`HistoricoAwardsPage`); contas puras em `consulta.js` (`tests/sweet-awards.test.mjs`); não criar `SweetAwards.jsx`. (07-3)

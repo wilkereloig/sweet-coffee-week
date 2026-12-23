@@ -6,22 +6,17 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
 
 /*
  * MARCAS PARTICIPANTES — seção própria, lista tipográfica em colunas, nomes
- * canônicos em ordem alfabética (edicoesData.js). A contagem do título é a
- * da lista inteira, mesmo com ela recolhida.
+ * canônicos em ordem alfabética (edicoesData.js). Todas à vista, sem botão de
+ * abrir a lista (Wilker, 23/12/2026).
  *
  * Logo só onde o vínculo marca × edição está confirmado no acervo: a Lovers
  * (2026.1), a única edição com pasta por participante (imageLibrary.js). Nas
  * outras, o nome em tipografia — nunca a logo de hoje colada numa edição de
  * anos atrás, que pode ter tido outra marca.
  */
-const LIMITE = 12 // a página traz as 17 edições: a lista inteira abre no botão
 const COM_LOGO = new Set(['2026.1'])
 
 export function Participantes({ participantes, n, code }) {
-  const [todas, setTodas] = React.useState(false)
-  const id = `marcas-${code}-lista`
-  const longa = participantes.length > LIMITE
-  const visiveis = longa && !todas ? participantes.slice(0, LIMITE) : participantes
   const logos = COM_LOGO.has(code)
 
   return (
@@ -30,8 +25,8 @@ export function Participantes({ participantes, n, code }) {
         {n != null ? `${rotuloMarcas(n)} participantes` : 'Marcas participantes'}
       </h3>
       {participantes.length ? (
-        <ul id={id} className={`edx-marcas__lista${logos ? ' edx-marcas__lista--logos' : ''}`}>
-          {visiveis.map((nome) => {
+        <ul className={`edx-marcas__lista${logos ? ' edx-marcas__lista--logos' : ''}`}>
+          {participantes.map((nome) => {
             const p = logos ? resolveParticipant(nome) : null
             return (
               <li key={nome}>
@@ -48,17 +43,6 @@ export function Participantes({ participantes, n, code }) {
         </ul>
       ) : (
         <p className="scw-corpo">{TEXTOS.marcasPendentes}</p>
-      )}
-      {longa && (
-        <button
-          type="button"
-          className="scw-btn scw-btn--contorno-escuro edx-marcas__mais"
-          aria-expanded={todas}
-          aria-controls={id}
-          onClick={() => setTodas((v) => !v)}
-        >
-          {todas ? 'Mostrar menos' : `Mostrar as ${participantes.length} marcas`}
-        </button>
       )}
     </section>
   )
