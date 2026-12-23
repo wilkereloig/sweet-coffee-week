@@ -161,7 +161,9 @@ como NÃO PUBLICAR.**
 
 ### 9.6 Patrocinadores e parceiros
 
-⛔ **Patrocinadores e parceiros não são exibidos por enquanto.** (Exceção de 16/11/2026, pedido do Wilker: o agradecimento do Capítulo Cartoon, na Home, credita Sicredi, Senac e Espaço Reduzido pela edição Cartoon, §7.1.) A página Apoiar mostra
+**Em Edições, cada edição mostra quem a patrocinou e apoiou** (Wilker, 23/12/2026), no bloco "Quem apoiou a edição": fonte única `src/data/parceirosEdicoes.js`, só o que tem registro na peça da época ou no acervo, logo original sobre branco, nome escrito quando não há arquivo. Edição sem registro não mostra o bloco.
+
+⛔ Nas outras páginas, os parceiros de edições passadas não são exibidos. (Exceção de 16/11/2026, pedido do Wilker: o agradecimento do Capítulo Cartoon, na Home, credita Sicredi, Senac e Espaço Reduzido pela edição Cartoon, §7.1.) A página Apoiar mostra
 **formatos de ativação** — o que já foi feito, sem nomear a marca:
 
 | Formato | Exemplo real (não nomeado no site) |
@@ -173,7 +175,7 @@ como NÃO PUBLICAR.**
 | Título oficial da edição | "Cinema Oficial" |
 | Parceria de origem | Sebrae e fornecedores locais em Terras Potiguares |
 
-Os nomes documentados ficam no acervo, não no site.
+Os nomes documentados aparecem só em Edições.
 
 ### 9.7 Sweet Gift
 

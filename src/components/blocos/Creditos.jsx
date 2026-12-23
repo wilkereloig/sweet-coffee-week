@@ -17,9 +17,10 @@ const alturaVisual = (m) => Math.round(Math.min(60, 118 * (m.escala || 1) / Math
 
 /* Cada logo numa casa da grade, com link para o parceiro (Wilker, 15/12: "todas as
    logos devem ter link"). A seta aparece no mouse e no foco. */
-const Logo = ({ marca }) => {
+const Logo = ({ marca, porte }) => {
+  if (!marca.src) return <dd className="scw-creditos__casa scw-creditos__nome">{marca.nome}</dd> // sem arquivo da época: o nome
   const img = (
-    <img className="scw-creditos__logo" src={marca.src} alt={marca.href ? '' : marca.alt} style={{ height: alturaVisual(marca) }}
+    <img className="scw-creditos__logo" src={marca.src} alt={marca.href ? '' : marca.alt} style={{ height: Math.round(alturaVisual(marca) * porte) }}
       width={marca.largura} height={marca.altura} loading="lazy" decoding="async" />
   )
   if (!marca.href) return <dd className="scw-creditos__casa">{img}</dd>
@@ -33,13 +34,13 @@ const Logo = ({ marca }) => {
   )
 }
 
-export function GradeCreditos({ creditos, className = '' }) {
+export function GradeCreditos({ creditos, className = '', porte = 1 }) {
   return (
     <dl className={`scw-creditos__creditos ${className}`.trim()} style={{ '--casas': creditos.reduce((n, c) => n + c.marcas.length, 0) }}>
       {creditos.map((c) => (
         <div key={c.rotulo} className={`scw-creditos__grupo${c.marcas.length > 1 ? ' is-varias' : ''}`} style={{ '--n': c.marcas.length }}>
           <dt>{c.rotulo}</dt>
-          {c.marcas.map((m) => <Logo key={m.src} marca={m} />)}
+          {c.marcas.map((m) => <Logo key={m.src || m.nome} marca={m} porte={porte} />)}
         </div>
       ))}
     </dl>

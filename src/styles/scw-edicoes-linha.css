@@ -67,6 +67,28 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 .ed-cap::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--ed-margem) + 8px); width: 4px; background: var(--ponto); }
 .ed-cap::after { content: ''; position: absolute; top: calc(var(--scw-sec-y) + 8px); left: calc(var(--ed-margem) - 4px); width: 28px; height: 28px; border-radius: 50%; background: var(--ponto); }
 .ed-cap--bege { background: var(--scw-bege); }
+.ed-cap--branco { background: var(--scw-branco); }
+/* Quem apoiou: logos soltas no branco, um grupo por papel; o tamanho do grupo segue
+   o número de marcas, sem esticar uma marca sozinha pela tela. */
+.scw-raiz .ed-apoio { display: flex; flex-wrap: wrap; gap: clamp(28px, 3vw, 48px) clamp(32px, 4vw, 72px); margin: 0; border: 0; }
+.scw-raiz .ed-apoio .scw-creditos__grupo { --col: min(var(--n), 4); flex: 0 1 calc(var(--col) * clamp(180px, 15vw, 250px)); display: grid; grid-template-columns: repeat(var(--col), minmax(0, 1fr)); gap: 12px clamp(20px, 2vw, 36px); align-content: start; padding: 18px 0 0; border-top: 2px solid var(--scw-choco); }
+.ed-apoio .scw-creditos__grupo::before { display: none; }
+.scw-raiz .ed-apoio dt { padding: 0; font-size: 17px; }
+.scw-raiz .ed-apoio .scw-creditos__casa { display: flex; align-items: center; min-height: 112px; }
+.scw-raiz .ed-apoio .scw-creditos__casa > a { display: flex; align-items: center; height: auto; min-height: 44px; padding: 0; border-radius: 0; }
+.scw-raiz .ed-apoio .scw-creditos__casa > img { display: block; padding: 0; border-radius: 0; }
+.ed-apoio .scw-creditos__seta { display: none; }
+.scw-raiz .ed-apoio .scw-creditos__casa > a:is(:hover, :focus-visible) { background: none; }
+.scw-raiz .ed-apoio .scw-creditos__logo { object-position: 0 50%; }
+/* Duas logos horizontais (Senac e Espaço Reduzido): mais largura, para lerem bem. */
+.scw-raiz .ed-apoio .scw-creditos__grupo:has(dd:nth-of-type(2):last-child img) { flex-basis: clamp(480px, 42vw, 680px); }
+.scw-raiz .ed-apoio .scw-creditos__nome { align-items: start; min-height: 0; padding: 10px 0; font: 900 clamp(22px, 1.8vw, 30px)/1.08 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
+.ed-cap--apoio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(28px, 5vw, 96px); align-items: start; }
+.scw-raiz .ed-cap--apoio > h3 { max-width: 9ch; }
+.ed-cap--apoio-foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; }
+.ed-apoio__foto { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.scw-raiz .ed-apoio__foto img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--scw-r, 24px); }
+.scw-raiz .ed-apoio__foto figcaption { max-width: 44ch; margin-top: 14px; font: 400 17px/1.45 var(--scw-font-texto); text-wrap: pretty; }
 .ed-cap--choco { background: var(--scw-choco); color: var(--scw-creme); }
 .ed-cap--choco { --ponto: var(--ed-no-escuro); }
 .ed-cap--cor { --ponto: var(--ed-ano); padding-bottom: calc(var(--scw-sec-y) + var(--ed-folha)); background: var(--ed-cor); color: var(--ed-tinta); }
@@ -133,6 +155,15 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 }
 
 /* --- celular e telas estreitas ------------------------------------------- */
+@media (max-width: 900px) {
+  .ed-cap--apoio { display: block; }
+  .scw-raiz .ed-cap--apoio > h3 { max-width: none; }
+  .ed-apoio__foto { margin-bottom: 28px; }
+  .scw-raiz .ed-apoio { gap: 28px; }
+  .scw-raiz .ed-apoio .scw-creditos__grupo { --col: min(var(--n), 2); flex: 1 1 100%; order: 0; border-top: 2px solid var(--scw-choco); }
+  .scw-raiz .ed-apoio .scw-creditos__grupo:has(dd:nth-of-type(2):last-child img) { --col: 1; flex-basis: 100%; }
+  .scw-raiz .ed-apoio .scw-creditos__grupo:has(dd:nth-of-type(2):last-child img) .scw-creditos__casa { min-height: 84px; }
+}
 @media (max-width: 1000px) {
   .scw-pg--edicoes { --ed-regua: 58px; --ed-topo: 124px; --ed-folha: 28px; }
   .ed-abre { grid-template-rows: auto auto; gap: 24px; align-content: space-between; padding-top: 142px; padding-bottom: 18px; }

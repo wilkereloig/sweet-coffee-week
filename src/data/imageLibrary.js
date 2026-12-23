@@ -271,8 +271,8 @@ const HEROES = {
   /* As 22 fotos das visitas às lojas participantes (acervo, agosto/2026)
      dividem-se entre as duas páginas: nenhuma imagem se repete de um herói
      para o outro. Participar fica com a primeira metade, Apoiar com a
-     segunda. As 01 e 03 ficam fora: mostram o painel de apoio do Sebrae, e o
-     site não exibe patrocinador (§2.2). */
+     segunda. As 01 e 03 ficam fora: mostram o painel de apoio do Sebrae, e
+     parceiro de edição passada só aparece em Edições (§9.6). */
   participar: [
     { src: '/images/participantes-lojas/02.jpg', alt: 'Visita a uma loja participante do Sweet & Coffee Week', position: 'center 40%', mobilePosition: 'center 34%' },
     { src: '/images/participantes-lojas/04.jpg', alt: 'Visita a uma loja participante do Sweet & Coffee Week', position: 'center 40%', mobilePosition: 'center 34%' },

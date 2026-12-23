@@ -18,6 +18,7 @@ import { CENAS, LANCAMENTOS, PREMIACAO } from '../../data/conteudo/edicoes.js'
 import { EDICOES_DADOS } from '../../data/handoff/edicoesData.js'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData.js'
 import { EDICOES_NARRATIVA } from '../../data/edicoesNarrativa.js'
+import { PARCEIROS_EDICOES } from '../../data/parceirosEdicoes.js'
 import { editionComboCover, editionCombos, editionHero, editionPhotos, videoLancamentoEdicao } from '../../data/imageLibrary.js'
 import { editionMark } from '../../data/editionAssets.js'
 
@@ -170,6 +171,7 @@ export function detalhe(code) {
     narrativa: EDICOES_NARRATIVA[code] || {},
     curiosidades: (d.curiosidades || []).filter(semPreco),
     participantes: d.participantes || [],
+    parceiros: PARCEIROS_EDICOES[code] || null,
     premiacao: premiacaoDa(code),
     /* Vídeo de lançamento: só inteiro — arquivo, capa e o link oficial. */
     lancamento: (() => {

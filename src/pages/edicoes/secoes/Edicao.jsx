@@ -10,6 +10,7 @@ import { PAGINA } from '../../../data/conteudo/edicoes'
 import { catsComNome } from '../../sweet-awards/consulta'
 import { EDICOES, detalhe, rotuloMarcas } from '../acervo'
 import { GaleriaEdicao } from './GaleriaEdicao'
+import { GradeCreditos } from '../../../components/blocos/Creditos'
 import { Participantes } from './Participantes'
 import { Lancamento } from './Lancamento'
 
@@ -21,7 +22,7 @@ import { Lancamento } from './Lancamento'
  * Rolando, a foto cresce até tomar metade da tela e a edição se apresenta
  * (`--p`, de 0 a 1, escrito por index.jsx; sem movimento, já nasce em 1).
  * Depois descem os capítulos: o que marcou · histórias · os combos · quem venceu
- * · quem participou · o lançamento (se houver) · o que ficou. Capítulo sem
+ * · quem participou · quem apoiou · o lançamento (se houver) · o que ficou. Capítulo sem
  * registro não aparece. No fim, a porta da edição seguinte sobe por cima.
  */
 const D = PAGINA.detalhe
@@ -108,6 +109,18 @@ export const Edicao = React.memo(function Edicao({ code, ir, navigate }) {
       <Capitulo id={`marcas-${code}`} fundo="bege">
         <Participantes participantes={d.participantes} n={d.n} code={d.code} />
       </Capitulo>
+
+      {d.parceiros && (
+        <Capitulo id={`apoio-${code}`} titulo={D.apoiou} fundo="branco" className={d.parceiros.foto ? 'ed-cap--apoio ed-cap--apoio-foto' : 'ed-cap--apoio'}>
+          {d.parceiros.foto && (
+            <figure className="ed-apoio__foto">
+              <FotoAcervo foto={d.parceiros.foto} papel="cartao" />
+              <figcaption>{d.parceiros.texto}</figcaption>
+            </figure>
+          )}
+          <GradeCreditos creditos={d.parceiros.grupos} className="ed-apoio" porte={1.35} />
+        </Capitulo>
+      )}
 
       {d.lancamento && <Capitulo id={`lancamento-${code}`} fundo="choco"><Lancamento video={d.lancamento} tema={d.tema} /></Capitulo>}
 

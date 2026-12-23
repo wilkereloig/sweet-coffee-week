@@ -99,6 +99,7 @@ export const PAGINA = {
     marcou: 'O que marcou a edição',
     historias: 'Histórias desta edição',
     venceu: 'Quem venceu',
+    apoiou: 'Quem apoiou a edição',
     ficou: 'O que ficou',
     segue: (e) => `A seguir: ${e.tema}, ${e.ano}`,
     sugestao: (tema) => `Esteve na ${tema}? Conte para a organização.`,

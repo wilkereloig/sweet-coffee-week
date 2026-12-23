@@ -50,12 +50,13 @@ const CURIOSIDADES = {
   '2019.1': [
     { t: 'A premiação nasceu aqui', x: 'O Sweet Awards estreou nesta edição, com uma categoria única: Melhor Combo.' },
     { t: 'Salto técnico', x: 'Releituras de gâteau, quiche Lorraine e cafés com acabamento especial elevaram o padrão de execução e apresentação.' },
+    { t: 'O primeiro patrocinador', x: 'A UnP, Universidade Potiguar, é a primeira marca registrada como patrocinadora do festival.' },
     { t: 'Efeito permanente', x: 'Em algumas marcas, a edição influenciou não só o combo temporário, mas a ambientação e o cardápio fixo.' },
   ],
   '2019.2': [
     { t: 'A loja virou cenário', x: 'Cenografia, figurino, embalagem e nomes criativos entraram de vez no repertório do festival.' },
     { t: 'Chá de Desaniversário', x: 'Entre as releituras divulgadas estavam propostas inspiradas em Alice no País das Maravilhas e em Chapeuzinho Vermelho.' },
-    { t: 'Os primeiros parceiros', x: 'Foi a primeira edição a reunir patrocinadores e apoios.' },
+    { t: 'Mais gente junto', x: 'Foi a primeira edição a reunir patrocinadores e marcas de apoio.' },
   ],
   '2020.1': [
     { t: 'Festival em plena pandemia', x: 'Com a circulação restrita, delivery e take-away deixaram de ser alternativa e passaram a ser essenciais para os participantes.' },

@@ -297,7 +297,12 @@ export const SWEET_COFFEE_HISTORY = {
         ]
       },
       "patrocinadores": {
-        "parceiros": []
+        "parceiros": [
+          {
+            "nome": "UnP, Universidade Potiguar",
+            "tipo": "patrocínio"
+          }
+        ]
       }
     },
     {
@@ -715,7 +720,40 @@ export const SWEET_COFFEE_HISTORY = {
         ]
       },
       "patrocinadores": {
-        "parceiros": []
+        "parceiros": [
+          {
+            "nome": "Sicoob",
+            "tipo": "patrocínio"
+          },
+          {
+            "nome": "Espaço Festejar Garden",
+            "tipo": "apoio"
+          },
+          {
+            "nome": "Festejando com Arte",
+            "tipo": "apoio"
+          },
+          {
+            "nome": "Nossa Festa",
+            "tipo": "apoio"
+          },
+          {
+            "nome": "Stella Artois",
+            "tipo": "apoio"
+          },
+          {
+            "nome": "Adega Perlage",
+            "tipo": "apoio"
+          },
+          {
+            "nome": "Easy Menu",
+            "tipo": "apoio"
+          },
+          {
+            "nome": "Helen Leite Confeitaria",
+            "tipo": "apoio"
+          }
+        ]
       }
     },
     {
@@ -2448,7 +2486,12 @@ export const SWEET_COFFEE_HISTORY = {
         ]
       },
       "patrocinadores": {
-        "parceiros": []
+        "parceiros": [
+          {
+            "nome": "Espaço Reduzido",
+            "tipo": "apoio"
+          }
+        ]
       }
     },
     {
