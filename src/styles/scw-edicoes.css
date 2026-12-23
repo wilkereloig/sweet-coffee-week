@@ -427,15 +427,13 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(20px, 2.4vw, 40px);
 }
-.edx-gal__palco { margin: 0; min-width: 0; }
 /* Visor QUADRADO, preenchido pela foto (`cover`): o acervo mistura retrato
-   (Lovers, Movies, Séries) e paisagem, e o quadrado corta as duas por igual —
-   numa caixa 4:3 o combo vertical perdia a metade. Cabe na altura da tela, e
-   a caixa não pula quando a foto troca. */
+   (Lovers, Movies, Séries) e paisagem, e o quadrado corta as duas por igual.
+   Cabe na altura da tela, e a caixa não pula quando a foto troca. */
 .edx-gal__visor {
   position: relative;
   display: block;
-  width: min(74svh, 720px, 56vw);
+  width: min(76svh, 760px, 46vw);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -444,28 +442,33 @@
   background: var(--scw-bege);
   cursor: zoom-in;
 }
+/* Duas camadas: a foto anterior fica embaixo, a nova entra por cima já carregada. */
 .edx-gal__foto {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: edxEntra 320ms var(--scw-ease) both;
 }
+.edx-gal__foto.is-atual { z-index: 1; opacity: 0; }
+.edx-gal__foto.is-atual.is-pronta { opacity: 1; animation: edxFoto 640ms var(--scw-ease) both; }
+@keyframes edxFoto { from { opacity: 0; scale: 1.05; } to { opacity: 1; scale: 1; } }
 @keyframes edxEntra { from { opacity: 0; } to { opacity: 1; } }
-.edx-gal__legenda {
-  margin-top: 10px;
-  font: 700 15px/1.35 var(--scw-font-texto);
-  color: var(--scw-choco);
-}
-/* A coluna das miniaturas tem a altura da foto: com 30+ marcas, a grade rola
-   por dentro em vez de passar da foto. */
+
+/* Ao lado: controles, nome e o mural, que ocupa o que sobra até o pé da foto. */
 .edx-gal__lado {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.4vw, 22px);
   min-width: 0;
   min-height: 0;
+}
+.edx-gal__nome { display: grid; align-content: center; justify-items: start; gap: 4px; }
+.edx-gal__lado .edx-gal__nome { min-height: calc(clamp(28px, 2.7vw, 46px) * 2 + 44px); animation: edxEntra 480ms var(--scw-ease) both; }
+.edx-gal__marca {
+  font: 900 clamp(28px, 2.7vw, 46px)/1 var(--scw-font-slab);
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
 .edx-gal__controles {
   display: flex;
@@ -473,6 +476,7 @@
   gap: 10px;
 }
 .edx-gal__seta {
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -503,7 +507,7 @@
   border: 1.5px solid var(--scw-marrom);
   border-radius: 999px;
   background: transparent;
-  font: 700 14px/1 var(--scw-font-ui);
+  font: 700 16px/1 var(--scw-font-ui);
   color: var(--scw-choco);
   cursor: pointer;
   transition: var(--scw-transicao);
@@ -512,52 +516,74 @@
   .edx-gal__ampliar:hover { background: var(--scw-choco); border-color: var(--scw-choco); color: var(--scw-creme); }
 }
 
-.edx-gal__miniaturas {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  align-content: start;
-  gap: 8px;
+/* Todas as fotos da edição, na cor cheia. A lista fica solta (absolute) para o
+   mural ter a altura da foto grande, e não o contrário. */
+.edx-gal__mural { position: relative; flex: 1 1 0; min-height: 0; }
+.scw-raiz .edx-gal__mural ul {
+  --vao: 8px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--vao);
   margin: 0;
-  padding: 5px;
+  padding: 0;
   list-style: none;
-  overflow-y: auto;
+}
+.edx-gal__mural li {
+  flex: none;
+  width: calc((100% - (var(--na-linha) - 1) * var(--vao)) / var(--na-linha) - .05px);
+  height: calc((100% - (var(--linhas) - 1) * var(--vao)) / var(--linhas));
 }
 .edx-gal__mini {
+  position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--scw-bege);
-  opacity: .7;
+  outline: 3px solid transparent;
+  outline-offset: 1px;
   cursor: pointer;
-  transition: opacity 200ms var(--scw-ease);
+  transition: outline-color 320ms var(--scw-ease);
 }
-.edx-gal__mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.edx-gal__mini[aria-current='true'] {
-  opacity: 1;
-  outline: 3px solid var(--scw-choco);
-  outline-offset: 2px;
-}
+.edx-gal__mini img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 640ms var(--scw-ease); }
+.edx-gal__mini[aria-current='true'] { outline-color: var(--scw-choco); }
+.edx-gal__mini:focus-visible { outline-color: var(--scw-choco); outline-offset: 3px; }
 @media (hover: hover) {
-  .edx-gal__mini:hover { opacity: 1; }
+  .edx-gal__mini:hover img { scale: 1.08; }
 }
 
+/* Celular: as fotos passam com o dedo até a borda da tela, com a próxima à vista. */
 @media (max-width: 900px) {
-  .edx-gal__corpo { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .edx-gal__visor { width: 100%; border-radius: 16px; }
-  .edx-gal__miniaturas {
+  .edx-gal__corpo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .scw-raiz .edx-gal__faixa {
+    position: relative;
     display: flex;
-    overflow-y: visible;
-    gap: 8px;
+    gap: 12px;
+    margin: 0 calc(var(--ed-margem, 24px) * -1) 0 0;
+    padding: 0 var(--ed-margem, 24px) 0 0;
+    list-style: none;
     overflow-x: auto;
-    padding: 4px 4px 6px;
-    margin: -4px;
-    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-  .edx-gal__miniaturas li { flex: 0 0 64px; scroll-snap-align: center; }
+  .edx-gal__faixa::-webkit-scrollbar { display: none; }
+  .edx-gal__faixa li { flex: 0 0 min(86%, 520px); min-width: 0; scroll-snap-align: start; }
+  .edx-gal__visor { width: 100%; border-radius: 20px; }
+  .edx-gal__faixa .edx-gal__foto { animation: none; }
+  .edx-gal__nome { align-content: start; gap: 0; margin-top: 14px; }
+  .edx-gal__marca { font-size: 26px; }
+  /* Controles entre o título e as fotos: o nome de cada marca tem altura própria.
+     Sem o botão da foto inteira, que abre no toque da própria foto. */
+  .edx-gal__lado { order: -1; }
+  .edx-gal__contador { min-width: 0; margin-right: auto; order: -1; }
+  .edx-gal__ampliar { display: none; }
 }
 
 /* Foto ampliada — <dialog> nativo de tela cheia. */
@@ -611,10 +637,12 @@
   height: 100%;
   min-height: 0;
   object-fit: contain;
+  animation: edxEntra 420ms var(--scw-ease) both;
 }
+.edx-ampliada[open] { animation: edxEntra 320ms var(--scw-ease) both; }
 .edx-ampliada__legenda {
   text-align: center;
-  font: 400 14px/1.4 var(--scw-font-texto);
+  font: 700 17px/1.4 var(--scw-font-texto);
 }
 .edx-ampliada__controles {
   display: flex;
@@ -708,11 +736,6 @@
   background: var(--scw-creme);
   font: 700 13px/1 var(--scw-font-ui);
   color: var(--scw-marrom);
-}
-
-@media (max-width: 600px) {
-  .edx-marcas__lista { columns: 2; column-gap: 16px; }
-  .edx-marcas__lista li { font-size: 15px; }
 }
 
 /* ============================================================================

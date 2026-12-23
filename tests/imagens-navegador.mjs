@@ -60,13 +60,13 @@ for (const [tela, w, h] of [['desktop',1440,900],['mobile',390,844]]) {
   // galeria de uma edição: o clique em "Próxima foto" precisa trocar a foto principal
   await page.goto(`${B}#/edicoes/2019.2`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(900)
-  const antes = await page.evaluate(`document.querySelector('[data-edicao="2019.2"] [data-galeria] .edx-gal__foto')?.getAttribute('src')`)
+  const antes = await page.evaluate(`document.querySelector('[data-edicao="2019.2"] [data-galeria] [data-atual] .edx-gal__foto.is-atual')?.getAttribute('src')`)
   const proxima = await page.$('[data-edicao="2019.2"] [data-galeria] button[aria-label="Próxima foto"]')
   if (!proxima) {
     P.push(`${tela} edicoes: galeria sem botão de próxima foto`)
   } else {
     await proxima.click(); await page.waitForTimeout(700)
-    const depois = await page.evaluate(`document.querySelector('[data-edicao="2019.2"] [data-galeria] .edx-gal__foto')?.getAttribute('src')`)
+    const depois = await page.evaluate(`document.querySelector('[data-edicao="2019.2"] [data-galeria] [data-atual] .edx-gal__foto.is-atual')?.getAttribute('src')`)
     if (antes === depois) P.push(`${tela} edicoes: clique em "próxima" não trocou a foto`)
     else console.log(`${tela.padEnd(7)} galeria: clique troca a foto ✓`)
   }

@@ -1112,6 +1112,8 @@ export const SIZES = {
   miniatura: '(max-width: 900px) 46vw, 20vw',
   /** Cartão de pódio e de grade: quase a tela toda no celular. */
   cartao: '(max-width: 820px) 86vw, 32vw',
+  /** Foto grande da galeria da edição (scw-edicoes.css, .edx-gal__visor). */
+  palco: '(max-width: 900px) 84vw, 46vw',
   /** Foto que sangra de ponta a ponta. */
   cheia: '100vw',
   /** Área fotográfica do herói institucional: largura cheia até 1000px, 52vw acima

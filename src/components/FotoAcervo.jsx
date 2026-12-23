@@ -11,7 +11,7 @@ import { SIZES, srcSet } from '../data/imageLibrary'
  * fechados — miniatura · cartao · cheia. `prioridade` é para a primeira foto
  * visível da página: carrega já e avisa o navegador que ela importa.
  */
-export function FotoAcervo({ foto, papel = 'cartao', className, prioridade = false, alt }) {
+export function FotoAcervo({ foto, papel = 'cartao', className, prioridade = false, alt, aoCarregar }) {
   if (!foto || !foto.src) return null
   return (
     <img
@@ -23,6 +23,7 @@ export function FotoAcervo({ foto, papel = 'cartao', className, prioridade = fal
       loading={prioridade ? 'eager' : 'lazy'}
       fetchpriority={prioridade ? 'high' : undefined}
       decoding="async"
+      onLoad={aoCarregar}
       style={foto.position ? { objectPosition: foto.position } : undefined}
     />
   )

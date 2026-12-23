@@ -64,8 +64,9 @@ export const TEXTOS = {
   /* Galeria por marca: um combo de cada participante. Quando nem toda marca tem
      foto no acervo, a nota diz quantas têm — a ausência fica dita. */
   notaCombos: (fotos, marcas) => (marcas && fotos < marcas
-    ? `Um combo de cada marca participante. ${fotos} das ${marcas} marcas têm foto no acervo.`
-    : 'Um combo de cada marca participante.'),
+    ? `${fotos} das ${marcas} marcas têm foto no acervo.`
+    : ''),
+  verInteira: 'Ver foto inteira',
   /* Galeria com cenário ilustrativo (CENAS[].ilustrativa). */
   notaIlustrativa: 'Imagens ilustrativas: os combos aparecem em cenário criado para o tema de cada casa.',
   lancamento: {
