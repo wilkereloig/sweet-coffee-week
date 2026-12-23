@@ -29,6 +29,8 @@ const D = PAGINA.detalhe
 const RECENTE = EDICOES[EDICOES.length - 1].code
 const CATEGORIAS = { ...ULTIMA_EDICAO.categorias, ...PODIOS.categorias }
 /* Números só da edição que os tem publicados (edicaoCartoon, festivalFacts). */
+/* Edições fotografadas em pé: palco quadrado. As outras são deitadas (3:2): palco 5:4. */
+const FOTOS_EM_PE = new Set(['2021.1', '2022', '2026.2'])
 const NUMEROS_RECENTE = ['avaliacoes', 'avaliadores', 'notaMedia'].map(numero)
 const escrito = (n) => n.valor.toLocaleString('pt-BR', { minimumFractionDigits: n.decimais || 0, maximumFractionDigits: n.decimais || 0 })
 
@@ -87,7 +89,7 @@ export const Edicao = React.memo(function Edicao({ code, ir, navigate }) {
       )}
 
       <Capitulo id={`combos-${code}`} className="ed-cap--galeria">
-        <GaleriaEdicao fotos={d.fotos} porMarca={d.porMarca} marcas={d.n} code={code} tema={d.tema} ano={d.ano} ilustrativa={d.ilustrativa} />
+        <GaleriaEdicao fotos={d.fotos} porMarca={d.porMarca} marcas={d.n} code={code} tema={d.tema} ano={d.ano} ilustrativa={d.ilustrativa} emPe={FOTOS_EM_PE.has(code)} />
       </Capitulo>
 
       {awards && (
@@ -97,6 +99,7 @@ export const Edicao = React.memo(function Edicao({ code, ir, navigate }) {
             categorias={CATEGORIAS}
             trilhas={duasTrilhas ? PODIOS.trilhas : {}}
             chave={code}
+            deitado={code !== '2026.2'}
             fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)}
             logoDe={logoDaMarca}
           />
@@ -118,7 +121,15 @@ export const Edicao = React.memo(function Edicao({ code, ir, navigate }) {
               <figcaption>{d.parceiros.texto}</figcaption>
             </figure>
           )}
-          <GradeCreditos creditos={d.parceiros.grupos} className="ed-apoio" porte={1.35} />
+          <div className="ed-apoio__lado">
+            <GradeCreditos creditos={d.parceiros.grupos} className="ed-apoio" porte={1.35} />
+            {!d.parceiros.foto && d.parceiros.texto && (
+              <p className="ed-apoio__texto">
+                {d.parceiros.texto}
+                {d.parceiros.instagram && <a className="scw-ig" href={`https://www.instagram.com/${d.parceiros.instagram}/`} target="_blank" rel="noopener noreferrer">@{d.parceiros.instagram}</a>}
+              </p>
+            )}
+          </div>
         </Capitulo>
       )}
 

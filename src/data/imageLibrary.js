@@ -34,6 +34,7 @@ import { EDITION_COMBOS } from './editionCombos.js'
 import { AWARDS_FOTOS } from './awardsFotos.js'
 import { CARTOON_PARTICIPANTES, logoCartoon } from './cartoonParticipantes.js'
 import { focalPosition } from './focalPoints.js'
+import { focoDoCombo } from './focoCombos.js'
 import { BRAND_LIST, resolveParticipant } from './participantAssets.js'
 import { LOGOS_ACERVO } from './logosAcervo.js'
 import { SWEET_COFFEE_HISTORY } from './sweetCoffeeHistory.js'
@@ -90,7 +91,7 @@ export function editionCombos(code) {
     marca: c.marca,
     indice: i + 1,
     alt: `Combo da ${c.marca} na edição ${rotulo} do Sweet & Coffee Week`,
-    position: focalPosition(c.src),
+    position: focoDoCombo(c.src) || focalPosition(c.src),
   }))
 }
 

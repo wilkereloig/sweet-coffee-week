@@ -442,6 +442,8 @@
   background: var(--scw-bege);
   cursor: zoom-in;
 }
+/* Fotos deitadas (3:2): palco 5:4, para o doce, o salgado e a bebida caberem juntos. */
+.edx-gal.is-deitada .edx-gal__visor { width: min(95svh, 820px, 48vw); aspect-ratio: 5 / 4; }
 /* Duas camadas: a foto anterior fica embaixo, a nova entra por cima já carregada. */
 .edx-gal__foto {
   position: absolute;
@@ -575,7 +577,7 @@
   }
   .edx-gal__faixa::-webkit-scrollbar { display: none; }
   .edx-gal__faixa li { flex: 0 0 min(86%, 520px); min-width: 0; scroll-snap-align: start; }
-  .edx-gal__visor { width: 100%; border-radius: 20px; }
+  .edx-gal__visor, .edx-gal.is-deitada .edx-gal__visor { width: 100%; border-radius: 20px; }
   .edx-gal__faixa .edx-gal__foto { animation: none; }
   .edx-gal__nome { align-content: start; gap: 0; margin-top: 14px; }
   .edx-gal__marca { font-size: 26px; }

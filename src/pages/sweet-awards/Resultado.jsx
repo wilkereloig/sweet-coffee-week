@@ -69,7 +69,7 @@ export function Resultado({ edicao, grupo, dividido }) {
           return (
             <article key={cat.nome} id={id(n)} data-n={n} className="aw-cat">
               <h3 tabIndex={-1}>{cat.nome}</h3>
-              <ol className={`aw-podio is-${itens.length}`} tabIndex={0} aria-label={`${cat.nome}, ${tema}`}>
+              <ol className={`aw-podio is-${itens.length}${code === '2026.2' ? ' is-em-pe' : ''}`} tabIndex={0} aria-label={`${cat.nome}, ${tema}`}>
                 {itens.map(({ pos, marca }) => {
                   const foto = fotoDoPodio(code, cat.nome, marca)
                   const logo = logoDaMarca(marca)

@@ -175,3 +175,12 @@ test('cor da edição: conhecida, e nunca igual à da vizinha', () => {
     if (i) assert.notEqual(e.cor, A.EDICOES[i - 1].cor, `${e.code}: repete a cor da anterior`)
   })
 })
+
+test('toda foto de combo do acervo tem ponto focal marcado (menos as quadradas)', async () => {
+  const { focoDoCombo } = await import('../src/data/focoCombos.js')
+  const { readFileSync } = await import('node:fs')
+  const fotos = [...readFileSync('src/data/editionCombos.js', 'utf8').matchAll(/src: "([^"]+)"/g)].map((m) => m[1])
+  const sem = fotos.filter((src) => !focoDoCombo(src))
+  assert.ok(fotos.length > 340)
+  assert.ok(sem.length <= 2, `sem ponto focal em src/data/focoCombos.js: ${sem.join(', ')}`)
+})

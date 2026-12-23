@@ -49,10 +49,12 @@
 .aw-card.is-lugar-1 { --chao: var(--scw-lugar-1); }
 .aw-card.is-lugar-2 { --chao: var(--scw-lugar-2); }
 .aw-card.is-lugar-3 { --chao: var(--scw-lugar-3); }
-.aw-card__foto { position: relative; height: clamp(220px, 20.5vw, 400px); overflow: hidden; }
-.scw-raiz .aw-card__foto > img:first-child:not(.aw-card__logo) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: scale 600ms var(--mo-ease); }
+/* A foto aparece inteira, com os itens do combo à vista (Wilker, 23/12): 5:4 no acervo, 4:5 na Cartoon. */
+.aw-card__foto { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+.aw-podio.is-em-pe .aw-card__foto { aspect-ratio: 4 / 5; }
+.scw-raiz .aw-card__foto > img:first-child:not(.aw-card__logo) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--mo-ease); }
 .scw-raiz .aw-card:hover .aw-card__foto > img:first-child:not(.aw-card__logo) { scale: 1.04; }
-.scw-raiz .aw-card__logo { position: absolute; left: 12px; bottom: 12px; width: clamp(56px, 4.8vw, 84px); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
+.scw-raiz .aw-card__logo { position: absolute; left: 10px; top: 10px; width: clamp(48px, 4vw, 72px); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
 .aw-card__foto.is-sem-foto { display: grid; place-items: center; background: var(--scw-bege); }
 .scw-raiz .aw-card__foto.is-sem-foto .aw-card__logo { position: static; width: 58%; max-height: 80%; }
 .aw-card__logo.scw-inicial { display: grid; place-items: center; font: 900 clamp(24px, 2vw, 36px)/1 var(--scw-font-slab); }
@@ -96,7 +98,6 @@
   .scw-raiz .aw-cat h3 { margin-bottom: 14px; font-size: 27px; }
   .scw-raiz .aw-podio, .scw-raiz .aw-podio.is-4 { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
   .aw-card { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; border-radius: var(--scw-r-cel); }
-  .aw-card__foto { height: min(64vw, 290px); }
   .scw-raiz .aw-card p { min-height: 88px; padding: 10px 16px; font-size: 18px; }
   .aw-card p b { font-size: 46px; }
   .scw-raiz .aw-mencao ul { display: grid; gap: 14px; }

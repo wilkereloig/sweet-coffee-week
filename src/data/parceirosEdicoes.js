@@ -7,7 +7,7 @@
    2020.2 — convite da premiação ("Patrocínio: Sicoob", "Apoios") e telas do evento.
    2021.2 — tela do evento ("Apoio: Sebrae"); fornecedores pelo acervo §11: nome.
    2022   — lâmina e cartaz ("Apoio: Nordestão", "Cinema oficial: Moviecom").
-   2024   — acervo §14: nome.  2025 — card da edição ("Apoio: Espaço Reduzido").
+   2024   — acervo §14; logo e texto do perfil @bookclubnatal (print do Wilker, 23/12/2026).  2025 — card da edição ("Apoio: Espaço Reduzido").
    2026.2 — MARCAS_PARCEIROS (imageLibrary.js).
    Edição sem registro não aparece aqui, e o bloco some da página dela. Logo é a da
    época, tirada da arte original; `href` só do endereço oficial conferido. */
@@ -47,7 +47,11 @@ export const PARCEIROS_EDICOES = {
     { rotulo: 'Apoio', marcas: [L('nordestao.svg', 'Supermercado Nordestão', 383, 192)] },
     { rotulo: 'Cinema oficial', marcas: [L('moviecom.svg', 'Moviecom', 329, 312, { href: 'https://moviecom.com.br/' })] },
   ] },
-  '2024': { grupos: [{ rotulo: 'Parceiro temático', marcas: nomes('Book Club Natal') }] },
+  '2024': {
+    grupos: [{ rotulo: 'Parceiro temático', marcas: [L('book-club-natal.webp', 'Book Club Natal', 300, 300, { href: 'https://www.instagram.com/bookclubnatal/', escala: 1.4 })] }],
+    texto: 'Clube de leitura de Natal, fundado por Isadora Sampaio, com leituras em grupo e encontros para conversar sobre os livros. No perfil, a apresentação é “romantizando a vida com livros & amigas”.',
+    instagram: 'bookclubnatal',
+  },
   '2025': { grupos: [{ rotulo: 'Apoio', marcas: [MARCAS_PARCEIROS.espacoReduzido] }] },
   '2026.2': { grupos: [
     { rotulo: 'Patrocinador', marcas: [MARCAS_PARCEIROS.sicredi] },

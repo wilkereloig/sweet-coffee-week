@@ -86,6 +86,8 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 .ed-cap--apoio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(28px, 5vw, 96px); align-items: start; }
 .scw-raiz .ed-cap--apoio > h3 { max-width: 9ch; }
 .ed-cap--apoio-foto { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto 1fr; }
+.scw-raiz .ed-apoio__texto { max-width: 52ch; margin: 12px 0 0; font: 400 clamp(17px, 1.3vw, 20px)/1.5 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .ed-apoio__texto .scw-ig { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 4px; }
 .ed-apoio__foto { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 .scw-raiz .ed-apoio__foto img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--scw-r, 24px); }
 .scw-raiz .ed-apoio__foto figcaption { max-width: 44ch; margin-top: 14px; font: 400 17px/1.45 var(--scw-font-texto); text-wrap: pretty; }

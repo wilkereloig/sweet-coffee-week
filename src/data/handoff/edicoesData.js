@@ -89,7 +89,7 @@ const CURIOSIDADES = {
   ],
   '2024': [
     { t: 'Livros como ponto de partida', x: '29 combos inspirados em obras literárias, de 14 a 24 de novembro, em Natal e Parnamirim.' },
-    { t: 'Parceria literária', x: 'O Book Club Natal foi parceiro temático da edição.' },
+    { t: 'Parceria literária', x: 'O Book Club Natal, clube de leitura da cidade, foi o parceiro temático da edição dos livros.' },
     { t: 'O começo relembrado', x: 'Em depoimento na edição, Eline Eulália relembrou a primeira edição, de 2016, que reuniu 13 estabelecimentos.' },
   ],
   '2025': [

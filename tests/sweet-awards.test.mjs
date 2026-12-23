@@ -244,8 +244,8 @@ test('foto do pódio: item no Doce, Salgado e Bebida; combo nas outras; arquivo 
     assert.ok(f.src.endsWith(`-${item}-960.webp`), `${e.code} ${c.nome} ${marca}: ${f.src}`)
     for (const src of [f.src, f.src.replace('-960.', '-480.')]) assert.ok(existsSync(`public${src}`), src)
   }
-  /* Sem foto confirmada, o card mostra a logo (A4). */
-  assert.deepEqual([...semFoto], ['2020.1 Casa dos Salgados Gourmet'])
+  /* Todas têm foto desde 23/12/2026 (a última foi a Casa dos Salgados Gourmet, 2020.1). */
+  assert.deepEqual([...semFoto], [])
 })
 
 test('link de cada edição premiada; código desconhecido abre a mais recente', () => {

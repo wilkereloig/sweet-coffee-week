@@ -17,7 +17,7 @@ import IconeSCW from '../IconeSCW'
    fotoDe(cat, marca) → { src, srcSet?, alt } | null · logoDe(marca) → url | null
    `chave` troca o conteúdo inteiro (ex.: outra edição) e volta para a 1ª aba.
    ========================================================================= */
-export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
+export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', deitado = false, rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
   const [i, setI] = useState(0)
   const uid = useId() // vários pódios na mesma página (Edições)
   const [auto, setAuto] = useState(true)
@@ -80,7 +80,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
       </div>
 
       <ol key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} role="tabpanel" aria-labelledby={`${uid}aba-${i}`}
-        className={`scw-podio__palco is-${itens.length}`} style={{ '--colunas': colunas }}
+        className={`scw-podio__palco is-${itens.length}${deitado ? ' is-deitado' : ''}`} style={{ '--colunas': colunas }}
         onTouchStart={(e) => { toque.current = e.touches[0].clientX }} onTouchEnd={arrasto}>
         {itens.map(({ pos, marca }, n) => {
           const foto = fotoDe?.(cat, marca)

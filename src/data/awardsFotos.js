@@ -19,7 +19,8 @@ export const AWARDS_FOTOS = {
     "Caroli Douces|combo": "/images/awards-podio/2020.1/caroli-douces-combo",
     "Atelier Mine Confeitaria|combo": "/images/awards-podio/2020.1/atelier-mine-confeitaria-combo",
     "Cuore di Panna|combo": "/images/awards-podio/2020.1/cuore-di-panna-combo",
-    "Café Brigadeiro|combo": "/images/awards-podio/2020.1/cafe-brigadeiro-combo"
+    "Café Brigadeiro|combo": "/images/awards-podio/2020.1/cafe-brigadeiro-combo",
+    "Casa dos Salgados Gourmet|combo": "/images/awards-podio/2020.1/casa-dos-salgados-gourmet-combo"
   },
   "2020.2": {
     "Bocaditos|combo": "/images/awards-podio/2020.2/bocaditos-combo",

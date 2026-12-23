@@ -11,7 +11,7 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
  * nome da marca; nas edições em que o acervo não liga foto e marca (2016,
  * 2017.1, 2018.2), os 11–12 registros da edição, sem nome.
  *
- * Computador: a foto grande num visor quadrado (`cover`, com o ponto focal) e,
+ * Computador: a foto grande num visor 5:4, quadrado nas edições de foto em pé (`cover`, com o ponto focal) e,
  * ao lado, os controles, o nome da marca e o mural com todas as fotos. O mural
  * termina na mesma linha da foto grande, com 11 ou com 34 fotos (`linhasDoMural`).
  * Celular: as fotos passam com o dedo, a seguinte aparecendo na borda; é a
@@ -63,7 +63,7 @@ function Marca({ nome }) {
   )
 }
 
-export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, tema, ano, ilustrativa = false }) {
+export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, tema, ano, ilustrativa = false, emPe = false }) {
   const celular = useCelular()
   const [i, setI] = React.useState(0)
   const [antes, setAntes] = React.useState(null)      // a foto que fica embaixo enquanto a nova entra
@@ -181,7 +181,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
   }
 
   return (
-    <section className="edx-gal" aria-labelledby={`gal-${code}`}>
+    <section className={`edx-gal${emPe ? '' : ' is-deitada'}`} aria-labelledby={`gal-${code}`}>
       <div className="edx-gal__cabeca">
         <h3 id={`gal-${code}`} className="edx-gal__titulo">{titulo}</h3>
         {nota && <p className="edx-gal__nota">{nota}</p>}
