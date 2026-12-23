@@ -84,6 +84,9 @@ async function abrir(nav, { permissoes = TODAS, viewport = [1280, 900], falhar =
   b.rpcs.get_revisao = () => []
   b.rpcs.redes_resumo = () => dados.redes || RESUMO_REDES_VAZIO
   b.rpcs.get_combos_em_analise = () => dados.combos || []
+  // Sem estas duas leituras a Mesa diz que não conferiu os carimbos, e nunca "nada precisa".
+  b.rpcs.caca_excecao_listar = () => ({ pendentes: 0, aguardando_casa: 0, itens: [], pessoas: [] })
+  b.rpcs.get_combos_esgotados_hoje = () => []
   Object.assign(b.rpcs, rpcs)
   for (const nome of falhar) b.falhas[nome] = 99
   await b.instalar(ctx); await rt.instalar(ctx)
@@ -117,8 +120,8 @@ async function principal() {
       const { ctx, page, erros } = await abrir(nav)
       await irPara(page, '#visao')
       const t = await textoDe(page)
-      const iAcoes = t.search(/precisa da equipe|Ações da equipe|O que a equipe/i)
-      const iMarcas = t.search(/Situação das marcas|Como estão as marcas|Marcas na edição/i)
+      const iAcoes = t.search(/O que a equipe precisa decidir/i)
+      const iMarcas = t.search(/Situação das marcas/i)
       const iAtiv = t.search(/Atividade recente|O que aconteceu/i)
       ok(iAcoes >= 0 && iMarcas >= 0 && iAtiv >= 0, 'as três áreas existem (' + [iAcoes, iMarcas, iAtiv].join(',') + ')')
       ok(iAcoes < iMarcas && iMarcas < iAtiv, 'na ordem: ações → marcas → atividade')
@@ -283,6 +286,58 @@ async function principal() {
       await dormir(1200)
       ok(chamadas.length === 2 && chamadas[1].p_status === 'correcao_solicitada' && chamadas[1].p_nota === 'Trocar o nome do combo', 'pedir ajuste manda a nota')
       ok(/Nenhum combo esperando decisão/.test(await textoDe(page)), 'sem combos na fila, a folha diz isso')
+      ok(erros.length === 0, 'sem erro de JavaScript ' + erros.join(' | ').slice(0, 160))
+      await ctx.close()
+    }
+    console.log('V10 depois do festival: a fila de quem espera abre a tela, cada linha leva ao registro')
+    {
+      const atras = (n) => new Date(Date.now() - n * 864e5).toISOString()
+      const dados = { ...DADOS, temas: [], solicitacoes: [], participantes: DADOS.participantes.map((p) => ({ ...p, combo_status: 'aprovado', user_id: 'u' })),
+        edicoes: [{ codigo: '2026.2', atual: true, festival_inicio: emDias(-47), festival_fim: emDias(-37), cronograma: [] }],
+        conversas: [{ participante_id: 'm1', nome_marca: 'Doce Sol', nao_lidas: 2, ultima_de: 'marca', ultima_em: atras(39), ultima_trecho: 'Quando sai o relatório?' }] }
+      const rpcs = {
+        get_quero_participar: () => [49, 45, 43, 41].map((n, i) => ({ id: 'c' + i, status: 'novo', nome: 'Pessoa ' + i, empresa: 'Casa de Bolos e Tortas Número ' + i, cidade: 'Natal', created_at: atras(n) })),
+        get_contact_requests: () => [{ id: 'k0', status: 'novo', name: 'Bia Teste', subject: 'Outro assunto', message: 'Mensagem comprida o bastante para precisar de corte na linha do celular e do computador também', created_at: atras(48) },
+          { id: 'k1', status: 'novo', name: 'Caio Teste', message: 'Oi', created_at: atras(38) }, { id: 'k2', status: 'novo', name: 'Duda Teste', message: 'Oi', created_at: atras(1) }],
+        get_support_interests: () => [],
+        caca_excecao_listar: () => ({ pendentes: 4, pendentes_visita_anterior: 4, pendentes_delivery: 0, aguardando_casa: 0, aguardando_imagem: 0, itens: [], pessoas: [] }),
+        get_combos_esgotados_hoje: () => [],
+      }
+      const { ctx, page, erros } = await abrir(nav, { dados, rpcs, permissoes: [...TODAS, 'triagem.editar'] })
+      await irPara(page, '#visao')
+      const pular = page.locator('.ui-tour button', { hasText: /Pular|Concluir/ }).first()
+      if (await pular.count()) await pular.click()
+      const t = await textoDe(page)
+      const nomes = await page.locator('.ms-espera__nome').allInnerTexts()
+      ok(nomes.length === 6 && /Número 0/.test(nomes[0]) && nomes[1] === 'Bia Teste', 'seis linhas, a espera mais longa primeiro (' + nomes.join(', ') + ')')
+      ok(/há 49 dias/.test(t), 'diz há quanto tempo a pessoa espera')
+      ok(!/Vouchers e carimbos/.test(t), 'depois do festival, os atalhos do balcão saem do topo')
+      ok(/4\s*pedidos esperando decisão/.test(t), 'os pedidos de carimbo pendentes seguem num cartão')
+      ok(!/Nada precisa da equipe agora/.test(t), 'não diz que nada precisa da equipe')
+      ok(await page.locator('.og-esteira__painel').count() === 0, 'a esteira começa fechada')
+      await page.locator('.og-esteira__etapa').first().click()
+      ok(await page.locator('.og-esteira__painel .og-cartao').count() === 4, 'tocar na etapa mostra as marcas dela')
+      await page.locator('.og-esteira__etapa').first().click()
+      const convite = page.locator('dialog.cv button').first() // convite do aparelho: abre 2,5 s depois do tour
+      await convite.waitFor({ timeout: 5000 }).then(() => convite.click(), () => {})
+      await page.mouse.move(0, 0) // sem o mouse em cima de uma linha (a seta avança 4 px)
+      for (const [w, h] of [[360, 780], ...TAMANHOS]) {
+        await page.setViewportSize({ width: w, height: h }); await dormir(300)
+        await page.locator('.og-vista').first().evaluate((e) => { for (let x = e; x; x = x.parentElement) x.scrollTop = 0 }); await dormir(100)
+        const m = await page.evaluate(() => {
+          const e = document.querySelector('.og-vista')
+          const linhas = [...document.querySelectorAll('.ms-espera__linha')]
+          return { sobra: e.scrollWidth - e.clientWidth, topo: Math.round(document.querySelector('.ms-espera').getBoundingClientRect().top), menor: Math.min(...linhas.map((l) => l.offsetHeight)),
+            fora: linhas.filter((l) => [...l.children].some((c) => c.getBoundingClientRect().right > l.getBoundingClientRect().right + 1)).length }
+        })
+        ok(m.sobra <= 1 && m.fora === 0 && m.menor >= 44 && m.topo < h / 2, `${w}px: fila na primeira tela, sem corte (${JSON.stringify(m)})`)
+        await capturar(page, 'v10-espera', w)
+      }
+      await page.getByRole('button', { name: 'Ver mais 2' }).click()
+      ok(await page.locator('.ms-espera__linha').count() === 8, '"Ver mais" mostra as oito')
+      await page.locator('.ms-espera__linha', { hasText: 'Bia Teste' }).click()
+      await dormir(1200)
+      ok(/recebidos\?item=k0&origem=contato/.test(page.url()), 'a linha abre a mensagem certa (' + page.url().split('#')[1] + ')')
       ok(erros.length === 0, 'sem erro de JavaScript ' + erros.join(' | ').slice(0, 160))
       await ctx.close()
     }

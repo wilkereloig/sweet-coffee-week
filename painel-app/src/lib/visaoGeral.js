@@ -2,8 +2,9 @@
  * Visão geral da organização (22/10/2026) — lógica PURA, sem DOM nem rede. Testada em
  * tests/painel-app-visao-geral.test.mjs.
  *
- * A tela tem três assuntos, nesta ordem: AÇÕES DA EQUIPE (o que pede decisão ou ação agora), SITUAÇÃO DAS
- * MARCAS (a esteira) e ATIVIDADE RECENTE. Aqui moram as decisões do primeiro e o que é comum aos três:
+ * A tela tem quatro assuntos, nesta ordem (22/12/2026): QUEM ESPERA RESPOSTA (pessoas, uma por linha), O QUE
+ * DECIDIR (cartões), SITUAÇÃO DAS MARCAS (a esteira) e ATIVIDADE RECENTE. Aqui moram as decisões dos dois primeiros
+ * e o que é comum aos quatro:
  *
  *   · quais cartões de ação existem, quanto cada um conta e para QUAL LISTA ele leva;
  *   · a ordem por urgência;
@@ -21,6 +22,8 @@
 import { participaDaEdicao } from './mesa.js'
 import { combosDoCartao, cobreAsMarcas, detalheDosCombos } from './combosAnalise.js'
 import { agruparTemas, diasAte, dataDoItem, textoPrazo } from './operacao.js'
+import { diasCalendario } from './painelFormat.js'
+import { ORIGENS } from './respostas.js'
 
 // ── Leituras ────────────────────────────────────────────────────────────────
 
@@ -41,7 +44,8 @@ export const LEITURA = Object.freeze({
 
 // Quais leituras alimentam cada bloco da tela (a falha de uma não condena os outros blocos).
 const LEITURAS_DO_BLOCO = Object.freeze({
-  acoes: Object.freeze([LEITURA.marcas, LEITURA.apoiar, LEITURA.contato, LEITURA.pedidos, LEITURA.sessoes, LEITURA.conversas, LEITURA.revisao, LEITURA.temas, LEITURA.edicao, LEITURA.redes]),
+  espera: Object.freeze([LEITURA.apoiar, LEITURA.contato, LEITURA.conversas]),
+  acoes: Object.freeze([LEITURA.marcas, LEITURA.pedidos, LEITURA.sessoes, LEITURA.revisao, LEITURA.temas, LEITURA.edicao, LEITURA.redes]),
   marcas: Object.freeze([LEITURA.marcas, LEITURA.edicao]),
   atividade: Object.freeze([LEITURA.atividade]),
 })
@@ -313,6 +317,84 @@ export function acoesDaEquipe({
   return {
     cartoes: ordenarAcoes([...visiveis, { tipo: 'agenda', chave: 'agenda', urgencia: urgenciaDaAgenda(a), agenda: a }]),
     ocultas: todos.length - visiveis.length,
+  }
+}
+
+// ── Quem está esperando resposta (22/12/2026) ───────────────────────────────
+
+/*
+ * A primeira coisa da tela: as PESSOAS sem resposta, uma por linha, da que espera há mais tempo para a mais nova.
+ * São os mesmos registros dos cartões `mensagens`, `candidaturas` e `respostasSite`, abertos um a um: por isso a
+ * Mesa não repete esses três como cartão — eles viram os botões que abrem a lista inteira.
+ */
+export const CARTOES_DA_ESPERA = Object.freeze(['mensagens', 'candidaturas', 'respostasSite'])
+export const LIMITE_ESPERA = 6
+
+/** "hoje", "ontem", "há 12 dias"; sem data, vazio. */
+export function haQuantoTempo(iso, agora = Date.now()) {
+  const d = diasCalendario(iso, agora)
+  if (d === null) return ''
+  const n = Math.max(0, -d)
+  return n === 0 ? 'hoje' : n === 1 ? 'ontem' : 'há ' + n + ' dias'
+}
+
+const ROTULO_ESPERA = Object.freeze({ quero_participar: 'Quer participar', apoiar: 'Quer apoiar', contato: 'Contato do site' })
+const ICONE_ESPERA = Object.freeze({ quero_participar: 'pessoas', apoiar: 'email', contato: 'email' })
+const DETALHE_ESPERA = Object.freeze({
+  quero_participar: (r) => [r.empresa ? r.nome : '', r.cidade].filter(Boolean).join(' · '),
+  apoiar: (r) => r.mensagem || [r.nome, r.interesse].filter(Boolean).join(' · '),
+  contato: (r) => r.message || r.subject || '',
+})
+
+export function filaDeEspera({ participantes = [], conversas = [], candidaturas = [], respostasSite = {}, pode = () => false, agora = Date.now() } = {}) {
+  const itens = []
+  if (permitida(pode, 'mensagem.enviar')) {
+    const porMarca = new Map((conversas || []).map((c) => [c.participante_id, c]))
+    for (const m of marcasComMensagem(participantes, conversas)) {
+      const c = porMarca.get(m.id) || {}
+      // O banco só devolve a ÚLTIMA mensagem da conversa: se ela é da equipe, a data e o trecho não são da marca.
+      const daMarca = c.ultima_de === 'marca'
+      itens.push({
+        chave: 'mensagem:' + m.id, tipo: 'mensagem', icone: 'mensagens', nome: semNome(m.nome), participanteId: m.id,
+        assunto: m.n === 1 ? '1 mensagem não lida' : m.n + ' mensagens não lidas',
+        detalhe: daMarca ? c.ultima_trecho || '' : '', desde: daMarca ? c.ultima_em || null : null,
+        rota: { vista: 'participantes', aba: 'lista', filtros: { item: m.id, sub: 'mensagens' } },
+      })
+    }
+  }
+  if (permitida(pode, 'triagem.editar')) {
+    const listas = { quero_participar: candidaturas, apoiar: respostasSite.apoiar, contato: respostasSite.contato }
+    for (const [origem, lista] of Object.entries(listas)) {
+      for (const r of (lista || []).filter(respostaNova)) {
+        itens.push({
+          chave: origem + ':' + r.id, tipo: origem, icone: ICONE_ESPERA[origem], nome: semNome(ORIGENS[origem].titulo(r)),
+          assunto: ROTULO_ESPERA[origem], detalhe: String(DETALHE_ESPERA[origem](r) || '').trim(), desde: r.created_at || null,
+          rota: origem === 'quero_participar'
+            ? { vista: 'participantes', aba: 'candidaturas', filtros: { item: r.id } }
+            : { vista: 'contatos', aba: 'recebidos', filtros: { origem, item: r.id } },
+        })
+      }
+    }
+  }
+  const quando = (i) => { const t = Date.parse(i.desde || ''); return Number.isNaN(t) ? Infinity : t }
+  return itens
+    .map((i) => ({ ...i, tempo: haQuantoTempo(i.desde, agora) }))
+    .sort((a, b) => (quando(a) === quando(b) ? a.nome.localeCompare(b.nome, 'pt-BR') : quando(a) - quando(b)))
+}
+
+/** Pedidos de carimbo que a EQUIPE decide (o que espera a casa não conta). null = nada a decidir. */
+export function pedidosDeCarimbo(dados) {
+  const n = Number(dados && dados.pendentes) || 0
+  const casa = Number(dados && dados.aguardando_casa) || 0
+  if (!n) return null
+  const semImagem = Number(dados.aguardando_imagem) || 0
+  return {
+    n, frase: plural(n, 'pedido esperando decisão', 'pedidos esperando decisão'),
+    detalhe: [
+      Number(dados.pendentes_visita_anterior) ? dados.pendentes_visita_anterior + ' de visita anterior' : '',
+      Number(dados.pendentes_delivery) ? dados.pendentes_delivery + ' de delivery' + (semImagem ? ' (' + semImagem + ' sem imagem)' : '') : '',
+      casa ? casa + ' aguardando a casa' : '',
+    ].filter(Boolean).join(' · '),
   }
 }
 

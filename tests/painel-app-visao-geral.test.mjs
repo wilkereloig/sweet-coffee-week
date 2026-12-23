@@ -13,7 +13,7 @@ import { TOUR } from '../painel-app/src/lib/ajuda.js'
 import { DOMINIOS_VISTAS } from '../painel-app/src/lib/syncFichas.js'
 import {
   LEITURA, URGENCIA, JANELA_PRAZO_DIAS, acoesDaEquipe, agendaDaEquipe, aguardandoAprovacao, avisoDeLeitura, estadoDaEdicao, estadoDasAcoes, porExtenso,
-  marcasComMensagem, ordenarAcoes, permitida, resumoNomes,
+  CARTOES_DA_ESPERA, filaDeEspera, haQuantoTempo, marcasComMensagem, ordenarAcoes, pedidosDeCarimbo, permitida, resumoNomes,
 } from '../painel-app/src/lib/visaoGeral.js'
 
 const ler = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
@@ -366,7 +366,7 @@ test('Mesa.jsx: o princípio está na tela — "nada precisa" só vem do estado 
   nao(m, /pegar\([^)]*'(as|os|a) [^']+'\)/, 'rótulo de leitura escrito à mão em Mesa.jsx')
   // Nenhuma frase de "em dia" escrita à mão: vem de estadoDasAcoes (lib/visaoGeral.js).
   nao(m, /Nada precisa da equipe|Tudo em dia/, 'frase de "em dia" escrita à mão em Mesa.jsx')
-  tem(m, /!extra\.lidas \? <p className="ui-nota">Conferindo o que está pendente…<\/p>\s*\n\s*: extra\.falhas\.length \? <p className="ui-nota">Não consegui ler tudo, então não dá para dizer que está em dia\.<\/p>\s*\n\s*: estado\.texto \? <p className="ui-resumo__ok"><Icone nome="ok-circulo" tamanho=\{20\} \/> \{estado\.texto\}<\/p>\s*\n\s*: null/, 'a cadeia conferindo → incompleta → estado da lib (→ nada, com agenda urgente) mudou de forma')
+  tem(m, /!extra\.lidas \? <p className="ui-nota">Conferindo o que está pendente…<\/p>\s*\n\s*: extra\.falhas\.length \? <p className="ui-nota">Não consegui ler tudo, então não dá para dizer que está em dia\.<\/p>\s*\n\s*: estado\.texto \? <p className="ui-resumo__ok"><Icone nome="ok-circulo" tamanho=\{20\} \/> \{estado\.texto\}<\/p>\s*\n\s*: estado\.tipo === 'abertas' \? <p className="ui-nota">Nenhuma decisão pendente\. [^<]*<\/p>\s*\n\s*: null/, 'a cadeia conferindo → incompleta → estado da lib (→ nada, com agenda urgente) mudou de forma')
   // A agenda urgente entra no estado: sem isso, "Nada precisa" aparecia ao lado de "Vence hoje".
   tem(m, /estadoDasAcoes\(\{[^}]*agendaUrgente: agenda\.urgente \}\)/, 'a Mesa tem de passar agenda.urgente a estadoDasAcoes')
   // Os mesmos textos da lib, para não divergirem em silêncio.
@@ -471,12 +471,12 @@ test('cada cartão tem ícone do registro, destino dito, frase e título; nenhum
   assert.equal(new Set(contagens(r).map((c) => c.chave)).size, contagens(r).length)
 })
 
-test('a tela: três áreas na ordem pedida, cartões pelo Modulo do painel, Social media só com a permissão dela', () => {
+test('a tela: quatro áreas na ordem pedida, cartões pelo Modulo do painel, Social media só com a permissão dela', () => {
   const m = ler('painel-app/src/components/vistas/Mesa.jsx')
   const mc = semComentarios(m)
-  const ordem = ['rotulo="Ações da equipe"', 'rotulo="Situação das marcas"', 'rotulo="Atividade recente"'].map((t) => m.indexOf(t))
-  assert.ok(ordem.every((i) => i > 0) && ordem[0] < ordem[1] && ordem[1] < ordem[2], 'ordem das áreas: ' + ordem)
-  assert.equal((m.match(/<MacroSecao /g) || []).length, 3)
+  const ordem = ['titulo="Quem está esperando resposta"', 'titulo="O que a equipe precisa decidir"', 'titulo="Situação das marcas"', 'titulo="Atividade recente"'].map((t) => m.indexOf(t))
+  assert.ok(ordem.every((i) => i > 0) && ordem.every((v, i) => !i || ordem[i - 1] < v), 'ordem das áreas: ' + ordem)
+  assert.equal((m.match(/<MacroSecao /g) || []).length, 4)
   const cartao = ler('painel-app/src/components/vistas/mesa/CartaoAcao.jsx')
   // Só o cartão com `acao.abrir` (Combos para aprovar, 27/10/2026) resolve numa folha; os outros seguem sendo o atalho da lista.
   assert.match(cartao, /<Modulo [^>]*onClick=\{\(\) => \(aqui \? abrir\(acao\.abrir\) : navegar\(acao\.rota\)\)\}/, 'o cartão inteiro é o atalho da lista que conta (ou abre a folha)')
@@ -541,7 +541,7 @@ test('texto que descreve o cartão não promete "o mesmo número" onde a lista m
   assert.doesNotMatch(passo.texto, /mesmo número/)
   assert.match(passo.texto, /o número soma as respostas que faltam e a lista mostra também quem já respondeu/)
   const mesa = ler('painel-app/src/components/vistas/Mesa.jsx')
-  assert.match(mesa, /nota="Cada cartão abre a lista do que ele conta\./)
+  assert.match(mesa, /'Cada cartão abre a lista do que ele conta\./)
   assert.doesNotMatch(mesa, /Cada número abre a lista que ele conta/)
   // O comentário da lib diz o que a folha realmente lista (todas as marcas do pedido, quem falta primeiro).
   const lib = ler('painel-app/src/lib/visaoGeral.js')
@@ -564,4 +564,59 @@ test('busca de Marcas ignora acento, espaço e a formatação do telefone', () =
   assert.deepEqual(filtrar(lista, [], { busca: 'padaria sao jose' }).map((p) => p.id), ['a'])
   assert.deepEqual(filtrar(lista, [], { busca: '8499999' }).map((p) => p.id), ['a'])
   assert.deepEqual(filtrar(lista, [], { busca: 'doce' }).map((p) => p.id), ['b'])
+})
+
+// ── 8 · Quem está esperando resposta (22/12/2026) ───────────────────────────────────────────────────────────
+const AGORA = new Date(2026, 9, 22, 12).getTime()
+const espera = (extra = {}) => filaDeEspera({ ...mundo(), pode: TODAS, agora: AGORA, ...extra })
+
+test('fila de espera: uma linha por registro dos três cartões que ela substitui, sem faltar nem repetir', () => {
+  const cartoes = contagens(monta()).filter((c) => CARTOES_DA_ESPERA.includes(c.chave))
+  assert.equal(cartoes.length, 3)
+  const fila = espera()
+  assert.equal(fila.length, cartoes.reduce((n, c) => n + c.n, 0), 'a fila e os botões do pé contam as mesmas pessoas')
+  assert.equal(new Set(fila.map((i) => i.chave)).size, fila.length)
+  for (const i of fila) assert.ok(existe(i.icone), i.chave + ': ícone inexistente ' + i.icone)
+})
+
+test('fila de espera: quem espera há mais tempo vem primeiro; sem data vai para o fim', () => {
+  const fila = espera({ conversas: [], respostasSite: { apoiar: [], contato: [
+    { id: 'k1', status: 'novo', name: 'Bia', message: 'Oi', created_at: '2026-10-01T12:00:00Z' }, { id: 'k2', status: 'novo', name: 'Zeca' }] } })
+  assert.deepEqual(fila.map((i) => i.nome), ['Bia', 'Forno & Fogo', 'Ana', 'Zeca'])
+  assert.equal(fila[0].tempo, 'há 21 dias')
+  assert.equal(fila.at(-1).tempo, '', 'sem data não se inventa espera')
+  assert.equal(haQuantoTempo(new Date(AGORA).toISOString(), AGORA), 'hoje')
+  assert.equal(haQuantoTempo(new Date(AGORA - 864e5).toISOString(), AGORA), 'ontem')
+})
+
+test('fila de espera: a linha abre o registro certo e a rota sobrevive ao endereço', () => {
+  const rota = Object.fromEntries(espera().map((i) => [i.chave, i.rota]))
+  assert.deepEqual(rota['quero_participar:c1'], { vista: 'participantes', aba: 'candidaturas', filtros: { item: 'c1' } })
+  assert.deepEqual(rota['contato:k1'], { vista: 'contatos', aba: 'recebidos', filtros: { origem: 'contato', item: 'k1' } })
+  assert.deepEqual(rota['mensagem:m1'], { vista: 'participantes', aba: 'lista', filtros: { item: 'm1', sub: 'mensagens' } })
+  for (const x of Object.values(rota)) assert.deepEqual(lerRota(montarRota(x)), x)
+})
+
+test('fila de espera: cada função só vê quem pode responder', () => {
+  const tipos = (f) => [...new Set(espera({ pode: podeDe(f) }).map((i) => i.tipo))].sort()
+  assert.deepEqual(tipos('comercial'), ['mensagem'])
+  assert.deepEqual(tipos('producao'), ['apoiar', 'contato', 'mensagem', 'quero_participar'])
+  assert.deepEqual(tipos('consulta'), [])
+})
+
+test('fila de espera: se a última mensagem é da equipe, não atribui a data nem o trecho à marca', () => {
+  const linha = (de) => espera({ candidaturas: [], respostasSite: {}, conversas: [{ participante_id: 'm1', nao_lidas: 1, ultima_de: de, ultima_em: '2026-10-20T12:00:00Z', ultima_trecho: 'texto' }] })[0]
+  assert.deepEqual([linha('marca').tempo, linha('marca').detalhe], ['há 2 dias', 'texto'])
+  assert.deepEqual([linha('organizacao').tempo, linha('organizacao').detalhe], ['', ''])
+})
+
+test('pedidos de carimbo: só o que a equipe decide vira cartão; o que espera a casa não', () => {
+  assert.equal(pedidosDeCarimbo(null), null)
+  assert.equal(pedidosDeCarimbo({ pendentes: 0, aguardando_casa: 3 }), null)
+  const p = pedidosDeCarimbo({ pendentes: 4, pendentes_visita_anterior: 4, pendentes_delivery: 0, aguardando_casa: 1 })
+  assert.equal(p.n, 4)
+  assert.equal(p.detalhe, '4 de visita anterior · 1 aguardando a casa')
+  const m = semComentarios(ler('painel-app/src/components/vistas/Mesa.jsx'))
+  tem(m, /\{noFestival && <AtalhosBalcao /, 'os atalhos do balcão só ocupam o topo nos dias do festival')
+  tem(m, /pode\('producao\.gerir'\) \? pedidosDeCarimbo/, 'quem não decide não vê o cartão')
 })

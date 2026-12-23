@@ -28,7 +28,7 @@ export const TOUR = {
     { id: 'menu', alvos: ['menu'], titulo: 'O menu do painel',
       texto: 'Cada botão é um assunto: operação do dia, relacionamento, conteúdo e administração. Neste tour, cada um aparece no lugar onde fica.' },
     { id: 'visao', alvos: ['menu-visao'], link: 'visao', titulo: 'Visão geral',
-      texto: 'Comece por aqui, em três partes: o que precisa da equipe agora (cada cartão abre a lista já filtrada do que ele conta; no de pedidos, o número soma as respostas que faltam e a lista mostra também quem já respondeu), como estão as marcas na edição e o que aconteceu por último.' },
+      texto: 'Comece por aqui: primeiro quem está esperando resposta, uma pessoa por linha; depois o que a equipe precisa decidir (cada cartão abre a lista já filtrada do que ele conta; no de pedidos, o número soma as respostas que faltam e a lista mostra também quem já respondeu), como estão as marcas na edição e o que aconteceu por último.' },
     { id: 'participantes', alvos: ['menu-participantes', 'menu-mais'], link: 'participantes/lista', titulo: 'Participantes',
       texto: (pode) => 'Marcas, candidaturas, temas, vendas e preenchimento. '
         + NOMES_PUBLICACAO.marcas.frase + ': ' + ondeFica('marcas') + '. '

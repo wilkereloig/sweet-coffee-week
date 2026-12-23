@@ -63,7 +63,7 @@ function Modulo({ id, rota, navegar, abas, nota }) {
 }
 
 export function Visao(props) {
-  return <Modulo id="visao" {...props} nota="O que precisa da equipe agora, como estão as marcas e o que aconteceu por último" abas={[
+  return <Modulo id="visao" {...props} nota="Quem espera resposta, o que decidir e como estão as marcas" abas={[
     // Quem só trabalha com redes (função Social media, sem dado.ler) vê só o resumo das redes.
     { chave: '', rotulo: 'Visão geral', render: () => (props.pode('dado.ler') ? <Mesa {...props} /> : <ResumoRedes navegar={props.navegar} pode={props.pode} />) },
   ]} />

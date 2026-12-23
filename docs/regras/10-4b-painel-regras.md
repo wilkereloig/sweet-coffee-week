@@ -72,6 +72,7 @@ arquivo de origem. Regra nova ou mudada entra **aqui**; o histórico não se edi
 - Botão de conversa no celular: "Conversa" EMPILHADO sob o ícone. (02 · Início / Revisão)
 - Estilo da edição (`scw-cartoon.css`) só em pasta `edicao/`; nunca em `edicao-org.css`. (02 · Cartoon organização)
 - Nomes dos três "publicar" vêm de `lib/nomesPublicacao.js`: Páginas das marcas · Liberação no site · Planejamento. Chaves de rota não mudam. (02 · Visão geral)
+- Visão geral (22/12/2026): 1º quem espera resposta (`filaDeEspera`, uma linha por pessoa, espera mais longa primeiro), 2º o que decidir (cartões), 3º situação das marcas (esteira começa fechada), 4º atividade. Mensagens, candidaturas e respostas do site não se repetem como cartão. Atalhos do balcão só com `momentoEdicao` = durante. Sem sobretítulo nesta tela.
 - Cartão da Visão geral: número = tamanho da lista que abre; sem permissão, não aparece; marca encerrada não conta; "Nada precisa da equipe agora" só depois de ler tudo. (02 · Visão geral)
 - Falha de leitura nunca vira "tudo pronto" nem zeros. `conhecido: false` = não afirmar nada. (02 · Início e formulário)
 - O "%" é "dos dados básicos", nunca "concluído". Texto ao participante diz "solicitação", nunca "pedido" (a chave de rota segue `pedidos`). (02 · Início / Revisão)
