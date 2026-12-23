@@ -58,6 +58,8 @@ async function telas ([w, h, reduz]) {
     confere(m.h1 === 1, `${rot}: ${m.h1} h1`)
     confere(m.lado <= 0, `${rot}: rola de lado ${m.lado}px`)
     confere(!m.fora.length, `${rot}: texto cortado: ${m.fora.join(' | ')}`)
+    // A nota do combo nunca cobre o valor movimentado.
+    if (r === '/marcas') confere(await p.evaluate(() => { const c = document.querySelector('.scw-nv__caixa').getBoundingClientRect(); return [...document.querySelectorAll('.scw-nv__card--valor .scw-nv__texto [aria-hidden], .scw-nv__card--valor .scw-nv__texto > span')].every((e) => { const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(); return t.right < c.left || t.bottom < c.top }) }), `${rot}: a nota cobre o número`)
     await p.context().close()
   }))
 }
@@ -86,6 +88,19 @@ async function caminho ([w, h]) {
   confere(!(await p.locator('#registro, .scw-passos').count()), `${w}: conteúdo de casa na página das marcas`)
   confere(/Patrocinar ou apoiar/.test(await p.title()), `${w}: título da aba "${await p.title()}"`)
 
+  // Onde a marca aparece: quatro abas, três exemplos cada, toda imagem abre; seta do teclado troca.
+  for (let i = 0; i < 4; i++) {
+    if (i) await p.keyboard.press('ArrowRight')
+    else await p.locator('.scw-ex [role=tab]').first().click()
+    await p.waitForTimeout(900)
+    const e = await p.evaluate(async () => {
+      const im = [...document.querySelectorAll('.scw-ex__lista img')]
+      await Promise.all(im.map((x) => { x.loading = 'eager'; return x.decode().catch(() => {}) }))
+      return { n: document.querySelectorAll('.scw-ex__lista li').length, aba: [...document.querySelectorAll('.scw-ex [role=tab]')].findIndex((t) => t.ariaSelected === 'true'), quebradas: im.filter((x) => !x.naturalWidth).length }
+    })
+    confere(e.n === 3 && e.aba === i && !e.quebradas, `${w}: exemplos da aba ${i}: ${JSON.stringify(e)}`)
+  }
+
   let enviado = null
   await p.route('**/functions/v1/enviar-formulario', (r) => { enviado = r.request().postDataJSON(); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }) })
   await p.click('#proposta button[type=submit]')
@@ -101,9 +116,9 @@ async function caminho ([w, h]) {
 
 try {
   // De três em três: 21 páginas de uma vez estouravam o tempo de carregamento.
-  const tamanhos = [[1440, 900], [1280, 720], [1024, 768], [768, 1024], [390, 844], [360, 740], [390, 844, true]]
+  const tamanhos = [[1440, 900], [1280, 720], [1024, 768], [1920, 1080], [768, 1024], [390, 844], [360, 740], [390, 844, true]]
   for (let i = 0; i < tamanhos.length; i += 3) await Promise.all(tamanhos.slice(i, i + 3).map(telas))
   await Promise.all([[1440, 900], [390, 844]].map(caminho))
 } catch (e) { falhas.push(e.message) } finally { await navegador.close(); parar() }
-console.log(falhas.length ? `\n${falhas.length} falha(s):\n- ${falhas.join('\n- ')}` : '\n✓ Quero participar: três telas em sete tamanhos e os dois caminhos')
+console.log(falhas.length ? `\n${falhas.length} falha(s):\n- ${falhas.join('\n- ')}` : '\n✓ Quero participar: três telas em oito tamanhos e os dois caminhos')
 process.exit(falhas.length ? 1 : 0)

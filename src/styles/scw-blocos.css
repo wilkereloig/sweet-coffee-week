@@ -673,6 +673,23 @@
   .scw-passos__marco svg { width: 26px; height: 26px; }
   .scw-passos__lista p { grid-column: 2; }
 }
+/* Com foto: ela fica presa enquanto os passos descem, ligados pela linha. */
+@media (min-width: 901px) {
+  .scw-passos--foto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 104px); align-items: start; }
+  .scw-passos--foto > .scw-tit { grid-column: 1 / -1; }
+  .scw-passos__foto { position: sticky; top: 110px; grid-row: 2 / span 2; aspect-ratio: 4 / 5; max-height: calc(100vh - 150px); width: 100%; overflow: hidden; border-radius: var(--scw-r); }
+  .scw-raiz .scw-passos--foto .scw-passos__lista { grid-column: 2; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .scw-passos--foto li { position: relative; grid-template-columns: 72px minmax(0, 1fr); column-gap: 24px; row-gap: 6px; padding-bottom: 34px; }
+  .scw-passos--foto li:not(:last-child)::before { content: ""; position: absolute; left: 34px; top: 72px; bottom: 0; width: 4px; background: var(--scw-amarelo); }
+  .scw-passos--foto .scw-passos__marco { grid-row: 1 / span 2; margin: 0; }
+  .scw-passos--foto li h3 { margin-top: 12px; }
+  .scw-passos--foto li p { grid-column: 2; max-width: 44ch; }
+  .scw-passos--foto > .scw-bt { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 900px) {
+  .scw-passos__foto { position: relative; aspect-ratio: 3 / 2; margin-bottom: 26px; overflow: hidden; border-radius: var(--scw-r-cel); }
+  .scw-passos--foto > .scw-bt { margin-top: 26px; }
+}
 
 /* ============================================================================
    B4 · Foto e texto: foto em dois terços, texto no terço, alinhado ao pé.
@@ -999,46 +1016,19 @@
 .scw-lados__texto p { margin: 0 0 10px; max-width: 30ch; font: 400 clamp(17px, 1.3vw, 20px)/1.45 var(--scw-font-texto); }
 .scw-lados__texto .scw-bt { margin-top: auto; }
 
-/* Palco: medidas em cqw, encolhe inteiro. --pouso = mola contida, passa 3% e assenta. */
-.scw-palco { --pouso: linear(0, .06 5%, .25 12%, .55 21%, .8 30%, .95 39%, 1.02 48%, 1.034 56%, 1.024 66%, 1.006 80%, 1); position: relative; container-type: inline-size; }
-.scw-palco__cena { position: relative; height: 60cqw; overflow: hidden; background: var(--fundo); transition: background-color var(--mo-longo) var(--mo-ease); }
-.scw-palco--marca { --fundo: var(--scw-magenta); --forma: var(--scw-laranja); --giro: 0deg; }
-.scw-palco--marca[data-passo="1"] { --giro: 45deg; }
-.scw-palco--marca[data-passo="2"] { --giro: 90deg; }
-.scw-palco__forma { position: absolute; left: 50%; top: 5cqw; width: 66cqw; height: 66cqw; margin-left: -33cqw; rotate: var(--giro); transition: rotate 1300ms var(--mo-ease); }
-.scw-palco__forma path { fill: var(--forma); transition: fill var(--mo-longo) var(--mo-ease); }
-/* Marca: o lugar entra por baixo e a peça voa de um para o outro. */
-.scw-palco__foto { position: absolute; inset: 0 0 -5% 0; width: 100%; height: 105%; object-fit: cover; }
-.scw-palco__combo { position: absolute; inset: 0; translate: 0 106%; }
-.scw-palco__combo.is-saindo { translate: 0 0; }
-.scw-palco__combo.is-ativo { z-index: 1; translate: 0 0; transition: translate 950ms var(--pouso); }
-.scw-palco__combo .scw-palco__foto { scale: 1.09; }
-.scw-palco__combo.is-ativo .scw-palco__foto { scale: 1; transition: scale 4200ms var(--mo-ease); }
-.scw-palco__combo.is-saindo .scw-palco__foto { scale: 1; }
-.scw-palco__lugar { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; translate: 0 105%; transition: translate 620ms cubic-bezier(.5, 0, .3, 1); }
-.scw-palco__lugar.is-ativo { translate: 0 0; transition: translate 950ms var(--pouso) 180ms; }
-.scw-palco__celular > div { position: absolute; left: 50%; bottom: -14cqw; width: 33cqw; height: 66cqw; margin-left: -16.5cqw; padding: 1.5cqw; border-radius: 5cqw; background: var(--scw-choco); }
-.scw-palco__celular img { display: block; width: 100%; height: 100%; border-radius: 3.6cqw; object-fit: cover; }
-.scw-palco__celular i { position: absolute; z-index: 1; left: 50%; top: 2.8cqw; width: 9cqw; height: 2.2cqw; margin-left: -4.5cqw; border-radius: 99px; background: var(--scw-choco); }
-.scw-palco__display { position: absolute; left: 11cqw; bottom: 0; width: 34cqw; height: 44cqw; padding: 5cqw 5cqw 0; background: var(--scw-creme); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
-.scw-palco__display img { display: block; width: 100%; }
-.scw-palco__marca { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34cqw; height: 13cqw; border-radius: 3cqw; background: var(--scw-ciano); color: var(--scw-choco); font: 900 5cqw/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; white-space: nowrap; translate: var(--mx) var(--my); scale: var(--me); rotate: var(--mr, 0deg); transition: translate 1000ms var(--pouso) 160ms, scale 1000ms var(--pouso) 160ms, rotate 1000ms var(--pouso) 160ms; }
-.scw-palco--marca[data-passo="0"] { --mx: 33cqw; --my: 41cqw; --me: 1.3; --mr: 0deg; }
-.scw-palco--marca[data-passo="1"] { --mx: 11cqw; --my: 41cqw; --me: .76; --mr: 0deg; }
-.scw-palco--marca[data-passo="2"] { --mx: 5cqw; --my: 5cqw; --me: 1; --mr: 0deg; }
 @media (max-width: 900px) {
   .scw-raiz .scw-lados__lista { grid-template-columns: minmax(0, 1fr); gap: 16px; border-radius: 0; overflow: visible; }
   .scw-lados__lado { border-radius: var(--scw-r-cel); overflow: hidden; }
   .scw-lados__texto { padding: 22px 20px 24px; gap: 10px; }
   .scw-lados__texto h3 { max-width: none; font-size: 30px; }
 }
-@media (prefers-reduced-motion: reduce) { .scw-palco * { transition: none !important; } }
 
 /* ============================================================================
    Números vivos (Quero participar, Wilker 18/12): vistas, combos e valor, cada
    um com o dado acontecendo. Nada de texto sobre a foto, número médio.
    ========================================================================= */
-.scw-nv { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(2, minmax(270px, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
+.scw-nv, .scw-ex { --pouso: linear(0, .06 5%, .25 12%, .55 21%, .8 30%, .95 39%, 1.02 48%, 1.034 56%, 1.024 66%, 1.006 80%, 1); }
+.scw-nv { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(2, minmax(324px, 1fr)); gap: clamp(14px, 1.4vw, 20px); }
 .scw-nv__card { position: relative; min-width: 0; overflow: hidden; border-radius: var(--scw-r); color: var(--scw-choco); }
 .scw-nv__texto { display: grid; gap: 8px; margin: 0; padding: clamp(22px, 2.2vw, 34px); }
 .scw-nv__texto strong { font: 900 clamp(34px, 3.7vw, 60px)/1 var(--scw-font-slab); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1046,43 +1036,92 @@
 .scw-nv__card--vistas { grid-row: span 2; display: flex; flex-direction: column; background: var(--scw-choco); color: var(--scw-creme); }
 .scw-nv__card--vistas svg { color: var(--scw-amarelo); }
 .scw-nv__feed { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0 10px; contain: size; overflow: hidden; }
-.scw-nv__feed > div { align-self: start; animation: scw-nv-sobe 38s linear infinite; }
-.scw-nv__feed > div:nth-child(2) { animation-duration: 46s; animation-direction: reverse; }
-.scw-nv__feed > div:nth-child(3) { animation-duration: 32s; }
-.scw-nv__feed img { display: block; width: 100%; aspect-ratio: 4 / 5; margin-bottom: 10px; border-radius: 12px; object-fit: cover; }
-@keyframes scw-nv-sobe { to { transform: translateY(-50%); } }
+.scw-nv__feed > div { position: relative; }
+.scw-nv__feed > div:nth-child(1) { top: -34%; --atraso: 90ms; }
+.scw-nv__feed > div:nth-child(3) { top: -20%; --atraso: 180ms; }
+.scw-nv__feed img { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; object-fit: cover; translate: 0 calc(var(--l) * (100% + 10px)); transition: translate 1100ms cubic-bezier(.3, 0, .12, 1) var(--atraso, 0ms); }
+.scw-nv__feed img.is-volta { transition: none; }
 .scw-nv__card--combos { display: flex; flex-direction: column; justify-content: space-between; background: var(--scw-creme); }
-.scw-nv__balcao { margin-bottom: clamp(20px, 2.2vw, 34px); overflow: hidden; }
-.scw-nv__balcao > div { display: flex; align-items: flex-end; width: max-content; animation: scw-nv-anda 44s linear infinite; }
-.scw-nv__balcao img { width: auto; aspect-ratio: 4 / 3; height: clamp(116px, 10.4vw, 168px); margin-right: 12px; border-radius: 12px; object-fit: cover; }
-@keyframes scw-nv-anda { to { transform: translateX(-50%); } }
+.scw-nv__balcao { --a: clamp(150px, 13.4vw, 214px); position: relative; height: var(--a); margin-bottom: clamp(20px, 2.2vw, 34px); overflow: hidden; }
+.scw-nv__balcao img { position: absolute; left: clamp(22px, 2.2vw, 34px); bottom: 0; height: 100%; aspect-ratio: 4 / 3; border-radius: 16px; object-fit: cover; transform-origin: 0 100%; translate: calc(var(--a) * 1.333 + 12px + (var(--l) - 1) * (var(--a) * .96 + 12px)) 0; scale: .72; transition: translate 1000ms var(--pouso), scale 1000ms var(--pouso); }
+.scw-nv__balcao img.is-frente { translate: 0 0; scale: 1; }
 .scw-nv__card--valor { background: var(--scw-amarelo); }
-.scw-nv__caixa { position: absolute; right: clamp(22px, 2.6vw, 44px); bottom: 0; width: clamp(150px, 15.5vw, 240px); height: 100%; }
-.scw-nv__nota { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 12px; padding: 26px 20px 30px; background: var(--scw-creme); -webkit-mask: radial-gradient(circle 6px at 50% 0, transparent 97%, #000) 0 0 / 18px 100% repeat-x; mask: radial-gradient(circle 6px at 50% 0, transparent 97%, #000) 0 0 / 18px 100% repeat-x; animation: scw-nv-imprime 10s infinite; }
-.scw-nv__nota > img { width: 58%; margin: 0 auto 6px; }
-.scw-nv__nota span { display: flex; align-items: center; gap: 10px; }
-.scw-nv__nota i { flex: 1; height: 8px; border-radius: 99px; background: rgba(61, 19, 8, .18); }
-.scw-nv__nota b { width: 34px; height: 8px; border-radius: 99px; background: var(--scw-choco); }
-/* A nota inteira fica à vista a maior parte do tempo; sai por cima e outra imprime. */
+/* A nota sai da fenda em três avanços, um por item; a anterior é destacada e cai. */
+.scw-nv__caixa { position: absolute; right: clamp(22px, 2.6vw, 44px); top: clamp(22px, 2.2vw, 34px); bottom: 0; width: clamp(190px, 18vw, 290px); overflow: hidden; }
+.scw-nv__fenda { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 14px; border-radius: 99px; background: var(--scw-choco); }
+.scw-nv__nota { position: absolute; left: 14px; right: 14px; top: 7px; display: flex; flex-direction: column; gap: 10px; padding: 24px 16px 22px; background: var(--scw-creme); -webkit-mask: radial-gradient(circle 6px at 50% 100%, transparent 97%, #000) 0 0 / 18px 100% repeat-x; mask: radial-gradient(circle 6px at 50% 100%, transparent 97%, #000) 0 0 / 18px 100% repeat-x; animation: scw-nv-imprime 1900ms both; }
+.scw-nv__nota.is-saindo { z-index: 1; animation: scw-nv-destaca 620ms cubic-bezier(.5, 0, .85, .6) both; }
+.scw-nv__nota:not(.is-saindo):nth-child(2) { animation-delay: 420ms; }
+.scw-nv__nota > img { height: 44px; margin: 0 auto 4px; }
+.scw-nv__nota span { display: flex; align-items: center; gap: 12px; }
+.scw-nv__nota span img { width: 52px; aspect-ratio: 1; border-radius: 10px; object-fit: cover; }
+.scw-nv__nota b { font: 900 clamp(16px, 1.2vw, 19px)/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
 @keyframes scw-nv-imprime {
-  0%, 58% { transform: translateY(0); } 66% { transform: translateY(-130%); } 66.01% { transform: translateY(100%); }
-  73%, 76% { transform: translateY(70%); } 82%, 85% { transform: translateY(40%); } 91%, 93% { transform: translateY(16%); } 100% { transform: translateY(0); }
-  58% { animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  66.01%, 76%, 85%, 93% { animation-timing-function: cubic-bezier(.22, .9, .24, 1); }
+  0% { translate: 0 -102%; } 26%, 36% { translate: 0 -68%; } 60%, 70% { translate: 0 -34%; } 100% { translate: 0 0; }
+  0%, 36%, 70% { animation-timing-function: cubic-bezier(.22, .9, .24, 1); }
 }
-.scw-nv.is-parado * { animation-play-state: paused; }
+@keyframes scw-nv-destaca { 0% { translate: 0 0; } 22% { translate: 0 10px; } 100% { translate: 0 130%; } }
 .scw-nv__card--valor .scw-pausa-fotos { left: clamp(22px, 2.2vw, 34px); right: auto; bottom: clamp(22px, 2.2vw, 34px); background: var(--scw-choco); }
-.scw-palco .scw-pausa-fotos { top: 14px; right: 14px; bottom: auto; background: var(--scw-choco); }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .scw-nv { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; }
   .scw-nv__card { border-radius: var(--scw-r-cel); }
   .scw-nv__card--vistas { grid-row: auto; height: 400px; }
   .scw-nv__card--combos { min-height: 250px; }
-  .scw-nv__card--valor { min-height: 300px; }
   .scw-nv__texto { padding: 20px; }
-  .scw-nv__caixa { right: 20px; width: 168px; height: 190px; overflow: hidden; }
+  .scw-nv__balcao { --a: 176px; margin-bottom: 20px; }
+  .scw-nv__balcao img { left: 20px; }
+  .scw-nv__card--valor { min-height: 462px; }
+  .scw-nv__caixa { right: 20px; left: 20px; top: 150px; width: auto; }
+  .scw-nv__nota { left: 64px; right: 20px; max-width: 360px; }
 }
-@media (prefers-reduced-motion: reduce) { .scw-nv * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .scw-nv *, .scw-ex * { animation: none !important; transition: none !important; } }
+
+/* ============================================================================
+   Exemplos (Quero participar, Wilker 23/12): onde a marca aparece, com a peça
+   real. Três por aba; uma troca por vez, entrando por baixo com peso.
+   ========================================================================= */
+.scw-ex__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(18px, 2vw, 28px); }
+.scw-ex__abas { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.scw-ex__abas::-webkit-scrollbar { display: none; }
+.scw-raiz .scw-ex__abas button { flex: none; min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--scw-bege); color: var(--scw-choco); font: 900 17px/1 var(--scw-font-slab); cursor: pointer; transition: background-color 300ms var(--mo-ease), color 300ms var(--mo-ease); }
+.scw-raiz .scw-ex__abas button[aria-selected="true"] { background: var(--scw-choco); color: var(--scw-creme); }
+.scw-raiz .scw-ex__abas button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: -5px; }
+.scw-raiz .scw-ex__abas button[aria-selected="true"]:focus-visible { outline-color: var(--scw-creme); }
+.scw-ex .scw-pausa-fotos { position: relative; inset: auto; flex: none; background: var(--scw-choco); }
+.scw-raiz .scw-ex__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); margin: 0; padding: 0; list-style: none; }
+.scw-ex__lista li { animation: scw-ex-entra 620ms var(--mo-ease) calc(var(--i) * 80ms) both; }
+@keyframes scw-ex-entra { from { opacity: 0; translate: 0 28px; } }
+.scw-raiz .scw-ex__lista h3 { margin: 16px 0 0; font: 900 clamp(20px, 1.6vw, 26px)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-ex__cena { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--scw-r); container-type: inline-size; background: var(--scw-creme); }
+.scw-ex__cena--feed { background: var(--scw-magenta); }
+.scw-ex__cena--reel { background: var(--scw-laranja); }
+.scw-ex__cena--telas { background: var(--scw-ciano); }
+.scw-ex__cena--cartas { background: var(--scw-roxo); }
+.scw-ex__cena--fotos .scw-ex__peca, .scw-ex__post div img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; translate: 0 102%; }
+.scw-ex__cena--fotos .is-saindo, .scw-ex__post .is-saindo { translate: 0 0; }
+.scw-ex__cena--fotos .is-ativa, .scw-ex__post .is-ativa { z-index: 1; translate: 0 0; transition: translate 900ms cubic-bezier(.22, .8, .2, 1); }
+.scw-ex__cena--telas .scw-ex__peca { position: absolute; left: 50%; top: 9cqw; width: 52cqw; margin-left: -26cqw; translate: 100cqw 0; }
+.scw-ex__cena--telas .is-saindo { translate: -100cqw 0; transition: translate 950ms cubic-bezier(.5, 0, .2, 1); }
+.scw-ex__cena--telas .is-ativa { translate: 0 0; transition: translate 950ms cubic-bezier(.5, 0, .2, 1); }
+.scw-ex__cena--cartas .scw-ex__peca { position: absolute; left: 13cqw; top: 19cqw; width: 74cqw; border-radius: 3cqw; outline: 1cqw solid var(--scw-roxo); z-index: calc(3 - var(--k)); translate: 0 calc(var(--k) * -6cqw); scale: calc(1 - var(--k) * .08); transform-origin: 50% 0; transition: translate 900ms var(--pouso), scale 900ms var(--pouso); }
+.scw-ex__cena--cartas .is-saindo { animation: scw-ex-carta 900ms cubic-bezier(.5, 0, .2, 1); }
+@keyframes scw-ex-carta { 0% { z-index: 4; translate: 0 0; scale: 1; } 48% { z-index: 4; translate: 0 86cqw; scale: 1; } 49% { z-index: 0; } 100% { z-index: 0; } }
+.scw-ex__celular { position: absolute; left: 50%; top: 9cqw; width: 52cqw; height: 105cqw; margin-left: -26cqw; padding: 2cqw; border-radius: 8cqw; background: var(--scw-choco); }
+.scw-ex__celular > i { position: absolute; z-index: 2; left: 50%; top: 4cqw; width: 13cqw; height: 3.4cqw; margin-left: -6.5cqw; border-radius: 99px; background: var(--scw-choco); }
+.scw-ex__celular video, .scw-ex__post { display: block; width: 100%; height: 100%; border-radius: 6.2cqw; object-fit: cover; overflow: hidden; background: #fff; }
+.scw-ex__post p { display: flex; align-items: center; gap: 2.4cqw; height: 22cqw; margin: 0; padding: 7cqw 3cqw 0; color: var(--scw-choco); }
+.scw-ex__post p img { width: 9cqw; }
+.scw-ex__post p span { font: 700 3.5cqw/1.25 var(--scw-font-texto); }
+.scw-ex__post p b { display: block; font-weight: 400; }
+.scw-ex__post div { position: relative; height: 62cqw; overflow: hidden; }
+@media (max-width: 760px) {
+  .scw-ex__abas { margin-left: calc(var(--scw-trilho) * -1); padding-left: var(--scw-trilho); }
+  .scw-raiz .scw-ex__abas button { padding: 0 18px; font-size: 16px; }
+  .scw-raiz .scw-ex__lista { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
+  .scw-ex__lista::-webkit-scrollbar { display: none; }
+  .scw-ex__lista li { flex: 0 0 min(82%, 380px); scroll-snap-align: start; }
+  .scw-ex__cena { border-radius: var(--scw-r-cel); }
+}
 
 /* ============================================================================
    Abertas (Quero participar, Wilker 18/12): quatro momentos com foto na mesma

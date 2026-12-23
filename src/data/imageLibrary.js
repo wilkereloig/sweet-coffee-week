@@ -946,11 +946,9 @@ const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
 const QUERO_PARTICIPAR = {
   /* A escolha (Wilker, 22/12): gente de casa participante × o palco com a marca do parceiro. */
   portas: {
-    casas: { src: '/images/momentos/08.jpg', alt: 'Equipe d’O Maestro Café reunida em frente à loja durante o Sweet & Coffee Week', position: 'center 55%' },
+    casas: { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
     marcas: { src: '/images/momentos/10.jpg', alt: 'Participantes comemorando no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 40%' },
   },
-  palcoMesa: { src: '/images/combos/douce-di-maria/main.jpg', position: 'center 70%' },
-  palcoVitrine: { src: '/images/lovers-publico/07.jpg', position: 'center 45%' },
   heroi: [
     { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe de uma casa participante com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
@@ -958,7 +956,32 @@ const QUERO_PARTICIPAR = {
   /* O feed dos números: um combo de cada edição, da 1ª à Lovers (sem personagem de terceiros). */
   feed: ['2016/02', '2017.1/01', '2017.2/02', '2018.1/01', '2018.2/02', '2019.1/02', '2019.2/01', '2020.1/01', '2021.1/01', '2021.2/02', '2022/01', '2023/02', '2024/02', '2025/02']
     .map((f) => `/images/edicoes/${f}.webp`).concat('/images/combos/paneer-patisserie/main.jpg'),
-  post: '/images/combos/oli-gastro/photo-03.jpg',
+  passos: { src: '/images/combos/paneer-patisserie/photo-11.jpg', alt: 'Calda de morango sendo servida no doce do combo da Paneer Pâtisserie na edição Lovers', position: 'center 55%' },
+  proposta: { src: '/images/momentos/09.jpg', alt: 'Participantes no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 30%' },
+  /* A nota do combo: doce, salgado e bebida da mesma casa, na edição Lovers. */
+  notas: [
+    ['just-food-coffee/photo-05', 'just-food-coffee/photo-04', 'just-food-coffee/photo-06'],
+    ['canutos/photo-06', 'canutos/photo-03', 'canutos/photo-05'],
+    ['caroli-douces/photo-02', 'caroli-douces/photo-09', 'caroli-douces/photo-08'],
+    ['paneer-patisserie/photo-04', 'paneer-patisserie/photo-05', 'paneer-patisserie/photo-06'],
+  ].map((t) => t.map((f) => `/images/combos/${f}.jpg`)),
+  /* Onde a marca aparece (Wilker, 23/12/2026: exemplos reais). Só edições passadas;
+     o reel é o do patrocinador da Cartoon, que já está no site. Peça de display com
+     preço ou data impressos continua fora. */
+  exemplos: {
+    posts: { tipo: 'feed', fotos: ['/images/combos/oli-gastro/main.jpg', '/images/combos/paneer-patisserie/main.jpg', '/images/combos/jolie-cafe-patisserie/photo-04.jpg'], alt: 'Publicação do festival no celular, assinada com a sua marca, com combos da edição Lovers passando' },
+    reels: { tipo: 'reel', video: '/videos/onde-aparece/reel.mp4', capa: '/videos/onde-aparece/reel.webp', alt: 'Reel do festival com Eline Eulália apresentando o patrocinador da edição Cartoon, com a logo na tela' },
+    site: { tipo: 'telas', fotos: [1, 2, 3].map((n) => `/images/onde-aparece/site-${n}.webp`), alt: 'Site da edição Lovers no celular: entrada, participantes e mapa das casas' },
+    display: { tipo: 'fotos', fotos: [{ src: '/images/campanha/02.jpg' }, { src: '/images/campanha/05.jpg' }], alt: 'Displays de mesa do festival ao lado dos combos, com o convite para avaliar' },
+    adesivo: { tipo: 'fotos', fotos: [{ src: '/images/campanha/17.jpg', position: '30% center' }, { src: '/images/onde-aparece/adesivo-porta.webp', position: 'center 60%' }], alt: 'Adesivo do festival na vitrine e na porta de casas participantes' },
+    impressos: { tipo: 'fotos', fotos: [{ src: '/images/campanha/08.jpg' }, { src: '/images/campanha/07.jpg' }], alt: 'Mapa impresso da edição Lovers no balcão e balde de pipoca da edição Séries' },
+    presskit: { tipo: 'fotos', fotos: [{ src: '/images/onde-aparece/press-kit.webp', position: 'center 60%' }], alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com a etiqueta do festival' },
+    vouchers: { tipo: 'fotos', fotos: [{ src: '/images/campanha/06.jpg' }], alt: 'Vouchers, mapa e passaporte da doçura de uma edição do festival' },
+    lovers: { tipo: 'fotos', fotos: [{ src: '/images/sweet-lovers/03.jpg', position: 'center 62%' }, { src: '/images/lovers-publico/08.jpg' }], alt: 'Eline Eulália com Sweet Lovers em casas participantes do festival' },
+    entrega: { tipo: 'fotos', fotos: [{ src: '/images/awards-entrega/01.jpg', position: 'center 45%' }, { src: '/images/awards-entrega/05.jpg', position: 'center 45%' }], alt: 'Entrega das placas do Sweet Awards às casas premiadas' },
+    resultado: { tipo: 'cartas', fotos: [3, 2, 1].map((n) => `/images/onde-aparece/resultado-${n}.webp`), alt: 'Cards de resultado do Melhor Combo na edição Lovers, do terceiro ao primeiro lugar' },
+    vencedores: { tipo: 'fotos', fotos: [{ src: '/images/awards-entrega/03.jpg', position: 'center 62%' }, { src: '/images/awards-entrega/04.jpg', position: '55% center' }], alt: 'Equipes das casas vencedoras com as placas do Sweet Awards' },
+  },
   casa: {
     antes: { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
     combo: { src: '/images/combos/parma-doces/photo-09.jpg', alt: 'Calda de chocolate sendo despejada no doce do combo da Parma Doces na edição Lovers', position: 'center 55%' },

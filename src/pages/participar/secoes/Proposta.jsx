@@ -1,5 +1,7 @@
 import React from 'react'
 import { TituloSecao } from '../../../components/TituloSecao'
+import { FotoAcervo } from '../../../components/FotoAcervo'
+import { fotosQueroParticipar } from '../../../data/imageLibrary'
 import IconeSCW from '../../../components/IconeSCW'
 import { CONVERSA as T } from '../../../data/conteudo/queroParticipar'
 import { SEGMENTOS, INTERESSES } from '../../../lib/supportInterest'
@@ -68,6 +70,7 @@ export function Proposta({ ir }) {
       <div>
         <TituloSecao id="qp-proposta-titulo" desenho="envelope" det="#FEF0DD">{T.marca.titulo}</TituloSecao>
         <p className="qp-registro__lead">{T.marca.texto}</p>
+        <div className="qp-proposta__foto"><FotoAcervo foto={fotosQueroParticipar('proposta')} papel="cheia" /></div>
       </div>
       <div>
         <FormMarca />

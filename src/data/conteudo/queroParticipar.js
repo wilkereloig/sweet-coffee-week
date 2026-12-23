@@ -112,21 +112,21 @@ export const MARCAS = {
 export const FORMATOS = {
   titulo: 'Do feed ao balcão das casas.',
   marca: 'Sua marca',
-  cena: 'A peça Sua marca aparece num post no celular, num display de mesa e na vitrine de uma casa.',
+  /* [nome na tela, chave da imagem em fotosQueroParticipar('exemplos')] */
   onde: [
-    { titulo: 'No digital', texto: 'Posts e stories, reels, site oficial e página de participantes.' },
-    { titulo: 'Nas casas', texto: 'Display de mesa, adesivo de vitrine, mapa do festival e materiais impressos.' },
-    { titulo: 'Relacionamento', texto: 'Press kit para influenciadores da região, vouchers e brindes, ações com Sweet Lovers.' },
-    { titulo: 'Sweet Awards', texto: 'Premiação, cards de resultado e conteúdo dos vencedores.' },
+    { titulo: 'No digital', exemplos: [['Posts e stories', 'posts'], ['Reels', 'reels'], ['Site e página de participantes', 'site']] },
+    { titulo: 'Nas casas', exemplos: [['Display de mesa', 'display'], ['Adesivo de vitrine', 'adesivo'], ['Mapa e impressos', 'impressos']] },
+    { titulo: 'Relacionamento', exemplos: [['Press kit para influenciadores', 'presskit'], ['Vouchers e brindes', 'vouchers'], ['Ações com Sweet Lovers', 'lovers']] },
+    { titulo: 'Sweet Awards', exemplos: [['Premiação', 'entrega'], ['Cards de resultado', 'resultado'], ['Conteúdo dos vencedores', 'vencedores']] },
   ],
   listaTitulo: 'O que marcas já fizeram aqui.',
   lista: [
-    { titulo: 'Benefício cruzado', texto: 'O cupom fiscal do combo dava desconto num cinema parceiro.' },
-    { titulo: 'Sorteio para o público', texto: 'Curtir a publicação de um participante valia a chance de ganhar uma máquina de café.' },
-    { titulo: 'Prêmio de avaliação', texto: 'Quem avaliava os combos concorria a uma mesa de jantar.' },
-    { titulo: 'Ativação temática', texto: 'Uma distribuidora de ingredientes assinou “os ingredientes mais mágicos” da edição.' },
-    { titulo: 'Título oficial da edição', texto: 'Um parceiro foi apresentado como o “Cinema Oficial” da edição.' },
-    { titulo: 'Parceria de origem', texto: 'Instituições e fornecedores locais apoiaram uma edição temática regional.' },
+    { desenho: 'compra', cor: '#F10767', titulo: 'Benefício cruzado', texto: 'O cupom fiscal do combo dava desconto num cinema parceiro.' },
+    { desenho: 'festa', cor: '#FF4810', titulo: 'Sorteio para o público', texto: 'Curtir a publicação de um participante valia a chance de ganhar uma máquina de café.' },
+    { desenho: 'avaliacao', cor: '#01AFCC', titulo: 'Prêmio de avaliação', texto: 'Quem avaliava os combos concorria a uma mesa de jantar.' },
+    { desenho: 'manga-confeitar', cor: '#F10767', titulo: 'Ativação temática', texto: 'Uma distribuidora de ingredientes assinou “os ingredientes mais mágicos” da edição.' },
+    { desenho: 'medalha', cor: '#FF4810', titulo: 'Título oficial da edição', texto: 'Um parceiro foi apresentado como o “Cinema Oficial” da edição.' },
+    { desenho: 'pin', cor: '#01AFCC', titulo: 'Parceria de origem', texto: 'Instituições e fornecedores locais apoiaram uma edição temática regional.' },
   ],
 }
 

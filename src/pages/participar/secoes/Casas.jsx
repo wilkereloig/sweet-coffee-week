@@ -37,11 +37,11 @@ function Registro({ ir }) {
         <p className="qp-registro__lead">{C.texto}</p>
         <Botao desenho="loja" className="d-mesma" href={PRE_CADASTRO}>{C.botao}</Botao>
         <p className="qp-registro__nota">{C.nota}</p>
+        <p className="scw-form__privacidade">{CONVERSA.privacidade} <a href="/privacidade" onClick={ir('/privacidade')}>{CONVERSA.politica}</a>.</p>
       </div>
       <dl className="qp-registro__pede">
         {C.pede.map((p) => <div key={p.titulo}><dt>{p.titulo}</dt><dd>{p.itens}</dd></div>)}
       </dl>
-      <p className="scw-form__privacidade">{CONVERSA.privacidade} <a href="/privacidade" onClick={ir('/privacidade')}>{CONVERSA.politica}</a>.</p>
     </section>
   )
 }
@@ -66,7 +66,9 @@ export function Casas({ ir }) {
         <TituloSecao id="qp-falas-titulo" desenho="depoimento" det="#01AFCC">{DEPOIMENTOS_TXT.titulo}</TituloSecao>
         <Falas id="qp-fala" falas={FALAS} rotulo={DEPOIMENTOS_TXT.escolher} verVideo={DEPOIMENTOS_TXT.verVideo} />
       </section>
-      <Passos id="qp-passos-titulo" ancora="passos" titulo={PASSOS.titulo} passos={PASSOS.lista} />
+      <Passos id="qp-passos-titulo" ancora="passos" titulo={PASSOS.titulo} passos={PASSOS.lista} foto={fotosQueroParticipar('passos')}>
+        <Botao desenho="loja" className="d-participar" href="#registro" onClick={irPara('registro')}>{T.acao}</Botao>
+      </Passos>
       <Perguntas id="qp-perguntas-titulo" className="scw-secao--bege" titulo={PERGUNTAS.titulo} perguntas={PERGUNTAS.lista}>
         <div className="scw-perguntas__fecho">
           <a className="scw-saiba" href="/contato" onClick={ir('/contato')}>{PERGUNTAS.todas}</a>
