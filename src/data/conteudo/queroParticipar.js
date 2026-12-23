@@ -58,7 +58,7 @@ export const PUBLICO = {
   titulo: 'Gente que sai de casa para provar.',
   destaque: { numero: textoDoFato(F.revenue, { longo: true }), frase: 'movimentados nas casas', texto: `Estimativa da organização para as ${F.editions.value} edições.` },
   cards: [
-    { area: 'casas', desenho: 'pessoas', numero: escrito(C.avaliadores), frase: C.avaliadores.mede, texto: 'Na edição Cartoon.' },
+    { area: 'casas', desenho: 'pessoas', numero: escrito(C.avaliacoes), frase: 'avaliações dos combos', texto: 'Na edição Cartoon.' },
     { area: 'prova', desenho: 'estrela', numero: escrito(C.notaMedia), frase: 'de nota média', texto: 'Com 63% de notas 10.' },
     { area: 'natal', desenho: 'pin', numero: escrito(C.leiturasQr), frase: C.leiturasQr.mede, texto: 'Na edição Cartoon.' },
   ],
