@@ -16,6 +16,11 @@
   --scw-roxo:     #4D257E;  /* página Sweet Awards */
   --scw-magenta:  #F10767;  /* destaque: traço e detalhe livres; texto só ≥ 24 px; página Contato */
   --scw-laranja:  #FF4810;  /* página Edições */
+  /* metais: SÓ em ranking e pódio (Wilker, 22/12/2026), iguais aos troféus;
+     ouro = amarelo da marca. Sempre com texto chocolate por cima */
+  --scw-lugar-1:  var(--scw-amarelo);
+  --scw-lugar-2:  #C9CDD2;  /* prata */
+  --scw-lugar-3:  #D08A5B;  /* cobre */
   --scw-cyan:     var(--scw-ciano); /* nome antigo, só compatibilidade do site */
 
   /* filete e véu derivam do chocolate, nunca de outro escuro */

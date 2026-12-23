@@ -765,7 +765,9 @@ scw-forma.selo .lettering svg { display: block; width: 100%; height: auto; }
 .pod-logo { position: absolute; top: 8px; left: 8px; width: clamp(42px, 26%, 80px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--scw-creme); }
 .pod-palco p { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 2.6em; font: 700 15px/1.3 var(--scw-font-ui); }
 .pod-palco .bk-pos { width: 28px; height: 28px; font-size: 14px; background: var(--scw-creme); color: var(--scw-choco); }
-.pod-palco .p1 .bk-pos { background: var(--scw-amarelo); }
+.pod-palco .p1 .bk-pos { background: var(--scw-lugar-1); }
+.pod-palco .p2 .bk-pos { background: var(--scw-lugar-2); }
+.pod-palco .p3 .bk-pos { background: var(--scw-lugar-3); }
 @media (max-width: 760px) {
   .pod-abas { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
   .pod-abas::-webkit-scrollbar { display: none; }

@@ -30,6 +30,8 @@
   --scw-creme:#FEF0DD; --scw-bege:#F8E4C1; --scw-choco:#3D1308; --scw-marrom:#6A2C15;
   --scw-amarelo:#FDBB1A; --scw-cyan:#01AFCC; --scw-roxo:#4D257E; --scw-magenta:#F10767;
   --scw-laranja:#FF4810;
+  /* Metais de ranking (iguais aos do site, docs/manual-marca/oficial/tokens.css). */
+  --scw-lugar-1:var(--scw-amarelo); --scw-lugar-2:#C9CDD2; --scw-lugar-3:#D08A5B;
   /* Verde: a 10ª cor, SÓ do painel — acento do módulo Social media (pedido do
      Wilker, 18/10/2026: "outra cor"; a paleta do site não tinha acento livre).
      Chocolate sobre ele 6,1:1; creme não passa (2,4:1). Não usar no site. */
@@ -1343,9 +1345,9 @@ button.ui-atencao__item:hover,button.ui-passo:hover{background:var(--sup-toque)}
 .ui-trajetoria__item::before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--scw-creme);box-shadow:inset 0 0 0 2px var(--scw-choco)}
 .ui-trajetoria__item > b{font:700 15px/1.3 var(--f-ui);flex:1 1 100%}
 .ui-trajetoria__premio{font:700 12px/1.2 var(--f-ui);padding:4px 9px;border-radius:999px;background:var(--scw-bege)}
-.ui-trajetoria__premio[data-pos="1"]{background:var(--scw-amarelo)}
-.ui-trajetoria__premio[data-pos="2"]{background:var(--scw-cyan)}
-.ui-trajetoria__premio[data-pos="3"]{background:var(--scw-laranja)}
+.ui-trajetoria__premio[data-pos="1"]{background:var(--scw-lugar-1)}
+.ui-trajetoria__premio[data-pos="2"]{background:var(--scw-lugar-2)}
+.ui-trajetoria__premio[data-pos="3"]{background:var(--scw-lugar-3)}
 
 /* Tabela de vendas: rola na horizontal dentro dela, nunca a página. */
 .ui-tabela-rolagem{overflow-x:auto;max-width:100%;border-top:1px solid var(--scw-filete)}

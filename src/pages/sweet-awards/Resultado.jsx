@@ -12,7 +12,7 @@ import { PODIOS } from '../../data/conteudo/sweetAwards'
  * faixa e cada pódio desliza com o dedo.
  *
  * Cards do mesmo tamanho; o lugar aparece no número e na cor da base: 1º
- * amarelo, 2º creme, 3º laranja. Empate divide o mesmo lugar (Wilker 22/12).
+ * ouro, 2º prata, 3º cobre (`--scw-lugar-*`). Empate divide o mesmo lugar (Wilker 22/12).
  */
 const CATEGORIAS = { ...ULTIMA_EDICAO.categorias, ...PODIOS.categorias }
 

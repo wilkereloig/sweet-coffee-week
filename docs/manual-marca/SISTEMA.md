@@ -23,6 +23,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | Assunto | Token | Valor | No site hoje |
 |---|---|---|---|
 | Cor | `--scw-creme` … `--scw-laranja` (9) | manual §04 | iguais; `--scw-cyan` é o nome antigo de `--scw-ciano` |
+| Ranking e pódio | `--scw-lugar-1..3` | ouro, prata, cobre | só em ranking; site, painel e manual |
 | Linha fina | `--scw-filete` | chocolate a 14% | `rgba(61,19,8,.12)` e `rgba(254,240,221,.18)` escritos à mão (19 vezes só em `scw-home.css`) |
 | Branco das marcas | `--scw-branco` | `#FFF`, só na área de marcas | `#fff` escrito à mão |
 | Cor da página | `--scw-pag-*` | manual §04 | `--scw-pagina` / `--scw-pagina-tinta` por `body.route-*`, espelhados em `nav.jsx` |

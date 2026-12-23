@@ -18,7 +18,7 @@ export function Ranking({ id, ancora, className = '', titulo, desenho = 'medalha
       {apoio && <p className="scw-ranking__apoio">{apoio}</p>}
       <ol className="scw-ranking__lista">
         {itens.map((it, n) => (
-          <li key={it.nome} className={(it.pos ?? n + 1) === 1 ? 'is-primeiro' : undefined} style={{ '--n': n }}>
+          <li key={it.nome} className={`is-lugar-${it.pos ?? n + 1}`} style={{ '--n': n }}>
             <span className="scw-ranking__pos" aria-hidden="true">{it.pos ?? n + 1}</span>
             <span className="scw-ranking__logo">{it.logo ? <img src={it.logo} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span className="scw-inicial" aria-hidden="true">{inicialDe(it.nome)}</span>}</span>
             <span className="scw-ranking__nome"><span className="scw-sr">{it.pos ?? n + 1}º lugar: </span>{it.nome}

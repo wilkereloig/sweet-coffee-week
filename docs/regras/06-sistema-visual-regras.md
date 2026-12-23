@@ -8,7 +8,7 @@ Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = ar
 
 - Usar só os 9 tokens: `--scw-creme #FEF0DD`, `--scw-bege #F8E4C1`, `--scw-choco #3D1308`, `--scw-marrom #6A2C15`, `--scw-amarelo #FDBB1A`, `--scw-cyan #01AFCC`, `--scw-roxo #4D257E`, `--scw-magenta #F10767`, `--scw-laranja #FF4810`; nunca hex solto onde há token. (06a · Paleta)
 - Proibido `#E52C4B`, verde, cinza frio, preto puro e qualquer hex fora da tabela; trocar cor por PAPEL, não por aparência. (06a · Paleta)
-- Medalhas: 1º `--scw-amarelo`, 2º `--scw-cyan`, 3º `--scw-laranja` (nunca marrom), numeral chocolate. (06a · 6.4)
+- Ranking e pódio (Wilker, 22/12/2026): 1º ouro `--scw-lugar-1`, 2º prata `--scw-lugar-2`, 3º cobre `--scw-lugar-3`, numeral chocolate; metal só em ranking. Substitui 06a · 6.4.
 - Amarelo, cyan, laranja e magenta em texto pequeno reprovam: a tinta é `#6A2C15` ou `#3D1308` e a cor vira filete de 4px ao lado. (06a · Cor de acento)
 - Anel de foco global = `--scw-cyan` (única cor de estado); hover e active usam a cor da página. (06a · Foco)
 - Magenta só em texto grande (sobre choco a partir de 24px/700); laranja sobre creme só como superfície; cyan e laranja em link com filete: a cor vai no filete. (06a · 6.3, 10 · 10.6)

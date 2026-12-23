@@ -46,8 +46,9 @@
 
 .aw-podio { position: relative; } /* prende o texto de leitor de tela (absoluto) dentro da faixa */
 .aw-card { --chao: var(--scw-creme); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--scw-r); background: var(--chao); color: var(--scw-choco); }
-.aw-card.is-lugar-1 { --chao: var(--scw-amarelo); }
-.aw-card.is-lugar-3 { --chao: var(--scw-laranja); }
+.aw-card.is-lugar-1 { --chao: var(--scw-lugar-1); }
+.aw-card.is-lugar-2 { --chao: var(--scw-lugar-2); }
+.aw-card.is-lugar-3 { --chao: var(--scw-lugar-3); }
 .aw-card__foto { position: relative; height: clamp(220px, 20.5vw, 400px); overflow: hidden; }
 .scw-raiz .aw-card__foto > img:first-child:not(.aw-card__logo) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: scale 600ms var(--mo-ease); }
 .scw-raiz .aw-card:hover .aw-card__foto > img:first-child:not(.aw-card__logo) { scale: 1.04; }

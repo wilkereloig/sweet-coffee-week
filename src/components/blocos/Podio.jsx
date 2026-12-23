@@ -8,8 +8,8 @@ import IconeSCW from '../IconeSCW'
    da aba marca o tempo e, ao terminar, passa para a próxima; qualquer toque do
    leitor para a troca automática. Sem movimento reduzido, não há troca.
 
-   Cards do mesmo tamanho; o lugar aparece no número e na cor da base: 1º amarelo,
-   2º creme, 3º laranja. Entram do último para o primeiro (Wilker 22/12).
+   Cards do mesmo tamanho; o lugar aparece no número e na cor da base: 1º ouro,
+   2º prata, 3º cobre (`--scw-lugar-*`). Entram do último para o primeiro (Wilker 22/12).
 
    cats       = [{ nome, trilha?, pod: [{ pos, nomes }] }] (awardsData / cartoonAwardsResults)
    categorias = { 'Melhor Doce': ['Doce', 'cupcake'], … } rótulo curto + ícone

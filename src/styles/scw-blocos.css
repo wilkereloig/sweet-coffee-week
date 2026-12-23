@@ -802,8 +802,9 @@
 .scw-podio__foto.is-sem-foto { display: grid; place-items: center; background: rgba(255, 240, 219, .1); }
 .scw-raiz .scw-podio__foto.is-sem-foto .scw-podio__logo { position: static; width: clamp(72px, 40%, 140px); background: #fff; object-fit: contain; }
 .scw-podio__item { --chao: var(--scw-creme); overflow: hidden; border-radius: var(--scw-r); }
-.scw-podio__item.is-lugar-1 { --chao: var(--scw-amarelo); }
-.scw-podio__item.is-lugar-3 { --chao: var(--scw-laranja, #FF4810); }
+.scw-podio__item.is-lugar-1 { --chao: var(--scw-lugar-1); }
+.scw-podio__item.is-lugar-2 { --chao: var(--scw-lugar-2); }
+.scw-podio__item.is-lugar-3 { --chao: var(--scw-lugar-3); }
 .scw-podio__item .scw-podio__foto { border-radius: 0; }
 /* Cards iguais (Wilker 22/12): o lugar se lê só pelo número e pela cor. */
 .scw-podio__degrau { flex: none; display: flex; align-items: center; gap: clamp(10px, 1.1vw, 18px); height: 108px; margin: 0; padding: 0 clamp(12px, 1.5vw, 24px); background: var(--chao); color: var(--scw-choco); font: 700 clamp(16px, 1.35vw, 19px)/1.2 var(--scw-font-ui); text-wrap: balance; }
@@ -868,7 +869,9 @@
 .scw-ranking__lista li { display: grid; grid-template-columns: 52px 72px minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 2vw, 24px); padding: 14px 0; border-top: 2px solid var(--scw-filete); }
 .scw-ranking__lista li:last-child { border-bottom: 2px solid var(--scw-filete); }
 .scw-ranking__pos { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--scw-choco); color: var(--scw-creme); font: 900 20px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
-.scw-ranking__lista li.is-primeiro .scw-ranking__pos { width: 52px; height: 52px; background: var(--scw-amarelo); color: var(--scw-choco); font-size: 24px; }
+.scw-ranking__lista li.is-lugar-1 .scw-ranking__pos { width: 52px; height: 52px; background: var(--scw-lugar-1); color: var(--scw-choco); font-size: 24px; }
+.scw-ranking__lista li.is-lugar-2 .scw-ranking__pos { background: var(--scw-lugar-2); color: var(--scw-choco); }
+.scw-ranking__lista li.is-lugar-3 .scw-ranking__pos { background: var(--scw-lugar-3); color: var(--scw-choco); }
 .scw-ranking__logo { display: grid; place-items: center; width: 72px; height: 72px; }
 .scw-raiz .scw-ranking__logo img { width: 100%; height: 100%; border-radius: 50%; background: #fff; object-fit: contain; }
 .scw-ranking__nome { font: 900 clamp(20px, 2vw, 28px)/1.15 var(--scw-font-slab); text-wrap: balance; }
