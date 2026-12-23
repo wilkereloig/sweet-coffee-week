@@ -71,8 +71,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Página | Reaproveita da Home | Falta construir |
 |---|---|---|
 | O festival em Natal `/impacto` | B5, B6 | B3, B4, B7, B8, B15 |
-| Edições `/edicoes` | — | B3, B7, B15 |
-| Edição `/edicoes/<código>` | B5, B9, B14 | B3, B4, B15 |
+| Edições `/edicoes` (uma página contínua; `/edicoes/<código>` abre nela) | porta da edição (`.ed-porta`), régua dos anos | B3, B4, B5, B15 |
 | Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
 | Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | B9 aberto (todas as categorias à vista) | só resultados, sem outros blocos |

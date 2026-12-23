@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { inicialDe } from './inicial'
 import IconeSCW from '../IconeSCW'
 
@@ -19,6 +19,7 @@ import IconeSCW from '../IconeSCW'
    ========================================================================= */
 export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
   const [i, setI] = useState(0)
+  const uid = useId() // vários pódios na mesma página (Edições)
   const [auto, setAuto] = useState(true)
   const [naTela, setNaTela] = useState(false)
   const ref = useRef(null)
@@ -60,7 +61,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
           const [curto, icone] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, ''), 'medalha']
           const ativa = n === i
           return (
-            <button key={`${chave}-${n}`} type="button" role="tab" id={`scw-podio-aba-${n}`} aria-controls="scw-podio-palco"
+            <button key={`${chave}-${n}`} type="button" role="tab" id={`${uid}aba-${n}`} aria-controls={`${uid}palco`}
               aria-selected={ativa} tabIndex={ativa ? 0 : -1} className="scw-podio__aba" onClick={() => ir(n)}>
               <IconeSCW nome={icone} cor="currentColor" cor2={ativa ? 'var(--scw-magenta)' : 'currentColor'} tamanho={28} contorno={!ativa} />
               <span>{curto}{trilha(c) && <small>{trilha(c)}</small>}</span>
@@ -78,7 +79,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
         </button>
       </div>
 
-      <ol key={`${chave}-${cat.nome}-${i}`} id="scw-podio-palco" role="tabpanel" aria-labelledby={`scw-podio-aba-${i}`}
+      <ol key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} role="tabpanel" aria-labelledby={`${uid}aba-${i}`}
         className={`scw-podio__palco is-${itens.length}`} style={{ '--colunas': colunas }}
         onTouchStart={(e) => { toque.current = e.touches[0].clientX }} onTouchEnd={arrasto}>
         {itens.map(({ pos, marca }, n) => {

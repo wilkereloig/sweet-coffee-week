@@ -34,7 +34,7 @@ const TELAS = [
 ]
 const TITULO_HEROI =
   '.aw-abre h1, .scw-hero__titulo, .scw-abre__titulo, .pa-hero__titulo, .ctt-abre h1, .swa-hero .scw-h1, ' +
-  '.ed-linha .scw-h1'
+  '.ed-abre .scw-h1'
 
 const falhas = []
 

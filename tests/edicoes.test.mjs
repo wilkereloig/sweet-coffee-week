@@ -149,7 +149,7 @@ test('premiação: com e sem registro ficam diferentes', () => {
 
 test('a página não captura teclas nem gestos na janela', () => {
   const pasta = 'src/pages/edicoes'
-  const arquivos = ['index.jsx', 'secoes/LinhaDoTempo.jsx', 'secoes/Regua.jsx', 'secoes/Detalhe.jsx', 'secoes/GaleriaEdicao.jsx']
+  const arquivos = ['index.jsx', 'secoes/Abertura.jsx', 'secoes/Regua.jsx', 'secoes/Edicao.jsx', 'secoes/GaleriaEdicao.jsx']
   for (const f of arquivos) {
     // só o código: o comentário que diz "sem autoplay" não conta
     const fonte = readFileSync(`${pasta}/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
@@ -167,4 +167,11 @@ test('cada edição tem o que a história pede: marco, histórias e o que ficou'
     // A Cartoon acabou de encerrar: o que ficou ainda não foi escrito.
     if (e.code !== '2026.2') assert.ok(d.narrativa.legado, `${e.code}: o que ficou`)
   }
+})
+
+test('cor da edição: conhecida, e nunca igual à da vizinha', () => {
+  A.EDICOES.forEach((e, i) => {
+    assert.ok(['laranja', 'amarelo', 'ciano', 'magenta', 'roxo', 'choco'].includes(e.cor), `${e.code}: cor`)
+    if (i) assert.notEqual(e.cor, A.EDICOES[i - 1].cor, `${e.code}: repete a cor da anterior`)
+  })
 })

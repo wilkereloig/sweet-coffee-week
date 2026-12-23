@@ -1,15 +1,15 @@
 /*
- * Edições no navegador — a linha do tempo e a história de cada edição, contra
- * o BUILD de produção (vite preview). A lógica pura está em edicoes.test.mjs.
+ * Edições no navegador — a página única, contra o BUILD de produção (vite
+ * preview). A lógica pura está em edicoes.test.mjs.
  *
  *   npm run build && npm run test:edicoes-navegador
  *   SCW_DIST=<pasta> node tests/edicoes-navegador.mjs   (build fora do projeto)
  *
- * 1. a linha em seis telas (ao mesmo tempo): um h1, 17 edições em ordem, ano e
- *    botão inteiros na tela, régua à vista, sem rolagem horizontal da página;
- * 2. percurso: régua → edição → entrar → voltar (reabre na mesma, com foco);
- * 3. as 17 edições por link direto, no computador e no celular;
- * 4. movimento reduzido: a linha vira faixa e continua navegável.
+ * 1. em sete telas (ao mesmo tempo): um h1, as 17 edições em ordem e inteiras
+ *    (período, pódio quando houve, marcas), ids únicos, sem rolagem lateral;
+ *    cada porta aberta cabe na tela e a régua fica à vista;
+ * 2. a porta abre com a rolagem, e o fim de uma edição entra na seguinte;
+ * 3. régua e link direto levam à edição; o voltar do navegador reabre nela.
  */
 import { chromium } from 'playwright'
 import { spawn, execSync } from 'node:child_process'
@@ -36,81 +36,100 @@ async function pagina (w, h, reducedMotion = 'no-preference') {
   return page
 }
 const aberta = (p) => p.evaluate(() => document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label') || null)
+const espera = (p, rotulo) => p.waitForFunction((r) => document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label') === r, rotulo, { timeout: 8000 }).catch(() => {})
 
-async function linha ([w, h, modo, reduz]) {
+async function tela ([w, h, reduz]) {
   const rot = `${w}×${h}${reduz ? ' reduzido' : ''}`
   const p = await pagina(w, h, reduz ? 'reduce' : undefined)
   await p.goto(`${BASE}/edicoes`)
-  await p.waitForSelector('.ed-passo')
+  await p.waitForSelector('.ed-edicao')
   await p.evaluate(() => document.fonts.ready)
-  await p.waitForTimeout(600)
+  await p.waitForTimeout(1200)
   const r = await p.evaluate(() => {
-    const fim = document.querySelector('.ed-linha__janela').getBoundingClientRect().bottom
+    const ids = [...document.querySelectorAll('[id]')].map((e) => e.id)
+    const titulo = document.querySelector('.ed-abre h1').getBoundingClientRect()
+    const logo = [...document.querySelectorAll('header img')].find((i) => i.getClientRects().length && !i.closest('main'))?.getBoundingClientRect()
     return {
-      modo: document.querySelector('.ed-linha').dataset.modo,
       h1: document.querySelectorAll('h1').length,
       lado: document.documentElement.scrollWidth - innerWidth,
-      ordem: [...document.querySelectorAll('.ed-passo')].map((e) => e.dataset.edicao),
-      cortadas: [...document.querySelectorAll('.ed-passo')].filter((e) => {
-        const ano = e.querySelector('.ed-passo__ano b').getBoundingClientRect()
-        return e.querySelector('.scw-bt').getBoundingClientRect().bottom > fim - 6 || (innerWidth > 1000 && ano.top < 134)
-      }).map((e) => e.dataset.edicao),
+      repetidos: ids.filter((x, i) => ids.indexOf(x) !== i),
+      logo: logo ? Math.round(titulo.top - logo.bottom) : 99,
+      edicoes: [...document.querySelectorAll('.ed-edicao')].map((e) => ({ code: e.dataset.edicao, ficha: e.querySelector('.ed-porta__ficha').textContent, podio: !!e.querySelector('.scw-podio'), marcas: !!e.querySelector('.edx-marcas'), fotos: !!e.querySelector('.edx-gal') })),
     }
   })
-  confere(r.modo === modo, `${rot}: modo ${r.modo}`)
   confere(r.h1 === 1, `${rot}: ${r.h1} h1`)
-  confere(r.lado <= 0, `${rot}: rolagem horizontal de ${r.lado}px`)
-  confere(r.ordem.join() === EDICOES.map((e) => e.code).join(), `${rot}: ordem das edições`)
-  confere(!r.cortadas.length, `${rot}: texto cortado em ${r.cortadas}`)
+  confere(r.lado <= 0, `${rot}: rolagem lateral de ${r.lado}px`)
+  confere(!r.repetidos.length, `${rot}: ids repetidos ${r.repetidos.slice(0, 4)}`)
+  confere(r.logo >= 0, `${rot}: título sobre a logo (${r.logo}px)`)
+  confere(r.edicoes.map((e) => e.code).join() === EDICOES.map((e) => e.code).join(), `${rot}: ordem das edições`)
+  for (const e of r.edicoes) {
+    const d = detalhe(e.code)
+    confere(e.ficha.includes(d.periodo) && e.marcas && e.fotos && e.podio === d.premiacao.teve, `${rot}: ${e.code} incompleta`)
+  }
 
-  const i = EDICOES.findIndex((e) => e.code === '2023')
-  await p.locator('.ed-regua a').nth(i).click()
-  await p.waitForFunction(() => /2023/.test(document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label') || ''), null, { timeout: 8000 }).catch(() => {})
-  await p.waitForTimeout(500)
+  /* Cada porta, já aberta: tudo dela cabe entre o topo e a régua. */
+  const cortadas = await p.evaluate(async () => {
+    const ruins = []
+    for (const e of document.querySelectorAll('.ed-edicao')) {
+      const porta = e.querySelector('.ed-porta')
+      const preso = porta.firstElementChild
+      const curso = porta.offsetHeight - preso.offsetHeight
+      scrollTo({ top: porta.getBoundingClientRect().top + scrollY + Math.max(0, curso) * 0.9, behavior: 'instant' })
+      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))
+      const regua = document.querySelector('.ed-regua').getBoundingClientRect()
+      const ficha = porta.querySelector('.ed-porta__ficha').getBoundingClientRect()
+      const ano = porta.querySelector('.ed-porta__ano').getBoundingClientRect()
+      const lado = porta.querySelector('.ed-porta__conta').scrollWidth - porta.querySelector('.ed-porta__conta').clientWidth
+      if (getComputedStyle(porta.querySelector('.ed-porta__conta')).opacity !== '1' || ficha.bottom > regua.top || ano.top < 0 || lado > 1 || regua.bottom > innerHeight + 1) ruins.push(`${e.dataset.edicao}(${Math.round(regua.top - ficha.bottom)})`)
+    }
+    return ruins
+  })
+  confere(!cortadas.length || h < 600, `${rot}: porta cortada em ${cortadas}`)
+
+  if (!reduz) {
+    const q = await p.evaluate(async () => {
+      const [a, b] = [...document.querySelectorAll('.ed-edicao')].slice(3, 5)
+      const porta = b.querySelector('.ed-porta')
+      const topo = porta.getBoundingClientRect().top + scrollY
+      const le = async (y) => { scrollTo({ top: y, behavior: 'instant' }); await new Promise((ok) => setTimeout(ok, 120)); return Number(porta.style.getPropertyValue('--p')) }
+      return { fecho: await le(topo - innerHeight * 0.3), meio: await le(topo + (porta.offsetHeight - porta.firstElementChild.offsetHeight) / 2), sobe: Math.round(a.getBoundingClientRect().bottom - porta.getBoundingClientRect().top) }
+    })
+    confere(q.fecho === 0 && q.meio > 0.4 && q.meio < 0.6, `${rot}: a porta não abre com a rolagem (${q.fecho}, ${q.meio})`)
+    confere(q.sobe > 0, `${rot}: a edição seguinte não sobe sobre a anterior`)
+  }
+
+  await p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === '2023')).click()
+  await espera(p, 'Trip, 2023')
+  await p.waitForTimeout(700)
   confere(await aberta(p) === 'Trip, 2023', `${rot}: a régua levou a ${await aberta(p)}`)
-  await p.locator('#ed-2023 .scw-bt').click()
-  await p.waitForSelector('.ed-hist')
-  confere(p.url() === `${BASE}/edicoes/2023`, `${rot}: entrou em ${p.url()}`)
+  confere(await p.evaluate(() => document.activeElement?.id) === 'ed-2023-t', `${rot}: foco na edição`)
+  confere(p.url() === `${BASE}/edicoes/2023`, `${rot}: endereço ${p.url()}`)
+  await p.evaluate(() => { history.pushState(null, '', '/contato'); dispatchEvent(new PopStateEvent('popstate')) })
+  await p.waitForSelector('.ed-edicao', { state: 'detached' })
   await p.goBack()
-  await p.waitForSelector('.ed-passo')
+  await p.waitForSelector('.ed-edicao')
   await p.waitForTimeout(900)
   confere(await aberta(p) === 'Trip, 2023', `${rot}: voltou em ${await aberta(p)}`)
-  confere(await p.evaluate(() => document.activeElement?.textContent) === 'Trip', `${rot}: foco ao voltar`)
   await p.context().close()
-  console.log(`  · linha ${rot}`)
+  console.log(`  · ${rot}`)
 }
 
-async function historias ([w, h, fatia]) {
+async function links ([w, h]) {
   const p = await pagina(w, h)
-  for (const e of fatia) {
-    const d = detalhe(e.code)
+  for (const e of EDICOES.filter((_, i) => i % 4 === 0)) {
     await p.goto(`${BASE}/edicoes/${e.code}`)
-    await p.waitForSelector('.ed-hist')
-    await p.waitForTimeout(250)
-    const r = await p.evaluate(() => ({
-      h1: document.querySelector('h1').textContent,
-      foco: document.activeElement.id,
-      lado: document.documentElement.scrollWidth - innerWidth,
-      podio: !!document.getElementById('podio'),
-      segue: document.querySelector('.ed-segue')?.getAttribute('href') || null,
-      ficha: document.querySelector('.ed-capa .ed-passo__ficha').textContent,
-    }))
-    const rot = `${e.code} ${w}px`
-    confere(r.h1 === e.tema && r.foco === 'ed-det-titulo', `${rot}: título ou foco`)
-    confere(r.lado <= 0, `${rot}: rolagem horizontal de ${r.lado}px`)
-    confere(r.podio === d.premiacao.teve, `${rot}: pódio`)
-    confere(r.segue === (d.proxima ? `/edicoes/${d.proxima.code}` : null), `${rot}: próxima`)
-    confere(r.ficha.includes(e.periodo), `${rot}: período`)
+    await espera(p, `${e.tema}, ${e.ano}`)
+    await p.waitForTimeout(500)
+    confere(await aberta(p) === `${e.tema}, ${e.ano}`, `${w}px: o link ${e.code} abriu em ${await aberta(p)}`)
+    confere(await p.evaluate(() => document.activeElement?.id) === `ed-${e.code}-t`, `${w}px: foco no link ${e.code}`)
   }
   await p.context().close()
-  console.log(`  · histórias ${w}px ${fatia[0].code} a ${fatia.at(-1).code}`)
+  console.log(`  · links ${w}px`)
 }
 
 try {
-  await Promise.all([[1440, 900, 'palco'], [1280, 720, 'palco'], [1024, 768, 'palco']].map(linha))
-  await Promise.all([[768, 1024, 'faixa'], [390, 844, 'faixa'], [375, 667, 'faixa'], [1440, 900, 'faixa', true]].map(linha))
-  const [a, b] = [EDICOES.slice(0, 9), EDICOES.slice(9)]
-  await Promise.all([[1440, 900, a], [1440, 900, b], [390, 844, a], [390, 844, b]].map(historias))
+  await Promise.all([[1440, 900], [1280, 720], [1024, 768], [768, 1024]].map(tela))
+  await Promise.all([[390, 844], [375, 667], [1440, 900, true]].map(tela).concat([[1440, 900], [390, 844]].map(links)))
 } catch (e) { falhas.push(e.message) }
 await navegador.close()
 parar()

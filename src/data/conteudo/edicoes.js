@@ -10,27 +10,29 @@
  * A capa de cada edição é uma foto de combo completo, escolhida em
  * src/data/imageLibrary.js (editionComboCover; Wilker, 15/12/2026).
  */
+/* `cor` = a cor que veste a edição na linha do tempo (Wilker, 22/12/2026): vizinhas
+   nunca repetem; 'magenta' é bege com o ano em magenta (texto não vai em cima dele). */
 export const CENAS = [
-  { code: '2016',   tema: 'Início',              etapa: 'O primeiro circuito' },
-  { code: '2017.1', tema: 'Páscoa',              etapa: 'Chocolate e presente' },
-  { code: '2017.2', tema: 'Doces do Mundo',      etapa: 'Viagem gastronômica' },
-  { code: '2018.1', tema: 'Namorados',           etapa: 'Afeto à mesa' },
-  { code: '2018.2', tema: 'Sabores da Infância', etapa: 'Memória afetiva' },
-  { code: '2019.1', tema: 'Pâtisserie Francesa', etapa: 'Técnica e elegância' },
-  { code: '2019.2', tema: 'Contos de Fadas',     etapa: 'Imaginação' },
-  { code: '2020.1', tema: 'No Ritmo da Música',  etapa: 'Trilha sonora' },
-  { code: '2020.2', tema: 'Heróis & Vilões',     etapa: 'Cultura pop' },
-  { code: '2021.1', tema: 'Séries',              etapa: 'Maratona de sabores' },
-  { code: '2021.2', tema: 'Terras Potiguares',   etapa: 'Identidade local' },
-  { code: '2022',   tema: 'Movies',              etapa: 'Cinema' },
-  { code: '2023',   tema: 'Trip',                etapa: 'Rota pelo mundo' },
-  { code: '2024',   tema: 'Books',               etapa: 'Literatura e café' },
-  { code: '2025',   tema: 'Celebration',         etapa: 'Festa e rito' },
-  { code: '2026.1', tema: 'Lovers',              etapa: 'Especial 10 anos' },
+  { code: '2016',   tema: 'Início',              etapa: 'O primeiro circuito', cor: 'laranja' },
+  { code: '2017.1', tema: 'Páscoa',              etapa: 'Chocolate e presente', cor: 'amarelo' },
+  { code: '2017.2', tema: 'Doces do Mundo',      etapa: 'Viagem gastronômica', cor: 'ciano' },
+  { code: '2018.1', tema: 'Namorados',           etapa: 'Afeto à mesa', cor: 'magenta' },
+  { code: '2018.2', tema: 'Sabores da Infância', etapa: 'Memória afetiva', cor: 'amarelo' },
+  { code: '2019.1', tema: 'Pâtisserie Francesa', etapa: 'Técnica e elegância', cor: 'ciano' },
+  { code: '2019.2', tema: 'Contos de Fadas',     etapa: 'Imaginação', cor: 'roxo' },
+  { code: '2020.1', tema: 'No Ritmo da Música',  etapa: 'Trilha sonora', cor: 'laranja' },
+  { code: '2020.2', tema: 'Heróis & Vilões',     etapa: 'Cultura pop', cor: 'ciano' },
+  { code: '2021.1', tema: 'Séries',              etapa: 'Maratona de sabores', cor: 'choco' },
+  { code: '2021.2', tema: 'Terras Potiguares',   etapa: 'Identidade local', cor: 'laranja' },
+  { code: '2022',   tema: 'Movies',              etapa: 'Cinema', cor: 'amarelo' },
+  { code: '2023',   tema: 'Trip',                etapa: 'Rota pelo mundo', cor: 'ciano' },
+  { code: '2024',   tema: 'Books',               etapa: 'Literatura e café', cor: 'roxo' },
+  { code: '2025',   tema: 'Celebration',         etapa: 'Festa e rito', cor: 'amarelo' },
+  { code: '2026.1', tema: 'Lovers',              etapa: 'Especial 10 anos', cor: 'magenta' },
   /* `ilustrativa`: as fotos de combo da Cartoon trazem o cenário criado para o
      tema de cada casa — a galeria diz isso (§6.12: imagem que não é registro
      cru se identifica). */
-  { code: '2026.2', tema: 'Cartoon',             etapa: 'Universo da animação', ilustrativa: true },
+  { code: '2026.2', tema: 'Cartoon',             etapa: 'Universo da animação', cor: 'ciano', ilustrativa: true },
 ]
 
 /* Vídeo de lançamento da edição no Instagram oficial (link limpo, sem parâmetro
@@ -75,37 +77,30 @@ export const TEXTOS = {
 }
 
 /* ---------------------------------------------------------------------------
-   A página é uma linha do tempo que se percorre, e cada edição conta a sua
-   história em capítulos (Wilker, 22/12/2026).
+   Uma página só: a linha do tempo desce e cada edição conta tudo ali mesmo; no
+   fim de uma, a rolagem entra na próxima (Wilker, 22/12/2026).
    ------------------------------------------------------------------------- */
 export const PAGINA = {
   heroi: {
     titulo: ['Dez anos, ', 'uma história', ' por edição.'],
-    lead: 'Tudo começou com 13 casas, em 2016. Percorra a linha e veja o que cada tema fez a cidade provar.',
+    lead: 'Tudo começou com 13 casas, em 2016. Vá descendo: cada tema abre a porta do próximo.',
     comecar: 'Começar em 2016',
     ultima: (tema) => `Ir para a ${tema}`,
+    escolher: 'Escolha uma edição',
   },
-  linha: {
-    navegar: 'Anos do festival',
-    ver: (tema) => `Entrar na edição ${tema}`,
-    entrar: 'Entrar nesta edição',
-    marcas: (n) => (n === 1 ? '1 marca' : `${n} marcas`),
-  },
+  linha: { navegar: 'Anos do festival' },
   chamada: {
     titulo: 'A próxima história começa com uma casa.',
     acao: 'Quero participar',
   },
   /* A história de uma edição, capítulo a capítulo. */
   detalhe: {
-    todas: 'Voltar à linha do tempo',
-    ler: 'Ler a história',
     marcou: 'O que marcou a edição',
     historias: 'Histórias desta edição',
     venceu: 'Quem venceu',
     ficou: 'O que ficou',
-    segue: 'E a história continua em',
-    verProxima: 'Ir para a próxima edição',
+    segue: (e) => `A seguir: ${e.tema}, ${e.ano}`,
     sugestao: (tema) => `Esteve na ${tema}? Conte para a organização.`,
-    escrever: 'Escrever para a organização',
+    escrever: 'Escrever agora',
   },
 }

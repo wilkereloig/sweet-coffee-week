@@ -12,9 +12,9 @@ import { TEXTOS } from '../../../data/conteudo/edicoes'
 export function Lancamento({ video, tema }) {
   const L = TEXTOS.lancamento
   return (
-    <section className="scw-secao edx-lanc" aria-labelledby="edx-lanc-titulo">
+    <section className="scw-secao edx-lanc" aria-labelledby="lancamento-t">
       <div className="edx-lanc__texto">
-        <h2 id="edx-lanc-titulo" className="scw-h2">{L.titulo}</h2>
+        <h3 id="lancamento-t" className="scw-h2">{L.titulo}</h3>
         <p className="scw-corpo">{L.texto}</p>
         <a
           className="scw-btn edx-lanc__ir"

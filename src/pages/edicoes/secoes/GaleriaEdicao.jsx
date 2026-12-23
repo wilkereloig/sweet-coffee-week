@@ -25,8 +25,9 @@ import { teclaDaGaleria } from '../teclado'
  */
 const pad2 = (n) => String(n).padStart(2, '0')
 
-export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, tema, ano, ilustrativa = false }) {
+export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, tema, ano, ilustrativa = false }) {
   const [i, setI] = React.useState(0)
+  const [mexeu, setMexeu] = React.useState(false)     // 17 galerias na página: a primeira foto espera chegar perto
   const [aberta, setAberta] = React.useState(false)   // a foto grande só baixa ao ampliar
   const dialogo = React.useRef(null)
   const fechar = React.useRef(null)
@@ -34,7 +35,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, tema, an
   const miniaturas = React.useRef(null)
   const n = fotos.length
 
-  const ir = React.useCallback((k) => setI(((k % n) + n) % n), [n])
+  const ir = React.useCallback((k) => { setMexeu(true); setI(((k % n) + n) % n) }, [n])
 
   // A miniatura da foto atual fica à vista — na faixa do celular (horizontal)
   // ou na coluna do desktop (vertical) —, sem rolar a página.
@@ -95,9 +96,9 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, tema, an
   }
 
   return (
-    <section className="edx-gal" aria-labelledby="edx-gal-titulo">
+    <section className="edx-gal" aria-labelledby={`gal-${code}`}>
       <div className="edx-gal__cabeca">
-        <h2 id="edx-gal-titulo" className="edx-gal__titulo">{titulo}</h2>
+        <h3 id={`gal-${code}`} className="edx-gal__titulo">{titulo}</h3>
         <p className="edx-gal__nota">
           {porMarca ? TEXTOS.notaCombos(n, marcas) : TEXTOS.notaFotos}
           {ilustrativa && <> {TEXTOS.notaIlustrativa}</>}
@@ -115,7 +116,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, tema, an
       >
         <figure className="edx-gal__palco">
           <button type="button" className="edx-gal__visor" ref={palco} onClick={ampliar} aria-label={`Ampliar: ${nomeDa(foto, i)}`}>
-            <FotoAcervo key={foto.src} foto={foto} papel="cartao" prioridade className="edx-gal__foto" />
+            <FotoAcervo key={foto.src} foto={foto} papel="cartao" prioridade={mexeu} className="edx-gal__foto" />
           </button>
           {porMarca && <figcaption className="edx-gal__legenda">{foto.marca}</figcaption>}
         </figure>

@@ -37,15 +37,16 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Não voltar: Rotas, Ciclo de quatro etapas, cartão "preço único", "Como participar"/"Por que participar"/"Apoio" como seções. (07-1)
 
 ## Edições — `/edicoes`, `/edicoes/<código>` · `#FF4810`
-- Duas camadas, MESMA rota `'edicoes'` (`resolverRota`); `codigoDaRota()` só aceita código do acervo, senão mostra a linha; analytics registra `/edicoes`. (07-2 · Rota)
-- **`/edicoes` é uma linha do tempo que se percorre, não uma página de seções** (Wilker, 22/12): abertura → 17 edições, da estreia (2016) à mais recente → convite para participar. `secoes/LinhaDoTempo.jsx`, CSS `scw-edicoes-linha.css` (`.ed-`), texto em `PAGINA` (`conteudo/edicoes.js`). Sem bloco de números.
-- Computador (`data-modo="palco"`, ≥1001 px, altura ≥600 px, com movimento): a tela fica presa e a rolagem anda o tempo para o lado. Celular, tela baixa ou movimento reduzido (`"faixa"`): faixa nativa com o dedo, na altura da tela. Nada troca sozinho. Foto carrega só perto da edição aberta.
-- Dentro da fita, margem é `--ed-margem` (pela janela); `--scw-trilho` é porcentagem e estoura.
-- **Régua dos anos** (`secoes/Regua.jsx`): um ponto por edição, na base da linha e de cada edição; leva a qualquer uma. Ao voltar de uma edição, a linha reabre nela, com foco no nome.
-- **Cada edição conta a sua história** (Wilker, 22/12), em capítulos presos a uma linha: capa (foto, ano, tema, frase, datas) · O que marcou · Histórias desta edição · Os combos · Quem venceu · marcas · lançamento (se houver vídeo) · O que ficou · a edição seguinte. Capítulo sem registro não aparece (sem premiação, sem "Quem venceu").
+- Rota única `'edicoes'` (`resolverRota`); `codigoDaRota()` só aceita código do acervo, senão abre no começo; analytics registra `/edicoes`. (07-2 · Rota)
+- **Uma página só, contínua** (Wilker, 22/12: "não é para cada edição ter uma página exclusiva… tudo na própria página da linha do tempo"): abertura (as 17 edições de pé sobre os anos) → as 17 edições inteiras, da estreia à mais recente → convite para participar. `secoes/Abertura.jsx`, `secoes/Edicao.jsx`, CSS `scw-edicoes-linha.css` (`.ed-`), texto em `PAGINA` (`conteudo/edicoes.js`). Sem bloco de números.
+- `/edicoes/<código>` é o endereço de um ponto da mesma página: abre já na edição, com foco no nome; o endereço acompanha a rolagem por `replaceState` (não cria entrada no histórico). Salto longo apaga e acende (280 ms); salto curto desliza.
+- **Porta de cada edição**: a tela fica presa um instante e a rolagem abre a foto enquanto o ano encolhe e a edição se apresenta (`--p`, 0 a 1, escrito por `index.jsx`). Rolagem nativa, sem captura; nada troca sozinho. Movimento reduzido ou tela com menos de 600 px de altura: já aberta. A porta sobe como folha sobre o fim da anterior.
+- **Cor da edição**: campo `cor` em `CENAS`; vizinhas nunca repetem; `magenta` = bege com o ano em magenta (texto não vai sobre magenta). Só na porta, na linha e em "O que ficou".
+- Capítulos (`h3`): O que marcou · Histórias desta edição · Os combos · Quem venceu · marcas · lançamento (se houver vídeo) · O que ficou, com o link da seguinte. Capítulo sem registro não aparece. Ids levam o código da edição.
+- **Régua dos anos** (`secoes/Regua.jsx`): um ponto por edição, presa na base (acima das abas no celular); reserva a altura com `useReservaDaBase`. Margem da página é `--ed-margem`.
 - Galeria: um combo por marca (`editionCombos()`), nota "X das N marcas têm foto", visor quadrado `cover`, nota de ilustrativa, sem autoplay; ampliada em `<dialog>` (foco, Tab preso, ←/→, Esc). (07-2)
 - Teclado: a página NÃO captura setas/PageUp/PageDown/Home/End; `teclaDaGaleria` só com foco em `data-teclas-proprias`. (07-2)
-- Marcas: todas à vista até 24, acima disso botão "Mostrar"; no celular uma por linha (logo, nome, @). (22/12)
+- Marcas: 12 à vista, acima disso botão "Mostrar"; no celular uma por linha (logo, nome, @). (22/12)
 
 ## Sweet Awards — `/sweet-awards`, `/historico-sweet-awards` · `#4D257E`
 - `sweet-awards/index.jsx` (`HistoricoAwardsPage`); contas puras em `consulta.js` (`tests/sweet-awards.test.mjs`); não criar `SweetAwards.jsx`. (07-3)

@@ -14,21 +14,21 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
  * outras, o nome em tipografia — nunca a logo de hoje colada numa edição de
  * anos atrás, que pode ter tido outra marca.
  */
-const LIMITE = 24 // só recolhe quando sobra bastante coisa
+const LIMITE = 12 // a página traz as 17 edições: a lista inteira abre no botão
 const COM_LOGO = new Set(['2026.1'])
 
 export function Participantes({ participantes, n, code }) {
   const [todas, setTodas] = React.useState(false)
-  const id = 'edx-marcas-lista'
+  const id = `marcas-${code}-lista`
   const longa = participantes.length > LIMITE
   const visiveis = longa && !todas ? participantes.slice(0, LIMITE) : participantes
   const logos = COM_LOGO.has(code)
 
   return (
-    <section className="scw-secao scw-secao--bege edx-marcas" aria-labelledby="edx-marcas-titulo">
-      <h2 id="edx-marcas-titulo" className="scw-h2 edx-marcas__titulo">
+    <section className="scw-secao scw-secao--bege edx-marcas" aria-labelledby={`marcas-${code}-t`}>
+      <h3 id={`marcas-${code}-t`} className="scw-h2 edx-marcas__titulo">
         {n != null ? `${rotuloMarcas(n)} participantes` : 'Marcas participantes'}
-      </h2>
+      </h3>
       {participantes.length ? (
         <ul id={id} className={`edx-marcas__lista${logos ? ' edx-marcas__lista--logos' : ''}`}>
           {visiveis.map((nome) => {

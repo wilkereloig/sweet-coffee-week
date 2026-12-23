@@ -47,6 +47,7 @@ function resumo(cena) {
     code: cena.code,
     tema: cena.tema,
     etapa: cena.etapa,
+    cor: cena.cor,
     ilustrativa: cena.ilustrativa === true,
     ano,
     ordem: ordem ? Number(ordem[1]) : null,
