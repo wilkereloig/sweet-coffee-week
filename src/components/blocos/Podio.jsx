@@ -24,8 +24,17 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   const [naTela, setNaTela] = useState(false)
   const ref = useRef(null)
   const toque = useRef(null)
+  const faixa = useRef(null)
 
   useEffect(() => { setI(0) }, [chave])
+  // No celular as abas passam com o dedo: a ativa fica sempre no meio, sem mexer na página.
+  useEffect(() => {
+    const el = faixa.current
+    const aba = el?.children[i]
+    if (!aba || el.scrollWidth <= el.clientWidth) return
+    const d = aba.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - aba.offsetWidth) / 2
+    el.scrollBy({ left: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [i])
   useEffect(() => {
     if (!window.IntersectionObserver) return undefined
     const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.4 })
@@ -52,11 +61,12 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   const itens = cat.pod.flatMap((p) => (p.nomes || []).map((marca) => ({ pos: p.pos, marca })))
   const colunas = `repeat(${itens.length}, minmax(0, 1fr))`
   const trilha = (c) => trilhas[c.trilha]
-  const fila = total > 8
+  // Todas as categorias à vista (Wilker 23/12): passou de 8, duas fileiras.
+  const porFileira = total > 8 ? Math.min(8, Math.ceil(total / 2)) : total
 
   return (
-    <div ref={ref} className={`scw-podio${fila ? ' scw-podio--fila' : ''}${naTela ? ' is-na-tela' : ''}`} style={{ '--abas': Math.min(total, 8) }}>
-      <div className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
+    <div ref={ref} className={`scw-podio${naTela ? ' is-na-tela' : ''}`} style={{ '--abas': porFileira }}>
+      <div ref={faixa} className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
         {cats.map((c, n) => {
           const [curto, icone] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, ''), 'medalha']
           const ativa = n === i

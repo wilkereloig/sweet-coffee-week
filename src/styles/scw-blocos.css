@@ -830,9 +830,6 @@
 /* Cards iguais (Wilker 22/12): o lugar se lê só pelo número e pela cor. */
 .scw-podio__degrau { flex: none; display: flex; align-items: center; gap: clamp(10px, 1.1vw, 18px); height: 108px; margin: 0; padding: 0 clamp(12px, 1.5vw, 24px); background: var(--chao); color: var(--scw-choco); font: 700 clamp(16px, 1.35vw, 19px)/1.2 var(--scw-font-ui); text-wrap: balance; }
 .scw-podio__lugar { flex: none; font: 900 clamp(40px, 4.2vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.02em; text-box: trim-both cap alphabetic; }
-.scw-podio--fila .scw-podio__abas { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
-.scw-podio--fila .scw-podio__abas::-webkit-scrollbar { display: none; }
-.scw-raiz .scw-podio--fila .scw-podio__aba { flex: 0 0 116px; scroll-snap-align: start; }
 
 /* Pessoas em destaque (os Super Sweet Lovers: Home e Sweet Awards). */
 .scw-pessoas { margin-top: clamp(48px, 5vw, 88px); text-align: center; }
@@ -861,7 +858,7 @@
 @media (max-width: 700px) {
   .scw-raiz .scw-podio__abas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); }
   .scw-podio__abas::-webkit-scrollbar { display: none; }
-  .scw-raiz .scw-podio__aba, .scw-raiz .scw-podio--fila .scw-podio__aba { flex: none; flex-direction: row; gap: 6px; padding: 10px 14px; font-size: 15px; }
+  .scw-raiz .scw-podio__aba { flex: none; flex-direction: row; gap: 6px; padding: 10px 14px; font-size: 15px; }
   /* No celular, um card por linha: foto de um lado, lugar e casa do outro. */
   .scw-raiz .scw-podio__palco { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); height: 540px; }
   .scw-podio__item { flex-direction: row; }
