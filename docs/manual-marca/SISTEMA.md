@@ -50,7 +50,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B5 Mosaico | Regra · em Quero participar | `blocos/Mosaico.jsx` · `useMosaico`, `useCrossfade` | `scw-mosaico` |
 | B6 Números | Ponto de partida · na Home (um por linha) | `NaCidade.jsx` · `.hm-natal` · `useContagem` · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
-| B8 Ranking | Ponto de partida | não construído | `scw-ranking` |
+| B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
 | B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx` + `GaleriaPremiados.jsx` · `.hm-ult`, `.hm-gal` | `scw-podio` |
 | B10 Passo a passo | Ponto de partida | não construído | `scw-passos` |
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |

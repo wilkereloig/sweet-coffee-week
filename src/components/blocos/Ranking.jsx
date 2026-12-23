@@ -4,31 +4,59 @@ import { TituloSecao } from '../TituloSecao'
 import IconeSCW from '../IconeSCW'
 
 /* ============================================================================
-   B8 · Ranking (manual §15, Ponto de partida). A posição num círculo cheio, sem
-   contorno, com o número no centro e o mesmo desenho em toda a lista; a logo,
-   quando há, fica solta, sem caixa. Curiosidades e Sweet Awards.
-   `itens` = [{ nome, logo?, ig?, valor, detalhe?, pos? }] já na ordem; `pos` repetida = empate (`ig` =
-   instagramDaMarca: o @ da marca embaixo do nome, como em Curiosidades); `apoio` = uma linha
-   embaixo do título; `children` = o que vem depois da lista (link, nota).
+   B8 · Ranking (manual §15, Ponto de partida; refeito em 22/12/2026). As três
+   primeiras posições em cards iguais, com foto e a cor do lugar (ouro, prata,
+   cobre), como no Sweet Awards; as demais em lista. Curiosidades.
+   `itens` = [{ nome, pos, valor, logo?, foto?, ig? }] já na ordem; `pos` repetida =
+   empate, com a mesma cor. `foto` = { src, srcSet, alt } ; `ig` = instagramDaMarca.
    ========================================================================= */
-export function Ranking({ id, ancora, className = '', titulo, desenho = 'medalha', det = '#F10767', apoio, itens, children }) {
+const Logo = ({ it }) => (it.logo
+  ? <img className="scw-ranking__logo" src={it.logo} alt="" width="160" height="160" loading="lazy" decoding="async" />
+  : <span className="scw-ranking__logo scw-inicial" aria-hidden="true">{inicialDe(it.nome)}</span>)
+
+const Ig = ({ ig }) => ig && (
+  <a className="scw-ig scw-ig--so" href={ig.href} target="_blank" rel="noopener noreferrer"><IconeSCW nome="instagram" tamanho={18} />{ig.arroba}</a>
+)
+
+export function Ranking({ id, ancora, titulo, desenho = 'medalha', det = '#F10767', itens }) {
+  const topo = itens.filter((it) => it.pos <= 3)
+  const resto = itens.filter((it) => it.pos > 3)
   return (
-    <section id={ancora} className={`scw-secao scw-ranking ${className}`.trim()} aria-labelledby={id}>
+    <section id={ancora} className="scw-secao scw-ranking" aria-labelledby={id}>
       <TituloSecao id={id} desenho={desenho} det={det}>{titulo}</TituloSecao>
-      {apoio && <p className="scw-ranking__apoio">{apoio}</p>}
-      <ol className="scw-ranking__lista">
-        {itens.map((it, n) => (
-          <li key={it.nome} className={`is-lugar-${it.pos ?? n + 1}`} style={{ '--n': n }}>
-            <span className="scw-ranking__pos" aria-hidden="true">{it.pos ?? n + 1}</span>
-            <span className="scw-ranking__logo">{it.logo ? <img src={it.logo} alt="" width="160" height="160" loading="lazy" decoding="async" /> : <span className="scw-inicial" aria-hidden="true">{inicialDe(it.nome)}</span>}</span>
-            <span className="scw-ranking__nome"><span className="scw-sr">{it.pos ?? n + 1}º lugar: </span>{it.nome}
-              {it.ig && <a className="scw-ig scw-ig--so" href={it.ig.href} target="_blank" rel="noopener noreferrer"><IconeSCW nome="instagram" tamanho={18} />{it.ig.arroba}</a>}
-            </span>
-            <span className="scw-ranking__valor"><b>{it.valor}</b>{it.detalhe && <small>{it.detalhe}</small>}</span>
+      <ol className="scw-ranking__topo" tabIndex={0} aria-label="Primeiros lugares">
+        {topo.map((it) => (
+          <li key={it.nome} className={`is-lugar-${it.pos}`}>
+            <div className="scw-ranking__foto">
+              {it.foto && <img src={it.foto.src} srcSet={it.foto.srcSet} sizes="(min-width: 1001px) 23vw, (min-width: 701px) 46vw, 78vw" width="960" height="768" alt={it.foto.alt} loading="lazy" decoding="async" />}
+              <Logo it={it} />
+            </div>
+            <div className="scw-ranking__pe">
+              <span className="scw-ranking__num" aria-hidden="true">{it.pos}º</span>
+              <div>
+                <h3><span className="scw-sr">{it.pos}º lugar: </span>{it.nome}</h3>
+                <p>{it.valor}</p>
+                <Ig ig={it.ig} />
+              </div>
+            </div>
           </li>
         ))}
       </ol>
-      {children}
+      {resto.length > 0 && (
+        <ol className="scw-ranking__lista" start={topo.length + 1} style={{ '--linhas': Math.ceil(resto.length / 2) }}>
+          {resto.map((it) => (
+            <li key={it.nome}>
+              <span className="scw-ranking__pos" aria-hidden="true">{it.pos}º</span>
+              <Logo it={it} />
+              <div className="scw-ranking__nome">
+                <h3><span className="scw-sr">{it.pos}º lugar: </span>{it.nome}</h3>
+                <Ig ig={it.ig} />
+              </div>
+              <b className="scw-ranking__valor">{it.valor}</b>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   )
 }

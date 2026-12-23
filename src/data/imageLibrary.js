@@ -1172,6 +1172,15 @@ export function fotoDoPodio(code, categoria, marca) {
   }
 }
 
+/** Um combo da marca, de qualquer edição, para o ranking de Curiosidades: a foto
+ *  escolhida a olho ou, sem escolha, a mais recente do pódio. Sem foto: `null`. */
+const COMBO_DA_MARCA = { 'Caroli Douces': '2020.1', Bocaditos: '2021.1' }
+export function fotoDaMarca(marca) {
+  const codes = [COMBO_DA_MARCA[marca], ...Object.keys(AWARDS_FOTOS).sort().reverse()].filter(Boolean)
+  const code = codes.find((c) => AWARDS_FOTOS[c]?.[`${marca}|combo`])
+  return code ? fotoDoPodio(code, 'Melhor Combo', marca) : null
+}
+
 /** Logo de uma marca do acervo para ranking e pódio: a do acervo de
  *  participantes ou, se não houver, a da Cartoon. Sem logo: `null` (nunca
  *  desenhar uma, A4). */

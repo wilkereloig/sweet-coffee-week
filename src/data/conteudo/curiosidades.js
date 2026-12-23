@@ -1,6 +1,6 @@
 /*
  * Curiosidades (`/curiosidades`, amarelo) — texto da página. Só curiosidades:
- * as marcas, quem mais voltou e os fatos dos dez anos. A premiação inteira
+ * as marcas, quem mais participou e os fatos dos dez anos. A premiação inteira
  * mora no Sweet Awards (Wilker, 15/12/2026). Os números saem de
  * festivalFacts.js e de src/pages/curiosidades/consulta.js; nada digitado.
  */
@@ -66,12 +66,10 @@ export const MURAL = {
 }
 
 export const CURIOSIDADES = {
-  voltaram: {
-    titulo: 'As marcas que mais voltaram.',
-    apoio: (total) => `Entre as ${total} edições, de 2016 a 2026.`,
+  /* Só o ranking: sem linha de apoio nem nota de método (Wilker, 22/12/2026). */
+  participaram: {
+    titulo: 'As marcas que mais participaram do festival.',
     valor: (n) => `${n} edições`,
-    detalhe: (m) => `Desde ${m.edicoes[0]}`,
-    nota: (total) => `Nenhuma marca esteve nas ${total} edições. Uma marca conta uma vez por edição, mesmo com várias lojas; empate fica na mesma posição.`,
   },
   marcas: {
     titulo: 'Todas as marcas que já participaram.',

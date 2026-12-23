@@ -861,32 +861,43 @@
 .scw-numeros--clara .scw-numeros__nota { color: color-mix(in srgb, var(--scw-choco) 72%, transparent); }
 
 /* ============================================================================
-   B8 · Ranking (Ponto de partida, nasceu no Sweet Awards em 15/12). Posição em
-   círculo cheio, logo solta, nome e o valor à direita; o 1º um pouco maior.
+   B8 · Ranking (Wilker, 22/12/2026). Primeiras posições em cards iguais, com
+   foto e a cor do lugar; as demais em lista de duas colunas.
    ========================================================================= */
-.scw-ranking__apoio { max-width: 60ch; margin: calc(var(--scw-gap-cabeca, 24px) * -.5) 0 0; font: 400 var(--scw-t-corpo, 17px)/1.5 var(--scw-font-texto); }
-.scw-raiz .scw-ranking__lista { display: grid; gap: 0; max-width: 1040px; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
-.scw-ranking__lista li { display: grid; grid-template-columns: 52px 72px minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 2vw, 24px); padding: 14px 0; border-top: 2px solid var(--scw-filete); }
-.scw-ranking__lista li:last-child { border-bottom: 2px solid var(--scw-filete); }
-.scw-ranking__pos { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--scw-choco); color: var(--scw-creme); font: 900 20px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
-.scw-ranking__lista li.is-lugar-1 .scw-ranking__pos { width: 52px; height: 52px; background: var(--scw-lugar-1); color: var(--scw-choco); font-size: 24px; }
-.scw-ranking__lista li.is-lugar-2 .scw-ranking__pos { background: var(--scw-lugar-2); color: var(--scw-choco); }
-.scw-ranking__lista li.is-lugar-3 .scw-ranking__pos { background: var(--scw-lugar-3); color: var(--scw-choco); }
-.scw-ranking__logo { display: grid; place-items: center; width: 72px; height: 72px; }
-.scw-raiz .scw-ranking__logo img { width: 100%; height: 100%; border-radius: 50%; background: #fff; object-fit: contain; }
-.scw-ranking__nome { font: 900 clamp(20px, 2vw, 28px)/1.15 var(--scw-font-slab); text-wrap: balance; }
-.scw-ranking__valor { display: grid; justify-items: end; gap: 2px; text-align: right; }
-.scw-ranking__valor b { font: 900 clamp(20px, 2vw, 28px)/1 var(--scw-font-slab); color: var(--scw-choco); white-space: nowrap; }
-.scw-ranking__valor small { font: 400 15px/1.3 var(--scw-font-texto); white-space: nowrap; }
-.scw-ranking__nome .scw-ig { display: flex; width: fit-content; min-height: 32px; margin-top: 4px; }
-.scw-ranking__nota { max-width: 60ch; margin: 18px 0 0; font: 400 15px/1.45 var(--scw-font-texto); color: color-mix(in srgb, var(--scw-choco) 72%, transparent); }
-.scw-ranking .scw-saiba { display: inline-block; margin-top: 18px; }
+.scw-raiz .scw-ranking__topo { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.scw-ranking__topo li { --chao: var(--scw-bege); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--scw-r); background: var(--chao); color: var(--scw-choco); }
+.scw-ranking__topo li.is-lugar-1 { --chao: var(--scw-lugar-1); }
+.scw-ranking__topo li.is-lugar-2 { --chao: var(--scw-lugar-2); }
+.scw-ranking__topo li.is-lugar-3 { --chao: var(--scw-lugar-3); }
+.scw-ranking__foto { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
+.scw-raiz .scw-ranking__foto > img:not(.scw-ranking__logo) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 600ms var(--mo-ease); }
+.scw-raiz .scw-ranking__topo li:hover .scw-ranking__foto > img:not(.scw-ranking__logo) { scale: 1.04; }
+.scw-raiz .scw-ranking__logo { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: #fff; object-fit: contain; }
+.scw-raiz .scw-ranking__foto .scw-ranking__logo { position: absolute; left: 12px; bottom: 12px; width: clamp(64px, 5vw, 84px); height: auto; aspect-ratio: 1; }
+.scw-ranking__pe { display: flex; align-items: flex-start; gap: 14px; padding: 20px 18px 16px; }
+.scw-ranking__num { flex: none; font: 900 clamp(38px, 3.4vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-box: trim-both cap alphabetic; }
+.scw-ranking__pe > div { min-width: 0; }
+.scw-raiz .scw-ranking h3 { margin: 0; font: 900 clamp(20px, 1.6vw, 28px)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.scw-raiz .scw-ranking__pe p { margin: 6px 0 0; font: 700 18px/1.2 var(--scw-font-texto); }
+.scw-ranking .scw-ig { display: flex; width: fit-content; min-height: 44px; }
+
+.scw-raiz .scw-ranking__lista { display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--linhas), auto); column-gap: clamp(32px, 5vw, 88px); margin: clamp(20px, 2.4vw, 36px) 0 0; padding: 0; list-style: none; }
+.scw-ranking__lista li { display: grid; grid-template-columns: 52px 64px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 104px; padding: 12px 0; border-bottom: 2px solid var(--scw-filete); }
+.scw-ranking__pos { font: 900 28px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
+.scw-ranking__lista .scw-ranking__valor { font: 700 18px/1.2 var(--scw-font-texto); white-space: nowrap; }
+@media (max-width: 1000px) {
+  .scw-raiz .scw-ranking__topo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scw-raiz .scw-ranking__lista { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+}
 @media (max-width: 700px) {
-  .scw-ranking__lista li { grid-template-columns: 44px 48px minmax(0, 1fr); row-gap: 4px; }
-  .scw-ranking__logo { width: 48px; height: 48px; }
-  .scw-ranking__valor { grid-column: 3; justify-items: start; text-align: left; }
-  .scw-ranking__nome { font-size: 19px; }
-  .scw-ranking__valor b { font-size: 17px; }
+  .scw-raiz .scw-ranking__topo { grid-auto-flow: column; grid-auto-columns: 78vw; grid-template-columns: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .scw-ranking__topo::-webkit-scrollbar { display: none; }
+  .scw-ranking__topo li { scroll-snap-align: start; }
+  .scw-ranking__lista li { grid-template-columns: 44px 52px minmax(0, 1fr); gap: 2px 12px; }
+  .scw-raiz .scw-ranking__lista .scw-ranking__logo { width: 52px; height: 52px; }
+  .scw-ranking__lista :is(.scw-ranking__pos, .scw-ranking__logo) { grid-row: 1 / span 2; }
+  .scw-ranking__lista .scw-ranking__valor { grid-column: 3; grid-row: 2; align-self: start; font-size: 16px; }
+  .scw-ranking__lista .scw-ranking__nome { align-self: end; }
 }
 
 /* ============================================================================
@@ -904,8 +915,6 @@
   .scw-chamada__banner { align-items: start; min-height: 420px; padding: 28px 24px 200px; }
   .scw-chamada__marca { top: auto; bottom: 28px; right: 24px; width: 112px; translate: none; }
 }
-
-.scw-raiz .scw-ranking__mais { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 
 /* Barra de rolagem de dentro do site (Wilker, 18/12): fio redondo, na cor da página, sem
    setas nem trilho branco. O Firefox não desenha a forma e fica só com as cores. */
