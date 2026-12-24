@@ -7,6 +7,7 @@
  */
 import { SWEET_COFFEE_HISTORY } from '../../data/sweetCoffeeHistory.js'
 import { normalizeParticipantName } from '../../data/sweetHistoryStats.js'
+import { editionCombos } from '../../data/imageLibrary.js'
 
 const EDICOES = SWEET_COFFEE_HISTORY.edicoes || []
 
@@ -65,16 +66,18 @@ export function teste(marcas, edicoes = EDICOES) {
   ]
 }
 
-/* Os três momentos da página, pelo endereço. */
+/* A página ou o teste, pelo endereço. */
 export function momentoDaRota(path = '') {
-  const m = /^\/curiosidades\/(teste|todas)\/?$/.exec(String(path).split(/[?#]/)[0])
-  return m ? m[1] : 'convite'
+  return /^\/curiosidades\/teste\/?$/.test(String(path).split(/[?#]/)[0]) ? 'teste' : 'pagina'
 }
 
-/* Letra do índice: sem acento, maiúscula; número ou símbolo vai para "#". */
-export function letraDe(nome) {
-  const l = (nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').charAt(0).toUpperCase()
-  return /[A-Z]/.test(l) ? l : '#'
+/* O que uma marca criou, da edição mais recente para a primeira. Sem foto ligada
+   à marca naquela edição, `foto` é null: nada é adivinhado (A4). */
+export function historiaDaMarca(marca) {
+  return marca.edicoes.slice().reverse().map((code) => ({
+    code,
+    foto: editionCombos(code).find((c) => normalizeParticipantName(c.marca) === marca.nome) || null,
+  }))
 }
 
 /* Busca por parte do nome, sem acento e sem caixa. */

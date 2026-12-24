@@ -772,5 +772,11 @@
   "nome": "Wi-Fi",
   "familia": "Botões e avisos",
   "svg": "<g class=\"o3\"><path class=\"sc grosso\" d=\"M4 18.6A28.6 28.6 0 0 1 44 18.6\"/></g><g class=\"o2\"><path class=\"se grosso\" d=\"M11.4 26.4A18 18 0 0 1 36.6 26.4\"/></g><g class=\"o1\"><path class=\"sc grosso\" d=\"M18.4 33.6A8.4 8.4 0 0 1 29.6 33.6\"/></g><g class=\"pt\"><circle class=\"e\" cx=\"24\" cy=\"40.6\" r=\"3.6\"/></g>"
+ },
+ "virar": {
+  "cor": "magenta",
+  "nome": "Virar",
+  "familia": "Botões e avisos",
+  "svg": "<g class=\"vr\"><path class=\"sc grosso\" d=\"M8 22A16.4 16.4 0 0 1 37.6 14.6\"/><path class=\"se grosso\" d=\"M39.4 5.6L38.6 16L28.2 15.2\"/><path class=\"sc grosso\" d=\"M40 26A16.4 16.4 0 0 1 10.4 33.4\"/><path class=\"se grosso\" d=\"M8.6 42.4L9.4 32L19.8 32.8\"/></g>"
  }
 }

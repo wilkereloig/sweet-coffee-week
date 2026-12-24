@@ -134,8 +134,6 @@ body.gd-app { background: var(--scw-creme); }
 .gd-app-casca .gd-sobre-cartao { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--scw-r); background: var(--scw-choco); color: var(--scw-creme); text-decoration: none; }
 .gd-app-casca .gd-sobre-cartao > span { flex: 1; display: grid; gap: 4px; font-size: 15px; line-height: 1.35; }
 .gd-app-casca .gd-sobre-cartao strong { font: 900 18px/1.1 var(--scw-font-slab); }
-.gd-app-casca .gd-espera { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: var(--scw-r); background: var(--scw-bege); }
-.gd-app-casca .gd-espera p { margin: 8px 0 0; line-height: 1.5; }
 
 /* ---------- explorar ---------- */
 .gd-app-casca .gd-explorar__fixo { position: sticky; top: var(--gd-topo-off, 61px); transition: top 280ms var(--mo-ease); z-index: 20; background: var(--scw-creme); padding: 14px 0 10px; display: grid; gap: 10px; margin: 0 calc(-1 * var(--gd-trilho)); padding-inline: var(--gd-trilho); }

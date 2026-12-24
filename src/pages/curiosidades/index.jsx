@@ -1,12 +1,13 @@
 /*
- * CURIOSIDADES (amarelo) — três momentos, cada um no seu endereço, para o
- * botão voltar funcionar (Wilker, 22/12/2026):
- *   /curiosidades        → Convite: fazer o teste ou ir direto
+ * CURIOSIDADES (amarelo) — a página é das curiosidades; o teste é um espaço
+ * dentro dela (Wilker, 23/12/2026: "deixar como padrão a página curiosidades
+ * sem os testes"):
+ *   /curiosidades        → Cartas que viram · convite do teste, com a primeira
+ *                          pergunta · As marcas que mais participaram · Ache a sua
+ *                          casa · Chamada (`/curiosidades/todas` leva ao mesmo lugar)
  *   /curiosidades/teste  → Teste: dez perguntas e a nota
- *   /curiosidades/todas  → o Mural das edições · As marcas que mais participaram ·
- *                          Todas as marcas, de A a Z · Chamada
- * O teste nunca divide a tela com as respostas. A premiação mora no Sweet
- * Awards. Contas em ./consulta.js; texto em src/data/conteudo/curiosidades.js.
+ * A premiação mora no Sweet Awards. Contas em ./consulta.js; texto em
+ * src/data/conteudo/curiosidades.js.
  */
 import React from 'react'
 import { Botao } from '../../components/Botao'
@@ -17,8 +18,8 @@ import { CURIOSIDADES as T } from '../../data/conteudo/curiosidades'
 import { marcasDoFestival, maisParticiparam, teste, momentoDaRota } from './consulta'
 import { Convite } from './Convite'
 import { Teste } from './Teste'
-import { Mural } from './Mural'
-import { TodasAsMarcas } from './TodasAsMarcas'
+import { Cartas } from './Cartas'
+import { AcheACasa } from './AcheACasa'
 
 const MARCAS = marcasDoFestival()
 const PERGUNTAS = teste(MARCAS)
@@ -30,14 +31,16 @@ const PARTICIPARAM = maisParticiparam(MARCAS, 10).map((m) => ({
 export function CuriosidadesPage({ path = '/curiosidades', navigate }) {
   const ir = (rota) => (e) => { e.preventDefault(); navigate?.(rota) }
   const momento = momentoDaRota(path)
+  /* A resposta dada no convite entra no teste como a da primeira pergunta. */
+  const [primeira, setPrimeira] = React.useState(null)
   return (
     <div className="scw-pg scw-pg--curiosidades">
-      {momento === 'convite' && <Convite ir={ir} />}
-      {momento === 'teste' && <Teste perguntas={PERGUNTAS} ir={ir} />}
-      {momento === 'todas' && <>
-        <Mural ir={ir} />
-        <Ranking id="cu-participaram-titulo" ancora="participaram" titulo={T.participaram.titulo} desenho="loja" itens={PARTICIPARAM} />
-        <TodasAsMarcas marcas={MARCAS} navigate={navigate} />
+      {momento === 'teste' && <Teste perguntas={PERGUNTAS} primeira={primeira} ir={ir} />}
+      {momento === 'pagina' && <>
+        <Cartas ir={ir} />
+        <Convite pergunta={PERGUNTAS[0]} responder={(o) => { setPrimeira(o); navigate?.('/curiosidades/teste') }} />
+        <Ranking id="cu-participaram-titulo" ancora="participaram" titulo={T.participaram.titulo} desenho="medalha" itens={PARTICIPARAM} />
+        <AcheACasa marcas={MARCAS} inicial={PARTICIPARAM[0].nome} ir={ir} />
         <Chamada
           id="cu-chamada-titulo"
           titulo={T.chamada.titulo}

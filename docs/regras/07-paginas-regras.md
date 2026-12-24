@@ -63,7 +63,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Instagram: `instagramDaMarca()` (cadastro ou painel da Cartoon) aparece onde a marca aparece (Curiosidades A–Z, participantes da edição); sem cadastro, nada.
 
 ## Curiosidades — `/curiosidades` · `#FDBB1A`
-- Três momentos, cada um no seu endereço, para o botão voltar funcionar (Wilker 22/12): `/curiosidades` = `Convite` (fazer o teste ou ir direto) · `/curiosidades/teste` = `Teste`, dez perguntas, uma por tela, nota e nível no fim · `/curiosidades/todas` = `Mural` (uma história por edição, foto real, leva à edição) · As marcas que mais participaram do festival (B8: 1º a 3º em card com foto e cor do lugar, demais em lista; sem nota de método, Wilker 22/12) · Todas as marcas de A a Z · Chamada B15. O teste nunca divide a página com as respostas, e a foto dele não descreve a resposta (`alt` próprio). A premiação mora no Sweet Awards. Os 66% saíram ("não é um dado interessante"). Contas em `consulta.js` (`teste`, `momentoDaRota`; `tests/curiosidades.test.mjs`); texto em `src/data/conteudo/curiosidades.js`; fotos em `fotosCuriosidades()`. Nunca número comparando edições.
+- **A página são as curiosidades; o teste tem o seu espaço nela** (Wilker, 23/12). Ordem: `Cartas` (12 cartas, uma história de edição em cada; a frente pergunta com foto, o toque vira e conta) · `Convite` (faixa amarela com a 1ª pergunta do teste já respondível; responder abre `/curiosidades/teste` com ela contada) · ranking das marcas que mais participaram (B8) · `AcheACasa` (busca uma marca e vê o combo dela em cada edição) · Chamada B15. `/curiosidades/teste` = `Teste`, dez perguntas, uma por tela, nota no fim; a foto dele não descreve a resposta. `/curiosidades/todas` abre a mesma página. Contas em `consulta.js` (`tests/curiosidades.test.mjs`); texto em `data/conteudo/curiosidades.js`; fotos em `fotosCuriosidades()`; CSS `scw-curiosidades.css`. A premiação mora no Sweet Awards. Nunca número comparando edições.
 
 ## Quero participar — `/participar` · `/participar/casas` · `/participar/marcas` · `#01AFCC`
 - **Dois assuntos que não se misturam, cada um no seu endereço** (Wilker, 22/12/2026: "divida bem essa página para ter essa diferença clara"). `participar/index.jsx` escolhe a tela pelo caminho; texto em `data/conteudo/queroParticipar.js`, CSS em `scw-participar.css`.
@@ -118,6 +118,7 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 - Não preencher por suposição as pendências internas (LIA, prazo de retirada, DPO, bases legais, guarda, servidores, contratos, Turnstile, revisão jurídica). (07-9)
 
 ## Guia da Doçura — `/guia-da-docura/*` · app dentro do site · chocolate (cor própria ainda não definida)
+- **Sem casa aprovada, é página do site** (Wilker, 23/12): `EmBreve.jsx` (`scw-guia-breve.css`), com cabeçalho e rodapé: bússola que aponta um tipo de casa por vez (fotos reais, sem nome de casa), o que dá para fazer, como uma casa entra, perguntas e "Pedir a avaliação". O app abaixo só abre com `?demo` até existir casa real.
 - **É um app** (Wilker, 15/12/2026): no Guia a casca do site sai (`ehGuia` em `src/App.jsx`: sem cabeçalho, rodapé, abas e botão de topo) e entra a do Guia: barra de cima ("Voltar ao site", marca, abas no computador) e abas fixas embaixo no celular: Início · Explorar · Mapa · Quero ir · Carimbos.
 - Telas com endereço próprio: `/guia-da-docura`, `/explorar` (filtros no endereço: `q`, `tipo`, `para`, `rest`, `amb`, `selo`, `aberto`, `perto`, `encomenda`), `/mapa`, `/quero-ir`, `/carimbos`, `/sobre`, `/casa/<id>`. Código: `src/pages/guia/` (`index.jsx` casca, `nucleo.js` endereço/dados/lista/horário, `partes.jsx` peças, `telas/`), texto `src/data/conteudo/guia.js` (`APP`), CSS `src/styles/scw-guia.css` (tudo sob `.gd-app-casca`, senão o reset `.scw-raiz a` vence).
 - Dois estados: **real** (sem casas: espera, como funciona, carimbos) e **demonstração** com `?demo` (18 casas, produtos, roteiros e notícias FICTÍCIOS de `src/data/guiaDemo.js`; fotos em `public/images/guia-demo/`, 11 da API OpenAI e 10 do Gemini). Sem link para o `?demo` no site; casa real entra no lugar do demo, nunca misturada.
@@ -155,3 +156,8 @@ Fonte: `docs/reestruturacao-2026-11/`. Nada decidido aqui.
 - Sweet Awards: nova abertura em apuração, Hall ligado às fichas, "Envolvimento" exibido como "Encantamento em Loja". (03 §5)
 - Contato vira "Dúvidas": central reagrupada por público, nove da Rota da Doçura ocultas, "Sugestão ou opinião" em `CONTACT_SUBJECTS`. (01 §9, 03 §8)
 - `/quero-participar/`: duas perguntas a mais (contradiz "sete campos"). (03 §6.8)
+
+## Fotos: não repetir (Wilker, 23/12/2026)
+- Cada foto tem um lugar no site; antes de usar uma, procurar o caminho em `src/data/imageLibrary.js`. Repetição aceita: palco e miniatura da mesma galeria, foto do item premiado (Home, Sweet Awards, Edições) e o combo da marca que ela busca em Curiosidades.
+- Edições: as duas fotos do texto não se repetem na galeria; a capa vai para o fim dela.
+- `/apoiar` leva a `/participar/marcas`.

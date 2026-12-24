@@ -9,6 +9,8 @@ import './styles/motion-system.css'
 import './styles/scw-2026.css'
 import './styles/scw-motion.css'
 import './styles/scw-blocos.css'
+import './styles/scw-curiosidades.css'
+import './styles/scw-acesso.css'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
 

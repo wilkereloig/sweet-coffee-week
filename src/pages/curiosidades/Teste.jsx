@@ -6,15 +6,15 @@ import { editionMark } from '../../data/editionAssets'
 import { TESTE as T } from '../../data/conteudo/curiosidades'
 
 /* O teste de conhecimento (Wilker 22/12): dez perguntas, uma por tela, e a nota
-   no fim. As respostas ficam em outra página, para o teste não entregar nada.
+   no fim. `primeira` = a resposta que a pessoa já deu no convite da página.
    Perguntas e certas saem de consulta.js (`teste`). CSS: `.cu-teste*`. */
 const FOTOS = fotosCuriosidades('teste')
 const imagem = (o) => (o.edicao ? editionMark(o.edicao).logo : o.marca ? logoDaMarca(o.nome) : null)
 
-export function Teste({ perguntas, ir }) {
+export function Teste({ perguntas, primeira = null, ir }) {
   const [n, setN] = React.useState(0)
-  const [aposta, setAposta] = React.useState(null)
-  const [certos, setCertos] = React.useState([])
+  const [aposta, setAposta] = React.useState(primeira ? primeira.nome : null)
+  const [certos, setCertos] = React.useState(primeira ? [Boolean(primeira.certa)] : [])
   const titulo = React.useRef(null)
   const pe = React.useRef(null)
   const total = perguntas.length
@@ -38,7 +38,7 @@ export function Teste({ perguntas, ir }) {
           <h1 id="cu-nota-titulo" ref={titulo} tabIndex={-1}>{nivel.titulo}</h1>
           <p className="cu-nota__lead">{nivel.texto}</p>
           <div className="scw-acoes">
-            <Botao desenho="estrela" claro href="/curiosidades/todas" onClick={ir('/curiosidades/todas')}>{T.ver}</Botao>
+            <Botao desenho="estrela" claro href="/curiosidades" onClick={ir('/curiosidades')}>{T.ver}</Botao>
             <button type="button" className="cu-nota__denovo" onClick={() => { setN(0); setAposta(null); setCertos([]); window.scrollTo(0, 0) }}>{T.denovo}</button>
           </div>
         </div>

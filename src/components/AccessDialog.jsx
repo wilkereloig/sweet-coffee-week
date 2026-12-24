@@ -12,102 +12,32 @@ import { entrarComoContaOrganizacao, RECADO } from '../lib/orgAccess'
 import { entrarComoMarca, RECADO as RECADO_MARCA } from '../lib/marcaAccess'
 import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { instalarPainel } from '../hooks/useInstallPrompt'
-import IconeUi from './IconeSite'
+import { ACESSO as T } from '../data/conteudo/acesso'
+import { fotosAcesso } from '../data/imageLibrary'
+import { Botao } from './Botao'
+import { FotoAcervo } from './FotoAcervo'
+import IconeSCW from './IconeSCW'
 
 /*
- * Tela de acesso — refeita em 22/08/2026 a pedido do Eloi, em três frentes:
+ * A entrada do Painel SCW (refeita em 23/12/2026, Wilker: "fazer outra tela do
+ * painel"). Duas portas do mesmo tamanho, cada uma com a foto real da sua gente
+ * e a sua cor; tocar numa porta leva ao login dela, na mesma folha.
  *
- * 1. ABRE COMO O MENU. No celular ela deixou de ser um diálogo centrado e
- *    passou a ser a mesma FOLHA da aba "mais": sobe da base, colada na borda,
- *    canto arredondado só em cima, puxador. A curva já era a mesma
- *    (`scwFolha`) — faltava o lugar. E fechar virou movimento também: a folha
- *    sobrevive ao `open: false` pelos 260ms de `.is-fechando` e só então
- *    desmonta, exatamente como o MobileMenu.
- *    No DESKTOP a mesma peça fica centrada: folha subindo da base numa tela de
- *    1440px seria gesto de celular em lugar errado. O que "vale também para o
- *    desktop" é o resto — o passo de senha e o desenho.
- *
- * 2. "ENTRAR" NÃO SAI DAQUI. Antes o botão era um <a> para /organizacao/, e a
- *    senha era pedida lá. Agora o próprio diálogo vira o campo de senha: um
- *    passo só, sem troca de página antes de a pessoa provar quem é.
- *    A porta continua sendo a MESMA do painel: a conta pessoal (usuário +
- *    senha, src/lib/orgAccess.js) e a sessão em `sessionStorage.scw_org_conta`,
- *    que o painel lê no boot. Desde 02/10/2026 a senha compartilhada não entra
- *    mais por aqui. Não há mecanismo novo de autenticação: há o mesmo, um
- *    passo antes.
- *    ⚠️ E vale a regra dos formulários: nada afirma que entrou sem o banco ter
- *    confirmado. Erro de senha, de rede e de sessão têm recados diferentes.
- *
- * 3. O DESENHO. A folha ganhou teto de altura com rolagem interna — antes, no
- *    celular, o pé com "Falar com a equipe" ficava fora da tela.
- *
- * Os dois cards continuam com pesos diferentes (§6.10) — Organização em chapa
- * chocolate, Participante em card bege —, mas em 25/08/2026 o motivo do peso
- * MUDOU: ele diz público, não disponibilidade. Até então o cartão do
- * participante era reserva honesta (§6.12), com moldura tracejada e o selo
- * "Painel · em breve"; `/marca/` entrou no ar e essa frase virou mentira — a
- * única porta pública do domínio negando a área que ela deveria abrir.
- * Tracejado e selo saíram; a porta abre. A régua de 5px segue a ordem dos
- * cards — ver item 5 abaixo para a cor de cada um.
- *
- * 4. "ENTRAR COM O NOME DA MARCA" NÃO SAI DAQUI TAMBÉM — pedido do Eloi,
- *    25/08/2026: a área da marca deve abrir igual à da organização, acoplada
- *    ao mesmo menu. Antes o card era um `<a href="/marca/">` puro: a pessoa
- *    saía do diálogo para um formulário estático, sem nenhuma casca da folha
- *    (régua, X, puxador). Agora ele abre o passo `'marca'` no MESMO diálogo,
- *    com o mesmo desenho do passo da organização — só a cor do selo muda
- *    (roxo, o acento do cartão "Sou participante").
- *    ⚠️ Aqui a autenticação NÃO é a mesma senha compartilhada da organização —
- *    é o Supabase Auth de verdade que `/marca/` já usava (e-mail sintético
- *    `<slug>@marcas.…`, ver `src/lib/marcaAccess.js`). O diálogo só antecipa o
- *    PASSO; a sessão que ele grava em `sessionStorage.scw_marca` é o formato
- *    exato que a página estática já lê no boot (`sessaoSalvar()` de lá) — é
- *    por isso que `window.location.href = '/painel/'`, depois de autenticado,
- *    abre direto no painel em vez de pedir login de novo.
- *    ⚠️ Isso só é seguro porque `public/marca/index.html` passou a checar
- *    `deve_trocar_senha` também ao achar sessão PRONTA no boot, não só dentro
- *    do próprio formulário — sem esse ajuste, uma marca de primeiro acesso
- *    entrando por aqui pularia a troca de senha obrigatória (§10.4-b).
- *
- * 5. OS DOIS FORMULÁRIOS NA MESMA TELA — redesenho de 25/08/2026, a partir do
- *    handoff "Painel SCW app". Os três passos (escolha → senha → marca)
- *    viraram UM: os dois cards da escolha já carregavam o campo e o botão de
- *    entrar. ⛔ **REVERTIDO em 27/08/2026, pedido do Eloi — ver item 6.**
- *    O que sobreviveu da mudança: a cor dos selos (Organização amarelo,
- *    Participante cyan) e o campo duplo da marca (nome + senha, já que
- *    entrar de verdade exige as duas). O que voltou a ser separado é só a
- *    ORDEM DE REVELAÇÃO — ver item 6.
- *
- * 6. A ESCOLHA VOLTOU A SER UM PASSO PRÓPRIO — pedido do Eloi, 27/08/2026,
- *    junto com a padronização do botão "Painel SCW" em todo o site (nav.jsx,
- *    Edicoes.jsx, MobileMenu.jsx). Estado local `passo` (`'boasVindas' |
- *    'organizacao' | 'marca'`), sempre reiniciado em `'boasVindas'` ao
- *    fechar — reabrir nunca deveria pousar num formulário de senha que
- *    ninguém pediu para ver de novo.
- *    A tela `'boasVindas'` mostra os MESMOS dois cards de antes, mas sem
- *    campo nenhum — só ícone, título ("Sou da organização" / "Sou
- *    participante") e descrição; o card inteiro é o gatilho (`<button>`, não
- *    mais `<form>`) que troca o `passo`. As duas telas de login reusam a
- *    MESMA lógica de sempre (`enviarOrg`/`enviarMarca`, `RECADO`/
- *    `RECADO_MARCA`) — nada mudou na autenticação, só quando o campo aparece.
- *    Cada tela de login ganhou um "‹ Voltar" que só troca `passo`, sem
- *    limpar o que já foi digitado na OUTRA tela (só o fechar do diálogo
- *    limpa tudo, no efeito que já existia).
- *    "Primeiro acesso da marca" continua sendo link-que-revela-nota, não
- *    tela nova — mesmo motivo do item 4: duplicar a troca de senha aqui
- *    seria um segundo caminho pro mesmo passo (§5.2).
- *
- * Foco preso no diálogo, Esc fecha, foco volta ao gatilho.
+ * · Celular: folha que sobe da base, com puxador. Computador: gaveta à direita.
+ *   Fecha no X, tocando fora, no Esc ou puxando; a saída também é animada.
+ * · Fechar limpa tudo (senha, erro, passo): reabrir sempre cai nas duas portas.
+ * · ⚠️ Autenticação é a de sempre e não mora aqui: `orgAccess.js` (conta pessoal,
+ *   sessionStorage.scw_org_conta) e `marcaAccess.js` (Supabase Auth,
+ *   sessionStorage.scw_marca). O painel lê a sessão no boot. Nada afirma que
+ *   entrou sem o banco confirmar; senha, rede e sessão têm recados próprios.
+ * · A área da marca não existe como link no DOM: reforça o robots.txt.
+ * Texto em data/conteudo/acesso.js; CSS em styles/scw-acesso.css.
  */
 
 /* Espelha .scw-acesso.is-fechando em scw-motion.css, como SAIDA no MobileMenu. */
 const SAIDA = 260
 
 const FOCAVEIS = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
-
-/* Ícones das duas portas (registro v3): "operacao" (prancheta com visto —
-   gestão e apuração; a estrela fica reservada ao Sweet Awards) e "loja"
-   (toldo — quem entra é o estabelecimento). Os mesmos no login do painel. */
 
 const semMovimento = () =>
   typeof window !== 'undefined' &&
@@ -117,6 +47,7 @@ const semMovimento = () =>
 export function AccessDialog({ open, onClose }) {
   const caixaRef = React.useRef(null)
   const campoOrgRef = React.useRef(null)
+  const tituloRef = React.useRef(null)
   /* Arrastar pra baixo fecha, como puxar uma folha de verdade — mesmo gesto
      do puxador da folha de menu (§5.3). Só o puxador escuta (não a caixa
      inteira nem o cabeçalho): um gesto pego em qualquer lugar do formulário
@@ -179,6 +110,14 @@ export function AccessDialog({ open, onClose }) {
       if (gatilho && typeof gatilho.focus === 'function') gatilho.focus()
     }
   }, [open, onClose])
+
+  /* Trocar de passo leva o foco e a leitura ao título novo. */
+  const abriu = React.useRef(false)
+  React.useEffect(() => {
+    if (!open) { abriu.current = false; return }
+    if (abriu.current) { caixaRef.current?.scrollTo(0, 0); tituloRef.current?.focus({ preventScroll: true }) }
+    abriu.current = true
+  }, [passo, open])
 
   if (!montada) return null
 
@@ -243,6 +182,24 @@ export function AccessDialog({ open, onClose }) {
     window.location.href = '/painel/'
   }
 
+  /* No servidor de desenvolvimento a porta abre a área de demonstração. */
+  const abrir = (qual) => (import.meta.env.DEV ? window.location.assign(`/painel?${qual === 'organizacao' ? 'org' : 'marca'}`) : setPasso(qual))
+  const LOGIN = {
+    organizacao: {
+      enviar: enviarOrg, enviando: enviandoOrg, erro: erroOrg && RECADO[erroOrg],
+      nome: usuarioOrg, senha: senhaOrg, campo: campoOrgRef,
+      mudarNome: (v) => { setUsuarioOrg(v); if (erroOrg) setErroOrg(null) },
+      mudarSenha: (v) => { setSenhaOrg(v); if (erroOrg) setErroOrg(null) },
+    },
+    marca: {
+      enviar: enviarMarca, enviando: enviandoMarca, erro: erroMarca && RECADO_MARCA[erroMarca],
+      nome: nomeMarca, senha: senhaMarca,
+      mudarNome: (v) => { setNomeMarca(v); if (erroMarca) setErroMarca(null) },
+      mudarSenha: (v) => { setSenhaMarca(v); if (erroMarca) setErroMarca(null) },
+    },
+  }[passo]
+  const P = T.portas.find((p) => p.id === passo)
+
   return (
     <div
       className={'scw-acesso' + (fechando ? ' is-fechando' : '')}
@@ -259,252 +216,91 @@ export function AccessDialog({ open, onClose }) {
         ref={caixaRef}
         onKeyDown={prenderTab}
       >
-        {/* Faixa + régua num invólucro só para poderem grudar JUNTAS no topo
-            (`position: sticky`). Como a rolagem é da própria caixa, sem isto o
-            X saía de cena assim que o conteúdo rolava — na gaveta do desktop,
-            que é alta, isso é perder a saída. */}
-        <div className="scw-acesso__cabecalho">
         <div className="scw-acesso__topo">
-          {/* O puxador mora DENTRO da faixa chocolate, não acima dela: como
-              irmão anterior ele caía numa tira creme de 15px que sobrava sobre
-              a faixa e lia como falha de render, não como pega. */}
           <span className="scw-acesso__puxador" aria-hidden="true" ref={puxadorRef} />
-          <div className="scw-acesso__marca">
-            <img src="/logos/lockup-scw-creme.svg" alt="Sweet &amp; Coffee Week" />
-            <span className="scw-acesso__eyebrow">Painel<br />SCW</span>
+          {P
+            ? <button type="button" className="scw-acesso__voltar" onClick={() => setPasso('boasVindas')}><IconeSCW nome="voltar" tamanho={22} />{T.voltar}</button>
+            : <span className="scw-acesso__marca" role="img" aria-label="Sweet &amp; Coffee Week" />}
+          <button type="button" className="scw-acesso__fechar" aria-label={T.fechar} onClick={onClose}><IconeSCW nome="fechar" tamanho={24} /></button>
+        </div>
+
+        {!P && (
+          <div className="scw-acesso__passo" key="portas">
+            <h2 id="scw-acesso-titulo" ref={tituloRef} tabIndex={-1}>{T.titulo}</h2>
+            <p className="scw-acesso__lead">{T.lead}</p>
+            <div className="scw-acesso__portas">
+              {T.portas.map((p) => (
+                <button key={p.id} type="button" className="scw-acesso__porta" data-porta={p.id} onClick={() => abrir(p.id)}>
+                  <span className="scw-acesso__foto"><FotoAcervo foto={fotosAcesso(p.id)} alt="" papel="miniatura" prioridade /></span>
+                  <span className="scw-acesso__texto">
+                    <IconeSCW nome={p.icone} tamanho={38} cor={p.tinta} cor2={p.det} />
+                    <b>{p.nome}</b>
+                    <span>{p.texto}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="scw-acesso__pe">
+              {/* O manifesto do site aponta para o painel: um toque instala o app; sem
+                  o evento do navegador, abre /painel/, que tem a própria captura. */}
+              <button type="button" className="scw-bt scw-bt--claro" onClick={instalarPainel}><IconeSCW nome="download" tamanho={26} />{T.instalar}</button>
+              <Botao desenho="instagram" claro href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{T.equipe}</Botao>
+            </div>
           </div>
-        </div>
-        <div className="scw-acesso__regua" aria-hidden="true" />
-        </div>
+        )}
 
-        <div className="scw-acesso__corpo">
-          {passo === 'boasVindas' && (
-            <>
-              <h2 className="scw-acesso__titulo" id="scw-acesso-titulo">Bem-vindo ao Painel SCW</h2>
-              <p className="scw-acesso__lead">
-                Escolha sua área. Cada uma abre um login diferente.
-              </p>
-
-              <div className="scw-grade" style={{ '--scw-min': '260px', '--scw-gap': 'clamp(12px,1.6vw,18px)' }}>
-                <button
-                  type="button"
-                  className="scw-acesso__cartao scw-acesso__cartao--destaque scw-acesso__cartao--escolha"
-                  onClick={() => (import.meta.env.DEV ? window.location.assign('/painel?org') : setPasso('organizacao'))}
-                >
-                  <div className="scw-acesso__cabeca">
-                    <span
-                      className="scw-acesso__selo"
-                      aria-hidden="true"
-                      /* Amarelo sobre chocolate fecha 9,5:1 (§6.1). */
-                      style={{ background: 'var(--scw-amarelo)', color: 'var(--scw-choco)' }}
-                    >
-                      <IconeUi nome="operacao" tamanho={24} />
-                    </span>
-                    <b className="scw-h3">Sou da organização</b>
-                  </div>
-                  <span className="scw-acesso__cartao-txt">
-                    Equipe do Sweet &amp; Coffee Week. Vê todas as marcas e move o caminho.
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  className="scw-acesso__cartao scw-acesso__cartao--marca scw-acesso__cartao--escolha"
-                  onClick={() => (import.meta.env.DEV ? window.location.assign('/painel?marca') : setPasso('marca'))}
-                >
-                  <div className="scw-acesso__cabeca">
-                    <span
-                      className="scw-acesso__selo"
-                      aria-hidden="true"
-                      /* Chocolate sobre cyan fecha 6,2:1 (§6.1). */
-                      style={{ background: 'var(--scw-cyan)', color: 'var(--scw-choco)' }}
-                    >
-                      <IconeUi nome="loja" tamanho={24} />
-                    </span>
-                    <b className="scw-h3">Sou participante</b>
-                  </div>
-                  <span className="scw-acesso__cartao-txt">
-                    Sua casa. Cadastro do combo, pedidos e a venda de cada dia.
-                  </span>
-                </button>
+        {P && (
+          <div className="scw-acesso__passo" key={P.id}>
+            <div className="scw-acesso__faixa" data-porta={P.id}>
+              <div>
+                <IconeSCW nome={P.icone} tamanho={44} cor={P.tinta} cor2={P.det} />
+                <h2 id="scw-acesso-titulo" ref={tituloRef} tabIndex={-1}>{P.login}</h2>
               </div>
-
-              <div className="scw-acesso__pe">
-                <div className="scw-acesso__pe-coluna">
-                  {/* Um clique de verdade agora: `manifest.webmanifest` do site
-                      passou a apontar pro painel (start_url/scope = /painel/,
-                      decisão do Eloi 27/08/2026), então o `beforeinstallprompt`
-                      capturado em useInstallPrompt.js já é o do painel — não
-                      precisa navegar pra disparar o `.prompt()` nativo. Se o
-                      evento ainda não chegou (engajamento insuficiente, iOS sem
-                      essa API, ou já instalado), cai no caminho de sempre: abre
-                      /painel/ numa aba nova, que tem a própria captura como
-                      reserva. */}
-                  <button
-                    type="button"
-                    className="scw-acesso__link-secundario"
-                    onClick={instalarPainel}
-                  >
-                    Instalar app do painel
-                  </button>
-                </div>
-                <a className="scw-acesso__cta" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                  Falar com a equipe
-                  <IconeUi nome="link-externo" tamanho={16} />
-                </a>
-              </div>
-            </>
-          )}
-
-          {passo === 'organizacao' && (
-            <>
-              <button type="button" className="scw-acesso__link-secundario" onClick={() => setPasso('boasVindas')}>
-                <IconeUi nome="voltar" tamanho={16} />Voltar
+              <span className="scw-acesso__foto"><FotoAcervo foto={fotosAcesso(P.id)} alt="" papel="miniatura" /></span>
+            </div>
+            <form className="scw-acesso__form" onSubmit={LOGIN.enviar} noValidate>
+              <label>
+                <span>{P.campo}</span>
+                <input
+                  ref={LOGIN.campo}
+                  type="text"
+                  name={P.id === 'organizacao' ? 'usuario' : 'nome'}
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  value={LOGIN.nome}
+                  onChange={(e) => LOGIN.mudarNome(e.target.value)}
+                  aria-invalid={LOGIN.erro ? 'true' : undefined}
+                  aria-describedby={LOGIN.erro ? 'scw-acesso-erro' : undefined}
+                />
+              </label>
+              <label>
+                <span>{T.senha}</span>
+                <input
+                  type="password"
+                  name="senha"
+                  autoComplete="current-password"
+                  value={LOGIN.senha}
+                  onChange={(e) => LOGIN.mudarSenha(e.target.value)}
+                  aria-invalid={LOGIN.erro ? 'true' : undefined}
+                  aria-describedby={LOGIN.erro ? 'scw-acesso-erro' : undefined}
+                />
+              </label>
+              {/* `role="alert"`: anuncia o erro sem tirar o foco do campo. */}
+              {LOGIN.erro && <p className="scw-acesso__erro" id="scw-acesso-erro" role="alert">{LOGIN.erro}</p>}
+              <button type="submit" className="scw-bt" disabled={LOGIN.enviando}>
+                <IconeSCW nome={LOGIN.enviando ? 'carregando' : 'cadeado'} tamanho={26} className={LOGIN.enviando ? 'scw-gira' : ''} />
+                {LOGIN.enviando ? T.conferindo : T.entrar}
               </button>
-              <form className="scw-acesso__cartao scw-acesso__cartao--destaque" onSubmit={enviarOrg} noValidate>
-                <div className="scw-acesso__cabeca">
-                  <span
-                    className="scw-acesso__selo"
-                    aria-hidden="true"
-                    style={{ background: 'var(--scw-amarelo)', color: 'var(--scw-choco)' }}
-                  >
-                    <IconeUi nome="operacao" tamanho={24} />
-                  </span>
-                  <h2 className="scw-h3" id="scw-acesso-titulo">Organização</h2>
-                </div>
-                <span className="scw-acesso__cartao-txt">
-                  Equipe do Sweet &amp; Coffee Week. Vê todas as marcas e move o caminho.
-                </span>
-
-                <label className="scw-campo">
-                  <span>Usuário</span>
-                  <input
-                    ref={campoOrgRef}
-                    type="text"
-                    name="usuario"
-                    autoComplete="username"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    placeholder="ex.: wilkereloi.adm"
-                    value={usuarioOrg}
-                    onChange={(e) => { setUsuarioOrg(e.target.value); if (erroOrg) setErroOrg(null) }}
-                    aria-invalid={erroOrg ? 'true' : undefined}
-                    aria-describedby={erroOrg ? 'scw-acesso-erro-org' : undefined}
-                  />
-                </label>
-
-                <label className="scw-campo">
-                  <span>Senha</span>
-                  <input
-                    type="password"
-                    name="senha"
-                    autoComplete="current-password"
-                    value={senhaOrg}
-                    onChange={(e) => { setSenhaOrg(e.target.value); if (erroOrg) setErroOrg(null) }}
-                    aria-invalid={erroOrg ? 'true' : undefined}
-                    aria-describedby={erroOrg ? 'scw-acesso-erro-org' : undefined}
-                  />
-                </label>
-
-                {/* `role="alert"` para o leitor de tela anunciar sem que o foco saia
-                    do campo — quem errou a senha continua onde precisa digitar. */}
-                {erroOrg && (
-                  <p className="scw-acesso__erro" id="scw-acesso-erro-org" role="alert">
-                    {RECADO[erroOrg]}
-                  </p>
-                )}
-
-                <button type="submit" className="scw-acesso__acao" disabled={enviandoOrg}>
-                  {enviandoOrg ? 'Conferindo…' : 'Entrar no painel'}
-                  {enviandoOrg ? <IconeUi nome="carregando" tamanho={16} className="scw-gira" /> : <IconeUi nome="seta-direita" tamanho={16} />}
-                </button>
-              </form>
-            </>
-          )}
-
-          {passo === 'marca' && (
-            <>
-              <button type="button" className="scw-acesso__link-secundario" onClick={() => setPasso('boasVindas')}>
-                <IconeUi nome="voltar" tamanho={16} />Voltar
-              </button>
-              <form className="scw-acesso__cartao scw-acesso__cartao--marca" onSubmit={enviarMarca} noValidate>
-                <div className="scw-acesso__cabeca">
-                  <span
-                    className="scw-acesso__selo"
-                    aria-hidden="true"
-                    style={{ background: 'var(--scw-cyan)', color: 'var(--scw-choco)' }}
-                  >
-                    <IconeUi nome="loja" tamanho={24} />
-                  </span>
-                  <h2 className="scw-h3" id="scw-acesso-titulo">Participante</h2>
-                </div>
-                <span className="scw-acesso__cartao-txt">
-                  Sua casa. Cadastro do combo, pedidos e a venda de cada dia.
-                </span>
-
-                <label className="scw-campo">
-                  <span>Login da marca</span>
-                  <input
-                    type="text"
-                    name="nome"
-                    autoComplete="username"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    value={nomeMarca}
-                    onChange={(e) => { setNomeMarca(e.target.value); if (erroMarca) setErroMarca(null) }}
-                    aria-invalid={erroMarca ? 'true' : undefined}
-                    aria-describedby={erroMarca ? 'scw-acesso-erro-marca' : undefined}
-                  />
-                </label>
-
-                <label className="scw-campo">
-                  <span>Senha</span>
-                  <input
-                    type="password"
-                    name="senha"
-                    autoComplete="current-password"
-                    placeholder="sua senha"
-                    value={senhaMarca}
-                    onChange={(e) => { setSenhaMarca(e.target.value); if (erroMarca) setErroMarca(null) }}
-                  />
-                </label>
-
-                {/* `role="alert"` para o leitor de tela anunciar sem tirar o foco
-                    do campo — mesmo padrão do formulário da organização. */}
-                {erroMarca && (
-                  <p className="scw-acesso__erro" id="scw-acesso-erro-marca" role="alert">
-                    {RECADO_MARCA[erroMarca]}
-                  </p>
-                )}
-
-                {/* ⚠️ Sem <a href> aqui: a área não existe como link no DOM para
-                    nenhum rastreador — reforça o `Disallow: /marca` do
-                    robots.txt. A navegação real para /marca/ (página estática
-                    fora do bundle, §10.4-b) só acontece em enviarMarca, já
-                    autenticada. */}
-                <button type="submit" className="scw-acesso__acao scw-acesso__acao--marca" disabled={enviandoMarca}>
-                  {enviandoMarca ? 'Conferindo…' : 'Entrar no painel'}
-                  {enviandoMarca ? <IconeUi nome="carregando" tamanho={16} className="scw-gira" /> : <IconeUi nome="seta-direita" tamanho={16} />}
-                </button>
-
-                <button
-                  type="button"
-                  className="scw-acesso__link-secundario"
-                  onClick={() => setMostrarPrimeiro((v) => !v)}
-                  aria-expanded={mostrarPrimeiro}
-                >
-                  Primeiro acesso da marca
-                </button>
-                {mostrarPrimeiro && (
-                  <p className="scw-acesso__pe-texto">
-                    Seu primeiro acesso usa os mesmos dois campos, com a senha que a
-                    organização mandou. Depois de entrar, você escolhe uma sua.
-                  </p>
-                )}
-              </form>
-            </>
-          )}
-        </div>
+              {P.primeiro && (
+                <>
+                  <button type="button" className="scw-acesso__primeiro" onClick={() => setMostrarPrimeiro((v) => !v)} aria-expanded={mostrarPrimeiro}>{P.primeiro.pergunta}</button>
+                  {mostrarPrimeiro && <p className="scw-acesso__nota">{P.primeiro.texto}</p>}
+                </>
+              )}
+            </form>
+          </div>
+        )}
       </div>
     </div>
   )

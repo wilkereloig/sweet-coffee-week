@@ -8,7 +8,7 @@
  * casa só entra provada e aprovada; selo = aprovada E assinante; sem ranking nem níveis.
  *
  * Dois estados, o mesmo código:
- *  - SEM casas (no ar até a primeira casa fechar): espera, como funciona, carimbos.
+ *  - SEM casas (no ar até a primeira casa fechar): a página EmBreve.jsx, com a casca do site.
  *  - DEMONSTRAÇÃO (`?demo`; nenhum link leva até ela): 18 casas FICTÍCIAS de
  *    src/data/guiaDemo.js, com a faixa "Demonstração" no topo.
  * Texto: src/data/conteudo/guia.js. CSS: src/styles/scw-guia.css (prefixo gd-).
@@ -19,6 +19,7 @@ import IconeSCW from '../../components/IconeSCW'
 import { APP, DEMO } from '../../data/conteudo/guia'
 import { useEndereco, useDados, useLista, link, BASE } from './nucleo'
 import { CHOCO, DET, aoClicarLink, tocarGesto } from './partes'
+import EmBreve from './EmBreve'
 import Inicio from './telas/Inicio'
 import Explorar from './telas/Explorar'
 import Casa from './telas/Casa'
@@ -140,9 +141,15 @@ function Topo({ tela, demo, navigate, veioDeDentro }) {
   )
 }
 
+/** Sem casas, a página "em breve" (do site); com casas ou `?demo`, o app. */
 export function GuiaPage({ navigate }) {
-  const endereco = useEndereco()
   const dados = useDados()
+  if (dados && !dados.casas.length) return <EmBreve navigate={navigate} />
+  return <GuiaApp navigate={navigate} dados={dados} />
+}
+
+function GuiaApp({ navigate, dados }) {
+  const endereco = useEndereco()
   const [lista, alternar] = useLista()
   const { tela, id } = endereco
   const passos = React.useRef(0)

@@ -116,7 +116,7 @@ const INSTITUTIONAL_PREVIEW = (() => {
 // Rodapé institucional: páginas onde o SiteFooter aparece. Nunca no painel interno.
 // 'vencedores' fica de fora por ora (Awards publicado ainda não revisado com footer);
 // liberar quando o institucional/Awards forem revisados.
-const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'legal']
+const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'guia', 'legal']
 
 const LEGACY_LOVERS_PATHS = ['/mapa', '/rota', '/participantes']
 const RETIRED_PUBLIC_PATHS = []
@@ -197,7 +197,10 @@ export default function App() {
 
   // Nav mobile (tab bar + menu full-screen): só nas rotas públicas institucionais
   // (mesma lista do rodapé). Fecha o menu ao trocar de rota.
-  const showMobileNav = FOOTER_ROUTES.includes(route) && !soParticipar
+  // O Guia da Doçura vira app com casca e abas próprias (Wilker, 15/12/2026) quando
+  // houver casa; hoje só com `?demo`. Sem casa, é página do site ("em breve", 23/12).
+  const ehGuia = route === 'guia' && new URLSearchParams(window.location.search).has('demo')
+  const showMobileNav = FOOTER_ROUTES.includes(route) && !soParticipar && !ehGuia
   React.useEffect(() => { setMenuOpen(false) }, [route])
 
   // Desde 13/10/2026 Edições usa a casca do site como as outras páginas
@@ -205,9 +208,6 @@ export default function App() {
   // A edição tem casca própria (src/edicao/cartoon/casca.jsx): sem cabeçalho,
   // rodapé e abas institucionais. Aviso de cookies e diálogo de acesso seguem.
   const ehEdicao = route === 'cartoon'
-  // O Guia da Doçura é um app dentro do site (Wilker, 15/12/2026): casca e abas próprias
-  // (src/pages/guia/index.jsx), sem cabeçalho, rodapé e abas do site.
-  const ehGuia = route === 'guia'
   const showShell = !isInternal && !ehEdicao && !ehGuia
 
   // Motor de movimento (src/hooks/useSiteMotion.js): um único ponto para todas
@@ -268,7 +268,7 @@ export default function App() {
           </React.Suspense>
         </ErrorBoundary>
       </main>
-      {FOOTER_ROUTES.includes(route) && <SiteFooter navigate={navigate} route={route} semLinks={soParticipar} />}
+      {FOOTER_ROUTES.includes(route) && !ehGuia && <SiteFooter navigate={navigate} route={route} semLinks={soParticipar} />}
       {showMobileNav && (
         <>
           <MobileTabBar route={route} navigate={navigate} onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />

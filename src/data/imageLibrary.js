@@ -125,20 +125,20 @@ const CAPA_COMBO = {
   '2026.2': '/images/edicoes/2026.2/combos/jolie-cafe-patisserie.webp',
 }
 
-/** Os combos completos do acervo institucional (sem a Cartoon), um por edição. */
-export const combosPorEdicao = () => Object.entries(CAPA_COMBO).filter(([c]) => c !== '2026.2').map(([, src]) => src)
+/** O balcão dos números em "Como apoiar": um combo por edição, diferente da capa e da abertura. */
+export const combosDoBalcao = () => ['2016/09', '2017.1/08', '2017.2/combos/chocolateria-sandra-maia', '2018.1/combos/a-doceria', '2018.2/07', '2019.1/combos/caffeina', '2019.2/combos/caroli-douces',
+  '2020.1/combos/bocaditos', '2020.2/combos/atelier-mine-confeitaria', '2021.1/combos/bocaditos', '2021.2/combos/bocaditos', '2022/combos/cafe-leviz', '2023/combos/daniel-bezerra', '2024/combos/carcara', '2025/combos/canuto-s']
+  .map((f) => `/images/edicoes/${f}.webp`)
 
 /* Abertura da página da edição: dois combos completos, sem personagem nem marca
    de terceiro em destaque, diferentes da capa (que ilustra a história logo
-   abaixo). Escolhidos foto a foto em 22/12/2026. */
+   abaixo). Desde 23/12/2026 (Wilker: "muita foto repetida") são fotos que não
+   aparecem na galeria da edição nem em outra página. */
 const ABERTURA_EDICAO = {
   '2016': ['08', '05'], '2017.1': ['05', '09'], '2018.2': ['06', '02'],
-  '2017.2': ['chocolateria-sandra-maia', 'cecilia-mindelo'], '2018.1': ['a-doceria', 'cecilia-mindelo'],
-  '2019.1': ['caffeina', 'boca-d-agua'], '2019.2': ['caroli-douces', 'boca-d-agua'],
-  '2020.1': ['bocaditos', 'cecilia-mindelo'], '2020.2': ['atelier-mine-confeitaria', 'casa-de-taipa-tapiocaria'],
-  '2021.1': ['bocaditos', 'cafe-brigadeiro'], '2021.2': ['bocaditos', 'caroli-douces'],
-  '2022': ['cafe-leviz', 'bell-s-cafe'], '2023': ['daniel-bezerra', 'carcara'],
-  '2024': ['carcara', 'bolomania'], '2025': ['canuto-s', 'casa-bauducco'],
+  '2017.2': ['08', '06'], '2018.1': ['05', '09'], '2019.1': ['03', '12'], '2019.2': ['06', '12'],
+  '2020.1': ['07', '04'], '2020.2': ['06', '03'], '2021.1': ['02', 'cafe-brigadeiro'], '2021.2': ['10', 'caroli-douces'],
+  '2022': ['02', '03'], '2023': ['05', '11'], '2024': ['05', '06'], '2025': ['11', '12'],
   '2026.1': ['caffe-basilicos', 'wow-cookies'], '2026.2': ['caffe-basilico-s', 'casa-1190-restaurant-e-coffee'],
 }
 
@@ -427,9 +427,9 @@ const HOME = {
   },
   /* O festival em Natal: a cena de cada número (Wilker 22/12). */
   cidade: {
-    combosSold: { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 62%' },
+    combosSold: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
     participations: [['2017.2', '02'], ['2018.2', '02'], ['2019.1', '02'], ['2021.2', '02'], ['2023', '02'], ['2025', '02']].map(([c, n]) => fotoEdicao(c, n, 'Combo')),
-    revenue: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
+    revenue: { src: '/images/participantes-lojas/12.jpg', alt: 'Equipe de uma casa participante do Sweet & Coffee Week', position: 'center 45%' },
   },
   jolie: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
   /* 03 Em registros — pessoas, casas, combos e detalhe, alternados. */
@@ -946,16 +946,16 @@ const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
 const QUERO_PARTICIPAR = {
   /* A escolha (Wilker, 22/12): gente de casa participante × o palco com a marca do parceiro. */
   portas: {
-    casas: { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
+    casas: { src: '/images/participantes-lojas/06.jpg', alt: 'Dupla da Caroli Douces na loja, durante o Sweet & Coffee Week', position: 'center 30%' },
     marcas: { src: '/images/momentos/10.jpg', alt: 'Participantes comemorando no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 40%' },
   },
   heroi: [
-    { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
+    { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 45%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe de uma casa participante com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
   ],
-  /* O feed dos números: um combo de cada edição, da 1ª à Lovers (sem personagem de terceiros). */
-  feed: ['2016/02', '2017.1/01', '2017.2/02', '2018.1/01', '2018.2/02', '2019.1/02', '2019.2/01', '2020.1/01', '2021.1/01', '2021.2/02', '2022/01', '2023/02', '2024/02', '2025/02']
-    .map((f) => `/images/edicoes/${f}.webp`).concat('/images/combos/paneer-patisserie/main.jpg'),
+  /* O mural dos números: fotos de várias edições que só aparecem ali. */
+  feed: ['2017.2/01', '2018.1/12', '2019.1/07', '2019.2/02', '2020.1/02', '2020.2/10', '2022/10', '2023/03', '2024/07', '2025/07', '2018.1/03', '2019.1/06', '2025/10', '2017.2/09', '2024/10']
+    .map((f) => `/images/edicoes/${f}.webp`),
   passos: { src: '/images/combos/paneer-patisserie/photo-11.jpg', alt: 'Calda de morango sendo servida no doce do combo da Paneer Pâtisserie na edição Lovers', position: 'center 55%' },
   proposta: { src: '/images/momentos/09.jpg', alt: 'Participantes no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 30%' },
   /* A nota do combo: doce, salgado e bebida da mesma casa, na edição Lovers. */
@@ -977,38 +977,55 @@ const QUERO_PARTICIPAR = {
     impressos: { tipo: 'fotos', fotos: [{ src: '/images/campanha/08.jpg' }, { src: '/images/campanha/07.jpg' }], alt: 'Mapa impresso da edição Lovers no balcão e balde de pipoca da edição Séries' },
     presskit: { tipo: 'fotos', fotos: [{ src: '/images/onde-aparece/press-kit.webp', position: 'center 60%' }], alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com a etiqueta do festival' },
     vouchers: { tipo: 'fotos', fotos: [{ src: '/images/campanha/06.jpg' }], alt: 'Vouchers, mapa e passaporte da doçura de uma edição do festival' },
-    lovers: { tipo: 'fotos', fotos: [{ src: '/images/sweet-lovers/03.jpg', position: 'center 62%' }, { src: '/images/lovers-publico/08.jpg' }], alt: 'Eline Eulália com Sweet Lovers em casas participantes do festival' },
+    lovers: { tipo: 'fotos', fotos: [{ src: '/images/sweet-lovers/05.jpg', position: 'center 40%' }, { src: '/images/lovers-publico/08.jpg' }], alt: 'Sweet Lovers em casas participantes do festival' },
     entrega: { tipo: 'fotos', fotos: [{ src: '/images/awards-entrega/01.jpg', position: 'center 45%' }, { src: '/images/awards-entrega/05.jpg', position: 'center 45%' }], alt: 'Entrega das placas do Sweet Awards às casas premiadas' },
     resultado: { tipo: 'cartas', fotos: [3, 2, 1].map((n) => `/images/onde-aparece/resultado-${n}.webp`), alt: 'Cards de resultado do Melhor Combo na edição Lovers, do terceiro ao primeiro lugar' },
     vencedores: { tipo: 'fotos', fotos: [{ src: '/images/awards-entrega/03.jpg', position: 'center 62%' }, { src: '/images/awards-entrega/04.jpg', position: '55% center' }], alt: 'Equipes das casas vencedoras com as placas do Sweet Awards' },
   },
   casa: {
-    antes: { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 42%' },
+    antes: { src: '/images/participantes-lojas/09.jpg', alt: 'Dupla de uma casa participante com a roupa do tema da edição', position: 'center 6%' },
     combo: { src: '/images/combos/parma-doces/photo-09.jpg', alt: 'Calda de chocolate sendo despejada no doce do combo da Parma Doces na edição Lovers', position: 'center 55%' },
-    durante: { src: '/images/sweet-lovers/03.jpg', alt: 'Eline Eulália com Sweet Lovers e o mapa do festival numa casa participante', position: 'center 55%' },
-    depois: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
+    durante: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
+    depois: { src: '/images/awards-entrega/04.jpg', alt: 'Entrega do prêmio de 1º lugar do Sweet Awards do Sweet & Coffee Week à Bocaditos', position: 'center 30%' },
   },
   mosaico: {
     principal: [
       { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos numa casa participante do Sweet & Coffee Week', position: 'center 35%' },
-      { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 55%' },
+      { src: '/images/sweet-lovers/04.jpg', alt: 'Sweet Lovers durante uma edição do Sweet & Coffee Week', position: '50% 50%' },
     ],
     gente: { src: '/images/lovers-publico/10.jpg', alt: `Amigas posando numa casa participante ${LOVERS}`, position: 'center 35%' },
     combo: comboMain('just-food-coffee'),
     publico: [{ src: '/images/lovers-publico/05.jpg', alt: `Família posando numa casa participante ${LOVERS}`, position: 'center 40%' }],
-    grupo: { src: '/images/sweet-gift/02.jpg', alt: 'Morango sendo mergulhado no creme de chocolate em um combo do Sweet & Coffee Week', position: 'center 55%' },
+    grupo: { src: '/images/sweet-gift/01.jpg', alt: 'Bandeja com creme de chocolate, frutas, brownies e waffles no Sweet & Coffee Week', position: 'center 55%' },
   },
-  marcas: [{ src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' }],
+  marcas: [{ src: '/images/lovers-publico/04.jpg', alt: 'Grupo de Sweet Lovers reunido durante a edição Lovers do Sweet & Coffee Week', position: 'center 45%' }],
 }
 /* Os seis assuntos do Contato: gente do festival, sem personagem em destaque. */
 const FOTOS_CONTATO = {
-  provar: { src: '/images/lovers-publico/08.jpg', alt: 'Sweet Lovers à mesa com combos da edição Lovers do Sweet & Coffee Week', position: 'center 62%' },
+  provar: { src: '/images/edicoes/2018.1/11.webp', alt: 'Combo servido numa mesa de madeira na edição Namorados do Sweet & Coffee Week', position: 'center 70%' },
   casa: { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: '46% 60%' },
-  marca: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa em uma casa participante do Sweet & Coffee Week', position: 'center 60%' },
-  imprensa: { src: '/images/imprensa/01.jpg', alt: 'Wow Cookies em estúdio de TV, na cobertura de imprensa do Sweet & Coffee Week', position: 'center 30%' },
-  problema: { src: '/images/sweet-lovers/04.jpg', alt: 'Sweet Lovers durante uma edição do Sweet & Coffee Week', position: '50% 50%' },
-  opiniao: { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos em uma casa participante do Sweet & Coffee Week', position: '50% 38%' },
+  marca: { src: '/images/momentos/11.jpg', alt: 'Participantes de mãos juntas no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 70%' },
+  imprensa: { src: '/images/imprensa/02.jpg', alt: 'Participantes do Sweet & Coffee Week em estúdio de TV, na cobertura de imprensa', position: 'center 25%' },
+  problema: { src: '/images/participantes-lojas/10.jpg', alt: 'Dupla numa casa participante do Sweet & Coffee Week', position: 'center 25%' },
+  opiniao: { src: '/images/lovers-publico/06.jpg', alt: 'Amigas posando juntas durante a edição Lovers do Sweet & Coffee Week', position: 'center 40%' },
 }
+/** Página de espera do Guia: um tipo de casa por foto, todas reais do acervo e sem
+    nome de casa à vista (nenhuma foi provada ainda); `prova` = a Eline na cozinha. */
+export function fotosGuia(id) {
+  return {
+    doceria: daEdicao('2018.1', 7), cafeteria: daEdicao('2020.1', 3), confeitaria: daEdicao('2019.2', 9),
+    bolos: { src: '/images/sweet-gift/09.webp', alt: '' }, padaria: daEdicao('2019.1', 8), sorveteria: daEdicao('2023', 12),
+    prova: { src: '/images/imprensa/03.jpg', alt: 'Eline Eulália com outras duas pessoas numa cozinha, com um bolo em fatias', position: '50% 42%' },
+  }[id] || null
+}
+
+/** As duas portas do Painel SCW (AccessDialog). */
+const FOTOS_ACESSO = {
+  organizacao: { src: '/images/participantes-lojas/01.jpg', alt: '', position: '50% 100%' },
+  marca: { src: '/images/awards-entrega/02.jpg', alt: '', position: '50% 40%' },
+}
+export const fotosAcesso = (id) => FOTOS_ACESSO[id] || null
+
 /** Foto de um assunto do Contato (ids de conteudo/contato.js), ou `null`. */
 export function fotosContato(id) {
   return FOTOS_CONTATO[id] || null
@@ -1028,21 +1045,20 @@ const daEdicao = (code, n) => editionPhotos(code)[n - 1]
 export function fotosCuriosidades(parte) {
   const solta = (src, alt, position = 'center') => ({ src: `/images/${src}`, alt, position })
   return {
-    convite: () => ({
-      teste: [daEdicao('2025', 2), daEdicao('2019.1', 2), daEdicao('2016', 8)],
-      direto: solta('lovers-publico/07.jpg', 'Sweet Lovers à mesa numa casa participante', 'center 62%'),
-    }),
+    convite: () => solta('lovers-publico/08.jpg', 'Quatro Sweet Lovers à mesa com os combos da edição Lovers', 'center 62%'),
     teste: () => ({
       ano: daEdicao('2016', 1), tema: daEdicao('2017.1', 2), mesa: daEdicao('2019.2', 3),
-      mais: solta('lovers-publico/08.jpg', '', 'center 60%'), coxinha: daEdicao('2025', 2), pontas: daEdicao('2016', 6),
-      awards: solta('awards-entrega/01.jpg', '', 'center 30%'), falso: solta('lovers-publico/03.jpg', '', 'center 60%'),
+      mais: daEdicao('2019.1', 9), coxinha: daEdicao('2025', 2), pontas: daEdicao('2016', 6),
+      awards: solta('awards-entrega/01.jpg', '', 'center 30%'), falso: daEdicao('2018.1', 6),
       gift: solta('sweet-gift/02.jpg', ''), combos: daEdicao('2018.1', 1),
     }),
-    nota: () => solta('lovers-publico/08.jpg', 'Sweet Lovers à mesa com os combos do festival', 'center 60%'),
-    mural: () => ({
-      2016: daEdicao('2016', 4), '2017.2': daEdicao('2017.2', 5), '2019.1': daEdicao('2019.1', 2),
-      '2019.2': daEdicao('2019.2', 3), '2020.1': daEdicao('2020.1', 5), '2021.2': daEdicao('2021.2', 2), 2022: { ...daEdicao('2022', 7), position: 'center 88%' },
-      2023: daEdicao('2023', 2), 2024: daEdicao('2024', 8), '2026.1': daEdicao('2026.1', 3),
+    nota: () => solta('sweet-lovers/05.jpg', 'Sweet Lovers posando juntas numa casa participante', 'center 40%'),
+    /* As fotos das cartas não aparecem em nenhum outro lugar do site. */
+    cartas: () => ({
+      2016: { ...daEdicao('2016', 10), position: 'center 58%' }, '2017.1': daEdicao('2017.1', 10), '2017.2': daEdicao('2017.2', 12), '2019.1': daEdicao('2019.1', 5),
+      '2019.2': daEdicao('2019.2', 7), '2020.1': daEdicao('2020.1', 11), '2020.2': daEdicao('2020.2', 12), '2021.2': daEdicao('2021.2', 3),
+      2022: daEdicao('2022', 8), 2023: daEdicao('2023', 9), 2024: { ...daEdicao('2024', 11), position: 'center 78%' },
+      '2026.1': solta('combos/paneer-patisserie/photo-03.jpg', 'Combo da Paneer Pâtisserie na edição Lovers'),
     }),
   }[parte]()
 }

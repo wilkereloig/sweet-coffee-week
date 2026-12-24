@@ -107,7 +107,8 @@ test('detalhe: fotos, história, marcas e vizinhas de cada edição', () => {
       assert.equal(new Set(nomes).size, nomes.length, `${e.code}: marca repetida na galeria`)
       assert.ok(d.fotos.every((f) => f.src.startsWith(`/images/edicoes/${e.code}/combos/`) || (e.code === '2026.1' && f.src.startsWith('/images/combos/'))), `${e.code}: foto de outra edição`)
     } else {
-      assert.ok(d.fotos.length >= 11, `${e.code}: galeria`)
+      assert.ok(d.fotos.length >= 8, `${e.code}: galeria`)
+      assert.ok(d.fotosHeroi.every((h) => !d.fotos.some((f) => f.src === h.src)), `${e.code}: foto da abertura repetida na galeria`)
       assert.ok(d.fotos.every((f) => f.src.startsWith(`/images/edicoes/${e.code}/`)), `${e.code}: foto de outra edição`)
     }
     assert.equal(d.participantes.length, d.n)

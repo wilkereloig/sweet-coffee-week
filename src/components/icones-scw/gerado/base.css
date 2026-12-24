@@ -409,4 +409,7 @@
 .vai .i-play .pl{animation-name:ic-play-pl;transform-origin:24px 24px}
 @keyframes ic-play-ci{0%,34%{transform:scale(1);}54%{transform:scale(1.06);}74%{transform:scale(1);}100%{transform:none;opacity:1;stroke-dashoffset:0}}
 .vai .i-play .ci{animation-name:ic-play-ci;transform-origin:24px 24px}
+.i-virar{--t:1000ms}
+@keyframes ic-virar-vr{0%{transform:none}72%{transform:rotate(192deg)}100%{transform:rotate(180deg)}}
+.vai .i-virar .vr{animation-name:ic-virar-vr;transform-origin:24px 24px}
 }

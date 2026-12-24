@@ -1,9 +1,8 @@
 /* Início do Guia: busca, tipos de casa, "Para quê?", aberto agora, roteiros, novas,
-   produtos e notícias. Sem casas (estado real), mostra a espera e como funciona. */
+   produtos e notícias. Sem casas, a página é a EmBreve.jsx. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
-import { APP, ABERTURA, ESPERA, ROTEIROS, PRODUTOS, NOTICIAS, DEMO, NATAL } from '../../../data/conteudo/guia'
-import { INSTAGRAM_URL } from '../../../config/channels'
+import { APP, ROTEIROS, PRODUTOS, NOTICIAS, DEMO, NATAL } from '../../../data/conteudo/guia'
 import { link, ir, saudacao, estaAberta } from '../nucleo'
 import { CartaoCasa, Faixa, CHOCO, DET, aoClicarLink, tocarGesto } from '../partes'
 
@@ -141,22 +140,6 @@ function CartaoSobre() {
 
 export default function Inicio({ dados, lista, alternar }) {
   const { casas, roteiros, produtos, noticias } = dados
-  if (!casas.length) {
-    return (
-      <div className="gd-tela gd-inicio">
-        <header className="gd-ola">
-          <h1 className="gd-h1">{ABERTURA.preparo.titulo}</h1>
-          <p className="gd-lead">{ABERTURA.preparo.lead}</p>
-        </header>
-        <div className="gd-espera">
-          <IconeSCW nome="relogio" cor={CHOCO} cor2={DET} tamanho={36} />
-          <div><h2 className="gd-h2">{ESPERA.titulo}</h2><p>{ESPERA.texto}</p>
-            <a className="gd-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{ABERTURA.instagram}</a></div>
-        </div>
-        <CartaoSobre />
-      </div>
-    )
-  }
   const abertas = casas.filter(estaAberta)
   const novas = casas.filter((c) => c.selos.includes('nova'))
   return (

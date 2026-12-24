@@ -162,10 +162,13 @@ export function detalhe(code) {
     // da edição (2016, 2017.1, 2018.2), sem atribuir participante.
     ...(() => {
       const combos = editionCombos(code)
-      /* Abre no combo da capa e nos da abertura; os outros seguem em ordem alfabética. */
-      const frente = [editionComboCover(code), ...editionHero(code)].map((f) => f?.src)
-      const lugar = (c) => (frente.indexOf(c.src) + 1 || frente.length + 1)
-      return combos.length ? { fotos: combos.slice().sort((a, b) => lugar(a) - lugar(b)), porMarca: true } : { fotos: editionPhotos(code), porMarca: false }
+      /* A capa e as duas fotos do texto já estão à vista logo acima: na lista por
+         marca vão para o fim; na de registros, saem (23/12/2026). */
+      const vistas = [editionComboCover(code), ...editionHero(code)].map((f) => f?.src)
+      const nova = (f) => !vistas.includes(f.src)
+      return combos.length
+        ? { fotos: [...combos.filter(nova), ...combos.filter((c) => !nova(c))], porMarca: true }
+        : { fotos: editionPhotos(code).filter(nova), porMarca: false }
     })(),
     fotosHeroi: editionHero(code),
     narrativa: EDICOES_NARRATIVA[code] || {},

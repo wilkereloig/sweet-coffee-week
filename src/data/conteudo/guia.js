@@ -17,9 +17,29 @@ export const ABERTURA = {
   busca: 'Buscar casa, doce ou bairro',
 }
 
-export const ESPERA = {
-  titulo: 'As primeiras casas entram em breve.',
-  texto: 'Cada casa só entra depois da prova. Quando as primeiras forem aprovadas, elas aparecem aqui e no Instagram.',
+/* A página enquanto nenhuma casa entrou (EmBreve.jsx). */
+export const BREVE = {
+  titulo: 'O Guia da Doçura está chegando.',
+  espera: 'As primeiras aparecem aqui em breve.',
+  pausar: 'Pausar a bússola',
+  tocar: 'Girar a bússola',
+  /* Em ordem no relógio, a partir do alto. */
+  tipos: [
+    { id: 'doceria', nome: 'Doceria', alt: 'Sobremesa com calda de frutas vermelhas' },
+    { id: 'cafeteria', nome: 'Cafeteria', alt: 'Xícara de café ao lado de salgados e trufas' },
+    { id: 'confeitaria', nome: 'Confeitaria', alt: 'Cupcake com cobertura azul' },
+    { id: 'bolos', nome: 'Bolos', alt: 'Fatia de bolo com cobertura e calda de caramelo' },
+    { id: 'padaria', nome: 'Padaria', alt: 'Croissant servido com café' },
+    { id: 'sorveteria', nome: 'Sorveteria', alt: 'Bola de sorvete com massa folhada e morango' },
+  ],
+  fazer: {
+    titulo: 'O que você vai fazer com ele.',
+    lista: [
+      { desenho: 'binoculos', cor: 'amarelo', titulo: 'Achar onde ir', texto: 'Pelo tipo de casa, pela ocasião, pelo bairro ou no mapa.' },
+      { desenho: 'pin-coracao', cor: 'ciano', titulo: 'Guardar para depois', texto: 'Toque no coração e a casa entra na sua lista.' },
+      { desenho: 'carimbo', cor: 'laranja', titulo: 'Juntar carimbos', texto: 'Visite, carimbe na loja e ganhe presente dos parceiros do Guia.' },
+    ],
+  },
 }
 
 export const LISTA = {

@@ -18,7 +18,7 @@ const BASE = `casa laco medalha loja megafone envelope usuario mais cafe festa g
  sanduiche bebida-gelada estrela foto atendimento play pausa manga-confeitar coracao pessoas trajeto depoimento
  pin tema lapis instagram edicao seta seta-direita seta-esquerda seta-cima curadoria avaliacao trofeu apoio apoiador compra
  documento historico moedas pao-de-queijo coxinha busca fechar abrir recolher feito erro alerta info sucesso duvidas
- imprensa relogio calendario link-externo voltar menu carregando operacao cadeado download compartilhar alcance`.split(/\s+/)
+ imprensa relogio calendario link-externo voltar menu carregando operacao cadeado download compartilhar alcance virar`.split(/\s+/)
 const nomes = Object.keys(D)
 const faltam = BASE.filter((n) => !D[n])
 if (faltam.length) { console.error('sem desenho: ' + faltam.join(', ')); process.exit(1) }

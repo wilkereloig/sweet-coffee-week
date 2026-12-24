@@ -1,28 +1,23 @@
 import React from 'react'
-import { Botao } from '../../components/Botao'
 import { FotoAcervo } from '../../components/FotoAcervo'
 import { fotosCuriosidades } from '../../data/imageLibrary'
-import { CONVITE as T } from '../../data/conteudo/curiosidades'
+import { TESTE, CONVITE as T } from '../../data/conteudo/curiosidades'
 
-/* A entrada de Curiosidades (Wilker 22/12): convida ao teste e deixa passar
-   direto. Dois caminhos, na mesma tela. CSS: `.cu-convite*` em scw-blocos.css. */
-const FOTOS = fotosCuriosidades('convite')
-
-export function Convite({ ir }) {
+/* O espaço do teste dentro de Curiosidades (Wilker, 23/12/2026): a primeira
+   pergunta já está aqui. Responder abre o teste com ela contada.
+   CSS: `.cu-convite*` em scw-curiosidades.css. */
+export function Convite({ pergunta, responder }) {
   return (
-    <section className="cu-tela cu-convite" aria-labelledby="cu-titulo">
-      <div className="cu-convite__teste">
+    <section className="scw-secao cu-convite" aria-labelledby="cu-convite-titulo">
+      <div className="cu-convite__caixa">
+        <div className="cu-convite__foto"><FotoAcervo foto={fotosCuriosidades('convite')} papel="palco" /></div>
         <div className="cu-convite__texto">
-          <h1 id="cu-titulo">{T.titulo}</h1>
+          <h2 id="cu-convite-titulo">{T.titulo}</h2>
           <p>{T.lead}</p>
-          <Botao desenho="duvidas" claro href="/curiosidades/teste" onClick={ir('/curiosidades/teste')}>{T.fazer}</Botao>
+          <h3>{TESTE.perguntas[pergunta.id].texto()}</h3>
+          <ul>{pergunta.opcoes.map((o) => <li key={o.nome}><button type="button" onClick={() => responder(o)}>{o.nome}</button></li>)}</ul>
         </div>
-        <div className="cu-convite__fotos">{FOTOS.teste.map((f, i) => <FotoAcervo key={f.src} foto={f} prioridade={i === 0} />)}</div>
       </div>
-      <a className="cu-convite__direto" href="/curiosidades/todas" onClick={ir('/curiosidades/todas')}>
-        <FotoAcervo foto={FOTOS.direto} />
-        <span><b>{T.direto}</b><small>{T.diretoTexto}</small></span>
-      </a>
     </section>
   )
 }

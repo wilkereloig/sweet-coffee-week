@@ -4,7 +4,7 @@ import IconeSCW from '../IconeSCW'
 import { PausaFotos } from '../HeroFotos'
 import { useCiclo } from '../../hooks/useCiclo'
 import { useContagem } from '../../hooks/useContagem'
-import { combosPorEdicao, fotoAte } from '../../data/imageLibrary'
+import { combosDoBalcao, fotoAte } from '../../data/imageLibrary'
 
 /* ============================================================================
    Números vivos (Wilker, 18 e 23/12: visualizações no Instagram, combos vendidos
@@ -15,7 +15,7 @@ import { combosPorEdicao, fotoAte } from '../../data/imageLibrary'
    Tudo anda aos passos do mesmo relógio (`useCiclo`), com peso e descanso.
    `vistas` | `combos` | `valor` = { antes, valor, depois, mede }.
    ========================================================================= */
-const COMBOS = combosPorEdicao()
+const COMBOS = combosDoBalcao()
 const ITENS = ['Doce', 'Salgado', 'Bebida']
 const mod = (a, b) => ((a % b) + b) % b
 

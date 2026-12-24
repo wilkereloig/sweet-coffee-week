@@ -28,7 +28,7 @@ export function metaForPath(path) {
   if (p.startsWith('/curiosidades/teste'))
     return { title: `Quanto você conhece do festival? | ${BASE}`, description: 'Dez perguntas sobre dez anos de Sweet & Coffee Week, com a sua nota no fim.' }
   if (p.startsWith('/curiosidades'))
-    return { title: `Curiosidades | ${BASE}`, description: 'Faça o teste sobre o festival ou veja direto as histórias das edições e todas as casas que já passaram pelo Sweet & Coffee Week.' }
+    return { title: `Curiosidades | ${BASE}`, description: 'As histórias que pouca gente conhece do Sweet & Coffee Week, o que cada casa já criou em cada edição e um teste para saber quanto você conhece do festival.' }
   if (p.startsWith('/guia-da-docura'))
     return { title: `Guia da Doçura | ${BASE}`, description: 'Um guia das casas de doce, café e bolo de Natal que valem a visita, escolhidas pelo festival. Em preparação.' }
   const premiada = /^\/sweet-awards\/([^/?#]+)/.exec(p)
