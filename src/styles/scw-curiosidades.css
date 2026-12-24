@@ -12,15 +12,20 @@
 .cu-cartas h1 { max-width: 16ch; }
 .scw-raiz .cu-cartas__lead { margin: 18px 0 clamp(28px, 3vw, 44px); }
 .scw-raiz .cu-cartas__lista { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.cu-carta { --verso: var(--scw-amarelo); --verso-tinta: var(--scw-choco); grid-column: span 4; height: clamp(380px, 31vw, 520px); perspective: 1600px; }
+.cu-carta { --verso: var(--scw-amarelo); --verso-tinta: var(--scw-choco); grid-column: span 4; height: clamp(380px, 31vw, 520px); }
 .cu-carta:nth-child(10n + 1), .cu-carta:nth-child(10n + 7) { grid-column: span 7; }
 .cu-carta:nth-child(10n + 2), .cu-carta:nth-child(10n + 6) { grid-column: span 5; }
 .cu-carta:nth-child(6n + 2) { --verso: var(--scw-ciano); }
 .cu-carta:nth-child(6n + 3) { --verso: var(--scw-roxo); --verso-tinta: var(--scw-creme); }
 .cu-carta:nth-child(6n + 4) { --verso: var(--scw-laranja); }
 .cu-carta:nth-child(6n + 6) { --verso: var(--scw-choco); --verso-tinta: var(--scw-creme); }
-.cu-carta__giro { position: relative; height: 100%; transform-style: preserve-3d; transition: transform var(--mo-longo) var(--mo-mola); }
-.cu-carta[data-virada] .cu-carta__giro { transform: rotateY(180deg); }
+/* Cada face gira sozinha e some no meio do giro (`visibility`): o Safari não esconde
+   as costas da carta só com `backface-visibility` e mostrava o texto espelhado. */
+.cu-carta__giro { position: relative; height: 100%; perspective: 1600px; }
+.scw-raiz :is(.cu-carta__frente, .cu-carta__verso) { transition: transform var(--mo-longo) var(--mo-mola), visibility 0s 200ms; }
+.scw-raiz .cu-carta__verso, .scw-raiz .cu-carta[data-virada] .cu-carta__frente { visibility: hidden; }
+.scw-raiz .cu-carta[data-virada] .cu-carta__frente { transform: rotateY(-180deg); }
+.scw-raiz .cu-carta[data-virada] .cu-carta__verso { visibility: visible; transform: none; }
 .scw-raiz :is(.cu-carta__frente, .cu-carta__verso) { position: absolute; inset: 0; overflow: hidden; border-radius: var(--scw-r); backface-visibility: hidden; -webkit-backface-visibility: hidden; cursor: pointer; }
 .scw-raiz .cu-carta__frente { display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; padding: 0; border: 0; background: var(--scw-bege); color: var(--scw-choco); text-align: left; }
 .cu-carta__foto { overflow: hidden; }
@@ -106,7 +111,7 @@
   .scw-raiz .cu-casa__lista .cu-casa__logo { width: 48px; height: 48px; }
 }
 @media (max-width: 700px) {
-  .scw-raiz .cu-tela { padding-top: 124px; padding-bottom: 24px; }
+  .scw-raiz .cu-tela { padding-top: 150px; padding-bottom: 24px; }
   .scw-raiz .cu-cartas__lista { display: flex; gap: 12px; margin: 0 calc(-1 * var(--scw-trilho, 20px)); padding: 0 var(--scw-trilho, 20px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--scw-trilho, 20px); scrollbar-width: none; }
   .scw-raiz .cu-cartas__lista::-webkit-scrollbar { display: none; }
   .cu-carta:nth-child(n) { flex: 0 0 82%; height: 450px; scroll-snap-align: start; }
@@ -118,7 +123,7 @@
   .scw-raiz .cu-casa__faixa { --alto: 280px; margin-left: calc(-1 * var(--scw-trilho, 20px)); padding-left: var(--scw-trilho, 20px); scroll-padding-left: var(--scw-trilho, 20px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cu-carta__giro, .scw-raiz .cu-carta__foto img, .scw-raiz .cu-casa__foto img { transition: none; }
+  .scw-raiz :is(.cu-carta__frente, .cu-carta__verso), .scw-raiz .cu-carta__foto img, .scw-raiz .cu-casa__foto img { transition: none; }
   .cu-casa__historia { animation: none; }
 }
 

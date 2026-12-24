@@ -19,7 +19,12 @@ function Carta({ c, i, ir }) {
   const mexeu = React.useRef(false)
   const id = `cu-carta-${i}`
   const virar = (v) => { mexeu.current = true; setVirada(v) }
-  React.useEffect(() => { if (mexeu.current) (virada ? verso : frente).current?.focus({ preventScroll: true }) }, [virada])
+  React.useEffect(() => {
+    if (!mexeu.current) return undefined
+    /* A face só aceita foco depois de aparecer, no meio do giro. */
+    const t = setTimeout(() => (virada ? verso : frente).current?.focus({ preventScroll: true }), 240)
+    return () => clearTimeout(t)
+  }, [virada])
   return (
     <li className="cu-carta" data-virada={virada || undefined}>
       <div className="cu-carta__giro">
