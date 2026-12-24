@@ -1,29 +1,11 @@
-/* Pódio em lista (blocos/PodioLista.jsx): celular e tablet em pé. */
-.scw-raiz .scw-podios { display: grid; gap: 22px 24px; margin: 0; padding: 0; list-style: none; }
+/* Pódio em lista (components/blocos/PodioLista.jsx): um CardGaleria por categoria. */
+.scw-raiz .scw-podios { display: grid; gap: 36px 24px; margin: 0; padding: 0; list-style: none; }
 .scw-raiz .scw-podios__trilha { margin: 0 0 20px; padding-top: 16px; border-top: 2px solid currentColor; font: 900 24px/1.1 var(--scw-font-slab); letter-spacing: -.025em; }
 .scw-raiz .scw-podios + .scw-podios__trilha { margin-top: 44px; }
-.scw-raiz .scw-podios__nome { margin: 0 0 8px; font: 900 21px/1.1 var(--scw-font-slab); letter-spacing: -.02em; }
-.scw-podios__corpo { display: grid; grid-template-columns: 44% minmax(0, 1fr); overflow: hidden; border-radius: 20px; }
-/* Empate: a lista cresce e a foto ganha largura, para o combo não sumir no corte;
-   com cinco ou mais, ela vai para cima. */
-.scw-podios__corpo.is-4 { grid-template-columns: 48% minmax(0, 1fr); }
-.scw-raiz .is-4 ol { grid-auto-rows: minmax(44px, 1fr); }
-.scw-podios__corpo.is-muitos { grid-template-columns: minmax(0, 1fr); }
-.is-muitos .scw-podios__foto { aspect-ratio: 5 / 3; }
-.scw-podios__foto { position: relative; display: grid; place-items: center; min-height: 150px; background: var(--scw-bege); color: var(--scw-choco); }
-.scw-raiz .scw-podios__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scw-raiz .scw-podios__foto img.is-logo { inset: 16%; width: 68%; height: 68%; object-fit: contain; }
-.scw-podios__foto .scw-inicial { font: 900 56px/1 var(--scw-font-slab); }
-.scw-raiz .scw-podios ol { display: grid; grid-auto-rows: minmax(50px, 1fr); margin: 0; padding: 0; list-style: none; }
-.scw-podios ol li { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 4px; padding: 4px 10px; background: var(--chao); color: var(--scw-choco); }
-.scw-podios ol li.is-lugar-1 { --chao: var(--scw-lugar-1); }
-.scw-podios ol li.is-lugar-2 { --chao: var(--scw-lugar-2); }
-.scw-podios ol li.is-lugar-3 { --chao: var(--scw-lugar-3); }
-.scw-podios ol b { font: 900 27px/1 var(--scw-font-slab); letter-spacing: -.05em; }
-.scw-podios ol li > span { font: 700 16px/1.18 var(--scw-font-texto); text-wrap: balance; }
-@media (min-width: 600px) { .scw-raiz .scw-podios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 350px) {
-  .scw-podios__corpo.is-4 { grid-template-columns: 42% minmax(0, 1fr); }
-  .scw-podios ol li { grid-template-columns: 34px minmax(0, 1fr); gap: 2px; padding-inline: 7px; }
-  .scw-podios ol li > span { font-size: 15px; letter-spacing: -.025em; }
+.scw-raiz .scw-podios__nome { margin: 0 0 12px; font: 900 clamp(24px, 6.6vw, 34px)/1.1 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
+.scw-podios__cat { --cg-foto-max: max(190px, calc(100svh - 412px - var(--scw-base-ocupada, 0px))); }
+@media (min-width: 700px) {
+  .scw-raiz .scw-podios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scw-raiz .scw-podios__nome { font-size: 26px; }
+  .scw-podios__cat:nth-child(even) { --cg-tempo: 4.6s; } /* dois lado a lado nunca viram juntos */
 }

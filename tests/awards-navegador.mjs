@@ -175,7 +175,7 @@ async function leitura ([w, h, edicoes]) {
         lado: document.documentElement.scrollWidth - innerWidth,
         h1: document.querySelectorAll('h1').length,
         cortado,
-        cliques: pg.querySelectorAll('[role="tab"], dialog, .scw-faixa, .aw-lida button, [hidden]').length,
+        cliques: [...pg.querySelectorAll('[role="tab"], dialog, .scw-faixa, .aw-lida button, [hidden]')].filter((x) => !x.closest('.scw-cg')).length,
         edicoes: [...pg.querySelectorAll('.aw-estante a')].filter((a) => cx(a).height >= 44 && cx(a).width >= 44).length,
         cats: [...pg.querySelectorAll('.scw-podios__cat')].filter((c) => cx(c).height > 90).length,
         lugares: pg.querySelectorAll('.scw-podios ol li').length,

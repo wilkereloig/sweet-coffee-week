@@ -64,12 +64,8 @@
   /* Fotos: uma grande por vez (no tablet, duas), com o controle embaixo. */
   .ed-lida .edx-gal { display: block; min-height: 0; container-type: inline-size; }
   .ed-lida .edx-gal__corpo { display: block; }
-  .scw-raiz .ed-lida .edx-gal__faixa { margin: 0; }
-  .ed-lida .edx-gal__visor, .ed-lida .edx-gal.is-deitada .edx-gal__visor { width: 100%; height: auto; border-radius: 20px; }
-  .ed-lida .edx-gal__foto { animation: none !important; }
-  .ed-lida .edx-gal__nome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 48px; margin-top: 8px; }
-  .scw-raiz .ed-lida .edx-gal__marca { font-size: clamp(20px, 5.4vw, 28px); }
-  .ed-lida .edx-gal__nome .scw-ig { min-height: 44px; font-size: 15px; }
+  .ed-lida .edx-gal .scw-cg { --cg-foto-max: max(200px, calc(100svh - 376px - var(--scw-base-ocupada, 0px))); }
+  .ed-lida .edx-gal .scw-cg.is-deitada .scw-cg__foto img[data-inteira] { object-fit: contain; }
   .scw-raiz .ed-lida .edx-gal__nota { margin-top: 12px; }
 
   /* Marcas: todas à vista, em duas colunas; tocar abre o Instagram da casa. */
@@ -109,7 +105,6 @@
   .scw-raiz .ed-cartao.is-largo { height: 200px; }
   .ed-lida > .ed-lida__foto { aspect-ratio: 16 / 10 !important; }
   .ed-lida__parte .ed-lida__foto { max-height: 460px; width: 100%; }
-  .scw-raiz .ed-lida .edx-gal__faixa { --cabem: 2; }
   .scw-raiz .ed-lida__marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* Celular estreito (320): o nome precisa de mais largura que a foto. */

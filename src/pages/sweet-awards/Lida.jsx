@@ -72,7 +72,7 @@ export function Lida({ abre, estante: Estante, edicoes, ed, path, lovers, ir, na
             <p>{ed.periodo}</p>
           </div>
         </header>
-        <PodioLista key={`p-${code}`} nivel={3} cats={cats} trilhas={TRILHAS} fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)} logoDe={logoDaMarca} />
+        <PodioLista key={`p-${code}`} nivel={3} deitada={code !== '2026.2'} cats={cats} trilhas={TRILHAS} fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)} logoDe={logoDaMarca} />
         {ed.mencao && <div className="aw-lida__extra"><h3>{PODIOS.mencaoTitulo(ed.mencao.categoria)}</h3><Mencao nomes={ed.mencao.nomes} /></div>}
         {code === '2026.2' && <div className="aw-lida__extra"><h3>{LOVERS.titulo}</h3><Lovers pessoas={lovers} /></div>}
         {notas.length > 0 && <p className="aw-lida__nota">{notas.join(' ')}</p>}

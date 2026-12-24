@@ -74,7 +74,7 @@ export function EdicaoLida({ code, ir, aoTopo, navigate }) {
       {awards?.cats.length > 0 && (
         <section className="ed-lida__parte is-podio" {...ids('podio')}>
           <h3 id={`lida-podio-${code}`} className="scw-h2">{PAGINA.abas.podio[0]}</h3>
-          <PodioLista cats={catsComNome(awards.cats)} trilhas={PODIOS.trilhas} fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)} logoDe={logoDaMarca} />
+          <PodioLista deitada={code !== '2026.2'} cats={catsComNome(awards.cats)} trilhas={PODIOS.trilhas} fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)} logoDe={logoDaMarca} />
           {awards.mencao && <p className="ed-lida__nota"><b>{PODIOS.mencao(awards.mencao.categoria)}</b> {awards.mencao.nomes.join(', ')}.</p>}
         </section>
       )}

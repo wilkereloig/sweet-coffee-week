@@ -23,20 +23,9 @@
   .scw-raiz .hm .hm-ult__palco.is-podio { padding-bottom: 0; }
   .scw-raiz .is-podio .scw-podio__topo { margin: 0 0 20px; }
   .scw-raiz .is-podio .scw-podio__nome { font-size: clamp(30px, 8.2vw, 44px); }
-  /* Um card só: foto, lugar, nome e logo passam juntos; a barrinha fica embaixo. */
-  .hm-podio__card { position: relative; height: clamp(290px, calc(100svh - 290px - var(--scw-safe-b)), calc(100vw + 165px)); overflow: hidden; border-radius: var(--scw-r-cel); }
-  .hm-podio__lugar { display: flex; flex-direction: column; height: 100%; background: var(--chao); color: var(--scw-choco); }
-  .hm-podio__lugar.is-lugar-1 { --chao: var(--scw-lugar-1); }
-  .hm-podio__lugar.is-lugar-2 { --chao: var(--scw-lugar-2); }
-  .hm-podio__lugar.is-lugar-3 { --chao: var(--scw-lugar-3); }
-  .hm-podio__foto { position: relative; flex: 1 1 0; min-height: 0; }
-  .scw-raiz .hm-podio__foto > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-  .scw-raiz .hm-podio__logo { position: absolute; top: 14px; left: 14px; width: 72px; height: 72px; border: 3px solid var(--scw-creme); border-radius: 50%; }
-  .scw-raiz .hm-podio__quem { display: flex; align-items: center; gap: 14px; flex: none; min-height: 118px; margin: 0; padding: 12px 20px 40px; font: 700 21px/1.18 var(--scw-font-texto); text-wrap: balance; }
-  .hm-podio__quem b { flex: none; font: 900 54px/1 var(--scw-font-slab); letter-spacing: -.03em; text-box: trim-both cap alphabetic; }
-  .scw-raiz .hm-podio .scw-gcard__barra { bottom: 4px; background: none; }
-  .hm-podio .scw-gcard__barra i { background: var(--scw-choco); opacity: .35; }
-  .hm-podio .scw-gcard__barra [aria-current] i { background: var(--scw-choco); opacity: 1; }
+  /* Um card só (CardGaleria): foto, lugar, nome e logo passam juntos. */
+  .hm-podio { --cg-foto-max: max(180px, calc(100svh - 426px - var(--scw-safe-b))); }
+  .scw-raiz .hm-podio .scw-podio__nome { margin: 0 0 18px; }
 
   /* ---- Super Sweet Lovers: os três juntos, iguais */
   .scw-raiz .is-lovers .scw-pessoas { display: flex; flex-direction: column; margin: 0; text-align: left; }
@@ -108,7 +97,7 @@
 }
 /* Tablet em pé */
 @media (min-width: 701px) and (max-width: 900px) {
-  .hm-podio__card { height: 520px; }
+  .hm-podio { max-width: 520px; }
   .scw-raiz .hm-caminho.hm-caminho { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
   .scw-raiz .hm-caminho__passo { --foto: 17vw; }
   .scw-raiz .hm-caminho__passo h3 { font-size: 23px; }

@@ -1,12 +1,12 @@
 import React from 'react'
-import { ControleFaixa } from '../../../components/ControleFaixa'
+import { CardGaleria } from '../../../components/blocos/CardGaleria'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
 import { TEXTOS } from '../../../data/conteudo/edicoes'
 import { SetaVolta, Xis } from '../icones'
 import { teclaDaGaleria } from '../teclado'
 import { useCelular } from '../useCelular'
-import { instagramDaMarca } from '../../../data/imageLibrary'
+import { instagramDaMarca, logoDaMarca } from '../../../data/imageLibrary'
 
 /*
  * GALERIA DA EDIÇÃO — um combo de cada marca participante (`porMarca`), com o
@@ -16,10 +16,10 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
  * Computador: a foto grande num visor 5:4, ou 4:5 nas edições de foto em pé (`cover`, com o ponto focal) e,
  * ao lado, os controles, o nome da marca e o mural com todas as fotos. O mural
  * termina na mesma linha da foto grande, com 11 ou com 34 fotos (`linhasDoMural`).
- * Celular: uma foto inteira por vez, passada com o dedo (rolagem nativa da
- * faixa) ou pelo controle embaixo dela (ControleFaixa).
+ * Celular: um CardGaleria só, em que foto, nome e logo da marca passam sozinhos,
+ * com pausa e setas (Wilker, 24/12/2026: "não é para ser um carrossel que eu fique passando").
  *
- * Só anda por escolha: sem autoplay. As setas do teclado trocam a foto apenas
+ * No computador só anda por escolha: sem autoplay. As setas do teclado trocam a foto apenas
  * com o foco DENTRO da galeria (`data-teclas-proprias`) — a página não captura
  * teclas nem gestos. A troca é sempre em transição: a foto anterior fica
  * embaixo até a nova carregar.
@@ -73,7 +73,6 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
   const fechar = React.useRef(null)
   const palco = React.useRef(null)
   const mural = React.useRef(null)
-  const faixa = React.useRef(null)
   const n = fotos.length
 
   const mostrar = React.useCallback((k) => {
@@ -82,40 +81,9 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
     setI(k)
   }, [i])
 
-  const rolarFaixa = (k, suave = true) => {
-    const f = faixa.current
-    const alvo = f && f.children[k]
-    if (!alvo) return
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    f.scrollTo({ left: alvo.offsetLeft - f.children[0].offsetLeft, behavior: suave && !calmo ? 'smooth' : 'auto' })
-  }
-
   const ir = (k) => {
-    const alvo = ((k % n) + n) % n
-    mostrar(alvo)
-    // Com a foto inteira aberta a faixa está coberta: vai direto.
-    if (celular) rolarFaixa(alvo, !aberta)
+    mostrar(((k % n) + n) % n)
   }
-
-  // Celular: a foto que parou no começo da faixa é a atual. Espera a rolagem
-  // assentar, para a seta não passar pelo meio do caminho.
-  const espera = React.useRef(0)
-  const aoRolar = () => {
-    clearTimeout(espera.current)
-    espera.current = setTimeout(() => {
-      const f = faixa.current
-      if (!f || !f.children.length) return
-      const inicio = f.children[0].offsetLeft
-      const fim = f.scrollLeft >= f.scrollWidth - f.clientWidth - 4
-      let perto = 0
-      for (let k = 1; k < f.children.length; k++) {
-        const d = (c) => Math.abs(f.children[c].offsetLeft - inicio - f.scrollLeft)
-        if (d(k) < d(perto)) perto = k
-      }
-      mostrar(fim ? n - 1 : perto)
-    }, 110)
-  }
-  React.useEffect(() => () => clearTimeout(espera.current), [])
 
   // O mural mede o espaço que sobra ao lado da foto e se divide para enchê-lo.
   React.useLayoutEffect(() => {
@@ -191,16 +159,8 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
         onKeyDown={aoTeclar}
       >
         {celular ? (
-          <ul className="scw-faixa edx-gal__faixa" ref={faixa} onScroll={aoRolar}>
-            {fotos.map((f, k) => (
-              <li key={f.src} data-atual={k === i ? '' : undefined}>
-                <button type="button" className="edx-gal__visor" ref={k === i ? palco : undefined} onClick={() => { mostrar(k); ampliar() }} aria-label={`Ampliar: ${nomeDa(f, k)}`}>
-                  <FotoAcervo foto={f} papel="palco" className="edx-gal__foto is-atual is-pronta" />
-                </button>
-                {porMarca && <div className="edx-gal__nome"><Marca nome={f.marca} /></div>}
-              </li>
-            ))}
-          </ul>
+          <CardGaleria nome={`${titulo} ${tema}`} deitada={!emPe} aoAbrir={(k) => { palco.current = document.activeElement; mostrar(k); ampliar() }}
+            itens={fotos.map((f) => (porMarca ? { ...f, nome: f.marca, logo: logoDaMarca(f.marca), ig: instagramDaMarca(f.marca) } : f))} />
         ) : (
           <button type="button" className="edx-gal__visor" ref={palco} data-atual="" onClick={ampliar} aria-label={`Ampliar: ${nomeDa(foto, i)}`}>
             {camadas.map((k) => (
@@ -217,7 +177,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
           </button>
         )}
 
-        {celular ? <ControleFaixa alvo={faixa} nome={porMarca ? 'combos' : 'fotos'} /> : <div className="edx-gal__lado">
+        {!celular && <div className="edx-gal__lado">
           <div className="edx-gal__controles">
             <button type="button" className="edx-gal__seta" aria-label="Foto anterior" onClick={() => ir(i - 1)}>
               <SetaVolta size={18} />
