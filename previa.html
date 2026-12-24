@@ -33,10 +33,13 @@
   quadro.src = q.get('p') || '/'
   let estilo
   const botoes = document.querySelectorAll('[data-modo]')
+  /* A página aberta fica no endereço: recarregar não volta para a Home. */
+  let pagina = q.get('p') || '/'
+  const anota = () => history.replaceState(null, '', '?m=' + (document.body.classList.contains('iphone') ? 'iphone' : 'desktop') + '&p=' + encodeURIComponent(pagina).replaceAll('%2F', '/'))
   function modo(m) {
     document.body.classList.toggle('iphone', m === 'iphone')
     botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === m)))
-    history.replaceState(null, '', '?m=' + m)
+    anota()
     if (estilo) estilo.disabled = m !== 'iphone'
   }
   botoes.forEach((b) => b.addEventListener('click', () => modo(b.dataset.modo)))
@@ -48,6 +51,8 @@
   addEventListener('wheel', (e) => { if (iphone()) quadro.contentWindow.scrollBy({ top: e.deltaY, behavior: 'instant' }) }, { passive: true })
   quadro.addEventListener('load', () => {
     const w = quadro.contentWindow, d = w.document
+    const lembra = () => { pagina = w.location.pathname + w.location.search; anota() }
+    w.addEventListener('popstate', lembra); lembra()
     estilo = d.createElement('style')
     estilo.textContent = '* { scrollbar-width: none !important } ::-webkit-scrollbar { display: none !important } html { -webkit-user-select: none; user-select: none } input, textarea { user-select: text }'
     d.head.append(estilo)
