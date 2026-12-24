@@ -34,6 +34,7 @@ export const PODIOS = {
   mencao: (categoria) => `Menção honrosa em ${categoria}:`,
   mencaoCurto: 'Menção honrosa',
   mencaoTitulo: (categoria) => `Menção honrosa: ${categoria}`,
+  outra: 'Escolher outra edição',
   historia: (tema) => `Ver a história da ${tema}`,
 }
 

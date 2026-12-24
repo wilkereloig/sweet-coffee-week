@@ -11,6 +11,8 @@
  * escolhidos valem para a edição seguinte, se ela os tiver. A menção honrosa e os
  * Super Sweet Lovers da Cartoon são opções da mesma lista.
  *
+ * CELULAR (24/12/2026): Lida.jsx, tudo lido de cima a baixo, sem aba.
+ *
  * DADOS: pódios de awardsData.js; foto do item premiado por fotoDoPodio()
  * (scripts/awards-fotos.json); logos em imageLibrary.js; texto em
  * src/data/conteudo/sweetAwards.js; contas em consulta.js.
@@ -19,6 +21,7 @@
 import React from 'react'
 import '../../styles/scw-awards-resultados.css'
 import '../../styles/telas/awards.css'
+import '../../styles/telas/awards-celular.css'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
 import { useMidia } from '../../components/blocos/useMidia'
 import { MARCA_SWEET_AWARDS, fotoSuperLover } from '../../data/imageLibrary'
@@ -27,8 +30,8 @@ import { ABRE, LOVERS, PODIOS } from '../../data/conteudo/sweetAwards'
 import { EDICOES as ACERVO } from '../edicoes/acervo'
 import { edicaoDaRota, gruposDaEdicao } from './consulta'
 import { Abas } from './Abas'
-import { Categoria } from './Categoria'
 import { Estante } from './Estante'
+import { Lida } from './Lida'
 import { Lovers, Mencao, Podio } from './Resultado'
 
 /* Da mais recente para a mais antiga. */
@@ -75,23 +78,33 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
     ir(`/sweet-awards/${c}`)(e)
   }
   React.useEffect(() => {
-    if (altura.current == null) return undefined
+    if (cel || altura.current == null) return undefined
     const y = altura.current
     altura.current = null
     const quadro = requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' }))
     return () => cancelAnimationFrame(quadro)
-  }, [code])
+  }, [code, cel])
 
   const escolherCategoria = (id) => setPedido({ trilha: pedido.trilha, categoria: grupo.opcoes.find((o) => o.id === id).rotulo })
   const notas = [opcao.cat?.pod.some((p) => p.nomes.length > 1) && PODIOS.nota, code === '2026.2' && !opcao.lovers && PODIOS.ilustrativas].filter(Boolean)
 
+  const abre = (ref) => (
+    <header className="aw-abre">
+      <h1 id="aw-t" ref={ref} tabIndex={ref && -1}>{ABRE.antes} <span><em>{ABRE.destaque}</em>{ABRE.depois}</span></h1>
+      <img src={MARCA_SWEET_AWARDS.src} width={MARCA_SWEET_AWARDS.largura} height={MARCA_SWEET_AWARDS.altura} alt={MARCA_SWEET_AWARDS.alt} />
+    </header>
+  )
+  if (cel) {
+    return (
+      <div className="scw-pg scw-pg--awards" data-leitura="">
+        <Lida abre={abre} estante={Estante} edicoes={EDICOES} ed={ed} path={path} lovers={LOVERS_FOTOS} ir={ir} navigate={navigate} />
+      </div>
+    )
+  }
   return (
     <div className="scw-pg scw-pg--awards">
       <section className="aw-tela" data-tela="" data-mo-fora aria-labelledby="aw-t">
-        <header className="aw-abre">
-          <h1 id="aw-t">{ABRE.antes} <span><em>{ABRE.destaque}</em>{ABRE.depois}</span></h1>
-          <img src={MARCA_SWEET_AWARDS.src} width={MARCA_SWEET_AWARDS.largura} height={MARCA_SWEET_AWARDS.altura} alt={MARCA_SWEET_AWARDS.alt} />
-        </header>
+        {abre()}
 
         <Estante edicoes={EDICOES} code={code} escolher={escolher} />
 
@@ -101,9 +114,7 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
             <Abas className="aw-juri" rotulo={PODIOS.juri} opcoes={grupos} vista={grupo.id} painel={(id) => `aw-${id}`} escolher={(trilha) => setPedido({ trilha, categoria: opcao.rotulo })} />
           )}
           {grupo.opcoes.length > 1
-            ? cel
-              ? <Categoria rotulo={PODIOS.categoriasDe(ed.tema)} opcoes={grupo.opcoes} opcao={opcao} escolher={escolherCategoria} />
-              : <Abas className="aw-cats" rotulo={PODIOS.categoriasDe(ed.tema)} opcoes={grupo.opcoes} vista={opcao.id} painel={(id) => id} escolher={escolherCategoria} />
+            ? <Abas className="aw-cats" rotulo={PODIOS.categoriasDe(ed.tema)} opcoes={grupo.opcoes} vista={opcao.id} painel={(id) => id} escolher={escolherCategoria} />
             : <h3 className="aw-unica">{opcao.titulo}</h3>}
         </div>
 
@@ -111,7 +122,7 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
           {grupos.map((g) => (
             <div key={g.id} id={`aw-${g.id}`} className="aw-grupo" hidden={g !== grupo} {...(grupos.length > 1 && { role: 'tabpanel', 'aria-labelledby': `${g.id}-aba` })}>
               {g.opcoes.map((o) => (
-                <div key={o.id} id={o.id} className="aw-cat" hidden={o !== opcao} {...(!cel && g.opcoes.length > 1 && { role: 'tabpanel', 'aria-labelledby': `${o.id}-aba` })}>
+                <div key={o.id} id={o.id} className="aw-cat" hidden={o !== opcao} {...(g.opcoes.length > 1 && { role: 'tabpanel', 'aria-labelledby': `${o.id}-aba` })}>
                   {g.opcoes.length > 1 && <h3 className="scw-sr">{o.titulo}</h3>}
                   {o.cat ? <Podio edicao={ed} cat={o.cat} /> : o.mencao ? <Mencao {...o.mencao} /> : <Lovers pessoas={LOVERS_FOTOS} />}
                 </div>

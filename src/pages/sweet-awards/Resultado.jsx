@@ -40,7 +40,7 @@ export function Podio({ edicao: { code, tema }, cat }) {
 export function Mencao({ categoria, nomes }) {
   return (
     <>
-    <p className="aw-palco__texto">{PODIOS.mencaoTitulo(categoria)}</p>
+    {categoria && <p className="aw-palco__texto">{PODIOS.mencaoTitulo(categoria)}</p>}
     <ul className="aw-mencao">
       {nomes.map((marca) => {
         const logo = logoDaMarca(marca)

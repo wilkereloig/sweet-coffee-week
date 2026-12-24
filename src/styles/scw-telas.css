@@ -155,6 +155,14 @@
   .scw-raiz .scw-footer .scw-footer__marca img { height: 48px; }
   .scw-raiz .scw-footer .scw-footer__legal ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
 }
+/* Celular estreito: "Curiosidades" e "Instagram" inteiros na porta. */
+@media (max-width: 379px) {
+  .scw-raiz .scw-footer .scw-footer__portas a { gap: 6px; padding-inline: 8px; font-size: 15px; letter-spacing: -.03em; }
+}
+@media (max-width: 350px) {
+  .scw-raiz .scw-footer .scw-footer__portas a { gap: 5px; padding-inline: 7px; }
+  .scw-raiz .scw-footer .scw-footer__portas a > :first-child, .scw-raiz .scw-footer .scw-footer__portas svg { width: 20px !important; height: 20px !important; }
+}
 
 /* ----------------------------------------------------------------------------
    Guia da navegação (GuiaTelas.jsx): a seta da abertura e a régua lateral.

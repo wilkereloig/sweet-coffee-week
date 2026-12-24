@@ -8,7 +8,8 @@ import '../../styles/telas/podio-lista.css'
    três lugares em barras do mesmo tamanho, nas cores do ranking. No computador, Podio.
 
    cats · trilhas · fotoDe(cat, marca) · logoDe(marca): os mesmos do Podio. Com duas
-   trilhas (Júri Técnico e Sweet Lovers), um bloco para cada uma.
+   trilhas (Júri Técnico e Sweet Lovers), um bloco para cada uma, na ordem de `trilhas`.
+   `nivel` = o do título das categorias (ou das trilhas, e o das categorias logo abaixo).
    ========================================================================= */
 function Categoria({ cat, fotoDe, logoDe, Titulo }) {
   const itens = cat.pod.flatMap((p) => (p.nomes || []).map((marca) => ({ pos: p.pos, marca })))
@@ -34,14 +35,15 @@ function Categoria({ cat, fotoDe, logoDe, Titulo }) {
   )
 }
 
-export function PodioLista({ cats, trilhas = {}, fotoDe, logoDe }) {
+export function PodioLista({ cats, trilhas = {}, fotoDe, logoDe, nivel = 4 }) {
+  const Trilha = `h${nivel}`
   const duas = Object.keys(trilhas).filter((t) => cats.some((c) => c.trilha === t))
   const grupos = duas.length > 1 ? duas.map((t) => [trilhas[t], cats.filter((c) => c.trilha === t)]) : [[null, cats]]
   return grupos.map(([nome, lista]) => (
     <React.Fragment key={nome || 'todas'}>
-      {nome && <h4 className="scw-podios__trilha">{nome}</h4>}
+      {nome && <Trilha className="scw-podios__trilha">{nome}</Trilha>}
       <ul className="scw-podios">
-        {lista.map((c, n) => <Categoria key={`${c.nome}-${n}`} cat={c} fotoDe={fotoDe} logoDe={logoDe} Titulo={nome ? 'h5' : 'h4'} />)}
+        {lista.map((c, n) => <Categoria key={`${c.nome}-${n}`} cat={c} fotoDe={fotoDe} logoDe={logoDe} Titulo={`h${nivel + (nome ? 1 : 0)}`} />)}
       </ul>
     </React.Fragment>
   ))

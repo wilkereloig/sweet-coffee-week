@@ -12,11 +12,11 @@
 .scw-raiz .aw-abre img { flex: none; width: auto; }
 
 /* --- a edição -------------------------------------------------------------- */
-.aw-estante, .aw-folha { background: var(--scw-creme); color: var(--scw-choco); }
+.aw-estante { background: var(--scw-creme); color: var(--scw-choco); }
 .scw-raiz .aw-estante ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .scw-raiz .aw-estante a { display: flex; align-items: center; height: 100%; box-sizing: border-box; border-radius: var(--scw-r-peca); color: inherit; font: 400 15px/1.15 var(--scw-font-texto); text-decoration: none; transition: background-color var(--mo-estado, 300ms) var(--mo-ease); }
-.scw-raiz :is(.aw-estante, .aw-atual) img { flex: none; object-fit: contain; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
-:is(.aw-estante, .aw-atual) b { display: block; font-weight: 700; }
+.scw-raiz .aw-estante img { flex: none; object-fit: contain; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
+.aw-estante b { display: block; font-weight: 700; }
 @media (hover: hover) {
   .scw-raiz .aw-estante a:not([aria-current]):hover { background: var(--scw-bege); }
   .scw-raiz .aw-estante a:hover img { scale: 1.08; }
@@ -34,18 +34,6 @@
 .aw-juri [role="tab"][aria-selected="true"] { background: var(--scw-creme); color: var(--scw-choco); }
 @media (hover: hover) { .aw-tela [role="tab"][aria-selected="false"]:hover { background: color-mix(in srgb, var(--scw-creme) 26%, transparent); } }
 .scw-raiz .aw-unica { margin: 0; font: 900 clamp(26px, 2.5vw, 44px)/44px var(--scw-font-slab); letter-spacing: -.02em; }
-
-/* no celular: setas e o nome, que abre a lista */
-.aw-passo button { min-height: 48px; padding: 0; border: 0; border-radius: var(--scw-r-cel); color: var(--scw-creme); cursor: pointer; transition: background-color 260ms var(--mo-ease), scale 260ms var(--mo-ease); }
-.aw-passo button:active { scale: .97; }
-.aw-passo__seta { display: grid; place-items: center; background: color-mix(in srgb, var(--scw-creme) 16%, transparent); }
-.aw-passo__seta:first-child svg { rotate: 180deg; }
-.scw-raiz .aw-passo .aw-passo__atual { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 14px 2px 18px; background: var(--scw-amarelo); color: var(--scw-choco); font: 900 19px/1.05 var(--scw-font-slab); letter-spacing: -.01em; text-align: left; }
-.aw-passo__atual svg { rotate: 90deg; }
-.aw-passo button:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 2px; }
-.aw-folha .aw-folha__cats button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 4px 10px; background: var(--scw-bege); color: var(--scw-choco); font: 700 16px/1.1 var(--scw-font-texto); letter-spacing: -.01em; text-align: left; }
-.aw-folha .aw-folha__cats button[aria-pressed="true"] { background: var(--scw-amarelo); }
-.aw-folha .aw-folha__cats button:focus-visible { outline-color: var(--scw-magenta); }
 
 /* --- o pódio -------------------------------------------------------------- */
 .scw-raiz .aw-podio { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } /* `relative` prende o texto de leitor de tela */

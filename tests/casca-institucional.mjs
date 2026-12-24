@@ -161,9 +161,9 @@ async function cookies(navegador) {
   if (!falhas.some((f) => f.includes('aviso'))) ok('aviso não cobre ação, anos de Edições nem abas; recusar limpa a reserva')
 }
 
-async function rotasDiferidas(navegador) {
-  console.log('\n3 · rotas diferidas, reveal e foco')
-  for (const [w, h] of [[1440, 900], [390, 844]]) {
+async function rotasDiferidas(navegador, janelas = [[1440, 900], [390, 844]]) {
+  console.log(`\n3 · rotas diferidas, reveal e foco (${janelas.map(([w]) => w)})`)
+  for (const [w, h] of janelas) {
     const ctx = await navegador.newContext({ viewport: { width: w, height: h } })
     await ctx.addInitScript(() => localStorage.setItem('scw_privacidade', JSON.stringify({ v: 1, analise: false, em: Date.now(), ate: Date.now() + 864e5 * 180 })))
     const page = await ctx.newPage()
@@ -282,19 +282,26 @@ await exigirPortaLivre(PORT)
 const preview = spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort', ...(process.env.SCW_DIST ? ['--outDir', `"${process.env.SCW_DIST}"`] : [])], {
   cwd: join(__dirname, '..'), shell: true, stdio: ['ignore', 'pipe', 'pipe'],
 })
-let navegador
+const navegadores = []
 try {
   await waitForServer(BASE)
-  // Um navegador por parte. A suíte toda leva uns 2 minutos: limite de tempo menor que isso aparece como "página fechada".
-  for (const parte of [gate, cookies, rotasDiferidas, folhaMais, movimentoETimers]) {
-    navegador = await chromium.launch()
-    await parte(navegador)
-    await navegador.close()
-  }
+  // Três filas ao mesmo tempo, um navegador por parte: as mensagens se misturam, as falhas não.
+  await Promise.all([
+    [gate, cookies],
+    [(n) => rotasDiferidas(n, [[1440, 900]]), folhaMais],
+    [(n) => rotasDiferidas(n, [[390, 844]]), movimentoETimers],
+  ].map(async (fila) => {
+    for (const parte of fila) {
+      const navegador = await chromium.launch()
+      navegadores.push(navegador)
+      await parte(navegador)
+      await navegador.close()
+    }
+  }))
 } catch (e) {
   falha(`erro inesperado: ${e.message}`)
 } finally {
-  if (navegador) await navegador.close()
+  await Promise.all(navegadores.map((n) => n.close()))
   killTree(preview.pid)
 }
 console.log(falhas.length ? `\n✗ ${falhas.length} falha(s)` : '\n✓ casca institucional ok')
