@@ -1,4 +1,5 @@
 import React from 'react'
+import { semEncaixe } from './semEncaixe.js'
 
 /*
  * TELA A TELA (Wilker, 24/12/2026): cada seção ocupa a tela e a rolagem leva,
@@ -7,9 +8,10 @@ import React from 'react'
  * Toque (celular, tablet): quem faz é o navegador, por scroll-snap (scw-telas.css).
  * Mouse e teclado: aqui. Uma volta da roda = uma tela. Seção mais alta que a
  * janela (zoom, janela baixa) anda por dentro antes de passar: nada fica inalcançável.
+ * No celular, a seção alta tem paradas por dentro (useParadas.js), lidas também aqui.
  *
  * Fica de fora: movimento reduzido, janela com menos de 520 px de altura, janela
- * modal aberta, página de leitura no celular (`data-leitura`), área que rola por dentro e `data-rolagem-livre` (mapa, vídeo).
+ * modal aberta, área que rola por dentro e `data-rolagem-livre` (mapa, vídeo).
  */
 const DURACAO = 850
 const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
@@ -21,7 +23,9 @@ export const telasDaPagina = () => [...document.querySelectorAll('[data-tela]')]
 export function irParaTela(el) {
   if (!el) return
   const pedido = new CustomEvent('scw-ir-tela', { detail: el, cancelable: true })
-  if (dispatchEvent(pedido)) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  if (!dispatchEvent(pedido)) return
+  semEncaixe()
+  el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
 }
 
 /* Para onde ir a partir de `y`. Devolve null quando não há mais nada na direção. */
@@ -65,7 +69,7 @@ export function useTelas(ativo = true) {
     let soma = 0
 
     /* Sem seção no <main> (páginas legais), rolagem comum: o rodapé sozinho pularia o texto. */
-    const livre = () => !document.querySelector('main [data-tela]') || (innerWidth <= 900 && document.querySelector('main [data-leitura]')) || !mouse.matches || reduzido.matches || innerHeight < 520 || modalAberto()
+    const livre = () => !document.querySelector('main [data-tela]') || !mouse.matches || reduzido.matches || innerHeight < 520 || modalAberto()
     const levar = (destino) => {
       const de = scrollY
       const inicio = performance.now()
@@ -81,8 +85,11 @@ export function useTelas(ativo = true) {
     const mover = (sentido) => {
       const telas = telasDaPagina()
       if (!telas.length) return false
+      /* No celular as paradas já cobrem tudo (useParadas.js): vai direto à seguinte. */
+      const paradas = [...document.querySelectorAll('.scw-paradas i')].map((el) => Math.round(el.getBoundingClientRect().top + scrollY))
       const caixas = telas.map((el) => { const r = el.getBoundingClientRect(); return { topo: Math.round(r.top + scrollY), altura: r.height } })
-      const destino = proximaParada(caixas, scrollY, innerHeight, sentido)
+      const destino = !paradas.length ? proximaParada(caixas, scrollY, innerHeight, sentido)
+        : sentido > 0 ? paradas.find((y) => y > scrollY + 8) : paradas.filter((y) => y < scrollY - 8).pop()
       if (destino == null) return false
       levar(Math.min(destino, document.documentElement.scrollHeight - innerHeight))
       return true
@@ -124,9 +131,10 @@ export function useTelas(ativo = true) {
     /* Quem agarra a barra de rolagem ou clica num atalho manda mais que a animação. */
     const soltar = () => { if (quadro) { cancelAnimationFrame(quadro); quadro = 0 } }
 
-    /* Tab: a seção do elemento focado encaixa, em vez de parar pela metade. */
+    /* Tab: a seção do elemento focado encaixa, em vez de parar pela metade. No celular
+       (paradas) quem mostra o foco é o navegador, e os atalhos focam o título ao chegar. */
     const naFoco = (e) => {
-      if (livre() || !(e.target instanceof Element) || !e.target.matches(':focus-visible')) return
+      if (livre() || (innerWidth <= 900 && document.querySelector('main [data-leitura]')) || !(e.target instanceof Element) || !e.target.matches(':focus-visible')) return
       const tela = e.target.closest('[data-tela]')
       if (!tela) return
       soltar() // Tab rápido: a animação do foco anterior levaria a página para longe do novo

@@ -1,4 +1,5 @@
 import React from 'react'
+import { semEncaixe } from '../../hooks/semEncaixe'
 import { Botao } from '../../components/Botao'
 import { PodioLista } from '../../components/blocos/PodioLista'
 import { fotoDoPodio, logoDaMarca } from '../../data/imageLibrary'
@@ -22,6 +23,7 @@ export function Lida({ abre, estante: Estante, edicoes, ed, path, lovers, ir, na
   const de = React.useRef(null) // a altura de onde a pessoa tocou
   const topo = () => Math.round(resultado.current.getBoundingClientRect().top + window.scrollY)
   const levar = (jeito) => {
+    semEncaixe()
     window.scrollTo({ top: topo(), behavior: jeito === 'direto' || calmo() ? 'instant' : 'smooth' })
     resultado.current.querySelector('h2').focus({ preventScroll: true })
   }
@@ -50,6 +52,7 @@ export function Lida({ abre, estante: Estante, edicoes, ed, path, lovers, ir, na
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const aoInicio = (e) => {
     e.preventDefault()
+    semEncaixe()
     inicio.current.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: calmo() ? 'instant' : 'smooth' })
   }

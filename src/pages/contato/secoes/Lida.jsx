@@ -33,7 +33,7 @@ function Respostas({ grupos }) {
         <ul>{grupos.map(([c]) => <li key={c}><a href={`#ctt-tema-${c}`} onClick={ancora(`ctt-tema-${c}`, `ctt-tema-${c}`)}>{nomeDoTema(c)}</a></li>)}</ul>
       </nav>
       {grupos.map(([c, perguntas]) => (
-        <section key={c} className="ctt-tema" aria-labelledby={`ctt-tema-${c}`}>
+        <section key={c} className="ctt-tema" data-parada="" aria-labelledby={`ctt-tema-${c}`}>
           <h3 id={`ctt-tema-${c}`} tabIndex={-1}>{nomeDoTema(c)}</h3>
           <Lista perguntas={perguntas} abertas={abertas} alternar={alternar} />
         </section>

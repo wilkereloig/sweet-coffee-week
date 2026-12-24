@@ -5,6 +5,7 @@
  */
 import React from 'react'
 import { HeroFotos } from '../../components/HeroFotos'
+import { semEncaixe } from '../../hooks/semEncaixe'
 import { useReservaDaBase } from '../../hooks/useReservaDaBase'
 import { mostrarParte } from '../../components/blocos/TelaDupla'
 
@@ -23,6 +24,7 @@ export const irPara = (id) => (e) => {
   const alvo = typeof document !== 'undefined' && document.getElementById(id)
   if (!alvo) return
   mostrarParte(id)
+  semEncaixe()
   const leitura = window.innerWidth <= 900 && alvo.closest('[data-leitura]')
   ;((!leitura && alvo.closest('[data-tela]')) || alvo).scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' })
   if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')

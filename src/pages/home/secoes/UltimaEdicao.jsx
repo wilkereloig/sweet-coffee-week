@@ -7,10 +7,11 @@ import { Pessoas } from '../../../components/blocos/Pessoas'
 import { fotoEntregaLovers, fotoSuperLover } from '../../../data/imageLibrary'
 import { useCelular } from '../useHome'
 import { GaleriaPremiados } from './GaleriaPremiados'
+import { PodioGaleria } from './PodioGaleria'
 import { Agradecimento } from './Agradecimento'
 
-/* Celular: só o pódio de Melhor Combo; os outros ficam a um toque (Wilker, 24/12). */
-const MELHOR_COMBO = CARTOON_AWARDS.cats.filter((c) => c.nome === 'Melhor Combo').slice(0, 1)
+/* Celular: só o pódio de Melhor Combo, num card; os outros ficam a um toque (Wilker, 24/12). */
+const MELHOR_COMBO = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Combo')
 const LOVERS = T.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome))
 
 /* ============================================================================
@@ -39,8 +40,8 @@ export function UltimaEdicao({ ir }) {
           <p className="hm-ult__apoio">{T.apoio}</p>
         </header>
 
-        <div className="hm-ult__palco is-podio">
-          <GaleriaPremiados cats={celular ? MELHOR_COMBO : CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />
+        <div className="hm-ult__palco is-podio" data-parada="">
+          {celular ? <PodioGaleria cat={MELHOR_COMBO} code={EDICAO_EM_DESTAQUE} /> : <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />}
           {celular && <div className="scw-acoes">{verPodios}</div>}
         </div>
       </div>

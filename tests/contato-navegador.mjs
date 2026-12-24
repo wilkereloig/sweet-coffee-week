@@ -159,6 +159,8 @@ async function leitura ([w, h]) {
     const a = ASSUNTOS[i]
     const rot = `${w} ${a?.id || 'começo'}`
     if (a) {
+      await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })) // o encaixe tiraria o botão de baixo do toque
+      await p.waitForTimeout(350)
       await p.locator('.ctt-escolha button').nth(i).tap()
       await p.waitForFunction((t) => document.querySelector('#ctt-respostas h2')?.textContent.trim() === t, a.titulo)
       await p.waitForTimeout(250)

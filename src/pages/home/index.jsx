@@ -13,7 +13,8 @@ import { QuemViveu } from './secoes/QuemViveu'
 import { Portas } from './secoes/Portas'
 import { Realizadora } from '../../components/blocos/Realizadora'
 import '../../../docs/manual-marca/scw-forma.js'
-import { useCelular, useDestaqueTitulos } from './useHome'
+import { useDestaqueTitulos } from './useHome'
+import { semEncaixe } from '../../hooks/semEncaixe'
 
 /* ============================================================================
    Home / "O festival" — ordem do site cinza (home-cinza.html, Wilker 12/12),
@@ -23,15 +24,14 @@ import { useCelular, useDestaqueTitulos } from './useHome'
    · 07 Quero participar (três portas) · 08 F2 Experience.
    Tela a tela (Wilker, 24/12: "tem muitas seções que podem estar na mesma tela"):
    04 com 05, no computador, e 07 com 08, sempre, dividem a tela.
-   Celular (Wilker, 24/12): leitura descendo o dedo (`data-leitura`), sem encaixe nem
-   galeria; `data-tela` só vale na abertura. CSS: styles/telas/home-celular.css.
+   Celular (Wilker, 24/12): tudo à vista, sem galeria (`data-leitura`); cada
+   rolada leva à próxima parada (hooks/useParadas.js). CSS: styles/telas/home-celular.css.
    Texto: src/data/conteudo/home.js. Dado: festivalFacts, base histórica.
    ========================================================================= */
 
 export function HomePage({ navigate }) {
   const raizRef = React.useRef(null)
   const reduzido = useMovimentoReduzido()
-  const celular = useCelular()
   useDestaqueTitulos(raizRef)
 
   const ir = (rota) => (evento) => {
@@ -44,6 +44,7 @@ export function HomePage({ navigate }) {
     evento.preventDefault()
     const alvo = document.getElementById(id)
     if (!alvo) return
+    semEncaixe()
     alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' })
     alvo.querySelector('h2')?.focus({ preventScroll: true })
   }
@@ -53,7 +54,7 @@ export function HomePage({ navigate }) {
       <Abertura ir={ir} rolarPara={rolarPara} />
       <UltimaEdicao ir={ir} />
       <ComoFunciona ir={ir} />
-      <div className="hm-colecao" data-tela={celular ? undefined : ''}>
+      <div className="hm-colecao" data-tela="">
         <TemaATema ir={ir} />
         <NaCidade ir={ir} />
       </div>

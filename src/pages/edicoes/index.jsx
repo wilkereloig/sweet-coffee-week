@@ -33,6 +33,7 @@ import '../../styles/telas/edicoes-celular.css'
 import { Botao } from '../../components/Botao'
 import { Chamada } from '../../components/blocos/Chamada'
 import { PAGINA } from '../../data/conteudo/edicoes'
+import { semEncaixe } from '../../hooks/semEncaixe'
 import { useReservaDaBase } from '../../hooks/useReservaDaBase'
 import { applyPageMeta } from '../../lib/pageMeta'
 import { guardarAltura } from '../../router'
@@ -76,7 +77,9 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
     const ponto = () => (lida && aba && aba !== PADRAO && document.getElementById(`painel-${aba}-${code}`)) || achar()
     const topo = () => Math.round(ponto().getBoundingClientRect().top + window.scrollY)
     const focar = () => achar().querySelector('h2').focus({ preventScroll: true })
+    semEncaixe()
     const pular = () => {
+      semEncaixe()
       if (lida) flushSync(() => setAberta(code))
       if (!achar()) return
       window.scrollTo({ top: topo(), behavior: 'instant' })
@@ -209,6 +212,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
   const aoTopo = React.useCallback((e) => {
     e.preventDefault()
     largarSalto()
+    semEncaixe()
     raiz.current.querySelector('h1').focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: semMovimento() ? 'instant' : 'smooth' })
   }, [largarSalto])

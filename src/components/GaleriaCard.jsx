@@ -10,15 +10,17 @@ import { FotoAcervo } from './FotoAcervo'
  *
  * `vez` = contador que o dono da grade aumenta quando é a hora deste card andar
  * (um de cada vez, nunca todos juntos). Quem mexe no card o tira do automático.
+ * `desenhar(item)` troca a foto por outro conteúdo; `rotulo` no item dá nome ao traço.
  */
 const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function GaleriaCard({ fotos = [], vez = 0, nome = 'fotos', papel = 'cartao' }) {
+export function GaleriaCard({ fotos = [], vez = 0, nome = 'fotos', papel = 'cartao', desenhar, aoMexer }) {
   const lista = fotos.filter(Boolean)
   const trilho = React.useRef(null)
   const [atual, setAtual] = React.useState(0)
   const mexeu = React.useRef(false)
   const total = lista.length
+  const mexer = () => { mexeu.current = true; aoMexer?.() }
 
   const ir = React.useCallback((n) => {
     const t = trilho.current
@@ -27,7 +29,7 @@ export function GaleriaCard({ fotos = [], vez = 0, nome = 'fotos', papel = 'cart
 
   React.useEffect(() => {
     const t = trilho.current
-    if (!vez || !t || mexeu.current || total < 2) return
+    if (!vez || !t || (mexeu.current && !aoMexer) || total < 2) return
     ir((Math.round(t.scrollLeft / Math.max(1, t.clientWidth)) + 1) % total)
   }, [vez, total, ir])
 
@@ -35,18 +37,18 @@ export function GaleriaCard({ fotos = [], vez = 0, nome = 'fotos', papel = 'cart
   return (
     <div className="scw-gcard" role="group" aria-roledescription="carrossel" aria-label={nome}>
       <div className="scw-gcard__trilho" ref={trilho}
-        onPointerDown={() => { mexeu.current = true }}
+        onPointerDown={mexer}
         onScroll={(e) => setAtual(Math.round(e.currentTarget.scrollLeft / Math.max(1, e.currentTarget.clientWidth)))}>
         {lista.map((foto, n) => (
           <div key={foto.src} className="scw-gcard__foto" aria-hidden={n === atual ? undefined : 'true'}>
-            <FotoAcervo foto={foto} papel={papel} alt={n === atual ? foto.alt : ''} />
+            {desenhar ? desenhar(foto) : <FotoAcervo foto={foto} papel={papel} alt={n === atual ? foto.alt : ''} />}
           </div>
         ))}
       </div>
       {total > 1 && (
         <div className="scw-gcard__barra" data-faixa-controle="">
           {lista.map((foto, n) => (
-            <button key={foto.src} type="button" aria-label={`Foto ${n + 1} de ${total}`} aria-current={n === atual ? 'true' : undefined} onClick={() => { mexeu.current = true; ir(n) }}><i /></button>
+            <button key={foto.src} type="button" aria-label={foto.rotulo || `Foto ${n + 1} de ${total}`} aria-current={n === atual ? 'true' : undefined} onClick={() => { mexer(); ir(n) }}><i /></button>
           ))}
         </div>
       )}

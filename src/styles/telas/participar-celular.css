@@ -12,8 +12,8 @@
   .scw-raiz .qp-publico .scw-dado { --dado: min(11.6cqw, 84px); --ic: min(15cqw, 96px); column-gap: 14px; }
   .scw-raiz .qp-publico .scw-dado__frase { font-size: clamp(20px, 5.4vw, 30px); }
   .scw-raiz .qp-publico .scw-dado__texto { font-size: 16px; }
-  .scw-raiz .qp-publico__edicao { margin: 32px 0 26px; padding-top: 30px; font-size: 22px; }
-  .scw-raiz .qp-publico__lista { gap: 30px; }
+  .scw-raiz .qp-publico__edicao { margin: clamp(18px, 3.2svh, 32px) 0 clamp(16px, 2.8svh, 26px); padding-top: clamp(18px, 3.2svh, 30px); font-size: 22px; }
+  .scw-raiz .qp-publico__lista { flex: none; gap: clamp(16px, 3svh, 30px); }
 
   /* ---- Como a sua casa aparece: linha do tempo */
   .scw-raiz .scw-pg--participar.qp-casas .scw-abertas .scw-tit:not(#x) { margin-bottom: 12px; }
@@ -32,7 +32,7 @@
 
   /* ---- Os seis passos, à vista */
   .scw-raiz .qp-casas .scw-passos__foto { display: none; } /* as fotos já estão na linha do tempo */
-  .scw-raiz .qp-casas .scw-passos__lista { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .scw-raiz .qp-casas .scw-passos__lista { grid-template-columns: minmax(0, 1fr); gap: clamp(14px, 2.6svh, 26px); }
   .scw-raiz .qp-casas .scw-passos__lista li { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; align-content: start; }
   .scw-raiz .qp-casas .scw-passos__marco { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; }
   .scw-raiz .qp-casas .scw-passos__lista h3 { align-self: center; font-size: clamp(20px, 5.4vw, 28px); line-height: 1.12; }
@@ -56,7 +56,7 @@
   .scw-raiz .qp-marcas .qp-fecho > :is(.qp-feitos, .scw-creditos, .qp-proposta) { padding: var(--bloco) var(--scw-trilho); }
   .scw-raiz .scw-pg--participar .qp-onde > .scw-ex { display: block; flex: none; min-height: 0; }
   .scw-pg--participar .qp-onde .scw-ex__cena { flex: none; aspect-ratio: 1; }
-  .scw-pg--participar .qp-onde li:first-child .scw-ex__cena { aspect-ratio: 6 / 5; }
+  .scw-pg--participar .qp-onde li:first-child .scw-ex__cena { aspect-ratio: auto; height: min(74vw, 33svh); }
   .scw-raiz .scw-pg--participar .qp-feitos__lista { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .scw-pg--participar .qp-feitos__lista li { gap: 4px 16px; padding: 0; border-radius: 0; background: none; }
   .scw-pg--participar .qp-feitos__lista li > :first-child { width: 52px !important; height: 52px !important; }
@@ -80,6 +80,6 @@
   /* Marcas: as três peças do grupo lado a lado; formulário em duas colunas. */
   .scw-raiz .qp-onde .scw-ex__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .scw-raiz .qp-onde .scw-ex__lista li:first-child { grid-column: auto; }
-  .scw-pg--participar .qp-onde li:first-child .scw-ex__cena { aspect-ratio: 1; }
+  .scw-pg--participar .qp-onde li:first-child .scw-ex__cena { aspect-ratio: 1; height: auto; }
   .scw-raiz .qp-marcas .scw-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

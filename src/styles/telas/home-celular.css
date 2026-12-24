@@ -8,7 +8,7 @@
    ========================================================================= */
 @media (max-width: 900px) {
   .scw-raiz .hm > .scw-secao, .scw-raiz .hm .hm-colecao > .scw-secao, .scw-raiz .hm-fim > .hm-portas { padding: var(--bloco) var(--scw-trilho); }
-  .scw-raiz .hm .hm-fim[data-tela] { padding: 0; }
+  .scw-raiz .hm :is(.hm-colecao, .hm-fim)[data-tela] { padding: 0; }
   .scw-raiz .hm .scw-tit { max-width: 22ch; margin: 0 0 28px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
   .scw-raiz .hm .scw-tit--ic { flex-direction: column; gap: 12px; } /* ícone em cima: o título alinha com o texto e usa a largura toda */
   .scw-raiz .hm .scw-acoes { justify-content: flex-start; margin-top: 28px; }
@@ -23,37 +23,50 @@
   .scw-raiz .hm .hm-ult__palco.is-podio { padding-bottom: 0; }
   .scw-raiz .is-podio .scw-podio__topo { margin: 0 0 20px; }
   .scw-raiz .is-podio .scw-podio__nome { font-size: clamp(30px, 8.2vw, 44px); }
-  .scw-raiz .is-podio .scw-podio__palco { height: auto; grid-auto-rows: clamp(168px, 46vw, 260px); gap: 10px; }
+  /* Um card só: foto, lugar, nome e logo passam juntos; a barrinha fica embaixo. */
+  .hm-podio__card { position: relative; height: clamp(290px, calc(100svh - 290px - var(--scw-safe-b)), calc(100vw + 165px)); overflow: hidden; border-radius: var(--scw-r-cel); }
+  .hm-podio__lugar { display: flex; flex-direction: column; height: 100%; background: var(--chao); color: var(--scw-choco); }
+  .hm-podio__lugar.is-lugar-1 { --chao: var(--scw-lugar-1); }
+  .hm-podio__lugar.is-lugar-2 { --chao: var(--scw-lugar-2); }
+  .hm-podio__lugar.is-lugar-3 { --chao: var(--scw-lugar-3); }
+  .hm-podio__foto { position: relative; flex: 1 1 0; min-height: 0; }
+  .scw-raiz .hm-podio__foto > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .scw-raiz .hm-podio__logo { position: absolute; top: 14px; left: 14px; width: 72px; height: 72px; border: 3px solid var(--scw-creme); border-radius: 50%; }
+  .scw-raiz .hm-podio__quem { display: flex; align-items: center; gap: 14px; flex: none; min-height: 118px; margin: 0; padding: 12px 20px 40px; font: 700 21px/1.18 var(--scw-font-texto); text-wrap: balance; }
+  .hm-podio__quem b { flex: none; font: 900 54px/1 var(--scw-font-slab); letter-spacing: -.03em; text-box: trim-both cap alphabetic; }
+  .scw-raiz .hm-podio .scw-gcard__barra { bottom: 4px; background: none; }
+  .hm-podio .scw-gcard__barra i { background: var(--scw-choco); opacity: .35; }
+  .hm-podio .scw-gcard__barra [aria-current] i { background: var(--scw-choco); opacity: 1; }
 
   /* ---- Super Sweet Lovers: os três juntos, iguais */
   .scw-raiz .is-lovers .scw-pessoas { display: flex; flex-direction: column; margin: 0; text-align: left; }
   .scw-raiz .is-lovers .scw-pessoas__cabeca { display: contents; }
   .scw-raiz :is(.is-lovers, .hm-grato) .scw-pessoas__tit { font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
   .scw-raiz .is-lovers .scw-pessoas__cabeca > p { margin: 12px 0 0; font: 400 17px/1.45 var(--scw-font-texto); text-wrap: balance; }
-  .scw-raiz .is-lovers .scw-pessoas > .scw-pessoas__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 10px; margin: 24px 0 0; }
+  .scw-raiz .is-lovers .scw-pessoas > .scw-pessoas__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; margin: 18px 0 0; }
   .scw-raiz .is-lovers .scw-pessoas li { animation: none; }
   .scw-raiz .is-lovers .scw-pessoas li:not(.is-registro) img { border-radius: 18px; }
   .scw-raiz .is-lovers .scw-pessoas li strong { margin-top: 10px; font-size: clamp(16px, 4.3vw, 22px); line-height: 1.15; text-align: center; }
   .scw-raiz .is-lovers .scw-pessoas li.is-registro { grid-column: 1 / -1; }
   .scw-raiz .is-lovers .scw-pessoas__registro { max-width: none; margin: 0; grid-template-columns: minmax(0, 1fr); text-align: left; }
   .scw-raiz .is-lovers .scw-pessoas .scw-pessoas__registro > img { height: auto; }
-  .scw-raiz .is-lovers .scw-pessoas__registro figcaption { gap: 8px; padding: 20px; }
+  .scw-raiz .is-lovers .scw-pessoas__registro figcaption { gap: 6px; padding: 16px 18px; }
   .scw-raiz .is-lovers .scw-pessoas__registro span { font-size: 17px; line-height: 1.45; }
   .scw-raiz .is-lovers .scw-acoes { order: 3; }
 
   /* ---- Quem fez a Cartoon acontecer */
   .scw-raiz .hm .hm-grato[data-tela] { margin: 0; padding: 0 var(--scw-trilho) var(--bloco); text-align: left; }
   .scw-raiz .hm-grato__texto { margin: 12px 0 0; font: 400 17px/1.45 var(--scw-font-texto); }
-  .scw-raiz .hm-grato .scw-casas__pilha { margin-top: 28px; }
+  .scw-raiz .hm-grato .scw-casas__pilha { margin-top: 18px; }
   .scw-raiz .hm-grato .scw-casas__dica { margin-top: 16px; text-align: center; }
-  .scw-raiz .hm-grato__marcas { margin-top: 28px; }
+  .scw-raiz .hm-grato__marcas { margin-top: 18px; }
   .scw-raiz .hm-grato__marcas .scw-creditos__casa { min-height: 84px; }
 
   /* ---- Como funciona: quatro passos em lista */
   .scw-raiz .hm-como .scw-tit { margin-bottom: 12px; }
   .scw-raiz .hm-caminho__apoio { margin: 0; font-size: 17px; line-height: 1.45; }
-  .scw-raiz .hm-caminho.hm-caminho { display: grid; gap: 24px; margin: 28px 0 0; }
-  .scw-raiz .hm-caminho__passo { --foto: clamp(112px, 36vw, 300px); display: grid; grid-template: auto 1fr / var(--foto) minmax(0, 1fr); gap: 0 18px; align-items: start; }
+  .scw-raiz .hm-caminho.hm-caminho { display: grid; gap: clamp(14px, 2.6svh, 24px); margin: clamp(18px, 3.2svh, 28px) 0 0; }
+  .scw-raiz .hm-caminho__passo { --foto: clamp(96px, min(36vw, 17svh), 300px); display: grid; grid-template: auto 1fr / var(--foto) minmax(0, 1fr); gap: 0 18px; align-items: start; }
   .scw-raiz .hm-caminho__foto { grid-area: 1 / 1 / 3; aspect-ratio: 1; border-radius: 20px; }
   .scw-raiz .hm-caminho__fio { grid-area: 1 / 1 / 3; align-self: start; justify-self: end; z-index: 1; margin: calc(var(--foto) - 40px) -10px 0 0; } /* no canto da foto, com o texto da altura que for */
   .scw-raiz .hm-caminho__passo .hm-caminho__fio::after { content: none; }
@@ -62,8 +75,8 @@
   .scw-raiz .hm-caminho__passo > p { grid-area: 2 / 2; margin-top: 8px; font-size: 16px; line-height: 1.42; }
 
   /* ---- Tema a tema: as seis edições mais novas */
-  .scw-raiz .hm-selos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
-  .scw-raiz .hm-selos__peca { width: 100%; }
+  .scw-raiz .hm-selos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.4svh, 24px) 12px; }
+  .scw-raiz .hm-selos__peca { width: min(100%, 13.4svh); }
   .scw-raiz .hm-selos a { grid-template-columns: minmax(0, 1fr); }
   .scw-raiz .hm-selos__tema { font-size: clamp(15px, 4.3vw, 17px); letter-spacing: -.01em; }
 
@@ -78,11 +91,11 @@
   .scw-raiz .hm-viveu .scw-rostos__quem { margin: 0; }
 
   /* ---- As três portas: uma linha para cada público */
-  .scw-raiz .hm-portas__lista { flex-direction: column; gap: 12px; }
+  .scw-raiz .hm-portas__lista { flex-direction: column; gap: clamp(8px, 1.3svh, 12px); }
   .scw-raiz .hm-porta { grid-template: auto / 31% minmax(0, 1fr); flex: none; }
   .hm-porta__foto { position: relative; }
   .scw-raiz .hm-porta__foto img { position: absolute; inset: 0; }
-  .hm-porta__texto { gap: 8px; padding: 20px 14px 20px 18px; }
+  .hm-porta__texto { gap: 6px; padding: clamp(12px, 1.7svh, 20px) 14px clamp(12px, 1.7svh, 20px) 18px; }
   .scw-raiz .hm-porta h3 { font-size: clamp(23px, 6vw, 34px); }
   .scw-raiz .hm-porta p { margin: 0 0 6px; font-size: 16px; line-height: 1.4; text-wrap: balance; }
   .scw-raiz .hm-porta--lover p { font-size: 19px; line-height: 1.3; } /* 19 em negrito: contraste no magenta */
@@ -95,7 +108,7 @@
 }
 /* Tablet em pé */
 @media (min-width: 701px) and (max-width: 900px) {
-  .scw-raiz .is-podio .scw-podio__palco { grid-template-rows: 300px; }
+  .hm-podio__card { height: 520px; }
   .scw-raiz .hm-caminho.hm-caminho { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
   .scw-raiz .hm-caminho__passo { --foto: 17vw; }
   .scw-raiz .hm-caminho__passo h3 { font-size: 23px; }

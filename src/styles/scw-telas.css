@@ -39,7 +39,7 @@
 }
 /* A seção para no topo exato: vence a folga de cabeçalho de `section[id]`. */
 .scw-raiz [data-tela][data-tela][data-tela] { scroll-margin-top: 0; }
-.scw-raiz [data-tela] textarea { overscroll-behavior: contain; }
+@media (hover: hover) and (pointer: fine) { .scw-raiz [data-tela] textarea { overscroll-behavior: contain; } } /* no toque, prenderia o dedo no campo */
 .scw-raiz [data-tela='coluna'] { display: flex; flex-direction: column; justify-content: center; }
 .scw-raiz [data-tela='coluna'] > * { flex: none; min-width: 0; }
 
@@ -57,17 +57,31 @@
 @media (max-height: 520px), (prefers-reduced-motion: reduce) {
   html:has(main [data-tela]) { scroll-snap-type: none; }
 }
+/* Quem está escrevendo não é puxado: o teclado do celular já rola até o campo. */
+html:has(main :is(input, textarea, select):focus) { scroll-snap-type: none; }
+html[data-sem-encaixe][data-sem-encaixe][data-sem-encaixe] { scroll-snap-type: none; } /* rolagem por código: hooks/semEncaixe.js */
+
+/* Celular: as paradas da página (useParadas.js), marcas sem corpo no ponto certo. A seção em si
+   não encaixa: maior que a tela, ela liberaria a rolagem e anularia as paradas de dentro. */
+.scw-paradas { position: absolute; top: 0; left: 0; width: 1px; height: 0; pointer-events: none; }
+.scw-paradas b { position: absolute; visibility: hidden; width: 1px; height: 100svh; }
+.scw-paradas i { position: absolute; left: 0; width: 1px; height: 1px; }
+@media (hover: none), (pointer: coarse) {
+  .scw-raiz:has(.scw-paradas i) [data-tela] { scroll-snap-align: none; }
+  .scw-paradas i { scroll-snap-align: start; scroll-snap-stop: always; }
+}
 
 /* ----------------------------------------------------------------------------
    LEITURA NO CELULAR (Wilker, 24/12/2026: "não fazer muitos cliques para ver o
    conteúdo da seção"). Página com `data-leitura` na raiz: até 900 px a seção tem a
-   altura do conteúdo e se lê descendo o dedo, sem encaixe. Só a abertura enche a
-   tela, e deixa ver o começo da próxima no lugar da seta.
+   altura do conteúdo, no mínimo a da tela, e cada rolada leva à próxima parada (a
+   seção seguinte ou, na seção alta, o próximo bloco: useParadas.js). A abertura
+   deixa ver o começo da próxima no lugar da seta.
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  html:has(main [data-leitura]) { scroll-snap-type: none; }
-  .scw-raiz [data-leitura] { --bloco: clamp(52px, 13vw, 88px); }
-  .scw-raiz [data-leitura] [data-tela]:not(.scw-heroi-forma) { min-height: 0; padding-block: var(--bloco); }
+  html:has(main [data-leitura]) { scroll-padding-bottom: calc(76px + var(--scw-safe-b, 0px)); } /* a barra de abas não conta como tela */
+  .scw-raiz [data-leitura] { --bloco: clamp(30px, min(13vw, 5svh), 88px); }
+  .scw-raiz [data-leitura] [data-tela]:not(.scw-heroi-forma) { min-height: calc(var(--tela) - 76px - var(--scw-safe-b)); padding-block: var(--bloco); }
   .scw-raiz.tem-abas [data-leitura] > .scw-heroi-forma[data-tela] { --tela-pe: calc(20px + var(--scw-aviso-h, 0px)); min-height: calc(var(--tela) - 76px - 22px - var(--scw-safe-b)); }
   body:has(main [data-leitura]) .scw-guia-seta, body:has(.ed-abre) .scw-guia-seta { display: none; } /* Edições: a linha do tempo mora ali */
 }

@@ -7,6 +7,8 @@
  * `focoId` (sem rolar de novo) — quem usa teclado ou leitor de tela continua
  * dali, em vez de ficar preso no botão lá em cima.
  */
+import { semEncaixe } from '../../hooks/semEncaixe'
+
 const semMovimento = () =>
   typeof window !== 'undefined' &&
   typeof window.matchMedia === 'function' &&
@@ -15,6 +17,7 @@ const semMovimento = () =>
 export function rolarPara(id, focoId) {
   const el = typeof document !== 'undefined' ? document.getElementById(id) : null
   if (!el) return
+  semEncaixe()
   el.scrollIntoView({ behavior: semMovimento() ? 'auto' : 'smooth', block: 'start' })
   const alvo = focoId ? document.getElementById(focoId) : null
   if (alvo) alvo.focus({ preventScroll: true })

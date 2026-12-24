@@ -1,4 +1,5 @@
 import React from 'react'
+import { semEncaixe } from '../hooks/semEncaixe'
 import IconeUi from './IconeSite'
 
 /*
@@ -26,6 +27,7 @@ export function BotaoTopo() {
 
   const subir = () => {
     const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    semEncaixe()
     window.scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' })
     // Foco volta ao título: quem navega por teclado não fica preso no rodapé.
     const h1 = document.querySelector('main h1')

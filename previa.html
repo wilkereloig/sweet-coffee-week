@@ -46,9 +46,9 @@
   modo(q.get('m') === 'iphone' ? 'iphone' : 'desktop')
 
   /* No modo iPhone o mouse vale pelo dedo: arrastar rola a página, a galeria ou a
-     folha aberta, com embalo ao soltar. Sem barra de rolagem, que o iPhone não mostra. */
+     folha aberta. Ao soltar, a página vai à próxima parada, como no toque; o resto, com embalo. Sem barra de rolagem, que o iPhone não mostra. */
   const iphone = () => document.body.classList.contains('iphone')
-  addEventListener('wheel', (e) => { if (iphone()) quadro.contentWindow.scrollBy({ top: e.deltaY, behavior: 'instant' }) }, { passive: true })
+  addEventListener('wheel', (e) => { if (iphone()) quadro.contentDocument.body.dispatchEvent(new quadro.contentWindow.WheelEvent('wheel', { deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true })) }, { passive: true })
   quadro.addEventListener('load', () => {
     const w = quadro.contentWindow, d = w.document
     const lembra = () => { pagina = w.location.pathname + w.location.search; anota() }
@@ -58,7 +58,7 @@
     d.head.append(estilo)
     estilo.disabled = !iphone()
 
-    let ini = null, alvo = null, eixo = 'y', vel = 0, embalo = 0, arrastou = false
+    let ini = null, alvo = null, eixo = 'y', vel = 0, embalo = 0, arrastou = false, saiu = 0
     /* Quem rola naquele sentido, respeitando o touch-action da página, como no celular. */
     const acha = (el, sentido) => {
       const lado = sentido === 'y' ? ['scrollHeight', 'clientHeight', 'overflowY'] : ['scrollWidth', 'clientWidth', 'overflowX']
@@ -70,6 +70,15 @@
       return sentido === 'y' ? d.scrollingElement : null
     }
     const rola = (v) => alvo.scrollBy({ [eixo === 'y' ? 'top' : 'left']: v, behavior: 'instant' })
+    /* A parada seguinte no sentido do gesto; gesto curto e parado volta para a mais perto. */
+    const parada = (parado) => {
+      const y = w.scrollY, fim = d.documentElement.scrollHeight - w.innerHeight
+      const l = [...d.querySelectorAll('.scw-paradas i')].map((i) => Math.min(fim, i.getBoundingClientRect().top + y))
+      if (!l.length) return null
+      const perto = l.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a))
+      if (parado || Math.abs(vel) < .15) return perto
+      return vel > 0 ? l.find((t) => t > saiu + 8) ?? fim : l.filter((t) => t < saiu - 8).pop() ?? 0
+    }
     const solta = () => { if (alvo) alvo.style.scrollSnapType = ''; alvo = null }
 
     d.addEventListener('dragstart', (e) => { if (iphone()) e.preventDefault() })
@@ -86,7 +95,7 @@
         eixo = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x'
         alvo = acha(ini.el, eixo)
         if (!alvo) { ini = null; return }
-        alvo.style.scrollSnapType = 'none'; arrastou = true; vel = 0
+        alvo.style.scrollSnapType = 'none'; arrastou = true; vel = 0; saiu = w.scrollY
       }
       const v = eixo === 'y' ? -dy : -dx
       vel = Math.max(-3, Math.min(3, vel * .6 + v / Math.max(4, e.timeStamp - ini.t) * .4)) // px/ms: o gesto brusco não atravessa a página
@@ -97,6 +106,17 @@
       const parado = ini && e.timeStamp - ini.t > 80
       ini = null
       if (!alvo) return
+      const vai = alvo === d.scrollingElement ? parada(parado) : null
+      if (vai !== null) {
+        const de = w.scrollY, t0 = w.performance.now()
+        const passo = (agora) => {
+          const t = Math.min(1, (agora - t0) / 480)
+          w.scrollTo({ top: de + (vai - de) * (1 - (1 - t) ** 3), behavior: 'instant' })
+          if (t < 1) embalo = w.requestAnimationFrame(passo); else solta()
+        }
+        embalo = w.requestAnimationFrame(passo)
+        return
+      }
       if (parado) return solta()
       let antes = w.performance.now()
       const passo = (agora) => {

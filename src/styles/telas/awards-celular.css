@@ -11,11 +11,11 @@
   .scw-raiz .aw-inicio h1:focus, .scw-raiz .aw-lida h2:focus { outline: 0; box-shadow: none; }
   .aw-inicio .aw-abre { display: flex; flex-direction: column-reverse; align-items: stretch; }
 
-  .aw-inicio .aw-estante { margin-top: 24px; padding: 8px; border-radius: var(--scw-r-cel); }
+  .aw-inicio .aw-estante { margin-top: clamp(10px, 1.4svh, 24px); padding: 8px; border-radius: var(--scw-r-cel); }
   .scw-raiz .aw-inicio .aw-estante ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-  .scw-raiz .aw-inicio .aw-estante a { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 10px 2px; text-align: center; letter-spacing: -.02em; }
+  .scw-raiz .aw-inicio .aw-estante a { flex-direction: column; justify-content: flex-start; gap: 4px; padding: 8px 2px; text-align: center; letter-spacing: -.02em; }
   .scw-raiz .aw-inicio .aw-estante a:active { scale: .97; }
-  .scw-raiz .aw-inicio .aw-estante img { width: 64px; height: 64px; }
+  .scw-raiz .aw-inicio .aw-estante img { width: clamp(44px, 6.6svh, 64px); height: clamp(44px, 6.6svh, 64px); }
 
   .scw-raiz [data-leitura] .aw-lida[data-tela] { padding-inline: var(--scw-trilho); }
   /* Sobre o creme, como na escolha: algumas marcas de edição somem no roxo. */

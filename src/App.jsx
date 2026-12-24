@@ -12,6 +12,7 @@ import { BotaoTopo } from './components/BotaoTopo'
 import GuiaTelas from './components/GuiaTelas'
 import { useSiteMotion } from './hooks/useSiteMotion'
 import { useTelas } from './hooks/useTelas'
+import { useParadas } from './hooks/useParadas'
 import { applyPageMeta } from './lib/pageMeta'
 
 import { CARREGADORES } from './pages/carregadores'
@@ -212,6 +213,7 @@ export default function App() {
   const ehEdicao = route === 'cartoon'
   const showShell = !isInternal && !ehEdicao && !ehGuia
   useTelas(showShell) // uma volta da roda = uma seção (`data-tela`)
+  const paradasRef = useParadas(showShell, path) // celular: as paradas de dentro da seção alta
 
   // Motor de movimento (src/hooks/useSiteMotion.js): um único ponto para todas
   // as institucionais. Fica de fora de Edições — arquivo de consulta: a coleção
@@ -288,6 +290,7 @@ export default function App() {
           sem isso o clique não abriria nada. */}
       <AccessDialog open={accessOpen} onClose={() => setAccessOpen(false)} />
       {showShell && <GuiaTelas rota={route} />}
+      {showShell && <div className="scw-paradas" ref={paradasRef} aria-hidden="true" />}
       {showShell && <BotaoTopo />}
       <CookieConsent />
     </div>

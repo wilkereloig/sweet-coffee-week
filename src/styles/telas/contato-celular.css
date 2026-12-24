@@ -19,6 +19,7 @@
   .scw-raiz .ctt-inicio :is(button, input, a, h1):focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
   .scw-raiz .ctt-inicio .ctt-busca { margin-top: 8px; scroll-margin-top: 12px; }
 
+  .scw-raiz [data-leitura] .ctt-lida[data-tela] { min-height: 0; } /* o formulário vem logo abaixo, sem vazio */
   .ctt-lida { background: var(--scw-creme); color: var(--scw-choco); }
   .scw-raiz [data-leitura] .ctt-lida[data-tela] { padding-inline: var(--scw-trilho); }
   .scw-raiz .ctt-lida .scw-tit { flex-direction: column; align-items: flex-start; gap: 12px; margin: 0 0 24px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }

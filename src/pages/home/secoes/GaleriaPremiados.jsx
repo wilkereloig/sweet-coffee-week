@@ -6,7 +6,7 @@ import { ULTIMA_EDICAO as T } from '../../../data/conteudo/home'
 
 /* O pódio da última edição na Home: o bloco B9 (components/blocos/Podio) com as
    fotos de cada item premiado e as logos da Cartoon. */
-const logoDe = (marca) => {
+export const logoDe = (marca) => {
   const casa = CARTOON_PARTICIPANTES.find((x) => x.nome === marca)
   return casa ? logoCartoon(casa.slug) : null
 }
