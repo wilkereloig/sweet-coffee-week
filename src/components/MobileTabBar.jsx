@@ -83,7 +83,7 @@ export function MobileTabBar({ route, navigate, onOpenMenu, menuOpen }) {
           return (
             <a
               key={a.id}
-              href={`#${a.href}`}
+              href={a.href}
               className={cls}
               aria-current={ativo ? 'page' : undefined}
               aria-label={`Ir para ${a.label}`}

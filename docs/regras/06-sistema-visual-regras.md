@@ -19,6 +19,7 @@ Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = ar
 - `body.route-*`: home amarelo/choco · edicoes laranja/choco · historico-awards roxo/creme · participar cyan/choco · apoiar marrom/creme · contato bege/choco (`--scw-pagina` / `--scw-pagina-tinta`; Contato também `--scw-pagina-sobre-creme`). (06a · 6.2)
 - Nenhuma página repete a cor da vizinha. (06a · 6.2)
 - A cor da página aparece em dois pontos: pill ativa do menu e chapa do herói; não recriar a barra de 5px sob o cabeçalho. (06a · 6.2)
+- **Rodapé** (Wilker, 23/12; `scw-rodape.css`): borda de onda do selo, a frase "Quando tem Sweet & Coffee Week, Natal vira a cidade mais doce do Brasil.", portas na cor de cada página e a assinatura. **Aviso de cookies** (`scw-cookies.css`): cartão amarelo no computador; no celular, tira de uma linha colada na barra de abas, sem cobrir botão da página.
 - Superfície escura fixa (rodapé, folha do menu) usa `pageColorDark()` de `nav.jsx`; a barra de abas do celular usa `--scw-pagina`/`--scw-pagina-tinta`. (06a · 6.2)
 - `PAGE_COLORS` / `MENU_ESCURO` em `src/components/nav.jsx` espelham o CSS: mudou um, muda o outro no mesmo commit. (06a · 6.2, 10 · 10.7)
 - Herói usa `--scw-heroi` / `--scw-heroi-tinta`; só a Home segue chocolate. (06a · 6.2)

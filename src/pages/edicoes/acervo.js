@@ -59,7 +59,7 @@ function resumo(cena) {
     /* Capa = foto de um combo completo (doce, salgado e bebida), escolhida
        em imageLibrary.editionComboCover (Wilker, 15/12/2026). */
     capa: editionComboCover(cena.code),
-    href: `#/edicoes/${cena.code}`,
+    href: `/edicoes/${cena.code}`,
   }
 }
 

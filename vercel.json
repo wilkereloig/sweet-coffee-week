@@ -110,128 +110,43 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/painel/",
-      "destination": "/painel-app/index.html"
-    },
-    {
-      "source": "/quero-participar",
-      "destination": "/quero-participar/index.html"
-    },
-    {
-      "source": "/preencher",
-      "destination": "/preencher/index.html"
-    },
-    {
-      "source": "/opiniao",
-      "destination": "/opiniao/index.html"
-    },
-    {
-      "source": "/mapa",
-      "destination": "/"
-    },
-    {
-      "source": "/rota",
-      "destination": "/"
-    },
-    {
-      "source": "/participantes",
-      "destination": "/"
-    },
-    {
-      "source": "/vencedores",
-      "destination": "/"
-    },
-    {
-      "source": "/premiacao",
-      "destination": "/"
-    },
-    {
-      "source": "/edicoes",
-      "destination": "/"
-    },
-    {
-      "source": "/curiosidades",
-      "destination": "/"
-    },
-    {
-      "source": "/curiosidades/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/participar",
-      "destination": "/"
-    },
-    {
-      "source": "/participar/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/apoiar",
-      "destination": "/"
-    },
-    {
-      "source": "/contato",
-      "destination": "/"
-    },
-    {
-      "source": "/privacidade",
-      "destination": "/"
-    },
-    {
-      "source": "/cookies",
-      "destination": "/"
-    },
-    {
-      "source": "/termos",
-      "destination": "/"
-    },
-    {
-      "source": "/uso-de-imagem",
-      "destination": "/"
-    },
-    {
-      "source": "/edicoes/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/lovers/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/festival",
-      "destination": "/"
-    },
-    {
-      "source": "/cartoon",
-      "destination": "/"
-    },
-    {
-      "source": "/cartoon/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/sweet-awards",
-      "destination": "/"
-    },
-    {
-      "source": "/sweet-awards/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/historico-sweet-awards",
-      "destination": "/"
-    },
-    {
-      "source": "/em-breve",
-      "destination": "/"
-    },
-    { "source": "/guia-da-docura", "destination": "/" },
-    { "source": "/guia-da-docura/:path*", "destination": "/" },
-    {
-      "source": "/q/:codigo",
-      "destination": "/api/q?c=:codigo"
-    }
+    {"source": "/edicoes/:c(2016|2017\\.1|2017\\.2|2018\\.1|2018\\.2|2019\\.1|2019\\.2|2020\\.1|2020\\.2|2021\\.1|2021\\.2|2022|2023|2024|2025|2026\\.1|2026\\.2)", "destination": "/_p/edicoes--:c.html"},
+    {"source": "/sweet-awards/:c(2019\\.1|2019\\.2|2020\\.1|2020\\.2|2021\\.1|2021\\.2|2022|2023|2024|2025|2026\\.1|2026\\.2)", "destination": "/_p/sweet-awards--:c.html"},
+    {"source": "/edicoes", "destination": "/_p/edicoes.html"},
+    {"source": "/sweet-awards", "destination": "/_p/sweet-awards.html"},
+    {"source": "/curiosidades", "destination": "/_p/curiosidades.html"},
+    {"source": "/curiosidades/teste", "destination": "/_p/curiosidades--teste.html"},
+    {"source": "/participar", "destination": "/_p/participar.html"},
+    {"source": "/participar/casas", "destination": "/_p/participar--casas.html"},
+    {"source": "/participar/marcas", "destination": "/_p/participar--marcas.html"},
+    {"source": "/contato", "destination": "/_p/contato.html"},
+    {"source": "/guia-da-docura", "destination": "/_p/guia-da-docura.html"},
+    {"source": "/privacidade", "destination": "/_p/privacidade.html"},
+    {"source": "/cookies", "destination": "/_p/cookies.html"},
+    {"source": "/termos", "destination": "/_p/termos.html"},
+    {"source": "/uso-de-imagem", "destination": "/_p/uso-de-imagem.html"},
+    {"source": "/painel/", "destination": "/painel-app/index.html"},
+    {"source": "/quero-participar", "destination": "/quero-participar/index.html"},
+    {"source": "/preencher", "destination": "/preencher/index.html"},
+    {"source": "/opiniao", "destination": "/opiniao/index.html"},
+    {"source": "/mapa", "destination": "/_p/app.html"},
+    {"source": "/rota", "destination": "/_p/app.html"},
+    {"source": "/participantes", "destination": "/_p/app.html"},
+    {"source": "/vencedores", "destination": "/_p/app.html"},
+    {"source": "/premiacao", "destination": "/_p/app.html"},
+    {"source": "/curiosidades/:path*", "destination": "/_p/app.html"},
+    {"source": "/participar/:path*", "destination": "/_p/app.html"},
+    {"source": "/apoiar", "destination": "/_p/app.html"},
+    {"source": "/edicoes/:path*", "destination": "/_p/app.html"},
+    {"source": "/lovers/:path*", "destination": "/_p/app.html"},
+    {"source": "/festival", "destination": "/"},
+    {"source": "/cartoon", "destination": "/_p/app.html"},
+    {"source": "/cartoon/:path*", "destination": "/_p/app.html"},
+    {"source": "/sweet-awards/:path*", "destination": "/_p/app.html"},
+    {"source": "/historico-sweet-awards", "destination": "/_p/app.html"},
+    {"source": "/em-breve", "destination": "/_p/app.html"},
+    {"source": "/guia-da-docura/:path*", "destination": "/_p/app.html"},
+    {"source": "/q/:codigo", "destination": "/api/q?c=:codigo"}
   ],
   "redirects": [
     {"source": "/home", "destination": "/", "permanent": true},

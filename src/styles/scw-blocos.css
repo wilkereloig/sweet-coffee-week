@@ -22,6 +22,7 @@
   color: var(--scw-creme);
 }
 
+@media (min-width: 1000px) { .scw-heroi-forma > .scw-pausa-fotos { bottom: calc(20px + var(--scw-aviso-h, 0px)); } }
 /* Forma fluida do selo como recorte de foto (Wilker, 11/12): gigante, na
    metade direita, cortada pela borda da seção. O texto fica acima dela. */
 .scw-heroi-forma { position: relative; overflow: hidden; }
@@ -42,6 +43,7 @@
   .scw-heroi-forma .scw-abre__texto { max-width: none; }
   /* Centro da forma na borda de cima da tela: só a metade de baixo aparece,
      a foto é recortada só para esse campo (metade de baixo), sem área escondida. */
+  .scw-heroi-forma > .scw-pausa-fotos { top: calc(91vw - 58px); right: var(--scw-trilho); bottom: auto; left: auto; }
   .scw-abre__forma { top: -91vw; bottom: auto; left: -21vw; width: 182vw; transform: none; }
 }
 

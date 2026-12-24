@@ -20,7 +20,7 @@ export const ABERTURA = {
      festival é para a cidade; casas e Sweet Lovers entram no lead. */
   titulo: { antes: 'O festival que põe ', destaque: 'Natal à mesa', depois: '.' },
   lead:
-    'A cada edição, um tema. Cafeterias, docerias e restaurantes criam um combo autoral inspirado no tema, e a cidade sai de casa para provar, avaliar e escolher os destaques.',
+    'A cada edição, um tema. Cafeterias, docerias e restaurantes criam combos só para ele, o público prova e avalia, e Natal vira a cidade mais doce\u00a0do\u00a0Brasil.',
   acaoPrincipal: 'Conhecer as edições',
   acaoSecundaria: 'Como funciona',
   /* A legenda existe para ninguém ler as fotos como material da próxima

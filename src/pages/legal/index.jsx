@@ -103,7 +103,7 @@ export function LegalPage({ documento, navigate }) {
           {ORDEM.map(([id, rotulo]) => (
             <a
               key={id}
-              href={`#/${id}`}
+              href={`/${id}`}
               aria-current={id === documento ? 'page' : undefined}
               onClick={id === documento ? (e) => e.preventDefault() : ir(id)}
             >

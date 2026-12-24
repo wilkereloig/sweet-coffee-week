@@ -14,7 +14,7 @@ const SAIDA = join(RAIZ, 'src', 'components', 'icones-scw', 'gerado')
 const D = JSON.parse(readFileSync(join(FONTE, 'icones.json'), 'utf8'))
 const css = readFileSync(join(FONTE, 'gestos.css'), 'utf8').replace(/\r/g, '').replace(/\/\*[\s\S]*?\*\//g, '')
 
-const BASE = `casa laco medalha loja megafone envelope usuario mais cafe festa guia-docura combo cupcake
+const BASE = `casa cookie laco medalha loja megafone envelope usuario mais cafe festa guia-docura combo cupcake
  sanduiche bebida-gelada estrela foto atendimento play pausa manga-confeitar coracao pessoas trajeto depoimento
  pin tema lapis instagram edicao seta seta-direita seta-esquerda seta-cima curadoria avaliacao trofeu apoio apoiador compra
  documento historico moedas pao-de-queijo coxinha busca fechar abrir recolher feito erro alerta info sucesso duvidas

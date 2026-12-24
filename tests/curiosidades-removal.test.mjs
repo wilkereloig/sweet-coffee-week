@@ -18,6 +18,6 @@ test('Curiosidades está no menu e tem rota e página próprias', () => {
 
 test('Guia da Doçura fecha o menu, em destaque, com página em construção', () => {
   const nav = read('src/components/nav.jsx')
-  assert.match(nav, /id:\s*'guia'[^\n]*href:\s*'#\/guia-da-docura'[^\n]*ic:\s*'guia-docura', destaque: true/)
+  assert.match(nav, /id:\s*'guia'[^\n]*href:\s*'\/guia-da-docura'[^\n]*ic:\s*'guia-docura', destaque: true/)
   assert.match(read('src/lib/rotas.js'), /path\.startsWith\('\/guia-da-docura'\)\) return 'guia'/)
 })

@@ -17,6 +17,10 @@ import { applyPageMeta } from './lib/pageMeta'
  * rota e não troca de página.
  */
 
+/* Páginas que o React abre. Os links levam o endereço real (`/edicoes`), que buscadores
+   e IAs conseguem seguir; `#/…` eles ignoram. */
+const ROTAS_DO_SITE = /^\/((edicoes|curiosidades|sweet-awards|participar|contato|guia-da-docura|privacidade|cookies|termos|uso-de-imagem|festival)(\/[^/?#]+)*)?([?#].*)?$/
+
 const rotaDoHash = () => {
   const h = window.location.hash
   return h.startsWith('#/') ? h.slice(1) : ''
@@ -83,10 +87,12 @@ export function useRoute() {
     const onHash = () => { if (rotaDoHash()) onChange() }
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      const a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#/"], a[href^="/"]') : null
       if (!a || (a.target && a.target !== '_self')) return
+      const href = a.getAttribute('href')
+      if (href.startsWith('/') && !ROTAS_DO_SITE.test(href)) return // painel, formulários e arquivos: navegação comum
       e.preventDefault()
-      irPara(a.getAttribute('href'))
+      irPara(href)
     }
     window.addEventListener('hashchange', onHash)
     window.addEventListener('popstate', onChange)

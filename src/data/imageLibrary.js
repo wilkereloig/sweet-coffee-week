@@ -402,11 +402,15 @@ const fotoEdicao = (code, n, assunto) => ({
 })
 
 const HOME = {
-  /* Herói: registros reais de combos, de edições diferentes (manual §08: só
-     foto real, nunca da Cartoon nem de uma edição só como cara do festival,
-     sem marca de terceiro em destaque). Troca em fusão na forma fluida. */
-  heroiCombos: [['2017.1', '01'], ['2019.1', '10'], ['2016', '04'], ['2017.2', '03'], ['2019.2', '05'], ['2019.1', '01']]
-    .map(([code, n]) => fotoEdicao(code, n, 'Combo')),
+  /* Herói: um combo real de cada uma das 17 edições, mais três (Wilker, 23/12/2026:
+     "foto de todas as edições, de vários combos"). Escolhidos no corte da forma, com
+     os itens à vista e sem personagem de terceiro. A ordem alterna épocas e cores. */
+  heroiCombos: [
+    ...['2019.1/10', '2017.1/09', '2026.1/03', '2018.2/09', '2020.1/07', '2016/08', '2023/09', '2017.2/11', '2022/11', '2019.2/05',
+      '2021.2/02', '2018.1/05', '2024/11', '2016/05', '2025/12', '2019.2/07', '2021.1/10', '2020.1/05', '2020.2/12']
+      .map((f) => fotoEdicao(...f.split('/'), 'Combo')),
+    { src: '/images/awards-2026-2/jolie-cafe-patisserie-combo.webp', alt: 'Combo da Jolie Café Pâtisserie na edição Cartoon 2026 do Sweet & Coffee Week' },
+  ],
   /* Como funciona (Wilker 22/12): um combo real do tema ao prêmio, tudo da
      Lovers. A mesa do público tem os mesmos três itens da foto do combo, e a
      placa de Melhor Combo aparece na mão da equipe. `proporcao` = a da foto. */
@@ -966,14 +970,14 @@ const QUERO_PARTICIPAR = {
     ['paneer-patisserie/photo-04', 'paneer-patisserie/photo-05', 'paneer-patisserie/photo-06'],
   ].map((t) => t.map((f) => `/images/combos/${f}.jpg`)),
   /* Onde a marca aparece (Wilker, 23/12/2026: exemplos reais). Só edições passadas;
-     o reel é o do patrocinador da Cartoon, que já está no site. Peça de display com
-     preço ou data impressos continua fora. */
+     o reel é o do patrocinador da Cartoon, que já está no site. As três fotos de peças da
+     Cartoon nas casas vieram do Wilker em 23/12; display com preço ou personagem fica fora. */
   exemplos: {
     posts: { tipo: 'feed', fotos: ['/images/combos/oli-gastro/main.jpg', '/images/combos/paneer-patisserie/main.jpg', '/images/combos/jolie-cafe-patisserie/photo-04.jpg'], alt: 'Publicação do festival no celular, assinada com a sua marca, com combos da edição Lovers passando' },
     reels: { tipo: 'reel', video: '/videos/onde-aparece/reel.mp4', capa: '/videos/onde-aparece/reel.webp', alt: 'Reel do festival com Eline Eulália apresentando o patrocinador da edição Cartoon, com a logo na tela' },
     site: { tipo: 'telas', fotos: [1, 2, 3].map((n) => `/images/onde-aparece/site-${n}.webp`), alt: 'Site da edição Lovers no celular: entrada, participantes e mapa das casas' },
-    display: { tipo: 'fotos', fotos: [{ src: '/images/campanha/02.jpg' }, { src: '/images/campanha/05.jpg' }], alt: 'Displays de mesa do festival ao lado dos combos, com o convite para avaliar' },
-    adesivo: { tipo: 'fotos', fotos: [{ src: '/images/campanha/17.jpg', position: '30% center' }, { src: '/images/onde-aparece/adesivo-porta.webp', position: 'center 60%' }], alt: 'Adesivo do festival na vitrine e na porta de casas participantes' },
+    display: { tipo: 'fotos', fotos: [{ src: '/images/onde-aparece/display-cartoon.webp', position: 'center 62%' }, { src: '/images/onde-aparece/display-cartoon-2.webp', position: 'center 66%' }, { src: '/images/campanha/02.jpg' }], alt: 'Displays de mesa do festival nas casas, com o convite para avaliar e as marcas parceiras no rodapé' },
+    adesivo: { tipo: 'fotos', fotos: [{ src: '/images/onde-aparece/adesivo-cartoon.webp', position: '40% 60%' }, { src: '/images/campanha/17.jpg', position: '30% center' }, { src: '/images/onde-aparece/adesivo-porta.webp', position: 'center 60%' }], alt: 'Adesivo do festival na vitrine e na porta de casas participantes' },
     impressos: { tipo: 'fotos', fotos: [{ src: '/images/campanha/08.jpg' }, { src: '/images/campanha/07.jpg' }], alt: 'Mapa impresso da edição Lovers no balcão e balde de pipoca da edição Séries' },
     presskit: { tipo: 'fotos', fotos: [{ src: '/images/onde-aparece/press-kit.webp', position: 'center 60%' }], alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com a etiqueta do festival' },
     vouchers: { tipo: 'fotos', fotos: [{ src: '/images/campanha/06.jpg' }], alt: 'Vouchers, mapa e passaporte da doçura de uma edição do festival' },

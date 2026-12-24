@@ -61,13 +61,13 @@ export const MARCA_SCW = '/images/logo-seal-sweet-coffee.svg'
 export const LETTERING_SCW = '/images/scw-lettering.svg'
 
 export const NAV_LINKS = [
-  { id: 'home',              label: 'O festival',       href: `#${INICIO_INSTITUCIONAL}`, ic: 'casa' },
-  { id: 'edicoes',           label: 'Edições',          href: '#/edicoes',          ic: 'laco' },
-  { id: 'curiosidades',      label: 'Curiosidades',     href: '#/curiosidades',     ic: 'estrela' },
-  { id: 'historico-awards',  label: 'Sweet Awards',     href: '#/sweet-awards',     ic: 'medalha' },
-  { id: 'participar',        label: 'Quero participar', href: '#/participar',       ic: 'loja' },
-  { id: 'contato',           label: 'Contato',          href: '#/contato',          ic: 'envelope' },
-  { id: 'guia',              label: 'Guia da Doçura',   href: '#/guia-da-docura',   ic: 'guia-docura', destaque: true },
+  { id: 'home',              label: 'O festival',       href: INICIO_INSTITUCIONAL, ic: 'casa' },
+  { id: 'edicoes',           label: 'Edições',          href: '/edicoes',          ic: 'laco' },
+  { id: 'curiosidades',      label: 'Curiosidades',     href: '/curiosidades',     ic: 'estrela' },
+  { id: 'historico-awards',  label: 'Sweet Awards',     href: '/sweet-awards',     ic: 'medalha' },
+  { id: 'participar',        label: 'Quero participar', href: '/participar',       ic: 'loja' },
+  { id: 'contato',           label: 'Contato',          href: '/contato',          ic: 'envelope' },
+  { id: 'guia',              label: 'Guia da Doçura',   href: '/guia-da-docura',   ic: 'guia-docura', destaque: true },
 ]
 
 /** Passar o mouse mostra a cor da página — mas só amarelo e cyan têm contraste
@@ -194,7 +194,7 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
       <div className="scw-header__veu" aria-hidden="true" />
       <div className="scw-header__linha">
         {!apenasAcesso && (
-        <a href={`#${INICIO_INSTITUCIONAL}`} className="scw-marca" onClick={go(`#${INICIO_INSTITUCIONAL}`)}>
+        <a href={INICIO_INSTITUCIONAL} className="scw-marca" onClick={go(INICIO_INSTITUCIONAL)}>
           <img src={MARCA_SCW} alt="Sweet & Coffee Week" />
         </a>
         )}

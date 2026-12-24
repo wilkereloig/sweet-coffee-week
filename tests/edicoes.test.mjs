@@ -93,7 +93,7 @@ test('rota: código válido abre o detalhe; o resto é a visão geral', () => {
   assert.equal(A.codigoDaRota('/edicoes/2027.1'), null, 'edição que não está no acervo não tem página')
   assert.equal(A.codigoDaRota('/edicoes/1999'), null)
   assert.equal(A.codigoDaRota('/edicoes/2016/fotos'), null)
-  for (const e of A.EDICOES) assert.equal(A.codigoDaRota(e.href.slice(1)), e.code)
+  for (const e of A.EDICOES) assert.equal(A.codigoDaRota(e.href), e.code)
 })
 
 test('detalhe: fotos, história, marcas e vizinhas de cada edição', () => {

@@ -11,6 +11,8 @@ import './styles/scw-motion.css'
 import './styles/scw-blocos.css'
 import './styles/scw-curiosidades.css'
 import './styles/scw-acesso.css'
+import './styles/scw-cookies.css'
+import './styles/scw-rodape.css'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
 

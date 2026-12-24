@@ -1,6 +1,7 @@
 import React from 'react'
 import { precisaAviso, salvarPreferencia, aoMudar, aoPedirPreferencias } from '../lib/consentimento'
 import { PreferenciasCookies } from './PreferenciasCookies'
+import IconeSCW from './IconeSCW'
 
 /*
  * Aviso de cookies + diálogo de preferências (13/10/2026, simplificado no
@@ -14,7 +15,7 @@ import { PreferenciasCookies } from './PreferenciasCookies'
  *
  * Não é modal: região nomeada, não prende foco nem bloqueia a página.
  * Desktop: cartão no canto inferior DIREITO (os heróis têm as ações à
- * esquerda). ≤900px: faixa de largura cheia acima da barra de abas. A altura
+ * esquerda). ≤900px: tira baixa colada na barra de abas (scw-cookies.css). A altura
  * real vai para `--scw-aviso-h` no <body>: o rodapé e o botão Topo a descontam.
  */
 export function CookieConsent() {
@@ -50,9 +51,11 @@ export function CookieConsent() {
     <>
       {visivel && (
         <div className="cookie-consent" role="region" aria-label="Aviso de cookies" ref={ref}>
+          <IconeSCW nome="cookie" tamanho={52} cor="#6A2C15" cor2="#3D1308" />
           <p className="cookie-consent__text">
-            Usamos cookies para entender as visitas e melhorar o site.{' '}
-            <a className="cookie-consent__link" href="#/cookies">Saiba mais</a>
+            <span className="cookie-consent__longo">Usamos cookies para entender as visitas e melhorar o site.</span>
+            <span className="cookie-consent__curto">Usamos cookies.</span>{' '}
+            <a className="cookie-consent__link" href="/cookies">Saiba mais</a>
           </p>
           <div className="cookie-consent__actions">
             <button type="button" className="cookie-consent__btn cookie-consent__btn--recusar" onClick={() => salvarPreferencia(false)}>

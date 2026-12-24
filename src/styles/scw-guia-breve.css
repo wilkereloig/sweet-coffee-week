@@ -38,3 +38,5 @@
   .scw-raiz .gb-fazer h3 { margin: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .gb-bussola li > span, .gb-bussola__disco g { transition: none; } }
+/* Celular de 320 px: o botão do Instagram passava da tela. */
+@media (max-width: 350px) { .gb-abre .scw-bt { max-width: 100%; padding-inline: 14px 18px; gap: 8px; font-size: 15px; } }

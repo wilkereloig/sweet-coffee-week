@@ -158,7 +158,7 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
             Edições, que não tem o rodapé comum. */}
         <div className="scw-folha__legal">
           {LINKS_LEGAIS.map(([href, rotulo]) => (
-            <a key={href} href={`#${href}`} onClick={(e) => { e.preventDefault(); onClose(); navigate(href) }}>{rotulo}</a>
+            <a key={href} href={href} onClick={(e) => { e.preventDefault(); onClose(); navigate(href) }}>{rotulo}</a>
           ))}
           <button type="button" aria-haspopup="dialog" onClick={() => { onClose(); abrirPreferencias() }}>
             Preferências de cookies

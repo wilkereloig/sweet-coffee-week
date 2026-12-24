@@ -3,7 +3,7 @@ import { INICIO_INSTITUCIONAL } from '../edicao/config'
 import { NAV_LINKS } from './nav'
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/channels'
 import { abrirPreferencias } from '../lib/consentimento'
-import IconeUi from './IconeSite'
+import IconeSCW from './IconeSCW'
 
 /* Documentos legais: ficam no rodapé de toda página, inclusive com a
    navegação reduzida (`semLinks`) — nunca no menu principal. */
@@ -15,85 +15,68 @@ export const LINKS_LEGAIS = [
 ]
 
 /**
- * Rodapé institucional — reconstruído em 14/10/2026.
- * Três áreas (identidade · Explore · Contato), depois os documentos legais com
- * as preferências de cookies e, por fim, a base com direitos e realização.
- * Aparece nas rotas de FOOTER_ROUTES (App.jsx), Edições inclusive; nunca no
- * painel. Uma implementação só para todas as páginas.
+ * Rodapé institucional (23/12/2026): a frase da cidade, as páginas em portas na
+ * cor de cada uma e a assinatura com os documentos legais. CSS: scw-rodape.css.
+ * Uma implementação só para todas as páginas (FOOTER_ROUTES, App.jsx).
  *
- * `semLinks` — publicação "só Participar" (18/09/2026): saem a navegação e o
- * "Fale com a gente", que levariam de volta à própria Participar. Ficam a
- * marca, o Instagram e a base. Os documentos legais e as preferências de
- * cookies ficam SEMPRE (13/10/2026).
+ * `semLinks` — publicação "só Participar" (18/09/2026): saem as portas, que
+ * levariam de volta à própria Participar. Os documentos legais e as
+ * preferências de cookies ficam SEMPRE (13/10/2026).
  */
-/* Colunas do rodapé B16 (site cinza, Wilker 12/12). */
-const COLUNAS = [
-  ['O festival', [['home', 'O festival'], ['edicoes', 'Edições'], ['curiosidades', 'Curiosidades'], ['historico-awards', 'Sweet Awards'], ['guia', 'Guia da Doçura']]],
-  ['Faça parte', [['participar', 'Quero participar'], ['contato', 'Contato']]],
-]
-const HREF = Object.fromEntries(NAV_LINKS.map((l) => [l.id, l.href]))
+/* [fundo, tinta e corpo do ícone, detalhe do ícone] — manual §04, cor por página. */
+const CORES = {
+  home: ['#FEF0DD', '#3D1308', '#F10767'], edicoes: ['#FF4810', '#3D1308', '#FEF0DD'], curiosidades: ['#FDBB1A', '#3D1308', '#F10767'],
+  'historico-awards': ['#4D257E', '#FEF0DD', '#FDBB1A'], participar: ['#01AFCC', '#3D1308', '#FEF0DD'], contato: ['#F10767', '#3D1308', '#FEF0DD'],
+  guia: ['#6A2C15', '#FEF0DD', '#F10767'], instagram: ['#F8E4C1', '#3D1308', '#F10767'],
+}
+
+function Porta({ id, nome, icone, children, ...link }) {
+  const [porta, tinta, detalhe] = CORES[id]
+  return (
+    <li>
+      <a style={{ '--porta': porta, '--tinta': tinta }} {...link}>
+        <IconeSCW nome={icone} tamanho={44} cor={tinta} cor2={detalhe} />
+        <span>{nome}{children}</span>
+      </a>
+    </li>
+  )
+}
 
 export function SiteFooter({ navigate, route, semLinks = false }) {
   const ir = (href) => (e) => {
     e.preventDefault()
-    navigate(href.replace('#', ''))
+    navigate(href)
     if (typeof window !== 'undefined') window.scrollTo(0, 0)
   }
 
   return (
-    <footer className={'scw-footer scw-footer--b16' + (semLinks ? ' scw-footer--reduzido' : '')} role="contentinfo">
-      <div className="scw-footer__topo">
-        <div className="scw-footer__id">
-          <a href={`#${INICIO_INSTITUCIONAL}`} className="scw-footer__marca" onClick={ir(`#${INICIO_INSTITUCIONAL}`)}>
-            <img src="/images/scw-lettering-creme.svg" alt="Sweet & Coffee Week, página inicial" width="222" height="221" />
-          </a>
-          <p className="scw-footer__frase">Desde 2016, um tema novo e Natal à mesa.</p>
-        </div>
+    <footer className="scw-footer" role="contentinfo">
+      <p className="scw-footer__frase">Quando tem <span className="scw-footer__nome">Sweet &amp; Coffee Week,</span> Natal vira <em>a{'\u00a0'}cidade mais doce do{'\u00a0'}Brasil.</em></p>
 
-        <div className="scw-footer__grupos">
-          {!semLinks && COLUNAS.map(([titulo, itens]) => (
-            <nav className="scw-footer__grupo" aria-label={titulo} key={titulo}>
-              <h2 className="scw-footer__titulo">{titulo}</h2>
-              <ul className="scw-footer__nav">
-                {itens.map(([id, rotulo]) => {
-                  const ativo = route === id
-                  return (
-                    <li key={id}>
-                      <a href={HREF[id]} className={ativo ? 'is-ativo' : undefined} aria-current={ativo ? 'page' : undefined}
-                        onClick={ativo ? (e) => e.preventDefault() : ir(HREF[id])}>{rotulo}</a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </nav>
-          ))}
-          <section className="scw-footer__grupo" aria-labelledby="scw-footer-acompanhe">
-            <h2 id="scw-footer-acompanhe" className="scw-footer__titulo">Acompanhe</h2>
-            <ul className="scw-footer__nav">
-              <li>
-                <a className="scw-footer__insta" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                  <IconeUi nome="instagram" tamanho={20} />
-                  {INSTAGRAM_HANDLE}
-                  <span className="scw-sr">(Instagram, abre em nova aba)</span>
-                </a>
-              </li>
-            </ul>
-          </section>
-        </div>
-      </div>
+      {!semLinks && (
+        <nav aria-label="Páginas do site">
+          <ul className="scw-footer__portas">
+            {NAV_LINKS.map((l) => (
+              <Porta key={l.id} id={l.id} nome={l.label} icone={l.ic} href={l.href} aria-current={route === l.id ? 'page' : undefined} onClick={ir(l.href)} />
+            ))}
+            <Porta id="instagram" nome="Instagram" icone="instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              <span className="scw-sr"> {INSTAGRAM_HANDLE}, abre em nova aba</span>
+            </Porta>
+          </ul>
+        </nav>
+      )}
 
       <div className="scw-footer__base">
-        <p className="scw-footer__realiza">Realização: <strong>F2 Experience</strong></p>
+        <a href={INICIO_INSTITUCIONAL} className="scw-footer__marca" onClick={ir(INICIO_INSTITUCIONAL)}>
+          <img src="/images/scw-lettering-creme.svg" alt="Sweet & Coffee Week, página inicial" width="222" height="221" />
+        </a>
+        <p className="scw-footer__realiza">Desde 2016, em Natal.<br />Realização: <strong>F2 Experience</strong></p>
         <nav className="scw-footer__legal" aria-label="Privacidade e termos">
           <ul>
             {LINKS_LEGAIS.map(([href, rotulo]) => (
-              <li key={href}>
-                <a href={`#${href}`} onClick={ir(`#${href}`)}>{rotulo}</a>
-              </li>
+              <li key={href}><a href={href} onClick={ir(href)}>{rotulo}</a></li>
             ))}
-            <li className="scw-footer__pref">
-              <button type="button" aria-haspopup="dialog" onClick={abrirPreferencias}>Preferências de cookies</button>
-            </li>
+            <li><button type="button" aria-haspopup="dialog" onClick={abrirPreferencias}>Preferências de cookies</button></li>
           </ul>
         </nav>
       </div>

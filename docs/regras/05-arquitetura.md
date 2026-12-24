@@ -81,3 +81,10 @@ arquivo por seção.** A Home vira oito arquivos de seção mais um que os monta
 recebe pedido de alteração.
 
 ---
+
+### Busca: Google e IAs (23/12/2026)
+
+- `scripts/busca/paginas.mjs` grava, no fim do build, um HTML por endereço público (`dist/_p/`), o `sitemap.xml` e o `llms.txt`, com os mesmos dados do site. Título e descrição moram em `src/lib/pageMeta.js`.
+- Página ou edição nova: entra na lista de `paginas()` e nos `rewrites` do `vercel.json`; `tests/busca.test.mjs` acusa o que faltar. Mudou texto ou dado: atualizar `REVISTO`.
+- Link interno leva o endereço real (`/edicoes`), nunca `#/edicoes`: buscador não segue `#`. O `router.js` cuida do clique.
+- `public/<chave>.txt` é a chave do IndexNow (pública por natureza) e `google0088e94cad6087b7.html` é a do Search Console: não remover.

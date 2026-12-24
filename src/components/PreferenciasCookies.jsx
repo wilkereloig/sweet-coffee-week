@@ -126,7 +126,7 @@ export function PreferenciasCookies({ aberto, gatilho, onFechar }) {
           </button>
         </div>
 
-        <a className="scw-pref__link" href="#/cookies" onClick={() => ref.current.close()}>
+        <a className="scw-pref__link" href="/cookies" onClick={() => ref.current.close()}>
           Política de Cookies
         </a>
       </div>

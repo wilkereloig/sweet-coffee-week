@@ -9,7 +9,7 @@ export function NotaPrivacidade({ texto, className }) {
   return (
     <span className={className}>
       {texto}{' '}
-      Saiba mais na <a href="#/privacidade">Política de Privacidade</a>.
+      Saiba mais na <a href="/privacidade">Política de Privacidade</a>.
     </span>
   )
 }

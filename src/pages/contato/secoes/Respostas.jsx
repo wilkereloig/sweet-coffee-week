@@ -81,7 +81,7 @@ export function Respostas({ assunto, tema, mudarTema, busca, limparBusca, lista 
         {caminho && (
           <div className="ctt-caminho">
             <p>{caminho.texto}</p>
-            {caminho.rota && <Botao desenho={caminho.icone} className={caminho.cor} href={`#${caminho.rota}`}>{caminho.botao}</Botao>}
+            {caminho.rota && <Botao desenho={caminho.icone} className={caminho.cor} href={caminho.rota}>{caminho.botao}</Botao>}
           </div>
         )}
 

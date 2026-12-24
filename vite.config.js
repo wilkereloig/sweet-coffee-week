@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import crypto from 'node:crypto'
+import { paginasDeBusca } from './scripts/busca/plugin.mjs'
 
 // Plugin DEV-only: grava src/design/visualOverrides.json a partir do Visual
 // Refinement Mode. configureServer só roda no dev server → nada disso entra no
@@ -220,7 +221,7 @@ function semRetratoLocal() {
 }
 
 export default defineConfig({
-  plugins: [react(), visualOverridesDevApi(), paginasEstaticasDev(), versaoDoPainel(), versaoDoSite(), semRetratoLocal()],
+  plugins: [react(), visualOverridesDevApi(), paginasEstaticasDev(), versaoDoPainel(), versaoDoSite(), semRetratoLocal(), paginasDeBusca()],
   build: {
     rollupOptions: {
       // Novo prefixo evita reutilizar respostas 404 imutáveis gravadas antes da correção do cache.
