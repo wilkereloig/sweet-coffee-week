@@ -7,17 +7,21 @@
  *   02 Mensagem     — o balão com o formulário
  *   03 Quem realiza — a F2 Experience, no sistema visual dela (Wilker 15/12)
  *
+ * Celular (24/12/2026): Lida.jsx no lugar da central, tudo lido de cima a baixo.
+ *
  * Casca global (App.jsx); a cor da página (magenta) vem de `body.route-contato`.
  */
 import React from 'react'
 import '../../styles/scw-contato.css'
 import '../../styles/telas/contato.css'
+import '../../styles/telas/contato-celular.css'
 import FAQ_DADOS from '../../data/faqCentral'
 import { Realizadora } from '../../components/blocos/Realizadora'
 import { useMidia } from '../../components/blocos/useMidia'
 import { ASSUNTOS } from '../../data/conteudo/contato'
 import { buscarRespostas, respostasDoAssunto } from './respostas'
 import { Abertura } from './secoes/Abertura'
+import { Lida } from './secoes/Lida'
 import { Mensagem } from './secoes/Mensagem'
 import { Respostas } from './secoes/Respostas'
 
@@ -62,11 +66,11 @@ export function ContatoPage() {
   }
 
   return (
-    <div className="scw-pg scw-pg--contato">
-      <section id="ctt-assuntos" className="ctt-central" data-tela="" aria-labelledby="ctt-titulo" data-mo-fora>
-        <Abertura celular={celular} assunto={busca.trim() ? null : id} escolher={escolher} busca={busca} mudarBusca={setBusca} verBusca={verRespostas} />
+    <div className="scw-pg scw-pg--contato" data-leitura="">
+      {celular ? <Lida assunto={assunto} escolher={escolher} busca={busca} mudarBusca={setBusca} /> : <section id="ctt-assuntos" className="ctt-central" data-tela="" aria-labelledby="ctt-titulo" data-mo-fora>
+        <Abertura assunto={busca.trim() ? null : id} escolher={escolher} busca={busca} mudarBusca={setBusca} verBusca={verRespostas} />
         <Respostas
-          aba={!celular && !busca.trim() && id ? `ctt-aba-${id}` : null}
+          aba={!busca.trim() && id ? `ctt-aba-${id}` : null}
           assunto={assunto}
           tema={tema}
           mudarTema={setTema}
@@ -74,7 +78,7 @@ export function ContatoPage() {
           limparBusca={() => setBusca('')}
           lista={busca.trim() ? buscarRespostas(busca) : respostasDoAssunto(assunto, tema)}
         />
-      </section>
+      </section>}
       <Mensagem assunto={assunto} />
       <Realizadora id="ctt-f2" comContato />
     </div>

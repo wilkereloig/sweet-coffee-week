@@ -1,5 +1,5 @@
 /*
- * O painel da central: as respostas do assunto escolhido logo acima. As perguntas
+ * O painel da central no computador (celular: Lida.jsx): as respostas do assunto escolhido logo acima. As perguntas
  * passam em páginas que já contam com a resposta aberta (usePaginas.js). Quem não
  * achou escreve na tela seguinte.
  *
@@ -29,7 +29,7 @@ function linkDaResposta(q) {
   return ROTAS[l.rota] ? { label: l.label, href: `#${ROTAS[l.rota]}` } : null
 }
 
-function Pergunta({ q, aberta, alternar }) {
+export function Pergunta({ q, aberta, alternar }) {
   const { label, ...link } = linkDaResposta(q) || {}
   return (
     <li data-pergunta={q.id} className={aberta ? 'is-aberta' : undefined}>
@@ -128,13 +128,6 @@ export function Respostas({ aba, assunto, tema, mudarTema, busca, limparBusca, l
                 <li key={c}><button type="button" aria-pressed={c === tema} onClick={() => mudarTema(c)}>{nomeDoTema(c)}</button></li>
               ))}
             </ul>
-          )}
-
-          {/* No celular os temas viram um seletor: as pílulas tomavam o lugar das perguntas. */}
-          {!buscando && assunto?.cats?.length > 1 && (
-            <select className="ctt-temas-cel" aria-label={T.abas} value={tema} onChange={(e) => mudarTema(e.target.value)}>
-              {assunto.cats.map((c) => <option key={c} value={c}>{nomeDoTema(c)}</option>)}
-            </select>
           )}
 
           {foto && <div className="ctt-respostas__foto"><FotoAcervo foto={foto} papel="cheia" /></div>}

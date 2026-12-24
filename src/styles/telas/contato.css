@@ -1,11 +1,11 @@
 /* Contato, tela a tela (24/12/2026): a central (assunto, busca e respostas), a
-   mensagem e quem realiza. Medidas (--tela-*) e galeria vêm de scw-telas.css. */
+   mensagem e quem realiza. Celular: contato-celular.css. Medidas (--tela-*) e galeria vêm de scw-telas.css. */
 
 /* ---- Central: o alto magenta com o assunto e a busca, o painel creme embaixo - */
 .scw-raiz .ctt-central[data-tela] { display: flex; flex-direction: column; height: var(--tela); min-height: 560px; padding: 0; }
 .scw-raiz .ctt-central:has([data-alta]) { height: auto; } /* janela baixa demais para uma pergunta aberta: a seção cresce, nada se corta */
 .ctt-abre { flex: none; }
-/* A faixa vazia do cabeçalho passa por cima da busca e do seletor: só a logo e o menu recebem o toque. */
+/* A faixa vazia do cabeçalho passa por cima da busca: só a logo e o menu recebem o toque. */
 body.route-contato .scw-header { pointer-events: none; }
 body.route-contato .scw-header :is(a, button, nav) { pointer-events: auto; }
 .ctt-respostas { flex: 1 1 auto; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
@@ -20,22 +20,6 @@ body.route-contato .scw-header :is(a, button, nav) { pointer-events: auto; }
   .ctt-respostas { padding: clamp(20px, 3.6svh, 44px) var(--scw-trilho) calc(clamp(18px, 3svh, 36px) + var(--scw-aviso-h, 0px)); }
 }
 @media (min-width: 901px) and (max-width: 1240px) { .ctt-assuntos__foto { display: none; } }
-@media (max-width: 900px) {
-  /* Título ao lado da logo; o seletor e a busca na linha de baixo. */
-  .ctt-abre { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 18px var(--scw-trilho) 10px; }
-  .scw-raiz .ctt-abre h1 { grid-column: 1 / -1; align-self: center; align-content: center; min-height: 104px; padding-left: 118px; font-size: clamp(27px, 7.8vw, 44px); text-wrap: wrap; }
-  .ctt-respostas { padding: 12px var(--scw-trilho) calc(var(--tela-pe) - 12px); }
-}
-
-@media (max-width: 900px) and (max-height: 720px) {
-  /* Tela baixa: título, busca e seletor cabem na altura da logo, à direita dela. */
-  .ctt-abre { gap: 6px; padding: 16px var(--scw-trilho) 12px calc(var(--scw-trilho) + 114px); }
-  .scw-raiz .ctt-abre h1 { grid-column: 1; min-height: 56px; padding: 0; font-size: clamp(19px, 5.3vw, 24px); }
-  .scw-raiz .ctt-abre .ctt-lupa { grid-area: 1 / 2; width: 48px; height: 48px; }
-  .ctt-abre :is(.ctt-seletor, .ctt-busca) { grid-column: 1 / -1; }
-  .scw-raiz .ctt-abre :is(.ctt-seletor, .ctt-busca input) { width: 100%; height: 48px; padding-left: 16px; font-size: 16px; }
-  .scw-raiz .ctt-abre .ctt-seletor { background-position: right 27px top 22px, right 18px top 22px; }
-}
 
 /* ---- Respostas: altura fixa; a lista se reparte em páginas (usePaginas.js) -- */
 .ctt-respostas__tela { display: flex; flex-direction: column; min-height: 0; }
@@ -53,8 +37,7 @@ body.route-contato .scw-header :is(a, button, nav) { pointer-events: auto; }
 .ctt-respostas__fim > .scw-faixa-controle { flex: 1 1 0; }
 .ctt-respostas__foto { flex: 1 1 0; min-height: 0; }
 @media (min-width: 901px) {
-  .ctt-temas-cel { display: none; }
-  .scw-raiz .ctt-respostas__tela { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 104px); }
+    .scw-raiz .ctt-respostas__tela { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 5vw, 104px); }
   .ctt-respostas__lado { grid-row: 1 / -1; display: flex; flex-direction: column; min-height: 0; }
   .scw-raiz .ctt-respostas__topo .scw-tit { margin-bottom: clamp(14px, 2.6svh, 28px); font-size: clamp(28px, min(2.7vw, 5svh), 54px); }
   .ctt-respostas__lado > :not(.ctt-respostas__foto) { flex: none; }
@@ -74,30 +57,6 @@ body.route-contato .scw-header :is(a, button, nav) { pointer-events: auto; }
   .is-vazia .ctt-respostas__conta { grid-area: 2 / 1; }
   .is-vazia .ctt-respostas__fim { grid-area: 3 / 1; }
   .is-vazia .ctt-respostas__fim { justify-content: flex-start; }
-}
-@media (max-width: 900px) {
-  /* O nome do assunto já está no seletor; o título fica para o leitor de tela. */
-  .ctt-respostas[data-escolhido] .ctt-respostas__topo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ctt-respostas__lado { flex: none; }
-  .scw-raiz .ctt-respostas__topo .scw-tit { margin-bottom: 10px; font-size: clamp(24px, 7vw, 40px); }
-  .scw-raiz .ctt-respostas__conta { margin-bottom: 10px; font-size: 16px; line-height: 1.4; }
-  .ctt-caminho { gap: 8px; margin-bottom: 8px; padding: 10px 14px; }
-  .scw-raiz .ctt-caminho p { font-size: 16px; line-height: 1.3; }
-  .scw-raiz .ctt-caminho .scw-bt { height: 46px; }
-  .scw-raiz .ctt-temas { display: none; }
-  .scw-raiz .ctt-temas-cel { width: 100%; height: 46px; margin: 0 0 6px; padding: 0 16px; border: 2px solid var(--scw-choco); border-radius: 999px; background: var(--scw-creme); color: var(--scw-choco); font: 700 16px/1.2 var(--scw-font-texto); }
-  .ctt-temas-cel:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 2px; }
-  .ctt-respostas__lado > .ctt-respostas__foto { display: none; }
-  .ctt-respostas__area { flex: 1 1 0; }
-  .scw-raiz .ctt-respostas .scw-perguntas__lista button { gap: 14px; font-size: 17px; }
-  .scw-raiz .ctt-respostas .scw-perguntas__resposta p { margin-bottom: 8px; font-size: 16px; line-height: 1.35; }
-  .ctt-respostas__tela:has(.ctt-caminho .scw-bt) .scw-perguntas__resposta .scw-saiba { display: none; } /* o botão do caminho, logo acima, leva ao mesmo lugar */
-  .ctt-respostas__fim { flex-wrap: nowrap; justify-content: flex-end; gap: 12px; min-height: 46px; padding-top: 4px; }
-  .ctt-respostas__fim > .scw-faixa-controle { margin-top: 0; }
-  .scw-raiz .ctt-respostas__fim > .scw-saiba { flex: none; font-size: 16px; }
-  .is-vazia > .ctt-respostas__lado { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
-  .is-vazia > .ctt-respostas__lado > .ctt-respostas__foto { display: block; border-radius: var(--scw-r-cel); }
-  .is-vazia .ctt-respostas__fim { flex-wrap: wrap; justify-content: space-between; padding-top: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .scw-raiz .ctt-respostas .scw-perguntas__lista button { transition: none; } }
 
@@ -120,28 +79,6 @@ body.route-contato .scw-header :is(a, button, nav) { pointer-events: auto; }
   .ctt-mensagem__nota { grid-area: 2 / 1; max-width: 44ch; margin: 0; font-size: 16px; }
   .scw-raiz .ctt-mensagem .ctt-mensagem__direto { padding-top: 6px; }
 }
-@media (max-width: 900px) {
-  .ctt-mensagem[data-tela] { padding-inline: 12px; }
-  .ctt-mensagem__balao:not(.scw-form__feito) { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 14px; }
-  .scw-raiz .ctt-mensagem h2 { font-size: clamp(20px, 5.7vw, 38px); }
-  .scw-raiz .ctt-mensagem__prazo { margin: 4px 0 0; font-size: 15px; line-height: 1.3; letter-spacing: -.01em; }
-  .ctt-mensagem__balao > .scw-form { flex: 1 0 auto; grid-template: auto minmax(0, 1fr) auto auto auto / minmax(0, 1fr); gap: 10px; }
-  /* Rótulo ao lado do campo: cabe tudo na tela, com o campo largo. */
-  .ctt-mensagem .scw-form__campo:not(.ctt-campo--message) { grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 2px 8px; }
-  .ctt-mensagem .scw-form__campo:not(.ctt-campo--message) > .scw-form__erro { grid-column: 2; }
-  .ctt-mensagem .scw-form__campo label { font-size: 16px; }
-  .ctt-mensagem .scw-form :is(input, select) { height: clamp(44px, 7svh, 56px); padding-inline: 16px; }
-  .ctt-mensagem .ctt-campo--message { display: flex; flex-direction: column; gap: 4px; }
-  .scw-raiz .ctt-dica { font-size: 15px; line-height: 1.25; }
-  .scw-raiz .ctt-mensagem .ctt-campo--message textarea { flex: 1 1 52px; height: 52px; min-height: 52px; padding: 8px 16px; border-radius: 18px; line-height: 1.3; }
-  .scw-raiz .ctt-mensagem .scw-form__fim { margin-top: 0; }
-  .scw-raiz .ctt-mensagem .scw-form__fim button { width: 100%; height: 48px; }
-  .ctt-mensagem__nota { margin: 0; line-height: 1.35; }
-  .scw-raiz .ctt-mensagem .ctt-mensagem__direto { min-height: 0; margin-bottom: -14px; padding: 4px 0 0 100px; font-size: 16px; line-height: 1.2; }
-  .ctt-mensagem__direto a { display: block; width: fit-content; margin-top: -10px; padding: 13px 0; }
-  /* Digitando, o encaixe da rolagem não tira o campo de cima do teclado. */
-  html:has(.scw-pg--contato :is(input, select, textarea):focus) { scroll-snap-type: none; }
-}
 
 /* Creme e maior: chocolate pequeno sobre magenta se perde. */
 .scw-raiz .ctt-mensagem .scw-form__fim button { color: var(--scw-creme); font-size: 19px; }
@@ -150,42 +87,6 @@ body.route-contato .scw-header :is(a, button, nav) { pointer-events: auto; }
 
 /* Com os avisos de erro, a mensagem cede a altura e o botão continua à vista. */
 @media (min-width: 901px) and (max-height: 760px) { .scw-raiz .ctt-mensagem :has([aria-invalid=true]) .ctt-campo--message textarea { min-height: 56px; flex-basis: 56px; height: 56px; } .ctt-mensagem__balao:has([aria-invalid=true]) { padding-block: 20px; } }
-@media (max-width: 900px) and (max-height: 720px) { .ctt-mensagem__balao:has([aria-invalid=true]) .ctt-mensagem__prazo { display: none; } }
-@media (max-width: 900px) { .scw-raiz .ctt-mensagem:has([aria-invalid=true]) .ctt-mensagem__direto { display: none; } .ctt-mensagem__balao:has([aria-invalid=true]) .ctt-mensagem__nota { font-size: 15px; } }
 
 /* ---- Quem realiza: aqui há uma linha a mais (a do contato) ------------------ */
-@media (max-width: 900px) {
-  .scw-raiz .scw-pg--contato .scw-f2__lead { font-size: 16px; line-height: 1.4; }
-  .scw-raiz .scw-pg--contato .scw-f2__contato { font-size: 16px; line-height: 1.35; }
-}
 @media (min-width: 901px) and (max-height: 720px) { .scw-raiz .scw-pg--contato .scw-f2 :is(.scw-f2__lead, .scw-f2__contato) { margin-top: 12px; line-height: 1.4; } }
-/* Com "Limpar busca" ao lado, o trilho viraria um ponto: fica só "1 de 7". */
-@media (max-width: 600px) { .ctt-respostas__fim:has(> .scw-saiba) .scw-faixa-controle__trilho { visibility: hidden; } }
-@media (max-width: 380px) { .ctt-respostas__fim:has(> .scw-saiba) .scw-faixa-controle__trilho { display: none; } }
-
-/* ---- iPhone SE: menos respiro e apoio, tudo à vista -------------------------- */
-@media (max-width: 900px) and (max-height: 600px) {
-  .ctt-abre { padding-top: 10px; padding-bottom: 8px; }
-  .scw-raiz .ctt-respostas { padding-block: 6px 77px; }
-  .scw-raiz .ctt-temas-cel { height: 44px; margin-bottom: 4px; }
-  .ctt-caminho { margin-bottom: 4px; padding: 6px 12px; }
-  .scw-raiz .ctt-caminho p { font-size: 15px; line-height: 1.25; }
-  .ctt-respostas__fim { min-height: 44px; padding-top: 0; }
-  .scw-raiz .ctt-central[data-tela] { min-height: 0; }
-  .scw-raiz .ctt-respostas .scw-perguntas__resposta p { margin-bottom: 6px; font-size: 15px; line-height: 1.28; }
-  .scw-raiz .ctt-caminho:has(.scw-bt) p { display: none; } /* o botão já diz para onde leva */
-  .scw-raiz .ctt-mensagem[data-tela] { padding-top: 12px; padding-bottom: calc(88px + var(--scw-aviso-h, 0px)); }
-  .scw-raiz .ctt-mensagem .ctt-mensagem__direto { display: none; } /* o Instagram está no rodapé, logo adiante */
-  .ctt-mensagem__balao:not(.scw-form__feito) { gap: 6px; padding: 12px 16px 10px; }
-  .ctt-mensagem__balao > .scw-form { gap: 7px; }
-  .ctt-mensagem__balao::after { display: none; }
-  .scw-raiz .ctt-mensagem__balao:has([aria-invalid=true]) :is(.ctt-mensagem__prazo, .ctt-dica) { display: none; }
-  .scw-raiz .scw-pg--contato .scw-f2[data-tela] { padding-bottom: calc(88px + var(--scw-aviso-h, 0px)); }
-  .scw-raiz .scw-pg--contato .scw-f2 .scw-f2__logo { width: 150px; margin-bottom: 12px; }
-  .scw-raiz .scw-pg--contato .scw-f2 .scw-f2__titulo { margin-bottom: 10px; font-size: 25px; }
-  .scw-raiz .scw-pg--contato .scw-f2 .scw-f2__lead { margin-bottom: 8px; font-size: 15px; line-height: 1.3; }
-  .scw-raiz .scw-pg--contato .scw-f2__contato { margin: 0; font-size: 15px; line-height: 1.3; }
-  .scw-raiz .scw-pg--contato .scw-f2 .scw-f2__numeros { margin-block: 12px; }
-  .scw-raiz .scw-pg--contato .scw-f2__numeros li { gap: 3px; }
-  .scw-raiz .scw-pg--contato .scw-f2__numeros span { line-height: 1.15; }
-}

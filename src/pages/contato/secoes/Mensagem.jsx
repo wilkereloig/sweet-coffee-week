@@ -35,7 +35,15 @@ export function Mensagem({ assunto }) {
   const okRef = React.useRef(null)
   const envio = assunto?.envio
   React.useEffect(() => { if (envio) definirAssunto(envio) }, [envio, definirAssunto])
-  React.useEffect(() => { if (estado === 'ok') okRef.current?.focus() }, [estado])
+  /* A confirmação é mais baixa que o formulário: no celular a página encolhe e ela
+     ficaria acima da tela. Só rola se não estiver inteira à vista. */
+  React.useLayoutEffect(() => {
+    const el = okRef.current
+    if (estado !== 'ok' || !el) return
+    const { top, bottom } = el.getBoundingClientRect()
+    if (top < 0 || bottom > window.innerHeight) el.scrollIntoView({ block: 'center', behavior: 'instant' })
+    el.focus({ preventScroll: true })
+  }, [estado])
 
   const enviando = estado === 'enviando'
   const base = { form, erros, mudarCampo }

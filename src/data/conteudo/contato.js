@@ -13,9 +13,10 @@ export const ABERTURA = {
   titulo: ['Sobre o que você quer ', 'falar?'],
   buscaRotulo: 'Buscar nas respostas',
   buscaExemplo: 'Ou busque: ingresso, lactose',
-  buscaFechar: 'Fechar a busca',
   buscar: 'Ver o resultado da busca',
   escolha: 'Escolher o assunto',
+  /* celular: a frase que guia, com o atalho para o formulário */
+  guia: ['Escolha o assunto para ver as respostas ou', 'escreva para a organização'],
 }
 
 /* Cada assunto: as respostas dele (`cats` = assuntos inteiros da central, que
@@ -78,6 +79,7 @@ export const COMECE = {
 
 export const RESPOSTAS = {
   abas: 'Escolher o tema das respostas',
+  indice: 'Ir para um tema',
   tituloBusca: 'Resultado da busca',
   limpar: 'Limpar busca',
   vazio: 'Nenhuma resposta com essas palavras. Tente outra, como pagamento, lactose ou patrocínio, ou escreva para a organização.',

@@ -15,8 +15,7 @@
 .scw-raiz .ctt-lupa { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--scw-amarelo); color: var(--scw-choco); cursor: pointer; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
 .ctt-busca .ctt-lupa { position: absolute; top: 5px; right: 5px; }
 .ctt-lupa:active { scale: .95; }
-.ctt-lupa.is-fechar i { width: 22px; height: 22px; background: linear-gradient(currentColor 0 0) center / 100% 4px no-repeat, linear-gradient(currentColor 0 0) center / 4px 100% no-repeat; rotate: 45deg; }
-.scw-raiz .ctt-abre :is(input, .ctt-lupa, .ctt-seletor):focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
+.scw-raiz .ctt-abre :is(input, .ctt-lupa):focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
 
 /* As abas: a escolhida se liga ao painel creme das respostas. */
 .scw-raiz .ctt-assuntos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
@@ -29,8 +28,6 @@
 .scw-raiz .ctt-assuntos button:is(:hover, [aria-selected='true']) img { scale: 1.08; }
 .ctt-assuntos b { min-width: 0; font: 900 clamp(19px, 1.45vw, 28px)/1.05 var(--scw-font-slab); letter-spacing: -.01em; text-wrap: balance; }
 
-/* Celular: o assunto num seletor, a busca no botão ao lado. */
-.scw-raiz .ctt-seletor { min-width: 0; height: 54px; padding: 0 48px 0 20px; border: 0; border-radius: 999px; appearance: none; background-color: var(--scw-creme); background-image: linear-gradient(45deg, transparent 50%, var(--scw-magenta) 51%), linear-gradient(-45deg, transparent 50%, var(--scw-magenta) 51%); background-position: right 29px top 25px, right 20px top 25px; background-size: 9px 9px; background-repeat: no-repeat; color: var(--scw-choco); font: 900 18px/1.2 var(--scw-font-slab); }
 
 /* --- respostas ------------------------------- */
 .ctt-respostas { background: var(--scw-creme); color: var(--scw-choco); }
@@ -68,8 +65,7 @@
 
 /* --- celular e tablet ------------------------------------------------------ */
 @media (max-width: 900px) {
-  .scw-raiz .ctt-abre .ctt-lupa { width: 54px; height: 54px; }
-  .scw-raiz .ctt-busca input { height: 54px; padding-right: 20px; }
+  .scw-raiz .ctt-busca input { padding-right: 62px; }
   .ctt-mensagem__balao { border-radius: 26px; }
   .ctt-caminho { border-radius: var(--scw-r-cel); }
 }

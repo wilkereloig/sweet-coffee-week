@@ -1,0 +1,70 @@
+/* ============================================================================
+   CONTATO NO CELULAR (24/12/2026): assuntos e busca na abertura, as respostas
+   numa lista só e o formulário inteiro, lidos descendo o dedo (secoes/Lida.jsx).
+   Regra em docs/regras/06, "No celular, leitura".
+   ========================================================================= */
+@media (max-width: 900px) {
+  .ctt-inicio { background: var(--scw-magenta); color: var(--scw-creme); }
+  .scw-raiz [data-leitura] .ctt-inicio[data-tela] { padding: clamp(134px, 20svh, 168px) var(--scw-trilho) 36px; }
+  .scw-raiz .ctt-inicio h1 { margin: 0; font: 900 clamp(36px, 10.4vw, 72px)/1 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
+  .scw-raiz .ctt-inicio h1 em { color: var(--scw-amarelo); font-style: italic; }
+  .scw-raiz .ctt-inicio p { max-width: 38ch; margin: 12px 0 0; font: 700 19px/1.35 var(--scw-font-texto); text-wrap: balance; } /* 19 px: creme no magenta só passa em letra grande */
+  .scw-raiz .ctt-inicio p a { padding-block: 10px; color: inherit; text-decoration: underline 2px; text-underline-offset: 4px; }
+  .scw-raiz .ctt-escolha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .scw-raiz .ctt-escolha button { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; height: 100%; min-height: clamp(59px, 8.8svh, 72px); padding: 6px 10px 6px 12px; border: 0; border-radius: var(--scw-r-cel); background: var(--scw-creme); color: var(--scw-choco); text-align: left; cursor: pointer; transition: background-color var(--mo-estado, 300ms) var(--mo-ease), scale 260ms var(--mo-ease); }
+  .scw-raiz .ctt-escolha button[aria-pressed='true'] { background: var(--scw-amarelo); }
+  .scw-raiz .ctt-escolha button:active { scale: .97; }
+  .ctt-escolha svg { flex: none; }
+  .ctt-escolha b { min-width: 0; font: 900 18px/1.08 var(--scw-font-slab); letter-spacing: -.015em; }
+  .scw-raiz .ctt-inicio :is(button, input, a, h1):focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; }
+  .scw-raiz .ctt-inicio .ctt-busca { margin-top: 8px; scroll-margin-top: 12px; }
+
+  .ctt-lida { background: var(--scw-creme); color: var(--scw-choco); }
+  .scw-raiz [data-leitura] .ctt-lida[data-tela] { padding-inline: var(--scw-trilho); }
+  .scw-raiz .ctt-lida .scw-tit { flex-direction: column; align-items: flex-start; gap: 12px; margin: 0 0 24px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .ctt-lida .ctt-respostas__conta { margin: -8px 0 24px; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .ctt-lida .ctt-respostas__conta:last-child { margin-bottom: 0; }
+  .scw-raiz .ctt-lida .ctt-caminho { padding: 20px; }
+  .scw-raiz .ctt-lida .ctt-caminho p { font-size: 17px; line-height: 1.42; }
+
+  .ctt-lida:has(.ctt-caminho .scw-bt) .scw-perguntas__resposta .scw-saiba { display: none; } /* o botão do caminho, logo acima, leva ao mesmo lugar */
+
+  .scw-raiz .ctt-indice ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .ctt-indice a { display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 6px 16px; border-radius: 999px; background: var(--scw-bege); color: var(--scw-choco); font: 700 16px/1.15 var(--scw-font-texto); text-decoration: none; }
+  .scw-raiz .ctt-indice a:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 2px; }
+  .ctt-tema { margin-top: 36px; }
+  .scw-raiz .ctt-tema h3[id] { margin: 0 0 12px; scroll-margin-top: 20px; font: 900 clamp(24px, 6.6vw, 36px)/1.1 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
+  .scw-raiz .ctt-tema h3:focus, .scw-raiz .ctt-lida > div:focus { outline: 0; box-shadow: none; }
+  .scw-raiz .ctt-lida .scw-perguntas__lista { max-width: none; }
+  .scw-raiz .ctt-lida .scw-perguntas__lista button { gap: 16px; min-height: 62px; padding: 12px 0; font-size: 18px; line-height: 1.2; }
+  .ctt-lida .scw-perguntas__resposta { visibility: hidden; transition: grid-template-rows var(--mo-estado) var(--mo-ease), visibility var(--mo-estado); }
+  .ctt-lida .is-aberta > .scw-perguntas__resposta { visibility: visible; }
+  .scw-raiz .ctt-lida .scw-perguntas__resposta p { margin-bottom: 16px; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .ctt-lida > .scw-saiba { margin: 20px 0 0; border: 0; background: none; cursor: pointer; }
+
+  /* ---- a mensagem: o balão com o formulário na altura dele ---- */
+  .scw-raiz [data-leitura] .ctt-mensagem[data-tela] { padding: 0 12px var(--bloco); }
+  .ctt-mensagem__balao { padding: 28px 18px 24px; }
+  .scw-raiz .ctt-mensagem h2 { font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .ctt-mensagem__prazo { margin: 12px 0 24px; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+  .ctt-mensagem .scw-form { gap: 18px; }
+  .ctt-mensagem .scw-form__campo label { font-size: 17px; }
+  .ctt-mensagem .scw-form :is(input, select) { height: 56px; }
+  .ctt-lida[data-vazia] + .ctt-mensagem .ctt-dica { display: none; } /* já dita logo acima */
+  .scw-raiz .ctt-mensagem textarea { min-height: 148px; }
+  .scw-raiz .ctt-mensagem .scw-form__fim button { width: 100%; }
+  .ctt-mensagem__nota { margin-top: 18px; }
+  .scw-raiz .ctt-mensagem .ctt-mensagem__direto { margin: 30px 0 0; padding: 0 0 0 18px; }
+}
+@media (min-width: 640px) and (max-width: 900px) {
+  .scw-raiz .ctt-escolha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ctt-mensagem__balao { padding: 40px 36px 32px; }
+  .ctt-mensagem .scw-form { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .ctt-mensagem .ctt-campo--name, .ctt-mensagem .ctt-campo--email { grid-column: auto; }
+}
+@media (max-width: 350px) {
+  .scw-raiz .ctt-escolha button { gap: 6px; padding-inline: 8px 4px; }
+  .ctt-escolha b { font-size: 15px; letter-spacing: -.03em; }
+  .scw-raiz .ctt-escolha svg { width: 25px; height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-raiz .ctt-escolha button, .ctt-lida .scw-perguntas__resposta { transition: none; } }

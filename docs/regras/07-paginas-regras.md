@@ -101,13 +101,14 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 
 ## Contato — `/contato` · `#F10767`
 - Um caminho só (22/12): escolher o assunto → ver as respostas dele → escrever ali mesmo, com o assunto já preenchido. Substitui herói com busca + quatro portas + central por assunto + triagem + formulário.
-- Abertura (`.ctt-abre`): os seis assuntos em card com foto (`ASSUNTOS` em `conteudo/contato.js`, fotos em `fotosContato`), o escolhido em amarelo; busca ao lado do título. No celular os seis cabem acima da barra de abas e a busca vem depois deles.
+- Abertura (`.ctt-abre`): os seis assuntos em card com foto (`ASSUNTOS` em `conteudo/contato.js`, fotos em `fotosContato`), o escolhido em amarelo; busca ao lado do título.
 - Respostas: só de `src/data/faqCentral.js`. Toda pergunta aparece em algum assunto (`tests/faq-central.test.mjs`); "Vou provar" tem abas por tema; antes de escolher, "Comece por aqui" (`COMECE`, seleção editorial, nunca "as mais buscadas"). Sete à vista e "Mostrar todas"; uma aberta por vez, nenhuma abre sozinha. A busca troca a lista no mesmo lugar.
 - Caminho melhor que escrever vem antes das perguntas (`caminho`): casa e marca vão para o formulário próprio em Quero participar; problema com pedido, primeiro com a casa que vendeu.
 - Mensagem (`#mensagem`): balão amarelo, porque quem fala é a pessoa. Assunto preenchido pela escolha, dica do que contar por assunto; erro junto do campo (`aria-invalid` + `aria-describedby`), foco no primeiro, `noValidate`; "enviada" só com a gravação confirmada; falha não apaga o texto.
 - "Sugestão ou opinião" é o nome na tela, o banco recebe "Sugestão ou feedback" (`NOME_ASSUNTO`). `contactFaq.js` NÃO é morto: `CONTACT_SUBJECTS` alimenta o formulário.
 - As nove da Rota da Doçura ficam ocultas em `faqCentral.js` (`OCULTOS`); `mapa`, `regulamentoRota`, `regulamentoAwards`, `areaAvaliacao`, `pressKit` ficam `null` = sem link; `FAQPage` leva todas as perguntas. (07-6)
 - **Quem realiza** (Wilker, 15/12): seção da F2 Experience (`components/blocos/Realizadora.jsx`, texto em `conteudo/realizadora.js`) no sistema visual DA F2, fechando a página (com "Toda mensagem… chega à equipe da F2") e na Home. Logo e símbolo dos vetores originais.
+- **Contato no celular** (24/12, `secoes/Lida.jsx`, `telas/contato-celular.css`, até 900 px, `data-leitura`): na abertura, os seis assuntos com ícone (sem foto), a busca e o atalho para o formulário; tocar num assunto desce às respostas, todas numa lista só (em "Vou provar", os seis temas em sequência, com um índice que leva a cada um); abrir uma não fecha a outra; em seguida o formulário na altura dele. A busca sobe para o alto na primeira letra, com o resultado embaixo.
 - Teste: `npm run test:contato-navegador` (o envio é respondido no teste, nada chega ao banco).
 
 ## Em breve — `/em-breve`

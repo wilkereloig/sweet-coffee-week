@@ -85,6 +85,7 @@
 .scw-raiz .scw-f2 .scw-f2__texto { max-width: min(960px, 60vw); }
 .scw-raiz .scw-f2 .scw-f2__titulo { margin-bottom: clamp(14px, 3svh, 32px); font-size: clamp(30px, min(4.6vw, 8.6svh), 84px); }
 .scw-raiz .scw-f2 .scw-f2__lead { font-size: clamp(17px, min(1.5vw, 2.6svh), 25px); }
+@media (max-width: 900px) { .scw-f2__titulo em { display: inline-block; } } /* "F2 Experience" nunca se parte */
 .scw-raiz .scw-f2 .scw-f2__numeros { margin-block: clamp(18px, 4svh, 48px); }
 .scw-raiz .scw-f2 .scw-f2__numeros b { font-size: clamp(32px, min(3.6vw, 6.6svh), 64px); }
 @media (min-width: 901px) { .scw-raiz .scw-f2 .scw-f2__simbolo { width: min(40vw, 74svh); bottom: -5svh; } }

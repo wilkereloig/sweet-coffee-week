@@ -771,6 +771,10 @@
   background: var(--scw-creme); color: var(--scw-choco); font: 400 var(--scw-t-ui)/1.2 var(--scw-font-texto);
 }
 .scw-form textarea { height: auto; min-height: 112px; padding: 16px 22px; border-radius: var(--scw-r); resize: vertical; line-height: 1.5; }
+/* O Safari do iPhone pinta a caixa de seleção de cinza: aparência própria, com a seta do site. */
+@media (max-width: 900px) {
+  .scw-raiz .scw-form select { padding-right: 48px; appearance: none; background: linear-gradient(45deg, transparent 50%, var(--scw-choco) 50%) right 27px center / 9px 9px no-repeat, linear-gradient(-45deg, transparent 50%, var(--scw-choco) 50%) right 18px center / 9px 9px no-repeat, var(--scw-creme); }
+}
 .scw-form [aria-invalid="true"] { border-color: var(--scw-choco); }
 .scw-form__erro { margin: 0; font: 700 var(--scw-t-nota)/1.35 var(--scw-font-texto); }
 .scw-form__fim { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px; }
