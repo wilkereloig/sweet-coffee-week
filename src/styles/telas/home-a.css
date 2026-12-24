@@ -138,7 +138,6 @@
   .scw-raiz .hm-caminho.hm-caminho { grid-area: 3 / 1 / 4 / -1; display: grid; grid-auto-flow: row; grid-template: minmax(0, 1fr) auto auto auto / minmax(0, .8fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, .8fr); gap: 0 16px; min-height: 0; margin: clamp(16px, 3svh, 30px) 0 0; overflow: visible; }
   .scw-raiz .hm-caminho__passo { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .scw-raiz .hm-caminho__foto { min-height: 0; aspect-ratio: auto; }
-  .scw-raiz .hm-caminho__foto > * { height: 100%; }
   .scw-raiz .hm-caminho__passo h3 { font-size: clamp(20px, min(1.6vw, 3svh), 28px); }
   .scw-raiz .hm-caminho__passo > p { font-size: clamp(16px, min(1.2vw, 2.2svh), 20px); }
 }

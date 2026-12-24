@@ -402,15 +402,20 @@
    edição apontada aparece ao lado, na cor do tema. Celular: faixa que desliza.
    ========================================================================= */
 /* ============================================================================
-   Como funciona: o caminho de um combo (Wilker 22/12). Fotos inteiras na mesma
-   altura: a largura de cada passo é a proporção da foto (--r).
+   Como funciona: o caminho de um combo (Wilker 22/12), uma animação desenhada
+   por passo (24/12). O <svg> é a fonte do desenho; quem aparece é o <canvas>.
    ========================================================================= */
 .hm-caminho__apoio { max-width: 46ch; margin: calc(var(--scw-gap-cabeca, 24px) * -.5) 0 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: balance; }
 .scw-raiz .hm-caminho { display: flex; gap: 16px; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; list-style: none; }
-.hm-caminho__passo { position: relative; flex: var(--r) 1 0; min-width: 0; }
-.hm-caminho__foto { position: relative; aspect-ratio: var(--r); overflow: hidden; border-radius: 24px; background: var(--scw-amarelo); }
-.hm-caminho__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.scw-raiz .is-tema .hm-caminho__foto img { box-sizing: border-box; padding: 9%; object-fit: contain; }
+.hm-caminho__passo { position: relative; flex: 1 1 0; min-width: 0; }
+.hm-caminho__foto { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 24px; background: var(--fundo, var(--scw-amarelo)); isolation: isolate; }
+.hm-caminho__passo.is-combo { --fundo: var(--scw-ciano); }
+.hm-caminho__passo.is-mesa { --fundo: var(--scw-laranja); }
+.hm-caminho__passo.is-premio { --fundo: var(--scw-roxo); }
+.scw-raiz .hm-caminho__foto > :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.hm-caminho__foto > svg { visibility: hidden; }
+.hm-caminho__foto > canvas { opacity: 0; transition: opacity 320ms ease-out; }
+.hm-caminho__foto[data-pronta] > canvas { opacity: 1; }
 .hm-caminho__fio { position: relative; margin: 18px 0 14px; }
 .hm-caminho__marco { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--scw-amarelo); }
 /* A onda sai de um marcador e chega no seguinte. */
@@ -430,8 +435,6 @@
   .hm-caminho[data-visto] .hm-caminho__fio::after { clip-path: inset(-4px 0 -4px 0); }
   .hm-caminho__marco { scale: .4; opacity: 0; transition: scale 460ms var(--mo-mola, ease-out) calc(var(--i) * 420ms), opacity 260ms ease-out calc(var(--i) * 420ms); }
   .hm-caminho[data-visto] .hm-caminho__marco { scale: 1; opacity: 1; }
-  .is-tema .hm-caminho__foto img { rotate: -40deg; transition: rotate 1100ms var(--mo-ease, ease-out); }
-  .hm-caminho[data-visto] .is-tema .hm-caminho__foto img { rotate: 0deg; }
 }
 
 .hm-temas { background: var(--scw-creme); }

@@ -43,6 +43,8 @@
     "icones": "node scripts/icones/gerar.mjs",
     "icones:scw": "node scripts/icones/scw.mjs",
     "icones:exportar": "node scripts/icones/gerar.mjs --exportar",
+    "animacoes": "node scripts/animacoes/passos.mjs",
+    "test:animacoes": "node scripts/animacoes/passos.mjs --conferir",
     "test:icones": "node --test tests/icones.test.mjs",
     "test:sweet-awards": "node --test tests/sweet-awards.test.mjs",
     "test:edicoes": "node --test tests/edicoes.test.mjs tests/edicoes-teclado.test.mjs",

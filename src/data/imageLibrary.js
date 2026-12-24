@@ -415,17 +415,6 @@ const HOME = {
     ].map(([f, x, y]) => ({ ...fotoEdicao(...f.split('/'), 'Combo'), foco: [x, y] })),
     { src: '/images/awards-2026-2/jolie-cafe-patisserie-combo.webp', alt: 'Combo da Jolie Café Pâtisserie na edição Cartoon 2026 do Sweet & Coffee Week', foco: [.5, .55] },
   ],
-  /* Como funciona (Wilker 22/12): um combo real do tema ao prêmio, tudo da
-     Lovers. A mesa do público tem os mesmos três itens da foto do combo, e a
-     placa de Melhor Combo aparece na mão da equipe. `proporcao` = a da foto. */
-  caminho: {
-    tema: { src: '/images/marcas-edicoes/2026.1/logo.png', alt: 'Selo da edição Lovers, especial de 10 anos do Sweet & Coffee Week', proporcao: 0.75 },
-    combo: {
-      src: '/images/combos/o-maestro-cafe/photo-09.jpg', alt: 'Combo d’O Maestro Café na edição Lovers: sanduíche, torta de morango e bebida vermelha com chantili', position: '46% center', proporcao: 1.5,
-    },
-    mesa: { src: '/images/lovers-publico/08.jpg', alt: 'Quatro Sweet Lovers à mesa com os combos da edição Lovers', position: 'center 70%', proporcao: 1 },
-    premio: { src: '/images/awards-entrega/01.jpg', alt: 'Equipe d’O Maestro Café com a Eline Eulália e as placas do Sweet Awards, entre elas a de 1º lugar em Melhor Combo', position: 'center 42%', proporcao: 0.75 },
-  },
   /* 03 Em registros — a casa do depoimento, com os prêmios. */
   /* Portas (crítica 12/12): cada público com a sua foto real, no lugar do ícone. */
   portas: {

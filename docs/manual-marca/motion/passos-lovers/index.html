@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Os quatro passos · Sweet &amp; Coffee Week</title>
+<link rel="stylesheet" href="https://use.typekit.net/kgh7res.css">
+<link rel="stylesheet" href="/docs/manual-marca/oficial/tokens.css">
+<link rel="stylesheet" href="/src/components/icones-scw/gerado/base.css">
+<link rel="stylesheet" href="/src/components/icones-scw/icones.css">
+<style>
+/* Medidas da seção "Como funciona" da Home (scw-home.css, telas/home-a.css, telas/home-celular.css). */
+@font-face{font-family:'Nexa Slab';font-weight:900;src:url('/public/fonts/nexa-slab/NexaSlabBlack.woff2') format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:var(--scw-bege);color:var(--scw-choco)}
+section{padding:var(--scw-sec-y) var(--scw-trilho)}
+.tit{display:flex;gap:.28em;max-width:32ch;margin:0;font:900 clamp(30px,min(3.4vw,6.4svh),62px)/1.02 var(--scw-font-slab);text-wrap:balance}
+.apoio{margin:10px 0 0;font:400 var(--scw-t-corpo)/1.5 var(--scw-font-texto)}
+ol{display:grid;margin:clamp(16px,3svh,30px) 0 0;padding:0;list-style:none}
+.cena{position:relative;overflow:hidden;border-radius:24px;cursor:pointer}
+.cena{background:var(--fundo)}
+.cena>svg,.cena>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.cena>canvas{visibility:hidden}
+.cena.pronta>canvas{visibility:visible}
+.cena>svg{visibility:hidden}
+.fio{position:relative;margin:18px 0 14px}
+.marco{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--scw-amarelo)}
+h2{margin:0;padding-right:14px;font:900 clamp(20px,min(1.6vw,3svh),28px)/1.15 var(--scw-font-slab);text-wrap:balance}
+li p{max-width:34ch;margin:8px 0 0;font:400 clamp(16px,min(1.2vw,2.2svh),20px)/1.5 var(--scw-font-texto);text-wrap:pretty}
+@media(min-width:901px){
+  section{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100svh;min-height:640px;padding-block:clamp(28px,5svh,64px)}
+  ol{grid-template:minmax(0,1fr) auto auto auto/minmax(0,.8fr) minmax(0,1.45fr) minmax(0,1fr) minmax(0,.8fr);gap:0 16px;min-height:0}
+  li{display:grid;grid-row:span 4;grid-template-rows:subgrid;min-width:0}
+  .cena{min-height:0}
+  li:not(:last-child) .fio::after{content:'';position:absolute;left:70px;right:-6px;top:24px;height:12px;background:var(--scw-choco);-webkit-mask:var(--onda) 0 50%/28px 12px repeat-x;mask:var(--onda) 0 50%/28px 12px repeat-x;--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6Q7 -2 14 6T28 6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E")}
+}
+/* janela baixa: o marcador pousa na borda da cena, como no site */
+@media(min-width:901px) and (max-height:740px){
+  section{min-height:560px;padding-block:24px}
+  .fio{margin:-26px 0 8px 16px}
+  .marco{width:52px;height:52px;border:4px solid var(--scw-bege)}
+  li:not(:last-child) .fio::after{top:34px;left:60px;right:-28px}
+  li p{margin-top:4px;line-height:1.4}
+  ol{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .tit{font-size:clamp(30px,8.4vw,34px)}
+  .tit .ic{display:none}
+  .apoio{font-size:17px;line-height:1.45}
+  ol{gap:24px;margin-top:28px}
+  li{--foto:clamp(96px,min(36vw,17svh),300px);display:grid;grid-template:auto 1fr/var(--foto) minmax(0,1fr);gap:0 18px}
+  .cena{grid-area:1/1/3;aspect-ratio:1;border-radius:20px}
+  .fio{grid-area:1/1/3;align-self:end;justify-self:end;margin:0 -10px -8px 0}
+  .marco{width:48px;height:48px;border:4px solid var(--scw-bege)}
+  .marco .ic{width:26px!important;height:26px!important}
+  h2,li p{grid-column:2;padding:0}
+  li p{font-size:16px;line-height:1.45}
+}
+</style>
+</head>
+<body>
+<section>
+  <h1 class="tit">Um tema, um combo por casa, a cidade inteira provando.</h1>
+  <p class="apoio">Veja como foi com o combo d’O Maestro Café na edição Lovers.</p>
+  <ol>
+    <li><div class="cena" style="--fundo:#FDBB1A" role="img" aria-label="A Eline sente o café. O vapor sobe com os temas de outras edições, um livro, uma claquete e um castelo, que se juntam num coração: o tema da Lovers"><svg id="tema" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas></div><div class="fio"><span class="marco" data-i="tema"></span></div><h2>1. O festival lança um tema</h2><p>Cada edição tem o seu. A Lovers convidou as casas a recriar temas de edições passadas.</p></li>
+    <li><div class="cena" style="--fundo:#01AFCC" role="img" aria-label="Um chef rege a cozinha com um batedor, como um maestro. No ritmo dele, ficam prontos o sanduíche, a torta de morango e a bebida vermelha"><svg id="combo" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas></div><div class="fio"><span class="marco" data-i="manga-confeitar"></span></div><h2>2. Cada casa cria um combo</h2><p>Em geral, um doce, um salgado e uma bebida, feitos só para aquela edição.</p></li>
+    <li><div class="cena" style="--fundo:#FF4810" role="img" aria-label="Uma moça prova a bebida pelo canudo com boca de papel, um rapaz morde o sanduíche e cinco estrelas acendem no balão de fala"><svg id="mesa" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas></div><div class="fio"><span class="marco" data-i="estrela"></span></div><h2>3. A cidade prova e avalia</h2><p>O público vai de casa em casa e dá nota para cada combo que experimenta.</p></li>
+    <li><div class="cena" style="--fundo:#2B1052" role="img" aria-label="No palco, as estrelas enchem a placa, que gira e mostra o primeiro lugar. O chef ergue a placa com as duas mãos"><svg id="premio" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><canvas aria-hidden="true"></canvas></div><div class="fio"><span class="marco" data-i="trofeu"></span></div><h2>4. As notas viram prêmio</h2><p>No Sweet Awards, O Maestro levou o 1º lugar em Melhor Combo.</p></li>
+  </ol>
+</section>
+<script src="../filme-home/rapido.js"></script><script src="../estilo-ilustracao/traco.js"></script><script src="../etapas-home/pintura.js"></script><script src="../etapas-home/etapas.js"></script><script src="../pessoas/aprovado/v2/elenco.js"></script><script src="../pessoas/aprovado/v2/retratos.js"></script><script src="../pessoas/aprovado/v2/novos.js"></script><script src="../pessoas/aprovado/v2/gestos.js"></script><script src="../pessoas/aprovado/eline-coque.js"></script><script src="../pessoas/aprovado/animados/eline.js"></script><script src="../filme-home/pessoas.js"></script><script src="../filme-home/pecas.js"></script><script src="../filme-home/cenarios.js"></script><script src="../filme-home/palco.js"></script><script src="../filme-home/filme.js"></script><script src="objetos.js"></script><script src="gente.js"></script><script src="cenas.js"></script>
+<script>
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, lado = matchMedia('(min-width: 901px)').matches, respira = ms => new Promise(r => setTimeout(r, ms));
+const cenas = [[passoTema, 'tema'], [passoCombo, 'combo'], [passoMesa, 'mesa'], [passoPremio, 'premio']].map(([fz, id]) => { const s = document.getElementById(id); return { s, fz, cx: s.parentElement, t: 0, vista: false }; });
+// relógio único: a história corre uma vez; depois a cena continua viva. Fora da tela, nada é desenhado
+let T = 0, ult = 0, parado = location.hash === '#parado', rodando = false;
+const pinta = o => { if (!o.P) return; o.c.render(Math.max(0, Math.min(o.t, o.c.DUR)), T); o.P.pinta(); };
+const quadro = ms => { const d = Math.min(.1, (ms - ult) / 1000); ult = ms; if (parado || !cenas.some(o => o.vista && o.P)) { rodando = false; return; } T += d; for (const o of cenas) { if (o.anda) o.t += d; if (o.vista) pinta(o); } requestAnimationFrame(quadro); };
+const liga = () => { if (rodando || parado || calmo) return; rodando = true; ult = performance.now(); requestAnimationFrame(quadro); };
+const conta = (o, espera = 0) => { o.t = -espera; o.anda = true; liga(); };
+// computador: uma história só, cada card começa quando o anterior solta alguma coisa pela borda
+const INI = () => { let i = 0; return cenas.map((o, n) => n ? i += cenas[n - 1].c.liga.sai + .05 - o.c.liga.entra : 0); };
+const historia = () => { const I = INI(); cenas.forEach((o, i) => conta(o, I[i])); };
+const chegou = (e, fz, th) => new IntersectionObserver((L, ob) => L.some(x => x.isIntersecting) && (ob.disconnect(), fz()), { threshold: th }).observe(e);
+(async () => {
+  for (const o of cenas) {
+    await respira(16); const ini = performance.now(); o.c = o.fz(o.s); o.P = await palco(o.s, o.cx.querySelector('canvas'), { ...o.c, render: t => o.c.render(t, t) }, { teto: 1e9 }); o.monta = performance.now() - ini; if (calmo) o.t = o.c.DUR; pinta(o); o.cx.classList.add('pronta');
+    new IntersectionObserver(L => { o.vista = L.at(-1).isIntersecting; if (o.vista) { pinta(o); liga(); } }, { rootMargin: '40px' }).observe(o.cx);
+    o.cx.addEventListener('click', () => conta(o)); if (!lado && !calmo && !parado) chegou(o.cx, () => conta(o), .9);
+    let w = o.s.clientWidth, h = o.s.clientHeight, esp; new ResizeObserver(() => { const a = o.s.clientWidth, b = o.s.clientHeight; if (a === w && b === h) return; w = a; h = b; clearTimeout(esp); esp = setTimeout(async () => { await o.P.assa(Math.max(0, o.t)); pinta(o); }, 180); }).observe(o.s);
+  }
+  document.documentElement.dataset.pronto = 1; if (lado && !calmo && !parado) chegou(document.querySelector('ol'), historia, .5);
+})();
+window.irPara = async t => { parado = true; const I = lado ? INI() : [0, 0, 0, 0]; T = t; cenas.forEach((o, i) => { o.t = t - I[i]; pinta(o); }); return I; }; window.cena = (i, t) => { parado = true; T = t; cenas[i].t = t; pinta(cenas[i]); };
+</script>
+<script type="module">
+import BASE from '/src/components/icones-scw/gerado/base.js';
+document.querySelectorAll('.marco').forEach(m => { m.innerHTML = `<i class="ic" data-ic="${m.dataset.i}" aria-hidden="true" style="width:30px;height:30px;--e:#3D1308;--viva:#FEF0DD"><svg class="scw-ico i-${m.dataset.i}" viewBox="0 0 48 48">${BASE[m.dataset.i].replace(/ID/g, m.dataset.i)}</svg></i>`; });
+</script>
+</body>
+</html>

@@ -67,11 +67,15 @@ export const COMO = {
      awardsData.js, edição 2026.1. */
   apoio: 'Veja como foi com o combo d’O Maestro Café na edição Lovers.',
   passos: [
-    { id: 'tema', desenho: 'tema', titulo: 'O festival lança um tema', texto: 'Cada edição tem o seu. A Lovers convidou as casas a recriar temas de edições passadas.' },
+    { id: 'tema', desenho: 'tema', titulo: 'O festival lança um tema', texto: 'Cada edição tem o seu. A Lovers convidou as casas a recriar temas de edições passadas.',
+      cena: 'Eline sente o café. O vapor traz os temas de outras edições, um livro, uma claquete e um castelo, que se juntam num coração, o tema da Lovers.' },
     /* Padrão, não regra: ações como o Sweet Gift variam (Wilker 15/12). */
-    { id: 'combo', desenho: 'manga-confeitar', titulo: 'Cada casa cria um combo', texto: 'Em geral, um doce, um salgado e uma bebida, feitos só para aquela edição.' },
-    { id: 'mesa', desenho: 'estrela', titulo: 'A cidade prova e avalia', texto: 'O público vai de casa em casa e dá nota para cada combo que experimenta.' },
-    { id: 'premio', desenho: 'trofeu', titulo: 'As notas viram prêmio', texto: 'No Sweet Awards, O Maestro levou o 1º lugar em Melhor Combo.' },
+    { id: 'combo', desenho: 'manga-confeitar', titulo: 'Cada casa cria um combo', texto: 'Em geral, um doce, um salgado e uma bebida, feitos só para aquela edição.',
+      cena: 'Um chef rege a cozinha com um batedor, como um maestro. No ritmo dele ficam prontos o sanduíche, a torta de morango e a bebida vermelha.' },
+    { id: 'mesa', desenho: 'estrela', titulo: 'A cidade prova e avalia', texto: 'O público vai de casa em casa e dá nota para cada combo que experimenta.',
+      cena: 'À mesa, uma moça prova a bebida e um rapaz morde o sanduíche. Cinco estrelas acendem no balão de fala.' },
+    { id: 'premio', desenho: 'trofeu', titulo: 'As notas viram prêmio', texto: 'No Sweet Awards, O Maestro levou o 1º lugar em Melhor Combo.',
+      cena: 'No palco, as estrelas enchem a placa, que gira e mostra o 1º lugar. O chef ergue a placa com as duas mãos.' },
   ],
   botao: 'Quero participar',
   edicao: 'Ver a edição Lovers',
