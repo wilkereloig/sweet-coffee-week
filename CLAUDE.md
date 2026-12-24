@@ -25,14 +25,13 @@ Regra é base para construir, não parede: toda resposta leva a execução ou pl
 **O repositório é PÚBLICO:** nada da edição (fotos, dado por casa, segredos) nem plano
 comercial (Guia da Doçura) entra no git.
 
-## 2 · O que está no ar (conferido em 11/12/2026)
+## 2 · O que está no ar (conferido em 23/12/2026)
 
-- **`master` = publicado** (Vercel publica no push): entrada da edição Cartoon em `/`
-  (`CARTOON_PUBLICA=true`, `MAPA_PUBLICO=true`, `ENTRADA_PRINCIPAL='cartoon'`),
-  institucional em `/festival`, painel em `/painel/`. Fica assim por decisão do Wilker.
-- **`dev/site-completo`** está à frente: encerramento da Cartoon (flags desligadas,
-  Capítulo Cartoon na Home), institucional em desenvolvimento (`previa.html`), manual
-  de marca. Nada disso está no ar. Detalhe e histórico: `docs/regras/02-o-que-o-site-e.md`.
+- **`master` = publicado** (Vercel publica no push): site institucional novo em `/`
+  (`CARTOON_PUBLICA=false`, `MAPA_PUBLICO=false`, `ENTRADA_PRINCIPAL='institucional'`),
+  painel em `/painel/`. Publicado em 23/12 (`ef05eb76`) com ordem escrita do Wilker.
+- **`dev/site-completo`** segue sendo o lugar do trabalho; cada nova publicação pede
+  nova ordem escrita. Histórico: `docs/regras/02-o-que-o-site-e.md`.
 - Duas camadas: **institucional** (o ano inteiro, o acervo é o produto) e **edição**
   (KV próprio, temporária, `src/edicao/`). Nunca confundir.
 
