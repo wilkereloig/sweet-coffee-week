@@ -84,7 +84,7 @@
         alvo.style.scrollSnapType = 'none'; arrastou = true; vel = 0
       }
       const v = eixo === 'y' ? -dy : -dx
-      vel = vel * .6 + v / Math.max(1, e.timeStamp - ini.t) * .4
+      vel = Math.max(-3, Math.min(3, vel * .6 + v / Math.max(4, e.timeStamp - ini.t) * .4)) // px/ms: o gesto brusco não atravessa a página
       rola(v); ini.x = e.clientX; ini.y = e.clientY; ini.t = e.timeStamp
     }, true)
     addEventListener('pointerup', () => { ini = null })
