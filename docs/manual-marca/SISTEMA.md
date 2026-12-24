@@ -48,7 +48,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
 | B5 Mosaico | Regra · sem uso no site desde 24/12 (dado não leva foto) | `blocos/Mosaico.jsx` · `useMosaico`, `GaleriaCard` (cada card de foto é um carrossel com barrinha) | `scw-mosaico` |
-| B6 Números | Ponto de partida · na Home (`NaCidade.jsx`) e em Tenho uma casa (`Publico.jsx`), sempre sem foto e sem card colorido | `blocos/Dado.jsx` · `.scw-dado` (ícone + número por extenso, sem card; o ícone cai e o número sai de trás dele) · dado de `festivalFacts.js` | `scw-numeros` |
+| B6 Números | Ponto de partida · na Home (`NaCidade.jsx`) e nas duas páginas de Quero participar (`Publico.jsx`), sempre sem foto e sem card colorido | `blocos/Dado.jsx` · `.scw-dado` (ícone + número por extenso, sem card; o ícone cai e o número sai de trás dele) · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
 | B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista | `scw-podio`, `scw-podios` |

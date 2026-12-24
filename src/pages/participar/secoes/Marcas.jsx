@@ -3,14 +3,13 @@ import { Botao } from '../../../components/Botao'
 import IconeSCW from '../../../components/IconeSCW'
 import { TituloSecao } from '../../../components/TituloSecao'
 import { HeroiForma } from '../../../components/blocos/HeroiForma'
-import { NumerosVivos } from '../../../components/blocos/NumerosVivos'
 import { Exemplos } from '../../../components/blocos/Exemplos'
 import { GradeCreditos } from '../../../components/blocos/Creditos'
-import { ControleFaixa } from '../../../components/ControleFaixa'
 import { CREDITOS_ULTIMA_EDICAO, fotosQueroParticipar } from '../../../data/imageLibrary'
 import { MARCAS_PG as T, ALCANCE, FORMATOS, MARCAS } from '../../../data/conteudo/queroParticipar'
 import { irPara } from '../comum'
 import { Proposta } from './Proposta'
+import { Publico } from './Publico'
 import { Troca } from './Troca'
 
 const EXEMPLOS = fotosQueroParticipar('exemplos')
@@ -20,9 +19,9 @@ const GRUPOS = FORMATOS.onde.map((g) => ({ ...g, exemplos: g.exemplos.map(([nome
 const FOTOS_HEROI = fotosQueroParticipar('marcas').map((f) => ({ ...f, foco: [0.55, 0.27] }))
 
 /* Para quem patrocina ou apoia: o alcance · onde a marca aparece · o que marcas
-   já fizeram e quem esteve na última edição, na mesma tela · a proposta. */
+   já fizeram e quem esteve na última edição · a proposta. No celular, tudo à vista
+   descendo o dedo, sem aba nem carrossel (Wilker, 24/12). */
 export function Marcas({ ir }) {
-  const feitos = React.useRef(null)
   return (
     <>
       <HeroiForma
@@ -36,7 +35,7 @@ export function Marcas({ ir }) {
           <Botao desenho="alcance" claro href="#onde" onClick={irPara('onde')}>{T.secundaria}</Botao>
         </>}
       />
-      <NumerosVivos id="qp-alcance-titulo" titulo={ALCANCE.titulo} vistas={ALCANCE.vistas} combos={ALCANCE.combos} valor={ALCANCE.valor} fotos={fotosQueroParticipar('feed')} notas={fotosQueroParticipar('notas')} nota={ALCANCE.nota} />
+      <Publico id="qp-alcance-titulo" dados={ALCANCE} desenho="alcance" det="#FEF0DD" className="qp-publico--marcas" />
       <section id="onde" className="scw-secao qp-onde" data-tela="coluna" aria-labelledby="qp-onde-titulo">
         <TituloSecao id="qp-onde-titulo" desenho="alcance">{FORMATOS.titulo}</TituloSecao>
         <Exemplos id="qp-onde-titulo" grupos={GRUPOS} marca={FORMATOS.marca} />
@@ -44,8 +43,7 @@ export function Marcas({ ir }) {
       <div className="qp-fecho" data-tela="">
         <section className="scw-secao scw-secao--bege qp-feitos" aria-labelledby="qp-feitos-titulo">
           <TituloSecao id="qp-feitos-titulo" desenho="apoio">{FORMATOS.listaTitulo}</TituloSecao>
-          <ul className="qp-feitos__lista scw-faixa" ref={feitos}>{FORMATOS.lista.map((f) => <li key={f.titulo}><IconeSCW nome={f.desenho} cor="#3D1308" cor2={f.cor} tamanho={56} /><h3>{f.titulo}</h3><p>{f.texto}</p></li>)}</ul>
-          <ControleFaixa alvo={feitos} nome="ações de marcas" />
+          <ul className="qp-feitos__lista">{FORMATOS.lista.map((f) => <li key={f.titulo}><IconeSCW nome={f.desenho} cor="#3D1308" cor2={f.cor} tamanho={56} /><h3>{f.titulo}</h3><p>{f.texto}</p></li>)}</ul>
         </section>
         <section className="scw-creditos" aria-labelledby="qp-marcas-titulo">
           <div>

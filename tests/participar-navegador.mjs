@@ -37,7 +37,7 @@ const medir = () => {
   document.querySelectorAll('.scw-pg :is(h1, h2, h3, p, dt, dd, b, strong, .scw-bt)').forEach((e) => {
     const r = e.getBoundingClientRect()
     // Fora da conta: o que não está à vista (o momento fechado, medido aberto em `caminho`) e o título só para leitor de tela.
-    if (r.width < 2 || getComputedStyle(e).visibility === 'hidden' || e.closest('[inert], .scw-nv')) return
+    if (r.width < 2 || getComputedStyle(e).visibility === 'hidden' || e.closest('[inert]')) return
     for (let a = e.parentElement; a && !a.matches('.scw-pg'); a = a.parentElement) {
       const o = getComputedStyle(a).overflowX
       if (/auto|scroll/.test(o)) return
@@ -60,8 +60,6 @@ async function telas ([w, h, reduz]) {
     confere(m.h1 === 1, `${rot}: ${m.h1} h1`)
     confere(m.lado <= 0, `${rot}: rola de lado ${m.lado}px`)
     confere(!m.fora.length, `${rot}: texto cortado: ${m.fora.join(' | ')}`)
-    // A nota do combo nunca cobre o valor movimentado.
-    if (r === '/marcas') confere(await p.evaluate(() => { const c = document.querySelector('.scw-nv__caixa').getBoundingClientRect(); return [...document.querySelectorAll('.scw-nv__card--valor .scw-nv__texto [aria-hidden], .scw-nv__card--valor .scw-nv__texto > span')].every((e) => { const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(); return t.right < c.left || t.bottom < c.top }) }), `${rot}: a nota cobre o número`)
     await p.context().close()
   }))
 }
@@ -121,34 +119,49 @@ async function caminho ([w, h]) {
   confere(!(await p.locator('#registro, .scw-passos').count()), `${w}: conteúdo de casa na página das marcas`)
   confere(/Patrocinar ou apoiar/.test(await p.title()), `${w}: título da aba "${await p.title()}"`)
 
-  // Onde a marca aparece: quatro abas, três exemplos cada, toda imagem abre; seta do teclado troca.
-  for (let i = 0; i < 4; i++) {
-    if (i) await p.keyboard.press('ArrowRight')
-    else await p.locator('.scw-ex [role=tab]').first().click()
-    await p.waitForTimeout(900)
-    const e = await p.evaluate(async () => {
-      const im = [...document.querySelectorAll('.scw-ex__lista img')]
-      await Promise.all(im.map((x) => { x.loading = 'eager'; return x.decode().catch(() => {}) }))
-      return { n: document.querySelectorAll('.scw-ex__lista li').length, aba: [...document.querySelectorAll('.scw-ex [role=tab]')].findIndex((t) => t.ariaSelected === 'true'), quebradas: im.filter((x) => !x.naturalWidth).length }
-    })
-    confere(e.n === 3 && e.aba === i && !e.quebradas, `${w}: exemplos da aba ${i}: ${JSON.stringify(e)}`)
+  // Os dados: três números por extenso, sem foto nem card (24/12).
+  const alcance = await p.evaluate(() => ({ fotos: document.querySelectorAll('.qp-publico img').length, n: [...document.querySelectorAll('.qp-publico .scw-dado__numero')].map((e) => e.textContent) }))
+  confere(!alcance.fotos && alcance.n.length === 3 && alcance.n.every((d) => /\d{3}\.\d{3}/.test(d)), `${w}: dados das marcas: ${JSON.stringify(alcance)}`)
+
+  // Onde a marca aparece: no computador, quatro abas com três exemplos (a seta do teclado
+  // troca); no celular, os quatro grupos abertos, sem aba nem carrossel. Toda imagem abre.
+  const exemplos = () => p.evaluate(async () => {
+    const im = [...document.querySelectorAll('.scw-ex__lista img')]
+    await Promise.all(im.map((x) => { x.loading = 'eager'; return x.decode().catch(() => {}) }))
+    return { n: [...document.querySelectorAll('.scw-ex__lista li')].filter((x) => x.offsetHeight > 100).length, aba: [...document.querySelectorAll('.scw-ex [role=tab]')].findIndex((t) => t.ariaSelected === 'true'), quebradas: im.filter((x) => !x.naturalWidth).length }
+  })
+  if (w > 900) {
+    for (let i = 0; i < 4; i++) {
+      if (i) await p.keyboard.press('ArrowRight')
+      else await p.locator('.scw-ex [role=tab]').first().click()
+      await p.waitForTimeout(900)
+      const e = await exemplos()
+      confere(e.n === 3 && e.aba === i && !e.quebradas, `${w}: exemplos da aba ${i}: ${JSON.stringify(e)}`)
+    }
+  } else {
+    const e = await exemplos()
+    confere(e.n === 12 && e.aba === -1 && !e.quebradas, `${w}: exemplos no celular: ${JSON.stringify(e)}`)
+    confere(!(await p.locator('.qp-marcas :is(.scw-faixa, .scw-faixa-controle, [role=tab])').count()), `${w}: aba ou carrossel na página das marcas`)
+    // Uma seção nunca invade a seguinte (os grupos já passaram por cima das ações).
+    confere(await p.evaluate(() => { const f = document.querySelector('.qp-feitos').getBoundingClientRect().top; return document.querySelector('.scw-ex').getBoundingClientRect().bottom <= f }), `${w}: os exemplos passam por cima das ações`)
   }
+  confere((await p.locator('.qp-feitos__lista li p').count()) === 6, `${w}: faltam ações das marcas`)
 
   let enviado = null
   await p.route('**/functions/v1/enviar-formulario', (r) => { enviado = r.request().postDataJSON(); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }) })
+  // A proposta inteira à vista, sem partes: sete campos e um botão.
+  confere((await p.locator('#proposta form :is(input, select, textarea):visible').count()) === 7 && (await p.locator('#proposta form button:visible').count()) === 1, `${w}: campo da proposta escondido`)
   await p.click('#proposta button[type=submit]')
   await p.waitForTimeout(150)
   confere((await p.locator('#proposta [aria-invalid=true]').count()) >= 3 && !enviado, `${w}: proposta vazia não foi barrada`)
   confere((await p.evaluate(() => document.activeElement?.id)) === 'cv-nome', `${w}: o erro não levou o foco ao primeiro campo`)
   await p.fill('#cv-nome', 'Teste'); await p.fill('#cv-empresa', 'Empresa Teste'); await p.fill('#cv-email', 'teste@exemplo.com')
   await p.click('#proposta button[type=submit]')
-  // No celular a proposta tem duas partes: a primeira só avança, a segunda envia.
-  if (w <= 900) {
-    await p.waitForSelector('#proposta form[data-parte="1"]')
-    confere(!enviado && await p.isVisible('#cv-mensagem'), `${w}: a primeira parte da proposta enviou ou não avançou`)
-    await p.click('#proposta button[type=submit]')
-  }
   await p.waitForSelector('#proposta [role=status]', { timeout: 4000 }).catch(() => falhas.push(`${w}: sem a confirmação do envio`))
+  await p.waitForTimeout(400)
+  // A confirmação tem de estar à vista: no celular ela já ficou acima da tela (24/12).
+  const ok = await p.evaluate(() => { const e = document.querySelector('#proposta [role=status]'); const r = e?.getBoundingClientRect(); return { topo: Math.round(r?.top), fim: Math.round(r?.bottom), tela: innerHeight, foco: document.activeElement === e } })
+  confere(ok.topo >= 0 && ok.fim <= ok.tela && ok.foco, `${w}: a confirmação do envio ficou fora da tela: ${JSON.stringify(ok)}`)
   confere(enviado?.formulario === 'apoio', `${w}: a proposta foi para "${enviado?.formulario}"`)
   await p.context().close()
 }
@@ -157,7 +170,7 @@ try {
   // De três em três: 21 páginas de uma vez estouravam o tempo de carregamento.
   const tamanhos = [[1440, 900], [1280, 720], [1024, 768], [1920, 1080], [768, 1024], [390, 844], [360, 740], [390, 844, true]]
   for (let i = 0; i < tamanhos.length; i += 3) await Promise.all(tamanhos.slice(i, i + 3).map(telas))
-  await Promise.all([[1440, 900], [390, 844]].map(caminho))
+  await Promise.all([[1440, 900], [390, 844], [375, 667]].map(caminho))
 } catch (e) { falhas.push(e.message) } finally { await navegador.close(); parar() }
 console.log(falhas.length ? `\n${falhas.length} falha(s):\n- ${falhas.join('\n- ')}` : '\n✓ Quero participar: três telas em oito tamanhos e os dois caminhos')
 process.exit(falhas.length ? 1 : 0)

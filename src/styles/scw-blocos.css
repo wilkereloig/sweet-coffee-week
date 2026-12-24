@@ -1046,7 +1046,7 @@
 
 /* ============================================================================
    Exemplos (Quero participar, Wilker 23/12): onde a marca aparece, com a peça
-   real. Três por aba; uma troca por vez, entrando por baixo com peso.
+   real. Três por grupo; uma troca por vez, entrando por baixo com peso.
    ========================================================================= */
 .scw-ex__topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(18px, 2vw, 28px); }
 .scw-ex__abas { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -1059,8 +1059,8 @@
 .scw-raiz .scw-ex__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 20px); margin: 0; padding: 0; list-style: none; }
 .scw-ex__lista li { animation: scw-ex-entra 620ms var(--mo-ease) calc(var(--i) * 80ms) both; }
 @keyframes scw-ex-entra { from { opacity: 0; translate: 0 28px; } }
-.scw-raiz .scw-ex__lista h3 { margin: 16px 0 0; font: 900 clamp(20px, 1.6vw, 26px)/1.15 var(--scw-font-slab); text-wrap: balance; }
-.scw-ex__cena { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--scw-r); container-type: inline-size; background: var(--scw-creme); }
+.scw-raiz .scw-ex__lista .scw-ex__nome { margin: 16px 0 0; font: 900 clamp(20px, 1.6vw, 26px)/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-ex__cena { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--scw-r); container-type: inline-size; background: var(--scw-bege); }
 .scw-ex__cena--feed { background: var(--scw-magenta); }
 .scw-ex__cena--reel { background: var(--scw-laranja); }
 .scw-ex__cena--telas { background: var(--scw-ciano); }
@@ -1082,13 +1082,14 @@
 .scw-ex__post p span { font: 700 3.5cqw/1.25 var(--scw-font-texto); }
 .scw-ex__post p b { display: block; font-weight: 400; }
 .scw-ex__post div { position: relative; height: 62cqw; overflow: hidden; }
-@media (max-width: 760px) {
-  .scw-ex__abas { margin-left: calc(var(--scw-trilho) * -1); padding-left: var(--scw-trilho); }
-  .scw-raiz .scw-ex__abas button { padding: 0 18px; font-size: 16px; }
-  .scw-raiz .scw-ex__lista { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
-  .scw-ex__lista::-webkit-scrollbar { display: none; }
-  .scw-ex__lista li { flex: 0 0 min(82%, 380px); scroll-snap-align: start; }
-  .scw-ex__cena { border-radius: var(--scw-r-cel); }
+@media (max-width: 900px) { /* um grupo por bloco: a primeira peça larga, as outras duas lado a lado */
+  .scw-ex__bloco + .scw-ex__bloco { margin-top: 44px; }
+  .scw-ex__topo { min-height: 44px; margin-bottom: 14px; }
+  .scw-raiz .scw-ex__topo h3 { margin: 0; font: 900 clamp(23px, 6.2vw, 34px)/1.12 var(--scw-font-slab); }
+  .scw-raiz .scw-ex__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .scw-ex__lista li:first-child { grid-column: 1 / -1; }
+  .scw-ex__cena { border-radius: 22px; }
+  .scw-raiz .scw-ex__lista .scw-ex__nome { margin-top: 10px; font-size: clamp(17px, 4.6vw, 24px); }
 }
 
 /* ============================================================================

@@ -60,10 +60,11 @@
 /* As duas páginas */
 .qp-marcas { --scw-pagina: var(--scw-amarelo); --scw-pagina-destaque: var(--scw-amarelo); }
 .qp-casas { --scw-pagina-destaque: var(--scw-ciano); }
-.qp-marcas .scw-nv__card--valor { background: var(--scw-ciano); }
 
 
-/* Casas · os dados do público, sem foto nem card: bloco Dado */
+/* Os dados das duas páginas, sem foto nem card: bloco Dado */
+.scw-raiz .qp-publico--marcas { background: var(--scw-amarelo); }
+.scw-raiz .qp-publico--marcas .qp-publico__edicao { border-color: rgb(61 19 8 / 28%); }
 .scw-raiz .qp-publico__lista { display: grid; margin: 0; padding: 0; list-style: none; }
 .scw-raiz .qp-publico__edicao { border-top: 2px solid var(--scw-filete); font: 900 var(--scw-t-h3)/1.1 var(--scw-font-slab); }
 
@@ -91,8 +92,5 @@
 @media (max-width: 900px) {
   .qp-proposta__foto { display: none; }
   .qp-proposta { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .scw-raiz .qp-feitos__lista { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
-  .qp-feitos__lista::-webkit-scrollbar { display: none; }
-  .qp-feitos__lista li { flex: 0 0 min(76%, 320px); scroll-snap-align: start; border-radius: var(--scw-r-cel); }
   .qp-registro__pede { border-radius: var(--scw-r-cel); }
 }

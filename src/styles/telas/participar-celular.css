@@ -1,11 +1,11 @@
 /* ============================================================================
-   TENHO UMA CASA NO CELULAR (24/12/2026): leitura descendo o dedo, sem carrossel
+   TENHO UMA CASA E QUERO PATROCINAR NO CELULAR (24/12/2026): leitura descendo o dedo, sem carrossel
    nem aba (regra em docs/regras/06, "No celular, leitura"). Computador: participar.css.
    Mesma régua da Home: título 32, texto 16 a 17, 28 px do título ao conteúdo.
    ========================================================================= */
 @media (max-width: 900px) {
-  .scw-raiz .scw-pg--participar.qp-casas [data-tela] .scw-tit { max-width: 22ch; margin: 0 0 28px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
-  .scw-raiz .scw-pg--participar.qp-casas .scw-tit--ic { flex-direction: column; gap: 12px; }
+  .scw-raiz .scw-pg--participar[data-leitura] [data-tela] .scw-tit { max-width: 22ch; margin: 0 0 28px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .scw-pg--participar[data-leitura] .scw-tit--ic { flex-direction: column; gap: 12px; }
 
   /* ---- Os dados: o total das edições e os três da mais recente */
   .scw-raiz .qp-publico { container-type: inline-size; }
@@ -48,8 +48,27 @@
   .scw-raiz .qp-casas .qp-registro__pede { padding: 18px 20px; }
   .scw-raiz .qp-casas .qp-registro__acao { display: grid; justify-items: start; gap: 12px; margin: 24px 0; }
   .scw-raiz .qp-casas .qp-registro .scw-form__privacidade { margin: 0; line-height: 1.42; }
-  .scw-raiz .scw-pg--participar.qp-casas .qp-troca { padding-block: 24px; }
-  .scw-raiz .scw-pg--participar.qp-casas .qp-troca h2 { font-size: 20px; line-height: 1.15; }
+  .scw-raiz .scw-pg--participar[data-leitura] .qp-troca { flex-direction: column; align-items: flex-start; gap: 14px; padding-block: 28px; }
+  .scw-raiz .scw-pg--participar[data-leitura] .qp-troca h2 { font-size: 20px; line-height: 1.15; }
+
+  /* ---- Marcas: onde aparece, o que já fizeram, quem esteve e a proposta */
+  .scw-raiz [data-leitura] .qp-fecho.qp-fecho[data-tela] { display: block; padding: 0; }
+  .scw-raiz .qp-marcas .qp-fecho > :is(.qp-feitos, .scw-creditos, .qp-proposta) { padding: var(--bloco) var(--scw-trilho); }
+  .scw-raiz .scw-pg--participar .qp-onde > .scw-ex { display: block; flex: none; min-height: 0; }
+  .scw-pg--participar .qp-onde .scw-ex__cena { flex: none; aspect-ratio: 1; }
+  .scw-pg--participar .qp-onde li:first-child .scw-ex__cena { aspect-ratio: 6 / 5; }
+  .scw-raiz .scw-pg--participar .qp-feitos__lista { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .scw-pg--participar .qp-feitos__lista li { gap: 4px 16px; padding: 0; border-radius: 0; background: none; }
+  .scw-pg--participar .qp-feitos__lista li > :first-child { width: 52px !important; height: 52px !important; }
+  .scw-raiz .scw-pg--participar .qp-feitos__lista h3 { align-self: center; font-size: clamp(20px, 5.4vw, 28px); line-height: 1.12; }
+  .scw-pg--participar .qp-feitos__lista p { grid-column: 2; font-size: 16px; line-height: 1.42; }
+  .scw-raiz .scw-pg--participar.qp-marcas .scw-creditos .scw-tit:not(#x) { margin-bottom: 12px; }
+  .scw-raiz .qp-marcas .scw-creditos__creditos { margin-top: 24px; border-bottom: 0; }
+  .scw-raiz .scw-pg--participar.qp-marcas .qp-proposta .scw-tit:not(#x) { margin-bottom: 12px; }
+  .scw-raiz .qp-marcas .qp-proposta { gap: 24px; }
+  .scw-raiz .qp-marcas .qp-registro__lead { margin: 0; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .qp-marcas .scw-form { max-width: none; }
+  .scw-raiz .qp-marcas .scw-form__privacidade { margin: 0; line-height: 1.42; }
 }
 /* Tablet em pé: foto ao lado do texto, passos em duas colunas. */
 @media (min-width: 701px) and (max-width: 900px) {
@@ -57,5 +76,10 @@
   .scw-abertas__foto { grid-area: 1 / 2 / 3; margin-top: 0; }
   .scw-raiz .scw-abertas__lista h3 { grid-area: 1 / 3; }
   .scw-abertas__lista li > p { grid-area: 2 / 3; font-size: 17px; }
-  .scw-raiz .qp-casas .scw-passos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+  .scw-raiz .qp-casas .scw-passos__lista, .scw-raiz .scw-pg--participar .qp-feitos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+  /* Marcas: as três peças do grupo lado a lado; formulário em duas colunas. */
+  .scw-raiz .qp-onde .scw-ex__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scw-raiz .qp-onde .scw-ex__lista li:first-child { grid-column: auto; }
+  .scw-pg--participar .qp-onde li:first-child .scw-ex__cena { aspect-ratio: 1; }
+  .scw-raiz .qp-marcas .scw-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

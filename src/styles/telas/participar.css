@@ -7,7 +7,6 @@
 @media (min-width: 901px) { .scw-pg--participar [data-tela] .scw-tit { font-size: clamp(30px, min(3.4vw, 6svh), 60px); max-width: 30ch; } }
 @media (max-width: 900px) {
   .scw-pg--participar [data-tela] .scw-tit { font-size: clamp(25px, min(7.4vw, 4.6svh), 44px); }
-  .scw-pg--participar .scw-faixa-controle { margin-top: 8px; }
   /* Digitando, o encaixe da rolagem não puxa o campo para baixo do teclado. */
   html:has(.scw-pg--participar :is(input, select, textarea):focus) { scroll-snap-type: none; }
 }
@@ -67,8 +66,6 @@
 }
 @media (max-width: 520px) {
   .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-bt { gap: 6px; height: 48px; padding: 0 12px 0 8px; font-size: 15px; }
-  .scw-raiz .scw-pg--participar.qp-marcas .scw-heroi-forma .scw-bt { padding: 0 11px; }
-  .scw-raiz .scw-pg--participar.qp-marcas .scw-heroi-forma .scw-bt .ic-duplo { display: none; } /* os dois rótulos longos na mesma linha */
 }
 @media (max-width: 420px) {
   .scw-raiz .scw-pg--participar.qp-casas .scw-heroi-forma .scw-bt { padding: 0 14px; }
@@ -84,6 +81,7 @@
   .scw-raiz .qp-publico__lista .scw-dado { --dado: clamp(44px, min(5vw, 9.4svh), 104px); }
   .scw-raiz .qp-publico__lista .scw-dado__frase { font-size: clamp(18px, min(1.6vw, 3svh), 30px); }
   .scw-raiz .qp-publico .scw-dado__texto { font-size: clamp(16px, min(1.2vw, 2.3svh), 21px); }
+  .scw-raiz .qp-publico--marcas .qp-publico__lista { grid-template-columns: 5fr 7fr; }
 }
 
 /* ---- Como a casa aparece · quem já participou (tela dupla) ----------------- */
@@ -166,9 +164,6 @@
   .qp-registro__foto { display: block; position: relative; flex: 1 1 0; min-height: 150px; overflow: hidden; border-radius: var(--scw-r); }
   .scw-raiz .qp-registro__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
-@media (max-width: 900px) and (max-height: 720px) { /* tela baixa: com erro no formulário, a faixa da troca espera */
-  .scw-raiz .scw-pg--participar .qp-fecho:has([aria-invalid=true]) .qp-troca { display: none; }
-}
 
 /* A faixa da troca: discreta, no pé da última tela. */
 .scw-raiz .qp-fecho[data-tela] { display: flex; flex-direction: column; padding: 0; }
@@ -183,37 +178,6 @@
 }
 @media (max-width: 600px) { .scw-raiz .scw-pg--participar .qp-troca .scw-bt :is(.ic, .ic-duplo) { display: none; } }
 
-/* ---- Números vivos --------------------------------------------------------- */
-.scw-pg--participar .scw-numeros > .scw-nv-palco { position: relative; flex: 1 1 0; min-height: 320px; }
-.scw-pg--participar .scw-nv-palco > .scw-nv { height: 100%; }
-@media (min-width: 901px) {
-  .scw-raiz .scw-pg--participar .scw-nv { grid-auto-flow: row; grid-auto-columns: auto; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--g, 16px); overflow: visible; }
-  .scw-pg--participar .scw-nv__texto strong { font-size: clamp(34px, min(3.7vw, 7svh), 76px); }
-  .scw-pg--participar .scw-nv__card--valor strong { font-size: clamp(30px, min(3.2vw, 7svh), 70px); }
-  .scw-pg--participar .scw-nv__card--combos { flex-direction: row; align-items: stretch; container-type: size; }
-  .scw-pg--participar .scw-nv__card--combos .scw-nv__texto { flex: none; align-content: start; width: 42%; box-sizing: border-box; padding-right: 0; }
-  .scw-pg--participar .scw-nv__balcao { --a: min(72cqh, 30cqw); flex: 1 1 0; height: auto; margin: 0; }
-  .scw-pg--participar .scw-nv__balcao img { height: var(--a); bottom: clamp(16px, 2.2vw, 34px); left: 0; }
-  .scw-pg--participar .scw-nv__caixa { width: clamp(190px, 18.5vw, 360px); container-type: size; }
-  .scw-pg--participar .scw-nv__nota { gap: 3cqh; padding: 8cqh 16px 6cqh; }
-  .scw-pg--participar .scw-nv__nota > img { height: min(16cqh, 70px); margin-bottom: 0; }
-  .scw-pg--participar .scw-nv__nota span img { width: min(16cqh, 84px); }
-  .scw-pg--participar .scw-nv-palco > .scw-pausa-fotos { left: calc((100% - 16px) * 5 / 12 + 16px + clamp(22px, 2.2vw, 34px)); right: auto; bottom: clamp(18px, 2.2vw, 34px); background: var(--scw-choco); }
-}
-@media (max-width: 900px) {
-  .scw-raiz .scw-pg--participar .scw-nv { grid-template: minmax(0, 1fr) / none; gap: var(--vao); }
-  .scw-pg--participar .scw-nv .scw-nv__card { height: auto; min-height: 0; }
-  .scw-pg--participar .scw-nv__texto { padding: 18px; gap: 4px; }
-  .scw-pg--participar .scw-nv__card--combos { container-type: size; }
-  .scw-pg--participar .scw-nv__balcao { --a: min(56cqh, 56cqw); }
-  .scw-pg--participar .scw-nv__caixa { top: 104px; container-type: size; }
-  .scw-pg--participar .scw-nv__nota { left: 14px; right: 14px; max-width: none; gap: 2.6cqh; padding: 8cqh 18px 6cqh; }
-  .scw-pg--participar .scw-nv__nota > img { height: min(16cqh, 60px); margin-bottom: 0; }
-  .scw-pg--participar .scw-nv__nota span img { width: min(17cqh, 80px); }
-  .scw-pg--participar .scw-nv-palco > .scw-pausa-fotos { top: 12px; right: 12px; left: auto; bottom: auto; background: var(--scw-choco); z-index: 3; }
-  .scw-pg--participar .scw-numeros__nota { margin-top: 6px; line-height: 1.3; }
-}
-
 /* ---- Onde a marca aparece --------------------------------------------------
    A cena deixa de ser quadrada e enche a altura; as peças se medem pelo menor
    lado (cqmin), para o celular e a carta caberem inteiros em largura. */
@@ -222,7 +186,7 @@
 .scw-pg--participar .scw-ex > [role='tabpanel'] { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
 .scw-pg--participar .scw-ex .scw-ex__lista { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
 .scw-pg--participar .scw-ex__lista li { display: flex; flex-direction: column; min-height: 0; }
-.scw-pg--participar .scw-ex__lista li > h3 { flex: none; margin-top: clamp(8px, 1.6svh, 18px); }
+.scw-pg--participar .scw-ex__lista li > .scw-ex__nome { flex: none; margin-top: clamp(8px, 1.6svh, 18px); }
 .scw-pg--participar .scw-ex__cena { flex: 1 1 0; min-height: 0; aspect-ratio: auto; container-type: size; }
 .scw-pg--participar .scw-ex__cena--telas .scw-ex__peca { top: 9cqmin; width: 52cqmin; margin-left: -26cqmin; }
 .scw-pg--participar .scw-ex__cena--cartas .scw-ex__peca { left: 50%; top: 19cqmin; width: 74cqmin; margin-left: -37cqmin; border-radius: 3cqmin; outline-width: 1cqmin; translate: 0 calc(var(--k) * -6cqmin); }
@@ -233,19 +197,8 @@
 .scw-pg--participar .scw-ex__post p img { width: 9cqmin; }
 .scw-pg--participar .scw-ex__post p span { font-size: 3.5cqmin; }
 .scw-pg--participar .scw-ex__post div { height: 62cqmin; }
-@media (min-width: 761px) and (max-width: 900px) { /* as quatro abas inteiras na linha */
-  .scw-raiz .scw-pg--participar .scw-ex__abas { gap: 6px; }
-  .scw-raiz .scw-pg--participar .scw-ex__abas button { padding-inline: 14px; }
-}
-@media (min-width: 761px) {
+@media (min-width: 901px) {
   .scw-raiz .scw-pg--participar .scw-ex__lista { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; }
-  .scw-pg--participar .qp-onde .scw-faixa-controle { display: none; }
-}
-@media (max-width: 760px) {
-  .scw-raiz .scw-pg--participar .scw-ex__lista { display: grid; grid-template-columns: none; gap: var(--vao); margin-inline: 0; padding-inline: 0; }
-  .scw-raiz .scw-pg--participar .scw-ex__abas { display: grid; grid-template-columns: auto auto; flex: 1 1 0; gap: 6px; margin: 0; padding: 0; overflow: visible; }
-  .scw-raiz .scw-pg--participar .scw-ex__abas button { min-height: 44px; padding: 0 6px; font-size: 15px; }
-  .scw-pg--participar .scw-ex__topo { gap: 10px; }
 }
 
 /* ---- O que marcas já fizeram · quem já esteve com o festival ----------------
@@ -257,7 +210,6 @@
 .scw-raiz .scw-pg--participar .qp-feitos__lista h3 { align-self: end; margin: 0; }
 @media (min-width: 901px) {
   .scw-raiz .scw-pg--participar .qp-feitos__lista { grid-auto-flow: row; grid-auto-columns: auto; grid-template-rows: repeat(2, minmax(max-content, 1fr)); gap: clamp(10px, 1.8svh, 20px); min-height: 230px; overflow: visible; }
-  .scw-pg--participar .qp-feitos .scw-faixa-controle { display: none; }
   .scw-pg--participar .qp-feitos__lista li { align-content: center; gap: 4px clamp(14px, 1.4vw, 28px); padding: clamp(10px, 1.8svh, 28px) clamp(16px, 1.6vw, 32px); }
   .scw-pg--participar .qp-feitos__lista li > :first-child { align-self: center; width: clamp(48px, 8.6svh, 104px) !important; height: clamp(48px, 8.6svh, 104px) !important; }
   .scw-raiz .scw-pg--participar .qp-feitos__lista h3 { font-size: clamp(20px, min(1.6vw, 3.1svh), 32px); }
@@ -271,32 +223,8 @@
   .scw-pg--participar .scw-creditos .scw-creditos__casa { min-height: clamp(84px, 14svh, 150px); }
   .scw-pg--participar .scw-creditos .scw-creditos__casa > a { padding: 12px clamp(12px, 1.4vw, 28px); }
 }
-@media (max-width: 900px) {
-  .scw-raiz .scw-pg--participar .qp-fecho > .qp-feitos { padding-bottom: 10px; }
-  .scw-raiz .scw-pg--participar .qp-feitos__lista { display: grid; grid-template: repeat(2, minmax(max-content, 1fr)) / none; gap: 10px var(--vao); margin-inline: 0; padding-inline: 0; }
-  .scw-pg--participar .qp-feitos__lista li { align-content: center; gap: 4px 14px; padding: 10px 14px; }
-  .scw-pg--participar .qp-feitos__lista li > :first-child { align-self: center; width: 48px !important; height: 48px !important; }
-  .scw-raiz .scw-pg--participar .qp-feitos__lista h3 { font-size: 20px; }
-  .scw-pg--participar .qp-feitos__lista p { font-size: 16px; line-height: 1.35; }
-  .scw-raiz .scw-pg--participar .qp-fecho > .scw-creditos { flex: none; padding: 14px var(--scw-trilho) calc(var(--tela-pe) - 6px); }
-  .scw-raiz .scw-pg--participar .scw-creditos .scw-creditos__titulo { max-width: none; margin: 0; font-size: 19px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__edicao { margin-top: 2px; font-size: 15px; line-height: 1.3; letter-spacing: -.01em; }
-  .scw-pg--participar .scw-creditos .scw-creditos__creditos { margin-top: 10px; border: 0; }
-  .scw-pg--participar .scw-creditos .scw-creditos__grupo { padding-top: 8px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__grupo.is-varias { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .scw-pg--participar .scw-creditos .scw-creditos__grupo:not(.is-varias) dt { padding-inline: 10px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__grupo.is-varias dt { padding-inline: 10px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__casa { min-height: 48px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__casa > a { padding: 4px 10px; }
-}
-@media (max-width: 900px) and (max-height: 720px) { /* uma ação por vez: as duas não cabiam com as logos embaixo */
-  .scw-raiz .scw-pg--participar .qp-feitos__lista { grid-template-rows: minmax(max-content, 1fr); }
-  .scw-pg--participar .qp-feitos__lista li { gap: 6px 18px; padding: 14px 18px; }
-  .scw-pg--participar .qp-feitos__lista li > :first-child { width: 64px !important; height: 64px !important; }
-}
 
 /* ---- Proposta da marca ----------------------------------------------------- */
-.scw-raiz .scw-pg--participar .qp-partes { display: none; }
 @media (min-width: 901px) {
   .scw-raiz .scw-pg--participar .qp-proposta { display: grid; align-items: stretch; align-content: center; }
   .scw-pg--participar .qp-proposta > :first-child { display: flex; flex-direction: column; align-self: stretch; }
@@ -311,45 +239,11 @@
   .scw-pg--participar .qp-proposta .scw-form__privacidade { max-width: 62ch; margin: 0; line-height: 1.38; }
   .scw-pg--participar .qp-proposta .scw-form__privacidade a { padding: 0; }
 }
-@media (max-width: 900px) {
-  .scw-raiz .scw-pg--participar .qp-proposta { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
-  .scw-raiz .scw-pg--participar .qp-proposta .scw-tit { margin-bottom: 6px; }
-  /* O aviso fica onde se envia: na segunda parte. */
-  .scw-pg--participar .scw-form[data-parte='0'] .scw-form__privacidade { display: none; }
-  .scw-pg--participar .qp-proposta .qp-registro__lead { margin: 0; font-size: 16px; line-height: 1.35; }
-  .scw-raiz .scw-pg--participar .qp-partes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .scw-raiz .scw-pg--participar .qp-partes button { min-height: 44px; border: 2px solid var(--scw-choco); border-radius: 99px; background: transparent; color: var(--scw-choco); font: 900 16px/1 var(--scw-font-slab); cursor: pointer; transition: background-color 260ms var(--mo-ease), color 260ms var(--mo-ease); }
-  .scw-raiz .scw-pg--participar .qp-partes button[aria-pressed='true'] { background: var(--scw-choco); color: var(--scw-creme); }
-  .scw-pg--participar .scw-form[data-parte='0'] > .scw-form__campo:nth-of-type(n + 6), .scw-pg--participar .scw-form[data-parte='1'] > .scw-form__campo:nth-of-type(-n + 5) { display: none; }
-  .scw-pg--participar .qp-proposta .scw-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; max-width: none; }
-  .scw-pg--participar .qp-proposta .scw-form__campo { gap: 4px; }
-  .scw-pg--participar .qp-proposta .scw-form__campo:has(#cv-email, #cv-whatsapp) { grid-column: 1 / -1; }
-  .scw-pg--participar .qp-proposta .scw-form :is(input, select) { height: 46px; padding-inline: 16px; }
-  .scw-pg--participar .qp-proposta .scw-form textarea { min-height: 104px; padding: 12px 16px; }
-  .scw-pg--participar .qp-proposta .scw-form__fim { margin-top: 2px; }
-  .scw-raiz .scw-pg--participar .qp-proposta .scw-form__fim button { height: 50px; }
-  .scw-pg--participar .qp-proposta .scw-form__privacidade { margin: 0; line-height: 1.35; }
-}
 
 @media (min-width: 901px) and (max-height: 760px) {
   .scw-pg--participar .qp-proposta .scw-form textarea { min-height: 60px; height: clamp(60px, calc(38svh - 167px), 120px); }
   .scw-pg--participar .qp-proposta .scw-form:has([aria-invalid=true]) textarea { min-height: 48px; height: 48px; }
   .scw-pg--participar .qp-proposta .scw-form:has([aria-invalid=true]) { gap: 6px 20px; }
-}
-@media (max-width: 900px) and (min-height: 860px) { /* tablet e celular alto: a foto absorve a sobra */
-  .scw-pg--participar .qp-proposta > :first-child { flex: 1 1 0; display: flex; flex-direction: column; min-height: 200px; }
-  .scw-pg--participar .qp-proposta__foto { display: block; flex: 1 1 0; min-height: 0; aspect-ratio: auto; margin-top: 10px; }
-}
-/* Com os avisos de erro, o apoio sai e o botão continua à vista. */
-@media (max-width: 900px) { .scw-pg--participar .qp-proposta:has([aria-invalid=true]) .qp-registro__lead { display: none; } }
-
-/* Os combos do número: a foto da frente e a seguinte, inteiras. */
-@media (min-width: 901px) {
-  .scw-pg--participar .scw-nv__balcao { --a: min(72cqh, 23cqw); flex: none; width: calc(var(--a) * 2.293 + 12px); margin-left: auto; margin-right: clamp(16px, 2.2vw, 34px); }
-}
-@media (max-width: 900px) {
-  .scw-pg--participar .scw-nv__balcao { --a: min(56cqh, 66cqw); width: calc(var(--a) * 1.3333); margin-inline: 18px; border-radius: 16px; }
-  .scw-pg--participar .scw-nv__balcao img { left: 0; }
 }
 
 /* ---- iPhone SE: menos respiro e apoio, tudo à vista -------------------------- */
@@ -360,25 +254,4 @@
   .scw-raiz .qp-entrada h1 { min-height: 122px; padding: 24px var(--scw-trilho) 0 calc(var(--scw-trilho) + 118px); font-size: 24px; line-height: .98; }
   .scw-raiz .qp-entrada .qp-entrada__lead { margin: 6px 0 10px; font-size: 16px; }
   .scw-raiz .qp-entrada .qp-porta p { display: none; }
-  .scw-pg--participar .qp-fecho > section:first-child { padding-top: 16px; }
-  .scw-pg--participar .scw-numeros > .scw-nv-palco { min-height: 0; }
-  .scw-pg--participar .qp-onde > .scw-ex { min-height: 0; }
-  .scw-raiz .scw-pg--participar .qp-fecho > .qp-feitos .scw-tit { margin-bottom: 8px; }
-  .scw-raiz .scw-pg--participar .qp-feitos__lista { min-height: max-content; }
-  .scw-pg--participar .qp-feitos__lista li { padding: 10px 14px; }
-  .scw-pg--participar .qp-feitos__lista li > :first-child { width: 48px !important; height: 48px !important; }
-  .scw-pg--participar .scw-creditos .scw-creditos__edicao { display: none; }
-  .scw-raiz .scw-pg--participar .qp-fecho > .scw-creditos { padding-top: 8px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__creditos { margin-top: 4px; }
-  .scw-pg--participar .scw-creditos .scw-creditos__grupo { padding-top: 4px; }
-  .scw-pg--participar .qp-feitos__lista p { line-height: 1.3; }
-  .scw-pg--participar .qp-proposta .qp-registro__lead { display: none; }
-  .scw-pg--participar .qp-fecho .qp-proposta .scw-tit { font-size: 23px; }
-  .scw-pg--participar .qp-proposta .scw-form { gap: 5px 10px; }
-  .scw-pg--participar .qp-proposta .scw-form__campo { gap: 2px; }
-  .scw-raiz .scw-pg--participar .qp-proposta .scw-form__fim { margin-top: 0; }
-  .scw-raiz .scw-pg--participar .qp-proposta .scw-form__fim button { height: 44px; }
-  .scw-pg--participar .qp-proposta .scw-form__privacidade { line-height: 1.2; }
-  .scw-pg--participar .qp-proposta .scw-form :is(input, select) { height: 44px; }
-  .scw-pg--participar .qp-proposta .scw-form textarea { min-height: 76px; }
 }

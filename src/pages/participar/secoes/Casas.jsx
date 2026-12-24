@@ -11,7 +11,7 @@ import { useMidia } from '../../../components/blocos/useMidia'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { fotosQueroParticipar, heroPhotos } from '../../../data/imageLibrary'
 import { FALAS, PRE_CADASTRO } from '../../../data/conteudo/participar'
-import { CASAS as T, CAMPANHA, DEPOIMENTOS_TXT, PASSOS, PERGUNTAS, CONVERSA } from '../../../data/conteudo/queroParticipar'
+import { CASAS as T, PUBLICO, CAMPANHA, DEPOIMENTOS_TXT, PASSOS, PERGUNTAS, CONVERSA } from '../../../data/conteudo/queroParticipar'
 import { irPara } from '../comum'
 import { Publico } from './Publico'
 import { Troca } from './Troca'
@@ -62,7 +62,7 @@ export function Casas({ ir }) {
           <Botao desenho="trajeto" claro href="#passos" onClick={irPara('passos')}>{T.secundaria}</Botao>
         </>}
       />
-      <Publico />
+      <Publico id="qp-publico-titulo" dados={PUBLICO} desenho="pessoas" det="#F10767" />
       <TelaDupla leitura className="qp-aparece" rotulo="Como a sua casa aparece e quem já participou" partes={[
         { ancora: 'campanha', nome: 'Como a sua casa aparece', icone: 'megafone', cor: 'var(--scw-creme)', conteudo: <Abertas id="qp-campanha-titulo" titulo={CAMPANHA.titulo} apoio={CAMPANHA.apoio} momentos={MOMENTOS} tela={null} /> },
         { ancora: 'depoimentos', nome: 'Quem já participou', icone: 'depoimento', cor: 'var(--scw-bege)', conteudo: (

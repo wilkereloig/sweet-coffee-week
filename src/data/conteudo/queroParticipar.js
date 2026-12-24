@@ -9,7 +9,7 @@
  * Nada aqui é dado: os números vêm de festivalFacts.js (os do festival e os da
  * edição Cartoon), as falas de participar.js e as respostas de faqCentral.js.
  */
-import { festivalFacts as F, edicaoCartoon as C, partesDoFato } from '../festivalFacts.js'
+import { festivalFacts as F, edicaoCartoon as C } from '../festivalFacts.js'
 import FAQ from '../faqCentral.js'
 
 const br = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
@@ -41,15 +41,16 @@ export const MARCAS_PG = {
   troca: { titulo: 'Você tem uma casa e quer criar um combo?', botao: 'Como participar', rota: '/participar/casas', icone: 'loja' },
 }
 
-/* Números vivos: os três que importam (Wilker, 18/12): visualizações no
-   Instagram, combos vendidos e o valor movimentado nas casas. */
-const vivo = (fato, mede) => ({ ...partesDoFato(fato, { longo: true }), mede })
+/* Os três que importam para a marca (Wilker, 18/12): visualizações no Instagram,
+   combos vendidos e o valor nas casas. Só os dados, com ícone, sem foto (24/12). */
 export const ALCANCE = {
   titulo: 'O público vê, prova e compra.',
-  vistas: vivo(F.igViewsPerfil, 'de visualizações no Instagram do festival'),
-  combos: vivo(F.combosSold, 'combos vendidos'),
-  valor: vivo(F.revenue, 'movimentados nas casas'),
-  nota: `Visualizações ${F.igViewsPerfil.periodo}. Combos e valor: estimativa da organização para as ${F.editions.value} edições, de ${F.firstYear} a 2026.`,
+  total: { icone: 'instagram', viva: '#3D1308', antes: '+', inteiro: br(F.igViewsPerfil.value * 1e6), frase: 'de visualizações no Instagram do festival', texto: `Posts e stories, ${F.igViewsPerfil.periodo}.` },
+  edicao: `Nas ${F.editions.value} edições, por estimativa da organização`,
+  dados: [
+    { icone: 'combo', viva: '#F10767', antes: '+', inteiro: br(F.combosSold.value * 1e3), frase: 'combos vendidos' },
+    { icone: 'moedas', viva: '#FEF0DD', antes: '+R$', inteiro: br(F.revenue.value * 1e6), frase: 'movimentados nas casas' },
+  ],
 }
 
 /* 04 O público na porta: só os dados, sem foto nem card (Wilker, 24/12). O total é das
