@@ -12,14 +12,22 @@
   background: var(--scw-choco);
   color: var(--scw-creme);
 }
+/* A curva do selo (senoide; altura = 14,2% da largura da onda, medida no vetor),
+   nunca meia bolinha (Wilker, 24/12). Um traçado só de ponta a ponta: repetido em
+   ladrilho, o Safari deixa um ponto claro em cada emenda. */
 .scw-footer::before {
+  --onda: calc(100vw / 7);
+  --curva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 18' preserveAspectRatio='none'%3E%3Cpath d='M0 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2V18H0Z'/%3E%3C/svg%3E");
   content: '';
   position: absolute;
-  inset: -13px 0 auto;
-  height: 14px;
-  background: radial-gradient(circle at 50% 100%, var(--scw-choco) 13px, transparent 13.6px) 50% 0 / 34px 14px repeat-x;
+  inset: auto 0 calc(100% - var(--onda) * .018); /* a base entra no rodapé e o vale fica acima dele, inteiro */
+  height: calc(var(--onda) * .18);
+  background: var(--scw-choco);
+  -webkit-mask: var(--curva) 0 0 / 100% 100% no-repeat;
+  mask: var(--curva) 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
+@media (min-width: 600px) { .scw-footer::before { --onda: calc(100vw / 18); --curva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1800 18' preserveAspectRatio='none'%3E%3Cpath d='M0 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2V18H0Z'/%3E%3C/svg%3E"); } }
 .scw-footer ul { margin: 0; padding: 0; list-style: none; }
 .scw-footer .scw-footer__frase { max-width: 27ch; margin: 0 0 clamp(36px, 4.4vw, 76px); color: var(--scw-creme); font: 900 clamp(36px, 5.6vw, 104px)/1 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
 .scw-footer .scw-footer__frase em { color: var(--scw-amarelo); font-style: normal; }
