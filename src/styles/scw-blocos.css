@@ -887,7 +887,7 @@
    B8 · Ranking (Wilker, 22/12/2026). Primeiras posições em cards iguais, com
    foto e a cor do lugar; as demais em lista de duas colunas.
    ========================================================================= */
-.scw-raiz .scw-ranking__topo { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
+.scw-raiz .scw-ranking__topo { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; }
 .scw-ranking__topo li { --chao: var(--scw-bege); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--scw-r); background: var(--chao); color: var(--scw-choco); }
 .scw-ranking__topo li.is-lugar-1 { --chao: var(--scw-lugar-1); }
 .scw-ranking__topo li.is-lugar-2 { --chao: var(--scw-lugar-2); }

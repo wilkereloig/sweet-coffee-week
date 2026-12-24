@@ -8,32 +8,12 @@
 .edx-reserva { display: grid; place-items: center; width: 100%; height: 100%; min-height: 120px; background: var(--scw-bege); font: 700 15px/1.2 var(--scw-font-ui); color: var(--scw-marrom); }
 
 /* ============================================================================
-   1 · Galeria: a foto grande e, ao lado, controles, nome e o mural.
-   A caixa é um contêiner: a foto cresce até onde a altura ou a largura deixam.
+   1 · Galeria: um CardGaleria (telas/card-galeria.css) na altura do painel.
    ========================================================================= */
 .edx-gal { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; min-height: 300px; container-type: size; color: var(--scw-choco); }
-.edx-gal__corpo { --alto: calc(100cqh - 34px); flex: 1 1 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: clamp(20px, 2.4vw, 44px); min-height: 0; }
-.edx-gal__visor { position: relative; display: block; height: min(var(--alto), 62cqw); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: var(--scw-r-card); overflow: hidden; background: var(--scw-bege); cursor: zoom-in; }
-/* Fotos deitadas (3:2): palco 5:4, para o doce, o salgado e a bebida caberem juntos. */
-.edx-gal.is-deitada .edx-gal__visor { height: min(var(--alto), 45cqw); aspect-ratio: 5 / 4; }
-/* Duas camadas: a foto anterior fica embaixo, a nova entra por cima já carregada. */
-.edx-gal__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.edx-gal__foto[data-inteira] { object-fit: contain; background: var(--scw-bege); }
-.edx-gal__foto.is-atual { z-index: 1; opacity: 0; }
-.edx-gal__foto.is-atual.is-pronta { opacity: 1; animation: edxFoto 640ms var(--scw-ease) both; }
-@keyframes edxFoto { from { opacity: 0; } to { opacity: 1; } }
 @keyframes edxEntra { from { opacity: 0; } to { opacity: 1; } }
 .scw-raiz .edx-gal__nota { flex: none; margin: 14px 0 0; font: 400 15px/20px var(--scw-font-texto); color: var(--scw-marrom); }
 
-.edx-gal__lado { display: flex; flex-direction: column; gap: clamp(8px, 1.8svh, 20px); min-width: 0; min-height: 0; }
-.edx-gal__nome { display: grid; align-content: center; justify-items: start; gap: 2px; min-width: 0; }
-.edx-gal__lado .edx-gal__nome { min-height: calc(clamp(22px, min(2vw, 4svh), 38px) * 2 + 42px); animation: edxEntra 480ms var(--scw-ease) both; }
-.scw-raiz .edx-gal__marca { font: 900 clamp(22px, min(2vw, 4svh), 38px)/1 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
-.edx-gal__controles {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
 .edx-gal__seta {
   flex: none;
   display: inline-grid;
@@ -50,72 +30,6 @@
 }
 @media (hover: hover) {
   .edx-gal__seta:hover { background: var(--scw-choco); color: var(--scw-creme); }
-}
-.edx-gal__contador {
-  min-width: 3.4em;
-  text-align: center;
-  font: 900 22px/1 var(--scw-font-black);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.02em;
-}
-.edx-gal__contador span { font: 700 15px/1 var(--scw-font-ui); color: var(--scw-marrom); }
-.edx-gal__ampliar {
-  min-height: 44px;
-  margin-left: auto;
-  padding: 0 10px;
-  white-space: nowrap;
-  border: 1.5px solid var(--scw-marrom);
-  border-radius: 999px;
-  background: transparent;
-  font: 700 16px/1 var(--scw-font-ui);
-  color: var(--scw-choco);
-  cursor: pointer;
-  transition: var(--scw-transicao);
-}
-@media (hover: hover) {
-  .edx-gal__ampliar:hover { background: var(--scw-choco); border-color: var(--scw-choco); color: var(--scw-creme); }
-}
-
-/* Todas as fotos da edição, na cor cheia. A lista fica solta (absolute) para o
-   mural ter a altura da foto grande, e não o contrário. */
-.edx-gal__mural { position: relative; flex: 1 1 0; min-height: 0; }
-.scw-raiz .edx-gal__mural ul {
-  --vao: 8px;
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: var(--vao);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.edx-gal__mural li {
-  flex: none;
-  width: calc((100% - (var(--na-linha) - 1) * var(--vao)) / var(--na-linha) - .05px);
-  height: calc((100% - (var(--linhas) - 1) * var(--vao)) / var(--linhas));
-}
-.edx-gal__mini {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--scw-bege);
-  outline: 3px solid transparent;
-  outline-offset: 1px;
-  cursor: pointer;
-  transition: outline-color 320ms var(--scw-ease);
-}
-.edx-gal__mini img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--scw-ease); }
-.edx-gal__mini[aria-current='true'] { outline-color: var(--scw-choco); }
-.edx-gal__mini:focus-visible { outline-color: var(--scw-choco); outline-offset: 3px; }
-@media (hover: hover) {
-  .edx-gal__mini:hover img { scale: 1.04; }
 }
 
 /* Foto ampliada — <dialog> nativo de tela cheia. */
@@ -194,4 +108,4 @@
 .edx-marcas__iniciais { display: inline-grid; place-items: center; background: var(--scw-bege); font: 700 15px/1 var(--scw-font-ui); color: var(--scw-marrom); }
 .scw-raiz .edx-lanc__ir { gap: 10px; margin: 0; background: var(--scw-creme); color: var(--scw-choco); }
 @media (hover: hover) { .scw-raiz .edx-lanc__ir:hover { background: var(--scw-laranja); color: var(--scw-choco); } }
-@media (prefers-reduced-motion: reduce) { .edx-gal__foto.is-atual.is-pronta, .edx-gal__nome, .edx-ampliada__foto, .edx-ampliada[open] { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .edx-ampliada__foto, .edx-ampliada[open] { animation: none !important; } }

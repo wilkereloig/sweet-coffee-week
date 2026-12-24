@@ -7,7 +7,7 @@ import { useMidia } from './useMidia'
 
 /* ============================================================================
    B8 · Ranking (manual §15, Ponto de partida; refeito em 22/12/2026). As três
-   primeiras posições em cards iguais, com foto e a cor do lugar (ouro, prata,
+   primeiras posições (com empate, mais de três cards) em cards iguais, com foto e a cor do lugar (ouro, prata,
    cobre), como no Sweet Awards; as demais em lista. Curiosidades.
    `itens` = [{ nome, pos, valor, logo?, foto?, ig? }] já na ordem; `pos` repetida =
    empate, com a mesma cor. `foto` = { src, srcSet, alt } ; `ig` = instagramDaMarca.
@@ -30,11 +30,11 @@ export function Ranking({ id, ancora, titulo, desenho = 'medalha', det = '#F1076
   return (
     <section id={ancora} className="scw-secao scw-ranking" data-tela="" aria-labelledby={id}>
       <TituloSecao id={id} desenho={desenho} det={det}>{titulo}</TituloSecao>
-      <ol className="scw-ranking__topo" aria-label="Primeiros lugares">
+      <ol className="scw-ranking__topo" aria-label="Primeiros lugares" style={{ '--n': topo.length }}>
         {topo.map((it) => (
           <li key={it.nome} className={`is-lugar-${it.pos}`}>
             <div className="scw-ranking__foto">
-              {it.foto && <img src={it.foto.src} srcSet={it.foto.srcSet} sizes="(min-width: 1001px) 23vw, (min-width: 701px) 46vw, 78vw" width="960" height="768" alt={it.foto.alt} loading="lazy" decoding="async" />}
+              {it.foto && <img src={it.foto.src} srcSet={it.foto.srcSet} sizes="(min-width: 1001px) 23vw, (min-width: 701px) 46vw, 78vw" width="960" height="768" alt={it.foto.alt} style={it.foto.position ? { objectPosition: it.foto.position } : undefined} loading="lazy" decoding="async" />}
               <Logo it={it} />
             </div>
             <div className="scw-ranking__pe">

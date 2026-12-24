@@ -34,9 +34,8 @@
     padding: clamp(24px, 4.4svh, 44px) var(--scw-trilho) calc(clamp(10px, 2.2svh, 26px) + var(--scw-aviso-h, 0px)) 0;
   }
   /* O título ocupa a faixa do menu, à esquerda dele. */
-  .aw-abre { grid-area: abre; gap: clamp(14px, 1.5vw, 28px); padding-right: 506px; }
-  .scw-raiz .aw-abre h1 { order: 1; font-size: clamp(28px, 2.2vw, 50px); }
-  .scw-raiz .aw-abre img { height: clamp(70px, min(6.4vw, 12svh), 116px); }
+  .aw-abre { grid-area: abre; min-height: clamp(70px, min(6.4vw, 12svh), 116px); padding-right: 506px; }
+  .scw-raiz .aw-abre h1 { font-size: clamp(32px, min(2.9vw, 5.6svh), 62px); }
   body:has(.aw-tela) .scw-header:not(.is-rolado) .scw-header__veu { display: none; }
 
   .aw-estante { grid-area: estante; margin: calc(-1 * clamp(24px, 4.4svh, 44px)) 0 calc(-1 * clamp(10px, 2.2svh, 26px)); padding: calc(66px + clamp(84px, 8vw, 116px)) clamp(8px, .9vw, 18px) clamp(12px, 2.4svh, 30px) calc(var(--scw-trilho) - 8px); }

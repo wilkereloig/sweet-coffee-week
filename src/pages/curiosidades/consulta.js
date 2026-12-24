@@ -26,16 +26,18 @@ export function marcasDoFestival(edicoes = EDICOES) {
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }))
 }
 
-/* As que mais participaram, com posição: empate fica na mesma posição e o
-   corte não separa empatados (o 10º lugar leva todos os que empatam nele). */
+/* As que mais participaram, com posição: quem empata divide o lugar e o próximo
+   número não é pulado (1º, 2º, 2º, 2º, 3º; Wilker 24/12: "cadê 3º e 4º lugar?").
+   `limite` conta marcas, e o corte não separa empatadas. */
 export function maisParticiparam(marcas, limite = 10) {
   const ordem = marcas.slice().sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome, 'pt-BR'))
   const lista = []
   ordem.forEach((m, i) => {
-    const pos = i > 0 && m.n === ordem[i - 1].n ? lista[i - 1].pos : i + 1
+    const pos = i > 0 && m.n === ordem[i - 1].n ? lista[i - 1].pos : (lista[i - 1]?.pos || 0) + 1
     lista.push({ ...m, pos })
   })
-  return lista.filter((m) => m.pos <= limite)
+  const corte = lista[limite - 1]?.n ?? 0
+  return lista.filter((m) => m.n >= corte)
 }
 
 /* O teste (Wilker 22/12): dez perguntas, quatro opções, uma resposta só. As

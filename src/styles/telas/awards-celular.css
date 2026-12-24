@@ -5,11 +5,10 @@
    ========================================================================= */
 @media (max-width: 900px) {
   .scw-raiz [data-leitura] .aw-inicio[data-tela] { padding: 26px var(--scw-trilho) 0; }
-  /* A marca do prêmio ao lado da logo do site; embaixo, o título. */
-  .scw-raiz .aw-inicio .aw-abre img { display: block; height: 84px; margin-left: auto; }
-  .scw-raiz .aw-inicio .aw-abre h1 { margin-top: clamp(34px, 5.4vw, 48px); font-size: clamp(34px, 10.4vw, 72px); line-height: 1; }
+  /* O título começa embaixo da logo do site. */
+  .scw-raiz .aw-inicio .aw-abre h1 { margin-top: calc(84px + clamp(34px, 5.4vw, 48px)); font-size: clamp(34px, 10.4vw, 72px); line-height: 1; }
   .scw-raiz .aw-inicio h1:focus, .scw-raiz .aw-lida h2:focus { outline: 0; box-shadow: none; }
-  .aw-inicio .aw-abre { display: flex; flex-direction: column-reverse; align-items: stretch; }
+  .aw-inicio .aw-abre { display: block; }
 
   .aw-inicio .aw-estante { margin-top: clamp(10px, 1.4svh, 24px); padding: 8px; border-radius: var(--scw-r-cel); }
   .scw-raiz .aw-inicio .aw-estante ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }

@@ -24,7 +24,7 @@ import '../../styles/telas/awards.css'
 import '../../styles/telas/awards-celular.css'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
 import { useMidia } from '../../components/blocos/useMidia'
-import { MARCA_SWEET_AWARDS, fotoSuperLover } from '../../data/imageLibrary'
+import { fotoSuperLover } from '../../data/imageLibrary'
 import { ULTIMA_EDICAO } from '../../data/conteudo/home'
 import { ABRE, LOVERS, PODIOS } from '../../data/conteudo/sweetAwards'
 import { EDICOES as ACERVO } from '../edicoes/acervo'
@@ -90,8 +90,7 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
 
   const abre = (ref) => (
     <header className="aw-abre">
-      <h1 id="aw-t" ref={ref} tabIndex={ref && -1}>{ABRE.antes} <span><em>{ABRE.destaque}</em>{ABRE.depois}</span></h1>
-      <img src={MARCA_SWEET_AWARDS.src} width={MARCA_SWEET_AWARDS.largura} height={MARCA_SWEET_AWARDS.altura} alt={MARCA_SWEET_AWARDS.alt} />
+      <h1 id="aw-t" ref={ref} tabIndex={ref && -1}><span className="scw-sr">Sweet Awards: </span>{ABRE.antes} <span><em>{ABRE.destaque}</em>{ABRE.depois}</span></h1>
     </header>
   )
   if (cel) {

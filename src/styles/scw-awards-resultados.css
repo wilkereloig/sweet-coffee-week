@@ -5,11 +5,10 @@
    ========================================================================= */
 .scw-pg--awards { background: var(--scw-roxo); color: var(--scw-creme); }
 
-/* --- título e marca ------------------------------------------------------- */
+/* --- título  ------------------------------------------------------- */
 .scw-raiz .aw-abre h1 { margin: 0; font: 900 32px/1 var(--scw-font-slab); letter-spacing: -.03em; }
-.aw-abre h1 span { display: block; white-space: nowrap; }
+.aw-abre h1 span:not(.scw-sr) { display: block; white-space: nowrap; }
 .aw-abre h1 em { color: var(--scw-amarelo); font-style: italic; }
-.scw-raiz .aw-abre img { flex: none; width: auto; }
 
 /* --- a edição -------------------------------------------------------------- */
 .aw-estante { background: var(--scw-creme); color: var(--scw-choco); }

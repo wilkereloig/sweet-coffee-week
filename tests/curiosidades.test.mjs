@@ -20,6 +20,7 @@ test('quem mais participou: empate na mesma posição, nenhuma marca nas 17', ()
   assert.equal(top[0].nome, 'Caroli Douces')
   assert.equal(top[0].n, 15)
   for (let i = 1; i < top.length; i++) if (top[i].n === top[i - 1].n) assert.equal(top[i].pos, top[i - 1].pos)
+    else assert.equal(top[i].pos, top[i - 1].pos + 1, 'lugar pulado')
   assert.ok(MARCAS.every((m) => m.n < totalEdicoes))
 })
 

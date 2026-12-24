@@ -58,6 +58,15 @@
 .scw-raiz .scw-ranking__lista li { min-height: clamp(58px, 9svh, 92px); padding: 4px 0; }
 .scw-raiz .scw-ranking__lista .scw-ranking__logo { width: clamp(46px, 7svh, 68px); height: clamp(46px, 7svh, 68px); }
 
+/* Cinco cards em janela estreita: o lugar sobe para cima do nome. */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .scw-raiz .scw-ranking__pe { flex-direction: column; gap: 8px; padding-inline: 14px 8px; }
+  .scw-raiz .scw-ranking__topo h3 { font-size: 19px; letter-spacing: -.02em; }
+  .scw-raiz .scw-ranking .scw-ig { font-size: 15px; letter-spacing: -.02em; white-space: nowrap; }
+  .scw-raiz .scw-ranking__topo .scw-ig > :is(.ic, svg) { display: none; }
+  .scw-raiz .scw-ranking__lista li { grid-template-columns: 42px 56px minmax(0, 1fr) auto; gap: 10px; }
+}
+
 /* Tela baixa: base e lista mais justas, para a foto do combo aparecer inteira. */
 @media (min-width: 901px) and (max-height: 740px) {
   .scw-raiz .scw-ranking__pe { min-height: 76px; padding-block: 13px 9px; }
