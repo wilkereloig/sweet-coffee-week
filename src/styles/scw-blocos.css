@@ -904,20 +904,7 @@
 .scw-ranking__lista li { display: grid; grid-template-columns: 52px 64px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 104px; padding: 12px 0; border-bottom: 2px solid var(--scw-filete); }
 .scw-ranking__pos { font: 900 28px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
 .scw-ranking__lista .scw-ranking__valor { font: 700 18px/1.2 var(--scw-font-texto); white-space: nowrap; }
-@media (max-width: 900px) {
-  .scw-raiz .scw-ranking__topo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scw-raiz .scw-ranking__lista { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-}
-@media (max-width: 700px) {
-  .scw-raiz .scw-ranking__topo { grid-auto-flow: column; grid-auto-columns: 78vw; grid-template-columns: none; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .scw-ranking__topo::-webkit-scrollbar { display: none; }
-  .scw-ranking__topo li { scroll-snap-align: start; }
-  .scw-ranking__lista li { grid-template-columns: 44px 52px minmax(0, 1fr); gap: 2px 12px; }
-  .scw-raiz .scw-ranking__lista .scw-ranking__logo { width: 52px; height: 52px; }
-  .scw-ranking__lista :is(.scw-ranking__pos, .scw-ranking__logo) { grid-row: 1 / span 2; }
-  .scw-ranking__lista .scw-ranking__valor { grid-column: 3; grid-row: 2; align-self: start; font-size: 16px; }
-  .scw-ranking__lista .scw-ranking__nome { align-self: end; }
-}
+/* Celular: telas/curiosidades-celular.css. */
 
 /* ============================================================================
    B15 · Chamada final (Ponto de partida, nasceu no Sweet Awards em 15/12).

@@ -2,6 +2,7 @@
    CURIOSIDADES, TELA A TELA (24/12/2026): cartas · quem mais participou ·
    ache a sua casa · convite do teste com a chamada para as marcas. O teste e a nota também cabem na tela. Desenho das peças:
    scw-curiosidades.css e scw-blocos.css; aqui, só tamanho e ritmo.
+   Celular (leitura descendo o dedo): curiosidades-celular.css.
    ========================================================================= */
 /* Abertura: a logo do site ainda está inteira (50 px + a altura dela). */
 .scw-raiz .cu-tela[data-tela] { padding: calc(66px + clamp(84px, 8vw, 116px)) var(--scw-trilho, 20px) var(--tela-pe); }
@@ -17,7 +18,7 @@
 /* uma linha só, na largura da página: a frase da carta desce para junto das setas */
 .scw-raiz .cu-cartas__topo h1 { max-width: none; font-size: clamp(32px, min(4.25vw, 9svh), 88px); line-height: 1; white-space: nowrap; }
 .cu-cartas__pe { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-@media (min-width: 901px) { .cu-cartas__pe > :first-child { flex: 0 1 460px; } } /* no celular o pé se desfaz numa coluna: ali seria altura */
+@media (min-width: 901px) { .cu-cartas__pe > :first-child { flex: 0 1 460px; } }
 .scw-raiz .cu-cartas__lead { flex: none; max-width: none; margin: 0; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.35; }
 /* 10 px em cima e embaixo: a carta cresce um pouco no meio do giro. */
 .scw-raiz .cu-cartas__lista { --cabem: 4; --vao: 16px; flex: 1 1 0; min-height: 300px; margin-block: -10px; padding-block: 10px; }
@@ -102,121 +103,6 @@
 }
 @media (min-width: 901px) and (max-height: 740px) { .scw-raiz .cu-casa__lista { --linhas: 4; } }
 @media (min-width: 901px) and (min-height: 900px) { .scw-raiz .cu-casa__lista { --linhas: 7; } }
-
-/* ---- Celular e tablet em pé ------------------------------------------------ */
-@media (max-width: 900px) {
-  /* O título fica ao lado da logo, como em Contato e Guia. */
-  .scw-raiz .cu-tela[data-tela] { padding-top: 24px; }
-  .scw-raiz .cu-cartas__topo h1 { display: flex; align-items: center; min-height: 96px; padding-left: 118px; }
-  .cu-cartas__topo { display: block; }
-  .scw-raiz .cu-cartas__topo h1 { font-size: clamp(25px, min(6.9vw, 4.4svh), 56px); white-space: normal; }
-  .cu-cartas__pe { display: contents; }
-  .scw-raiz .cu-cartas__topo { order: -2; }
-  .scw-raiz .cu-cartas__lead { order: -1; margin: 0 0 12px; }
-  .scw-raiz .cu-cartas__lista { --cabem: 1; min-height: 262px; }
-  .scw-raiz .cu-carta__pergunta { min-height: 76px; }
-  .cu-carta__pergunta b { font-size: 21px; }
-  .scw-raiz .cu-carta__verso h3 { font-size: clamp(26px, 4.4svh, 40px); }
-  .scw-raiz .cu-carta__verso p { font-size: clamp(16px, 2.7svh, 24px); }
-
-  .scw-raiz .cu-convite[data-tela] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-  .scw-raiz .cu-convite__caixa { min-height: 0; border-radius: var(--scw-r-cel); }
-  .scw-raiz .cu-convite__texto { grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 2svh, 24px); padding: clamp(12px, 2.2svh, 32px) 18px; }
-  .scw-raiz .cu-convite h2 { font-size: clamp(24px, min(6.6vw, 4.2svh), 50px); }
-  .scw-raiz .cu-convite__texto p { margin: 6px 0 0; line-height: 1.3; }
-  .scw-raiz .cu-convite h3 { margin-bottom: 10px; font-size: clamp(17px, min(4.5vw, 2.7svh), 30px); }
-  .scw-raiz .cu-convite ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .scw-raiz .cu-convite li button { min-height: clamp(50px, 8svh, 72px); }
-  .scw-raiz .cu-chamada .scw-chamada__banner { min-height: 0; padding: clamp(14px, 2.4svh, 28px) 124px clamp(14px, 2.4svh, 28px) 18px; border-radius: var(--scw-r-cel); }
-  .scw-raiz .cu-chamada .scw-chamada__texto { gap: 10px; }
-  .scw-raiz .cu-chamada .scw-chamada__tit { font-size: clamp(20px, min(5.4vw, 3.4svh), 40px); line-height: 1.08; }
-  .scw-raiz .cu-chamada .scw-chamada__marca { right: 18px; bottom: auto; top: 50%; width: 88px; translate: 0 -50%; }
-
-  /* Os quatro primeiros à vista de uma vez, dois a dois. */
-  .scw-raiz .scw-ranking[data-tela] .scw-tit { margin-bottom: 12px; font-size: clamp(22px, min(6.2vw, 3.8svh), 44px); }
-  .scw-raiz .scw-ranking[data-tela] .scw-ranking__topo { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; padding: 0; overflow: visible; min-height: 300px; }
-  .scw-raiz .scw-ranking__topo li { border-radius: var(--scw-r-cel); }
-  .scw-raiz .scw-ranking__pe { gap: 8px; min-height: 82px; padding: 10px 6px 8px 12px; }
-  .scw-raiz .scw-ranking__num { font-size: 32px; }
-  .scw-raiz .scw-ranking__topo h3 { font-size: 17px; }
-  .scw-raiz .scw-ranking__pe p { margin-top: 3px; font-size: 16px; }
-  /* Sem o ícone, o @ cabe inteiro e alinha com o nome. */
-  .scw-raiz .scw-ranking__topo .scw-ig { font-size: 14px; white-space: nowrap; }
-  .scw-raiz .scw-ranking__topo .scw-ig > :is(.ic, svg) { display: none; }
-  .scw-raiz .scw-ranking__foto .scw-ranking__logo { left: 8px; bottom: 8px; width: 46px; }
-  /* Os demais, um por vez, entre as setas: o controle da galeria se abre em volta. */
-  .scw-ranking__resto { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px; margin-top: 10px; padding: 6px; border-radius: var(--scw-r-cel); background: var(--scw-bege); }
-  .scw-ranking__resto .scw-faixa-controle { display: contents; }
-  .scw-ranking__resto .scw-faixa-controle > * { grid-row: 1; }
-  .scw-ranking__resto .scw-faixa-controle button:last-child { grid-column: 3; }
-  .scw-ranking__resto :is(.scw-faixa-controle__conta, .scw-faixa-controle__trilho) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .scw-raiz .scw-ranking[data-tela] .scw-ranking__lista { position: relative; grid-row: 1; grid-column: 2; grid-auto-flow: column; grid-template: minmax(0, 1fr) / none; gap: 0; margin: 0; overflow: auto hidden; }
-  .scw-raiz .scw-ranking__lista li { grid-template-columns: auto 48px minmax(0, 1fr); align-content: center; gap: 0 10px; min-height: 62px; padding: 0 2px; border: 0; }
-  .scw-raiz .scw-ranking__lista .scw-ranking__logo { width: 48px; height: 48px; }
-  .scw-raiz .scw-ranking__lista h3 { font-size: clamp(16px, 4.4vw, 26px); }
-  .scw-raiz .scw-ranking__lista .scw-ranking__valor { margin-top: 2px; }
-  .scw-raiz .scw-ranking__lista .scw-ig { display: none; }
-
-  .scw-raiz .cu-casa__corpo { display: flex; flex-direction: column; gap: 18px; height: max(var(--tela-util), 420px); }
-  .scw-raiz .cu-casa .scw-tit { margin-bottom: 12px; font-size: clamp(22px, min(6.2vw, 3.8svh), 44px); }
-  .cu-casa__escolha label { display: none; } /* o campo leva o nome em aria-label */
-  .scw-raiz .cu-casa__escolha { position: relative; z-index: 2; flex: none; }
-  .cu-casa__campo { position: relative; }
-  .scw-raiz .cu-casa__escolha input { padding-right: 58px; }
-  .cu-casa__escolha input::-webkit-search-cancel-button { display: none; }
-  .cu-casa__abre { position: absolute; right: 5px; top: 5px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--scw-amarelo); color: var(--scw-choco); cursor: pointer; }
-  .cu-casa__abre:not([aria-expanded="true"]) svg { rotate: 90deg; }
-  .cu-casa__abre:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 2px; }
-  /* A lista abre sobre a história, do campo até a barra de abas. */
-  .cu-casa__busca { position: relative; }
-  .cu-casa__painel { position: absolute; top: calc(100% + 8px); inset-inline: 0; display: flex; flex-direction: column; box-sizing: border-box; height: calc(max(var(--tela-util), 420px) - 100% - 96px); padding: 12px; border: 2px solid var(--scw-choco); border-radius: var(--scw-r); background: var(--scw-creme); visibility: hidden; opacity: 0; translate: 0 -8px; transition: opacity 260ms var(--mo-ease), translate 260ms var(--mo-ease), visibility 0s 260ms; }
-  .cu-casa__busca[data-aberta] .cu-casa__painel { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
-  .cu-casa__painel .scw-faixa-controle { margin-top: 8px; }
-  .cu-casa__lado { transition: opacity 260ms var(--mo-ease), visibility 0s; }
-  .cu-casa__escolha:has([data-aberta]) + .cu-casa__lado { visibility: hidden; opacity: 0; transition-delay: 0s, 260ms; }
-  .scw-raiz .cu-casa__lista { --linhas: 5; --cabem: 2; margin: 0; }
-  .scw-raiz .cu-casa__lista button { gap: 8px; max-height: none; padding-inline: 5px 10px; border-radius: 22px; font-size: 15px; line-height: 1.1; }
-  .scw-raiz .cu-casa__lista button:not([aria-pressed="true"]) { background: var(--scw-bege); }
-  .scw-raiz .cu-casa__lado { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
-  .scw-raiz .cu-casa__historia { flex: 1 1 0; min-height: 0; }
-  .scw-raiz .cu-casa__cabeca { gap: 14px; margin-bottom: 8px; }
-  .scw-raiz .cu-casa__cabeca .cu-casa__logo { width: 60px; height: 60px; }
-  .scw-raiz .cu-casa__cabeca h3 { font-size: 24px; }
-  .scw-raiz .cu-casa__cabeca p { gap: 0 12px; font-size: 16px; }
-  .cu-casa__cabeca .scw-ig { margin-block: -10px; }
-  .cu-casa__legenda { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 8px; }
-  .scw-raiz .cu-casa__legenda :is(b, small) { margin: 0; }
-  .scw-raiz .cu-casa__faixa { --cabem: 1; grid-template-rows: minmax(0, 1fr); }
-  /* Uma por vez: foto e legenda juntas, no meio do espaço. */
-  .cu-casa__faixa li { container-type: inline-size; }
-  .scw-raiz .cu-casa__faixa a { justify-content: center; }
-  .cu-casa__legenda { justify-content: center; }
-  .scw-raiz .cu-casa__foto:not([data-tema]) img { left: 50%; translate: -50% 0; }
-  .scw-raiz .cu-casa__foto { flex: 0 1 calc(100cqw / var(--r)); }
-}
-/* Celular baixo (iPhone SE): apoio some, o controle da galeria fica à vista. */
-@media (max-width: 900px) and (max-height: 600px) {
-  .scw-raiz .cu-cartas__lista { min-height: 0; }
-  .scw-raiz .cu-cartas__lead { display: none; }
-  .scw-raiz .cu-convite__texto p { display: none; }
-  .scw-raiz .cu-chamada .scw-chamada__marca { width: 72px; }
-  .scw-raiz .scw-ranking[data-tela] .scw-tit, .scw-raiz .cu-casa .scw-tit { font-size: 22px; }
-  .scw-raiz .scw-ranking[data-tela] .scw-ranking__topo { min-height: 0; }
-  .scw-raiz .scw-ranking__pe { min-height: 80px; padding-block: 9px 7px; }
-  .scw-raiz .scw-ranking__topo .scw-ig { display: none; }
-  .scw-raiz .scw-ranking__lista li { min-height: 52px; }
-  .scw-raiz .cu-casa__corpo { gap: 8px; height: var(--tela-util); }
-  .cu-casa__painel { height: calc(var(--tela-util) - 100% - 70px); }
-  .scw-raiz .cu-casa__lista { --linhas: 4; }
-  .scw-raiz .cu-casa__lista button { gap: 5px; padding-right: 4px; letter-spacing: -.03em; }
-  .scw-raiz .cu-casa__cabeca .cu-casa__logo { width: 48px; height: 48px; }
-  .cu-casa__cabeca .scw-ig { display: none; }
-}
-@media (max-width: 900px) and (min-height: 860px) { .scw-raiz .cu-casa__lista { --linhas: 7; } }
-@media (min-width: 640px) and (max-width: 900px) {
-  .scw-raiz .cu-cartas__lista { --cabem: 2; }
-  .scw-raiz .cu-casa__lista { --cabem: 3; }
-}
 
 /* ---- O teste e a nota ------------------------------------------------------ */
 .scw-raiz :is(.cu-teste, .cu-nota)[data-tela] { min-height: var(--tela); }

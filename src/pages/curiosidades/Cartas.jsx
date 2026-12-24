@@ -2,6 +2,7 @@ import React from 'react'
 import { FotoAcervo } from '../../components/FotoAcervo'
 import IconeSCW from '../../components/IconeSCW'
 import { ControleFaixa } from '../../components/ControleFaixa'
+import { useMidia } from '../../components/blocos/useMidia'
 import { fotosCuriosidades } from '../../data/imageLibrary'
 import { CARTAS as T } from '../../data/conteudo/curiosidades'
 import { EDICOES } from '../edicoes/acervo'
@@ -9,8 +10,11 @@ import { EDICOES } from '../edicoes/acervo'
 /* As curiosidades (Wilker, 23/12/2026: "criar de forma legal as curiosidades
    para mostrar"): cada carta mostra a foto e uma pergunta; tocar vira a carta e
    conta a história. As duas faces ocupam o mesmo lugar, então nada empurra a
-   página. Galeria de cartas inteiras, com controle: quatro por vez no computador,
-   uma no celular. CSS: `.cu-carta*` em scw-curiosidades.css e telas/curiosidades.css. */
+   página. Galeria de cartas inteiras, com controle: quatro por vez; a frente pergunta
+   e o verso conta. No celular (24/12/2026) nada vira nem fica escondido: pergunta e
+   história abertas, uma embaixo da outra (`Lida`), a cada três uma de foto larga.
+   CSS: `.cu-carta*` em scw-curiosidades.css e telas/curiosidades.css; `.cu-lida*` em
+   telas/curiosidades-celular.css. */
 const FOTOS = fotosCuriosidades('cartas')
 const TEMA = Object.fromEntries(EDICOES.map((e) => [e.code, e]))
 
@@ -47,8 +51,31 @@ function Carta({ c, i, ir }) {
   )
 }
 
+function Lida({ c, i, ir }) {
+  return (
+    <li className="cu-lida" data-larga={i % 3 === 0 || undefined}>
+      <div className="cu-lida__foto"><FotoAcervo foto={FOTOS[c.edicao]} alt="" papel="cartao" prioridade={i === 0} /></div>
+      <div className="cu-lida__titulos">
+        <h2>{c.pergunta}</h2>
+        <p className="cu-lida__resposta">{c.titulo}</p>
+      </div>
+      <p className="cu-lida__texto">{c.texto}</p>
+      <a href={`/edicoes/${c.edicao}`} onClick={ir(`/edicoes/${c.edicao}`)}>{T.edicao(TEMA[c.edicao])}</a>
+    </li>
+  )
+}
+
 export function Cartas({ ir }) {
   const lista = React.useRef(null)
+  const celular = useMidia('(max-width: 900px)')
+  if (celular) {
+    return (
+      <section className="scw-secao cu-tela cu-lidas" data-tela="" aria-labelledby="cu-titulo">
+        <h1 id="cu-titulo" className="scw-h1">{T.titulo}</h1>
+        <ul>{T.itens.map((c, i) => <Lida key={c.edicao} c={c} i={i} ir={ir} />)}</ul>
+      </section>
+    )
+  }
   return (
     <section className="scw-secao cu-tela cu-cartas" data-tela="" aria-labelledby="cu-titulo">
       <div className="cu-cartas__topo">

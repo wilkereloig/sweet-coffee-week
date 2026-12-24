@@ -4,6 +4,7 @@ import { FotoAcervo } from '../../components/FotoAcervo'
 import IconeSCW from '../../components/IconeSCW'
 import { ControleFaixa } from '../../components/ControleFaixa'
 import { inicialDe } from '../../components/blocos/inicial'
+import { useMidia } from '../../components/blocos/useMidia'
 import { CURIOSIDADES } from '../../data/conteudo/curiosidades'
 import { instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
 import { EDICOES } from '../edicoes/acervo'
@@ -13,8 +14,9 @@ import { buscar, historiaDaMarca } from './consulta'
    marca mostra o combo dela em cada edição de que participou. Edição sem foto
    ligada à marca mostra a logo do tema. Uma tela: no computador a lista fica ao lado
    da história; no celular ela abre sobre a história ao tocar no campo, e escolher
-   a casa a fecha (Wilker, 24/12/2026: nada de ir e voltar). CSS: `.cu-casa*` em scw-curiosidades.css e
-   telas/curiosidades.css. */
+   a casa a fecha (Wilker, 24/12/2026: nada de ir e voltar); os combos ficam todos à
+   vista, sem carrossel. CSS: `.cu-casa*` em scw-curiosidades.css, telas/curiosidades.css
+   e telas/curiosidades-celular.css. */
 const T = CURIOSIDADES.casas
 const TEMA = Object.fromEntries(EDICOES.map((e) => [e.code, e]))
 
@@ -25,12 +27,39 @@ const Logo = ({ nome }) => {
     : <span className="cu-casa__logo scw-inicial" aria-hidden="true">{inicialDe(nome)}</span>
 }
 
+/* Celular: fileiras de duas fotos (três no tablet), todas inteiras e da mesma altura
+   (a largura segue a proporção, --r). O que sobra vai para o começo, maior: a mais nova. */
+const fileiras = (itens, por) => {
+  const sobra = itens.length % por
+  const cortes = sobra === 1 && por > 2 && itens.length > por ? [2, 2] : sobra ? [sobra] : []
+  const saida = []
+  let i = 0
+  while (i < itens.length) { const n = cortes.shift() || por; saida.push(itens.slice(i, i + n)); i += n }
+  return saida
+}
+
+function Combo({ x, ir, proporcao }) {
+  return (
+    <a href={`/edicoes/${x.code}`} onClick={ir(`/edicoes/${x.code}`)}>
+      <span className="cu-casa__foto" data-tema={!x.foto || undefined}>
+        {x.foto ? <FotoAcervo foto={x.foto} papel="palco" aoCarregar={proporcao} /> : <img src={TEMA[x.code].marca.logo} alt="" loading="lazy" decoding="async" />}
+      </span>
+      <span className="cu-casa__legenda">
+        <b>{TEMA[x.code].tema}</b>
+        <small>{TEMA[x.code].ano}{x.foto && TEMA[x.code].ilustrativa ? T.ilustrativa : ''}</small>
+      </span>
+    </a>
+  )
+}
+
 function Historia({ marca, ir }) {
   const faixa = React.useRef(null)
   const itens = React.useMemo(() => historiaDaMarca(marca), [marca])
   const ig = instagramDaMarca(marca.nome)
   /* A moldura segue a proporção da foto: cortar esconderia itens do combo. */
-  const proporcao = (e) => { const { naturalWidth: w, naturalHeight: h, parentElement: moldura } = e.currentTarget; if (w && h) moldura.style.setProperty('--r', w / h) }
+  const celular = useMidia('(max-width: 900px)')
+  const tablet = useMidia('(min-width: 640px)')
+  const proporcao = (e) => { const { naturalWidth: w, naturalHeight: h } = e.currentTarget; if (w && h) e.currentTarget.closest(celular ? 'li' : '.cu-casa__foto').style.setProperty('--r', w / h) }
   return (
     <div className="cu-casa__historia">
       <div className="cu-casa__cabeca">
@@ -40,22 +69,14 @@ function Historia({ marca, ir }) {
           <p>{T.edicoes(marca.n)}{ig && <a className="scw-ig" href={ig.href} target="_blank" rel="noopener noreferrer"><IconeSCW nome="instagram" tamanho={18} />{ig.arroba}</a>}</p>
         </div>
       </div>
-      <ul ref={faixa} className="scw-faixa cu-casa__faixa">
-        {itens.map((x) => (
-          <li key={x.code}>
-            <a href={`/edicoes/${x.code}`} onClick={ir(`/edicoes/${x.code}`)}>
-              <span className="cu-casa__foto" data-tema={!x.foto || undefined}>
-                {x.foto ? <FotoAcervo foto={x.foto} papel="palco" aoCarregar={proporcao} /> : <img src={TEMA[x.code].marca.logo} alt="" loading="lazy" decoding="async" />}
-              </span>
-              <span className="cu-casa__legenda">
-                <b>{TEMA[x.code].tema}</b>
-                <small>{TEMA[x.code].ano}{x.foto && TEMA[x.code].ilustrativa ? T.ilustrativa : ''}</small>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <ControleFaixa alvo={faixa} nome="combos" />
+      {celular ? (
+        <div className="cu-casa__grade">
+          {fileiras(itens, tablet ? 3 : 2).map((f) => <ul key={f[0].code}>{f.map((x) => <li key={x.code}><Combo x={x} ir={ir} proporcao={proporcao} /></li>)}</ul>)}
+        </div>
+      ) : <>
+        <ul ref={faixa} className="scw-faixa cu-casa__faixa">{itens.map((x) => <li key={x.code}><Combo x={x} ir={ir} proporcao={proporcao} /></li>)}</ul>
+        <ControleFaixa alvo={faixa} nome="combos" />
+      </>}
     </div>
   )
 }
@@ -68,10 +89,11 @@ export function AcheACasa({ marcas, inicial, ir }) {
   const lista = React.useRef(null)
   const historia = React.useRef(null)
   const busca = React.useRef(null)
+  const celular = useMidia('(max-width: 900px)')
   /* Só no celular a lista abre e fecha; no computador está sempre à vista (CSS). */
   const [aberta, setAberta] = React.useState(false)
   /* Busca nova começa da primeira página da lista. */
-  React.useEffect(() => { lista.current.scrollLeft = 0 }, [termo])
+  React.useEffect(() => { lista.current.scrollLeft = 0; lista.current.parentElement.scrollTop = 0 }, [termo])
   const escolher = (m) => {
     setNome(m.nome)
     if (!aberta) return
@@ -103,14 +125,14 @@ export function AcheACasa({ marcas, inicial, ir }) {
           <div id="cu-casa-lista" className="cu-casa__painel">
           <p className="scw-sr" aria-live="polite">{termo && T.contagem(achadas.length)}</p>
           {achadas.length === 0 && <p className="cu-casa__vazio">{T.vazio(termo)}</p>}
-          <ul ref={lista} className="scw-faixa cu-casa__lista">
+          <ul ref={lista} className={`${celular ? '' : 'scw-faixa '}cu-casa__lista`}>
             {achadas.map((m) => (
               <li key={m.nome}>
                 <button type="button" aria-pressed={m.nome === marca.nome} onClick={() => escolher(m)}><Logo nome={m.nome} /><span>{m.nome}</span></button>
               </li>
             ))}
           </ul>
-          <ControleFaixa alvo={lista} nome="casas" />
+          {!celular && <ControleFaixa alvo={lista} nome="casas" />}
           </div>
           </div>
         </div>

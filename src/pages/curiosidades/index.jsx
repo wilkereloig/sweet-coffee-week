@@ -12,6 +12,7 @@
  */
 import React from 'react'
 import '../../styles/telas/curiosidades.css'
+import '../../styles/telas/curiosidades-celular.css'
 import { Botao } from '../../components/Botao'
 import { Ranking } from '../../components/blocos/Ranking'
 import { Chamada } from '../../components/blocos/Chamada'
@@ -36,7 +37,7 @@ export function CuriosidadesPage({ path = '/curiosidades', navigate }) {
   /* A resposta dada no convite entra no teste como a da primeira pergunta. */
   const [primeira, setPrimeira] = React.useState(null)
   return (
-    <div className="scw-pg scw-pg--curiosidades">
+    <div className="scw-pg scw-pg--curiosidades" data-leitura={momento === 'pagina' ? '' : undefined}>
       {momento === 'teste' && <Teste perguntas={PERGUNTAS} primeira={primeira} ir={ir} />}
       {momento === 'pagina' && <>
         <Cartas ir={ir} />

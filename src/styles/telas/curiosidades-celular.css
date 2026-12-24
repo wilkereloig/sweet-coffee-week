@@ -1,0 +1,104 @@
+/* ============================================================================
+   CURIOSIDADES NO CELULAR (24/12/2026): leitura descendo o dedo, sem carrossel, aba
+   nem carta para virar (regra em docs/regras/06, "No celular, leitura"). O teste
+   (/curiosidades/teste) segue uma pergunta por tela: curiosidades.css.
+   Mesma régua da Home: título 32, texto 16 a 17, 28 px do título ao conteúdo.
+   ========================================================================= */
+@media (max-width: 900px) {
+  .scw-raiz .scw-pg--curiosidades[data-leitura] [data-tela] .scw-tit { max-width: 22ch; margin: 0 0 28px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .scw-pg--curiosidades[data-leitura] .scw-tit--ic { flex-direction: column; gap: 12px; }
+
+  /* ---- As histórias, já abertas */
+  .scw-raiz [data-leitura] .cu-lidas.cu-tela[data-tela] { padding: 152px var(--scw-trilho) var(--bloco); }
+  .scw-raiz .cu-lidas h1 { max-width: 14ch; font-size: clamp(36px, 10vw, 62px); line-height: 1; }
+  .scw-raiz .cu-lidas ul { display: grid; gap: 40px 28px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .cu-lida { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px 16px; align-content: start; }
+  .cu-lida__foto { overflow: hidden; aspect-ratio: 1; border-radius: 20px; }
+  .scw-raiz .cu-lida__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cu-lida__titulos { align-self: center; }
+  .scw-raiz .cu-lida h2 { margin: 0; font: 900 clamp(20px, 5.4vw, 26px)/1.12 var(--scw-font-slab); text-wrap: balance; }
+  .scw-raiz .cu-lida__resposta { margin: 6px 0 0; color: var(--scw-magenta); font: 900 clamp(19px, 5vw, 24px)/1.14 var(--scw-font-slab); text-wrap: balance; }
+  .scw-raiz .cu-lida__texto { grid-column: 1 / -1; margin: 0; font: 400 16px/1.45 var(--scw-font-texto); }
+  .scw-raiz .cu-lida a { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-self: start; min-height: 44px; margin: -12px 0 -8px; color: inherit; font: 900 16px/1.3 var(--scw-font-slab); text-decoration: underline 2px; text-underline-offset: 4px; }
+  .cu-lida[data-larga] { grid-template-columns: minmax(0, 1fr); }
+  .cu-lida[data-larga] .cu-lida__foto { aspect-ratio: 3 / 2; }
+  .scw-raiz .cu-lida[data-larga] h2 { font-size: clamp(24px, 6.6vw, 34px); }
+  .scw-raiz .cu-lida[data-larga] .cu-lida__resposta { font-size: clamp(21px, 5.6vw, 28px); }
+
+  /* ---- Quem mais participou: dez posições, uma lista */
+  .scw-raiz [data-leitura] .scw-ranking[data-tela] { display: block; background: var(--scw-bege); }
+  .scw-raiz .scw-ranking[data-tela] .scw-ranking__topo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 0; }
+  .scw-raiz .scw-ranking__topo li, .scw-raiz .scw-ranking__lista li { display: grid; grid-template: auto auto / 50px 56px minmax(0, 1fr); align-items: center; gap: 0 12px; min-height: 80px; padding: 12px 14px; }
+  .scw-raiz .scw-ranking__topo li { border-radius: 20px; }
+  .scw-ranking__pe, .scw-ranking__pe > div, .scw-ranking__lista .scw-ranking__nome { display: contents; }
+  .scw-raiz .scw-ranking__foto { overflow: visible; grid-area: 1 / 2 / span 2; }
+  .scw-raiz .scw-ranking__foto > img:not(.scw-ranking__logo) { display: none; }
+  .scw-raiz .scw-ranking :is(.scw-ranking__foto, .scw-ranking__lista) .scw-ranking__logo { position: static; grid-area: 1 / 2 / span 2; width: 56px; height: 56px; }
+  .scw-raiz .scw-ranking :is(.scw-ranking__num, .scw-ranking__pos) { grid-area: 1 / 1 / span 2; font-size: 32px; letter-spacing: -.04em; }
+  .scw-raiz .scw-ranking h3 { grid-area: 1 / 3; align-self: end; font-size: clamp(19px, 5.1vw, 26px); }
+  .scw-raiz .scw-ranking :is(.scw-ranking__pe p, .scw-ranking__valor) { grid-area: 2 / 3; align-self: start; margin: 3px 0 0; font: 400 16px/1.25 var(--scw-font-texto); }
+  .scw-raiz .scw-ranking .scw-ig { display: none; } /* o @ está na história da casa */
+  .scw-raiz .scw-ranking[data-tela] .scw-ranking__lista { display: grid; grid-auto-flow: row; grid-template: none / minmax(0, 1fr); gap: 0; margin: 8px 0 0; }
+  .scw-raiz .scw-ranking__lista li:last-child { border-bottom: 0; }
+
+  /* ---- Ache a sua casa */
+  .scw-raiz [data-leitura] .cu-casa[data-tela] { background: var(--scw-creme); }
+  .scw-raiz .cu-casa__corpo { display: block; }
+  .cu-casa__escolha label { display: block; }
+  .scw-raiz .cu-casa__escolha { position: relative; z-index: 2; }
+  .cu-casa__campo { position: relative; }
+  .scw-raiz .cu-casa__escolha input { padding-right: 58px; }
+  .cu-casa__escolha input::-webkit-search-cancel-button { display: none; }
+  .cu-casa__abre { position: absolute; right: 5px; top: 5px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--scw-amarelo); color: var(--scw-choco); cursor: pointer; }
+  .cu-casa__abre:not([aria-expanded="true"]) svg { rotate: 90deg; }
+  .cu-casa__abre:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 2px; }
+  /* A lista abre sobre a história e rola para baixo, como toda lista de escolha. */
+  .cu-casa__busca { position: relative; }
+  .cu-casa__painel { position: absolute; top: calc(100% + 8px); inset-inline: 0; box-sizing: border-box; max-height: min(420px, 62svh); padding: 8px; overflow: hidden auto; overscroll-behavior: contain; border: 2px solid var(--scw-choco); border-radius: var(--scw-r); background: #fff; visibility: hidden; opacity: 0; translate: 0 -8px; transition: opacity 260ms var(--mo-ease), translate 260ms var(--mo-ease), visibility 0s 260ms; }
+  .cu-casa__busca[data-aberta] .cu-casa__painel { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+  .scw-raiz .cu-casa__vazio { margin: 10px 12px; }
+  .scw-raiz .cu-casa__lista { display: grid; grid-template: none / minmax(0, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .cu-casa__lista button { height: auto; min-height: 56px; max-height: none; }
+
+  .scw-raiz .cu-casa__lado { margin-top: 32px; }
+  .scw-raiz .cu-casa__historia { display: block; }
+  .scw-raiz .cu-casa__cabeca { gap: 16px; margin-bottom: 24px; }
+  .scw-raiz .cu-casa__cabeca .cu-casa__logo { width: 76px; height: 76px; }
+  .scw-raiz .cu-casa__cabeca h3 { font-size: clamp(25px, 6.8vw, 36px); }
+  .scw-raiz .cu-casa__cabeca p { gap: 0 16px; font-size: 16px; }
+  .cu-casa__cabeca .scw-ig { margin-block: -8px; }
+  .cu-casa__grade { display: grid; gap: 24px; }
+  .scw-raiz .cu-casa__grade ul { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .cu-casa__grade li { --r: 1.25; flex: calc(var(--r) * 10) 1 0; min-width: 0; max-width: calc(540px * var(--r)); }
+  .cu-casa__grade a { display: block; color: inherit; text-decoration: none; }
+  .scw-raiz .cu-casa__grade .cu-casa__foto { --r: inherit; display: block; container-type: normal; aspect-ratio: var(--r); border-radius: 20px; }
+  .scw-raiz .cu-casa__grade .cu-casa__foto[data-tema] { background: var(--scw-bege); }
+  .scw-raiz .cu-casa__grade .cu-casa__foto:not([data-tema]) img { position: static; width: 100%; height: 100%; border-radius: 0; }
+  .cu-casa__legenda { display: block; margin-top: 8px; }
+  .cu-casa__legenda b { display: block; font: 900 clamp(17px, 4.6vw, 22px)/1.12 var(--scw-font-slab); text-wrap: balance; }
+  .cu-casa__legenda small { display: block; margin-top: 2px; font: 400 15px/1.3 var(--scw-font-texto); text-wrap: balance; }
+  .cu-casa__grade a:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 4px; border-radius: 20px; }
+
+  /* ---- O convite do teste e a chamada para as marcas */
+  .scw-raiz [data-leitura] .cu-convite[data-tela] { grid-template: none / minmax(0, 1fr); gap: 16px; padding-top: 0; }
+  .scw-raiz .cu-convite__caixa { grid-template-rows: auto auto; min-height: 0; border-radius: var(--scw-r-cel); }
+  .cu-convite__foto { aspect-ratio: 3 / 2; }
+  .scw-raiz .cu-convite__texto { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 20px; }
+  .scw-raiz .cu-convite h2 { font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .cu-convite__texto p { margin: 12px 0 0; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .cu-convite h3 { font-size: clamp(20px, 5.4vw, 28px); }
+  .scw-raiz .cu-convite li button { min-height: 60px; }
+  .scw-raiz .cu-chamada .scw-chamada__banner { min-height: 0; padding: 26px 20px; border-radius: var(--scw-r-cel); }
+  .scw-raiz .cu-chamada .scw-chamada__tit { max-width: 13ch; font-size: clamp(25px, 6.8vw, 40px); line-height: 1.06; }
+  .scw-raiz .cu-chamada .scw-chamada__marca { right: 16px; bottom: 26px; width: clamp(68px, 19vw, 150px); }
+}
+@media (max-width: 359px) { .scw-raiz .cu-chamada .scw-chamada__marca { display: none; } } /* não cabe ao lado do botão */
+@media (min-width: 640px) and (max-width: 900px) { /* tablet em pé: histórias e posições em duas colunas */
+  .scw-raiz .cu-lidas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cu-lida[data-larga] { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .cu-lida[data-larga] .cu-lida__foto { grid-row: 1 / span 3; }
+  .scw-raiz .cu-lida[data-larga] > :not(.cu-lida__foto) { grid-column: 2; }
+  .cu-lida[data-larga] .cu-lida__titulos { align-self: end; }
+  .scw-raiz .cu-convite ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .cu-casa__painel { transition: none; } }
