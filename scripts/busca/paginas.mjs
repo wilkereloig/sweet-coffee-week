@@ -69,7 +69,9 @@ const evento = (e) => {
 const trilha = (...passos) => ({ '@type': 'BreadcrumbList', itemListElement: [['/', 'Início'], ...passos].map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGEM + href })) })
 
 const LUGAR = ['', '1º lugar', '2º lugar', '3º lugar']
-const podios = (ed) => ed.cats.map((c) => h(3, c.trilha ? `${c.nome} (${c.trilha})` : c.nome) + ul(c.pod.filter((x) => x.nomes?.length).map((x) => esc(`${LUGAR[x.pos] || x.pos}: ${x.nomes.join(', ')}`)))).join('')
+const TRILHA = { sweet_lovers: 'Sweet Lovers', juri_tecnico: 'Júri Técnico' }
+/* Só diz quem avaliou quando a edição teve mais de um grupo. */
+const podios = (ed) => ed.cats.map((c) => h(3, TRILHA[c.trilha] && new Set(ed.cats.map((x) => x.trilha)).size > 1 ? `${c.nome}, ${TRILHA[c.trilha]}` : c.nome) + ul(c.pod.filter((x) => x.nomes?.length).map((x) => esc(`${LUGAR[x.pos] || x.pos}: ${x.nomes.join(', ')}`)))).join('')
 const listaEdicoes = () => ul(EDICOES.slice().reverse().map((e) => `${a(`/edicoes/${e.code}`, `${e.tema} (${e.ano})`)}: ${esc(e.periodo)}, ${e.n} casas`))
 
 /** Todos os endereços públicos do site: { rota, arquivo, corpo, ld, foto } */

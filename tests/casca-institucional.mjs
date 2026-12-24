@@ -247,7 +247,20 @@ async function movimentoETimers(navegador) {
   await page.waitForTimeout(400)
   const conta = () => page.evaluate(() => window.__relogiosHeroi())
   if ((await conta()) < 1) falha('com movimento: o crossfade do herói não agendou a troca')
-  const pausa = page.locator('.scw-pausa-fotos:visible').first()
+  // O herói em forma tem pausa própria (useCiclo, 23/12/2026): pausado, a foto não troca.
+  const heroi = page.locator('.scw-heroi-forma > .scw-pausa-fotos')
+  if (await heroi.count()) {
+    const foto = () => page.locator('.scw-heroi-forma scw-forma').first().getAttribute('foto')
+    await heroi.click()
+    const antes = await foto()
+    await page.waitForTimeout(5200)
+    if ((await foto()) !== antes) falha('herói pausado: a foto trocou')
+    await heroi.click()
+    await page.mouse.move(2, 2)
+    await page.waitForTimeout(5200)
+    if ((await foto()) === antes) falha('herói retomado: a foto não trocou')
+  }
+  const pausa = page.locator('.scw-pausa-fotos:not(.scw-heroi-forma > .scw-pausa-fotos):visible').first()
   if (!(await pausa.count())) falha('com movimento: botão de pausa ausente')
   else {
     await pausa.click()

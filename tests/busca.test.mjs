@@ -16,6 +16,7 @@ test('cada endereço tem título, descrição, H1 e texto próprios', () => {
     assert.match(html, /<main class="busca"><h1>/, pg.rota)
     assert.ok(html.includes(`<link rel="canonical" href="${ORIGEM}${pg.rota}" />`), pg.rota)
     assert.doesNotMatch(html, /undefined|\[object|NaN/, pg.rota)
+    assert.doesNotMatch(pg.corpo, /[a-z]_[a-z]/, `${pg.rota}: rótulo interno no texto`)
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(json)
   }
 })
