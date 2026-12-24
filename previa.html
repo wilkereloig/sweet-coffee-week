@@ -31,14 +31,79 @@
   const q = new URLSearchParams(location.search)
   const quadro = document.getElementById('site')
   quadro.src = q.get('p') || '/'
+  let estilo
   const botoes = document.querySelectorAll('[data-modo]')
   function modo(m) {
     document.body.classList.toggle('iphone', m === 'iphone')
     botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === m)))
     history.replaceState(null, '', '?m=' + m)
+    if (estilo) estilo.disabled = m !== 'iphone'
   }
   botoes.forEach((b) => b.addEventListener('click', () => modo(b.dataset.modo)))
   modo(q.get('m') === 'iphone' ? 'iphone' : 'desktop')
+
+  /* No modo iPhone o mouse vale pelo dedo: arrastar rola a página, a galeria ou a
+     folha aberta, com embalo ao soltar. Sem barra de rolagem, que o iPhone não mostra. */
+  const iphone = () => document.body.classList.contains('iphone')
+  addEventListener('wheel', (e) => { if (iphone()) quadro.contentWindow.scrollBy({ top: e.deltaY, behavior: 'instant' }) }, { passive: true })
+  quadro.addEventListener('load', () => {
+    const w = quadro.contentWindow, d = w.document
+    estilo = d.createElement('style')
+    estilo.textContent = '* { scrollbar-width: none !important } ::-webkit-scrollbar { display: none !important } html { -webkit-user-select: none; user-select: none } input, textarea { user-select: text }'
+    d.head.append(estilo)
+    estilo.disabled = !iphone()
+
+    let ini = null, alvo = null, eixo = 'y', vel = 0, embalo = 0, arrastou = false
+    /* Quem rola naquele sentido, respeitando o touch-action da página, como no celular. */
+    const acha = (el, sentido) => {
+      const lado = sentido === 'y' ? ['scrollHeight', 'clientHeight', 'overflowY'] : ['scrollWidth', 'clientWidth', 'overflowX']
+      for (; el && el !== d.body && el !== d.documentElement; el = el.parentElement) {
+        const c = w.getComputedStyle(el)
+        if (c.touchAction === 'none' || c.touchAction === (sentido === 'y' ? 'pan-x' : 'pan-y')) return null
+        if (el[lado[0]] > el[lado[1]] + 1 && /auto|scroll/.test(c[lado[2]])) return el
+      }
+      return sentido === 'y' ? d.scrollingElement : null
+    }
+    const rola = (v) => alvo.scrollBy({ [eixo === 'y' ? 'top' : 'left']: v, behavior: 'instant' })
+    const solta = () => { if (alvo) alvo.style.scrollSnapType = ''; alvo = null }
+
+    d.addEventListener('dragstart', (e) => { if (iphone()) e.preventDefault() })
+    d.addEventListener('pointerdown', (e) => {
+      w.cancelAnimationFrame(embalo); solta(); arrastou = false
+      ini = iphone() && e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('input, textarea, select') ? { x: e.clientX, y: e.clientY, t: e.timeStamp, el: e.target } : null
+    }, true)
+    d.addEventListener('pointermove', (e) => {
+      if (!ini) return
+      if (!e.buttons) { ini = null; solta(); return }
+      const dx = e.clientX - ini.x, dy = e.clientY - ini.y
+      if (!alvo) {
+        if (Math.hypot(dx, dy) < 8) return
+        eixo = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x'
+        alvo = acha(ini.el, eixo)
+        if (!alvo) { ini = null; return }
+        alvo.style.scrollSnapType = 'none'; arrastou = true; vel = 0
+      }
+      const v = eixo === 'y' ? -dy : -dx
+      vel = vel * .6 + v / Math.max(1, e.timeStamp - ini.t) * .4
+      rola(v); ini.x = e.clientX; ini.y = e.clientY; ini.t = e.timeStamp
+    }, true)
+    addEventListener('pointerup', () => { ini = null })
+    d.addEventListener('pointerup', (e) => {
+      const parado = ini && e.timeStamp - ini.t > 80
+      ini = null
+      if (!alvo) return
+      if (parado) return solta()
+      let antes = w.performance.now()
+      const passo = (agora) => {
+        const dt = Math.min(40, agora - antes); antes = agora
+        rola(vel * dt); vel *= Math.pow(.996, dt)
+        if (Math.abs(vel) > .03) embalo = w.requestAnimationFrame(passo); else solta()
+      }
+      embalo = w.requestAnimationFrame(passo)
+    }, true)
+    /* Soltar depois de arrastar não é toque: não abre o link que estava embaixo. */
+    d.addEventListener('click', (e) => { if (arrastou) { e.preventDefault(); e.stopPropagation(); arrastou = false } }, true)
+  })
 </script>
 </body>
 </html>
