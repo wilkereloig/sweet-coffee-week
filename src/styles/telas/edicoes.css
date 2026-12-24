@@ -56,6 +56,7 @@
 /* --- o palco: uma aba por vez, sempre da mesma altura --------------------- */
 .ed-palco { display: flex; min-width: 0; min-height: 0; background: var(--fundo); color: var(--fundo-tinta); transition: background-color 320ms var(--mo-ease); }
 .ed-painel { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; padding: var(--tela-topo) var(--ed-margem) var(--pe) var(--lat); }
+.ed-painel.is-combos { padding: 0; } /* as fotos sangram até a borda (TrilhoFotos) */
 .ed-painel[hidden] { display: none; }
 .ed-palco[data-trocou] > .ed-painel > * { animation: ed-troca 420ms var(--mo-ease) backwards; }
 @keyframes ed-troca { from { opacity: 0; translate: 0 14px; } }

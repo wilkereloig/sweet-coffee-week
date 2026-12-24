@@ -60,10 +60,10 @@ for (const [tela, w, h] of [['desktop',1440,900],['mobile',390,844]]) {
   // galeria de uma edição (aba Combos): a seta do controle precisa passar as fotos
   await page.goto(`http://localhost:5204/edicoes/2019.2?preview=1&aba=combos`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(1500)
-  const galeria = tela === 'mobile' ? page.locator('.ed-lida .edx-gal .scw-cg') : page.locator('#ed-2019\\.2 .scw-cg')
-  // a galeria é o CardGaleria nas duas telas: "Próxima foto" troca a principal
+  const galeria = tela === 'mobile' ? page.locator('.ed-lida .edx-gal .scw-cg') : page.locator('#ed-2019\\.2 .scw-trilho')
+  // CardGaleria no celular, TrilhoFotos no computador: "Próxima foto" troca a principal
   const seta = galeria.locator('button[aria-label="Próxima foto"]')
-  const estado = () => galeria.evaluate((g) => g.querySelector('.scw-cg__foto .is-atual img')?.getAttribute('src') ?? '')
+  const estado = () => galeria.evaluate((g) => g.querySelector('.is-atual img')?.getAttribute('src') ?? '')
   if (!(await galeria.count()) || !(await seta.count())) {
     P.push(`${tela} edicoes: galeria sem seta`)
   } else {

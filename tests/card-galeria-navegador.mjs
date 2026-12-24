@@ -1,4 +1,4 @@
-/* CardGaleria no navegador (celular e, no fim, a versão larga do computador): passa sozinho, só o do meio da tela; pausa, toque
+/* CardGaleria (celular) e TrilhoFotos (combos da edição no computador) no navegador: passa sozinho, só o do meio da tela; pausa, toque
    na barrinha, deslizar de lado, ampliar e movimento reduzido.
    Uso: SCW_BASE=http://localhost:3000 node tests/card-galeria-navegador.mjs */
 import { chromium } from 'playwright'
@@ -61,44 +61,57 @@ async function combos () {
   await p.context().close()
 }
 
-/* Computador: a fila cabe no painel, passa sozinha, para no mouse, anda no clique e no teclado. */
-async function largo (code, w, h) {
+/* Computador: a foto na altura da tela, a casa embaixo, passa sozinho, para no mouse, arrasta, teclado, dá a volta. */
+async function trilho (code, w, h) {
   const ctx = await nav.newContext({ viewport: { width: w, height: h } })
   await ctx.addInitScript(() => localStorage.setItem('scw_privacidade', JSON.stringify({ v: 1, analise: false, em: Date.now(), ate: Date.now() + 864e5 * 180 })))
   const p = await ctx.newPage()
   p.on('pageerror', (e) => falhas.push(`${code}: ${e.message}`))
   await p.goto(`${BASE}/edicoes/${code}?aba=combos`)
-  const s = `[id="ed-${code}"] .scw-cg.is-larga`
+  const s = `[id="ed-${code}"] .scw-trilho`
   const rot = `${code} ${w}x${h}`
   await p.waitForSelector(s)
   await p.waitForTimeout(1500)
-  const m = await p.evaluate((s) => {
-    const g = document.querySelector(s); const x = (e) => e.getBoundingClientRect(); const base = g.querySelector('.scw-cg__base'); const fila = g.querySelector('.scw-cg__fila')
-    const cabem = (fila.clientWidth + 8) / (fila.children[0].offsetWidth + 8)
-    return { vaza: base.scrollHeight - base.clientHeight, fora: Math.round(x(fila).bottom - x(g.parentElement).bottom), pedaco: Math.abs(cabem - Math.round(cabem)) > 0.03, sobe: x(g.querySelector('.scw-cg__pilha')).bottom > x(g.querySelector('.scw-cg__pe')).top + 1, nome: [...g.querySelectorAll('.scw-cg__nome')].filter((n) => n.scrollWidth > n.clientWidth + 1).length }
+  const le = () => p.evaluate((s) => {
+    const g = document.querySelector(s); const x = (e) => e.getBoundingClientRect(); const li = g.querySelector('li.is-atual'); const quem = li.querySelector('.scw-trilho__quem'); const t = quem.querySelector('p')
+    return { nome: quem.querySelector('strong').textContent, n: parseInt(g.querySelector('.scw-trilho__comando span').textContent, 10), borda: Math.round(x(li).left - x(g).left), vaza: x(t).bottom > x(quem).bottom + 1 || t.scrollWidth > t.clientWidth + 1, foto: x(li.querySelector('img')).height / x(g).height, focos: g.querySelectorAll('li:not(.is-atual) :is(a, button):not([tabindex="-1"])').length }
   }, s)
-  confere(m.vaza <= 1 && m.fora <= 1 && !m.pedaco && !m.sobe && !m.nome, `${rot}: ${JSON.stringify(m)}`)
-  const um = await nomeDe(p, s)
-  await p.waitForFunction(([s, um]) => document.querySelector(`${s} .scw-cg__quem.is-atual span`).textContent !== um, [s, um], { timeout: 8000 }).catch(() => falhas.push(`${rot}: não passou sozinho`))
-  const dois = await nomeDe(p, s)
-  await p.locator(`${s} .scw-cg__foto`).hover()
-  await p.waitForTimeout(3900)
-  confere(await nomeDe(p, s) === dois, `${rot}: passou com o mouse em cima`)
-  await p.locator(`${s} .scw-cg__fila button`).nth(3).click()
-  await p.waitForTimeout(800)
-  const quatro = await p.locator(`${s} .scw-cg__fila button`).nth(3).getAttribute('title')
-  confere(await nomeDe(p, s) === quatro, `${rot}: a fila não levou à foto`)
-  await p.keyboard.press('End')
+  const um = await le()
+  confere(um.n === 1 && um.borda === 0 && !um.vaza && um.foto > 0.6 && um.focos === 0, `${rot}: ${JSON.stringify(um)}`)
+  await p.waitForFunction((s) => !document.querySelector(`${s} .scw-trilho__comando span`).textContent.startsWith('1 '), s, { timeout: 16000 }).catch(() => falhas.push(`${rot}: não passou sozinho`))
+  /* mouse por coordenada: `hover()` rola a página quando a foto está deslizando */
+  const g = await p.locator(s).boundingBox()
+  await p.mouse.move(g.x + 200, g.y + 200)
   await p.waitForTimeout(1200)
-  const fim = await p.evaluate((s) => { const f = document.querySelector(`${s} .scw-cg__fila`); const b = f.querySelector('[aria-current]'); const [a, c] = [b.getBoundingClientRect(), f.getBoundingClientRect()]; return { ultima: b.parentElement === f.lastElementChild, vista: a.right <= c.right + 1 && a.left >= c.left - 1 } }, s)
-  confere(fim.ultima && fim.vista, `${rot}: End não levou à última, à vista: ${JSON.stringify(fim)}`)
-  const ultima = await nomeDe(p, s)
-  await p.locator(`${s} .scw-cg__foto`).click()
+  const dois = await le()
+  confere(dois.n === 2 && dois.borda === 0 && dois.nome !== um.nome, `${rot}: parou fora do lugar ${JSON.stringify(dois)}`)
+  await p.waitForTimeout(5400)
+  confere((await le()).n === 2, `${rot}: passou com o mouse em cima`)
+  /* arrastar anda uma foto e não abre a ampliada */
+  await p.mouse.move(g.x + 260, g.y + 200); await p.mouse.down(); await p.mouse.move(g.x + 120, g.y + 200, { steps: 6 }); await p.mouse.up()
+  await p.waitForTimeout(1200)
+  confere((await le()).n === 3 && !(await p.locator('.edx-ampliada[open]').count()), `${rot}: arrastar não andou uma foto`)
+  /* a foto vizinha, à vista, vira a da vez */
+  await p.locator(`${s} li.is-atual + li .scw-trilho__foto`).click({ position: { x: 8, y: 300 } })
+  await p.waitForTimeout(1200)
+  confere((await le()).n === 4, `${rot}: clicar na vizinha não andou`)
+  /* última e, dela, a primeira, sem voltar tudo */
+  await p.locator(`${s} .is-atual .scw-trilho__foto`).focus()
+  await p.keyboard.press('End')
+  await p.waitForTimeout(900)
+  const total = await p.evaluate((s) => +document.querySelector(`${s} .scw-trilho__comando span`).textContent.split(' de ')[1], s)
+  const fim = await le()
+  confere(fim.n === total && fim.borda === 0, `${rot}: End ${JSON.stringify(fim)}`)
+  await p.locator(`${s} [aria-label="Próxima foto"]`).click()
+  await p.waitForTimeout(1200)
+  const volta = await le()
+  confere(volta.nome === um.nome && volta.borda === 0, `${rot}: da última não foi à primeira ${JSON.stringify(volta)}`)
+  await p.locator(`${s} .is-atual .scw-trilho__foto`).click({ position: { x: 60, y: 200 } })
   await p.waitForTimeout(500)
-  confere(await p.evaluate((n) => !!document.querySelector('.edx-ampliada[open]')?.textContent.includes(n), ultima), `${rot}: não ampliou a certa`)
+  confere(await p.evaluate((n) => !!document.querySelector('.edx-ampliada[open]')?.textContent.includes(n), um.nome), `${rot}: não ampliou a certa`)
   await p.keyboard.press('Escape')
   await p.waitForTimeout(400)
-  confere(await p.evaluate(() => !!document.activeElement.closest('.scw-cg__foto')), `${rot}: o foco não voltou à foto`)
+  confere(await p.evaluate(() => !!document.activeElement.closest('.is-atual .scw-trilho__foto')), `${rot}: o foco não voltou à foto`)
   await ctx.close()
 }
 
@@ -113,7 +126,7 @@ async function calmo () {
   await p.context().close()
 }
 
-try { await Promise.all([podio('/'), podio('/sweet-awards'), combos(), calmo()]); await Promise.all([largo('2023', 1440, 810), largo('2026.2', 1280, 720), largo('2026.2', 1024, 768)]) } catch (e) { falhas.push(e.message) }
+try { await Promise.all([podio('/'), podio('/sweet-awards'), combos(), calmo()]); await Promise.all([trilho('2023', 1440, 810), trilho('2026.2', 1280, 720), trilho('2024', 1024, 768)]) } catch (e) { falhas.push(e.message) }
 await nav.close()
-console.log(falhas.length ? `✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '✓ CardGaleria')
+console.log(falhas.length ? `✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '✓ CardGaleria e TrilhoFotos')
 process.exit(falhas.length ? 1 : 0)

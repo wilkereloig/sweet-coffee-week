@@ -1,5 +1,6 @@
 import React from 'react'
 import { CardGaleria } from '../../../components/blocos/CardGaleria'
+import { TrilhoFotos } from '../../../components/blocos/TrilhoFotos'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
 import { TEXTOS } from '../../../data/conteudo/edicoes'
@@ -12,10 +13,9 @@ import { instagramDaMarca, logoDaMarca } from '../../../data/imageLibrary'
  * logo e @; nas edições em que o acervo não liga foto e marca (2016, 2017.1,
  * 2018.2), os 11–12 registros da edição, sem nome.
  *
- * Um CardGaleria só, em que foto, nome e logo passam sozinhos, com pausa e setas
- * (Wilker, 24/12/2026). No computador, a versão larga: a foto grande, quem é ao lado
- * e a fila com todas as fotos. As setas do teclado trocam a foto apenas com o foco
- * DENTRO da galeria — a página não captura teclas nem gestos.
+ * As fotos passam sozinhas, com pausa e setas (Wilker, 24/12/2026): no celular, num
+ * CardGaleria; no computador, no TrilhoFotos, na altura da tela. As setas do teclado
+ * trocam a foto apenas com o foco DENTRO da galeria — a página não captura teclas.
  *
  * Tocar na foto abre um <dialog> nativo de tela cheia, com a foto inteira: Esc fecha,
  * Tab fica dentro, ←/→ trocam a foto, e o foco volta para a foto ao fechar.
@@ -63,6 +63,9 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
     if (fechar.current) fechar.current.focus()
   }
 
+  const abrir = (k) => { palco.current = document.activeElement; setI(k); ampliar() }
+  const itens = fotos.map((f) => (porMarca ? { ...f, nome: f.marca, logo: logoDaMarca(f.marca), ig: instagramDaMarca(f.marca) } : f))
+
   // Dentro do diálogo: setas trocam a foto; Tab não escapa.
   const noDialogo = (ev) => {
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return
@@ -80,9 +83,8 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
     <section onLoadCapture={inteiraSePreciso} className="edx-gal" aria-labelledby={`gal-${code}`}>
       <h3 id={`gal-${code}`} className={celular ? 'scw-h2' : 'scw-sr'}>{titulo}</h3>
 
-      <CardGaleria nome={`${titulo} ${tema}`} deitada={!emPe} larga={!celular} nota={celular ? undefined : nota}
-        aoAbrir={(k) => { palco.current = document.activeElement; setI(k); ampliar() }}
-        itens={fotos.map((f) => (porMarca ? { ...f, nome: f.marca, logo: logoDaMarca(f.marca), ig: instagramDaMarca(f.marca) } : f))} />
+      {celular ? <CardGaleria nome={`${titulo} ${tema}`} deitada={!emPe} aoAbrir={abrir} itens={itens} />
+        : <TrilhoFotos nome={`${titulo} ${tema}`} emPe={emPe} nota={nota} aoAbrir={abrir} itens={itens} />}
       {celular && nota && <p className="edx-gal__nota">{nota}</p>}
 
       <dialog
