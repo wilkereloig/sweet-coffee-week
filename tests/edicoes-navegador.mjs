@@ -12,6 +12,7 @@
  *    trocar de aba não rola a página nem muda a altura da tela;
  * 2. a edição abre sozinha ao entrar na tela (~1 s) e fica aberta; com movimento
  *    reduzido já nasce aberta;
+ *    (até 900 px é outra leitura: uma edição por vez, inteira, sem aba; ver `celular`);
  * 3. abas pelo teclado, com só a aberta na ordem do foco; a régua troca de
  *    edição na mesma aba; link direto, ?aba= e âncora antiga chegam no lugar; o voltar do navegador reabre nela.
  */
@@ -151,6 +152,81 @@ async function tela ([w, h, reduz]) {
   console.log(`  · ${rot}`)
 }
 
+/* Celular: as 17 na abertura, uma edição aberta embaixo, lida de cima a baixo. */
+async function celular ([w, h, reduz]) {
+  const rot = `${w}×${h} celular`
+  const p = await pagina(w, h, reduz ? 'reduce' : undefined)
+  await p.goto(`${BASE}/edicoes`)
+  await p.waitForSelector('.ed-lida')
+  await p.waitForTimeout(1200)
+  const inicio = await p.evaluate(() => ({ y: scrollY, cartoes: [...document.querySelectorAll('.ed-mosaico a')].map((a) => a.getAttribute('href').split('/').pop()), aberta: [...document.querySelectorAll('.ed-edicao')].map((e) => e.dataset.edicao).join() }))
+  confere(inicio.y === 0, `${rot}: abriu em ${inicio.y}`)
+  confere(inicio.cartoes.join() === EDICOES.map((e) => e.code).reverse().join(), `${rot}: as 17 na abertura`)
+  confere(inicio.aberta === EDICOES[EDICOES.length - 1].code, `${rot}: abriu a edição ${inicio.aberta}`)
+  for (const e of EDICOES) {
+    const d = detalhe(e.code)
+    await p.locator(`.ed-mosaico a[href$="/${e.code}"]`).evaluate((a) => a.click())
+    await p.waitForSelector(`[id="ed-${e.code}"]`)
+    await p.waitForTimeout(450)
+    const r = await p.evaluate(() => {
+      const a = document.querySelector('.ed-lida')
+      return { n: document.querySelectorAll('.ed-edicao').length, topo: Math.round(a.getBoundingClientRect().top), foco: document.activeElement?.id, texto: a.textContent, cats: a.querySelectorAll('.scw-podios__cat').length,
+        abas: a.querySelectorAll('[role="tab"], .scw-faixa:not(.edx-gal__faixa)').length, lado: document.documentElement.scrollWidth - innerWidth, ids: [...document.querySelectorAll('[id]')].map((x) => x.id).filter((x, i, l) => l.indexOf(x) !== i).join() }
+    })
+    confere(r.n === 1 && Math.abs(r.topo) < 3 && r.foco === `ed-${e.code}-t`, `${rot}: ${e.code} abriu com ${JSON.stringify([r.n, r.topo, r.foco])}`)
+    confere(d.participantes.every((m) => r.texto.includes(m)) && r.texto.includes(d.narrativa.marco) && d.curiosidades.every((c) => r.texto.includes(c.x)), `${rot}: ${e.code} incompleta`)
+    confere(r.cats === d.premiacao.categorias.length, `${rot}: ${e.code} com ${r.cats} categorias`)
+    confere(r.abas === 0 && r.lado <= 0 && !r.ids, `${rot}: ${e.code} aba, rolagem lateral ou id repetido ${JSON.stringify([r.abas, r.lado, r.ids])}`)
+    confere(p.url() === `${BASE}/edicoes/${e.code}`, `${rot}: endereço ${p.url()}`)
+  }
+  /* Régua, próxima edição, o Voltar do navegador e a volta às 17. */
+  await p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === '2022')).evaluate((a) => a.click())
+  await espera(p, 'Movies, 2022')
+  await p.locator('.is-segue .ed-cartao').evaluate((a) => a.click())
+  await espera(p, 'Trip, 2023')
+  confere(await aberta(p) === 'Trip, 2023', `${rot}: a próxima de 2022 levou a ${await aberta(p)}`)
+  await p.waitForTimeout(700)
+  await p.goBack()
+  await p.waitForSelector('[id="ed-2022"]', { timeout: 5000 }).catch(() => {})
+  confere(await p.locator('[id="ed-2022"]').count() === 1 && p.url().endsWith('/2022'), `${rot}: o voltar não reabriu 2022`)
+  await p.waitForTimeout(1200) // o Voltar ainda está devolvendo a altura
+  await p.locator('.is-segue .scw-bt').evaluate((a) => a.click())
+  await p.waitForFunction(() => scrollY < 2, null, { timeout: 5000 }).catch(() => {})
+  confere(await p.evaluate(() => scrollY) < 2, `${rot}: "Ver as 17 edições" não voltou ao começo`)
+  confere(await p.evaluate(() => document.activeElement?.tagName) === 'H1', `${rot}: "Ver as 17 edições" não levou o foco`)
+  /* Dois toques seguidos na régua: vale o último. Sair, recarregar: volta ao ponto da leitura. */
+  await p.goto(`${BASE}/edicoes/2024`)
+  await espera(p, 'Books, 2024')
+  await p.waitForTimeout(900)
+  const regua = (c) => p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === c)).evaluate((a) => a.click())
+  await regua('2025'); await p.waitForTimeout(80); await regua('2024')
+  await p.waitForTimeout(900)
+  confere(await aberta(p) === 'Books, 2024', `${rot}: dois toques seguidos pararam em ${await aberta(p)}`)
+  await p.evaluate(() => scrollTo({ top: 3500, behavior: 'instant' }))
+  await p.waitForTimeout(500)
+  await p.reload()
+  await p.waitForSelector('[id="ed-2024"]')
+  await p.waitForTimeout(1300)
+  const depois = await p.evaluate(() => scrollY)
+  confere(Math.abs(depois - 3500) < 60, `${rot}: recarregar no meio parou em ${depois}`)
+  await p.locator('.ed-fecho .scw-bt').evaluate((a) => a.click())
+  await p.waitForSelector('.ed-lida', { state: 'detached' })
+  await p.goBack()
+  await p.waitForSelector('[id="ed-2024"]')
+  await p.waitForTimeout(1300)
+  const voltou = await p.evaluate(() => scrollY)
+  confere(Math.abs(voltou - 3500) < 60, `${rot}: voltar de outra página parou em ${voltou}`)
+  /* Girar o aparelho mantém a edição. */
+  for (const [lw, lh] of [[1024, 768], [w, h]]) {
+    await p.setViewportSize({ width: lw, height: lh })
+    await p.waitForTimeout(1300)
+    const g = await p.evaluate(() => ({ topo: Math.round(document.getElementById('ed-2024')?.getBoundingClientRect().top ?? 9999), url: location.pathname }))
+    confere(Math.abs(g.topo) < 3 && g.url === '/edicoes/2024', `${rot}: girar para ${lw} parou em ${JSON.stringify(g)}`)
+  }
+  await p.context().close()
+  console.log(`  · ${rot}`)
+}
+
 async function links ([w, h]) {
   const p = await pagina(w, h)
   for (const e of EDICOES.filter((_, i) => i % 4 === 0)) {
@@ -165,7 +241,7 @@ async function links ([w, h]) {
     await p.goto(BASE + url)
     await p.waitForSelector('.ed-edicao')
     await p.waitForTimeout(1300)
-    const onde = await p.evaluate((a) => { const x = document.getElementById(`painel-${a}`); return { aberto: !x.hidden, topo: Math.round(x.closest('.ed-edicao').getBoundingClientRect().top) } }, aba)
+    const onde = await p.evaluate((a) => { const x = document.getElementById(`painel-${a}`); return { aberto: !x.hidden, topo: Math.round((innerWidth > 900 ? x.closest('.ed-edicao') : x).getBoundingClientRect().top) } }, aba)
     confere(onde.aberto && Math.abs(onde.topo) < 3, `${w}px: ${url} ${JSON.stringify(onde)}`)
   }
   await p.context().close()
@@ -173,8 +249,9 @@ async function links ([w, h]) {
 }
 
 try {
-  await Promise.all([[1440, 900], [1280, 720], [1024, 768], [768, 1024]].map(tela))
-  await Promise.all([[390, 844], [375, 667], [1440, 900, true]].map(tela).concat([[1440, 900], [390, 844]].map(links)))
+  /* `computador`, `celular` ou `links` roda só a parte; sem nada, todas. */
+  const partes = { computador: () => [[1440, 900], [1024, 768], [1440, 900, true]].map(tela).concat(tela([1280, 720])), celular: () => [[768, 1024], [390, 664], [375, 667, true]].map(celular), links: () => [[1440, 900], [390, 844]].map(links) }
+  for (const parte of partes[process.argv[2]] ? [process.argv[2]] : Object.keys(partes)) await Promise.all(partes[parte]())
 } catch (e) { falhas.push(e.message) }
 await navegador.close()
 parar()

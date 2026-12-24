@@ -174,8 +174,8 @@ async function run() {
     await waitForServer(BASE)
     navegador = await chromium.launch()
 
-    for (const reduzido of [false, true]) {
-      console.log(reduzido ? '\n— prefers-reduced-motion: reduce —' : '\n— movimento normal —')
+    /* As duas preferências ao mesmo tempo: metade da espera, sem encher o servidor. */
+    await Promise.all([false, true].map(async (reduzido) => {
       for (const tela of TELAS) {
         const ctx = await navegador.newContext({
           viewport: { width: tela.w, height: tela.h },
@@ -187,7 +187,7 @@ async function run() {
         for (const rota of ROTAS) await auditar(page, rota, tela, reduzido)
         await ctx.close()
       }
-    }
+    }))
   } finally {
     if (navegador) await navegador.close()
     killTree(server.pid)

@@ -5,6 +5,10 @@
  * troca de edição sem sair do que se está vendo: quem olha o pódio de um ano e
  * toca em outro cai no pódio do outro.
  *
+ * Celular (24/12/2026): a abertura mostra as 17 e, embaixo dela, UMA edição aberta,
+ * lida de cima a baixo (EdicaoLida); tocar em outra, na abertura, na régua ou no fim
+ * da página, troca a que está aberta. Sem link, abre a mais recente.
+ *
  *   secoes/Abertura.jsx · secoes/Edicao.jsx (o painel e as abas) · secoes/Regua.jsx
  *
  * `/edicoes/<código>` não é outra página: é o endereço daquele ponto da linha, e
@@ -17,12 +21,15 @@
  *
  * Dados: ./acervo.js; texto: src/data/conteudo/edicoes.js. scw-edicoes.css:
  * galeria e foto ampliada; scw-edicoes-linha.css: abertura, cores e régua;
- * telas/edicoes.css: a tela da edição e o encaixe de tudo na janela.
+ * telas/edicoes.css: a tela da edição e o encaixe de tudo na janela;
+ * telas/edicoes-celular.css: o celular.
  */
 import React from 'react'
+import { flushSync } from 'react-dom'
 import '../../styles/scw-edicoes.css'
 import '../../styles/scw-edicoes-linha.css'
 import '../../styles/telas/edicoes.css'
+import '../../styles/telas/edicoes-celular.css'
 import { Botao } from '../../components/Botao'
 import { Chamada } from '../../components/blocos/Chamada'
 import { PAGINA } from '../../data/conteudo/edicoes'
@@ -33,7 +40,9 @@ import { EDICOES, detalhe } from './acervo'
 import { PADRAO, abasDe, destinoDe, enderecoDe } from './abas'
 import { Abertura } from './secoes/Abertura'
 import { Edicao } from './secoes/Edicao'
+import { EdicaoLida } from './secoes/EdicaoLida'
 import { Regua } from './secoes/Regua'
+import { useCelular } from './useCelular'
 
 const F = PAGINA.chamada
 const SOME = 280            // ms da troca suave num salto longo
@@ -43,28 +52,41 @@ const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 export function EdicoesPage({ path = '/edicoes', navigate }) {
   const pedido = destinoDe(path, location.search, location.hash)
   const alvo = pedido.code
+  const celular = useCelular()
+  const [aberta, setAberta] = React.useState(alvo || EDICOES[EDICOES.length - 1].code) // celular: a edição na página
   const [atual, setAtual] = React.useState(alvo)
   const [abas, setAbas] = React.useState(() => (pedido.aba ? { [alvo]: pedido.aba } : {})) // { código: aba aberta }
   /* Categoria do pódio que a pessoa escolheu: vale para todas as edições. */
   const [categoria, setCategoria] = React.useState(null)
   const aqui = React.useRef(null)
-  aqui.current = { atual, abas }
+  aqui.current = { atual, abas, celular, aberta }
   const raiz = React.useRef(null)
   const regua = React.useRef(null)
   useReservaDaBase(regua)
 
-  /* Leva até uma edição: perto, desliza; longe, a página apaga e acende lá. */
-  const levar = React.useCallback((code, jeito = 'suave') => {
-    const edicao = document.getElementById(`ed-${code}`)
-    if (!edicao) return
-    const topo = () => Math.round(edicao.getBoundingClientRect().top + window.scrollY)
-    const focar = () => edicao.querySelector('h2').focus({ preventScroll: true })
-    const pular = () => { window.scrollTo({ top: topo(), behavior: 'instant' }); focar() }
+  /* Leva até uma edição: perto, desliza; longe, a página apaga e acende lá. No
+     celular, abre antes a edição pedida; `aba` leva ao capítulo daquele assunto. */
+  const salto = React.useRef(0)
+  const largarSalto = React.useCallback(() => { clearTimeout(salto.current); if (raiz.current) delete raiz.current.dataset.saltando }, [])
+  React.useEffect(() => largarSalto, [largarSalto])
+  const levar = React.useCallback((code, jeito = 'suave', aba) => {
+    largarSalto() // dois toques seguidos: vale o último
+    const { celular: lida, aberta: naPagina } = aqui.current
+    const achar = () => document.getElementById(`ed-${code}`)
+    const ponto = () => (lida && aba && aba !== PADRAO && document.getElementById(`painel-${aba}-${code}`)) || achar()
+    const topo = () => Math.round(ponto().getBoundingClientRect().top + window.scrollY)
+    const focar = () => achar().querySelector('h2').focus({ preventScroll: true })
+    const pular = () => {
+      if (lida) flushSync(() => setAberta(code))
+      if (!achar()) return
+      window.scrollTo({ top: topo(), behavior: 'instant' })
+      focar()
+    }
     if (jeito === 'direto' || semMovimento()) return pular()
-    if (Math.abs(topo() - window.scrollY) < innerHeight * 2.5) { window.scrollTo({ top: topo(), behavior: 'smooth' }); focar(); return }
+    if (!(lida && naPagina !== code) && Math.abs(topo() - window.scrollY) < innerHeight * 2.5) { window.scrollTo({ top: topo(), behavior: 'smooth' }); focar(); return }
     raiz.current.dataset.saltando = ''
-    setTimeout(() => { if (!raiz.current) return; pular(); requestAnimationFrame(() => { if (raiz.current) delete raiz.current.dataset.saltando }) }, SOME)
-  }, [])
+    salto.current = setTimeout(() => { pular(); requestAnimationFrame(largarSalto) }, SOME)
+  }, [largarSalto])
   /* Trocar de edição mantém o assunto: a aba aberta vai junto, se a outra tiver. */
   const ir = React.useCallback((code) => (e) => {
     e.preventDefault()
@@ -73,7 +95,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
     const la = abasDe(detalhe(code)).includes(aba) ? aba : PADRAO
     if (de && de !== code) setAbas((v) => ({ ...v, [code]: la }))
     /* Clicar numa edição entra no histórico (o Voltar desfaz); rolar, não. */
-    if (de !== code) {
+    if (destinoDe(location.pathname).code !== code) {
       guardarAltura()
       history.pushState(null, '', enderecoDe(code, de ? la : abertas[code], location.search))
       applyPageMeta(`/edicoes/${code}`)
@@ -92,48 +114,56 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       const { code, aba } = destinoDe(location.pathname, location.search, location.hash)
       if (!code || !aba) return
       setAbas((v) => (v[code] === aba ? v : { ...v, [code]: aba }))
-      if (location.hash) requestAnimationFrame(() => levar(code, 'direto'))
+      if (location.hash) requestAnimationFrame(() => levar(code, 'direto', aba))
     }
+    /* O Voltar do navegador reabre a edição daquele endereço. */
+    const voltar = () => { const { code } = destinoDe(location.pathname); if (code && aqui.current.celular) setAberta(code) }
     ler()
     addEventListener('hashchange', ler)
-    return () => removeEventListener('hashchange', ler)
+    addEventListener('popstate', voltar)
+    return () => { removeEventListener('hashchange', ler); removeEventListener('popstate', voltar) }
   }, [path, levar])
 
   /* Chegou por link: duas voltas de quadro, porque o roteador ainda rola ao
      topo; e de novo quando as fontes assentam, se ninguém rolou. */
   React.useEffect(() => {
     if (!alvo) return undefined
+    /* Voltar ou recarregar, no celular: o roteador devolve a altura da leitura. */
+    if (aqui.current.celular && history.state?.altura > 0) { setAberta(alvo); return undefined }
+    const pedida = destinoDe(location.pathname, location.search, location.hash).aba
     let vivo = true
     let y = null
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (vivo) { levar(alvo, 'direto'); y = window.scrollY } }))
-    document.fonts?.ready.then(() => setTimeout(() => { if (vivo && y != null && Math.abs(window.scrollY - y) < 4) levar(alvo, 'direto') }, 60))
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (vivo) { levar(alvo, 'direto', pedida); y = window.scrollY } }))
+    document.fonts?.ready.then(() => setTimeout(() => { if (vivo && y != null && Math.abs(window.scrollY - y) < 4) levar(alvo, 'direto', pedida) }, 60))
     return () => { vivo = false }
-  }, [alvo, levar])
+  }, [alvo, levar]) // eslint-disable-line react-hooks/exhaustive-deps
 
   React.useLayoutEffect(() => {
     /* No toque, o encaixe do navegador se prende ao rodapé enquanto a página ainda
        carrega e a deixaria aberta no fim: sem link de edição, começa na abertura. */
     if (!alvo) window.scrollTo({ top: 0, behavior: 'instant' })
-    const artigos = [...raiz.current.querySelectorAll('.ed-edicao')]
     let quadro = 0
     let relogio = 0
     let ultimo
     const andar = () => {
       quadro = 0
       const vh = innerHeight
+      const artigos = [...raiz.current.querySelectorAll('.ed-edicao')] // no celular, só a aberta
       const caixas = artigos.map((a) => a.getBoundingClientRect())
       let n = -1
       caixas.forEach((c, i) => { if (c.top <= vh * 0.45) n = i })
+      const i = n < 0 ? 0 : EDICOES.findIndex((e) => e.code === artigos[n].dataset.edicao)
       const dentro = n < 0 ? 0 : prende((vh * 0.45 - caixas[n].top) / caixas[n].height, 0, 1)
-      regua.current.style.setProperty('--p', prende((Math.max(0, n) + dentro) / (artigos.length - 1), 0, 1).toFixed(4))
-      const code = n < 0 ? null : EDICOES[n].code
+      regua.current.style.setProperty('--p', prende((i + dentro) / (EDICOES.length - 1), 0, 1).toFixed(4))
+      const code = n < 0 ? null : EDICOES[i].code
       if (code === ultimo) return
       ultimo = code
       setAtual(code)
+      if (code && !aqui.current.celular) setAberta(code) // girar o tablet mantém a edição
       clearTimeout(relogio)
       relogio = setTimeout(() => {
         const rota = code ? `/edicoes/${code}` : '/edicoes'
-        const novo = enderecoDe(code, aqui.current.abas[code], location.search)
+        const novo = enderecoDe(code, aqui.current.celular ? null : aqui.current.abas[code], location.search)
         if (!location.pathname.startsWith('/edicoes') || location.pathname + location.search === novo) return
         history.replaceState(history.state, '', novo)
         applyPageMeta(rota)
@@ -153,7 +183,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
 
   /* A edição nasce fechada só quando há movimento; aberta uma vez, fica aberta. */
   React.useLayoutEffect(() => {
-    if (semMovimento() || !window.IntersectionObserver) return undefined
+    if (celular || semMovimento() || !window.IntersectionObserver) return undefined
     const pagina = raiz.current
     pagina.dataset.portas = 'fechadas'
     const o = new IntersectionObserver((vistas) => vistas.forEach((v) => {
@@ -163,12 +193,31 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
     }), { threshold: 0.3 })
     pagina.querySelectorAll('.ed-porta').forEach((p) => o.observe(p))
     return () => { o.disconnect(); delete pagina.dataset.portas }
-  }, [])
+  }, [celular])
+
+  /* Girou o aparelho: a página troca de montagem e continua na mesma edição. */
+  const montada = React.useRef(celular)
+  React.useLayoutEffect(() => {
+    if (montada.current === celular) return undefined
+    montada.current = celular
+    const { atual: code } = aqui.current
+    if (!code) return undefined
+    const q = requestAnimationFrame(() => levar(code, 'direto'))
+    return () => cancelAnimationFrame(q)
+  }, [celular, levar])
+
+  const aoTopo = React.useCallback((e) => {
+    e.preventDefault()
+    largarSalto()
+    raiz.current.querySelector('h1').focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: semMovimento() ? 'instant' : 'smooth' })
+  }, [largarSalto])
 
   return (
-    <div ref={raiz} className="scw-pg scw-pg--edicoes">
+    <div ref={raiz} className="scw-pg scw-pg--edicoes" data-leitura="">
       <Abertura ir={ir} />
-      {EDICOES.map((e) => <Edicao key={e.code} code={e.code} aba={abas[e.code]} trocar={trocar} categoria={categoria} escolherCategoria={setCategoria} ir={ir} navigate={navigate} />)}
+      {celular ? <EdicaoLida key={aberta} code={aberta} ir={ir} aoTopo={aoTopo} navigate={navigate} />
+        : EDICOES.map((e) => <Edicao key={e.code} code={e.code} aba={abas[e.code]} trocar={trocar} categoria={categoria} escolherCategoria={setCategoria} ir={ir} navigate={navigate} />)}
       <Chamada id="ed-fecho-t" className="ed-fecho" titulo={F.titulo} desenho="loja" tinta="#3D1308"
         acao={<Botao desenho="loja" claro href="/participar" onClick={(e) => { e.preventDefault(); navigate?.('/participar') }}>{F.acao}</Botao>} />
       <Regua ref={regua} atual={atual} ir={ir} />

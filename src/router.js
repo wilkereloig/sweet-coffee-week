@@ -81,10 +81,10 @@ export function useRoute() {
     applyPageMeta(caminhoAtual())
     trackPageView() // page_view da carga inicial (só envia se já houver consentimento)
     /* Atualizar a página (ou voltar de fora do site) reabre onde a pessoa estava. Uma
-       edição (`/edicoes/<código>`) se acha sozinha. */
+       edição (`/edicoes/<código>`) se acha sozinha no computador; no celular ela é longa. */
     const chegada = performance.getEntriesByType?.('navigation')[0]?.type
     const altura = window.history.state?.altura
-    if (altura > 0 && (chegada === 'reload' || chegada === 'back_forward') && !/^\/edicoes\/./.test(window.location.pathname)) voltarParaAltura(altura)
+    if (altura > 0 && (chegada === 'reload' || chegada === 'back_forward') && (window.innerWidth <= 900 || !/^\/edicoes\/./.test(window.location.pathname))) voltarParaAltura(altura)
     /* Guardada quando a rolagem para: no `pagehide` já é tarde para a entrada do histórico. */
     let espera = 0
     const aoRolar = () => { clearTimeout(espera); espera = setTimeout(guardarAltura, 250) }

@@ -32,7 +32,7 @@ const medir = () => {
     const id = `${i} ${t.id || t.getAttribute('aria-labelledby') || nome(t)}`
     const r = t.getBoundingClientRect()
     const livre = leitura && !!t.closest('[data-leitura]') && !t.matches('.scw-heroi-forma')
-    if (livre && t.querySelector('.scw-faixa, [role="tablist"]')) saida.push({ tela: id, erro: 'leitura no celular com galeria ou aba' })
+    if (livre && t.querySelector('.scw-faixa:not(.edx-gal__faixa), [role="tablist"]')) saida.push({ tela: id, erro: 'leitura no celular com galeria ou aba' })
     if (r.height > vh + 2 && !livre) saida.push({ tela: id, altura: true, erro: `altura ${Math.round(r.height)} > ${vh}` })
     let fundo = 0; let topo = 1e9
     for (const e of t.querySelectorAll('h1,h2,h3,h4,p,a,button,img,video,li,dd,dt,input,textarea,figcaption')) {

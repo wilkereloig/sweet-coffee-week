@@ -1,0 +1,120 @@
+/* ============================================================================
+   EDIÇÕES NO CELULAR (24/12/2026): as 17 num mosaico na abertura e, embaixo, a
+   edição aberta, lida de cima a baixo, sem aba (secoes/EdicaoLida.jsx). Carrossel,
+   só o das fotos. Mesma régua da Home: título 32, texto 17, 28 px do título ao
+   conteúdo, --bloco em cima e embaixo de cada parte.
+   ========================================================================= */
+
+/* --- cartão de uma edição: foto de um lado, a cor dela do outro ----------- */
+.scw-raiz .ed-cartao { display: grid; grid-template-columns: 40% minmax(0, 1fr); height: 84px; overflow: hidden; border-radius: 16px; background: var(--ed-cor); color: var(--ed-tinta); text-decoration: none; transition: scale 260ms var(--mo-ease); }
+.scw-raiz .ed-cartao[data-cor='choco'] { --ed-cor: var(--scw-marrom); }
+.scw-raiz .ed-cartao:active { scale: .97; }
+.scw-raiz .ed-cartao:focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: 3px; }
+.scw-raiz .ed-cartao img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.ed-cartao__texto { display: grid; align-content: center; gap: 5px; min-width: 0; padding: 0 6px 0 10px; }
+.scw-raiz .ed-cartao__texto b { color: var(--ed-ano); font: 900 25px/.9 var(--scw-font-slab); letter-spacing: -.045em; }
+.ed-cartao__texto > span { font: 700 15px/1.12 var(--scw-font-texto); letter-spacing: -.02em; }
+.scw-raiz .ed-cartao.is-largo { grid-template-columns: 46% minmax(0, 1fr); height: 124px; border-radius: 20px; }
+.scw-raiz .is-largo .ed-cartao__texto { gap: 8px; padding: 0 14px 0 18px; }
+.scw-raiz .is-largo .ed-cartao__texto b { font-size: 46px; }
+.is-largo .ed-cartao__texto > span { font-size: 19px; }
+
+@media (max-width: 900px) {
+  /* --- abertura: título, uma linha e o mosaico --------------------------- */
+  .scw-raiz [data-leitura] .ed-abre[data-tela] { display: block; padding: clamp(132px, 19svh, 164px) var(--ed-margem) var(--bloco); }
+  .scw-raiz .ed-abre .ed-abre__texto { display: block; }
+  .scw-raiz .ed-abre h1 { max-width: none; font-size: clamp(38px, 11vw, 76px); }
+  .scw-raiz .ed-abre h1:focus { outline: 0; box-shadow: none; }
+  .scw-raiz .ed-abre p { max-width: 36ch; margin: 14px 0 0; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .ed-mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .ed-mosaico li:first-child { grid-column: 1 / -1; }
+
+  /* --- a edição ---------------------------------------------------------- */
+  .scw-raiz [data-leitura] .ed-lida.ed-lida[data-tela] { display: block; min-height: 0; padding: 0; background: var(--scw-creme); color: var(--scw-choco); }
+  .ed-lida__topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: calc(22px + env(safe-area-inset-top, 0px)) var(--ed-margem) 22px; background: var(--ed-cor); color: var(--ed-tinta); }
+  .scw-raiz .ed-lida__ano { margin: 0; color: var(--ed-ano); font: 900 clamp(72px, 23vw, 168px)/.84 var(--scw-font-slab); letter-spacing: -.055em; }
+  .scw-raiz .ed-lida__selo { width: clamp(84px, 25vw, 170px); aspect-ratio: 1; object-fit: contain; }
+  .scw-raiz .ed-lida h2 { grid-column: 1 / -1; margin: 14px 0 0; font: 900 clamp(32px, 9vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
+  .scw-raiz .ed-lida h2:focus { outline: 0; box-shadow: none; }
+  .scw-raiz .ed-lida__ficha { grid-column: 1 / -1; margin: 10px 0 0; font: 700 17px/1.35 var(--scw-font-texto); text-wrap: balance; }
+  .ed-lida__foto { margin: 0; overflow: hidden; }
+  .scw-raiz .ed-lida__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .ed-lida__parte { padding: var(--bloco) var(--ed-margem); }
+  .ed-lida__parte .ed-lida__foto { margin-top: 28px; border-radius: 20px; }
+  .scw-raiz .ed-lida h3.scw-h2 { max-width: none; margin: 0 0 24px; color: inherit; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .ed-lida__lead { margin: 0 0 var(--bloco); font: 700 clamp(20px, 5.4vw, 28px)/1.36 var(--scw-font-texto); text-wrap: pretty; }
+  .scw-raiz .ed-lida__lead + h3.scw-h2 { margin-bottom: 14px; }
+  .scw-raiz .ed-lida__texto { margin: 0; font: 400 17px/1.5 var(--scw-font-texto); text-wrap: pretty; }
+  .scw-raiz .ed-lida__foto + h3.scw-h2 { margin-top: var(--bloco); }
+  .scw-raiz .ed-lida dl { display: grid; gap: 0; margin: 0; }
+  .scw-raiz .is-podio .ed-lida__nota, .scw-raiz .ed-lida__nota { margin: 24px 0 0; font: 400 16px/1.45 var(--scw-font-texto); }
+  .ed-lida__parte:first-of-type dl > div { padding: 16px 0; border-top: 2px solid color-mix(in srgb, var(--scw-choco) 16%, transparent); }
+  .ed-lida__parte:first-of-type dl > div:last-child { padding-bottom: 0; }
+  .scw-raiz .ed-lida__parte:first-of-type dt { font: 900 20px/1.15 var(--scw-font-slab); letter-spacing: -.02em; text-wrap: balance; }
+  .scw-raiz .ed-lida__parte:first-of-type dd { margin: 6px 0 0; font: 400 17px/1.45 var(--scw-font-texto); text-wrap: pretty; }
+  .scw-raiz .ed-lida .ed-numeros { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 24px 0 0; }
+  .ed-lida .ed-numeros li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 2px solid color-mix(in srgb, var(--scw-choco) 16%, transparent); }
+  .scw-raiz .ed-lida .ed-numeros b { font-size: clamp(42px, 12vw, 72px); }
+  .ed-lida .ed-numeros span { margin: 0; font-size: 17px; }
+
+  .ed-lida__parte.is-podio { background: var(--scw-choco); color: var(--scw-creme); }
+  .ed-lida[data-cor='choco'] .is-podio { background: var(--scw-marrom); }
+
+  /* Fotos: uma grande por vez (no tablet, duas), com o controle embaixo. */
+  .ed-lida .edx-gal { display: block; min-height: 0; container-type: inline-size; }
+  .ed-lida .edx-gal__corpo { display: block; }
+  .scw-raiz .ed-lida .edx-gal__faixa { margin: 0; }
+  .ed-lida .edx-gal__visor, .ed-lida .edx-gal.is-deitada .edx-gal__visor { width: 100%; height: auto; border-radius: 20px; }
+  .ed-lida .edx-gal__foto { animation: none !important; }
+  .ed-lida .edx-gal__nome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 48px; margin-top: 8px; }
+  .scw-raiz .ed-lida .edx-gal__marca { font-size: clamp(20px, 5.4vw, 28px); }
+  .ed-lida .edx-gal__nome .scw-ig { min-height: 44px; font-size: 15px; }
+  .scw-raiz .ed-lida .edx-gal__nota { margin-top: 12px; }
+
+  /* Marcas: todas à vista, em duas colunas; tocar abre o Instagram da casa. */
+  .ed-lida__parte.is-marcas { background: var(--scw-bege); }
+  .scw-raiz .ed-lida__marcas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .ed-lida__marcas li > * { display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 52px; height: 100%; padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--scw-choco) 22%, transparent); color: inherit; font: 700 16px/1.18 var(--scw-font-texto); text-decoration: none; text-wrap: balance; }
+  .ed-lida__marcas img { flex: none; width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+
+  /* Quem apoiou: sempre no branco. */
+  .ed-lida__parte.is-apoio { background: var(--scw-branco); }
+  .scw-raiz .ed-lida .ed-apoiou { gap: 0; }
+  .ed-lida .ed-apoiou .ed-foto { flex: none; aspect-ratio: 3 / 2; margin-bottom: 24px; border-radius: 20px; }
+  .scw-raiz .ed-lida .ed-apoio { gap: 24px; }
+  .scw-raiz .ed-lida .ed-apoio .scw-creditos__grupo { gap: 12px 24px; padding-top: 12px; }
+  .scw-raiz .ed-lida .ed-apoio .scw-creditos__logo { max-height: 72px; }
+  .scw-raiz .ed-lida .ed-apoiou.is-uma:not(.tem-foto) .scw-creditos__logo { height: auto !important; max-height: 120px; }
+  .scw-raiz .ed-lida .ed-apoio__texto { margin-top: 20px; font-size: 17px; line-height: 1.45; }
+
+  /* Vídeo de lançamento. */
+  .ed-lida__parte.is-lancamento { background: var(--scw-choco); color: var(--scw-creme); }
+  .ed-lida .ed-lanc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ed-lida .ed-lanc__texto { gap: 0; }
+  .scw-raiz .ed-lida .ed-lanc h3.scw-h2 { margin-bottom: 12px; }
+  .scw-raiz .ed-lida .ed-lanc .scw-corpo { margin: 0 0 24px; font-size: 17px; line-height: 1.45; }
+  .ed-lida .ed-lanc__tela { justify-self: center; width: min(100%, 320px); height: auto; }
+
+  .ed-lida__parte.is-ficou { background: var(--ed-cor); color: var(--ed-tinta); }
+  .ed-lida[data-cor='choco'] .is-ficou { background: var(--scw-marrom); }
+  .scw-raiz .is-ficou h3.scw-h2:has(+ .ed-lida__texto) { margin-bottom: 14px; }
+  .scw-raiz .ed-lida__parte .scw-bt { margin: 0; }
+  .scw-raiz .is-segue .scw-bt { margin-top: 20px; background: var(--scw-bege); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .scw-raiz .ed-cartao { height: 112px; }
+  .scw-raiz .ed-cartao__texto b { font-size: 38px; }
+  .ed-cartao__texto > span { font-size: 19px; }
+  .scw-raiz .ed-cartao.is-largo { height: 200px; }
+  .ed-lida > .ed-lida__foto { aspect-ratio: 16 / 10 !important; }
+  .ed-lida__parte .ed-lida__foto { max-height: 460px; width: 100%; }
+  .scw-raiz .ed-lida .edx-gal__faixa { --cabem: 2; }
+  .scw-raiz .ed-lida__marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Celular estreito (320): o nome precisa de mais largura que a foto. */
+@media (max-width: 350px) {
+  .scw-raiz .ed-cartao:not(.is-largo) { grid-template-columns: 30% minmax(0, 1fr); }
+  .ed-cartao:not(.is-largo) .ed-cartao__texto > span { letter-spacing: -.045em; }
+  .scw-raiz .ed-lida__marcas:has(img) { grid-template-columns: minmax(0, 1fr); }
+}

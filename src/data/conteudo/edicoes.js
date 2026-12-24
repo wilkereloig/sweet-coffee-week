@@ -90,14 +90,21 @@ export const PAGINA = {
     escolher: 'Escolha uma edição',
   },
   linha: { navegar: 'Anos do festival', abas: (tema) => `Edição ${tema}` },
-  /* Abas de cada edição: [nome, nome curto do celular]. */
+  /* No celular a edição se lê inteira, sem aba. */
+  celular: {
+    lead: 'Tudo começou com 13 casas, em 2016. Toque num tema para abrir a edição.',
+    proxima: 'Próxima edição',
+    anterior: 'Edição anterior',
+    todas: (n) => `Ver as ${n} edições`,
+  },
+  /* Abas de cada edição, no computador: [nome]. */
   abas: {
-    edicao: ['A edição', 'Edição'],
-    combos: ['Combos', 'Combos'],
-    fotos: ['Fotos', 'Fotos'],
-    podio: ['Quem venceu', 'Pódio'],
-    marcas: ['Marcas', 'Marcas'],
-    lancamento: ['Lançamento', 'Vídeo'],
+    edicao: ['A edição'],
+    combos: ['Combos'],
+    fotos: ['Fotos'],
+    podio: ['Quem venceu'],
+    marcas: ['Marcas'],
+    lancamento: ['Lançamento'],
   },
   chamada: {
     titulo: 'A próxima história começa com uma casa.',
@@ -108,7 +115,6 @@ export const PAGINA = {
     marcou: 'O que marcou a edição',
     historias: 'Histórias desta edição',
     apoiou: 'Quem apoiou a edição',
-    apoiaram: 'Quem apoiou', // celular: o segundo lado da aba Marcas
     ficou: 'O que ficou',
     segue: (e) => `A seguir: ${e.tema}, ${e.ano}`,
     sugestao: (tema) => `Esteve na ${tema}? Conte para a organização.`,

@@ -8,16 +8,17 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
 /*
  * MARCAS PARTICIPANTES — nomes canônicos em ordem alfabética (edicoesData.js),
  * em colunas que enchem a altura livre da tela. Lista que não cabe vira páginas
- * de colunas inteiras, com o controle embaixo (24/12/2026).
+ * de colunas inteiras, com o controle embaixo (24/12/2026). Celular: EdicaoLida.
  *
  * Logo só onde o vínculo marca × edição está confirmado no acervo: a Lovers
  * (2026.1), a única edição com pasta por participante (imageLibrary.js). Nas
  * outras, o nome em tipografia — nunca a logo de hoje colada numa edição de
  * anos atrás, que pode ter tido outra marca.
  */
-const COM_LOGO = new Set(['2026.1'])
+export const COM_LOGO = new Set(['2026.1'])
 const CONTROLE = 56 // altura do ControleFaixa com o respiro
-/* Entre colunas (vai para o CSS em --vao) e largura média de uma letra do @. */
+/* Entre colunas (vai para o CSS em --vao) e largura média de uma letra do @. A caixa
+   é estreita com "Quem apoiou" ao lado. */
 const medidas = (largura) => (largura < 420 ? { vao: 12, letra: 7.2 } : { vao: 20, letra: 7.8 })
 
 /* Reparte os nomes em páginas de colunas inteiras: o menor número de páginas e, no
@@ -25,10 +26,9 @@ const medidas = (largura) => (largura < 420 ? { vao: 12, letra: 7.2 } : { vao: 2
    [{ itens, linhas: [alturas] }] por página. */
 export function dividir (itens, largura, altura, logos) {
   let melhor = null
-  const celular = largura < 420
   const { vao, letra } = medidas(largura)
-  const minimo = celular && logos ? 1 : largura > 1000 ? Math.min(5, Math.round(largura / 340)) : 2 // tela inteira: colunas que a ocupem
-  for (let cols = minimo; cols <= (celular && logos ? 1 : 5); cols++) {
+  const minimo = largura > 1000 ? Math.min(5, Math.round(largura / 340)) : 2 // tela inteira: colunas que a ocupem
+  for (let cols = minimo; cols <= 5; cols++) {
     const col = (largura - vao * (cols - 1)) / cols
     if (cols > 2 && col < 185) break
     const util = col - (logos ? 56 : 0)

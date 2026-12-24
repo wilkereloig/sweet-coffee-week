@@ -51,7 +51,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B6 Números | Ponto de partida · na Home (um por linha, sem foto) | `NaCidade.jsx` · `.hm-natal` · `useContagem` · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
-| B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições) | `scw-podio` |
+| B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista | `scw-podio`, `scw-podios` |
 | B10 Passo a passo | Ponto de partida | não construído | `scw-passos` |
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |
 | B12 Perguntas | Ponto de partida | não construído no desenho novo | `scw-perguntas` |
@@ -71,7 +71,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Página | Reaproveita da Home | Falta construir |
 |---|---|---|
 | O festival em Natal `/impacto` | B5, B6 | B3, B4, B7, B8, B15 |
-| Edições `/edicoes` (uma página contínua; `/edicoes/<código>` abre nela) | cada edição numa tela, com abas (`edicoes/abas.js`: A edição · Combos · Quem venceu · Marcas · Lançamento, `?aba=`), régua dos anos | — |
+| Edições `/edicoes` (uma página contínua; `/edicoes/<código>` abre nela) | cada edição numa tela, com abas (`edicoes/abas.js`: A edição · Combos · Quem venceu · Marcas · Lançamento, `?aba=`), régua dos anos; no celular, uma edição por vez, lida de cima a baixo (`EdicaoLida.jsx`) | — |
 | Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
 | Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio (`Estante`, `Abas`, `Resultado`) | só resultados, sem outros blocos |

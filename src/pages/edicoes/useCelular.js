@@ -12,7 +12,7 @@ export function useMidia(consulta) {
   return sim
 }
 
-/* No celular a edição vira faixa, abas e conteúdo, um embaixo do outro. */
+/* Até 900 px, uma edição por vez, lida de cima a baixo (EdicaoLida). */
 export const useCelular = () => useMidia('(max-width: 900px)')
 /* Onde a aba "A edição" não cabe inteira, ela vira páginas com controle. */
 export const useEmPaginas = () => useMidia('(max-width: 1180px), (max-height: 780px)')

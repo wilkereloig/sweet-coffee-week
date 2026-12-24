@@ -179,7 +179,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
 
   return (
     <section onLoadCapture={inteiraSePreciso} className={`edx-gal${emPe ? '' : ' is-deitada'}${porMarca ? '' : ' sem-nome'}`} aria-labelledby={`gal-${code}`}>
-      <h3 id={`gal-${code}`} className="scw-sr">{titulo}</h3>
+      <h3 id={`gal-${code}`} className={celular ? 'scw-h2' : 'scw-sr'}>{titulo}</h3>
 
       <div
         className="edx-gal__corpo"

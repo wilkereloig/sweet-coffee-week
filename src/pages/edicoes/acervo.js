@@ -90,6 +90,14 @@ export function quando(e) {
   return partes.join(' · ')
 }
 
+/** Linha embaixo do tema, com o ano já escrito grande em cima: o ano não se repete.
+ *  "2ª edição do ano · 05 a 15 de outubro · 22 marcas". */
+export const fichaCurta = (e) => [
+  NO_ANO.get(e.ano) > 1 && e.ordem && `${e.ordem}ª edição do ano`,
+  (e.periodo || '').replace(new RegExp(` de ${e.ano}$`), ''),
+  e.n != null && rotuloMarcas(e.n),
+].filter(Boolean).join(' · ')
+
 export const rotuloMarcas = (n) => (n === 1 ? '1 marca' : `${n} marcas`)
 
 /**
