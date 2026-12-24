@@ -10,6 +10,7 @@
 import React from 'react'
 import '../../styles/scw-participar.css'
 import '../../styles/telas/participar.css'
+import '../../styles/telas/participar-celular.css'
 import { Entrada } from './secoes/Entrada'
 import { Casas } from './secoes/Casas'
 import { Marcas } from './secoes/Marcas'
@@ -35,7 +36,7 @@ export function ParticiparPage({ path = '/participar', navigate }) {
   }, [qual])
   const Pagina = PAGINAS[qual] || Entrada
   return (
-    <div ref={raiz} className={`scw-pg scw-pg--participar${qual ? ` qp-${qual}` : ''}`}>
+    <div ref={raiz} className={`scw-pg scw-pg--participar${qual ? ` qp-${qual}` : ''}`} data-leitura={qual === 'casas' ? '' : undefined}>
       <Pagina key={qual || 'entrada'} ir={ir} />
     </div>
   )

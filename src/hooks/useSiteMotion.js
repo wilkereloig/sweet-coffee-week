@@ -39,7 +39,7 @@ import { useEffect } from 'react'
    Formulário e central de dúvidas ficam FORA, não "em bloco": quem chega para
    preencher ou consultar não espera uma entrada animada para começar (§6.15). */
 const FORA =
-  '[data-mo-fora], form, ' +
+  '[data-mo-fora], form, .scw-dado, ' +
   '.scw-hero, .scw-abre, .pa-hero, .swa-hero, ' +
   '.scw-marquee, .scw-header, .scw-folha, .scw-abas'
 

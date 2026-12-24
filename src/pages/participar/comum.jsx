@@ -16,13 +16,15 @@ const movimentoReduzido = () =>
  * `href="#secao"` cru trocaria de rota: aqui o clique rola até a seção e leva
  * o FOCO junto — sem isso quem navega por teclado continuava no herói.
  * Alvo dentro de uma tela: abre a aba dele, se houver, e rola até o topo da tela.
+ * Em página de leitura no celular (`data-leitura`), rola até o próprio alvo.
  */
 export const irPara = (id) => (e) => {
   if (e) e.preventDefault()
   const alvo = typeof document !== 'undefined' && document.getElementById(id)
   if (!alvo) return
   mostrarParte(id)
-  ;(alvo.closest('[data-tela]') || alvo).scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' })
+  const leitura = window.innerWidth <= 900 && alvo.closest('[data-leitura]')
+  ;((!leitura && alvo.closest('[data-tela]')) || alvo).scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' })
   if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')
   requestAnimationFrame(() => alvo.focus({ preventScroll: true })) // depois de a aba abrir
 }

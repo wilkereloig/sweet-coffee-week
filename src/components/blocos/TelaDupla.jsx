@@ -10,13 +10,15 @@ import '../../styles/telas/dupla.css'
    alto. A aba tem o nome do painel e a cor dele, então o título não se repete.
    `partes` = [{ ancora, nome, icone, cor, conteudo }] (cor = o fundo do painel).
    `inicial` = a aba aberta no celular. `children` = faixa no pé da tela.
+   `leitura` = no celular, sem aba: os dois assuntos inteiros, um embaixo do outro,
+   cada um com o seu título (página de leitura, 24/12).
    Um link para a âncora de um painel fechado chama `mostrarParte(id)` antes.
    ========================================================================= */
 const MOSTRAR = 'scw:mostrar-parte'
 export const mostrarParte = (id) => window.dispatchEvent(new CustomEvent(MOSTRAR, { detail: id }))
 
-export function TelaDupla({ id, rotulo, className = '', partes, inicial = 0, children }) {
-  const celular = useMidia('(max-width: 900px)')
+export function TelaDupla({ id, rotulo, className = '', partes, inicial = 0, leitura = false, children }) {
+  const celular = useMidia('(max-width: 900px)') && !leitura
   const [aberta, setAberta] = React.useState(inicial)
   const ancoras = partes.map((p) => p.ancora).join()
   React.useEffect(() => {
@@ -33,7 +35,7 @@ export function TelaDupla({ id, rotulo, className = '', partes, inicial = 0, chi
     e.currentTarget.children[k].focus()
   }
   return (
-    <div id={id} className={`scw-dupla ${className}`.trim()} data-tela="" role="group" aria-label={rotulo}>
+    <div id={id} className={`scw-dupla${leitura ? ' is-leitura' : ''} ${className}`.trim()} data-tela="" role="group" aria-label={rotulo}>
       {celular && (
         <div className="scw-dupla__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
           {partes.map((p, i) => (

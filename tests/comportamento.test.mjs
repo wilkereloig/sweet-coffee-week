@@ -242,6 +242,6 @@ test('nenhuma função declarada como arrow na página estática que resta', () 
 test('a página estática que resta traz exatamente um bloco de script', () => {
   for (const pagina of ['quero-participar']) {
     const html = ler('public/' + pagina + '/index.html')
-    assert.equal((html.match(/<script[\s>]/g) || []).length, 1, pagina + ': mais de um <script>')
+    assert.equal((html.match(/<script>/g) || []).length, 1, pagina + ': mais de um <script> inline') // o do kit de fontes tem src
   }
 })

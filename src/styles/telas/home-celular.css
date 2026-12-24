@@ -67,13 +67,12 @@
   .scw-raiz .hm-selos a { grid-template-columns: minmax(0, 1fr); }
   .scw-raiz .hm-selos__tema { font-size: clamp(15px, 4.3vw, 17px); letter-spacing: -.01em; }
 
-  /* ---- Os números: os três numa tela só, sem foto */
-  .scw-raiz .hm-gr__lista { gap: 10px; }
-  .scw-raiz .hm-gr__faixa { padding: 14px 18px 18px; border-radius: 22px; }
-  .scw-raiz .hm-gr__numero { font-size: min(13.4cqw, 84px); }
-  .scw-raiz .hm-gr__mede { margin: 0; font-size: clamp(20px, 5.4vw, 30px); }
-  .scw-raiz .hm-gr__escala { font-size: 16px; }
-  .scw-raiz .hm-gr__fim { gap: 16px; margin-top: 18px; }
+  /* ---- Os números, um embaixo do outro, sem foto nem card */
+  .scw-raiz .hm-gr__lista { gap: 34px; container-type: inline-size; }
+  .scw-raiz .hm-gr .scw-dado { --dado: min(11.6cqw, 84px); --ic: min(15cqw, 96px); column-gap: 14px; }
+  .scw-raiz .hm-gr .scw-dado__frase { font-size: clamp(20px, 5.4vw, 30px); }
+  .scw-raiz .hm-gr .scw-dado__texto { font-size: 16px; }
+  .scw-raiz .hm-gr__nota { margin: 34px 0 18px; }
 
   /* ---- Quem viveu conta */
   .scw-raiz .hm-viveu .scw-rostos__quem { margin: 0; }

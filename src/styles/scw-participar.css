@@ -62,9 +62,10 @@
 .qp-casas { --scw-pagina-destaque: var(--scw-ciano); }
 .qp-marcas .scw-nv__card--valor { background: var(--scw-ciano); }
 
-.scw-raiz .qp-casas .scw-mosaico--combo { container-type: inline-size; }
-.scw-raiz .qp-casas .scw-mosaico--combo b { font-size: clamp(14px, 10cqi, 24px); }
-.qp-casas .scw-mosaico--combo .scw-mosaico__num { font-size: 1.35em; }
+
+/* Casas · os dados do público, sem foto nem card: bloco Dado */
+.scw-raiz .qp-publico__lista { display: grid; margin: 0; padding: 0; list-style: none; }
+.scw-raiz .qp-publico__edicao { border-top: 2px solid var(--scw-filete); font: 900 var(--scw-t-h3)/1.1 var(--scw-font-slab); }
 
 /* Marcas · o que já fizeram */
 .scw-raiz .qp-feitos__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

@@ -82,19 +82,26 @@ async function caminho ([w, h]) {
   await p.waitForSelector('.qp-entrada').catch(() => falhas.push(`${w}: voltar não trouxe a escolha`))
   await p.goForward()
   await p.waitForSelector('.qp-casas')
-  // Dois assuntos por tela: lado a lado no computador; no celular, em abas que trocam sem rolar.
-  for (const dupla of ['.qp-aparece', '.qp-final']) {
-    await p.evaluate((s) => document.querySelector(s).scrollIntoView({ behavior: 'instant' }), dupla)
-    await p.waitForTimeout(400)
-    const ver = () => p.evaluate((s) => { const d = document.querySelector(s); return { y: Math.round(scrollY), abas: [...d.querySelectorAll('[role=tab][id$="-aba"]')].map((x) => x.ariaSelected).join(), lados: [...d.querySelectorAll('.scw-dupla__lado')].filter((x) => x.offsetHeight).map((x) => x.id).join() } }, dupla)
-    const antes = await ver()
-    if (w > 900) { confere(!antes.abas && antes.lados.includes(','), `${w}: ${dupla} sem os dois painéis à vista: ${JSON.stringify(antes)}`); continue }
-    await p.locator(`${dupla} [role=tab][aria-selected=true][id$="-aba"]`).focus()
-    await p.keyboard.press('ArrowRight')
-    await p.waitForTimeout(500)
-    const depois = await ver()
-    confere(antes.y === depois.y && antes.abas !== depois.abas && antes.lados !== depois.lados && !depois.lados.includes(','), `${w}: ${dupla} aba: ${JSON.stringify([antes, depois])}`)
-  }
+  // Dois assuntos por tela: lado a lado no computador; no celular, um embaixo do outro, sem aba nem carrossel (24/12).
+  const casas = await p.evaluate(() => {
+    const vis = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0'
+    const topo = (e) => Math.round(e.getBoundingClientRect().top)
+    return {
+      lados: ['.qp-aparece', '.qp-final'].map((s) => [...document.querySelectorAll(`${s} .scw-dupla__lado`)].filter((x) => x.offsetHeight).map(topo)),
+      escondido: document.querySelectorAll('.qp-casas :is(.scw-dupla__abas, .scw-faixa, .scw-faixa-controle)').length,
+      momentos: [...document.querySelectorAll('.scw-abertas__lista li > p')].filter(vis).length,
+      passos: [...document.querySelectorAll('#passos li p')].filter(vis).length,
+      fotosNosDados: document.querySelectorAll('.qp-publico img').length,
+      dados: [...document.querySelectorAll('.qp-publico .scw-dado__numero')].map((e) => e.textContent),
+    }
+  })
+  confere(casas.lados.every(([x, y]) => (w > 900 ? x === y : y > x)), `${w}: os dois assuntos fora do lugar: ${JSON.stringify(casas.lados)}`)
+  confere(!casas.escondido, `${w}: aba ou carrossel na página das casas`)
+  confere(casas.passos === 6 && (w > 900 || casas.momentos === 4), `${w}: texto escondido: ${casas.passos} passos, ${casas.momentos} momentos`)
+  confere(!casas.fotosNosDados && casas.dados.length === 4 && casas.dados.every((d) => /\d/.test(d)), `${w}: dados com foto ou sem número: ${casas.dados}`)
+  // "Como funciona" para no começo dos passos.
+  await p.click('.scw-heroi-forma .scw-bt[href="#passos"]')
+  await p.waitForFunction(() => Math.abs(document.getElementById('passos').getBoundingClientRect().top) < 3, null, { timeout: 5000 }).catch(() => falhas.push(`${w}: "Como funciona" não parou nos passos`))
   // Cada momento da campanha, aberto, mostra o texto inteiro.
   if (w > 900) {
     for (let i = 0; i < await p.locator('.scw-abertas__lista li').count(); i++) {

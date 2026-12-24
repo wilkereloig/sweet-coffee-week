@@ -1109,13 +1109,11 @@
 .scw-abertas__lista li > p { width: clamp(380px, 38vw, 620px); min-height: 5.8em; margin: 8px 0 0; font: 400 clamp(16px, 1.2vw, 18px)/1.45 var(--scw-font-texto); opacity: 0; visibility: hidden; transition: opacity var(--mo-rapido) var(--mo-ease), visibility 0s var(--mo-rapido); }
 .scw-abertas__lista li:not(.is-aberta) > p { position: absolute; }
 .scw-abertas__lista li.is-aberta > p { opacity: 1; visibility: visible; transition: opacity var(--mo-entra) var(--mo-ease) 260ms; }
+/* Celular: um embaixo do outro, tudo aberto; a linha do tempo é de cada página. */
 @media (max-width: 900px) {
-  .scw-raiz .scw-abertas__lista { gap: 14px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
-  .scw-abertas__lista::-webkit-scrollbar { display: none; }
-  .scw-abertas__lista li, .scw-abertas__lista li.is-aberta { flex: 0 0 min(80%, 340px); scroll-snap-align: start; }
-  .scw-abertas__foto { height: auto; aspect-ratio: 4 / 5; border-radius: var(--scw-r-cel); }
+  .scw-raiz .scw-abertas__lista { display: block; }
+  .scw-abertas__foto { height: auto; }
   .scw-abertas__foto img { min-width: 0; }
-  .scw-abertas__lista h3 { font-size: 22px; }
   .scw-abertas__lista li > p, .scw-abertas__lista li:not(.is-aberta) > p { position: static; width: auto; min-height: 0; opacity: 1; visibility: visible; }
 }
 @media (prefers-reduced-motion: reduce) { .scw-abertas__lista li, .scw-abertas__lista li > p { transition: none; } }
@@ -1180,7 +1178,7 @@
   .scw-rostos__lista li { aspect-ratio: 1; border-radius: 16px; }
   .scw-raiz .scw-rostos__lista > li { transition: none; }
   .scw-rostos__lista li[data-aberto] { flex-basis: 100%; order: 1; border-radius: var(--scw-r-cel); }
-  .scw-raiz .scw-rostos__logo { left: 6px; bottom: 6px; width: 30px; }
+  .scw-raiz .scw-rostos__logo { left: 6px; bottom: 6px; width: min(30px, 36%); }
   .scw-rostos .scw-conversa__balao { padding: 20px 22px; }
   .scw-rostos .scw-conversa__balao::after { left: 36px; }
 }

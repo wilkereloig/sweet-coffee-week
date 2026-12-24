@@ -88,9 +88,9 @@ export const NATAL = {
   /* Número por extenso, com os zeros (Wilker 22/12). A comparação usa a capacidade
      da Arena das Dunas, 31.375 lugares: 200.000 ÷ 31.375 = 6,3. */
   numeros: [
-    { chave: 'combosSold', mede: 'combos vendidos', escala: 'Daria para pôr um combo em cada cadeira da Arena das Dunas, seis\u00a0vezes.' },
-    { chave: 'revenue', mede: 'no caixa das casas', escala: 'Vendas nas docerias, cafés e restaurantes que participaram.' },
-    { chave: 'participations', mede: 'combos diferentes criados pelas casas' },
+    { chave: 'combosSold', icone: 'combo', cor: '#FF4810', mede: 'combos vendidos', escala: 'Daria para pôr um combo em cada cadeira da Arena das Dunas, seis\u00a0vezes.' },
+    { chave: 'revenue', icone: 'moedas', cor: '#FDBB1A', mede: 'no caixa das casas', escala: 'Vendas nas docerias, cafés e restaurantes que participaram.' },
+    { chave: 'participations', icone: 'manga-confeitar', cor: '#01AFCC', mede: 'combos diferentes criados pelas casas' },
   ],
   botao: 'Ver mais curiosidades',
   nota: 'Totais das 17 edições, de 2016 a 2026.',

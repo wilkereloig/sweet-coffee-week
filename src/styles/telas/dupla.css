@@ -23,9 +23,11 @@
   .scw-raiz .scw-dupla__abas button:last-child[aria-selected='true'] { border-top-right-radius: 0; }
   .scw-raiz .scw-dupla__abas button:focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: -5px; }
   .scw-raiz .scw-dupla__lado > section { padding: 16px var(--scw-trilho) var(--tela-pe); }
-  .scw-dupla__lado { animation: scw-dupla-entra 420ms var(--mo-ease) both; }
+  .scw-dupla:not(.is-leitura) .scw-dupla__lado { animation: scw-dupla-entra 420ms var(--mo-ease) both; }
+  .scw-raiz [data-leitura] .scw-dupla.is-leitura[data-tela] { padding: 0; }
+  .scw-raiz .scw-dupla.is-leitura .scw-dupla__lado > section { padding: var(--bloco) var(--scw-trilho); }
   /* O nome já está na aba; o leitor de tela continua com o título. */
-  .scw-raiz .scw-dupla[data-tela] .scw-tit { position: absolute; width: 1px; height: 1px; margin: 0; font-size: 1px; clip-path: inset(50%); white-space: nowrap; }
+  .scw-raiz .scw-dupla:not(.is-leitura)[data-tela] .scw-tit { position: absolute; width: 1px; height: 1px; margin: 0; font-size: 1px; clip-path: inset(50%); white-space: nowrap; }
 }
 @keyframes scw-dupla-entra { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .scw-dupla__lado { animation: none; } .scw-raiz .scw-dupla__abas button { transition: none; } }

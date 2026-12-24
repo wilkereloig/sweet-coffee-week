@@ -1,0 +1,32 @@
+/* Dado (Dado.jsx): ícone à esquerda, número grande, frase embaixo do número. */
+.scw-dado { --dado: 60px; --ic: calc(var(--dado) * 1.12); display: grid; grid-template-columns: var(--ic) minmax(0, 1fr); column-gap: calc(var(--dado) * .26); align-content: start; }
+.scw-dado > * { grid-column: 2; }
+.scw-dado__icone { grid-area: 1 / 1; align-self: center; width: var(--ic); height: var(--ic); position: relative; z-index: 1; }
+.scw-raiz .scw-dado__numero { grid-row: 1; margin: 0; font: 900 var(--dado)/1.04 var(--scw-font-slab); letter-spacing: -.02em; white-space: nowrap; }
+.scw-dado__numero > span { display: inline-block; }
+.scw-dado__numero small { margin-right: .14em; font-size: .5em; letter-spacing: 0; }
+.scw-raiz .scw-dado__frase { margin: 0; font: 900 22px/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-raiz .scw-dado__texto { margin: 6px 0 0; font: 400 17px/1.4 var(--scw-font-texto); text-wrap: pretty; }
+
+/* Entrada, uma vez: o ícone cai, assenta e o número sai de trás dele. */
+@media (prefers-reduced-motion: no-preference) {
+  .scw-dado { --espera: 0ms; }
+  .scw-dado[data-estado="espera"] > * { opacity: 0; }
+  .scw-dado[data-estado="visto"] .scw-dado__icone { transform-origin: 50% 92%; animation: scw-dado-cai 760ms var(--espera) both; }
+  .scw-dado[data-estado="visto"] .scw-dado__numero > span { animation: scw-dado-sai 780ms cubic-bezier(.2, .85, .25, 1) calc(var(--espera) + 430ms) both; }
+  .scw-dado[data-estado="visto"] :is(.scw-dado__frase, .scw-dado__texto) { animation: scw-dado-texto 520ms cubic-bezier(.3, .1, .2, 1) calc(var(--espera) + 780ms) both; }
+  @media (min-width: 901px) { .scw-dado { --espera: calc(var(--ordem) * 240ms); } }
+}
+@keyframes scw-dado-cai {
+  0% { opacity: 0; transform: translateY(-80%) rotate(-9deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  18% { opacity: 1; }
+  52% { transform: translateY(0) rotate(0) scale(1.12, .84); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  74% { transform: translateY(-7%) scale(.96, 1.05); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes scw-dado-sai {
+  0% { opacity: 0; transform: translateX(-.75em); clip-path: inset(-.2em 100% -.2em .5em); }
+  12% { opacity: 1; }
+  100% { opacity: 1; transform: none; clip-path: inset(-.2em -.2em -.2em -.2em); }
+}
+@keyframes scw-dado-texto { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

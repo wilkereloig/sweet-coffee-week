@@ -9,11 +9,10 @@
  * Nada aqui é dado: os números vêm de festivalFacts.js (os do festival e os da
  * edição Cartoon), as falas de participar.js e as respostas de faqCentral.js.
  */
-import { festivalFacts as F, edicaoCartoon as C, partesDoFato, textoDoFato } from '../festivalFacts.js'
+import { festivalFacts as F, edicaoCartoon as C, partesDoFato } from '../festivalFacts.js'
 import FAQ from '../faqCentral.js'
 
 const br = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
-const escrito = (f) => `${f.antes || ''}${br(f.value, f.decimais)}${f.depois || ''}`
 
 /* Entrada. "Próximas edições" (Wilker, 03/11/2026): a participação é sobre as
    que vêm; nenhuma data aparece antes de a edição ser anunciada. */
@@ -53,14 +52,16 @@ export const ALCANCE = {
   nota: `Visualizações ${F.igViewsPerfil.periodo}. Combos e valor: estimativa da organização para as ${F.editions.value} edições, de ${F.firstYear} a 2026.`,
 }
 
-/* 04 Mosaico (B5): o público na porta. Os números dos cards são da Cartoon. */
+/* 04 O público na porta: só os dados, sem foto nem card (Wilker, 24/12). O total é das
+   edições; os outros três são da mais recente. Número por extenso, com os zeros. */
 export const PUBLICO = {
   titulo: 'Gente que sai de casa para provar.',
-  destaque: { numero: textoDoFato(F.revenue, { longo: true }), frase: 'movimentados nas casas', texto: `Estimativa da organização para as ${F.editions.value} edições.` },
-  cards: [
-    { area: 'casas', desenho: 'pessoas', numero: escrito(C.avaliacoes), frase: 'avaliações dos combos', texto: 'Na edição Cartoon.' },
-    { area: 'prova', desenho: 'estrela', numero: escrito(C.notaMedia), frase: 'de nota média', texto: 'Com 63% de notas 10.' },
-    { area: 'natal', desenho: 'pin', numero: escrito(C.leiturasQr), frase: C.leiturasQr.mede, texto: 'Na edição Cartoon.' },
+  total: { icone: 'moedas', viva: '#FDBB1A', antes: '+R$', inteiro: br(F.revenue.value * 1e6), frase: 'movimentados nas casas', texto: `Estimativa da organização para as ${F.editions.value} edições.` },
+  edicao: 'Só na edição Cartoon',
+  dados: [
+    { icone: 'avaliacao', viva: '#01AFCC', inteiro: br(C.avaliacoes.value), frase: 'avaliações dos combos', texto: `Feitas por ${br(C.avaliadores.value)} pessoas.` },
+    { icone: 'estrela', viva: '#F10767', inteiro: br(C.notaMedia.value, 1), frase: 'de nota média, de 0 a 10', texto: `${C.notas10.value}% das notas foram 10.` },
+    { icone: 'pin', viva: '#FF4810', antes: '+', inteiro: br(C.leiturasQr.value * 1e3), frase: C.leiturasQr.mede },
   ],
 }
 

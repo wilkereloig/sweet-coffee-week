@@ -155,9 +155,9 @@
 
 @media (min-width: 901px) {
   /* ---------------------------------------------------------------- Tema a tema
-     No computador divide a tela com os números (home-b.css): 6 × 3. */
+     No computador divide a tela com os números (home-b.css): 9 × 2. */
   .scw-raiz .hm-temas .scw-tit { max-width: 26ch; margin-bottom: clamp(16px, 3.4svh, 34px); }
-  .scw-raiz .hm-selos.hm-selos { --selo: min(100%, calc((var(--tela-util) - 15.4svh) / 3 - clamp(70px, 8.3svh, 80px))); }
+  .scw-raiz .hm-selos.hm-selos { --selo: min(100%, max(46px, calc(21svh - 74px - var(--scw-aviso-h, 0px) / 2))); grid-template-columns: repeat(9, minmax(0, 1fr)); }
   .scw-raiz .hm-selos a { grid-template-columns: minmax(0, 1fr); }
   .scw-raiz .hm-selos__peca { width: var(--selo); margin-bottom: 6px; }
   .scw-raiz .hm-selos__tema { font-size: clamp(16px, min(1.2vw, 2.2svh), 20px); line-height: 1.1; }

@@ -3,12 +3,12 @@ import { festivalFacts as F, partesDoFato } from '../../../data/festivalFacts'
 import { NATAL as T } from '../../../data/conteudo/home'
 import { TituloSecao } from '../../../components/TituloSecao'
 import { Botao } from '../../../components/Botao'
+import { Dado } from '../../../components/blocos/Dado'
 
 /* ============================================================================
-   Os números do festival (Wilker 22/12: "mostre os dados de maneira que dê
-   impacto ao número"). O número vai por extenso, com todos os zeros, e os
-   algarismos giram até parar ao entrar na tela. Os três juntos,
-   sem foto (Wilker, 24/12: "não precisa ter foto nos dados"). A volta das marcas (66%) saiu: não interessa ao público.
+   Os números do festival, na faixa embaixo dos selos (Wilker, 24/12: duas linhas,
+   sem card colorido, com ícone). Número por extenso, com todos os zeros; ícone e
+   animação do bloco Dado. A volta das marcas (66%) saiu: não interessa ao público.
    Dado de festivalFacts (fonte única). CSS: `.hm-gr*` em scw-home.css.
    ========================================================================= */
 const MIL = { mil: 1e3, milhões: 1e6 }
@@ -17,51 +17,15 @@ const ITENS = T.numeros
   .filter((n) => n.partes)
   .map((n) => ({ ...n, antes: n.partes.antes.trim(), inteiro: (n.fato.value * (MIL[n.fato.unit] || 1)).toLocaleString('pt-BR') }))
 
-/* Cada algarismo é uma coluna que dá uma volta inteira e para no seu valor. */
-function Algarismos({ texto }) {
-  let k = 0
-  return [...texto].map((c, i) => {
-    if (!/\d/.test(c)) return <span key={i}>{c}</span>
-    const fim = 10 + Number(c)
-    return (
-      <span key={i} className="hm-gr__roda" style={{ '--fim': fim, '--k': k++ }}>
-        <span>{Array.from({ length: fim + 1 }, (_, n) => <i key={n}>{n % 10}</i>)}</span>
-      </span>
-    )
-  })
-}
-
-function Faixa({ n }) {
-  const ref = React.useRef(null)
-  const [estado, setEstado] = React.useState('pronto') // pronto | espera | visto
-  React.useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    setEstado('espera')
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setEstado('visto'); io.disconnect() } }, { threshold: 0.35 })
-    io.observe(ref.current)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <li ref={ref} className={`hm-gr__faixa hm-gr__faixa--${n.chave}`} data-estado={estado}>
-      <p className="hm-gr__numero">
-        <span className="scw-sr">{n.antes}{n.inteiro}</span>
-        <span aria-hidden="true">{n.antes && <small>{n.antes}</small>}<Algarismos texto={n.inteiro} /></span>
-      </p>
-      <p className="hm-gr__mede">{n.mede}</p>
-      {n.escala && <p className="hm-gr__escala">{n.escala}</p>}
-    </li>
-  )
-}
-
 export function NaCidade({ ir }) {
   return (
     <section className="scw-secao hm-gr" aria-labelledby="hm-natal-titulo">
-      <TituloSecao id="hm-natal-titulo" desenho="combo" cor="#FEF0DD" det="#FDBB1A">{T.titulo}</TituloSecao>
-      <ul className="hm-gr__lista">{ITENS.map((n) => <Faixa key={n.chave} n={n} />)}</ul>
-      <div className="hm-gr__fim">
-        <p>{T.nota}</p>
-        <Botao desenho="estrela" className="d-curiosidades" href="/curiosidades" onClick={ir('/curiosidades')}>{T.botao}</Botao>
-      </div>
+      <TituloSecao id="hm-natal-titulo" desenho="historico" cor="#FEF0DD" det="#F10767">{T.titulo}</TituloSecao>
+      <ul className="hm-gr__lista">
+        {ITENS.map((n, i) => <Dado key={n.chave} className={`hm-gr__dado--${n.chave}`} ordem={i} icone={n.icone} tinta="#FEF0DD" viva={n.cor} antes={n.antes} inteiro={n.inteiro} frase={n.mede} texto={n.escala} />)}
+      </ul>
+      <p className="hm-gr__nota">{T.nota}</p>
+      <Botao desenho="estrela" className="d-curiosidades" href="/curiosidades" onClick={ir('/curiosidades')}>{T.botao}</Botao>
     </section>
   )
 }

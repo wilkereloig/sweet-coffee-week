@@ -468,21 +468,11 @@
 
 /* Os números por extenso, uma faixa por número (Wilker 22/12). */
 .hm-gr { background: var(--scw-choco); color: var(--scw-creme); }
-.scw-raiz .hm-gr__lista { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
-.hm-gr__faixa { position: relative; display: flex; flex-direction: column; justify-content: center; background: var(--scw-amarelo); color: var(--scw-choco); }
-.hm-gr__faixa--revenue { background: var(--scw-ciano); }
-.hm-gr__faixa--participations { background: var(--scw-laranja); }
-.scw-raiz .hm-gr__numero { margin: 0; font: 900 13cqw/1.12 var(--scw-font-slab); letter-spacing: -.02em; white-space: nowrap; }
-.hm-gr__numero small { margin-right: .12em; font-size: .5em; letter-spacing: 0; }
-.hm-gr__roda { display: inline-block; height: 1.12em; overflow: hidden; vertical-align: bottom; }
-.hm-gr__roda > span { display: block; translate: 0 calc(var(--fim) * -1.12em); }
-.hm-gr__roda i { display: block; height: 1.12em; font-style: normal; text-align: center; }
-[data-estado="espera"] .hm-gr__roda > span { translate: 0 0; }
-[data-estado="visto"] .hm-gr__roda > span { transition: translate calc(1300ms + var(--k) * 170ms) cubic-bezier(.3, .1, .15, 1); }
-.scw-raiz .hm-gr__mede { margin: .1em 0 0; font: 900 24px/1.15 var(--scw-font-slab); text-wrap: balance; }
-.scw-raiz .hm-gr__escala { margin: 6px 0 0; font: 400 17px/1.4 var(--scw-font-texto); text-wrap: pretty; }
-.hm-gr__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(24px, 2.6vw, 36px); }
-.hm-gr__fim p { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); }
+.scw-raiz .hm-gr__lista { display: grid; margin: 0; padding: 0; list-style: none; }
+.hm-gr__dado--combosSold .scw-dado__numero { color: var(--scw-laranja); }
+.hm-gr__dado--revenue .scw-dado__numero { color: var(--scw-amarelo); }
+.hm-gr__dado--participations .scw-dado__numero { color: var(--scw-ciano); }
+.scw-raiz .hm-gr__nota { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); }
 .hm-viveu__acao { margin-top: clamp(26px, 2.8vw, 40px); }
 
 /* Quero participar: três portas que se abrem (Wilker 22/12). */
