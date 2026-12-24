@@ -186,10 +186,14 @@ export function edicaoDaRota(path = '', edicoes = []) {
   return m && edicoes.some((e) => e.code === m[1]) ? m[1] : null
 }
 
+/* A mesma ordem em toda edição, a da Cartoon: a categoria está sempre no mesmo lugar. */
+const ORDEM_CATEGORIAS = ['Melhor Combo', 'Melhor Doce', 'Melhor Salgado', 'Melhor Bebida', 'Melhor Sabor', 'Melhor Criatividade', 'Melhor Apresentação', 'Encantamento em Loja', 'Melhor Atendimento']
+const lugarDa = (c) => { const n = ORDEM_CATEGORIAS.indexOf(c.nome); return n < 0 ? ORDEM_CATEGORIAS.length : n }
+
 /** Duas categorias com o mesmo nome no mesmo júri (Take Away e Delivery, em
  *  2020.1) voltam ao nome que tiveram na edição. */
 export function catsComNome(cats) {
-  return cats.map((c) => {
+  return cats.slice().sort((a, b) => lugarDa(a) - lugarDa(b)).map((c) => {
     const repete = cats.some((o) => o !== c && o.nome === c.nome && o.trilha === c.trilha)
     return repete ? { ...c, nome: c.nomeOriginal || c.nome } : c
   })

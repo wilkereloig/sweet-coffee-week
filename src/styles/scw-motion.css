@@ -252,7 +252,7 @@
   /* links de texto com filete ou seta: não escalam (o texto borra), escurecem */
   .hm-link:active,
   .hm-imprensa__toggle:active,
-  .f2-realiza__cta:active,
+  .f2-realiza__cta:active { opacity: .62; }
 }
 
 /* ============================================================================

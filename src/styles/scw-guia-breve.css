@@ -1,5 +1,6 @@
-/* O Guia da Doçura antes da primeira casa (23/12/2026): a bússola aponta. */
-.scw-raiz .gb-abre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(28px, 4vw, 80px); min-height: min(100svh, 980px); padding: 150px var(--scw-trilho, 20px) clamp(40px, 4vw, 72px); background: var(--scw-bege); color: var(--scw-choco); }
+/* O Guia da Doçura antes da primeira casa (23/12/2026): a bússola aponta.
+   Tamanho de cada tela: telas/guia.css. */
+.scw-raiz .gb-abre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(28px, 4vw, 80px); padding-inline: var(--scw-trilho, 20px); background: var(--scw-bege); color: var(--scw-choco); }
 .scw-raiz .gb-abre h1 { margin: 0; text-wrap: balance; }
 .scw-raiz .gb-abre .scw-lead { max-width: 44ch; margin: 20px 0 30px; }
 
@@ -18,7 +19,7 @@
 .gb-bussola__pausa:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
 
 .scw-raiz .gb-fazer ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.gb-fazer li { display: flex; flex-direction: column; align-items: flex-start; min-height: clamp(280px, 24vw, 400px); padding: clamp(24px, 2.4vw, 40px); border-radius: var(--scw-r); background: var(--card); color: var(--scw-choco); }
+.gb-fazer li { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 2.4vw, 40px); border-radius: var(--scw-r); background: var(--card); color: var(--scw-choco); }
 .gb-fazer [data-cor="amarelo"] { --card: var(--scw-amarelo); }
 .gb-fazer [data-cor="ciano"] { --card: var(--scw-ciano); }
 .gb-fazer [data-cor="laranja"] { --card: var(--scw-laranja); }
@@ -26,10 +27,9 @@
 .scw-raiz .gb-fazer li p { max-width: 34ch; margin: 10px 0 0; color: inherit; font: 400 clamp(17px, 1.25vw, 20px)/1.4 var(--scw-font-texto); }
 
 @media (max-width: 900px) {
-  .scw-raiz .gb-abre { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 172px; }
+  .scw-raiz .gb-abre { grid-template-columns: minmax(0, 1fr); }
   .gb-bussola { width: min(100%, 560px); }
 }
-@media (max-width: 900px) { .scw-raiz .gb .scw-passos__foto { aspect-ratio: 1; } .scw-raiz .gb .scw-passos__foto img { object-position: 50% 82%; } }
 @media (max-width: 700px) {
   .gb-bussola li { width: 27cqw; }
   .scw-raiz .gb-fazer ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }

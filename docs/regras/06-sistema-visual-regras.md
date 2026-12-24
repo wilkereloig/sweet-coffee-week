@@ -19,7 +19,7 @@ Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = ar
 - `body.route-*`: home amarelo/choco · edicoes laranja/choco · historico-awards roxo/creme · participar cyan/choco · apoiar marrom/creme · contato bege/choco (`--scw-pagina` / `--scw-pagina-tinta`; Contato também `--scw-pagina-sobre-creme`). (06a · 6.2)
 - Nenhuma página repete a cor da vizinha. (06a · 6.2)
 - A cor da página aparece em dois pontos: pill ativa do menu e chapa do herói; não recriar a barra de 5px sob o cabeçalho. (06a · 6.2)
-- **Rodapé** (Wilker, 23/12; `scw-rodape.css`): borda de onda do selo, a frase "Quando tem Sweet & Coffee Week, Natal vira a cidade mais doce do Brasil.", portas na cor de cada página e a assinatura. **Aviso de cookies** (`scw-cookies.css`): cartão amarelo no computador; no celular, tira de uma linha colada na barra de abas, sem cobrir botão da página.
+- **Rodapé** (Wilker, 23/12; `scw-rodape.css`): borda de onda do selo, a frase "Quando tem Sweet & Coffee Week, Natal vira a cidade mais doce do Brasil.", portas na cor de cada página e a assinatura. **Aviso de cookies** (`scw-cookies.css`): caixa amarela de uma linha no computador; no celular, tira colada na barra de abas, sem cobrir botão da página.
 - Superfície escura fixa (rodapé, folha do menu) usa `pageColorDark()` de `nav.jsx`; a barra de abas do celular usa `--scw-pagina`/`--scw-pagina-tinta`. (06a · 6.2)
 - `PAGE_COLORS` / `MENU_ESCURO` em `src/components/nav.jsx` espelham o CSS: mudou um, muda o outro no mesmo commit. (06a · 6.2, 10 · 10.7)
 - Herói usa `--scw-heroi` / `--scw-heroi-tinta`; só a Home segue chocolate. (06a · 6.2)
@@ -74,14 +74,14 @@ Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = ar
 - Style inline vence media query: enquadramento diferente por tela manda `--foco` e `--foco-mobile` (como `HeroFotos.jsx`). (06a · 6.9, 10 · 10.4)
 - Fotos vêm de `heroPhotos(rota)` em `imageLibrary.js`, crossfade de 6,2s por `useCrossfade.js` (decodifica a próxima, pausa com aba oculta, respeita reduced-motion, pausa manual). (06a · 6.9)
 - Fotos com painel do Sebrae (`participantes-lojas/01` e `03`, `sweet-lovers/01` e `02`) não entram em herói. (06a · 6.9)
-- Degradê linear em alpha lê como faixa dura: rampa de ao menos TRÊS paradas; `.scw-header__veu` usa scrim de 12 paradas, topo a .48, zerando em 70%. (06a · 6.9, 10 · 10.4)
+- Degradê linear em alpha lê como faixa dura: rampa de ao menos TRÊS paradas. (06a · 6.9, 10 · 10.4)
 
 ## Componentes
 
 - Peça de 2+ páginas vira `.scw-*` em `scw-2026.css`; de uma só fica no CSS da página com prefixo (`.hm-` `.edx-` `.swa-` `.ctt-` `.pa-`). (06b · 6.10)
 - `.scw-casca-base`: fixa, `rgba(43,14,6,.96)`, `blur(14px)`, filete creme .14; usada por `MobileTabBar.jsx` (5 abas, ≤900px) e pela barra da `/em-breve`; folha "mais" `.scw-folha*` em `MobileMenu.jsx`. (06b · 6.10)
 - Blocos: `.scw-secao` (`--creme|bege|choco|marrom|compacta`), `.scw-card`, `.scw-btn`, `.scw-pill` (`--bege|pagina`), `.scw-rotulo` (`--micro|com-icone`), `.scw-foto`, `.scw-abas`/`.scw-aba`, `.scw-campo`, `.scw-marquee`, `.scw-reserva`, `.scw-destaque`. (06b · 6.10)
-- O aviso não cobre a ação dos heróis (`tests/casca-institucional.mjs`); altura em `--scw-aviso-h`, peça presa à base declara `--scw-base-ocupada` com `useReservaDaBase`. (06b · 6.10)
+- O aviso de cookies não cobre botão (24/12): caixa amarela de uma linha no computador, tira sobre a barra no celular; a altura vai para `--scw-aviso-h`, e `--tela-pe` a desconta (`tests/casca-institucional.mjs`). Peça presa à base declara `--scw-base-ocupada` com `useReservaDaBase`. (06b · 6.10)
 - Entrada do painel (`AccessDialog.jsx`, `scw-acesso.css`, texto em `conteudo/acesso.js`; Wilker 23/12): folha no celular (92svh), gaveta de 560px à direita no computador. Duas portas do mesmo tamanho com foto real, organização amarela e participante ciano; o login herda a cor da porta. Entrada 340ms, saída 260ms.
 - **Mouse sobre foto clicável: zoom 1.04 em 900ms**, igual no site todo (23/12); só o mosaico segue o cursor. Mudança de cor e forma: `--mo-rapido` (260ms), nunca menos, nunca linear.
 - Piso de toque: 44px em todo controle (o real, não a linha que o contém), 46px em pílula de card, 54px no herói. (06b · 6.10, 10 · 10.2)
@@ -98,6 +98,20 @@ Origem: 06a = cor/tipo/heróis · 06b = componentes/imagens/movimento · 10 = ar
 - Coerência: edição mostra fotos da edição; participante o participante; Sweet Awards a peça premiada; herói o assunto da página. (06b · 6.12)
 - Nada gerado por IA entra como registro do festival; na dúvida, ampliar e ler o texto. (06b · 6.12)
 - Sem imagem: `.scw-reserva` (moldura editorial, "Foto pendente"/"Galeria pendente"); nunca vazio, imagem externa, hotlink ou esconder. (06b · 6.12)
+
+## Tela a tela (Wilker, 24/12/2026)
+- Cada seção preenche a tela e cabe nela, no computador e no celular; a rolagem leva, com suavidade, à seguinte. Seção = `data-tela` (ou `data-tela="coluna"`, que centra o conteúdo). Seção nova nasce assim.
+- Quem move: mouse e teclado = `src/hooks/useTelas.js` (uma volta da roda = uma seção, 850 ms; seção mais alta anda por dentro antes de passar); toque = `scroll-snap` em `scw-telas.css`. Fora: movimento reduzido, janela baixa, modal aberto, `data-rolagem-livre` e páginas sem `data-tela` no `<main>` (documentos legais rolam normalmente).
+- O encaixe só liga com `html:has(main [data-tela])`: contando o rodapé, a página abria no fim no celular.
+- Medidas: `--tela`, `--tela-topo`, `--tela-pe`, `--tela-util`. Ajuste de cada página em `src/styles/telas/<área>.css`. Quem absorve a altura é a foto, não o vazio.
+- **O que troca fica com o que é trocado** (Wilker, 24/12): edição, assunto, categoria ou casa se escolhe na MESMA tela do conteúdo; trocar nunca rola a página nem obriga a ir e voltar. E seções afins dividem a mesma tela: menos telas, mais cheias, sem amontoar.
+- Galeria: `.scw-faixa` com `--cabem` (itens INTEIROS, nunca pedaço do próximo) + `<ControleFaixa>` logo abaixo (setas de 44 px, "2 de 4", barra). Substitui a faixa "com o próximo aparecendo" de 12/12.
+- **O menu se apresenta** (Wilker, 24/12): ao abrir ou atualizar, ícone + nome por 3,2 s e recolhe (`scw-menu-apresenta` em `nav.jsx`); no celular, a barra de abas faz o mesmo. Trocar de página não repete.
+- **Guia da rolagem** (Wilker, 24/12): `src/components/GuiaTelas.jsx`, na casca, vale para toda página com `data-tela`. Abertura = seta no pé, que some ao rolar; da segunda tela em diante, no computador, régua à direita (um traço por tela, seta da próxima). No celular só a seta, na borda da barra de abas. Página nova não faz nada.
+- **Abertura com foto** (Wilker, 24/12: "título maior com a quebra maior"): letra e quebra do título, texto e botões moram só em `src/styles/scw-heroi.css`. Título em três linhas ocupando o painel, sem encostar na foto; a ficha só entra em janela com mais de 1000 px de altura. Frase nova: conferir a quebra nas seis janelas.
+- **Card de foto é galeria** (Wilker, 24/12): `src/components/GaleriaCard.jsx`: carrossel com barrinha embaixo (um traço por foto), arrasta, clica ou passa sozinho. Na grade, um relógio só (`useRodizio`) anda um card por vez, com a pausa no card grande. Foto nova = mais um item na lista em `imageLibrary.js`; com uma foto só, sem barrinha.
+- "Voltar ao topo" só aparece no rodapé. No computador o cabeçalho fica compacto depois da abertura; **menu sem sombra** (Wilker, 24/12): nada de degradê no topo, os ícones ficam numa cápsula chocolate lisa. Seção com `data-marca` (cada edição) põe a própria logo no lugar da do festival no cabeçalho; no celular ela fica no painel.
+- Conferir: `npm run test:telas` (nove páginas, seis janelas; `-- --rolar` testa a roda, `-- --print=pasta` guarda capturas). 375x553 (iPhone SE) só avisa altura.
 
 ## Responsividade
 

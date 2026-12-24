@@ -5,6 +5,8 @@ import { fotosHome } from '../../../data/imageLibrary'
 import { TituloSecao } from '../../../components/TituloSecao'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Botao } from '../../../components/Botao'
+import { ControleFaixa } from '../../../components/ControleFaixa'
+import { useCelular } from '../useHome'
 
 /* ============================================================================
    Os números do festival (Wilker 22/12: "mostre os dados de maneira que dê
@@ -62,10 +64,13 @@ function Faixa({ n }) {
 }
 
 export function NaCidade({ ir }) {
+  const celular = useCelular()
+  const lista = React.useRef(null)
   return (
-    <section className="scw-secao hm-gr" aria-labelledby="hm-natal-titulo">
+    <section className="scw-secao hm-gr" data-tela={celular ? 'coluna' : undefined} aria-labelledby="hm-natal-titulo">
       <TituloSecao id="hm-natal-titulo" desenho="combo" cor="#FEF0DD" det="#FDBB1A">{T.titulo}</TituloSecao>
-      <ul className="hm-gr__lista">{ITENS.map((n) => <Faixa key={n.chave} n={n} />)}</ul>
+      <ul ref={lista} className="hm-gr__lista scw-faixa">{ITENS.map((n) => <Faixa key={n.chave} n={n} />)}</ul>
+      <ControleFaixa alvo={lista} nome="números" />
       <div className="hm-gr__fim">
         <p>{T.nota}</p>
         <Botao desenho="estrela" className="d-curiosidades" href="/curiosidades" onClick={ir('/curiosidades')}>{T.botao}</Botao>

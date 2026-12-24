@@ -129,7 +129,7 @@ export function NavPrincipal({ route, aoNavegar }) {
             onPointerEnter={() => precarregar(l.id)}
             onFocus={() => precarregar(l.id)}
             style={{
-              '--scw-nav-cor': c.menu,
+              '--scw-nav-cor': pageColorDark(l.id),
               '--scw-nav-tinta': c.tinta,
               '--scw-nav-hover': hoverColor(l.id),
             }}
@@ -146,6 +146,15 @@ export function NavPrincipal({ route, aoNavegar }) {
     </nav>
   )
 }
+
+/*
+ * O menu se apresenta (Wilker, 24/12): ao abrir ou atualizar a página, cada
+ * ícone aparece com o nome; 3 segundos depois recolhe. A classe entra já no
+ * carregamento do módulo, para a primeira pintura vir aberta. Trocar de página
+ * dentro do site não repete. CSS em scw-telas.css (topo e barra do celular).
+ */
+const MENU_ABERTO = 'scw-menu-apresenta'
+if (typeof document !== 'undefined') document.documentElement.classList.add(MENU_ABERTO)
 
 /*
  * `apenasAcesso` — cabeçalho reduzido ao botão de acesso, para a landing
@@ -168,11 +177,20 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
   // logo transbordando metade abaixo da linha) é regra estrutural do §4.1 e
   // encolher o cabeçalho tiraria a logo do lugar.
   const [rolado, setRolado] = React.useState(false)
+  /* Seção com `data-marca` (cada edição, em Edições) veste o cabeçalho com a
+     própria logo (Wilker, 24/12): sai uma, entra a outra, no mesmo lugar. */
+  const [marca, setMarca] = React.useState(null)
   React.useEffect(() => {
     let pedido = 0
     const medir = () => {
       pedido = 0
       setRolado(window.scrollY > 40)
+      const meio = window.innerHeight / 2
+      const dona = [...document.querySelectorAll('main [data-marca]')].find((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top <= meio && r.bottom > meio
+      })
+      setMarca(dona ? dona.dataset.marca : null)
     }
     const aoRolar = () => { if (!pedido) pedido = window.requestAnimationFrame(medir) }
     medir()
@@ -181,6 +199,11 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
       window.removeEventListener('scroll', aoRolar)
       if (pedido) window.cancelAnimationFrame(pedido)
     }
+  }, [route])
+
+  React.useEffect(() => {
+    const t = setTimeout(() => document.documentElement.classList.remove(MENU_ABERTO), 3200)
+    return () => clearTimeout(t)
   }, [])
 
   const go = (href) => (e) => {
@@ -190,12 +213,17 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
   }
 
   return (
-    <header className={'scw-header' + (rolado ? ' is-rolado' : '') + (apenasAcesso ? ' scw-header--so-acesso' : '') + (semNav ? ' scw-header--sem-nav' : '')}>
+    <header className={'scw-header' + (rolado ? ' is-rolado' : '') + (marca ? ' tem-marca-edicao' : '') + (apenasAcesso ? ' scw-header--so-acesso' : '') + (semNav ? ' scw-header--sem-nav' : '')}>
       <div className="scw-header__veu" aria-hidden="true" />
       <div className="scw-header__linha">
         {!apenasAcesso && (
         <a href={INICIO_INSTITUCIONAL} className="scw-marca" onClick={go(INICIO_INSTITUCIONAL)}>
           <img src={MARCA_SCW} alt="Sweet & Coffee Week" />
+        </a>
+        )}
+        {marca && (
+        <a href={INICIO_INSTITUCIONAL} className="scw-marca-edicao" onClick={go(INICIO_INSTITUCIONAL)} aria-label="Sweet &amp; Coffee Week, início">
+          <img key={marca} src={marca} alt="" />
         </a>
         )}
 

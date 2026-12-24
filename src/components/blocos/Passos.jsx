@@ -1,5 +1,6 @@
 import React from 'react'
 import { TituloSecao } from '../TituloSecao'
+import { ControleFaixa } from '../ControleFaixa'
 import IconeSCW from '../IconeSCW'
 import { FotoAcervo } from '../FotoAcervo'
 
@@ -11,13 +12,15 @@ import { FotoAcervo } from '../FotoAcervo'
    `passos` = [{ desenho, titulo, texto }]; `children` vem depois da lista.
    `foto` (opcional): a foto fica à esquerda, presa, e os passos descem ligados
    por uma linha à direita (Quero participar, 23/12).
+   `tela` = valor de data-tela; `faixa` = a lista desliza, com controle (24/12).
    ========================================================================= */
-export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto', det = '#F10767', passos, foto, children }) {
+export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto', det = '#F10767', passos, foto, tela, faixa = false, children }) {
+  const lista = React.useRef(null)
   return (
-    <section id={ancora} className={`scw-secao scw-passos ${foto ? 'scw-passos--foto ' : ''}${className}`.trim()} aria-labelledby={id}>
+    <section id={ancora} className={`scw-secao scw-passos ${foto ? 'scw-passos--foto ' : ''}${className}`.trim()} data-tela={tela} aria-labelledby={id}>
       <TituloSecao id={id} desenho={desenho} det={det}>{titulo}</TituloSecao>
       {foto && <div className="scw-passos__foto"><FotoAcervo foto={foto} papel="cheia" /></div>}
-      <ol className="scw-passos__lista">
+      <ol className={`scw-passos__lista${faixa ? ' scw-faixa' : ''}`} ref={lista}>
         {passos.map((p, i) => (
           <li key={p.titulo}>
             <span className="scw-passos__marco" aria-hidden="true"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={36} /></span>
@@ -26,6 +29,7 @@ export function Passos({ id, ancora, className = '', titulo, desenho = 'trajeto'
           </li>
         ))}
       </ol>
+      {faixa && <ControleFaixa alvo={lista} nome="passos" />}
       {children}
     </section>
   )

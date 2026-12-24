@@ -18,7 +18,7 @@ function Campo({ chave, form, erros, mudarCampo, dica, children }) {
   const erro = erros[chave]
   const descricao = [dica && `${id}-dica`, erro && `${id}-erro`].filter(Boolean).join(' ')
   return (
-    <div className="scw-form__campo scw-form__campo--largo">
+    <div className={`scw-form__campo scw-form__campo--largo ctt-campo--${chave}`}>
       <label htmlFor={id}>{F.campos[chave].rotulo}</label>
       {dica && <p className="ctt-dica" id={`${id}-dica`}>{dica}</p>}
       {children({
@@ -41,7 +41,7 @@ export function Mensagem({ assunto }) {
   const base = { form, erros, mudarCampo }
   const c = F.campos
   return (
-    <div id="mensagem" className="ctt-mensagem">
+    <section id="mensagem" className="ctt-mensagem" data-tela="coluna" aria-label={F.titulo} data-mo-fora>
       {estado === 'ok' ? (
         <div className="ctt-mensagem__balao scw-form__feito" role="status" tabIndex={-1} ref={okRef}>
           <IconeSCW nome="sucesso" cor="#3D1308" cor2="#FEF0DD" tamanho={48} />
@@ -51,8 +51,10 @@ export function Mensagem({ assunto }) {
         </div>
       ) : (
         <div className="ctt-mensagem__balao">
-          <h2 id="ctt-form-titulo" tabIndex={-1}>{F.titulo}</h2>
-          <p className="ctt-mensagem__prazo">{F.prazo}</p>
+          <div className="ctt-mensagem__abre">
+            <h2 id="ctt-form-titulo" tabIndex={-1}>{F.titulo}</h2>
+            <p className="ctt-mensagem__prazo">{F.prazo}</p>
+          </div>
           <form className="scw-form" onSubmit={enviar} noValidate aria-busy={enviando || undefined} aria-labelledby="ctt-form-titulo">
             <Campo chave="subject" {...base}>
               {(p) => (
@@ -74,7 +76,7 @@ export function Mensagem({ assunto }) {
         </div>
       )}
       <p className="ctt-mensagem__direto">{F.direto} <LinkInstagram /></p>
-    </div>
+    </section>
   )
 }
 

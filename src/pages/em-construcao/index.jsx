@@ -12,7 +12,7 @@ function Pagina({ qual, navigate }) {
   const t = T[qual]
   const ir = (rota) => (e) => { e.preventDefault(); navigate(rota); window.scrollTo(0, 0) }
   return (
-    <main className={`emc emc--${qual}`}>
+    <main className={`emc emc--${qual}`} data-tela="">
       <div className="emc__texto">
         <h1 className="emc__titulo">{t.titulo}</h1>
         <p className="emc__frase">{t.frase}</p>

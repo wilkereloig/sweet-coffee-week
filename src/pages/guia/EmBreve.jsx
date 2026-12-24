@@ -12,14 +12,21 @@ import { TituloSecao } from '../../components/TituloSecao'
 import { Chamada } from '../../components/blocos/Chamada'
 import { Passos } from '../../components/blocos/Passos'
 import { Perguntas } from '../../components/blocos/Perguntas'
+import { TelaDupla } from '../../components/blocos/TelaDupla'
 import { useCiclo } from '../../hooks/useCiclo'
 import { INSTAGRAM_URL } from '../../config/channels'
-import { fotosGuia } from '../../data/imageLibrary'
+import { fotosGuia, sweetGiftPhotos } from '../../data/imageLibrary'
 import { ABERTURA, BREVE as T, CHAMADA, COMO, PERGUNTAS } from '../../data/conteudo/guia'
 import './icones'
 import '../../styles/scw-guia-breve.css'
+import '../../styles/telas/guia.css'
 
 const N = T.tipos.length
+/* O bolo inteiro; o alt não cita a casa, como o resto desta página. */
+const FOTO_PERGUNTAS = { ...sweetGiftPhotos().find((f) => f.src.endsWith('/08.webp')), alt: 'Bolo embalado com laço de bolinhas, em edição do Sweet & Coffee Week', position: '32% center' }
+const FOTO_PROVA = { ...fotosGuia('prova'), position: '50% 35%' } // os rostos, mesmo na faixa baixa do computador
+const semPonto = (t) => t.replace(/\.$/, '')
+const rolarPara = (el) => el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
 
 function Bussola() {
   const { ref, passo, pausado, reduzido, alternar, segurar } = useCiclo(N, 3500)
@@ -58,33 +65,40 @@ export function EmBreve({ navigate }) {
   const ir = (rota) => (e) => { e.preventDefault(); navigate?.(rota) }
   return (
     <div className="scw-pg gb">
-      <section className="gb-abre" aria-labelledby="gb-titulo" data-mo-fora>
+      <section className="gb-abre" data-tela="" aria-labelledby="gb-titulo" data-mo-fora>
         <div className="gb-abre__texto">
           <h1 id="gb-titulo" className="scw-h1">{T.titulo}</h1>
-          <p className="scw-lead">{ABERTURA.preparo.lead} {T.espera}</p>
+          <p className="scw-lead">{ABERTURA.preparo.lead} <span>{T.espera}</span></p>
           <div className="scw-acoes">
             <Botao desenho="instagram" className="d-contato" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{ABERTURA.instagram}</Botao>
-            <Botao desenho="loja" claro href="#casa" onClick={(e) => { e.preventDefault(); document.getElementById('gb-chamada')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>{ABERTURA.casa}</Botao>
+            <Botao desenho="loja" claro href="#casa" onClick={(e) => { e.preventDefault(); rolarPara(document.getElementById('gb-chamada')?.closest('[data-tela]')) }}>{ABERTURA.casa}</Botao>
           </div>
         </div>
         <Bussola />
       </section>
-      <section className="scw-secao gb-fazer" aria-labelledby="gb-fazer-titulo">
-        <TituloSecao id="gb-fazer-titulo" desenho="guia-docura">{T.fazer.titulo}</TituloSecao>
-        <ul>
-          {T.fazer.lista.map((f) => (
-            <li key={f.titulo} className="ic-anima" data-cor={f.cor}>
-              <IconeSCW nome={f.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={72} />
-              <h3>{f.titulo}</h3>
-              <p>{f.texto}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <Passos id="gb-como" className="scw-secao--bege" titulo={COMO.titulo} desenho="curadoria" passos={COMO.lista} foto={fotosGuia('prova')} />
-      <Perguntas id="gb-perguntas" titulo={PERGUNTAS.titulo} perguntas={PERGUNTAS.lista} />
-      <Chamada id="gb-chamada" titulo={CHAMADA.titulo} desenho="loja" cor="var(--scw-choco)" tinta="#FEF0DD" det="#FDBB1A"
-        acao={<Botao desenho="envelope" className="d-contato" href="/contato" onClick={ir('/contato')}>{CHAMADA.acao}</Botao>} />
+      <TelaDupla className="gb-guia" rotulo="O Guia para quem lê e para quem tem uma casa" partes={[
+        { ancora: 'fazer', nome: semPonto(T.fazer.titulo), icone: 'guia-docura', cor: 'var(--scw-creme)', conteudo: (
+          <section className="scw-secao gb-fazer" aria-labelledby="gb-fazer-titulo">
+            <TituloSecao id="gb-fazer-titulo" desenho="guia-docura">{T.fazer.titulo}</TituloSecao>
+            <ul>
+              {T.fazer.lista.map((f) => (
+                <li key={f.titulo} className="ic-anima" data-cor={f.cor}>
+                  <IconeSCW nome={f.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={72} />
+                  <h3>{f.titulo}</h3>
+                  <p>{f.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) },
+        { ancora: 'como', nome: semPonto(COMO.titulo), icone: 'curadoria', cor: 'var(--scw-bege)', conteudo: <Passos id="gb-como" faixa className="gb-como" titulo={COMO.titulo} desenho="curadoria" passos={COMO.lista} foto={FOTO_PROVA} /> },
+      ]} />
+      {/* As dúvidas e o convite a quem tem uma casa, na mesma tela. */}
+      <div className="gb-final" data-tela="">
+        <Perguntas id="gb-perguntas" className="gb-perguntas" foto={FOTO_PERGUNTAS} titulo={PERGUNTAS.titulo} perguntas={PERGUNTAS.lista} />
+        <Chamada id="gb-chamada" tela={false} titulo={CHAMADA.titulo} desenho="loja" cor="var(--scw-choco)" tinta="#FEF0DD" det="#FDBB1A"
+          acao={<Botao desenho="envelope" className="d-contato" href="/contato" onClick={ir('/contato')}>{CHAMADA.acao}</Botao>} />
+      </div>
     </div>
   )
 }

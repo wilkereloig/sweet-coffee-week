@@ -1,21 +1,24 @@
 /*
- * PÁGINA INSTITUCIONAL — "Contato" (22/12/2026). Um caminho só: escolher o
- * assunto → ver as respostas dele → escrever ali mesmo, com o assunto preenchido.
+ * PÁGINA INSTITUCIONAL — "Contato" (24/12/2026). Um caminho só: escolher o
+ * assunto e ver as respostas dele na mesma tela → escrever, com o assunto já
+ * preenchido.
  *
- *   01 Abertura     — os seis assuntos, com foto, e a busca
- *   02 Respostas    — as perguntas do assunto e, ao lado, a mensagem
+ *   01 Central      — os assuntos, a busca e as respostas (Abertura + Respostas)
+ *   02 Mensagem     — o balão com o formulário
  *   03 Quem realiza — a F2 Experience, no sistema visual dela (Wilker 15/12)
  *
  * Casca global (App.jsx); a cor da página (magenta) vem de `body.route-contato`.
  */
 import React from 'react'
 import '../../styles/scw-contato.css'
+import '../../styles/telas/contato.css'
 import FAQ_DADOS from '../../data/faqCentral'
 import { Realizadora } from '../../components/blocos/Realizadora'
+import { useMidia } from '../../components/blocos/useMidia'
 import { ASSUNTOS } from '../../data/conteudo/contato'
 import { buscarRespostas, respostasDoAssunto } from './respostas'
-import { rolarPara } from './rolar'
 import { Abertura } from './secoes/Abertura'
+import { Mensagem } from './secoes/Mensagem'
 import { Respostas } from './secoes/Respostas'
 
 /* Schema FAQPage — da MESMA fonte que a tela, com todas as perguntas (inclusive as
@@ -41,12 +44,14 @@ function useSchemaFaq() {
   }, [])
 }
 
-const verRespostas = () => requestAnimationFrame(() => rolarPara('ctt-respostas', 'ctt-respostas-titulo'))
+/* Enter na busca: o resultado já está na tela; só o foco vai para ele. */
+const verRespostas = () => document.getElementById('ctt-respostas-titulo')?.focus({ preventScroll: true })
 
 export function ContatoPage() {
   const [id, setId] = React.useState(null)
   const [tema, setTema] = React.useState(null)
   const [busca, setBusca] = React.useState('')
+  const celular = useMidia('(max-width: 900px)')
   useSchemaFaq()
 
   const assunto = ASSUNTOS.find((a) => a.id === id) || null
@@ -54,20 +59,23 @@ export function ContatoPage() {
     setId(novo)
     setTema(ASSUNTOS.find((a) => a.id === novo)?.cats?.[0] || null)
     setBusca('')
-    verRespostas()
   }
 
   return (
     <div className="scw-pg scw-pg--contato">
-      <Abertura assunto={busca.trim() ? null : id} escolher={escolher} busca={busca} mudarBusca={setBusca} verBusca={verRespostas} />
-      <Respostas
-        assunto={assunto}
-        tema={tema}
-        mudarTema={setTema}
-        busca={busca}
-        limparBusca={() => setBusca('')}
-        lista={busca.trim() ? buscarRespostas(busca) : respostasDoAssunto(assunto, tema)}
-      />
+      <section id="ctt-assuntos" className="ctt-central" data-tela="" aria-labelledby="ctt-titulo" data-mo-fora>
+        <Abertura celular={celular} assunto={busca.trim() ? null : id} escolher={escolher} busca={busca} mudarBusca={setBusca} verBusca={verRespostas} />
+        <Respostas
+          aba={!celular && !busca.trim() && id ? `ctt-aba-${id}` : null}
+          assunto={assunto}
+          tema={tema}
+          mudarTema={setTema}
+          busca={busca}
+          limparBusca={() => setBusca('')}
+          lista={busca.trim() ? buscarRespostas(busca) : respostasDoAssunto(assunto, tema)}
+        />
+      </section>
+      <Mensagem assunto={assunto} />
       <Realizadora id="ctt-f2" comContato />
     </div>
   )

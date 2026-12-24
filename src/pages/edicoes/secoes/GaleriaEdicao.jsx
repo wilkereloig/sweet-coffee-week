@@ -1,9 +1,11 @@
 import React from 'react'
+import { ControleFaixa } from '../../../components/ControleFaixa'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
 import { TEXTOS } from '../../../data/conteudo/edicoes'
 import { SetaVolta, Xis } from '../icones'
 import { teclaDaGaleria } from '../teclado'
+import { useCelular } from '../useCelular'
 import { instagramDaMarca } from '../../../data/imageLibrary'
 
 /*
@@ -11,11 +13,11 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
  * nome da marca; nas edições em que o acervo não liga foto e marca (2016,
  * 2017.1, 2018.2), os 11–12 registros da edição, sem nome.
  *
- * Computador: a foto grande num visor 5:4, quadrado nas edições de foto em pé (`cover`, com o ponto focal) e,
+ * Computador: a foto grande num visor 5:4, ou 4:5 nas edições de foto em pé (`cover`, com o ponto focal) e,
  * ao lado, os controles, o nome da marca e o mural com todas as fotos. O mural
  * termina na mesma linha da foto grande, com 11 ou com 34 fotos (`linhasDoMural`).
- * Celular: as fotos passam com o dedo, a seguinte aparecendo na borda; é a
- * rolagem nativa da faixa, sem capturar gesto.
+ * Celular: uma foto inteira por vez, passada com o dedo (rolagem nativa da
+ * faixa) ou pelo controle embaixo dela (ControleFaixa).
  *
  * Só anda por escolha: sem autoplay. As setas do teclado trocam a foto apenas
  * com o foco DENTRO da galeria (`data-teclas-proprias`) — a página não captura
@@ -26,18 +28,6 @@ import { instagramDaMarca } from '../../../data/imageLibrary'
  * Tab fica dentro, ←/→ trocam a foto, e o foco volta para a foto ao fechar.
  */
 const pad2 = (n) => String(n).padStart(2, '0')
-const CELULAR = '(max-width: 900px)'
-
-function useCelular() {
-  const [sim, setSim] = React.useState(() => window.matchMedia(CELULAR).matches)
-  React.useEffect(() => {
-    const m = window.matchMedia(CELULAR)
-    const f = () => setSim(m.matches)
-    m.addEventListener('change', f)
-    return () => m.removeEventListener('change', f)
-  }, [])
-  return sim
-}
 
 /* As fotos divididas em linhas quase iguais, sem buraco na última: 22 fotos em 5
    linhas viram 5, 5, 4, 4, 4. Devolve, para cada foto, quantas há na linha dela. */
@@ -51,6 +41,15 @@ function linhasDoMural(n, largura, altura) {
     for (let c = 0; c < k; c++) porFoto.push(k)
   }
   return { linhas, porFoto }
+}
+
+/* Edição com fotos em pé e deitadas: a que não combina com o palco entra inteira,
+   em vez de perder o doce ou a bebida no corte. */
+function inteiraSePreciso(e) {
+  const f = e.target
+  const palco = f.clientWidth / f.clientHeight
+  const foto = f.naturalWidth / f.naturalHeight
+  f.toggleAttribute('data-inteira', Math.min(palco / foto, foto / palco) < 0.68)
 }
 
 function Marca({ nome }) {
@@ -68,7 +67,6 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
   const [i, setI] = React.useState(0)
   const [antes, setAntes] = React.useState(null)      // a foto que fica embaixo enquanto a nova entra
   const [prontas, setProntas] = React.useState(() => new Set())
-  const [mexeu, setMexeu] = React.useState(false)     // 17 galerias na página: a primeira foto espera chegar perto
   const [aberta, setAberta] = React.useState(false)   // a foto inteira só baixa ao ampliar
   const [caixa, setCaixa] = React.useState([560, 480])
   const dialogo = React.useRef(null)
@@ -80,7 +78,6 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
 
   const mostrar = React.useCallback((k) => {
     if (k === i) return
-    setMexeu(true)
     setAntes(i)
     setI(k)
   }, [i])
@@ -140,7 +137,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
   }
 
   const foto = fotos[i]
-  const legenda = porMarca ? foto.marca : `Registro ${foto.indice} de ${n} · ${tema}, ${ano}`
+  const legenda = porMarca ? foto.marca : `Foto ${i + 1} de ${n} · ${tema}, ${ano}`
   const titulo = porMarca ? TEXTOS.galeriaCombos : TEXTOS.galeria
   const nomeDa = (f, k) => (porMarca ? `Combo da ${f.marca}` : `Foto ${k + 1} de ${n}`)
 
@@ -181,11 +178,8 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
   }
 
   return (
-    <section className={`edx-gal${emPe ? '' : ' is-deitada'}`} aria-labelledby={`gal-${code}`}>
-      <div className="edx-gal__cabeca">
-        <h3 id={`gal-${code}`} className="edx-gal__titulo">{titulo}</h3>
-        {nota && <p className="edx-gal__nota">{nota}</p>}
-      </div>
+    <section onLoadCapture={inteiraSePreciso} className={`edx-gal${emPe ? '' : ' is-deitada'}${porMarca ? '' : ' sem-nome'}`} aria-labelledby={`gal-${code}`}>
+      <h3 id={`gal-${code}`} className="scw-sr">{titulo}</h3>
 
       <div
         className="edx-gal__corpo"
@@ -197,7 +191,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
         onKeyDown={aoTeclar}
       >
         {celular ? (
-          <ul className="edx-gal__faixa" ref={faixa} onScroll={aoRolar}>
+          <ul className="scw-faixa edx-gal__faixa" ref={faixa} onScroll={aoRolar}>
             {fotos.map((f, k) => (
               <li key={f.src} data-atual={k === i ? '' : undefined}>
                 <button type="button" className="edx-gal__visor" ref={k === i ? palco : undefined} onClick={() => { mostrar(k); ampliar() }} aria-label={`Ampliar: ${nomeDa(f, k)}`}>
@@ -214,7 +208,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
                 key={fotos[k].src}
                 foto={fotos[k]}
                 papel="palco"
-                prioridade={mexeu}
+                prioridade
                 alt={k === i ? undefined : ''}
                 aoCarregar={() => marcarPronta(fotos[k].src)}
                 className={`edx-gal__foto${k === i ? ' is-atual' : ''}${prontas.has(fotos[k].src) ? ' is-pronta' : ''}`}
@@ -223,7 +217,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
           </button>
         )}
 
-        <div className="edx-gal__lado">
+        {celular ? <ControleFaixa alvo={faixa} nome={porMarca ? 'combos' : 'fotos'} /> : <div className="edx-gal__lado">
           <div className="edx-gal__controles">
             <button type="button" className="edx-gal__seta" aria-label="Foto anterior" onClick={() => ir(i - 1)}>
               <SetaVolta size={18} />
@@ -234,30 +228,29 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
             </button>
             <button type="button" className="edx-gal__ampliar" onClick={ampliar}>{TEXTOS.verInteira}</button>
           </div>
-          <p className="edx-sr" aria-live="polite" aria-atomic="true">{porMarca ? `${foto.marca}, foto ${i + 1} de ${n}` : `Foto ${i + 1} de ${n}`}</p>
+          <p className="scw-sr" aria-live="polite" aria-atomic="true">{porMarca ? `${foto.marca}, foto ${i + 1} de ${n}` : `Foto ${i + 1} de ${n}`}</p>
 
-          {porMarca && !celular && <div className="edx-gal__nome" key={foto.src}><Marca nome={foto.marca} /></div>}
-          {!celular && (
-            <div className="edx-gal__mural" ref={mural}>
-              <ul style={{ '--linhas': linhas }}>
-                {fotos.map((f, k) => (
-                  <li key={f.src} style={{ '--na-linha': porFoto[k] }}>
-                    <button
-                      type="button"
-                      className="edx-gal__mini"
-                      aria-label={nomeDa(f, k)}
-                      aria-current={k === i ? 'true' : undefined}
-                      onClick={() => ir(k)}
-                    >
-                      <FotoAcervo foto={f} papel="miniatura" alt="" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
+          {porMarca && <div className="edx-gal__nome" key={foto.src}><Marca nome={foto.marca} /></div>}
+          <div className="edx-gal__mural" ref={mural}>
+            <ul style={{ '--linhas': linhas }}>
+              {fotos.map((f, k) => (
+                <li key={f.src} style={{ '--na-linha': porFoto[k] }}>
+                  <button
+                    type="button"
+                    className="edx-gal__mini"
+                    aria-label={nomeDa(f, k)}
+                    aria-current={k === i ? 'true' : undefined}
+                    onClick={() => ir(k)}
+                  >
+                    <FotoAcervo foto={f} papel="miniatura" alt="" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>}
       </div>
+      {nota && <p className="edx-gal__nota">{nota}</p>}
 
       <dialog
         ref={dialogo}

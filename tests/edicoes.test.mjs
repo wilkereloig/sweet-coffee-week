@@ -108,7 +108,7 @@ test('detalhe: fotos, história, marcas e vizinhas de cada edição', () => {
       assert.ok(d.fotos.every((f) => f.src.startsWith(`/images/edicoes/${e.code}/combos/`) || (e.code === '2026.1' && f.src.startsWith('/images/combos/'))), `${e.code}: foto de outra edição`)
     } else {
       assert.ok(d.fotos.length >= 8, `${e.code}: galeria`)
-      assert.ok(d.fotosHeroi.every((h) => !d.fotos.some((f) => f.src === h.src)), `${e.code}: foto da abertura repetida na galeria`)
+      assert.ok(!d.fotos.some((f) => f.src === d.capa.src), `${e.code}: foto grande da edição repetida na galeria`)
       assert.ok(d.fotos.every((f) => f.src.startsWith(`/images/edicoes/${e.code}/`)), `${e.code}: foto de outra edição`)
     }
     assert.equal(d.participantes.length, d.n)
@@ -150,7 +150,7 @@ test('premiação: com e sem registro ficam diferentes', () => {
 
 test('a página não captura teclas nem gestos na janela', () => {
   const pasta = 'src/pages/edicoes'
-  const arquivos = ['index.jsx', 'secoes/Abertura.jsx', 'secoes/Regua.jsx', 'secoes/Edicao.jsx', 'secoes/GaleriaEdicao.jsx']
+  const arquivos = ['index.jsx', 'secoes/Abertura.jsx', 'secoes/Regua.jsx', 'secoes/Edicao.jsx', 'secoes/AEdicao.jsx', 'secoes/Lancamento.jsx', 'secoes/Participantes.jsx', 'secoes/GaleriaEdicao.jsx']
   for (const f of arquivos) {
     // só o código: o comentário que diz "sem autoplay" não conta
     const fonte = readFileSync(`${pasta}/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
@@ -158,6 +158,32 @@ test('a página não captura teclas nem gestos na janela', () => {
     assert.doesNotMatch(fonte, /onPointerDown|onTouchStart/, `${f}: arraste`)
     assert.doesNotMatch(fonte, /setInterval|autoplay/i, `${f}: troca automática`)
   }
+})
+
+test('abas: só as que a edição tem, e todo endereço antigo chega na aba certa', async () => {
+  const { abasDe, destinoDe, enderecoDe } = await import('../src/pages/edicoes/abas.js')
+  for (const e of A.EDICOES) {
+    const d = A.detalhe(e.code)
+    const abas = abasDe(d)
+    assert.deepEqual(abas.slice(0, 2), ['edicao', 'combos'])
+    assert.ok(abas.includes('marcas'))
+    assert.equal(abas.includes('podio'), d.premiacao.teve, `${e.code}: aba do pódio`)
+    assert.equal(abas.includes('lancamento'), !!d.lancamento, `${e.code}: aba do lançamento`)
+    // o endereço que a página escreve é o que ela sabe ler
+    for (const aba of abas) {
+      const url = new URL(enderecoDe(e.code, aba), 'http://x')
+      const lido = destinoDe(url.pathname, url.search, '')
+      assert.equal(lido.code, e.code)
+      assert.equal(lido.aba || 'edicao', aba)
+    }
+  }
+  // âncoras de quando cada capítulo era uma tela
+  for (const [hash, aba] of [['#podio-2023', 'podio'], ['#marcas-2023', 'marcas'], ['#apoio-2023', 'marcas'], ['#gal-2023', 'combos'], ['#historias-2023', 'edicao'], ['#ficou-2023', 'edicao'], ['#lancamento-2026.2', 'lancamento']]) {
+    assert.equal(destinoDe('/edicoes', '', hash).aba, aba, hash)
+  }
+  assert.deepEqual(destinoDe('/edicoes', '', '#podio-1999'), { code: null, aba: null })
+  assert.equal(destinoDe('/edicoes/2023', '?aba=xpto', '').aba, null)
+  assert.equal(enderecoDe('2023', 'podio', '?utm=a'), '/edicoes/2023?utm=a&aba=podio')
 })
 
 test('cada edição tem o que a história pede: marco, histórias e o que ficou', () => {

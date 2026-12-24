@@ -57,18 +57,20 @@ for (const [tela, w, h] of [['desktop',1440,900],['mobile',390,844]]) {
     console.log(`${tela.padEnd(7)} ${rota.padEnd(11)} imgs=${String(est.total).padStart(3)} fundos=${String(est.comFundo).padStart(3)} quebradas=${est.quebradas.length} semAlt=${est.semAlt.length}`)
   }
 
-  // galeria de uma edição: o clique em "Próxima foto" precisa trocar a foto principal
-  await page.goto(`${B}#/edicoes/2019.2`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(900)
-  const antes = await page.evaluate(`document.querySelector('[data-edicao="2019.2"] [data-galeria] [data-atual] .edx-gal__foto.is-atual')?.getAttribute('src')`)
-  const proxima = await page.$('[data-edicao="2019.2"] [data-galeria] button[aria-label="Próxima foto"]')
-  if (!proxima) {
-    P.push(`${tela} edicoes: galeria sem botão de próxima foto`)
+  // galeria de uma edição (aba Combos): a seta do controle precisa passar as fotos
+  await page.goto(`http://localhost:5204/edicoes/2019.2?preview=1&aba=combos`, { waitUntil: 'networkidle' })
+  await page.waitForTimeout(1500)
+  const galeria = page.locator('#ed-2019\\.2 [data-galeria]')
+  // computador: "Próxima foto" troca a principal; celular: a seta do controle rola a faixa
+  const seta = tela === 'mobile' ? galeria.locator('.scw-faixa-controle button').last() : galeria.locator('button[aria-label="Próxima foto"]')
+  const estado = () => galeria.evaluate((g) => (g.querySelector('.scw-faixa')?.scrollLeft ?? 0) + '|' + (g.querySelector('[data-atual] img')?.getAttribute('src') ?? ''))
+  if (!(await galeria.count()) || !(await seta.count())) {
+    P.push(`${tela} edicoes: galeria sem seta`)
   } else {
-    await proxima.click(); await page.waitForTimeout(700)
-    const depois = await page.evaluate(`document.querySelector('[data-edicao="2019.2"] [data-galeria] [data-atual] .edx-gal__foto.is-atual')?.getAttribute('src')`)
-    if (antes === depois) P.push(`${tela} edicoes: clique em "próxima" não trocou a foto`)
-    else console.log(`${tela.padEnd(7)} galeria: clique troca a foto ✓`)
+    const antes = await estado()
+    await seta.click(); await page.waitForTimeout(1200)
+    if (antes === await estado()) P.push(`${tela} edicoes: a seta não passou a foto`)
+    else console.log(`${tela.padEnd(7)} galeria: a seta passa a foto ✓`)
   }
   falhas.forEach((f) => P.push(`${tela}: requisição de imagem falhou — ${f}`))
   await ctx.close()

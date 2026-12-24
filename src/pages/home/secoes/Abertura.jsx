@@ -51,6 +51,7 @@ function AberturaFestival({ ir, rolarPara }) {
       titulo={<>{T.titulo.antes}<em className="scw-abre__enfase">{T.titulo.destaque}</em>{T.titulo.depois}</>}
       lead={T.lead}
       ficha={FICHA}
+      recorte=".scw-abre__forma"
       acoes={<>
         <Botao desenho="laco" className="d-edicoes" href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
         <Botao desenho="cafe" claro href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>

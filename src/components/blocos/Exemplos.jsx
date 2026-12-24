@@ -1,5 +1,6 @@
 import React from 'react'
 import { PausaFotos } from '../HeroFotos'
+import { ControleFaixa } from '../ControleFaixa'
 import { useCiclo } from '../../hooks/useCiclo'
 import { fotoAte } from '../../data/imageLibrary'
 
@@ -7,7 +8,7 @@ import { fotoAte } from '../../data/imageLibrary'
    Onde a marca aparece, em exemplos reais (Wilker, 23/12/2026): quatro grupos
    em abas e três exemplos por grupo, com a peça de verdade à vista. Onde não há
    peça guardada (o post), a cena é montada em movimento com fotos do festival.
-   Uma peça troca por vez; no celular os exemplos passam com o dedo.
+   Uma peça troca por vez; no celular, galeria de um exemplo por vez.
    Exemplo: { nome, tipo: 'fotos' | 'telas' | 'cartas' | 'reel' | 'feed', fotos, alt }
    CSS: `.scw-ex*` (scw-blocos.css).
    ========================================================================= */
@@ -72,13 +73,13 @@ export function Exemplos({ id, grupos, marca }) {
       <div className="scw-ex__topo">
         <div className="scw-ex__abas" role="tablist" aria-labelledby={id} onKeyDown={tecla}>
           {grupos.map((g, i) => (
-            <button key={g.titulo} type="button" role="tab" id={`${id}-aba-${i}`} aria-controls={`${id}-painel`} aria-selected={i === aberto} tabIndex={i === aberto ? 0 : -1} onClick={(e) => { ir(i); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' }) }}>{g.titulo}</button>
+            <button key={g.titulo} type="button" role="tab" id={`${id}-aba-${i}`} aria-controls={`${id}-painel`} aria-selected={i === aberto} tabIndex={i === aberto ? 0 : -1} onClick={() => ir(i)}>{g.titulo}</button>
           ))}
         </div>
         {!reduzido && <PausaFotos pausado={pausado} alternar={alternar} oque="os exemplos" />}
       </div>
       <div role="tabpanel" id={`${id}-painel`} aria-labelledby={`${id}-aba-${aberto}`} {...segurar}>
-        <ul className="scw-ex__lista" ref={lista} key={aberto}>
+        <ul className="scw-ex__lista scw-faixa" ref={lista} key={aberto}>
           {grupo.exemplos.map((ex, k) => (
             <li key={ex.nome} style={{ '--i': k }}>
               <div className={`scw-ex__cena scw-ex__cena--${ex.tipo}`} role="img" aria-label={ex.alt}>
@@ -88,6 +89,7 @@ export function Exemplos({ id, grupos, marca }) {
             </li>
           ))}
         </ul>
+        <ControleFaixa key={`c${aberto}`} alvo={lista} nome="exemplos" />
       </div>
     </div>
   )

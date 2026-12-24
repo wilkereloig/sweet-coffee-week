@@ -1,155 +1,157 @@
 import React from 'react'
-import { Botao } from '../../../components/Botao'
+import IconeSCW from '../../../components/IconeSCW'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Podio } from '../../../components/blocos/Podio'
+import { GradeCreditos } from '../../../components/blocos/Creditos'
 import { AWARDS_DADOS } from '../../../data/handoff/awardsData'
 import { fotoDoPodio, logoDaMarca } from '../../../data/imageLibrary'
 import { ULTIMA_EDICAO } from '../../../data/conteudo/home'
-import { PODIOS, numero } from '../../../data/conteudo/sweetAwards'
+import { PODIOS } from '../../../data/conteudo/sweetAwards'
 import { PAGINA } from '../../../data/conteudo/edicoes'
 import { catsComNome } from '../../sweet-awards/consulta'
-import { EDICOES, detalhe, rotuloMarcas } from '../acervo'
+import { detalhe, rotuloMarcas } from '../acervo'
+import { abasDe } from '../abas'
+import { useCelular } from '../useCelular'
+import { AEdicao } from './AEdicao'
 import { GaleriaEdicao } from './GaleriaEdicao'
-import { GradeCreditos } from '../../../components/blocos/Creditos'
 import { Participantes } from './Participantes'
 import { Lancamento } from './Lancamento'
 
 /*
- * UMA EDIÇÃO INTEIRA, dentro da linha do tempo (Wilker, 22/12/2026: "na própria
- * página da linha do tempo ter todas as informações da edição").
+ * UMA EDIÇÃO = UMA TELA (Wilker, 24/12/2026: "tem que encaixar na mesma tela que
+ * a pessoa está vendo um jeito de ela também trocar"). O painel da cor da edição
+ * diz qual é e traz as abas; o conteúdo troca ao lado (no celular, embaixo), sem
+ * rolar a página nem mudar a altura da tela.
  *
- * Porta: a tela fica presa um instante; o ano chega enorme e a foto, pequena.
- * Rolando, a foto cresce até tomar metade da tela e a edição se apresenta
- * (`--p`, de 0 a 1, escrito por index.jsx; sem movimento, já nasce em 1).
- * Depois descem os capítulos: o que marcou · histórias · os combos · quem venceu
- * · quem participou · quem apoiou · o lançamento (se houver) · o que ficou. Capítulo sem
- * registro não aparece. No fim, a porta da edição seguinte sobe por cima.
+ * Quem guarda a aba aberta é a página (index.jsx), que a põe no endereço.
+ * Leve de propósito: são 17 na página. Só a aba aberta monta galeria e vídeo; o
+ * texto das fechadas fica no HTML, com `hidden` (fora do foco e do leitor).
+ *
+ * Ao entrar na tela a edição se apresenta: o ano chega grande e a foto cresce
+ * (`.is-aberta`, posta por index.jsx).
  */
-const D = PAGINA.detalhe
-const RECENTE = EDICOES[EDICOES.length - 1].code
 const CATEGORIAS = { ...ULTIMA_EDICAO.categorias, ...PODIOS.categorias }
-/* Números só da edição que os tem publicados (edicaoCartoon, festivalFacts). */
-/* Edições fotografadas em pé: palco quadrado. As outras são deitadas (3:2): palco 5:4. */
+/* Edições fotografadas em pé: palco 4:5. As outras são deitadas (3:2): palco 5:4. */
 const FOTOS_EM_PE = new Set(['2021.1', '2022', '2026.2'])
-const NUMEROS_RECENTE = ['avaliacoes', 'avaliadores', 'notaMedia'].map(numero)
-const escrito = (n) => n.valor.toLocaleString('pt-BR', { minimumFractionDigits: n.decimais || 0, maximumFractionDigits: n.decimais || 0 })
+const DESENHO = { edicao: 'laco', combos: 'combo', fotos: 'foto', podio: 'trofeu', marcas: 'loja', lancamento: 'play' }
+const PASSO = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 
-function Capitulo({ id, titulo, fundo = 'creme', className = '', children }) {
+function Apoio({ P, porte }) {
+  const total = P.grupos.reduce((n, g) => n + g.marcas.length, 0)
   return (
-    <section id={id} className={`ed-cap ed-cap--${fundo} ${className}`.trim()} aria-labelledby={titulo ? `${id}-t` : undefined}>
-      {titulo && <h3 id={`${id}-t`} className="scw-h2">{titulo}</h3>}
-      {children}
-    </section>
+    <div className={`ed-apoiou${P.foto ? ' tem-foto' : ''}${total === 1 ? ' is-uma' : ''}`}>
+      <h3 className="scw-h2">{PAGINA.detalhe.apoiou}</h3>
+      {P.foto && <figure className="ed-foto"><FotoAcervo foto={P.foto} papel="cartao" /></figure>}
+      <GradeCreditos creditos={P.grupos} className="ed-apoio" porte={porte} />
+      {P.texto && (
+        <p className="ed-apoio__texto">
+          {P.texto}
+          {P.instagram && <a className="scw-ig" href={`https://www.instagram.com/${P.instagram}/`} target="_blank" rel="noopener noreferrer">@{P.instagram}</a>}
+        </p>
+      )}
+    </div>
   )
 }
 
-export const Edicao = React.memo(function Edicao({ code, ir, navigate }) {
+/* Computador: marcas e apoio lado a lado. Celular: um de cada vez, com o botão em cima. */
+function Marcas({ d, celular }) {
+  const [apoio, setApoio] = React.useState(false)
+  const P = d.parceiros
+  const lista = <Participantes participantes={d.participantes} n={d.n} code={d.code} />
+  if (!P) return lista
+  if (!celular) return <>{lista}<Apoio P={P} porte={1.6} /></>
+  return (
+    <>
+      <div className="ed-troca" role="group" aria-label={PAGINA.abas.marcas[0]}>
+        <button type="button" aria-pressed={!apoio} onClick={() => setApoio(false)}>{d.n != null ? rotuloMarcas(d.n) : PAGINA.abas.marcas[0]}</button>
+        <button type="button" aria-pressed={apoio} onClick={() => setApoio(true)}>{PAGINA.detalhe.apoiaram}</button>
+      </div>
+      <div className="ed-troca__um" hidden={apoio}>{lista}</div>
+      <div className="ed-troca__um" hidden={!apoio}><Apoio P={P} porte={1.2} /></div>
+    </>
+  )
+}
+
+function QuemVenceu({ d, awards, categoria, escolher }) {
+  const duasTrilhas = awards.cats.some((c) => c.trilha === 'juri_tecnico')
+  /* Duas trilhas: as categorias do júri juntas, depois as do público. */
+  const cats = catsComNome(awards.cats)
+  if (duasTrilhas) cats.sort((a, b) => (a.trilha === 'juri_tecnico' ? 0 : 1) - (b.trilha === 'juri_tecnico' ? 0 : 1))
+  return (
+    <>
+      <Podio
+        cats={cats}
+        categorias={CATEGORIAS}
+        trilhas={duasTrilhas ? PODIOS.trilhas : {}}
+        chave={d.code}
+        pedida={categoria}
+        aoEscolher={escolher}
+        deitado={d.code !== '2026.2'}
+        fotoDe={(cat, marca) => fotoDoPodio(d.code, cat.nome, marca)}
+        logoDe={logoDaMarca}
+      />
+      {awards.mencao && <p className="ed-nota"><b>{PODIOS.mencao(awards.mencao.categoria)}</b> {awards.mencao.nomes.join(', ')}.</p>}
+    </>
+  )
+}
+
+export const Edicao = React.memo(function Edicao({ code, aba: pedida, trocar, categoria, escolherCategoria, ir, navigate }) {
   const d = React.useMemo(() => detalhe(code), [code])
-  const awards = AWARDS_DADOS.edicoes.find((e) => e.code === code)
-  const [marcou, ficou] = d.fotosHeroi.length > 1 ? d.fotosHeroi : [d.fotosHeroi[0], null]
-  const N = d.narrativa
-  const duasTrilhas = awards ? awards.cats.some((c) => c.trilha === 'juri_tecnico') : false
+  const celular = useCelular()
+  const abas = abasDe(d)
+  const aba = abas.includes(pedida) ? pedida : abas[0]
+  const [mexeu, setMexeu] = React.useState(false)       // a entrada do conteúdo só anima em troca
+  const viuCombos = React.useRef(false)                 // aberta uma vez, a galeria fica onde a pessoa parou
+  if (aba === 'combos') viuCombos.current = true
+
+  const abrir = (nova) => { setMexeu(true); trocar(code, nova) }
+  const tecla = (e) => {
+    const i = abas.indexOf(aba)
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? abas.length - 1 : PASSO[e.key] ? (i + PASSO[e.key] + abas.length) % abas.length : -1
+    if (n < 0 || e.altKey || e.ctrlKey || e.metaKey) return
+    e.preventDefault()
+    abrir(abas[n])
+    e.currentTarget.children[n].focus({ preventScroll: true })
+  }
+
+  const conteudo = {
+    edicao: () => <AEdicao d={d} celular={celular} ir={ir} navigate={navigate} />,
+    combos: () => viuCombos.current && <GaleriaEdicao fotos={d.fotos} porMarca={d.porMarca} marcas={d.n} code={code} tema={d.tema} ano={d.ano} ilustrativa={d.ilustrativa} emPe={FOTOS_EM_PE.has(code)} />,
+    podio: () => <QuemVenceu d={d} awards={AWARDS_DADOS.edicoes.find((e) => e.code === code)} categoria={categoria} escolher={escolherCategoria} />,
+    marcas: () => <Marcas d={d} celular={celular} />,
+    lancamento: () => <Lancamento video={d.lancamento} tema={d.tema} aberta={aba === 'lancamento'} />,
+  }
 
   return (
-    <article id={`ed-${code}`} className="ed-edicao" data-edicao={code} data-cor={d.cor} aria-labelledby={`ed-${code}-t`}>
-      <header className="ed-porta">
-        <div className="ed-porta__preso">
-          <div className="ed-porta__texto">
-            <p className="ed-porta__ano">{d.ano}</p>
-            <div className="ed-porta__conta">
-              <p className="ed-porta__vez">{d.identificacao}</p>
-              <div className="ed-porta__nome">
-                {d.marca.logo && <img src={d.cor === 'choco' ? d.marca.logoNoEscuro : d.marca.logo} alt="" loading="lazy" decoding="async" />}
-                <h2 id={`ed-${code}-t`} tabIndex={-1}>{d.tema}</h2>
-              </div>
-              <p className="ed-porta__lead">{N.lead}</p>
-              <p className="ed-porta__ficha">{d.periodo}{d.n != null ? ` · ${rotuloMarcas(d.n)}` : ''}</p>
-            </div>
-          </div>
-          <div className="ed-porta__foto"><FotoAcervo foto={d.capa} papel="cheia" /></div>
+    <article id={`ed-${code}`} className="ed-edicao ed-porta" data-tela="" data-marca={(d.cor === 'choco' ? d.marca.logoNoEscuro : d.marca.logo) || undefined} data-edicao={code} data-cor={d.cor} data-aba={aba} aria-labelledby={`ed-${code}-t`}>
+      <div className="ed-lado">
+        <header className="ed-lado__quem">
+          <p className="ed-porta__ano">{d.ano}</p>
+          {d.marca.logo && <img className="ed-lado__selo" src={d.cor === 'choco' ? d.marca.logoNoEscuro : d.marca.logo} alt="" loading="lazy" decoding="async" />}
+          <h2 id={`ed-${code}-t`} tabIndex={-1}>{d.tema}</h2>
+          <p className="ed-porta__ficha"><span>{d.periodo}</span><span className="ed-lado__vez">{d.identificacao}{!celular && d.n != null ? ` · ${rotuloMarcas(d.n)}` : ''}</span></p>
+          {!celular && <p className="ed-porta__lead">{d.narrativa.lead}</p>}
+        </header>
+        <div className="ed-abas-ed" role="tablist" aria-label={PAGINA.linha.abas(d.tema)} aria-orientation={celular ? 'horizontal' : 'vertical'} onKeyDown={tecla} style={{ '--n': abas.length }}>
+          {abas.map((a) => {
+            const [nome, curto] = PAGINA.abas[a === 'combos' && !d.porMarca ? 'fotos' : a]
+            const ativa = a === aba
+            return (
+              <button key={a} type="button" role="tab" id={`aba-${a}-${code}`} aria-controls={`painel-${a}-${code}`} aria-selected={ativa} tabIndex={ativa ? 0 : -1} aria-label={celular ? nome : undefined} className="ed-aba" onClick={() => abrir(a)}>
+                <IconeSCW nome={DESENHO[a === 'combos' && !d.porMarca ? 'fotos' : a]} cor="currentColor" tamanho={celular ? 22 : 28} contorno={!ativa} />
+                <span>{celular ? curto : nome}</span>
+              </button>
+            )
+          })}
         </div>
-      </header>
-
-      <Capitulo id={`marcou-${code}`} titulo={D.marcou} className="ed-cap--marcou">
-        <p className="ed-cap__fala">{N.marco}</p>
-        {marcou && <figure className="ed-cap__foto"><FotoAcervo foto={marcou} papel="cheia" /></figure>}
-        {code === RECENTE && (
-          <ul className="ed-cap__numeros">
-            {NUMEROS_RECENTE.map((n) => <li key={n.chave}><b>{n.antes}{escrito(n)}{n.depois}</b><span>{n.mede}</span></li>)}
-          </ul>
-        )}
-      </Capitulo>
-
-      {d.curiosidades.length > 0 && (
-        <Capitulo id={`historias-${code}`} titulo={D.historias} fundo="bege">
-          <dl className="ed-cap__historias">
-            {d.curiosidades.map((c) => <div key={c.t}><dt>{c.t}</dt><dd>{c.x}</dd></div>)}
-          </dl>
-        </Capitulo>
-      )}
-
-      <Capitulo id={`combos-${code}`} className="ed-cap--galeria">
-        <GaleriaEdicao fotos={d.fotos} porMarca={d.porMarca} marcas={d.n} code={code} tema={d.tema} ano={d.ano} ilustrativa={d.ilustrativa} emPe={FOTOS_EM_PE.has(code)} />
-      </Capitulo>
-
-      {awards && (
-        <Capitulo id={`podio-${code}`} titulo={D.venceu} fundo="choco">
-          <Podio
-            cats={catsComNome(awards.cats)}
-            categorias={CATEGORIAS}
-            trilhas={duasTrilhas ? PODIOS.trilhas : {}}
-            chave={code}
-            deitado={code !== '2026.2'}
-            fotoDe={(cat, marca) => fotoDoPodio(code, cat.nome, marca)}
-            logoDe={logoDaMarca}
-          />
-          {awards.mencao && (
-            <p className="ed-cap__nota"><b>{PODIOS.mencao(awards.mencao.categoria)}</b> {awards.mencao.nomes.join(', ')}.</p>
-          )}
-        </Capitulo>
-      )}
-
-      <Capitulo id={`marcas-${code}`} fundo="bege">
-        <Participantes participantes={d.participantes} n={d.n} code={d.code} />
-      </Capitulo>
-
-      {d.parceiros && (
-        <Capitulo id={`apoio-${code}`} titulo={D.apoiou} fundo="branco" className={d.parceiros.foto ? 'ed-cap--apoio ed-cap--apoio-foto' : 'ed-cap--apoio'}>
-          {d.parceiros.foto && (
-            <figure className="ed-apoio__foto">
-              <FotoAcervo foto={d.parceiros.foto} papel="cartao" />
-              <figcaption>{d.parceiros.texto}</figcaption>
-            </figure>
-          )}
-          <div className="ed-apoio__lado">
-            <GradeCreditos creditos={d.parceiros.grupos} className="ed-apoio" porte={1.35} />
-            {!d.parceiros.foto && d.parceiros.texto && (
-              <p className="ed-apoio__texto">
-                {d.parceiros.texto}
-                {d.parceiros.instagram && <a className="scw-ig" href={`https://www.instagram.com/${d.parceiros.instagram}/`} target="_blank" rel="noopener noreferrer">@{d.parceiros.instagram}</a>}
-              </p>
-            )}
+      </div>
+      <div className="ed-palco" data-trocou={mexeu ? '' : undefined}>
+        {abas.map((a) => (
+          <div key={a} role="tabpanel" id={`painel-${a}-${code}`} aria-labelledby={`aba-${a}-${code}`} hidden={a !== aba} className={`ed-painel is-${a}${a === 'marcas' && d.parceiros ? ' is-par' : ''}`}>
+            {conteudo[a]()}
           </div>
-        </Capitulo>
-      )}
-
-      {d.lancamento && <Capitulo id={`lancamento-${code}`} fundo="choco"><Lancamento video={d.lancamento} tema={d.tema} /></Capitulo>}
-
-      {N.legado && (
-        <Capitulo id={`ficou-${code}`} titulo={D.ficou} fundo="cor" className="ed-cap--marcou">
-          <div className="ed-cap__fala">
-            <p>{N.legado}</p>
-            {d.proxima && <a className="scw-saiba" href={`/edicoes/${d.proxima.code}`} onClick={ir(d.proxima.code)}>{D.segue(d.proxima)}</a>}
-          </div>
-          {ficou && <figure className="ed-cap__foto"><FotoAcervo foto={ficou} papel="cheia" /></figure>}
-        </Capitulo>
-      )}
-
-      {!d.proxima && (
-        <Capitulo id={`sugestao-${code}`} titulo={D.sugestao(d.tema)} fundo="cor" className="ed-cap--fim">
-          <Botao desenho="envelope" claro href="/contato" onClick={(e) => { e.preventDefault(); navigate?.('/contato') }}>{D.escrever}</Botao>
-        </Capitulo>
-      )}
+        ))}
+      </div>
     </article>
   )
 })

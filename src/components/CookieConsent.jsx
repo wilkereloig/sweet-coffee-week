@@ -14,9 +14,10 @@ import IconeSCW from './IconeSCW'
  * Política de Cookies, por `abrirPreferencias()`.
  *
  * Não é modal: região nomeada, não prende foco nem bloqueia a página.
- * Desktop: cartão no canto inferior DIREITO (os heróis têm as ações à
- * esquerda). ≤900px: tira baixa colada na barra de abas (scw-cookies.css). A altura
- * real vai para `--scw-aviso-h` no <body>: o rodapé e o botão Topo a descontam.
+ * Desktop: caixa de uma linha no canto inferior DIREITO (os heróis têm as ações
+ * à esquerda). ≤900px: tira baixa colada na barra de abas (scw-cookies.css). O
+ * espaço que ocupa vai para `--scw-aviso-h` no <body>: toda tela o desconta
+ * (scw-telas.css), e o aviso nunca cobre um botão (24/12/2026).
  */
 export function CookieConsent() {
   const [visivel, setVisivel] = React.useState(false)
@@ -35,7 +36,7 @@ export function CookieConsent() {
     const el = ref.current
     if (!visivel || !el) return
     const corpo = document.body
-    const escrever = () => corpo.style.setProperty('--scw-aviso-h', `${Math.ceil(el.getBoundingClientRect().height)}px`)
+    const escrever = () => corpo.style.setProperty('--scw-aviso-h', `${Math.ceil(el.offsetHeight + (innerWidth > 900 ? Math.min(24, innerWidth * .02) : 0))}px`)
     escrever()
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(escrever) : null
     if (ro) ro.observe(el)
@@ -53,7 +54,7 @@ export function CookieConsent() {
         <div className="cookie-consent" role="region" aria-label="Aviso de cookies" ref={ref}>
           <IconeSCW nome="cookie" tamanho={52} cor="#6A2C15" cor2="#3D1308" />
           <p className="cookie-consent__text">
-            <span className="cookie-consent__longo">Usamos cookies para entender as visitas e melhorar o site.</span>
+            <span className="cookie-consent__longo">Usamos cookies para melhorar o site.</span>
             <span className="cookie-consent__curto">Usamos cookies.</span>{' '}
             <a className="cookie-consent__link" href="/cookies">Saiba mais</a>
           </p>

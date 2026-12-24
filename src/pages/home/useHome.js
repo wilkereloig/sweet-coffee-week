@@ -8,6 +8,11 @@ import { useMovimentoReduzido } from '../../hooks/useCrossfade'
 
 export { useContagem } from '../../hooks/useContagem'
 
+/* Celular e tablet em pé (até 900 px): só onde a divisão em telas muda, e CSS não alcança. */
+const CELULAR = '(max-width: 900px)'
+const ouvir = (avisar) => { const m = matchMedia(CELULAR); m.addEventListener('change', avisar); return () => m.removeEventListener('change', avisar) }
+export const useCelular = () => React.useSyncExternalStore(ouvir, () => matchMedia(CELULAR).matches, () => false)
+
 /**
  * Palavra destacada dos títulos (`[data-destaque]`): vira itálico colorido ao
  * entrar na tela (scwDestaque, de scw-2026.css). Sem movimento, já nasce no

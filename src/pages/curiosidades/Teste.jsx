@@ -16,10 +16,12 @@ export function Teste({ perguntas, primeira = null, ir }) {
   const [aposta, setAposta] = React.useState(primeira ? primeira.nome : null)
   const [certos, setCertos] = React.useState(primeira ? [Boolean(primeira.certa)] : [])
   const titulo = React.useRef(null)
+  /* O foco vai à pergunta em toda troca; só não rouba o de quem abriu o link direto. */
+  const jogando = React.useRef(Boolean(primeira))
   const pe = React.useRef(null)
   const total = perguntas.length
   const fim = n === total
-  React.useEffect(() => { if (n > 0) { window.scrollTo(0, 0); titulo.current?.focus({ preventScroll: true }) } }, [n])
+  React.useEffect(() => { if (jogando.current) { window.scrollTo(0, 0); titulo.current?.focus({ preventScroll: true }) } }, [n])
 
   /* No celular a resposta abre abaixo da dobra: a tela acompanha. */
   React.useEffect(() => {
@@ -32,7 +34,7 @@ export function Teste({ perguntas, primeira = null, ir }) {
     const nota = certos.filter(Boolean).length
     const nivel = T.niveis.find((x) => nota >= x.de)
     return (
-      <section className="cu-tela cu-nota" aria-labelledby="cu-nota-titulo">
+      <section className="cu-tela cu-nota" data-tela="" aria-labelledby="cu-nota-titulo">
         <div className="cu-nota__texto">
           <p className="cu-nota__valor"><span className="scw-sr">{T.nota(nota, total)}</span><b aria-hidden="true">{nota}</b><span aria-hidden="true">{T.de(total)}</span></p>
           <h1 id="cu-nota-titulo" ref={titulo} tabIndex={-1}>{nivel.titulo}</h1>
@@ -51,9 +53,9 @@ export function Teste({ perguntas, primeira = null, ir }) {
   const certa = q.opcoes.find((o) => o.certa)
   const abriu = aposta !== null
   const apostar = (o) => { if (!abriu) { setAposta(o.nome); setCertos((c) => [...c, Boolean(o.certa)]) } }
-  const seguir = () => { setAposta(null); setN(n + 1) }
+  const seguir = () => { jogando.current = true; setAposta(null); setN(n + 1) }
   return (
-    <section className="cu-tela cu-teste" aria-labelledby="cu-pergunta">
+    <section className="cu-tela cu-teste" data-tela="" data-aberta={abriu || undefined} aria-labelledby="cu-pergunta">
       <ol className="cu-teste__passos" aria-hidden="true">
         {perguntas.map((x, i) => <li key={x.id} data-estado={i < certos.length ? (certos[i] ? 'certo' : 'errado') : i === n ? 'agora' : undefined} />)}
       </ol>

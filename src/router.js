@@ -48,12 +48,26 @@ function normalizarHash() {
   window.history.replaceState(window.history.state, '', caminho + (s ? `?${s}` : ''))
 }
 
+/* Voltar do navegador devolve a pessoa à seção em que estava: a altura fica na
+   entrada do histórico antes de sair, e só o "voltar" de verdade a usa. */
+export const guardarAltura = () => window.history.replaceState({ ...window.history.state, altura: window.scrollY }, '')
+function voltarParaAltura(y, prazo = performance.now() + 2500) {
+  const caminho = window.location.pathname
+  const tentar = () => {
+    if (window.location.pathname !== caminho || performance.now() > prazo) return
+    if (document.querySelector('main [data-tela], main [data-pagina-legal]') && document.documentElement.scrollHeight >= y + window.innerHeight) window.scrollTo({ top: y, behavior: 'instant' })
+    else requestAnimationFrame(tentar)
+  }
+  requestAnimationFrame(tentar)
+}
+
 /** Navega para um caminho do site (com ou sem '#', com ou sem query). */
 export function irPara(to) {
   const destino = String(to).replace(/^#/, '')
   const [caminho, busca = ''] = (destino.startsWith('/') ? destino : '/' + destino).split('?')
   const url = caminho + buscaPreservada(busca)
   if (url === window.location.pathname + window.location.search && !window.location.hash) return
+  guardarAltura()
   window.history.pushState(null, '', url)
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
@@ -66,8 +80,19 @@ export function useRoute() {
   React.useEffect(() => {
     applyPageMeta(caminhoAtual())
     trackPageView() // page_view da carga inicial (só envia se já houver consentimento)
+    /* Atualizar a página (ou voltar de fora do site) reabre onde a pessoa estava. Uma
+       edição (`/edicoes/<código>`) se acha sozinha. */
+    const chegada = performance.getEntriesByType?.('navigation')[0]?.type
+    const altura = window.history.state?.altura
+    if (altura > 0 && (chegada === 'reload' || chegada === 'back_forward') && !/^\/edicoes\/./.test(window.location.pathname)) voltarParaAltura(altura)
+    /* Guardada quando a rolagem para: no `pagehide` já é tarde para a entrada do histórico. */
+    let espera = 0
+    const aoRolar = () => { clearTimeout(espera); espera = setTimeout(guardarAltura, 250) }
+    window.addEventListener('scroll', aoRolar, { passive: true })
     let atual = caminhoAtual()
-    const onChange = () => {
+    const onChange = (e) => {
+      clearTimeout(espera)
+      const guardada = e?.isTrusted ? window.history.state?.altura : 0
       normalizarHash()
       const next = caminhoAtual()
       // Âncora na mesma página (`#avaliacao`, `#conteudo`): o navegador já rolou até ela e dispara `popstate`;
@@ -82,6 +107,7 @@ export function useRoute() {
         window.scrollTo(0, 0)
         document.documentElement.scrollTop = 0
         if (document.body) document.body.scrollTop = 0
+        if (guardada > 0) voltarParaAltura(guardada)
       })
     }
     const onHash = () => { if (rotaDoHash()) onChange() }
@@ -98,6 +124,8 @@ export function useRoute() {
     window.addEventListener('popstate', onChange)
     document.addEventListener('click', onClick)
     return () => {
+      clearTimeout(espera)
+      window.removeEventListener('scroll', aoRolar)
       window.removeEventListener('hashchange', onHash)
       window.removeEventListener('popstate', onChange)
       document.removeEventListener('click', onClick)

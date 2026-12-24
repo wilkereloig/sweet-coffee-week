@@ -1,0 +1,219 @@
+/* ============================================================================
+   TELA A TELA (Wilker, 24/12/2026) — cada seção preenche a tela e cabe nela; a
+   rolagem leva à seguinte. Seção = `data-tela`. Mouse e teclado: useTelas.js;
+   toque: scroll-snap, aqui embaixo. Ajuste de cada página: src/styles/telas/.
+
+   Medidas para as páginas usarem:
+   --tela        altura da seção
+   --tela-topo   respiro de cima (no computador, o cabeçalho fixo)
+   --tela-pe     respiro de baixo (no celular, a barra de abas)
+   --tela-util   o que sobra para o conteúdo
+   ========================================================================= */
+.scw-raiz {
+  --tela: 100svh;
+  --tela-topo: clamp(96px, 13.6svh, 132px);
+  --tela-pe: calc(clamp(28px, 5svh, 56px) + var(--scw-base-ocupada, 0px));
+  --tela-util: calc(var(--tela) - var(--tela-topo) - var(--tela-pe));
+}
+/* O aviso de cookies nunca cobre um botão: a tela reserva a altura dele. No
+   computador a abertura fica de fora (o aviso está à direita, as ações à esquerda). */
+@media (min-width: 901px) {
+  .scw-raiz { --tela-pe: calc(clamp(28px, 5svh, 56px) + var(--scw-base-ocupada, 0px) + var(--scw-aviso-h, 0px)); }
+}
+@media (min-width: 1000px) { .scw-raiz .scw-heroi-forma { --tela-pe: calc(clamp(28px, 5svh, 56px) + var(--scw-base-ocupada, 0px)); } }
+/* Onde não sobra altura, a frase de apoio espera o aviso sair: os botões ficam à vista. */
+@media (max-width: 900px) { body:has(.cookie-consent) .qp-marcas .scw-heroi-forma .scw-abre__lead { display: none; } }
+@media (max-width: 900px) and (max-height: 600px) { body:has(.cookie-consent) .scw-heroi-forma .scw-abre__lead { display: none; } }
+@media (max-width: 900px) {
+  .scw-raiz { --tela-topo: clamp(20px, 4svh, 36px); --tela-pe: calc(16px + var(--scw-safe-b) + var(--scw-base-ocupada, 0px) + var(--scw-aviso-h, 0px)); }
+  .scw-raiz.tem-abas { --tela-pe: calc(76px + 16px + var(--scw-safe-b) + var(--scw-base-ocupada, 0px) + var(--scw-aviso-h, 0px)); }
+}
+
+/* A seção. Coluna centrada: o conteúdo fica no meio quando sobra espaço e a
+   seção cresce, sem cortar, quando falta (zoom, celular muito baixo). */
+.scw-raiz [data-tela] {
+  box-sizing: border-box;
+  min-height: var(--tela);
+  padding-top: var(--tela-topo);
+  padding-bottom: var(--tela-pe);
+}
+/* A seção para no topo exato: vence a folga de cabeçalho de `section[id]`. */
+.scw-raiz [data-tela][data-tela][data-tela] { scroll-margin-top: 0; }
+.scw-raiz [data-tela] textarea { overscroll-behavior: contain; }
+.scw-raiz [data-tela='coluna'] { display: flex; flex-direction: column; justify-content: center; }
+.scw-raiz [data-tela='coluna'] > * { flex: none; min-width: 0; }
+
+/* Celular deitado, zoom alto e janela muito baixa: rolagem comum. A seção guarda
+   uma altura de verdade: com `auto`, pódio e cartas, que dividem a altura, sumiam. */
+@media (max-height: 520px) { .scw-raiz { --tela: 640px; } }
+
+/* No toque quem encaixa é o navegador; `always` = uma tela por gesto. Só com
+   seção dentro do <main>: enquanto a página carrega (ou nas páginas legais) o
+   rodapé seria o único encaixe e puxaria a leitura para lá. */
+@media (hover: none), (pointer: coarse) {
+  html:has(main [data-tela]) { scroll-snap-type: y mandatory; }
+  .scw-raiz [data-tela] { scroll-snap-align: start; scroll-snap-stop: always; }
+}
+@media (max-height: 520px), (prefers-reduced-motion: reduce) {
+  html:has(main [data-tela]) { scroll-snap-type: none; }
+}
+
+/* ----------------------------------------------------------------------------
+   GALERIA QUE DESLIZA: mostra sempre itens inteiros (--cabem por vez), sem
+   pedaço do próximo, e traz o controle embaixo (ControleFaixa.jsx).
+   -------------------------------------------------------------------------- */
+.scw-raiz .scw-faixa {
+  --vao: 12px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--vao) * (var(--cabem, 1) - 1)) / var(--cabem, 1));
+  gap: var(--vao);
+  margin-inline: 0;
+  padding-inline: 0;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.scw-raiz .scw-faixa::-webkit-scrollbar { display: none; }
+.scw-raiz .scw-faixa > * { min-width: 0; scroll-snap-align: start; }
+
+.scw-faixa-controle { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; }
+.scw-raiz .scw-faixa-controle button {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); color: inherit; cursor: pointer;
+  transition: opacity 260ms var(--mo-ease), scale 260ms var(--mo-ease), background-color 260ms var(--mo-ease);
+}
+.scw-faixa-controle button:first-child svg { rotate: 180deg; }
+.scw-raiz .scw-faixa-controle button:active { scale: .94; }
+.scw-raiz .scw-faixa-controle button:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) { .scw-raiz .scw-faixa-controle button:not(:disabled):hover { background: color-mix(in srgb, currentColor 26%, transparent); } }
+.scw-faixa-controle__conta { flex: none; font: 700 16px/1 var(--scw-font-texto); font-variant-numeric: tabular-nums; }
+.scw-faixa-controle__trilho { flex: 1 1 0; height: 4px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.scw-faixa-controle__trilho i { display: block; width: calc(var(--parte) * 100%); height: 100%; border-radius: 4px; background: currentColor; translate: calc(var(--onde) * 100%) 0; transition: translate 420ms var(--mo-ease); }
+@media (min-width: 901px) { .scw-faixa-controle__trilho { max-width: 320px; } }
+
+/* ----------------------------------------------------------------------------
+   Cabeçalho no computador: inteiro na abertura, compacto dali em diante, para
+   não tapar o topo da seção.
+   -------------------------------------------------------------------------- */
+@media (min-width: 901px) {
+  .scw-header__linha { transition: padding 420ms var(--mo-ease); }
+  .scw-header__veu { transition: height 420ms var(--mo-ease), opacity 320ms var(--mo-ease); }
+  .scw-raiz .scw-header.is-rolado .scw-header__linha { padding-block: 14px; }
+  .scw-raiz .scw-header.is-rolado .scw-header__veu { height: 150%; }
+  /* Na abertura o véu acaba antes do título; compacto, a logo não encosta nele. */
+  body:has(main [data-tela]) .scw-header:not(.is-rolado) .scw-header__veu { height: 118%; }
+  @media (max-height: 860px) { .scw-raiz .scw-header.is-rolado .scw-marca { scale: .46; } }
+}
+/* No celular só há a logo ali em cima: o véu sujaria o título. */
+@media (max-width: 900px) { body:has(main [data-tela]) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scw-header__linha, .scw-header__veu { transition: none; } }
+
+/* ----------------------------------------------------------------------------
+   Rodapé: a última tela. No celular, portas baixas com o ícone ao lado do nome.
+   -------------------------------------------------------------------------- */
+.scw-raiz .scw-footer[data-tela] { gap: clamp(20px, 4svh, 56px); }
+.scw-raiz .scw-footer .scw-footer__frase { margin: 0; font-size: clamp(30px, min(5.6vw, 10.5svh), 104px); }
+.scw-raiz .scw-footer .scw-footer__base { margin-top: 0; }
+.scw-footer__longo { white-space: pre; }
+@media (min-width: 1181px) { .scw-raiz .scw-footer .scw-footer__portas a { height: clamp(128px, 22svh, 220px); } }
+@media (max-width: 900px) {
+  .scw-raiz.tem-abas .scw-footer[data-tela] { gap: clamp(14px, 2.6svh, 28px); }
+  .scw-raiz .scw-footer .scw-footer__frase { max-width: none; font-size: clamp(26px, min(8.4vw, 4.6svh), 52px); }
+}
+/* Tablet: quatro portas por linha, baixas. */
+@media (min-width: 601px) and (max-width: 1180px) {
+  .scw-raiz .scw-footer .scw-footer__portas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scw-raiz .scw-footer .scw-footer__portas a { height: clamp(96px, 14svh, 150px); }
+}
+@media (max-width: 600px) {
+  .scw-raiz .scw-footer .scw-footer__portas { gap: 8px; }
+  .scw-raiz .scw-footer .scw-footer__portas a { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; height: clamp(46px, 7.4svh, 64px); padding: 6px 10px; border-radius: 16px; font-size: 16px; line-height: 1.05; letter-spacing: -.01em; }
+  .scw-raiz .scw-footer .scw-footer__portas a > :first-child { flex: none; align-self: center; width: 26px !important; height: 26px !important; margin: 0; } /* o ícone traz o tamanho no style */
+  .scw-raiz .scw-footer .scw-footer__portas svg { width: 26px; height: 26px; }
+  /* Só some da vista: o leitor de tela continua ouvindo o nome inteiro. */
+  .scw-footer__longo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .scw-raiz .scw-footer .scw-footer__base { gap: 2px 14px; }
+  .scw-raiz .scw-footer .scw-footer__legal { margin-top: 2px; }
+  .scw-raiz .scw-footer .scw-footer__marca img { height: 48px; }
+  .scw-raiz .scw-footer .scw-footer__legal ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+}
+
+/* ----------------------------------------------------------------------------
+   Guia da navegação (GuiaTelas.jsx): a seta da abertura e a régua lateral.
+   Fundo chocolate translúcido: lê sobre qualquer cor de seção.
+   -------------------------------------------------------------------------- */
+.scw-raiz .scw-guia-seta {
+  position: fixed; z-index: 40; left: 50%; bottom: calc(14px + var(--scw-base-ocupada, 0px) + var(--scw-aviso-h, 0px));
+  display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; padding: 0; border: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--scw-choco) 72%, transparent); color: var(--scw-creme); cursor: pointer;
+  transition: opacity 320ms var(--mo-ease), translate 320ms var(--mo-ease), background-color 260ms var(--mo-ease);
+}
+.scw-guia-seta .ic, .scw-guia-regua__seta .ic { rotate: 90deg; }
+.scw-guia-seta .ic { animation: scwGuia 2.4s var(--mo-ease) infinite; }
+@keyframes scwGuia { 0%, 60%, 100% { translate: 0 -2px; } 30% { translate: 0 5px; } }
+.scw-raiz .scw-guia-seta[data-fora] { opacity: 0; translate: 0 12px; pointer-events: none; }
+.scw-guia-seta:focus-visible, .scw-guia-regua button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 2px; }
+.scw-guia-regua {
+  position: fixed; z-index: 40; right: 6px; top: 50%; translate: 0 -50%; display: none; flex-direction: column; align-items: center;
+  padding: 8px 0 2px; border-radius: 16px; background: color-mix(in srgb, var(--scw-choco) 62%, transparent); color: var(--scw-creme);
+  transition: opacity 320ms var(--mo-ease), translate 320ms var(--mo-ease);
+}
+.scw-guia-regua[data-fora] { opacity: 0; translate: 12px -50%; pointer-events: none; }
+.scw-raiz .scw-guia-regua ol { margin: 0; padding: 0; list-style: none; }
+.scw-raiz .scw-guia-regua button { display: grid; place-items: center; width: 28px; height: clamp(12px, 2.6svh, 24px); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.scw-guia-regua li i { width: 10px; height: 3px; border-radius: 3px; background: currentColor; opacity: .5; transition: width 320ms var(--mo-ease), opacity 320ms var(--mo-ease), background-color 320ms var(--mo-ease); }
+.scw-guia-regua li button:hover i { width: 16px; opacity: 1; }
+.scw-guia-regua [aria-current] i { width: 18px; background: var(--scw-amarelo); opacity: 1; }
+.scw-raiz .scw-guia-regua .scw-guia-regua__seta { height: 30px; }
+.scw-guia-regua__seta { transition: opacity 260ms var(--mo-ease); }
+.scw-guia-regua__seta:disabled { opacity: .3; cursor: default; }
+@media (min-width: 1000px) and (hover: hover) { .scw-guia-regua { display: flex; } }
+@media (max-height: 519px) { .scw-guia-seta, .scw-guia-regua { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .scw-guia-seta .ic { animation: none; } .scw-guia-seta, .scw-guia-regua, .scw-guia-regua li i { transition: none; } }
+/* No celular a seta mora na borda da barra de abas: não cobre botão nem texto. */
+@media (max-width: 900px) {
+  .scw-raiz .scw-guia-seta { bottom: calc(60px + var(--scw-safe-b) + var(--scw-aviso-h, 0px)); width: 32px; height: 32px; margin-left: -16px; background: var(--scw-creme); color: var(--scw-choco); z-index: 90; }
+  .scw-guia-seta .ic { width: 20px !important; height: 20px !important; }
+}
+@media (min-width: 901px) { .scw-raiz .scw-guia-seta { bottom: calc(4px + var(--scw-aviso-h, 0px)); width: 36px; height: 36px; margin-left: -18px; } } /* no respiro do pé: não cobre card */
+
+/* ----------------------------------------------------------------------------
+   Menu sem sombra (Wilker, 24/12: "tira a sombra do menu"). Sai o degradê do
+   topo; os ícones ficam numa cápsula chocolate lisa, que lê sobre foto e sobre
+   fundo claro e some no chocolate.
+   -------------------------------------------------------------------------- */
+.scw-raiz .scw-header .scw-header__veu, .scw-raiz .scw-header::before { display: none; }
+@media (min-width: 901px) {
+  .scw-raiz .scw-header:not(.scw-header--so-acesso) .scw-header__linha { gap: 6px; }
+  .scw-raiz .scw-header .scw-nav { padding: 0 6px; border-radius: 26px; background: var(--scw-choco); }
+  .scw-raiz .scw-header:not(.scw-header--so-acesso) .scw-acesso-topo { border-radius: 26px; background: var(--scw-choco); }
+}
+body:has(.scw-folha) .scw-guia-seta { opacity: 0 !important; pointer-events: none; } /* menu aberto por cima */
+/* A linha do cabeçalho é só arrumação: quem recebe o toque é o que está nela. */
+.scw-raiz .scw-header__linha { pointer-events: none; }
+.scw-raiz .scw-header__linha > * { pointer-events: auto; }
+/* No celular o cabeçalho some ao rolar: invisível, não pode receber o toque. */
+@media (max-width: 900px) { .scw-raiz .scw-header.is-rolado:not(.scw-header--so-acesso):not(:focus-within) .scw-header__linha > * { pointer-events: none; } }
+body:has(.ed-abre) .scw-guia-regua { display: none; } /* Edições já tem a linha do tempo no pé */
+
+/* O menu se apresenta ao abrir ou atualizar: ícone e nome, e depois recolhe
+   um a um (classe posta por nav.jsx). */
+@media (min-width: 1270px) {
+  .scw-raiz .scw-nav__nome { transition: max-width 620ms var(--mo-ease), margin-left 620ms var(--mo-ease), opacity 320ms var(--mo-ease); }
+  .scw-raiz :is(.scw-nav a, .scw-acesso-topo) { transition: color 260ms var(--mo-ease), padding 620ms var(--mo-ease); }
+  .scw-menu-apresenta .scw-header:not(.scw-header--so-acesso) .scw-nav__nome { max-width: 9em; margin-left: 6px; opacity: 1; }
+  .scw-menu-apresenta .scw-raiz .scw-header:not(.scw-header--so-acesso) :is(.scw-nav a, .scw-acesso-topo) { padding-inline: clamp(4px, calc((100vw - 1280px) * .06), 14px); }
+  .scw-menu-apresenta .scw-raiz .scw-nav { gap: 0; }
+}
+.scw-menu-apresenta .scw-abas .scw-aba:not(.is-ativa) .scw-aba__rotulo { max-height: 14px; opacity: 1; }
+.scw-raiz .scw-abas .scw-aba__rotulo { transition: max-height 420ms var(--mo-ease), opacity 420ms var(--mo-ease), color 260ms var(--mo-ease); }
+@media (prefers-reduced-motion: reduce) { .scw-raiz :is(.scw-nav__nome, .scw-aba__rotulo, .scw-nav a, .scw-acesso-topo) { transition: none; } }
+@media (min-width: 1270px) and (max-width: 1360px) { .scw-menu-apresenta .scw-raiz .scw-header .scw-nav__nome { font-size: 13px; } }
+
+/* Enquanto a página carrega só existe o rodapé: sem isto o navegador se ancora
+   nele e atualizar a página levava ao fim. A altura volta por router.js. */
+.scw-footer, .scw-footer * { overflow-anchor: none; }

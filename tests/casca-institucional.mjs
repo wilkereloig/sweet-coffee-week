@@ -18,7 +18,7 @@
  *  4. FOLHA "MAIS" — Escape fecha, o foco volta à aba e a rolagem é destravada.
  *  5. MOVIMENTO REDUZIDO E TIMERS — sem movimento: uma camada de foto, sem botão
  *     de pausa, motor desligado. Com movimento: pausar, aba oculta e sair da
- *     página não deixam o relógio do crossfade (6200ms) agendado.
+ *     página param a troca de fotos do herói (useCiclo).
  */
 import { chromium } from 'playwright'
 import { spawn, execSync } from 'node:child_process'
@@ -66,7 +66,7 @@ async function rolarTudo(page) {
   })
 }
 const invisiveis = (page) => page.evaluate(() =>
-  [...document.querySelectorAll('[data-mo]')].filter((el) => getComputedStyle(el).opacity === '0').length)
+  [...document.querySelectorAll('[data-mo]')].filter((el) => el.getClientRects().length && getComputedStyle(el).opacity === '0').length) // aba fechada fica de fora
 
 /* A ação principal do herói: a marcada com data-acao-principal, senão o primeiro
    botão do sistema dentro da primeira seção do conteúdo. Herói sem ação (Sweet
@@ -175,7 +175,7 @@ async function rotasDiferidas(navegador) {
       await page.waitForFunction(() => !document.querySelector('.scw-carregando'), null, { timeout: 15000 })
       await page.waitForTimeout(500)
       const rot = `${rota} @${w}`
-      if (rota !== '/edicoes') {
+      if (!['/edicoes', '/sweet-awards'].includes(rota)) { // as duas são tela a tela, sem reveal (data-mo-fora)
         const ligado = await page.evaluate(() => document.documentElement.classList.contains('scw-mo-on') && document.querySelectorAll('[data-mo]').length)
         if (!ligado) falha(`${rot}: o motor de movimento não ligou na página carregada sob demanda`)
       }
@@ -183,7 +183,7 @@ async function rotasDiferidas(navegador) {
       if (foco !== 'conteudo') falha(`${rot}: depois de navegar o foco deveria estar no conteúdo (está em "${foco}")`)
       await rolarTudo(page)
       const n = await invisiveis(page)
-      if (n) falha(`${rot}: ${n} bloco(s) invisível(is) depois de rolar`)
+      if (n) falha(`${rot}: ${n} bloco(s) invisível(is) depois de rolar: ${await page.evaluate(() => [...document.querySelectorAll('[data-mo]')].filter((e) => e.getClientRects().length && getComputedStyle(e).opacity === '0').map((e) => e.className).join(' | '))}`)
     }
     if (erros.length) falha(`@${w}: erro de página — ${erros[0]}`)
     await ctx.close()
@@ -231,22 +231,19 @@ async function movimentoETimers(navegador) {
   const normal = await navegador.newContext({ viewport: { width: 1440, height: 900 } })
   await normal.addInitScript(() => {
     localStorage.setItem('scw_privacidade', JSON.stringify({ v: 1, analise: false, em: Date.now(), ate: Date.now() + 864e5 * 180 }))
-    const pendentes = new Map()
-    const st = window.setTimeout.bind(window)
-    const ct = window.clearTimeout.bind(window)
-    window.setTimeout = (fn, ms, ...a) => {
-      const id = st(() => { pendentes.delete(id); typeof fn === 'function' && fn(...a) }, ms)
-      pendentes.set(id, ms)
-      return id
-    }
-    window.clearTimeout = (id) => { pendentes.delete(id); ct(id) }
-    window.__relogiosHeroi = () => [...pendentes.values()].filter((ms) => ms === 6200).length
+    // Relógios do que passa sozinho (useCiclo: 3 a 7 s).
+    const ligados = new Map()
+    const si = window.setInterval.bind(window)
+    const ci = window.clearInterval.bind(window)
+    window.setInterval = (fn, ms, ...a) => { const id = si(fn, ms, ...a); ligados.set(id, ms); return id }
+    window.clearInterval = (id) => { ligados.delete(id); ci(id) }
+    window.__relogiosHeroi = () => [...ligados.values()].filter((ms) => ms >= 3000 && ms <= 7000).length
   })
   page = await normal.newPage()
   await page.goto(`${BASE}/?preview=1#/participar/casas`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(400)
   const conta = () => page.evaluate(() => window.__relogiosHeroi())
-  if ((await conta()) < 1) falha('com movimento: o crossfade do herói não agendou a troca')
+  if ((await conta()) < 1) falha('com movimento: o herói não agendou a troca de foto')
   // O herói em forma tem pausa própria (useCiclo, 23/12/2026): pausado, a foto não troca.
   const heroi = page.locator('.scw-heroi-forma > .scw-pausa-fotos')
   if (await heroi.count()) {
@@ -260,28 +257,19 @@ async function movimentoETimers(navegador) {
     await page.waitForTimeout(5200)
     if ((await foto()) === antes) falha('herói retomado: a foto não trocou')
   }
-  const pausa = page.locator('.scw-pausa-fotos:not(.scw-heroi-forma > .scw-pausa-fotos):visible').first()
-  if (!(await pausa.count())) falha('com movimento: botão de pausa ausente')
-  else {
-    await pausa.click()
-    if ((await pausa.getAttribute('aria-pressed')) !== 'true') falha('pausa: aria-pressed não virou true')
-    await page.waitForTimeout(100)
-    if (await conta()) falha('pausa: o relógio continuou agendado')
-    await pausa.click()
-    await page.waitForTimeout(100)
-    if ((await conta()) < 1) falha('retomar: o relógio não voltou')
-  }
+  else falha('herói sem botão de pausa')
   await page.evaluate(() => {
-    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' })
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
     document.dispatchEvent(new Event('visibilitychange'))
   })
-  await page.waitForTimeout(100)
-  if (await conta()) falha('aba oculta: o relógio continuou agendado')
+  const naAba = () => page.locator('.scw-heroi-forma scw-forma').first().getAttribute('foto')
+  const oculta = await naAba()
+  await page.waitForTimeout(5200)
+  if ((await naAba()) !== oculta) falha('aba oculta: a foto do herói trocou')
   await page.evaluate(() => {
-    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' })
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
     document.dispatchEvent(new Event('visibilitychange'))
-    // Página SEM herói em crossfade (Edições ganhou o seu em 14/10/2026): o que
-    // se mede é o relógio da página anterior parar.
+    // Página sem nada que passe sozinho: o relógio da anterior tem de parar.
     window.location.hash = '#/privacidade'
   })
   await page.waitForTimeout(1200)
@@ -291,18 +279,18 @@ async function movimentoETimers(navegador) {
 }
 
 await exigirPortaLivre(PORT)
-const preview = spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort'], {
+const preview = spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort', ...(process.env.SCW_DIST ? ['--outDir', `"${process.env.SCW_DIST}"`] : [])], {
   cwd: join(__dirname, '..'), shell: true, stdio: ['ignore', 'pipe', 'pipe'],
 })
 let navegador
 try {
   await waitForServer(BASE)
-  navegador = await chromium.launch()
-  await gate(navegador)
-  await cookies(navegador)
-  await rotasDiferidas(navegador)
-  await folhaMais(navegador)
-  await movimentoETimers(navegador)
+  // Um navegador por parte. A suíte toda leva uns 2 minutos: limite de tempo menor que isso aparece como "página fechada".
+  for (const parte of [gate, cookies, rotasDiferidas, folhaMais, movimentoETimers]) {
+    navegador = await chromium.launch()
+    await parte(navegador)
+    await navegador.close()
+  }
 } catch (e) {
   falha(`erro inesperado: ${e.message}`)
 } finally {

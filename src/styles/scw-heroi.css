@@ -1,0 +1,27 @@
+/* ============================================================================
+   ABERTURA COM FOTO (Wilker, 24/12/2026): "o título maior com a quebra maior
+   para combinar mais com a página". O título ocupa o painel em três linhas;
+   texto e botões crescem junto. Vale para toda HeroiForma. As regras de altura
+   de cada página seguem em telas/; a letra e a quebra moram só aqui.
+   ========================================================================= */
+.scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { max-width: 6.5em; line-height: .94; letter-spacing: -.03em; text-wrap: wrap; }
+.scw-heroi-forma .scw-abre__enfase { white-space: nowrap; }
+@media (min-width: 1000px) {
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__texto { max-width: 42vw; }
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(56px, min(6.5vw, 13.4svh), 168px); }
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__lead { max-width: 25em; margin-top: clamp(16px, 3.4svh, 40px); font-size: clamp(18px, min(1.65vw, 2.9svh), 32px); line-height: 1.38; text-wrap: pretty; }
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-acoes { gap: 12px; margin-top: clamp(18px, 3.8svh, 44px); }
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-bt { height: clamp(54px, 7.4svh, 72px); padding-inline: clamp(22px, 2vw, 34px); font-size: clamp(17px, min(1.3vw, 2.4svh), 23px); }
+}
+@media (max-width: 999px) {
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(40px, min(13.4vw, 8svh), 96px); }
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__lead { font-size: clamp(17px, min(4.5vw, 2.7svh), 26px); }
+  .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__ficha { display: none; } /* a altura vai para o título e a foto */
+}
+@media (min-width: 1000px) and (max-height: 1000px) { .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__ficha { display: none; } }
+@media (max-width: 999px) and (max-height: 600px) { .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__forma { min-height: 150px; } }
+.scw-raiz .qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { max-width: 7.1em; } /* "onde a cidade" numa linha */
+@media (max-width: 999px) { .scw-raiz .qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(38px, min(12.6vw, 7.6svh), 96px); } }
+@media (min-width: 1000px) { .scw-raiz :is(.hm, .qp-marcas) .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(54px, min(5.9vw, 13svh), 150px); } } /* "Natal à mesa." inteiro, sem tocar a foto */
+@media (max-width: 999px) and (max-height: 600px) { .scw-raiz .scw-pg--participar.qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__forma { min-height: 150px; } }
+@media (max-width: 420px) and (max-height: 600px) { .scw-raiz .scw-pg--participar.qp-marcas .scw-heroi-forma .scw-acoes > :nth-child(n+2) { display: none; } } /* iPhone SE: só a ação principal */

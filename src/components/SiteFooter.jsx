@@ -50,7 +50,7 @@ export function SiteFooter({ navigate, route, semLinks = false }) {
   }
 
   return (
-    <footer className="scw-footer" role="contentinfo">
+    <footer className="scw-footer" role="contentinfo" data-tela="coluna">
       <p className="scw-footer__frase">Quando tem <span className="scw-footer__nome">Sweet &amp; Coffee Week,</span> Natal vira <em>a{'\u00a0'}cidade mais doce do{'\u00a0'}Brasil.</em></p>
 
       {!semLinks && (
@@ -74,7 +74,7 @@ export function SiteFooter({ navigate, route, semLinks = false }) {
         <nav className="scw-footer__legal" aria-label="Privacidade e termos">
           <ul>
             {LINKS_LEGAIS.map(([href, rotulo]) => (
-              <li key={href}><a href={href} onClick={ir(href)}>{rotulo}</a></li>
+              <li key={href}><a href={href} onClick={ir(href)}>{rotulo.startsWith('Política de ') ? <><span className="scw-footer__longo">Política de </span>{rotulo.slice(12)}</> : rotulo}</a></li>
             ))}
             <li><button type="button" aria-haspopup="dialog" onClick={abrirPreferencias}>Preferências de cookies</button></li>
           </ul>

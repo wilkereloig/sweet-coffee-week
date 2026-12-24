@@ -12,7 +12,7 @@ const FOTOS = fotosQueroParticipar('portas')
 export function Entrada({ ir }) {
   const jp = PERGUNTAS.jaParticipou
   return (
-    <section className="qp-entrada" data-mo-fora aria-labelledby="qp-titulo">
+    <section className="qp-entrada" data-tela="" data-mo-fora aria-labelledby="qp-titulo">
       <div className="qp-entrada__texto">
         <h1 id="qp-titulo" className="scw-h1">{T.titulo.antes}<em>{T.titulo.destaque}</em>{T.titulo.depois}</h1>
         <p className="qp-entrada__lead">{T.lead}</p>

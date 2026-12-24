@@ -6,6 +6,7 @@
 import React from 'react'
 import { HeroFotos } from '../../components/HeroFotos'
 import { useReservaDaBase } from '../../hooks/useReservaDaBase'
+import { mostrarParte } from '../../components/blocos/TelaDupla'
 
 const movimentoReduzido = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -14,14 +15,16 @@ const movimentoReduzido = () =>
  * Âncora dentro da página. O roteador usa o hash (`#/participar`), então um
  * `href="#secao"` cru trocaria de rota: aqui o clique rola até a seção e leva
  * o FOCO junto — sem isso quem navega por teclado continuava no herói.
+ * Alvo dentro de uma tela: abre a aba dele, se houver, e rola até o topo da tela.
  */
 export const irPara = (id) => (e) => {
   if (e) e.preventDefault()
   const alvo = typeof document !== 'undefined' && document.getElementById(id)
   if (!alvo) return
-  alvo.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' })
+  mostrarParte(id)
+  ;(alvo.closest('[data-tela]') || alvo).scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' })
   if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1')
-  alvo.focus({ preventScroll: true })
+  requestAnimationFrame(() => alvo.focus({ preventScroll: true })) // depois de a aba abrir
 }
 
 /** Destaque editorial do título: troca de `base` para `dest` (keyframe scwDestaque). */

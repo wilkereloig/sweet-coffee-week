@@ -46,8 +46,10 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
   const fecharRef = React.useRef(onClose)
   fecharRef.current = onClose
 
+  /* A folha só existe no render seguinte ao de `open`: sem `montada` aqui, o
+     foco não entrava nela e o Tab andava pela página de trás. */
   React.useEffect(() => {
-    if (!open) return
+    if (!open || !montada) return
     const gatilho = document.activeElement
     const folha = folhaRef.current
     const focaveis = () => (folha
@@ -79,7 +81,7 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
       const soltou = !ativo || ativo === document.body || (folha && folha.contains(ativo))
       if (soltou && gatilho && typeof gatilho.focus === 'function') gatilho.focus()
     }
-  }, [open])
+  }, [open, montada])
 
   if (!montada) return null
 

@@ -1,0 +1,224 @@
+/* ============================================================================
+   TELA A TELA · Início, segunda metade (24/12/2026): números, quem viveu conta,
+   portas e F2 Experience (esta também no Contato). Base: scw-telas.css.
+   Em cada seção a mídia absorve a altura que sobra; o texto fica legível.
+   ========================================================================= */
+.scw-raiz :is(.hm-gr, .hm-viveu, .hm-portas) { --respiro: clamp(12px, 2.4svh, 28px); }
+.scw-raiz :is(.hm-gr, .hm-viveu, .hm-portas) > .scw-tit { max-width: none; margin-bottom: var(--respiro); font-size: clamp(30px, min(3.4vw, 6.2svh), 62px); }
+
+/* No computador tudo está à vista: a faixa só desliza no celular. */
+@media (min-width: 901px) {
+  .scw-raiz .hm-gr > .hm-gr__lista { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; }
+  /* Subgrid: as três fotos acabam na mesma linha, com o texto do tamanho que for. */
+  .scw-raiz .hm-portas > .hm-portas__lista { display: grid; grid-template: minmax(0, 1fr) auto / 1fr 1fr 1fr; gap: 0 16px; overflow: visible; transition: grid-template-columns 900ms cubic-bezier(.45, .05, .25, 1) 60ms; }
+  .scw-raiz .hm-portas .hm-porta { grid-row: span 2; grid-template-rows: subgrid; }
+}
+
+/* ---- Selos e números, na mesma tela -------------------------------------
+   Computador: os selos no creme, os números empilhados no chocolate. */
+@media (min-width: 901px) {
+  .scw-raiz .hm-colecao[data-tela] { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); padding: 0; }
+  .scw-raiz .hm-colecao > section { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--tela-topo) var(--scw-trilho) var(--tela-pe); }
+  .scw-raiz .hm-colecao > .hm-temas { padding-right: clamp(24px, 2.4vw, 48px); }
+  .scw-raiz .hm-colecao > .hm-gr { padding-left: clamp(24px, 2.4vw, 48px); }
+  .scw-raiz .hm-colecao > section > .scw-tit { max-width: none; margin-bottom: clamp(12px, 2.2svh, 26px); font-size: clamp(26px, min(2.35vw, 4.8svh), 46px); }
+  .scw-raiz .hm-colecao > .hm-gr > .scw-tit { font-size: clamp(22px, min(1.9vw, 4.8svh), 40px); } /* numa linha: a altura é dos números */
+}
+
+/* ---- Os números ---------------------------------------------------------- */
+.scw-raiz .hm-gr > .hm-gr__lista { flex: 1 1 auto; grid-template-rows: repeat(3, auto); gap: clamp(10px, 1.6svh, 18px); }
+.scw-raiz .hm-gr__faixa { position: relative; min-height: min-content; } /* relative: segura o texto só de leitor de tela dentro da galeria */
+.scw-raiz .hm-gr__faixa .hm-gr__texto { min-width: 0; padding: clamp(6px, 1.2svh, 18px) clamp(18px, 4cqw, 34px); }
+.scw-raiz .hm-gr__faixa:nth-child(n) .hm-gr__numero { font-size: min(12.6cqw, 11svh); }
+.scw-raiz .hm-gr__faixa:nth-child(n) .hm-gr__mede { font-size: clamp(18px, min(4cqw, 2.7svh), 28px); }
+.scw-raiz .hm-gr__faixa .hm-gr__escala { max-width: none; margin-top: clamp(2px, .6svh, 8px); font-size: clamp(15px, min(3.1cqw, 2.1svh), 21px); line-height: 1.3; }
+.scw-raiz .hm-gr > .hm-gr__fim { margin-top: var(--respiro); }
+.scw-raiz .hm-gr > .hm-gr__fim p { text-wrap: balance; }
+@media (min-width: 901px) {
+  .scw-raiz .hm-gr > .hm-gr__fim { flex-wrap: nowrap; gap: 20px; }
+  @media (max-width: 1180px) { .scw-raiz .hm-colecao .hm-selos__tema { font-size: 15px; letter-spacing: -.03em; } .scw-raiz .hm-colecao > .hm-gr > .hm-gr__fim { gap: 12px; } .scw-raiz .hm-gr .hm-gr__faixa--combosSold { grid-template-columns: minmax(0, 1fr); } .scw-raiz .hm-gr .hm-gr__faixa--combosSold .hm-gr__foto { display: none; } .scw-raiz .hm-gr__fim .scw-bt { padding: 0 16px 0 12px; } }
+  /* O valor em reais ocupa a largura toda; as fotos entram onde o número é curto. */
+  .scw-raiz .hm-gr .hm-gr__faixa--combosSold { grid-template-columns: minmax(0, 1fr) 27%; }
+  .scw-raiz .hm-gr .hm-gr__faixa--revenue { grid-template-columns: minmax(0, 1fr); }
+  .scw-raiz .hm-gr .hm-gr__faixa--revenue .hm-gr__foto { display: none; }
+  .scw-raiz .hm-gr .hm-gr__faixa--participations { grid-template-columns: minmax(0, 1fr) 50%; }
+  .scw-raiz .hm-gr .hm-gr__combos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scw-raiz .hm-gr .hm-gr__combos span:nth-child(n + 4) { display: none; }
+  @media (max-height: 740px) { .scw-raiz .hm-gr__faixa:nth-child(n) .hm-gr__numero { font-size: 11.8cqw; } .scw-raiz .hm-gr__fim .scw-bt { height: 46px; } }
+}
+
+/* ---- Quem viveu conta ---------------------------------------------------- */
+.scw-raiz .hm-viveu > .scw-rostos { flex: 1 1 auto; display: flex; flex-direction: column; --alvo: clamp(300px, min(34vw, 62svh), 640px); }
+.scw-raiz .hm-viveu .scw-rostos__lista { flex: 1 1 0; height: auto; min-height: 150px; margin-bottom: 30px; }
+.scw-raiz .hm-viveu .scw-rostos__lista :is(button, video) { position: absolute; inset: 0; }
+.scw-raiz .hm-viveu .scw-rostos__capa { object-position: center 20%; }
+/* !important: o foco de cada capa vem no style; aberta e larga, o que não pode sumir é a cabeça. */
+.scw-raiz .hm-viveu li[data-aberto] .scw-rostos__capa { object-position: center 10% !important; }
+.scw-raiz .hm-viveu .scw-rostos__lista video { object-fit: contain; }
+.scw-raiz .hm-viveu .scw-conversa__balao { flex: none; margin-bottom: var(--respiro); padding: clamp(16px, 2.8svh, 34px) clamp(26px, 3vw, 52px); }
+.scw-raiz .hm-viveu .scw-conversa__balao p { max-width: none; font-size: clamp(17px, min(1.45vw, 2.6svh), 26px); line-height: 1.36; }
+.scw-raiz .hm-viveu .scw-rostos__quem { flex: none; min-height: 56px; }
+
+@media (min-width: 901px) {
+  /* O botão divide a linha com o nome de quem fala. */
+  .scw-raiz .hm-viveu > .hm-viveu__acao { align-self: flex-end; height: 56px; align-items: center; margin-top: -56px; }
+}
+
+/* ---- As três portas, com a F2 na faixa de baixo -------------------------- */
+.scw-raiz .hm-fim[data-tela] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); padding: 0; }
+.scw-raiz .hm-fim > .hm-portas { display: flex; flex-direction: column; justify-content: center; padding: var(--tela-topo) var(--scw-trilho) clamp(16px, 3svh, 36px); }
+.scw-raiz .hm-portas > .hm-portas__lista { flex: 1 1 auto; }
+.scw-raiz .hm-portas .hm-porta__texto { gap: clamp(6px, 1.2svh, 14px); padding: clamp(14px, 2.2svh, 30px) clamp(20px, 2vw, 36px); }
+.scw-raiz .hm-portas .hm-porta p { max-width: none; margin-bottom: clamp(0px, .8svh, 8px); }
+.scw-raiz .hm-portas .hm-porta--casa img { object-position: 50% 39% !important; } /* os quatro rostos; a posição vem no style */
+@media (min-width: 901px) and (max-height: 740px) {
+  .scw-raiz .hm-portas .hm-porta p { line-height: 1.28; }
+  .scw-raiz .hm-portas .hm-porta__texto { gap: 5px; padding-block: 12px; }
+  .scw-raiz .hm-portas .hm-porta .scw-bt { height: 46px; }
+  .scw-raiz .hm-portas .hm-porta p { margin: 0 0 4px; }
+}
+
+/* ---- F2 Experience ------------------------------------------------------- */
+.scw-raiz .scw-f2 .scw-f2__logo { width: clamp(200px, min(22vw, 36svh), 380px); margin-bottom: clamp(24px, 3.8svh, 64px); }
+.scw-raiz .scw-f2 .scw-f2__texto { max-width: min(960px, 60vw); }
+.scw-raiz .scw-f2 .scw-f2__titulo { margin-bottom: clamp(14px, 3svh, 32px); font-size: clamp(30px, min(4.6vw, 8.6svh), 84px); }
+.scw-raiz .scw-f2 .scw-f2__lead { font-size: clamp(17px, min(1.5vw, 2.6svh), 25px); }
+.scw-raiz .scw-f2 .scw-f2__numeros { margin-block: clamp(18px, 4svh, 48px); }
+.scw-raiz .scw-f2 .scw-f2__numeros b { font-size: clamp(32px, min(3.6vw, 6.6svh), 64px); }
+@media (min-width: 900px) { .scw-raiz .scw-f2 .scw-f2__simbolo { width: min(40vw, 74svh); bottom: -5svh; } }
+/* A faixa da Home: logo e título, frase e botão, números. */
+.scw-raiz .scw-f2.is-faixa { padding: clamp(18px, 3svh, 40px) var(--scw-trilho) calc(clamp(18px, 3svh, 40px) + var(--scw-aviso-h, 0px)); }
+.scw-raiz .scw-f2.is-faixa .scw-f2__texto { display: grid; grid-template: auto auto auto / auto minmax(0, 1fr) auto; gap: 0 clamp(28px, 4vw, 84px); align-items: start; max-width: none; }
+.scw-raiz .scw-f2.is-faixa .scw-f2__logo { grid-area: 1 / 1; width: clamp(130px, 12vw, 220px); margin: 0 0 clamp(10px, 1.8svh, 20px); }
+.scw-raiz .scw-f2.is-faixa .scw-f2__titulo { grid-area: 2 / 1 / 4; max-width: 16em; margin: 0; line-height: 1.1; font-size: clamp(22px, min(1.9vw, 3.8svh), 38px); }
+.scw-raiz .scw-f2.is-faixa .scw-f2__lead { grid-area: 1 / 2 / 3; margin: 0; font-size: clamp(16px, min(1.2vw, 2.3svh), 21px); line-height: 1.4; }
+.scw-raiz .scw-f2.is-faixa .scw-f2__bt { grid-area: 3 / 2; justify-self: start; margin-top: clamp(10px, 1.8svh, 20px); }
+.scw-raiz .scw-f2.is-faixa .scw-f2__numeros { grid-area: 1 / 3 / 4; align-self: center; flex-wrap: nowrap; gap: clamp(18px, 2vw, 44px); margin: 0; }
+.scw-raiz .scw-f2.is-faixa .scw-f2__numeros b { font-size: clamp(28px, min(2.6vw, 5svh), 50px); white-space: nowrap; }
+.scw-raiz .scw-f2.is-faixa .scw-f2__numeros span { max-width: 13ch; }
+
+/* ============================================================================
+   Celular
+   ========================================================================= */
+@media (max-width: 900px) {
+  .scw-raiz :is(.hm-gr, .hm-viveu, .hm-portas) { --respiro: clamp(10px, 1.8svh, 18px); }
+  .scw-raiz :is(.hm-gr, .hm-viveu, .hm-portas) > .scw-tit { font-size: clamp(25px, min(7.2vw, 4.4svh), 44px); }
+
+  /* Números e portas: galeria com controle. */
+  .scw-raiz .hm-gr > .hm-gr__lista { grid-template-rows: minmax(0, 1fr); gap: var(--vao); }
+  .scw-raiz .hm-gr .hm-gr__faixa { display: flex; flex-direction: column; min-height: 270px; }
+  .scw-raiz .hm-gr .hm-gr__faixa > :last-child { order: -1; flex: 1 1 0; height: auto; min-height: 90px; }
+  .scw-raiz .hm-gr .hm-gr__texto { flex: none; padding: 14px 20px 18px; }
+  .scw-raiz .hm-gr .hm-gr__faixa .hm-gr__numero { font-size: min(13cqw, 10svh); }
+  .scw-raiz .hm-gr .hm-gr__faixa:is(.hm-gr__faixa--combosSold, .hm-gr__faixa--participations) .hm-gr__numero { font-size: min(18.4cqw, 12svh); }
+  .scw-raiz .hm-gr .hm-gr__faixa .hm-gr__mede { font-size: 21px; }
+  .scw-raiz .hm-gr .hm-gr__faixa .hm-gr__escala { margin-top: 6px; font-size: 16px; }
+  .scw-raiz .hm-gr .hm-gr__combos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scw-raiz .hm-gr .hm-gr__combos span:nth-child(n) { display: block; }
+  .scw-raiz .hm-gr > .hm-gr__fim { gap: 8px 20px; margin-top: 6px; }
+
+  /* Portas: três linhas de toque inteiro; o botão cobre a linha. */
+  .scw-raiz .hm-fim > .hm-portas { padding: var(--tela-topo) var(--scw-trilho) clamp(12px, 2.2svh, 28px); }
+  .scw-raiz .hm-portas > .hm-portas__lista { display: grid; grid-auto-rows: minmax(60px, 1fr); gap: 8px; margin: 0; padding: 0; overflow: visible; }
+  .scw-raiz .hm-portas .hm-porta { position: relative; grid-template: minmax(0, 1fr) / clamp(76px, 22vw, 220px) minmax(0, 1fr); max-height: 190px; border-radius: 20px; }
+  .scw-raiz .hm-portas .hm-porta__foto { position: relative; }
+  .scw-raiz .hm-portas .hm-porta__foto img { position: absolute; inset: 0; }
+  .scw-raiz .hm-portas .hm-porta__texto { justify-content: center; gap: 2px; padding: 6px clamp(9px, 3vw, 24px); }
+  .scw-raiz .hm-portas .hm-porta h3 { font-size: clamp(19px, 5.1vw, 30px); }
+  .scw-raiz .hm-portas .hm-porta p { display: none; }
+  .scw-raiz .hm-portas .hm-porta .scw-bt { gap: 6px; height: 28px; margin: 0; padding: 0; background: none; color: inherit; font: 700 19px/1 var(--scw-font-texto); }
+  .scw-raiz .hm-portas .hm-porta .scw-bt::after { content: ''; position: absolute; inset: 0; }
+}
+@media (hover: hover) and (min-width: 901px) {
+  .scw-raiz .hm-portas > .hm-portas__lista:has(> :nth-child(1):is(:hover, :has(:focus-visible))) { grid-template-columns: 1.2fr 1fr 1fr; }
+  .scw-raiz .hm-portas > .hm-portas__lista:has(> :nth-child(2):is(:hover, :has(:focus-visible))) { grid-template-columns: 1fr 1.2fr 1fr; }
+  .scw-raiz .hm-portas > .hm-portas__lista:has(> :nth-child(3):is(:hover, :has(:focus-visible))) { grid-template-columns: 1fr 1fr 1.2fr; }
+}
+@media (prefers-reduced-motion: reduce) { .scw-raiz .hm-portas > .hm-portas__lista { transition: none; } }
+@media (max-width: 760px) {
+  .scw-raiz .hm-viveu > .scw-tit { font-size: clamp(25px, min(6.8vw, 4svh), 34px); }
+  /* Quem viveu: o vídeo aberto e, ao lado, os outros quatro rostos em 2 × 2. */
+  .scw-raiz .hm-viveu .scw-rostos__lista { display: grid; grid-template-columns: minmax(0, 1fr) 54px 54px; grid-template-rows: repeat(2, minmax(44px, 1fr)); grid-auto-flow: column; gap: 6px; min-height: 94px; margin-bottom: 18px; }
+  .scw-raiz .hm-viveu .scw-rostos__lista li { aspect-ratio: auto; }
+  .scw-raiz .hm-viveu .scw-rostos__lista li[data-aberto] { grid-area: 1 / 1 / 3 / 2; order: 0; }
+  .scw-raiz .hm-viveu .scw-rostos__lista li:not([data-aberto]) .scw-rostos__logo { display: none; }
+  /* No vídeo pequeno o play fica só com o triângulo (o nome segue no rótulo do botão). */
+  .scw-raiz .hm-viveu .scw-conversa__play { bottom: 7px; left: 7px; gap: 0; min-height: 44px; width: 44px; justify-content: center; padding: 0; font-size: 0; translate: none; }
+  .scw-raiz .hm-viveu .scw-conversa__balao { margin: 0 -8px 7px; padding: 9px 14px; border-radius: 20px; }
+  .scw-raiz .hm-viveu .scw-conversa__balao p { font: 700 16px/1.26 var(--scw-font-texto); }
+  /* Nome e botão dividem a última linha; a logo de quem fala vai para o canto do vídeo. */
+  .scw-raiz .hm-viveu > .scw-rostos { position: relative; }
+  .scw-raiz .hm-viveu .scw-rostos__quem { height: 54px; min-height: 0; margin-right: 202px; font-size: 15px; line-height: 1.15; }
+  .scw-raiz .hm-viveu .scw-rostos__quem img { position: absolute; top: 6px; left: 13px; width: 32px; height: 32px; }
+  .scw-raiz .hm-viveu > .hm-viveu__acao { align-self: flex-end; height: 54px; align-items: center; margin-top: -54px; }
+  .scw-raiz .hm-viveu > .hm-viveu__acao .scw-bt { padding-inline: 14px 18px; }
+  /* Assistindo: o título dá lugar ao vídeo, que cresce. No fim, a capa e o título voltam. */
+  .scw-raiz .hm-viveu:has(.scw-rostos video) > .scw-tit { display: none; }
+  .scw-raiz .hm-viveu:has(.scw-rostos video) .scw-rostos__quem img { display: none; }
+}
+
+@media (max-width: 899px) {
+  .scw-raiz .scw-f2 .scw-f2__texto { max-width: none; }
+  .scw-raiz .scw-f2 .scw-f2__logo { margin-bottom: clamp(18px, 4svh, 40px); }
+  .scw-raiz .scw-f2 .scw-f2__numeros { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
+  .scw-raiz .scw-f2 .scw-f2__numeros li { align-content: start; }
+  .scw-raiz .scw-f2 .scw-f2__numeros b { font-size: clamp(26px, 7.6vw, 48px); white-space: nowrap; }
+  .scw-raiz .scw-f2 .scw-f2__numeros span { max-width: 11ch; letter-spacing: 0; }
+  .scw-raiz .scw-f2 .scw-f2__simbolo { top: -18px; right: -30px; bottom: auto; width: clamp(120px, 33vw, 240px); }
+}
+
+@media (max-width: 899px) and (max-height: 600px) { .scw-raiz .scw-f2 .scw-f2__simbolo { width: 92px; } }
+
+@media (min-width: 901px) and (max-height: 740px) { .scw-raiz .scw-f2.is-faixa { padding-block: 12px calc(20px + var(--scw-aviso-h, 0px)); } }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .scw-raiz .scw-f2.is-faixa .scw-f2__texto { gap: 0 24px; }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__titulo { max-width: 10em; }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__numeros { gap: 14px; }
+}
+@media (max-width: 900px) {
+  .scw-raiz .scw-f2.is-faixa { padding: clamp(12px, 2.2svh, 32px) var(--scw-trilho) var(--tela-pe); }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__texto { display: flex; flex-direction: column; align-items: stretch; gap: clamp(8px, 1.5svh, 18px); }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__logo { display: none; } /* o nome já é o título */
+  .scw-raiz .scw-f2.is-faixa .scw-f2__titulo { font-size: clamp(20px, 5.6vw, 40px); }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__lead { font-size: clamp(15px, 4vw, 21px); line-height: 1.35; }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__numeros { align-self: stretch; gap: 10px; }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__numeros li { gap: 2px; }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__numeros b { font-size: clamp(22px, 6vw, 40px); }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__numeros span { max-width: 12ch; line-height: 1.15; letter-spacing: -.04em; }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__bt { align-self: stretch; justify-content: center; min-height: 46px; margin-top: 0; }
+}
+
+/* Celular estreito: sem o ícone no botão, o nome da casa cabe ao lado. */
+@media (max-width: 440px) {
+  .scw-raiz .hm-viveu .scw-rostos__quem { margin-right: 164px; }
+  .scw-raiz .hm-viveu > .hm-viveu__acao .scw-bt { padding: 0 14px; font-size: 15px; }
+  .scw-raiz .hm-viveu > .hm-viveu__acao .ic-duplo { display: none; }
+}
+
+/* iPhone SE: a foto cede altura e o botão divide a linha com o controle (home-a.css). */
+@media (max-width: 900px) and (max-height: 600px) {
+  .scw-raiz :is(.hm-gr, .hm-viveu, .hm-portas) > .scw-tit { font-size: 24px; }
+  .scw-raiz .hm-gr > .hm-gr__fim { align-self: flex-end; margin-top: -46px; }
+  .scw-raiz .hm-gr > .hm-gr__fim p { display: none; }
+  .scw-raiz .hm-gr > .scw-faixa-controle { gap: 0; width: 134px; }
+  .scw-raiz .hm-gr > .hm-gr__fim .scw-bt { height: 48px; padding: 0 10px; }
+
+  .scw-raiz .hm-viveu > .scw-tit { margin-bottom: 8px; font-size: 21px; }
+  .scw-raiz .hm-viveu[data-tela] { padding-top: 14px; padding-bottom: calc(var(--tela-pe) - 6px); }
+  .scw-raiz .hm-viveu .scw-rostos__quem { height: 48px; }
+  .scw-raiz .hm-viveu > .hm-viveu__acao { height: 48px; margin-top: -48px; }
+  .scw-raiz .hm-viveu > .hm-viveu__acao .scw-bt { height: 48px; }
+  .scw-raiz .hm-viveu .scw-rostos__lista { margin-bottom: 11px; }
+  .scw-raiz .hm-viveu .scw-conversa__balao { margin-inline: -12px; padding: 6px 12px 7px; }
+  .scw-raiz .hm-viveu .scw-conversa__balao p { font-size: 15px; line-height: 1.18; }
+
+  .scw-raiz .hm-fim > .hm-portas { padding-block: 12px 10px; }
+  .scw-raiz .hm-portas > .hm-portas__lista { gap: 6px; }
+  .scw-raiz .scw-f2.is-faixa { padding-top: 10px; padding-bottom: calc(var(--tela-pe) - 6px); }
+  .scw-raiz .scw-f2.is-faixa .scw-f2__lead { display: none; }
+
+  .scw-raiz .scw-f2 .scw-f2__logo { width: 170px; margin-bottom: 14px; }
+  .scw-raiz .scw-f2 .scw-f2__titulo { margin-bottom: 10px; font-size: 26px; }
+  .scw-raiz .scw-f2 .scw-f2__lead { font-size: 16px; line-height: 1.4; }
+  .scw-raiz .scw-f2 .scw-f2__numeros { margin-block: 14px; }
+}

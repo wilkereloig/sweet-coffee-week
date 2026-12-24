@@ -362,7 +362,7 @@ async function telas (nav) {
   await q.ctx.close()
 }
 
-const preview = spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort'], {
+const preview = spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort', ...(process.env.SCW_DIST ? ['--outDir', `"${process.env.SCW_DIST}"`] : [])], {
   cwd: join(__dirname, '..'), shell: true, stdio: ['ignore', 'pipe', 'pipe'],
 })
 let nav

@@ -1,7 +1,7 @@
 /*
- * 02 As respostas do assunto, à esquerda, e a mensagem, à direita: quem não
- * achou a resposta escreve ali mesmo. Fora do motor de movimento
- * (`data-mo-fora`): quem consulta não espera entrada animada.
+ * O painel da central: as respostas do assunto escolhido logo acima. As perguntas
+ * passam em páginas que já contam com a resposta aberta (usePaginas.js). Quem não
+ * achou escreve na tela seguinte.
  *
  * Link de resposta só aparece quando existe em FAQ_DADOS.links; `null` (mapa,
  * regulamentos, press kit) some sozinho, não é defeito.
@@ -10,12 +10,13 @@ import React from 'react'
 import FAQ_DADOS from '../../../data/faqCentral'
 import { fotosContato } from '../../../data/imageLibrary'
 import { Botao } from '../../../components/Botao'
+import { ControleFaixa } from '../../../components/ControleFaixa'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { TituloSecao } from '../../../components/TituloSecao'
-import { COMECE, RESPOSTAS as T } from '../../../data/conteudo/contato'
+import { COMECE, FORMULARIO, RESPOSTAS as T } from '../../../data/conteudo/contato'
 import { nomeDoTema } from '../respostas'
 import { ancora } from '../rolar'
-import { Mensagem } from './Mensagem'
+import { usePaginas } from '../usePaginas'
 
 // Rotas reais do App para FAQ_DADOS.links[*].rota.
 const ROTAS = { participar: '/participar/casas', apoiar: '/participar/marcas', awards: '/sweet-awards', edicoes: '/edicoes' }
@@ -31,7 +32,7 @@ function linkDaResposta(q) {
 function Pergunta({ q, aberta, alternar }) {
   const { label, ...link } = linkDaResposta(q) || {}
   return (
-    <li className={aberta ? 'is-aberta' : undefined}>
+    <li data-pergunta={q.id} className={aberta ? 'is-aberta' : undefined}>
       <h3>
         <button type="button" id={`faq-b-${q.id}`} aria-expanded={aberta} aria-controls={`faq-p-${q.id}`} onClick={alternar}>
           <span>{q.p}</span>
@@ -48,71 +49,107 @@ function Pergunta({ q, aberta, alternar }) {
   )
 }
 
-export function Respostas({ assunto, tema, mudarTema, busca, limparBusca, lista }) {
-  const buscando = busca.trim() !== ''
-  const chave = buscando ? `b:${busca}` : `${assunto?.id}:${tema}`
-  const [aberta, setAberta] = React.useState(null)
-  const [todas, setTodas] = React.useState(false)
-  React.useEffect(() => { setAberta(null); setTodas(false) }, [chave])
+/* A lista de um assunto (remonta quando ele muda). A primeira pergunta de cada
+   página já vem aberta: mostra como funciona e ocupa o lugar da resposta. */
+function Lista({ lista, children }) {
+  const area = React.useRef(null)
+  const faixa = React.useRef(null)
+  const { paginas, linhas, minimo } = usePaginas(area, lista)
+  const [aberta, setAberta] = React.useState(lista[0].id)
+  const pagina = React.useRef(0)
+  const cortes = paginas.map((g) => g.length).join()
 
-  const visiveis = todas ? lista : lista.slice(0, T.inicial)
-  const caminho = !buscando && assunto?.caminho
-  const mostrarTodas = () => {
-    setTodas(true)
-    // O foco segue para a primeira pergunta nova: o botão deixa de existir.
-    requestAnimationFrame(() => document.getElementById(`faq-b-${lista[T.inicial].id}`)?.focus())
+  React.useEffect(() => {
+    pagina.current = 0
+    faixa.current.scrollLeft = 0
+    setAberta(lista[0].id)
+  }, [cortes, lista[0].id]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const aoRolar = (e) => {
+    const n = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)
+    if (n === pagina.current || !paginas[n]) return
+    pagina.current = n
+    setAberta(paginas[n][0].id)
   }
 
   return (
-    <section id="ctt-respostas" className="ctt-respostas" aria-labelledby="ctt-respostas-titulo" data-mo-fora>
-      <div className="ctt-respostas__lado">
-        <div className="ctt-respostas__topo" id="ctt-respostas-titulo" tabIndex={-1}>
-          <TituloSecao desenho={buscando ? 'busca' : assunto?.icone || 'duvidas'}>
-            {buscando ? T.tituloBusca : assunto?.titulo || COMECE.titulo}
-          </TituloSecao>
-        </div>
-
-        {buscando && (
-          <p className="ctt-respostas__conta" role="status">
-            {lista.length === 0 ? T.vazio : `${lista.length} ${lista.length === 1 ? 'resposta' : 'respostas'} para “${busca.trim()}”.`}
-          </p>
-        )}
-
-        {caminho && (
-          <div className="ctt-caminho">
-            <p>{caminho.texto}</p>
-            {caminho.rota && <Botao desenho={caminho.icone} className={caminho.cor} href={caminho.rota}>{caminho.botao}</Botao>}
-          </div>
-        )}
-
-        {!buscando && assunto?.cats?.length > 1 && (
-          <ul className="ctt-temas" aria-label={T.abas}>
-            {assunto.cats.map((c) => (
-              <li key={c}><button type="button" aria-pressed={c === tema} onClick={() => mudarTema(c)}>{nomeDoTema(c)}</button></li>
-            ))}
-          </ul>
-        )}
-
-        {lista.length > 0 && (
-          <ul className="scw-perguntas__lista">
-            {visiveis.map((q) => <Pergunta key={q.id} q={q} aberta={aberta === q.id} alternar={() => setAberta(aberta === q.id ? null : q.id)} />)}
-          </ul>
-        )}
-
-        {!buscando && lista.length === 0 && assunto && (
-          <div className="ctt-respostas__foto"><FotoAcervo foto={fotosContato(assunto.id)} papel="cheia" /></div>
-        )}
-
-        <div className="ctt-respostas__fim">
-          {visiveis.length < lista.length && <button type="button" className="scw-saiba" onClick={mostrarTodas}>{T.mostrarTodas} ({lista.length})</button>}
-          {buscando
-            ? <button type="button" className="scw-saiba" onClick={limparBusca}>{T.limpar}</button>
-            : assunto && <a className="scw-saiba" href="#ctt-assuntos" onClick={ancora('ctt-assuntos', 'ctt-titulo')}>{T.trocar}</a>}
+    <>
+      <div ref={area} className="ctt-respostas__area" data-alta={minimo ? '' : undefined} style={{ minHeight: minimo || undefined }}>
+        <div ref={faixa} className="scw-faixa" onScroll={aoRolar}>
+          {paginas.map((g, n) => (
+            <ul className="scw-perguntas__lista" key={g[0].id} style={{ '--linha': `${linhas[n] || 52}px` }}>
+              {g.map((q) => <Pergunta key={q.id} q={q} aberta={aberta === q.id} alternar={() => setAberta(aberta === q.id ? null : q.id)} />)}
+            </ul>
+          ))}
         </div>
       </div>
+      <div className="ctt-respostas__fim">
+        <ControleFaixa alvo={faixa} nome="perguntas" />
+        {children}
+      </div>
+    </>
+  )
+}
 
-      <Mensagem assunto={assunto} />
-    </section>
+export function Respostas({ aba, assunto, tema, mudarTema, busca, limparBusca, lista }) {
+  const buscando = busca.trim() !== ''
+  const caminho = !buscando && assunto?.caminho
+  const foto = fotosContato((!buscando && assunto?.id) || 'provar')
+  const escrever = { href: '#mensagem', onClick: ancora('mensagem', 'ctt-form-titulo') }
+  const saida = buscando && <button type="button" className="scw-saiba" onClick={limparBusca}>{T.limpar}</button>
+
+  return (
+    <div id="ctt-respostas" className="ctt-respostas" data-escolhido={assunto && !buscando ? '' : undefined} {...(aba ? { role: 'tabpanel', 'aria-labelledby': aba } : { role: 'region', 'aria-labelledby': 'ctt-respostas-titulo' })}>
+      <div className={`ctt-respostas__tela${lista.length ? '' : ' is-vazia'}`}>
+        <div className="ctt-respostas__lado">
+          <div className="ctt-respostas__topo" id="ctt-respostas-titulo" tabIndex={-1}>
+            <TituloSecao desenho={buscando ? 'busca' : assunto?.icone || 'duvidas'}>
+              {buscando ? T.tituloBusca : assunto?.titulo || COMECE.titulo}
+            </TituloSecao>
+          </div>
+
+          {buscando && (
+            <p className="ctt-respostas__conta" role="status">
+              {lista.length === 0 ? T.vazio : `${lista.length} ${lista.length === 1 ? 'resposta' : 'respostas'} para “${busca.trim()}”.`}
+            </p>
+          )}
+          {!buscando && lista.length === 0 && assunto?.dica && <p className="ctt-respostas__conta">{assunto.dica}</p>}
+
+          {caminho && (
+            <div className="ctt-caminho">
+              <p>{caminho.texto}</p>
+              {caminho.rota && <Botao desenho={caminho.icone} className={caminho.cor} href={caminho.rota}>{caminho.botao}</Botao>}
+            </div>
+          )}
+
+          {!buscando && assunto?.cats?.length > 1 && (
+            <ul className="ctt-temas" aria-label={T.abas}>
+              {assunto.cats.map((c) => (
+                <li key={c}><button type="button" aria-pressed={c === tema} onClick={() => mudarTema(c)}>{nomeDoTema(c)}</button></li>
+              ))}
+            </ul>
+          )}
+
+          {/* No celular os temas viram um seletor: as pílulas tomavam o lugar das perguntas. */}
+          {!buscando && assunto?.cats?.length > 1 && (
+            <select className="ctt-temas-cel" aria-label={T.abas} value={tema} onChange={(e) => mudarTema(e.target.value)}>
+              {assunto.cats.map((c) => <option key={c} value={c}>{nomeDoTema(c)}</option>)}
+            </select>
+          )}
+
+          {foto && <div className="ctt-respostas__foto"><FotoAcervo foto={foto} papel="cheia" /></div>}
+        </div>
+
+        {lista.length > 0
+          ? <Lista key={buscando ? 'busca' : `${assunto?.id}:${tema}`} lista={lista}>{saida}</Lista>
+          : (
+            <div className="ctt-respostas__fim">
+              <Botao desenho="envelope" className="d-contato" {...escrever}>{FORMULARIO.titulo}</Botao>
+              {saida}
+            </div>
+          )}
+      </div>
+    </div>
   )
 }
 

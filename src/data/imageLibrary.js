@@ -406,10 +406,14 @@ const HOME = {
      "foto de todas as edições, de vários combos"). Escolhidos no corte da forma, com
      os itens à vista e sem personagem de terceiro. A ordem alterna épocas e cores. */
   heroiCombos: [
-    ...['2019.1/10', '2017.1/09', '2026.1/03', '2018.2/09', '2020.1/07', '2016/08', '2023/09', '2017.2/11', '2022/11', '2019.2/05',
-      '2021.2/02', '2018.1/05', '2024/11', '2016/05', '2025/12', '2019.2/07', '2021.1/10', '2020.1/05', '2020.2/12']
-      .map((f) => fotoEdicao(...f.split('/'), 'Combo')),
-    { src: '/images/awards-2026-2/jolie-cafe-patisserie-combo.webp', alt: 'Combo da Jolie Café Pâtisserie na edição Cartoon 2026 do Sweet & Coffee Week' },
+    /* `foco` = centro do combo na foto (0 a 1): é o que a forma põe à vista em cada tela. */
+    ...[
+      ['2019.1/10', .44, .57], ['2017.1/09', .5, .4], ['2026.1/03', .5, .52], ['2018.2/09', .5, .63], ['2020.1/07', .5, .6],
+      ['2016/08', .55, .5], ['2023/09', .5, .72], ['2017.2/11', .5, .5], ['2022/11', .5, .72], ['2019.2/05', .42, .55],
+      ['2021.2/02', .55, .62], ['2018.1/05', .48, .5], ['2024/11', .5, .6], ['2016/05', .5, .5], ['2025/12', .5, .66],
+      ['2019.2/07', .48, .5], ['2021.1/10', .5, .7], ['2020.1/05', .5, .58], ['2020.2/12', .5, .6],
+    ].map(([f, x, y]) => ({ ...fotoEdicao(...f.split('/'), 'Combo'), foco: [x, y] })),
+    { src: '/images/awards-2026-2/jolie-cafe-patisserie-combo.webp', alt: 'Combo da Jolie Café Pâtisserie na edição Cartoon 2026 do Sweet & Coffee Week', foco: [.5, .55] },
   ],
   /* Como funciona (Wilker 22/12): um combo real do tema ao prêmio, tudo da
      Lovers. A mesa do público tem os mesmos três itens da foto do combo, e a
@@ -996,19 +1000,30 @@ const QUERO_PARTICIPAR = {
     principal: [
       { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos numa casa participante do Sweet & Coffee Week', position: 'center 35%' },
       { src: '/images/sweet-lovers/04.jpg', alt: 'Sweet Lovers durante uma edição do Sweet & Coffee Week', position: '50% 50%' },
+      { src: '/images/momentos/02.jpg', alt: 'Participantes no palco de um encontro do Sweet & Coffee Week', position: 'center 70%' },
     ],
-    gente: { src: '/images/lovers-publico/10.jpg', alt: `Amigas posando numa casa participante ${LOVERS}`, position: 'center 35%' },
-    combo: comboMain('just-food-coffee'),
-    publico: [{ src: '/images/lovers-publico/05.jpg', alt: `Família posando numa casa participante ${LOVERS}`, position: 'center 40%' }],
-    grupo: { src: '/images/sweet-gift/01.jpg', alt: 'Bandeja com creme de chocolate, frutas, brownies e waffles no Sweet & Coffee Week', position: 'center 55%' },
+    gente: [
+      { src: '/images/lovers-publico/10.jpg', alt: `Amigas posando numa casa participante ${LOVERS}`, position: 'center 35%' },
+      { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe de uma casa participante do Sweet & Coffee Week', position: 'center 45%' },
+      { src: '/images/participantes-lojas/12.jpg', alt: 'Equipe de uma casa participante com a roupa do tema da edição', position: 'center 45%' },
+    ],
+    combo: ['just-food-coffee', 'o-maestro-cafe', 'jolie-cafe-patisserie'].map((c) => comboMain(c)),
+    publico: [
+      { src: '/images/lovers-publico/05.jpg', alt: `Família posando numa casa participante ${LOVERS}`, position: 'center 40%' },
+      { src: '/images/participantes-lojas/11.jpg', alt: 'Dupla de uma casa participante com a roupa do tema da edição', position: 'center 30%' },
+    ],
+    grupo: [{ src: '/images/sweet-gift/01.jpg', alt: 'Bandeja com creme de chocolate, frutas, brownies e waffles no Sweet & Coffee Week', position: 'center 55%' },
+      { src: '/images/sweet-gift/10.webp', alt: 'Bolos em fatias com cobertura num combo do Sweet & Coffee Week', position: 'center 55%' },
+      { src: '/images/sweet-gift/06.webp', alt: 'Bolos em forma com laço vermelho no Sweet & Coffee Week', position: 'center 55%' },
+    ],
   },
   marcas: [{ src: '/images/lovers-publico/04.jpg', alt: 'Grupo de Sweet Lovers reunido durante a edição Lovers do Sweet & Coffee Week', position: 'center 45%' }],
 }
 /* Os seis assuntos do Contato: gente do festival, sem personagem em destaque. */
 const FOTOS_CONTATO = {
-  provar: { src: '/images/edicoes/2018.1/11.webp', alt: 'Combo servido numa mesa de madeira na edição Namorados do Sweet & Coffee Week', position: 'center 70%' },
+  provar: { src: '/images/edicoes/2018.1/11.webp', alt: 'Combo servido numa mesa de madeira na edição Namorados do Sweet & Coffee Week', position: 'center 58%' },
   casa: { src: '/images/participantes-lojas/22.jpg', alt: 'Equipe de uma casa participante reunida em frente à loja durante o Sweet & Coffee Week', position: '46% 60%' },
-  marca: { src: '/images/momentos/11.jpg', alt: 'Participantes de mãos juntas no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 70%' },
+  marca: { src: '/images/momentos/11.jpg', alt: 'Participantes de mãos juntas no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 40%' },
   imprensa: { src: '/images/imprensa/02.jpg', alt: 'Participantes do Sweet & Coffee Week em estúdio de TV, na cobertura de imprensa', position: 'center 25%' },
   problema: { src: '/images/participantes-lojas/10.jpg', alt: 'Dupla numa casa participante do Sweet & Coffee Week', position: 'center 25%' },
   opiniao: { src: '/images/lovers-publico/06.jpg', alt: 'Amigas posando juntas durante a edição Lovers do Sweet & Coffee Week', position: 'center 40%' },
@@ -1232,9 +1247,10 @@ export function fotoDaMarca(marca) {
  *  desenhar uma, A4). */
 export function logoDaMarca(nome) {
   const p = resolveParticipant(nome)
-  if (p.logo) return p.logo
+  /* A da Cartoon vem antes: é a mesma marca em WebP de 320 px (~7 KB); a do acervo passa de 400 KB. */
   const casa = CARTOON_PARTICIPANTES.find((x) => x.nome === nome || (p.slug && x.slug === p.slug))
   if (casa) return logoCartoon(casa.slug)
+  if (p.logo) return p.logo
   return LOGOS_ACERVO[nome] || null
 }
 

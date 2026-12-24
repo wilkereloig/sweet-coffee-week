@@ -1,6 +1,7 @@
 import React from 'react'
 import { FotoAcervo } from '../../components/FotoAcervo'
 import IconeSCW from '../../components/IconeSCW'
+import { ControleFaixa } from '../../components/ControleFaixa'
 import { fotosCuriosidades } from '../../data/imageLibrary'
 import { CARTAS as T } from '../../data/conteudo/curiosidades'
 import { EDICOES } from '../edicoes/acervo'
@@ -8,7 +9,8 @@ import { EDICOES } from '../edicoes/acervo'
 /* As curiosidades (Wilker, 23/12/2026: "criar de forma legal as curiosidades
    para mostrar"): cada carta mostra a foto e uma pergunta; tocar vira a carta e
    conta a história. As duas faces ocupam o mesmo lugar, então nada empurra a
-   página. No celular, faixa que desliza. CSS: `.cu-carta*` em scw-curiosidades.css. */
+   página. Galeria de cartas inteiras, com controle: quatro por vez no computador,
+   uma no celular. CSS: `.cu-carta*` em scw-curiosidades.css e telas/curiosidades.css. */
 const FOTOS = fotosCuriosidades('cartas')
 const TEMA = Object.fromEntries(EDICOES.map((e) => [e.code, e]))
 
@@ -29,7 +31,7 @@ function Carta({ c, i, ir }) {
     <li className="cu-carta" data-virada={virada || undefined}>
       <div className="cu-carta__giro">
         <button ref={frente} type="button" className="cu-carta__frente" aria-expanded={virada} aria-controls={id} inert={virada ? '' : undefined} onClick={() => virar(true)}>
-          <span className="cu-carta__foto"><FotoAcervo foto={FOTOS[c.edicao]} alt="" papel={i % 5 < 2 ? 'palco' : 'cartao'} prioridade={i < 2} /></span>
+          <span className="cu-carta__foto"><FotoAcervo foto={FOTOS[c.edicao]} alt="" papel="cartao" prioridade={i < 4} /></span>
           <span className="cu-carta__pergunta"><b>{c.pergunta}</b><IconeSCW nome="virar" tamanho={30} cor="#3D1308" cor2="#F10767" /></span>
         </button>
         <div id={id} className="cu-carta__verso" inert={virada ? undefined : ''} onClick={(e) => { if (!e.target.closest('a')) virar(false) }}>
@@ -46,11 +48,17 @@ function Carta({ c, i, ir }) {
 }
 
 export function Cartas({ ir }) {
+  const lista = React.useRef(null)
   return (
-    <section className="scw-secao cu-tela cu-cartas" aria-labelledby="cu-titulo">
-      <h1 id="cu-titulo" className="scw-h1">{T.titulo}</h1>
-      <p className="scw-lead cu-cartas__lead">{T.lead}</p>
-      <ul className="cu-cartas__lista">{T.itens.map((c, i) => <Carta key={c.edicao} c={c} i={i} ir={ir} />)}</ul>
+    <section className="scw-secao cu-tela cu-cartas" data-tela="" aria-labelledby="cu-titulo">
+      <div className="cu-cartas__topo">
+        <h1 id="cu-titulo" className="scw-h1">{T.titulo}</h1>
+      </div>
+      <ul ref={lista} className="scw-faixa cu-cartas__lista">{T.itens.map((c, i) => <Carta key={c.edicao} c={c} i={i} ir={ir} />)}</ul>
+      <div className="cu-cartas__pe">
+        <ControleFaixa alvo={lista} nome="cartas" />
+        <p className="scw-lead cu-cartas__lead">{T.lead}</p>
+      </div>
     </section>
   )
 }

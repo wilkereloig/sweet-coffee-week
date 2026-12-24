@@ -65,7 +65,7 @@ async function exigirPortaLivre(porta) {
 }
 
 function startPreview() {
-  return spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort'], {
+  return spawn('npm', ['run', 'preview', '--', '--port', String(PORT), '--strictPort', ...(process.env.SCW_DIST ? ['--outDir', `"${process.env.SCW_DIST}"`] : [])], {
     cwd: join(__dirname, '..'),
     shell: true,
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -152,7 +152,7 @@ async function auditar(page, rota, tela, reduzido) {
   // 4. o motor obedece à preferência do sistema
   const ligado = await page.evaluate(() => document.documentElement.classList.contains('scw-mo-on'))
   if (reduzido && ligado) falhas.push(`${rotulo}: motor ligou apesar de prefers-reduced-motion`)
-  if (!reduzido && !ligado && rota !== '/edicoes') falhas.push(`${rotulo}: motor não ligou`)
+  if (!reduzido && !ligado && !['/edicoes', '/sweet-awards'].includes(rota)) falhas.push(`${rotulo}: motor não ligou`)
 
   if (erros.length) falhas.push(`${rotulo}: console → ${erros.slice(0, 3).join(' | ')}`)
 
@@ -162,7 +162,7 @@ async function auditar(page, rota, tela, reduzido) {
 }
 
 async function run() {
-  if (!existsSync(join(__dirname, '..', 'dist', 'index.html'))) {
+  if (!process.env.SCW_DIST && !existsSync(join(__dirname, '..', 'dist', 'index.html'))) {
     console.error('✗ dist/ ausente. Rode `npm run build` antes.')
     process.exit(1)
   }

@@ -1,5 +1,5 @@
 /* Aviso de cookies (23/12/2026, Wilker: "outra caixinha", menor no celular).
-   Computador: cartão amarelo no canto direito. Celular: uma tira baixa colada
+   Computador: caixa amarela de uma linha no canto direito. Celular: uma tira baixa colada
    na barra de abas, que não cobre os botões da página. */
 .cookie-consent {
   position: fixed;
@@ -7,11 +7,12 @@
   bottom: calc(clamp(12px, 2vw, 24px) + var(--scw-safe-b) + var(--scw-base-ocupada, 0px));
   z-index: 1000;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  width: min(392px, calc(100vw - 24px));
-  padding: 20px;
+  gap: 14px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 8px 10px 8px 18px;
   border-radius: 24px;
   background: var(--scw-amarelo);
   color: var(--scw-choco);
@@ -21,7 +22,7 @@
 .cookie-consent__text { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); text-wrap: pretty; }
 .cookie-consent__curto { display: none; }
 .scw-raiz .cookie-consent__link { color: var(--scw-choco); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.cookie-consent__actions { display: grid; grid-template-columns: 1fr 1.3fr; grid-column: 1 / -1; gap: 8px; }
+.cookie-consent__actions { display: grid; grid-template-columns: auto auto; gap: 8px; }
 .cookie-consent__btn { min-height: 46px; padding: 0 16px; border: 2px solid var(--scw-choco); border-radius: 999px; background: none; color: var(--scw-choco); cursor: pointer; font: 900 16px/1 var(--scw-font-slab); white-space: nowrap; transition: background-color var(--mo-rapido) var(--mo-ease), color var(--mo-rapido) var(--mo-ease), scale var(--mo-rapido) var(--mo-ease); }
 .scw-raiz .cookie-consent__btn--aceitar { background: var(--scw-choco); color: var(--scw-creme); }
 .cookie-consent__btn:active { scale: .965; }
@@ -31,7 +32,7 @@
   .scw-raiz .cookie-consent__btn--aceitar:hover { background: var(--scw-marrom); }
 }
 @media (max-width: 900px) {
-  .cookie-consent { right: 0; bottom: var(--scw-base-ocupada, 0px); left: 0; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; width: auto; padding: 8px 12px 8px 16px; border-radius: 20px 20px 0 0; }
+  .cookie-consent { right: 0; bottom: var(--scw-base-ocupada, 0px); left: 0; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; width: auto; max-width: none; padding: 8px 12px 8px 16px; border-radius: 20px 20px 0 0; }
   .scw-raiz:not(.tem-abas) .cookie-consent { padding-bottom: calc(8px + var(--scw-safe-b)); }
   .scw-raiz.tem-abas .cookie-consent { bottom: calc(76px + var(--scw-safe-b) + var(--scw-base-ocupada, 0px)); border-bottom: 2px solid var(--scw-choco); }
   .cookie-consent > .ic[data-ic] { width: 30px; height: 30px; }

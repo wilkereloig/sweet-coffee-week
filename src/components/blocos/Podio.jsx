@@ -13,20 +13,28 @@ import IconeSCW from '../IconeSCW'
 
    cats       = [{ nome, trilha?, pod: [{ pos, nomes }] }] (awardsData / cartoonAwardsResults)
    categorias = { 'Melhor Doce': ['Doce', 'cupcake'], … } rótulo curto + ícone
-   trilhas    = { juri_tecnico: 'Júri', sweet_lovers: 'Público' } (só onde a edição teve as duas)
+   trilhas    = { juri_tecnico: 'Júri', sweet_lovers: 'Público' } (só onde a edição teve as duas;
+                a página pode mostrar `.scw-podio__trilhas` e só as abas da trilha da vez)
    fotoDe(cat, marca) → { src, srcSet?, alt } | null · logoDe(marca) → url | null
    `chave` troca o conteúdo inteiro (ex.: outra edição) e volta para a 1ª aba.
+   pedida / aoEscolher = { nome, trilha } da categoria que a pessoa escolheu, para vários
+   pódios seguirem a mesma (Edições). Quem não a teve mostra a 1ª.
    ========================================================================= */
-export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', deitado = false, rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
-  const [i, setI] = useState(0)
+export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', pedida = null, aoEscolher, deitado = false, rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
+  const daPedida = () => {
+    if (!pedida) return 0
+    const n = cats.findIndex((c) => c.nome === pedida.nome && c.trilha === pedida.trilha)
+    return Math.max(0, n >= 0 ? n : cats.findIndex((c) => c.nome === pedida.nome))
+  }
+  const [i, setI] = useState(daPedida)
   const uid = useId() // vários pódios na mesma página (Edições)
-  const [auto, setAuto] = useState(true)
+  const [auto, setAuto] = useState(!pedida)
   const [naTela, setNaTela] = useState(false)
   const ref = useRef(null)
   const toque = useRef(null)
   const faixa = useRef(null)
 
-  useEffect(() => { setI(0) }, [chave])
+  useEffect(() => { setI(daPedida()); if (pedida) setAuto(false) }, [chave, pedida]) // eslint-disable-line react-hooks/exhaustive-deps
   // No celular as abas passam com o dedo: a ativa fica sempre no meio, sem mexer na página.
   useEffect(() => {
     const el = faixa.current
@@ -43,14 +51,19 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   }, [])
 
   const total = cats.length
-  const ir = (n) => { setAuto(false); setI((n + total) % total) }
+  const ir = (n) => {
+    const alvo = (n + total) % total
+    setAuto(false)
+    setI(alvo)
+    aoEscolher?.({ nome: cats[alvo].nome, trilha: cats[alvo].trilha })
+  }
   const tecla = (e) => {
     const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
     if (!passo) return
     e.preventDefault()
     const n = (i + passo + total) % total
     ir(n)
-    ref.current.querySelectorAll('[role="tab"]')[n].focus()
+    requestAnimationFrame(() => ref.current?.querySelectorAll('[role="tab"]')[n].focus()) // a aba da outra trilha pode estar escondida até aqui
   }
   const arrasto = (e) => {
     const dx = e.changedTouches[0].clientX - toque.current
@@ -61,18 +74,26 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   const itens = cat.pod.flatMap((p) => (p.nomes || []).map((marca) => ({ pos: p.pos, marca })))
   const colunas = `repeat(${itens.length}, minmax(0, 1fr))`
   const trilha = (c) => trilhas[c.trilha]
+  const duas = Object.keys(trilhas).filter((t) => cats.some((c) => c.trilha === t))
   // Todas as categorias à vista (Wilker 23/12): passou de 8, duas fileiras.
   const porFileira = total > 8 ? Math.min(8, Math.ceil(total / 2)) : total
 
   return (
     <div ref={ref} className={`scw-podio${naTela ? ' is-na-tela' : ''}`} style={{ '--abas': porFileira }}>
+      {duas.length > 1 && (
+        <div className="scw-podio__trilhas" role="group" aria-label="Quem avaliou">
+          {duas.map((t) => (
+            <button key={t} type="button" aria-pressed={cat.trilha === t} onClick={() => ir(cats.findIndex((c) => c.trilha === t))}>{trilhas[t]}</button>
+          ))}
+        </div>
+      )}
       <div ref={faixa} className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
         {cats.map((c, n) => {
           const [curto, icone] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, ''), 'medalha']
           const ativa = n === i
           return (
             <button key={`${chave}-${n}`} type="button" role="tab" id={`${uid}aba-${n}`} aria-controls={`${uid}palco`}
-              aria-selected={ativa} tabIndex={ativa ? 0 : -1} className="scw-podio__aba" onClick={() => ir(n)}>
+              aria-selected={ativa} tabIndex={ativa ? 0 : -1} className={`scw-podio__aba${duas.length > 1 && c.trilha !== cat.trilha ? ' is-outra-trilha' : ''}`} onClick={() => ir(n)}>
               <IconeSCW nome={icone} cor="currentColor" cor2={ativa ? 'var(--scw-magenta)' : 'currentColor'} tamanho={28} contorno={!ativa} />
               <span>{curto}{trilha(c) && <small>{trilha(c)}</small>}</span>
               {ativa && auto && <i className="scw-podio__tempo" onAnimationEnd={() => setI((n + 1) % total)} />}
@@ -82,7 +103,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
       </div>
 
       <div className="scw-podio__topo">
-        <h3 className="scw-podio__nome">{cat.nome}{trilha(cat) ? ` · ${trilha(cat)}` : ''}</h3>
+        <h3 className="scw-podio__nome">{cat.nome}{trilha(cat) && <span className="scw-podio__trilha"> · {trilha(cat)}</span>}</h3>
         <button type="button" className="scw-podio__pausa" onClick={() => setAuto(!auto)}
           aria-label={auto ? pausar : passar}>
           <IconeSCW nome={auto ? 'pausa' : 'play'} cor="currentColor" tamanho={24} contorno />

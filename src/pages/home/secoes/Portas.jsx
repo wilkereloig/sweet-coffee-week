@@ -8,8 +8,8 @@ import { fotosHome } from '../../../data/imageLibrary'
 /* ============================================================================
    Quero participar (refeita em 22/12, pedido do Wilker): três portas do mesmo
    tamanho, cada uma com a sua cor e a foto real daquela gente. No mouse ou no
-   foco a porta se abre (alarga) e as vizinhas cedem; no celular, faixa que
-   desliza. CSS: `.hm-porta*` em scw-home.css.
+   foco a porta se abre (alarga) e as vizinhas cedem; no celular, três linhas
+   de toque inteiro. Divide a tela com a F2 (24/12). CSS: `.hm-porta*` em scw-home.css.
    ========================================================================= */
 const FOTOS = fotosHome('portas')
 

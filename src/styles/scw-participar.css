@@ -72,25 +72,16 @@
 .scw-raiz .qp-feitos__lista h3 { margin: 14px 0 0; font: 900 clamp(23px, 1.9vw, 32px)/1.08 var(--scw-font-slab); text-wrap: balance; }
 .qp-feitos__lista p { margin: 0; font: 400 17px/1.45 var(--scw-font-texto); text-wrap: pretty; }
 
-/* Fecho: o convite à esquerda, o que se pede (ou o formulário) à direita. */
-.qp-registro, .qp-proposta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); align-items: center; }
-.qp-proposta { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+/* Fecho: o registro da casa (painel da tela dupla) ou a proposta da marca. */
+.qp-registro { color: var(--scw-choco); }
+.qp-proposta { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(32px, 6vw, 104px); align-items: start; }
 .qp-registro__lead { max-width: 36ch; margin: 0 0 28px; font: 400 var(--scw-t-lead)/1.5 var(--scw-font-texto); text-wrap: pretty; }
-.qp-registro__nota { margin: 16px 0 0; font: 400 16px/1.45 var(--scw-font-texto); }
-.qp-registro__pede { margin: 0; padding: clamp(24px, 3vw, 48px); border-radius: var(--scw-r); background: var(--scw-creme); }
-.qp-registro__pede div + div { margin-top: 28px; padding-top: 28px; border-top: 2px solid var(--scw-choco); }
-.qp-registro__pede dt { font: 900 clamp(24px, 2.2vw, 36px)/1.1 var(--scw-font-slab); }
-.qp-registro__pede dd { margin: 8px 0 0; font: 400 var(--scw-t-lead)/1.45 var(--scw-font-texto); }
-.qp-registro .scw-form__privacidade { max-width: 52ch; margin: 28px 0 0; }
+.qp-registro__nota { margin: 0; font: 400 16px/1.45 var(--scw-font-texto); }
+.qp-registro__pede { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(16px, 2vw, 40px); margin: 0; padding: clamp(14px, 1.6vw, 32px) clamp(16px, 1.8vw, 36px); border-radius: var(--scw-r); background: var(--scw-creme); }
+.qp-registro__pede dt { font: 900 clamp(18px, 1.5vw, 28px)/1.1 var(--scw-font-slab); }
+.qp-registro__pede dd { margin: 4px 0 0; font: 400 clamp(16px, 1.15vw, 21px)/1.35 var(--scw-font-texto); text-wrap: pretty; }
 .qp-proposta__foto { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--scw-r); }
 .qp-proposta__foto img, .scw-passos__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-/* Casas · dúvidas: o título de um lado, as perguntas na largura toda do outro. */
-@media (min-width: 901px) {
-  .qp-casas .scw-perguntas { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: clamp(32px, 6vw, 104px); }
-  .scw-raiz .qp-casas .scw-perguntas__lista { grid-column: 2; grid-row: 1 / span 2; max-width: none; }
-  .qp-casas .scw-perguntas__fecho { align-content: start; margin-top: 0; }
-}
 
 .qp-troca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-block: clamp(40px, 5vw, 72px); background: var(--scw-amarelo); }
 .qp-marcas .qp-troca { background: var(--scw-ciano); }
@@ -98,10 +89,9 @@
 
 @media (max-width: 900px) {
   .qp-proposta__foto { display: none; }
-  .qp-registro, .qp-proposta { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .qp-proposta { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .scw-raiz .qp-feitos__lista { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
   .qp-feitos__lista::-webkit-scrollbar { display: none; }
   .qp-feitos__lista li { flex: 0 0 min(76%, 320px); scroll-snap-align: start; border-radius: var(--scw-r-cel); }
   .qp-registro__pede { border-radius: var(--scw-r-cel); }
-  .qp-registro__pede div + div { margin-top: 20px; padding-top: 20px; }
 }

@@ -46,7 +46,7 @@ export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = '
   const reduzido = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const escolher = (i) => { setAtual(i); setTocando(false); setAcompanhando(false) }
   const tocar = () => { setTocando(true); setAcompanhando(Boolean(d.texto) && !reduzido && !lidas.has(d.slug)) }
-  const terminou = () => { setAcompanhando(false); setLidas((l) => new Set(l).add(d.slug)) }
+  const terminou = () => { setAcompanhando(false); setLidas((l) => new Set(l).add(d.slug)); if (rostos) setTocando(false) }
   const dita = useFalaAoVivo(videoRef, d.texto, tocando && acompanhando)
   const mover = (e) => {
     const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]

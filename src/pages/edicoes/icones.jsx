@@ -9,6 +9,4 @@ const glifo = (nome) => function Glifo({ size = 15 }) {
 }
 
 export const SetaVolta = glifo('seta-esquerda')
-export const Chevron = glifo('abrir')
 export const Xis = glifo('fechar')
-export const Mais = glifo('mais')

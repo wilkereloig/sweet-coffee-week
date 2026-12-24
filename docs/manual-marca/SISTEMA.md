@@ -47,11 +47,11 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B2 Herói com a forma | Regra · na Home | `pages/home/secoes/Abertura.jsx` · `.hm-abre--forma` · `<scw-forma>` | `scw-heroi-forma` |
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
-| B5 Mosaico | Regra · em Quero participar | `blocos/Mosaico.jsx` · `useMosaico`, `useCrossfade` | `scw-mosaico` |
+| B5 Mosaico | Regra · em Quero participar | `blocos/Mosaico.jsx` · `useMosaico`, `GaleriaCard` (cada card de foto é um carrossel com barrinha) | `scw-mosaico` |
 | B6 Números | Ponto de partida · na Home (um por linha) | `NaCidade.jsx` · `.hm-natal` · `useContagem` · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
-| B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx` + `GaleriaPremiados.jsx` · `.hm-ult`, `.hm-gal` | `scw-podio` |
+| B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições) | `scw-podio` |
 | B10 Passo a passo | Ponto de partida | não construído | `scw-passos` |
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |
 | B12 Perguntas | Ponto de partida | não construído no desenho novo | `scw-perguntas` |
@@ -71,10 +71,10 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Página | Reaproveita da Home | Falta construir |
 |---|---|---|
 | O festival em Natal `/impacto` | B5, B6 | B3, B4, B7, B8, B15 |
-| Edições `/edicoes` (uma página contínua; `/edicoes/<código>` abre nela) | porta da edição (`.ed-porta`), régua dos anos | B3, B4, B5, B15 |
+| Edições `/edicoes` (uma página contínua; `/edicoes/<código>` abre nela) | cada edição numa tela, com abas (`edicoes/abas.js`: A edição · Combos · Quem venceu · Marcas · Lançamento, `?aba=`), régua dos anos | — |
 | Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
-| Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | B9 aberto (todas as categorias à vista) | só resultados, sem outros blocos |
+| Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio (`Estante`, `Abas`, `Resultado`) | só resultados, sem outros blocos |
 | Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
 | Contato `/contato` | B18 (seis assuntos), B12, B13 em balão | busca ao lado do título |
 
@@ -113,6 +113,7 @@ Número dentro da forma fluida · banner ou galeria que passa edições uma a um
 - [ ] Todo título de seção com o ícone do assunto; nenhum sobretítulo
 - [ ] Só tokens: nenhum hex, `rgba`, canto, duração ou tamanho de texto escrito à mão
 - [ ] 375 px: cada bloco cabe numa tela, lista de itens iguais desliza de lado, texto ≥ 15 px, toque ≥ 44 px
+- [ ] Cada seção com `data-tela`, inteira na tela; galeria com `ControleFaixa` (`npm run test:telas`)
 - [ ] 1440 px: nada colado na borda, título não fica sob o cabeçalho
 - [ ] Tudo o que passa sozinho tem pausa, para no mouse, no foco e fora da tela; com "menos movimento" fica parado
 - [ ] Foto real das edições, inteira; número lido de `festivalFacts.js`; nenhum dado inventado (A4)

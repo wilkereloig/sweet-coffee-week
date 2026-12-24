@@ -907,7 +907,7 @@
 .scw-ranking__lista li { display: grid; grid-template-columns: 52px 64px minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 104px; padding: 12px 0; border-bottom: 2px solid var(--scw-filete); }
 .scw-ranking__pos { font: 900 28px/1 var(--scw-font-slab); text-box: trim-both cap alphabetic; }
 .scw-ranking__lista .scw-ranking__valor { font: 700 18px/1.2 var(--scw-font-texto); white-space: nowrap; }
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .scw-raiz .scw-ranking__topo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scw-raiz .scw-ranking__lista { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
 }
@@ -1189,3 +1189,22 @@
 }
 @media (prefers-reduced-motion: reduce) { .scw-raiz .scw-rostos__lista > li, .scw-rostos__capa { transition: none; } }
 
+
+/* ----------------------------------------------------------------------------
+   Card com várias fotos (GaleriaCard.jsx, Wilker 24/12): carrossel com barrinha.
+   -------------------------------------------------------------------------- */
+.scw-gcard { position: absolute; inset: 0; }
+.scw-gcard__trilho { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.scw-gcard__trilho::-webkit-scrollbar { display: none; }
+.scw-gcard__foto { position: relative; flex: 0 0 100%; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.scw-gcard__barra {
+  position: absolute; z-index: 2; left: 50%; bottom: 10px; translate: -50% 0; display: flex; padding: 0 7px; border-radius: 14px;
+  background: color-mix(in srgb, var(--scw-choco) 62%, transparent);
+}
+.scw-raiz .scw-gcard__barra button { display: grid; place-items: center; height: 28px; padding: 0 3px; border: 0; background: none; cursor: pointer; }
+.scw-gcard__barra i { display: block; width: 14px; height: 4px; border-radius: 4px; background: var(--scw-creme); opacity: .6; transition: width 320ms var(--mo-ease), background-color 320ms var(--mo-ease), opacity 320ms var(--mo-ease); }
+.scw-gcard__barra [aria-current] i { width: 28px; background: var(--scw-amarelo); opacity: 1; }
+.scw-gcard__barra button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: -2px; border-radius: 10px; }
+@media (max-width: 700px) { .scw-raiz .scw-gcard__barra button { height: 36px; padding: 0 4px; } .scw-gcard__barra i { width: 10px; } .scw-gcard__barra [aria-current] i { width: 22px; } }
+@media (prefers-reduced-motion: reduce) { .scw-gcard__barra i { transition: none; } }
+@media (max-width: 700px) { .scw-raiz .scw-pg--participar.scw-pg--participar .scw-tela-mosaico .scw-mosaico__ct { min-height: clamp(84px, 13.5svh, 128px); } } /* a foto fica com a altura que sobra */

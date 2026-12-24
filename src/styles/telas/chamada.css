@@ -1,0 +1,15 @@
+/* Chamada final em tela cheia (24/12/2026): o banner ocupa a tela toda, com a
+   frase grande; o ícone acompanha a altura. Desenho: scw-blocos.css. */
+.scw-raiz .scw-chamada[data-tela] > .scw-chamada__banner {
+  flex: 1 0 auto; min-height: var(--tela-util);
+  padding: clamp(32px, 5vw, 96px); padding-right: clamp(300px, 40vw, 780px);
+}
+.scw-raiz .scw-chamada[data-tela] .scw-chamada__texto { gap: clamp(24px, 4.4svh, 44px); max-width: none; }
+.scw-raiz .scw-chamada[data-tela] .scw-chamada__tit { font-size: clamp(40px, min(5.2vw, 10.4svh), 100px); line-height: 1; letter-spacing: -.025em; }
+.scw-raiz .scw-chamada[data-tela] .scw-chamada__marca { right: clamp(48px, 7vw, 130px); width: clamp(180px, min(22vw, 40svh), 400px); }
+
+@media (max-width: 900px) {
+  .scw-raiz .scw-chamada[data-tela] > .scw-chamada__banner { align-items: start; padding: clamp(28px, 5svh, 48px) 28px calc(28px + min(46vw, 28svh)); }
+  .scw-raiz .scw-chamada[data-tela] .scw-chamada__tit { font-size: clamp(32px, min(10vw, 6.4svh), 64px); }
+  .scw-raiz .scw-chamada[data-tela] .scw-chamada__marca { top: auto; right: 28px; bottom: 28px; width: min(46vw, 28svh); translate: none; }
+}

@@ -1,106 +1,79 @@
 /* ============================================================================
-   Sweet Awards — só os resultados, edição por edição (22/12/2026).
-   Prefixo `.aw-`. Regras: docs/regras/07-paginas-regras.md.
+   Sweet Awards — só os resultados, edição por edição (22/12/2026): cores e peças.
+   Prefixo `.aw-`. Medidas e disposição da tela: telas/awards.css.
+   Regras: docs/regras/07-paginas-regras.md.
    ========================================================================= */
 .scw-pg--awards { background: var(--scw-roxo); color: var(--scw-creme); }
 
-/* --- abertura ------------------------------------------------------------ */
-.aw-abre { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 196px var(--scw-trilho) clamp(36px, 4vw, 64px); }
-.scw-raiz .aw-abre h1 { margin: 0; max-width: 12ch; font: 900 clamp(48px, 6vw, 108px)/.98 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
-.aw-abre h1 > span { white-space: nowrap; }
+/* --- título e marca ------------------------------------------------------- */
+.scw-raiz .aw-abre h1 { margin: 0; font: 900 32px/1 var(--scw-font-slab); letter-spacing: -.03em; }
+.aw-abre h1 span { display: block; white-space: nowrap; }
 .aw-abre h1 em { color: var(--scw-amarelo); font-style: italic; }
-.scw-raiz .aw-abre img { flex: none; width: clamp(180px, 19vw, 340px); height: auto; }
+.scw-raiz .aw-abre img { flex: none; width: auto; }
 
-/* --- a estante das edições ----------------------------------------------- */
-.aw-estante { background: var(--scw-creme); color: var(--scw-choco); }
-.scw-raiz .aw-estante ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 16px var(--scw-trilho); list-style: none; }
-.scw-raiz .aw-estante a { display: grid; justify-items: center; align-content: start; gap: 4px; height: 100%; padding: 12px 4px 14px; border-radius: var(--scw-r-peca); color: inherit; font: 700 15px/1.15 var(--scw-font-texto); text-align: center; text-decoration: none; transition: background-color var(--mo-estado, 300ms) var(--mo-ease); }
-.scw-raiz .aw-estante img { width: min(100%, 84px); height: 64px; margin-bottom: 6px; object-fit: contain; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
-.aw-estante b { text-wrap: balance; }
-.aw-estante span { font-weight: 400; }
-.scw-raiz .aw-estante a:hover { background: var(--scw-bege); }
-.scw-raiz .aw-estante a:hover img { scale: 1.08; }
+/* --- a edição -------------------------------------------------------------- */
+.aw-estante, .aw-folha { background: var(--scw-creme); color: var(--scw-choco); }
+.scw-raiz .aw-estante ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.scw-raiz .aw-estante a { display: flex; align-items: center; height: 100%; box-sizing: border-box; border-radius: var(--scw-r-peca); color: inherit; font: 400 15px/1.15 var(--scw-font-texto); text-decoration: none; transition: background-color var(--mo-estado, 300ms) var(--mo-ease); }
+.scw-raiz :is(.aw-estante, .aw-atual) img { flex: none; object-fit: contain; transition: scale var(--mo-estado, 300ms) var(--mo-ease); }
+:is(.aw-estante, .aw-atual) b { display: block; font-weight: 700; }
+@media (hover: hover) {
+  .scw-raiz .aw-estante a:not([aria-current]):hover { background: var(--scw-bege); }
+  .scw-raiz .aw-estante a:hover img { scale: 1.08; }
+}
 .scw-raiz .aw-estante a[aria-current] { background: var(--scw-amarelo); }
 .scw-raiz .aw-estante a:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: -3px; }
 
-/* --- um grupo: a guia à esquerda, os pódios à direita -------------------- */
-.aw-resultado { scroll-margin-top: 90px; }
-.aw-grupo { --aw-det: var(--scw-amarelo); display: grid; grid-template-columns: minmax(220px, 22fr) 78fr; gap: clamp(32px, 4vw, 80px); padding: clamp(48px, 5vw, 88px) var(--scw-trilho); }
-.aw-grupo--juri_tecnico { background: var(--scw-choco); }
-.aw-guia { position: sticky; top: 196px; align-self: start; }
-.scw-raiz .aw-guia h2 { margin: 0; font: 900 clamp(32px, 3.1vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; }
-.scw-raiz .aw-resultado :is(h2, h3):focus { outline: 0; box-shadow: none; }
-.aw-guia__trilha { display: block; margin-top: 10px; font: 900 clamp(20px, 1.7vw, 28px)/1.1 var(--scw-font-slab); letter-spacing: -.01em; color: var(--scw-amarelo); }
-.scw-raiz .aw-guia > p { margin: 10px 0 0; font: 400 16px/1.4 var(--scw-font-texto); text-wrap: balance; }
-.scw-raiz .aw-guia ul { display: grid; margin: clamp(16px, 2.6vh, 28px) 0 0 -12px; padding: 0; list-style: none; }
-.scw-raiz .aw-guia a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 14px 4px 12px; border-radius: 999px; color: var(--scw-creme); font: 700 17px/1.2 var(--scw-font-texto); text-decoration: none; transition: background-color var(--mo-estado, 300ms) var(--mo-ease), color var(--mo-estado, 300ms) var(--mo-ease); }
-.scw-raiz .aw-guia a:hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); }
-.scw-raiz .aw-guia a[aria-current] { --aw-det: var(--scw-magenta); background: var(--scw-amarelo); color: var(--scw-choco); }
-.scw-raiz .aw-guia a:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 0; }
+/* --- júri e categoria ----------------------------------------------------- */
+.aw-tela { --aw-det: var(--scw-amarelo); }
+.aw-tela [role="tab"] { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 999px; background: none; color: inherit; font: 700 16px/1.1 var(--scw-font-texto); cursor: pointer; transition: background-color var(--mo-estado, 300ms) var(--mo-ease), color var(--mo-estado, 300ms) var(--mo-ease); }
+.aw-tela [role="tab"]:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 2px; }
+.aw-cats [role="tab"] { background: color-mix(in srgb, var(--scw-creme) 13%, transparent); }
+.aw-cats [role="tab"][aria-selected="true"] { --aw-det: var(--scw-magenta); background: var(--scw-amarelo); color: var(--scw-choco); }
+.aw-juri { display: flex; border-radius: 999px; background: var(--scw-choco); }
+.aw-juri [role="tab"][aria-selected="true"] { background: var(--scw-creme); color: var(--scw-choco); }
+@media (hover: hover) { .aw-tela [role="tab"][aria-selected="false"]:hover { background: color-mix(in srgb, var(--scw-creme) 26%, transparent); } }
+.scw-raiz .aw-unica { margin: 0; font: 900 clamp(26px, 2.5vw, 44px)/44px var(--scw-font-slab); letter-spacing: -.02em; }
 
-.aw-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 4vw, 64px); min-width: 0; }
-.aw-cat { min-width: 0; scroll-margin-top: 172px; }
-.scw-raiz .aw-cat h3 { margin: 0 0 18px; font: 900 clamp(26px, 2.3vw, 42px)/1.05 var(--scw-font-slab); letter-spacing: -.02em; text-wrap: balance; }
-.scw-raiz .aw-podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 20px); margin: 0; padding: 0; list-style: none; }
-.scw-raiz .aw-podio.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* no celular: setas e o nome, que abre a lista */
+.aw-passo button { min-height: 48px; padding: 0; border: 0; border-radius: var(--scw-r-cel); color: var(--scw-creme); cursor: pointer; transition: background-color 260ms var(--mo-ease), scale 260ms var(--mo-ease); }
+.aw-passo button:active { scale: .97; }
+.aw-passo__seta { display: grid; place-items: center; background: color-mix(in srgb, var(--scw-creme) 16%, transparent); }
+.aw-passo__seta:first-child svg { rotate: 180deg; }
+.scw-raiz .aw-passo .aw-passo__atual { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 14px 2px 18px; background: var(--scw-amarelo); color: var(--scw-choco); font: 900 19px/1.05 var(--scw-font-slab); letter-spacing: -.01em; text-align: left; }
+.aw-passo__atual svg { rotate: 90deg; }
+.aw-passo button:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 2px; }
+.aw-folha .aw-folha__cats button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 4px 10px; background: var(--scw-bege); color: var(--scw-choco); font: 700 16px/1.1 var(--scw-font-texto); letter-spacing: -.01em; text-align: left; }
+.aw-folha .aw-folha__cats button[aria-pressed="true"] { background: var(--scw-amarelo); }
+.aw-folha .aw-folha__cats button:focus-visible { outline-color: var(--scw-magenta); }
 
-.aw-podio { position: relative; } /* prende o texto de leitor de tela (absoluto) dentro da faixa */
-.aw-card { --chao: var(--scw-creme); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--scw-r); background: var(--chao); color: var(--scw-choco); }
+/* --- o pódio -------------------------------------------------------------- */
+.scw-raiz .aw-podio { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; } /* `relative` prende o texto de leitor de tela */
+.aw-card { --chao: var(--scw-creme); position: relative; overflow: hidden; border-radius: var(--scw-r); background: var(--chao); color: var(--scw-choco); }
 .aw-card.is-lugar-1 { --chao: var(--scw-lugar-1); }
 .aw-card.is-lugar-2 { --chao: var(--scw-lugar-2); }
 .aw-card.is-lugar-3 { --chao: var(--scw-lugar-3); }
-/* A foto aparece inteira, com os itens do combo à vista (Wilker, 23/12): 5:4 no acervo, 4:5 na Cartoon. */
-.aw-card__foto { position: relative; aspect-ratio: 5 / 4; overflow: hidden; }
-.aw-podio.is-em-pe .aw-card__foto { aspect-ratio: 4 / 5; }
-.scw-raiz .aw-card__foto > img:first-child:not(.aw-card__logo) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--mo-ease); }
-.scw-raiz .aw-card:hover .aw-card__foto > img:first-child:not(.aw-card__logo) { scale: 1.04; }
-.scw-raiz .aw-card__logo { position: absolute; left: 10px; top: 10px; width: clamp(48px, 4vw, 72px); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
+/* A foto aparece inteira, com os itens do combo à vista (Wilker, 23/12): 5:4 no
+   acervo, 4:5 na Cartoon. */
+.aw-card__foto { overflow: hidden; }
+.scw-raiz .aw-card__foto > img:not(.aw-card__logo) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--mo-ease); }
+.scw-raiz .aw-card:hover .aw-card__foto > img:not(.aw-card__logo) { scale: 1.04; }
+.scw-raiz .aw-card__logo { flex: none; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: contain; }
 .aw-card__foto.is-sem-foto { display: grid; place-items: center; background: var(--scw-bege); }
-.scw-raiz .aw-card__foto.is-sem-foto .aw-card__logo { position: static; width: 58%; max-height: 80%; }
+.scw-raiz .aw-card__foto.is-sem-foto .aw-card__logo { width: auto; height: 76%; }
 .aw-card__logo.scw-inicial { display: grid; place-items: center; font: 900 clamp(24px, 2vw, 36px)/1 var(--scw-font-slab); }
-.scw-raiz .aw-card p { display: flex; align-items: center; gap: 14px; min-height: 92px; margin: 0; padding: 12px 18px; font: 700 clamp(16px, 1.25vw, 20px)/1.2 var(--scw-font-texto); text-wrap: balance; }
-.aw-card p b { flex: none; font: 900 clamp(38px, 3.4vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-box: trim-both cap alphabetic; }
-.aw-card p span:last-child { min-width: 0; }
+.scw-raiz .aw-card p { margin: 0; font: 700 17px/1.15 var(--scw-font-texto); text-wrap: balance; }
+.aw-card p b { font: 900 clamp(38px, 3.4vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-box: trim-both cap alphabetic; }
+.aw-card__nome { min-width: 0; }
 
-.scw-raiz .aw-mencao ul { display: flex; flex-wrap: wrap; gap: 16px 36px; margin: 0; padding: 0; list-style: none; }
-.aw-mencao li { display: flex; align-items: center; gap: 12px; font: 700 18px/1.2 var(--scw-font-texto); }
-.scw-raiz .aw-mencao li > :first-child { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--scw-choco); object-fit: contain; }
-.scw-raiz .aw-nota { margin: 0; font: 400 16px/1.5 var(--scw-font-texto); }
+.scw-raiz :is(.aw-mencao, .aw-lovers) { display: grid; margin: 0; padding: 0; list-style: none; }
+.scw-raiz :is(.aw-mencao, .aw-lovers) li { overflow: hidden; border-radius: var(--scw-r); background: var(--scw-creme); color: var(--scw-choco); }
+.aw-mencao li { display: flex; align-items: center; font: 900 20px/1.1 var(--scw-font-slab); text-wrap: balance; }
+.scw-raiz .aw-mencao li > :first-child { flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--scw-choco); object-fit: contain; }
+.scw-raiz .aw-palco__texto { margin: 0; font: 400 17px/1.3 var(--scw-font-texto); }
+.aw-lovers strong { font: 900 20px/1.1 var(--scw-font-slab); text-align: center; text-wrap: balance; }
 
-/* --- Super Sweet Lovers (Cartoon) e a troca de edição --------------------- */
-.aw-lovers { padding: clamp(56px, 6vw, 96px) var(--scw-trilho); background: var(--scw-creme); color: var(--scw-choco); }
-.aw-lovers .scw-pessoas { margin-top: 0; }
-.aw-troca { display: grid; gap: 24px; padding: clamp(56px, 6vw, 96px) var(--scw-trilho); background: var(--scw-bege); color: var(--scw-choco); }
-.scw-raiz .aw-troca h2 { margin: 0; font: 900 clamp(32px, 3.6vw, 64px)/1 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; }
-.aw-troca__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.scw-raiz .aw-pe p { margin: 0; font: 400 16px/1.3 var(--scw-font-texto); }
+.scw-raiz .aw-pe .scw-saiba { --saiba-cor: var(--scw-amarelo); flex: none; margin: 0; }
 
-/* Tela larga: seis no mesmo pódio (dois empates) ficam em duas linhas de três. */
-@media (min-width: 1001px) and (max-width: 1180px) { .scw-raiz .aw-podio.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1001px) and (max-height: 760px) { .scw-raiz .aw-guia a { min-height: 36px; font-size: 16px; } .aw-guia { top: 150px; } }
-
-/* --- celular e tablet: o pódio desliza com o dedo ------------------------- */
-@media (max-width: 1000px) {
-  .aw-abre { padding: 138px var(--scw-trilho) 28px; align-items: center; gap: 16px; }
-  .scw-raiz .aw-abre h1 { font-size: clamp(30px, 8.6vw, 64px); }
-  .scw-raiz .aw-abre img { width: clamp(76px, 22vw, 190px); }
-  .scw-raiz .aw-estante ul { grid-auto-columns: 104px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; scroll-padding-inline: var(--scw-trilho); }
-  .aw-estante ul::-webkit-scrollbar, .aw-podio::-webkit-scrollbar, .aw-guia ul::-webkit-scrollbar { display: none; }
-  .aw-grupo { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 36px 44px; }
-  .aw-guia { position: static; min-width: 0; }
-  .scw-raiz .aw-guia h2 { font-size: clamp(36px, 10vw, 60px); }
-  .aw-guia__trilha { font-size: 24px; }
-  .scw-raiz .aw-guia ul { display: flex; gap: 8px; margin: 18px calc(var(--scw-trilho) * -1) 0; padding: 0 var(--scw-trilho); overflow-x: auto; scrollbar-width: none; }
-  .aw-guia li { flex: none; }
-  .scw-raiz .aw-guia a:not([aria-current]) { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); }
-  .scw-raiz .aw-guia a { font-size: 16px; white-space: nowrap; }
-  .aw-lista { gap: 40px; }
-  .aw-cat { scroll-margin-top: 120px; }
-  .scw-raiz .aw-cat h3 { margin-bottom: 14px; font-size: 27px; }
-  .scw-raiz .aw-podio, .scw-raiz .aw-podio.is-4 { display: flex; gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
-  .aw-card { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; border-radius: var(--scw-r-cel); }
-  .scw-raiz .aw-card p { min-height: 88px; padding: 10px 16px; font-size: 18px; }
-  .aw-card p b { font-size: 46px; }
-  .scw-raiz .aw-mencao ul { display: grid; gap: 14px; }
-  .aw-troca__acoes { flex-direction: column; align-items: flex-start; }
-}
 @media (prefers-reduced-motion: reduce) { .aw-card img, .aw-estante img { transition: none !important; } }

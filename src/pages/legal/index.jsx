@@ -97,7 +97,7 @@ export function LegalPage({ documento, navigate }) {
   const ir = (id) => (e) => { e.preventDefault(); navigate(`/${id}`) }
 
   return (
-    <article className="lg" data-mo-fora aria-labelledby="lg-titulo">
+    <article className="lg" data-pagina-legal data-mo-fora aria-labelledby="lg-titulo">
       <header className="scw-secao lg-topo">
         <nav className="lg-docs" aria-label="Documentos legais">
           {ORDEM.map(([id, rotulo]) => (

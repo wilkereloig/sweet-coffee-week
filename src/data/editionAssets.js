@@ -15,31 +15,32 @@ export const TEN_YEARS_SEAL = '/images/selo-10anos.svg'
 
 // code da edição → caminho da logo/marca real (acervo, entregue jun/2026).
 // Logos oficiais por edição, mapeadas por tema/período. object-fit: contain no layout.
+// `-480.webp`: versão leve do `logo.png` original, que fica na mesma pasta.
 const EXISTING_MARKS = {
-  '2016':   '/images/marcas-edicoes/2016/logo.png',
-  '2017.1': '/images/marcas-edicoes/2017.1/logo.png',
-  '2017.2': '/images/marcas-edicoes/2017.2/logo.png',
-  '2018.1': '/images/marcas-edicoes/2018.1/logo.png',
-  '2018.2': '/images/marcas-edicoes/2018.2/logo.png',
-  '2019.1': '/images/marcas-edicoes/2019.1/logo.png',
-  '2019.2': '/images/marcas-edicoes/2019.2/logo.png',
-  '2020.1': '/images/marcas-edicoes/2020.1/logo.png',
-  '2020.2': '/images/marcas-edicoes/2020.2/logo.png',
+  '2016':   '/images/marcas-edicoes/2016/logo-480.webp',
+  '2017.1': '/images/marcas-edicoes/2017.1/logo-480.webp',
+  '2017.2': '/images/marcas-edicoes/2017.2/logo-480.webp',
+  '2018.1': '/images/marcas-edicoes/2018.1/logo-480.webp',
+  '2018.2': '/images/marcas-edicoes/2018.2/logo-480.webp',
+  '2019.1': '/images/marcas-edicoes/2019.1/logo-480.webp',
+  '2019.2': '/images/marcas-edicoes/2019.2/logo-480.webp',
+  '2020.1': '/images/marcas-edicoes/2020.1/logo-480.webp',
+  '2020.2': '/images/marcas-edicoes/2020.2/logo-480.webp',
   // Séries: no site claro, "WEEK", "SÉRIES" e a moldura vão em preto (Wilker 22/12); a original, clara, fica para fundo escuro.
-  '2021.1': '/images/marcas-edicoes/2021.1/logo-preta.png',
-  '2021.2': '/images/marcas-edicoes/2021.2/logo.png',
-  '2022':   '/images/marcas-edicoes/2022/logo.png',
-  '2023':   '/images/marcas-edicoes/2023/logo.png',
-  '2024':   '/images/marcas-edicoes/2024/logo.png',
-  '2025':   '/images/marcas-edicoes/2025/logo.png',
-  '2026.1': '/images/marcas-edicoes/2026.1/logo.png',
+  '2021.1': '/images/marcas-edicoes/2021.1/logo-preta-480.webp',
+  '2021.2': '/images/marcas-edicoes/2021.2/logo-480.webp',
+  '2022':   '/images/marcas-edicoes/2022/logo-480.webp',
+  '2023':   '/images/marcas-edicoes/2023/logo-480.webp',
+  '2024':   '/images/marcas-edicoes/2024/logo-480.webp',
+  '2025':   '/images/marcas-edicoes/2025/logo-480.webp',
+  '2026.1': '/images/marcas-edicoes/2026.1/logo-480.webp',
   // Cartoon: o selo oficial da edição já vive no repositório (camada de edição). A página usa
   // <img src> direto, então aponta para a versão de 960px (115 KB), no peso das outras marcas.
   '2026.2': '/images/marcas-edicoes/2026.2/selo/selo-cartoon-960.webp',
 }
 
 // Versão para fundo escuro, só de quem precisa.
-const MARCA_NO_ESCURO = { '2021.1': '/images/marcas-edicoes/2021.1/logo.png' }
+const MARCA_NO_ESCURO = { '2021.1': '/images/marcas-edicoes/2021.1/logo-480.webp' }
 
 /* Apresentação de cada marca quando ela aparece em lista (histórico do Sweet
    Awards, 14/10/2026). A caixa é igual para todas, mas a presença óptica não:

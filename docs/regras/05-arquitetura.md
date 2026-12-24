@@ -82,6 +82,10 @@ recebe pedido de alteração.
 
 ---
 
+### Tela a tela (24/12/2026)
+
+Navegação seção a seção: `src/hooks/useTelas.js` (ligado em `App.jsx`), `src/styles/scw-telas.css`, `src/components/ControleFaixa.jsx` e um CSS por área em `src/styles/telas/`. "Voltar" do navegador devolve à seção de onde a pessoa saiu (`src/router.js`). Regras em `06-sistema-visual-regras.md`.
+
 ### Busca: Google e IAs (23/12/2026)
 
 - `scripts/busca/paginas.mjs` grava, no fim do build, um HTML por endereço público (`dist/_p/`), o `sitemap.xml` e o `llms.txt`, com os mesmos dados do site. Título e descrição moram em `src/lib/pageMeta.js`.

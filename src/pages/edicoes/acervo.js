@@ -162,13 +162,12 @@ export function detalhe(code) {
     // da edição (2016, 2017.1, 2018.2), sem atribuir participante.
     ...(() => {
       const combos = editionCombos(code)
-      /* A capa e as duas fotos do texto já estão à vista logo acima: na lista por
-         marca vão para o fim; na de registros, saem (23/12/2026). */
-      const vistas = [editionComboCover(code), ...editionHero(code)].map((f) => f?.src)
-      const nova = (f) => !vistas.includes(f.src)
+      /* A capa já abre a aba "A edição": na lista por marca vai para o fim; na de
+         registros, sai. */
+      const nova = (f) => f.src !== editionComboCover(code)?.src
       return combos.length
         ? { fotos: [...combos.filter(nova), ...combos.filter((c) => !nova(c))], porMarca: true }
-        : { fotos: editionPhotos(code).filter(nova), porMarca: false }
+        : { fotos: editionPhotos(code).filter((f) => nova(f) && !editionHero(code).some((h) => h.src === f.src)), porMarca: false }
     })(),
     fotosHeroi: editionHero(code),
     narrativa: EDICOES_NARRATIVA[code] || {},

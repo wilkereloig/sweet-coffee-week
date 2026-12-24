@@ -89,17 +89,26 @@ export const PAGINA = {
     ultima: (tema) => `Ir para a ${tema}`,
     escolher: 'Escolha uma edição',
   },
-  linha: { navegar: 'Anos do festival' },
+  linha: { navegar: 'Anos do festival', abas: (tema) => `Edição ${tema}` },
+  /* Abas de cada edição: [nome, nome curto do celular]. */
+  abas: {
+    edicao: ['A edição', 'Edição'],
+    combos: ['Combos', 'Combos'],
+    fotos: ['Fotos', 'Fotos'],
+    podio: ['Quem venceu', 'Pódio'],
+    marcas: ['Marcas', 'Marcas'],
+    lancamento: ['Lançamento', 'Vídeo'],
+  },
   chamada: {
     titulo: 'A próxima história começa com uma casa.',
     acao: 'Quero participar',
   },
-  /* A história de uma edição, capítulo a capítulo. */
+  /* O que há dentro das abas de uma edição. */
   detalhe: {
     marcou: 'O que marcou a edição',
     historias: 'Histórias desta edição',
-    venceu: 'Quem venceu',
     apoiou: 'Quem apoiou a edição',
+    apoiaram: 'Quem apoiou', // celular: o segundo lado da aba Marcas
     ficou: 'O que ficou',
     segue: (e) => `A seguir: ${e.tema}, ${e.ano}`,
     sugestao: (tema) => `Esteve na ${tema}? Conte para a organização.`,

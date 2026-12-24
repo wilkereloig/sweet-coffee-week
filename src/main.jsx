@@ -13,6 +13,8 @@ import './styles/scw-curiosidades.css'
 import './styles/scw-acesso.css'
 import './styles/scw-cookies.css'
 import './styles/scw-rodape.css'
+import './styles/scw-telas.css'
+import './styles/scw-heroi.css'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
 

@@ -1,0 +1,31 @@
+/* Tela dupla (24/12/2026): dois painéis encostados no computador; no celular, um
+   por vez, com as abas no alto. Medidas (--tela-*) vêm de scw-telas.css. */
+.scw-raiz .scw-dupla[data-tela] { display: flex; flex-direction: column; min-height: var(--tela); padding: 0; }
+.scw-dupla__lados { flex: 1 0 auto; display: grid; }
+.scw-dupla__lado { display: grid; min-width: 0; background: var(--cor); }
+.scw-raiz .scw-dupla__lado[hidden] { display: none; }
+.scw-raiz .scw-dupla__lado > section { box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; background: none; }
+.scw-raiz .scw-dupla__lado > section > * { min-width: 0; }
+
+@media (min-width: 901px) {
+  /* A folga de dentro: metade da do lado de fora, que acompanha o cabeçalho. */
+  .scw-dupla__lados { --meio: clamp(28px, 2.8vw, 56px); grid-template-columns: var(--lados, minmax(0, 1fr) minmax(0, 1fr)); }
+  .scw-raiz .scw-dupla__lado > section { padding: var(--tela-topo) var(--meio) var(--tela-pe) var(--scw-trilho); }
+  .scw-raiz .scw-dupla__lado + .scw-dupla__lado > section { padding-inline: var(--meio) var(--scw-trilho); }
+  .scw-raiz .scw-dupla[data-tela] .scw-tit { max-width: none; margin: 0 0 clamp(14px, 2.8svh, 32px); font-size: clamp(28px, min(2.5vw, 5.2svh), 50px); }
+}
+@media (max-width: 900px) {
+  .scw-raiz .scw-dupla__abas { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--scw-choco); }
+  .scw-raiz .scw-dupla__abas button { display: flex; align-items: center; gap: 8px; min-height: clamp(62px, 11svh, 84px); padding: 10px 12px 10px 16px; border: 0; background: var(--scw-choco); color: var(--scw-creme); font: 900 clamp(16px, 4.3vw, 24px)/1.1 var(--scw-font-slab); text-align: left; text-wrap: balance; cursor: pointer; transition: background-color 320ms var(--mo-ease), color 320ms var(--mo-ease), border-radius 320ms var(--mo-ease); }
+  .scw-raiz .scw-dupla__abas button > :first-child { flex: none; }
+  .scw-raiz .scw-dupla__abas button[aria-selected='true'] { background: var(--cor); color: var(--scw-choco); border-radius: 22px 22px 0 0; }
+  .scw-raiz .scw-dupla__abas button:first-child[aria-selected='true'] { border-top-left-radius: 0; }
+  .scw-raiz .scw-dupla__abas button:last-child[aria-selected='true'] { border-top-right-radius: 0; }
+  .scw-raiz .scw-dupla__abas button:focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: -5px; }
+  .scw-raiz .scw-dupla__lado > section { padding: 16px var(--scw-trilho) var(--tela-pe); }
+  .scw-dupla__lado { animation: scw-dupla-entra 420ms var(--mo-ease) both; }
+  /* O nome já está na aba; o leitor de tela continua com o título. */
+  .scw-raiz .scw-dupla[data-tela] .scw-tit { position: absolute; width: 1px; height: 1px; margin: 0; font-size: 1px; clip-path: inset(50%); white-space: nowrap; }
+}
+@keyframes scw-dupla-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scw-dupla__lado { animation: none; } .scw-raiz .scw-dupla__abas button { transition: none; } }

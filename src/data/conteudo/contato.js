@@ -11,8 +11,9 @@
 
 export const ABERTURA = {
   titulo: ['Sobre o que você quer ', 'falar?'],
-  buscaRotulo: 'Ou busque nas respostas',
-  buscaExemplo: 'Ex.: ingresso, lactose',
+  buscaRotulo: 'Buscar nas respostas',
+  buscaExemplo: 'Ou busque: ingresso, lactose',
+  buscaFechar: 'Fechar a busca',
   buscar: 'Ver o resultado da busca',
   escolha: 'Escolher o assunto',
 }
@@ -76,11 +77,7 @@ export const COMECE = {
 }
 
 export const RESPOSTAS = {
-  /* Quantas aparecem antes de "Mostrar todas". */
-  inicial: 7,
   abas: 'Escolher o tema das respostas',
-  mostrarTodas: 'Mostrar todas',
-  trocar: 'Trocar de assunto',
   tituloBusca: 'Resultado da busca',
   limpar: 'Limpar busca',
   vazio: 'Nenhuma resposta com essas palavras. Tente outra, como pagamento, lactose ou patrocínio, ou escreva para a organização.',

@@ -7,29 +7,23 @@ import { TEXTOS } from '../../../data/conteudo/edicoes'
  * Cartoon: saiu da abertura da Home quando a edição encerrou, 16/11/2026).
  * Identificado como lançamento, para ninguém ler como campanha em curso.
  * Não toca sozinho: `preload="none"` e capa; o arquivo só baixa no play, com
- * controles nativos.
+ * controles nativos. Só existe com a aba aberta: trocar de aba para o vídeo.
  */
-export function Lancamento({ video, tema }) {
+export function Lancamento({ video, tema, aberta }) {
   const L = TEXTOS.lancamento
   return (
-    <section className="scw-secao edx-lanc" aria-labelledby="lancamento-t">
-      <div className="edx-lanc__texto">
-        <h3 id="lancamento-t" className="scw-h2">{L.titulo}</h3>
+    <div className="ed-lanc">
+      <div className="ed-lanc__texto">
+        <h3 className="scw-h2">{L.titulo}</h3>
         <p className="scw-corpo">{L.texto}</p>
-        <a
-          className="scw-btn edx-lanc__ir"
-          href={video.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${L.instagram} (abre em nova aba)`}
-        >
+        <a className="scw-btn edx-lanc__ir" href={video.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${L.instagram} (abre em nova aba)`}>
           <ScwIcon nome="instagram" tamanho={24} /> {L.instagram}
         </a>
       </div>
-      <figure className="edx-lanc__tela">
-        <video src={video.src} poster={video.capa} preload="none" controls playsInline aria-label={L.video(tema)} />
+      <figure className="ed-lanc__tela">
+        {aberta && <video src={video.src} poster={video.capa} preload="none" controls playsInline aria-label={L.video(tema)} />}
       </figure>
-    </section>
+    </div>
   )
 }
 

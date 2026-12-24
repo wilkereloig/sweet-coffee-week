@@ -95,21 +95,25 @@ export function AccessDialog({ open, onClose }) {
     setMostrarPrimeiro(false)
   }, [open])
 
+  /* `montada` entra na conta porque a janela só existe no render seguinte ao de
+     `open`; `onClose` fica num ref porque chega como função nova a cada render. */
+  const fecharRef = React.useRef(onClose)
+  fecharRef.current = onClose
   React.useEffect(() => {
-    if (!open) return
+    if (!open || !montada) return
     const gatilho = document.activeElement
     const overflowAnterior = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     if (caixaRef.current) caixaRef.current.focus()
 
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e) => { if (e.key === 'Escape') fecharRef.current() }
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = overflowAnterior
       if (gatilho && typeof gatilho.focus === 'function') gatilho.focus()
     }
-  }, [open, onClose])
+  }, [open, montada])
 
   /* Trocar de passo leva o foco e a leitura ao título novo. */
   const abriu = React.useRef(false)

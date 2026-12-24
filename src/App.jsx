@@ -9,7 +9,9 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { CookieConsent } from './components/CookieConsent'
 import { SiteFooter } from './components/SiteFooter'
 import { BotaoTopo } from './components/BotaoTopo'
+import GuiaTelas from './components/GuiaTelas'
 import { useSiteMotion } from './hooks/useSiteMotion'
+import { useTelas } from './hooks/useTelas'
 import { applyPageMeta } from './lib/pageMeta'
 
 import { CARREGADORES } from './pages/carregadores'
@@ -131,7 +133,7 @@ export default function App() {
   const [accessOpen, setAccessOpen] = React.useState(false)
 
   React.useEffect(() => { applyPalette() }, [])
-  // Analytics só entra com aceite válido (src/lib/analytics.js).
+  // Medição ligada por padrão, desligada por quem recusa (src/lib/consentimento.js).
   React.useEffect(() => { iniciarAnalytics() }, [])
 
   React.useEffect(() => {
@@ -209,6 +211,7 @@ export default function App() {
   // rodapé e abas institucionais. Aviso de cookies e diálogo de acesso seguem.
   const ehEdicao = route === 'cartoon'
   const showShell = !isInternal && !ehEdicao && !ehGuia
+  useTelas(showShell) // uma volta da roda = uma seção (`data-tela`)
 
   // Motor de movimento (src/hooks/useSiteMotion.js): um único ponto para todas
   // as institucionais. Fica de fora de Edições — arquivo de consulta: a coleção
@@ -284,6 +287,7 @@ export default function App() {
       {/* A landing agora tem botão de acesso, então precisa do diálogo junto —
           sem isso o clique não abriria nada. */}
       <AccessDialog open={accessOpen} onClose={() => setAccessOpen(false)} />
+      {showShell && <GuiaTelas rota={route} />}
       {showShell && <BotaoTopo />}
       <CookieConsent />
     </div>

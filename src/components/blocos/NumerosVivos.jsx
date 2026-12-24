@@ -1,5 +1,6 @@
 import React from 'react'
 import { TituloSecao } from '../TituloSecao'
+import { ControleFaixa } from '../ControleFaixa'
 import IconeSCW from '../IconeSCW'
 import { PausaFotos } from '../HeroFotos'
 import { useCiclo } from '../../hooks/useCiclo'
@@ -37,9 +38,10 @@ export function NumerosVivos({ id, titulo, desenho = 'alcance', vistas, combos, 
   const combo = passo % COMBOS.length
   const vez = Math.floor(passo / 2)
   return (
-    <section className="scw-secao scw-numeros scw-numeros--pagina" aria-labelledby={id}>
+    <section className="scw-secao scw-numeros scw-numeros--pagina" data-tela="coluna" aria-labelledby={id}>
       <TituloSecao id={id} desenho={desenho} cor="#3D1308" det="#FEF0DD">{titulo}</TituloSecao>
-      <div className={`scw-nv${parado ? ' is-parado' : ''}`} ref={ref} data-mo-fora {...segurar}>
+      <div className="scw-nv-palco">
+      <div className={`scw-nv scw-faixa${parado ? ' is-parado' : ''}`} ref={ref} data-mo-fora {...segurar}>
         <article className="scw-nv__card scw-nv__card--vistas">
           <div className="scw-nv__feed" aria-hidden="true">
             {colunas.map((col, k) => (
@@ -73,9 +75,11 @@ export function NumerosVivos({ id, titulo, desenho = 'alcance', vistas, combos, 
             ))}
             <i className="scw-nv__fenda" />
           </div>
-          {!reduzido && <PausaFotos pausado={pausado} alternar={alternar} oque="as animações" />}
         </article>
       </div>
+        {!reduzido && <PausaFotos pausado={pausado} alternar={alternar} oque="as animações" />}
+      </div>
+      <ControleFaixa alvo={ref} nome="números" />
       {nota && <p className="scw-numeros__nota">{nota}</p>}
     </section>
   )

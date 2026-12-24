@@ -1,22 +1,23 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { TituloSecao } from '../TituloSecao'
 import IconeSCW, { IconeDuplo } from '../IconeSCW'
-import { FotoAcervo } from '../FotoAcervo'
+import { GaleriaCard, useRodizio } from '../GaleriaCard'
 import { PausaFotos } from '../HeroFotos'
-import { useCrossfade } from '../../hooks/useCrossfade'
+import { useMovimentoReduzido } from '../../hooks/useCrossfade'
+import { useMidia } from './useMidia'
 
 /* ============================================================================
    B5 · Mosaico (manual §15 e §11, Regra). Foto e card de cor na mesma grade,
    canto 24, respiro 16, cerca de 2/3 de foto. Movimento do manual: as casas
    entram em cascata e a foto se abre de baixo para cima; no mouse, a forma do
    selo cresce do ícone do card e a foto se aproxima acompanhando o cursor (no
-   toque, vale para a casa no meio da tela); as fotos
-   da casa principal trocam devagar, em fusão, com pausa. A grade nunca se mexe.
+   toque, vale para a casa no meio da tela); cada
+   card de foto é uma galeria com barrinha (GaleriaCard), que passa sozinha, uma por vez, com pausa. A grade nunca se mexe.
    Um mosaico por página.
    `principal` = fotos da casa grande; `acao` = botão dentro dela (nó).
    `destaque` = card de abertura { cor, tinta, icones: [nome], titulo, texto }.
    `cards` = três cards { area: casas|prova|natal, cor, tinta, det, icone, titulo (nó), texto }.
-   `fotos` = { gente, combo, publico: [], grupo }.
+   `fotos` = { gente: [], combo: [], publico: [], grupo: [] }.
    ========================================================================= */
 
 function useMosaico(ref, reduzido) {
@@ -66,24 +67,33 @@ function useMosaico(ref, reduzido) {
 }
 
 export function Mosaico({ id, ancora, className = '', titulo, desenho = 'combo', det = '#F10767', principal, acao, destaque, cards, fotos }) {
-  const { ativa, pedidas, reduzido, pausado, alternarPausa, temRotacao } = useCrossfade(principal.length)
-  const camadas = reduzido ? principal.slice(0, 1) : principal
+  const reduzido = useMovimentoReduzido()
   const grade = useRef(null)
   useMosaico(grade, reduzido)
-  /* A foto do público troca junto com a principal, a cada duas voltas: a pausa vale para as duas. */
-  const publico = reduzido ? 0 : Math.floor(ativa / 2) % fotos.publico.length
+  /* Um relógio só: os cards de foto andam um por vez. Para na pausa, no mouse,
+     no foco e fora da tela. */
+  const [pausado, setPausado] = useState(false)
+  const [dentro, setDentro] = useState(false)
+  const [naTela, setNaTela] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.4 })
+    io.observe(grade.current)
+    return () => io.disconnect()
+  }, [])
+  /* No celular só o card grande aparece: ele leva também as fotos de gente. */
+  const celular = useMidia('(max-width: 700px)')
+  const grande = celular ? [...principal, ...fotos.gente, ...fotos.publico] : principal
+  const vez = useRodizio(celular ? 1 : 5, { parado: reduzido || pausado || dentro || !naTela, intervalo: celular ? 3500 : 1600 })
 
   return (
-    <section id={ancora} className={`scw-secao ${className}`.trim()} aria-labelledby={id}>
+    <section id={ancora} className={`scw-secao scw-tela-mosaico ${className}`.trim()} data-tela="coluna" aria-labelledby={id}>
       <TituloSecao id={id} desenho={desenho} det={det}>{titulo}</TituloSecao>
-      <div className="scw-mosaico" ref={grade}>
+      <div className="scw-mosaico" ref={grade}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setDentro(true)} onPointerLeave={() => setDentro(false)}
+        onFocus={(e) => setDentro(e.target.matches(':focus-visible'))} onBlur={() => setDentro(false)}>
         <div className="scw-mosaico__ft scw-mosaico--principal">
-          {camadas.map((foto, i) => (
-            <div key={foto.src} className={'scw-mosaico__camada' + (i === ativa ? ' is-ativa' : '')} aria-hidden={i === ativa ? undefined : 'true'}>
-              {pedidas[i] && <FotoAcervo foto={foto} papel="cartao" alt={i === ativa ? foto.alt : ''} />}
-            </div>
-          ))}
-          {temRotacao && <PausaFotos pausado={pausado} alternar={alternarPausa} />}
+          <GaleriaCard fotos={grande} vez={vez[0]} nome="Fotos do festival" />
+          {!reduzido && <PausaFotos pausado={pausado} alternar={() => setPausado((p) => !p)} />}
           {/* Botão dentro da foto principal (Wilker 12/12), no canto oposto à pausa. */}
           {acao && <div className="scw-mosaico__acao">{acao}</div>}
         </div>
@@ -98,7 +108,7 @@ export function Mosaico({ id, ancora, className = '', titulo, desenho = 'combo',
           <p>{destaque.texto}</p>
         </div>
 
-        <div className="scw-mosaico__ft scw-mosaico--gente"><FotoAcervo foto={fotos.gente} papel="cartao" /></div>
+        <div className="scw-mosaico__ft scw-mosaico--gente"><GaleriaCard fotos={fotos.gente} vez={vez[1]} nome="Fotos de gente nas casas" /></div>
 
         {cards.map((c) => (
           <div key={c.area} className={`scw-mosaico__ct scw-mosaico--${c.area}`} style={{ '--mos-cor': c.cor, '--mos-tinta': c.tinta, '--mos-det': c.det }}>
@@ -108,17 +118,11 @@ export function Mosaico({ id, ancora, className = '', titulo, desenho = 'combo',
           </div>
         ))}
 
-        <div className="scw-mosaico__ft scw-mosaico--combo2"><FotoAcervo foto={fotos.combo} papel="cartao" /></div>
+        <div className="scw-mosaico__ft scw-mosaico--combo2"><GaleriaCard fotos={fotos.combo} vez={vez[3]} nome="Fotos de combos" /></div>
 
-        <div className="scw-mosaico__ft scw-mosaico--publico">
-          {fotos.publico.map((foto, i) => (
-            <div key={foto.src} className={'scw-mosaico__camada' + (i === publico ? ' is-ativa' : '')} aria-hidden={i === publico ? undefined : 'true'}>
-              <FotoAcervo foto={foto} papel="cartao" alt={i === publico ? foto.alt : ''} />
-            </div>
-          ))}
-        </div>
+        <div className="scw-mosaico__ft scw-mosaico--publico"><GaleriaCard fotos={fotos.publico} vez={vez[2]} nome="Fotos do público e das casas" /></div>
 
-        <div className="scw-mosaico__ft scw-mosaico--grupo"><FotoAcervo foto={fotos.grupo} papel="cartao" /></div>
+        <div className="scw-mosaico__ft scw-mosaico--grupo"><GaleriaCard fotos={fotos.grupo} vez={vez[4]} nome="Fotos de doces do festival" /></div>
       </div>
     </section>
   )

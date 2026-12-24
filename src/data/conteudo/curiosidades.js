@@ -77,6 +77,8 @@ export const CURIOSIDADES = {
     titulo: 'Ache a sua casa e veja o que ela já criou.',
     rotuloBusca: 'Procure uma casa',
     dica: 'Digite parte do nome',
+    abrir: 'Ver todas as casas',
+    fechar: 'Fechar a lista de casas',
     contagem: (n) => (n === 1 ? '1 casa' : `${n} casas`),
     vazio: (termo) => `Nenhuma casa com “${termo}”. Tente parte do nome.`,
     edicoes: (n) => (n === 1 ? 'Participou de 1 edição' : `Participou de ${n} edições`),

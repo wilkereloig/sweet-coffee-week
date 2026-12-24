@@ -2,14 +2,16 @@
  * CURIOSIDADES (amarelo) — a página é das curiosidades; o teste é um espaço
  * dentro dela (Wilker, 23/12/2026: "deixar como padrão a página curiosidades
  * sem os testes"):
- *   /curiosidades        → Cartas que viram · convite do teste, com a primeira
- *                          pergunta · As marcas que mais participaram · Ache a sua
- *                          casa · Chamada (`/curiosidades/todas` leva ao mesmo lugar)
+ *   /curiosidades        → Cartas que viram · As marcas que mais participaram ·
+ *                          Ache a sua casa · convite do teste, com a primeira
+ *                          pergunta, e chamada para as marcas, na mesma tela
+ *                          (`/curiosidades/todas` leva ao mesmo lugar)
  *   /curiosidades/teste  → Teste: dez perguntas e a nota
  * A premiação mora no Sweet Awards. Contas em ./consulta.js; texto em
  * src/data/conteudo/curiosidades.js.
  */
 import React from 'react'
+import '../../styles/telas/curiosidades.css'
 import { Botao } from '../../components/Botao'
 import { Ranking } from '../../components/blocos/Ranking'
 import { Chamada } from '../../components/blocos/Chamada'
@@ -38,17 +40,21 @@ export function CuriosidadesPage({ path = '/curiosidades', navigate }) {
       {momento === 'teste' && <Teste perguntas={PERGUNTAS} primeira={primeira} ir={ir} />}
       {momento === 'pagina' && <>
         <Cartas ir={ir} />
-        <Convite pergunta={PERGUNTAS[0]} responder={(o) => { setPrimeira(o); navigate?.('/curiosidades/teste') }} />
         <Ranking id="cu-participaram-titulo" ancora="participaram" titulo={T.participaram.titulo} desenho="medalha" itens={PARTICIPARAM} />
         <AcheACasa marcas={MARCAS} inicial={PARTICIPARAM[0].nome} ir={ir} />
-        <Chamada
-          id="cu-chamada-titulo"
-          titulo={T.chamada.titulo}
-          desenho="loja"
-          tinta="#3D1308"
-          det="#F10767"
-          acao={<Botao desenho="loja" claro href="/participar" onClick={ir('/participar')}>{T.chamada.acao}</Botao>}
-        />
+        <Convite pergunta={PERGUNTAS[0]} responder={(o) => { setPrimeira(o); navigate?.('/curiosidades/teste') }}>
+          <Chamada
+            id="cu-chamada-titulo"
+            className="cu-chamada"
+            tela={false}
+            titulo={T.chamada.titulo}
+            desenho="loja"
+            cor="var(--scw-ciano)"
+            tinta="#3D1308"
+            det="#F10767"
+            acao={<Botao desenho="loja" claro href="/participar" onClick={ir('/participar')}>{T.chamada.acao}</Botao>}
+          />
+        </Convite>
       </>}
     </div>
   )

@@ -1,5 +1,7 @@
 import React from 'react'
 import '../../styles/scw-home.css'
+import '../../styles/telas/home-a.css'
+import '../../styles/telas/home-b.css'
 import { useMovimentoReduzido } from '../../hooks/useCrossfade'
 import { Abertura } from './secoes/Abertura'
 import { UltimaEdicao } from './secoes/UltimaEdicao'
@@ -10,7 +12,7 @@ import { QuemViveu } from './secoes/QuemViveu'
 import { Portas } from './secoes/Portas'
 import { Realizadora } from '../../components/blocos/Realizadora'
 import '../../../docs/manual-marca/scw-forma.js'
-import { useDestaqueTitulos } from './useHome'
+import { useCelular, useDestaqueTitulos } from './useHome'
 
 /* ============================================================================
    Home / "O festival" — ordem do site cinza (home-cinza.html, Wilker 12/12),
@@ -18,12 +20,15 @@ import { useDestaqueTitulos } from './useHome'
    01 Abertura · 02 A Cartoon (pódio, Lovers, casas e parceiros) · 03 Como funciona · 04 Tema a tema (B17)
    · 05 O festival em Natal (B6) · 06 Quem viveu conta (B11)
    · 07 Quero participar (três portas) · 08 F2 Experience.
+   Tela a tela (Wilker, 24/12: "tem muitas seções que podem estar na mesma tela"):
+   04 com 05, no computador, e 07 com 08, sempre, dividem a tela.
    Texto: src/data/conteudo/home.js. Dado: festivalFacts, base histórica.
    ========================================================================= */
 
 export function HomePage({ navigate }) {
   const raizRef = React.useRef(null)
   const reduzido = useMovimentoReduzido()
+  const celular = useCelular()
   useDestaqueTitulos(raizRef)
 
   const ir = (rota) => (evento) => {
@@ -45,11 +50,15 @@ export function HomePage({ navigate }) {
       <Abertura ir={ir} rolarPara={rolarPara} />
       <UltimaEdicao ir={ir} />
       <ComoFunciona ir={ir} />
-      <TemaATema ir={ir} />
-      <NaCidade ir={ir} />
+      <div className="hm-colecao" data-tela={celular ? undefined : ''}>
+        <TemaATema ir={ir} />
+        <NaCidade ir={ir} />
+      </div>
       <QuemViveu ir={ir} />
-      <Portas ir={ir} />
-      <Realizadora id="hm-f2" />
+      <div className="hm-fim" data-tela="">
+        <Portas ir={ir} />
+        <Realizadora id="hm-f2" faixa />
+      </div>
     </div>
   )
 }

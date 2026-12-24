@@ -9,6 +9,7 @@
  */
 import React from 'react'
 import '../../styles/scw-participar.css'
+import '../../styles/telas/participar.css'
 import { Entrada } from './secoes/Entrada'
 import { Casas } from './secoes/Casas'
 import { Marcas } from './secoes/Marcas'

@@ -16,7 +16,7 @@ export const numero = (chave) => ({ chave, ...C[chave], valor: C[chave].value, i
 
 export const ABRE = { antes: 'Quem venceu', destaque: 'em cada edição', depois: '.' }
 
-export const ESTANTE = { rotulo: 'Escolher a edição premiada' }
+export const ESTANTE = { rotulo: 'Escolher a edição premiada', fechar: 'Fechar' }
 
 export const PODIOS = {
   trilhas: { juri_tecnico: 'Júri Técnico', sweet_lovers: 'Sweet Lovers' },
@@ -25,10 +25,14 @@ export const PODIOS = {
     'Melhor Sabor': ['Sabor', 'coracao'], 'Delivery/Takeaway': ['Delivery', 'trajeto'],
     'Melhor Delivery': ['Delivery', 'trajeto'], 'Melhor Take Away': ['Take away', 'compra'],
   },
+  juri: 'Escolher o júri',
+  categoriaAntes: 'Categoria anterior',
+  categoriaDepois: 'Próxima categoria',
   categoriasDe: (tema) => `Categorias da edição ${tema}`,
   nota: 'Empate divide a mesma colocação.',
   ilustrativas: 'As imagens da Cartoon são ilustrativas.',
   mencao: (categoria) => `Menção honrosa em ${categoria}:`,
+  mencaoCurto: 'Menção honrosa',
   mencaoTitulo: (categoria) => `Menção honrosa: ${categoria}`,
   historia: (tema) => `Ver a história da ${tema}`,
 }
@@ -37,9 +41,4 @@ export const PODIOS = {
 export const LOVERS = {
   titulo: 'Super Sweet Lovers',
   texto: 'Quem mais visitou as casas na Caça aos Carimbos.',
-}
-
-export const TROCA = {
-  titulo: 'Tem pódio em outras edições.',
-  ver: (tema, ano) => `${tema}, ${ano}`,
 }

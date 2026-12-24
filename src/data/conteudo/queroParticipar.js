@@ -28,7 +28,7 @@ export const ENTRADA = {
 
 /* Heróis das duas páginas e a troca de caminho no fim de cada uma. */
 export const CASAS = {
-  titulo: { antes: 'A cidade ', destaque: 'na porta', depois: ' da sua casa.' },
+  titulo: { antes: 'A cidade ', destaque: 'na porta', depois: ' da\u00a0sua\u00a0casa.' },
   lead: 'Você cria um combo para o tema. O festival leva o público para provar.',
   acao: 'Registrar interesse',
   secundaria: 'Como funciona',
