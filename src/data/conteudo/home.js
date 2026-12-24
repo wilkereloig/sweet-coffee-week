@@ -79,7 +79,7 @@ export const COMO = {
 
 export const TEMAS = {
   /* Título curioso, que convida a entrar nas edições (Wilker 22/12). */
-  titulo: 'Já viramos filme, livro e conto de fadas. Por\u00a0qual\u00a0você começa?',
+  titulo: 'Já viramos filme, livro e conto de fadas. Por qual você\u00a0começa?',
   botoes: ['Ver as 17 edições'],
 }
 

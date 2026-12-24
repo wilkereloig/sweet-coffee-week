@@ -114,7 +114,7 @@ async function exigirPortaLivre(porta) {
 function startPreviewServer() {
   const proc = spawn(
     'npm',
-    ['run', 'preview', '--', '--port', String(PORT), '--strictPort'],
+    ['run', 'preview', '--', '--port', String(PORT), '--strictPort', ...(process.env.SCW_DIST ? ['--outDir', `"${process.env.SCW_DIST}"`] : [])],
     { cwd: join(__dirname, '..'), shell: true, stdio: ['ignore', 'pipe', 'pipe'] },
   )
   proc.stderr.on('data', (d) => {
@@ -196,7 +196,7 @@ function readLayout() {
 }
 
 async function run() {
-  if (!existsSync(join(__dirname, '..', 'dist', 'index.html'))) {
+  if (!process.env.SCW_DIST && !existsSync(join(__dirname, '..', 'dist', 'index.html'))) {
     console.error('✗ dist/ ausente. Rode `npm run build` antes de validar.')
     process.exit(1)
   }

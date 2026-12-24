@@ -433,12 +433,6 @@ const HOME = {
     empresa: { src: '/images/momentos/02.jpg', alt: 'Participantes no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 50%' },
     lover: { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos numa casa participante do Sweet & Coffee Week', position: 'center 35%' },
   },
-  /* O festival em Natal: a cena de cada número (Wilker 22/12). */
-  cidade: {
-    combosSold: { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, com o selo do Sweet & Coffee Week na porta', position: 'center 60%' },
-    participations: [['2017.2', '02'], ['2018.2', '02'], ['2019.1', '02'], ['2021.2', '02'], ['2023', '02'], ['2025', '02']].map(([c, n]) => fotoEdicao(c, n, 'Combo')),
-    revenue: { src: '/images/participantes-lojas/12.jpg', alt: 'Equipe de uma casa participante do Sweet & Coffee Week', position: 'center 45%' },
-  },
   jolie: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
   /* 03 Em registros — pessoas, casas, combos e detalhe, alternados. */
   mosaico: [

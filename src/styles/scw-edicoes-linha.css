@@ -74,7 +74,7 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
   /* Os dois lado a lado: quem veio pela última edição não atravessa a fila inteira. */
   .ed-abre__acoes { display: flex; flex-wrap: nowrap; gap: 8px; }
   .scw-raiz .ed-abre__acoes .scw-bt { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: 8px; font-size: 15px; letter-spacing: -.02em; white-space: nowrap; }
-  .scw-raiz .ed-abre__acoes .scw-bt .ic { display: none; }
+  .scw-raiz .ed-abre__acoes .scw-bt .ic-duplo { display: none; } /* a caixa inteira: vazia, ela ainda empurra o texto */
   .ed-abre__texto { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .scw-raiz .ed-abre h1 { font-size: clamp(40px, 11.4vw, 84px); }
   .ed-abre__acoes { margin-top: 20px; }

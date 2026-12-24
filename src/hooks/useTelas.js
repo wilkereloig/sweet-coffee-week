@@ -9,7 +9,7 @@ import React from 'react'
  * janela (zoom, janela baixa) anda por dentro antes de passar: nada fica inalcançável.
  *
  * Fica de fora: movimento reduzido, janela com menos de 520 px de altura, janela
- * modal aberta, área que rola por dentro e `data-rolagem-livre` (mapa, vídeo).
+ * modal aberta, página de leitura no celular (`data-leitura`), área que rola por dentro e `data-rolagem-livre` (mapa, vídeo).
  */
 const DURACAO = 850
 const curva = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
@@ -65,7 +65,7 @@ export function useTelas(ativo = true) {
     let soma = 0
 
     /* Sem seção no <main> (páginas legais), rolagem comum: o rodapé sozinho pularia o texto. */
-    const livre = () => !document.querySelector('main [data-tela]') || !mouse.matches || reduzido.matches || innerHeight < 520 || modalAberto()
+    const livre = () => !document.querySelector('main [data-tela]') || (innerWidth <= 900 && document.querySelector('main [data-leitura]')) || !mouse.matches || reduzido.matches || innerHeight < 520 || modalAberto()
     const levar = (destino) => {
       const de = scrollY
       const inicio = performance.now()

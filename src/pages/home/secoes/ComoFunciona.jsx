@@ -5,7 +5,6 @@ import { Botao } from '../../../components/Botao'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { TituloSecao } from '../../../components/TituloSecao'
 import IconeSCW from '../../../components/IconeSCW'
-import { ControleFaixa } from '../../../components/ControleFaixa'
 
 /* ============================================================================
    03 Como funciona (Wilker 22/12: "vamos melhorar essa aqui"; o mosaico de
@@ -13,8 +12,8 @@ import { ControleFaixa } from '../../../components/ControleFaixa'
    verdade, em quatro passos: o tema, o combo, a mesa do público e o prêmio.
    Tudo real e da mesma edição: o combo d'O Maestro Café na Lovers, 1º lugar em
    Melhor Combo (a placa aparece na foto). Fotos inteiras, na mesma altura, cada
-   uma com a sua proporção; uma onda liga um passo ao outro. No celular, um
-   passo por vez. CSS: `.hm-caminho*` em scw-home.css.
+   uma com a sua proporção; uma onda liga um passo ao outro. No celular, os
+   quatro em lista, foto ao lado do texto (24/12). CSS: `.hm-caminho*` em scw-home.css.
    ========================================================================= */
 export function ComoFunciona({ ir }) {
   const fotos = fotosHome('caminho')
@@ -31,7 +30,7 @@ export function ComoFunciona({ ir }) {
     <section id="festival" className="scw-secao scw-secao--bege hm-como" data-tela="coluna" aria-labelledby="hm-como-titulo">
       <TituloSecao id="hm-como-titulo" desenho="combo">{T.titulo}</TituloSecao>
       <p className="hm-caminho__apoio">{T.apoio}</p>
-      <ol ref={lista} className="hm-caminho scw-faixa" data-visto={visto || undefined}>
+      <ol ref={lista} className="hm-caminho" data-visto={visto || undefined}>
         {T.passos.map((p, i) => {
           const f = fotos[p.id]
           return (
@@ -44,7 +43,6 @@ export function ComoFunciona({ ir }) {
           )
         })}
       </ol>
-      <ControleFaixa alvo={lista} nome="passos" />
       <div className="scw-acoes hm-caminho__acoes">
         <Botao desenho="loja" className="d-participar" href="/participar" onClick={ir('/participar')}>{T.botao}</Botao>
         <a className="scw-saiba" href="/edicoes/2026.1" onClick={ir('/edicoes/2026.1')}>{T.edicao}</a>

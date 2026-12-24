@@ -434,13 +434,6 @@
   .hm-caminho[data-visto] .is-tema .hm-caminho__foto img { rotate: 0deg; }
 }
 
-@media (max-width: 900px) {
-  .scw-raiz .hm-caminho { gap: 14px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); scroll-padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .hm-caminho::-webkit-scrollbar { display: none; }
-  .hm-caminho__passo { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; }
-  .hm-caminho__foto { aspect-ratio: 1; }
-}
-
 .hm-temas { background: var(--scw-creme); }
 /* A coleção dos selos (Wilker 22/12): 17 edições + a porta da página = 18 casas,
    6 por fila no computador. */
@@ -452,26 +445,12 @@
 .scw-raiz .hm-selos__selo img { width: 100%; height: 100%; object-fit: contain; }
 .hm-selos__selo.is-alto { inset: auto 7% 3%; }
 .scw-raiz .hm-selos__selo.is-alto img { height: auto; }
-.hm-selos__acao { display: none; }
 .hm-selos__tema { font: 900 clamp(16px, 1.35vw, 20px)/1.15 var(--scw-font-slab); text-wrap: balance; }
 .hm-selos__ano { font: 400 15px/1.3 var(--scw-font-texto); font-variant-numeric: tabular-nums; }
 .hm-selos__todas .hm-selos__peca > * { grid-area: 1 / 1; }
 .hm-selos__todas scw-forma { width: 90%; height: 90%; transition: rotate 700ms var(--mo-ease); }
 .hm-selos__todas svg { position: relative; }
 @media (hover: hover) { .hm-selos__todas a:hover scw-forma { rotate: 30deg; } }
-@media (max-width: 900px) { .scw-raiz .hm-selos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 700px) {
-  .scw-raiz .hm-selos {
-    grid-template: repeat(3, auto) / none; grid-auto-flow: column; grid-auto-columns: 29%; gap: 20px 12px;
-    margin-inline: calc(var(--scw-trilho) * -1); padding: 18px var(--scw-trilho) 4px; scroll-padding-inline: var(--scw-trilho);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
-  }
-  .hm-selos::-webkit-scrollbar { display: none; }
-  .hm-selos li { scroll-snap-align: start; }
-  .hm-selos__peca { width: 100%; }
-  .scw-raiz .hm-selos__todas { display: none; }
-  .scw-raiz .hm-selos__acao { display: flex; margin-top: 24px; }
-}
 .hm-selos__selo.is-alto { transform-origin: 50% 62%; }
 @media (prefers-reduced-motion: no-preference) {
   .is-tocando .hm-selos__selo { animation: hm-selo-danca 1100ms cubic-bezier(.45, .05, .35, 1); }
@@ -490,45 +469,20 @@
 /* Os números por extenso, uma faixa por número (Wilker 22/12). */
 .hm-gr { background: var(--scw-choco); color: var(--scw-creme); }
 .scw-raiz .hm-gr__lista { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
-.hm-gr__faixa { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); min-height: clamp(270px, 24vw, 350px); overflow: hidden; border-radius: var(--scw-r); background: var(--scw-amarelo); color: var(--scw-choco); }
-.hm-gr__faixa--revenue { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); background: var(--scw-ciano); }
-.hm-gr__faixa--revenue > :last-child { order: -1; }
-.hm-gr__faixa--participations { min-height: 0; background: var(--scw-laranja); }
-.hm-gr__texto { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 2.8cqw, 42px); }
-.scw-raiz .hm-gr__numero { margin: 0; font: 900 9cqw/1.12 var(--scw-font-slab); letter-spacing: -.02em; white-space: nowrap; }
-.scw-raiz .hm-gr__faixa--combosSold .hm-gr__numero { font-size: 11cqw; }
+.hm-gr__faixa { position: relative; display: flex; flex-direction: column; justify-content: center; background: var(--scw-amarelo); color: var(--scw-choco); }
+.hm-gr__faixa--revenue { background: var(--scw-ciano); }
+.hm-gr__faixa--participations { background: var(--scw-laranja); }
+.scw-raiz .hm-gr__numero { margin: 0; font: 900 13cqw/1.12 var(--scw-font-slab); letter-spacing: -.02em; white-space: nowrap; }
 .hm-gr__numero small { margin-right: .12em; font-size: .5em; letter-spacing: 0; }
 .hm-gr__roda { display: inline-block; height: 1.12em; overflow: hidden; vertical-align: bottom; }
 .hm-gr__roda > span { display: block; translate: 0 calc(var(--fim) * -1.12em); }
 .hm-gr__roda i { display: block; height: 1.12em; font-style: normal; text-align: center; }
 [data-estado="espera"] .hm-gr__roda > span { translate: 0 0; }
 [data-estado="visto"] .hm-gr__roda > span { transition: translate calc(1300ms + var(--k) * 170ms) cubic-bezier(.3, .1, .15, 1); }
-.scw-raiz .hm-gr__mede { margin: .1em 0 0; font: 900 clamp(21px, 2.3cqw, 32px)/1.15 var(--scw-font-slab); }
-.scw-raiz .hm-gr__escala { max-width: 44ch; margin: 14px 0 0; font: 400 clamp(17px, 1.45cqw, 20px)/1.4 var(--scw-font-texto); }
-.hm-gr__foto { position: relative; min-height: 0; }
-.scw-raiz .hm-gr__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hm-gr__faixa--participations { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.scw-raiz .hm-gr__faixa--participations .hm-gr__numero { font-size: 6cqw; }
-.scw-raiz .hm-gr__faixa--participations .hm-gr__mede { font-size: clamp(18px, 1.6cqw, 22px); }
-.hm-gr__combos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.hm-gr__combos span { position: relative; overflow: hidden; }
-.scw-raiz .hm-gr__combos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scw-raiz .hm-gr__mede { margin: .1em 0 0; font: 900 24px/1.15 var(--scw-font-slab); text-wrap: balance; }
+.scw-raiz .hm-gr__escala { margin: 6px 0 0; font: 400 17px/1.4 var(--scw-font-texto); text-wrap: pretty; }
 .hm-gr__fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(24px, 2.6vw, 36px); }
 .hm-gr__fim p { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); }
-@media (max-width: 700px) {
-  .scw-raiz .hm-gr__lista { gap: 12px; }
-  .hm-gr__faixa, .hm-gr__faixa--revenue, .hm-gr__faixa--participations { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hm-gr__faixa--revenue > :last-child { order: 0; }
-  .hm-gr__texto { padding: 18px 20px; }
-  .scw-raiz .hm-gr__numero { font-size: 13cqw; }
-  .scw-raiz .hm-gr__faixa--combosSold .hm-gr__numero { font-size: 17cqw; }
-  .scw-raiz .hm-gr__faixa--participations .hm-gr__numero { font-size: 17cqw; }
-  .scw-raiz .hm-gr__escala { margin-top: 8px; font-size: 16px; }
-  .hm-gr__foto { height: 132px; }
-  .hm-gr__combos { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 84px; }
-  .hm-gr__combos span:nth-child(n + 5) { display: none; }
-}
-
 .hm-viveu__acao { margin-top: clamp(26px, 2.8vw, 40px); }
 
 /* Quero participar: três portas que se abrem (Wilker 22/12). */
@@ -557,9 +511,4 @@
 }
 @media (hover: hover) and (min-width: 901px) { .hm-porta:hover, .hm-porta:has(:focus-visible) { flex-grow: 1.2; } }
 
-@media (max-width: 900px) {
-  .scw-raiz .hm-portas__lista { gap: 12px; margin-inline: calc(var(--scw-trilho) * -1); padding-inline: var(--scw-trilho); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--scw-trilho); scrollbar-width: none; }
-  .hm-portas__lista::-webkit-scrollbar { display: none; }
-  .hm-porta { flex: 0 0 min(80%, 340px); grid-template-rows: 300px 1fr; scroll-snap-align: start; }
-}
 @media (prefers-reduced-motion: reduce) { .scw-raiz .hm-portas__lista > .hm-porta { transition: none; } }

@@ -48,7 +48,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
 | B5 Mosaico | Regra · em Quero participar | `blocos/Mosaico.jsx` · `useMosaico`, `GaleriaCard` (cada card de foto é um carrossel com barrinha) | `scw-mosaico` |
-| B6 Números | Ponto de partida · na Home (um por linha) | `NaCidade.jsx` · `.hm-natal` · `useContagem` · dado de `festivalFacts.js` | `scw-numeros` |
+| B6 Números | Ponto de partida · na Home (um por linha, sem foto) | `NaCidade.jsx` · `.hm-natal` · `useContagem` · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
 | B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições) | `scw-podio` |
@@ -112,8 +112,8 @@ Número dentro da forma fluida · banner ou galeria que passa edições uma a um
 - [ ] Cor da página no menu, nos botões que levam a ela e em um bloco inteiro
 - [ ] Todo título de seção com o ícone do assunto; nenhum sobretítulo
 - [ ] Só tokens: nenhum hex, `rgba`, canto, duração ou tamanho de texto escrito à mão
-- [ ] 375 px: cada bloco cabe numa tela, lista de itens iguais desliza de lado, texto ≥ 15 px, toque ≥ 44 px
-- [ ] Cada seção com `data-tela`, inteira na tela; galeria com `ControleFaixa` (`npm run test:telas`)
+- [ ] 375 px: o conteúdo se lê descendo o dedo (`data-leitura`), sem carrossel de texto, passo ou dado e sem aba; texto ≥ 15 px, toque ≥ 44 px
+- [ ] No computador, cada seção com `data-tela`, inteira na tela; galeria com `ControleFaixa` (`npm run test:telas`)
 - [ ] 1440 px: nada colado na borda, título não fica sob o cabeçalho
 - [ ] Tudo o que passa sozinho tem pausa, para no mouse, no foco e fora da tela; com "menos movimento" fica parado
 - [ ] Foto real das edições, inteira; número lido de `festivalFacts.js`; nenhum dado inventado (A4)

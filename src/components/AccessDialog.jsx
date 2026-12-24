@@ -247,7 +247,7 @@ export function AccessDialog({ open, onClose }) {
             <div className="scw-acesso__pe">
               {/* O manifesto do site aponta para o painel: um toque instala o app; sem
                   o evento do navegador, abre /painel/, que tem a própria captura. */}
-              <button type="button" className="scw-bt scw-bt--claro" onClick={instalarPainel}><IconeSCW nome="download" tamanho={26} />{T.instalar}</button>
+              <button type="button" className="scw-bt scw-bt--claro" onClick={instalarPainel}><IconeSCW nome="download" tamanho={26} /><span className="scw-bt__texto">{T.instalar}</span></button>
               <Botao desenho="instagram" claro href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{T.equipe}</Botao>
             </div>
           </div>
@@ -294,7 +294,7 @@ export function AccessDialog({ open, onClose }) {
               {LOGIN.erro && <p className="scw-acesso__erro" id="scw-acesso-erro" role="alert">{LOGIN.erro}</p>}
               <button type="submit" className="scw-bt" disabled={LOGIN.enviando}>
                 <IconeSCW nome={LOGIN.enviando ? 'carregando' : 'cadeado'} tamanho={26} className={LOGIN.enviando ? 'scw-gira' : ''} />
-                {LOGIN.enviando ? T.conferindo : T.entrar}
+                <span className="scw-bt__texto">{LOGIN.enviando ? T.conferindo : T.entrar}</span>
               </button>
               {P.primeiro && (
                 <>

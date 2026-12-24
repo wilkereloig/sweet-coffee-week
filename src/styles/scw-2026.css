@@ -575,6 +575,8 @@ body { margin: 0; }
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+/* A Nexa Slab fica alta na caixa: centra pelas maiúsculas. */
+.scw-bt__texto { text-box: trim-both cap alphabetic; }
 .scw-raiz .scw-bt--claro { background: var(--scw-creme); }
 @media (hover: hover) {
   .scw-raiz .scw-bt:hover { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); padding: 0 34px 0 26px; }
@@ -870,6 +872,8 @@ body { margin: 0; }
   background: var(--scw-pagina);
   color: var(--scw-pagina-tinta);
 }
+/* No iPhone sobra página abaixo da barra (atrás da barra do Safari): a cor continua. */
+.scw-abas::after { content: ''; position: absolute; inset: 100% 0 auto; height: 160px; background: inherit; pointer-events: none; }
 .scw-abas__grade {
   position: relative;
   display: grid;

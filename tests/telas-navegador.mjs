@@ -13,7 +13,7 @@ import { mkdirSync } from 'node:fs'
 const op = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=') || true] }))
 const BASE = op.base || 'http://localhost:3000'
 const ROTAS = op.rotas ? op.rotas.split(',').map((r) => '/' + r.replace(/^home$/, '').replace(/^\//, '')) : ['/', '/edicoes', '/curiosidades', '/sweet-awards', '/participar', '/participar/casas', '/participar/marcas', '/contato', '/guia-da-docura']
-const TELAS = (op.telas || '1440x810,1366x650,1920x950,390x664,430x739,375x553').split(',').map((t) => t.split('x').map(Number))
+const TELAS = (op.telas || '1440x810,1366x650,1920x950,390x664,430x739,375x553,768x1024').split(',').map((t) => t.split('x').map(Number))
 if (op.print) mkdirSync(op.print, { recursive: true })
 
 const medir = () => {
@@ -22,6 +22,8 @@ const medir = () => {
   const base = nav && nav.getClientRects().length ? nav.offsetHeight : 0
   const nome = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}.${String(e.className?.baseVal ?? e.className).trim().split(/\s+/).slice(0, 2).join('.')}`
   const visivel = (e) => { const s = getComputedStyle(e); return e.getClientRects().length && s.visibility !== 'hidden' && !e.closest('.scw-sr, [aria-hidden="true"]') }
+  /* Página de leitura no celular (data-leitura): a seção tem a altura do conteúdo. */
+  const leitura = vw <= 900 && !!document.querySelector('main [data-leitura]')
   const telas = [...document.querySelectorAll('[data-tela]')].filter((e) => e.offsetHeight)
   if (!telas.length) return [{ tela: '-', erro: 'nenhuma seção com data-tela' }]
   const saida = []
@@ -29,7 +31,9 @@ const medir = () => {
   for (const [i, t] of telas.entries()) {
     const id = `${i} ${t.id || t.getAttribute('aria-labelledby') || nome(t)}`
     const r = t.getBoundingClientRect()
-    if (r.height > vh + 2) saida.push({ tela: id, altura: true, erro: `altura ${Math.round(r.height)} > ${vh}` })
+    const livre = leitura && !!t.closest('[data-leitura]') && !t.matches('.scw-heroi-forma')
+    if (livre && t.querySelector('.scw-faixa, [role="tablist"]')) saida.push({ tela: id, erro: 'leitura no celular com galeria ou aba' })
+    if (r.height > vh + 2 && !livre) saida.push({ tela: id, altura: true, erro: `altura ${Math.round(r.height)} > ${vh}` })
     let fundo = 0; let topo = 1e9
     for (const e of t.querySelectorAll('h1,h2,h3,h4,p,a,button,img,video,li,dd,dt,input,textarea,figcaption')) {
       if (!visivel(e)) continue
@@ -41,7 +45,7 @@ const medir = () => {
       if (e.matches('h1,h2,h3,h4,p,a,button,dd,dt,figcaption') && /hidden|clip/.test(s.overflow + s.overflowX) && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4)) saida.push({ tela: id, erro: `texto cortado: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
       if (e.matches('h1,h2,h3,h4,p,dd,dt,button,a') && (c.right > vw + 2 || c.left < -2)) saida.push({ tela: id, erro: `sai pela lateral: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
     }
-    if (r.height <= vh + 2 && fundo > vh - base + 1) saida.push({ tela: id, erro: `conteúdo termina em ${Math.round(fundo)}, livre até ${vh - base}` })
+    if (!livre && r.height <= vh + 2 && fundo > vh - base + 1) saida.push({ tela: id, erro: `conteúdo termina em ${Math.round(fundo)}, livre até ${vh - base}` })
     for (const e of t.querySelectorAll('*')) {
       const s = getComputedStyle(e)
       if (!/auto|scroll/.test(s.overflowX) || e.scrollWidth <= e.clientWidth + 4 || !visivel(e)) continue
@@ -52,7 +56,7 @@ const medir = () => {
     }
     /* Vazio: no celular e no computador a tela se preenche. */
     const cheio = (fundo - topo) / (vh - base)
-    if (cheio < 0.5) saida.push({ tela: id, aviso: `conteúdo ocupa ${Math.round(cheio * 100)}% da altura` })
+    if (!livre && cheio < 0.5) saida.push({ tela: id, aviso: `conteúdo ocupa ${Math.round(cheio * 100)}% da altura` })
   }
   return saida
 }

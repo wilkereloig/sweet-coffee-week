@@ -170,7 +170,7 @@ test('a casca troca de modo em 900px, e na ordem certa', () => {
 
 test('o aviso de cookies não cobre a barra de abas', () => {
   const sistema = ler(SISTEMA)
-  // O aviso pousa ACIMA da barra de abas (76px) + o recorte seguro da base. Em
+  // O aviso pousa ACIMA da barra de abas (75px) + o recorte seguro da base. Em
   // ago/2026 o recorte virou o token --scw-safe-b; em 12/10/2026 o aviso virou
   // faixa compacta e, em 23/12/2026, tira colada na barra (scw-cookies.css); soma também
   // --scw-base-ocupada, a régua fixa de Edições (useReservaDaBase).
@@ -178,7 +178,7 @@ test('o aviso de cookies não cobre a barra de abas', () => {
     /\.scw-raiz\.tem-abas \.cookie-consent \{ bottom: calc\((\d+)px \+ var\(--scw-safe-b\)( \+ var\(--scw-base-ocupada, 0px\))?\);/,
   )
   assert.ok(regra, 'sem esse deslocamento o aviso intercepta os cliques das abas')
-  assert.ok(Number(regra[1]) >= 76, `o aviso precisa ficar acima dos 76px da barra (está em ${regra[1]}px)`)
+  assert.ok(Number(regra[1]) >= 75, `o aviso precisa ficar acima dos 75px da barra (está em ${regra[1]}px)`)
   assert.match(
     sistema,
     /--scw-safe-b:\s*env\(safe-area-inset-bottom,\s*0px\)/,

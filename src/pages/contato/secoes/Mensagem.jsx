@@ -68,7 +68,7 @@ export function Mensagem({ assunto }) {
             <Campo chave="name" {...base}>{(p) => <input {...p} type="text" autoComplete={c.name.autoComplete} />}</Campo>
             <Campo chave="email" {...base}>{(p) => <input {...p} type="email" inputMode="email" autoComplete={c.email.autoComplete} />}</Campo>
             <div className="scw-form__fim">
-              <button type="submit" className="scw-bt d-contato" disabled={enviando}>{enviando ? F.enviando : F.enviar}</button>
+              <button type="submit" className="scw-bt d-contato" disabled={enviando}><span className="scw-bt__texto">{enviando ? F.enviando : F.enviar}</span></button>
               {estado === 'erro' && <p className="scw-form__erro" role="alert">{F.erro} <LinkInstagram />.</p>}
             </div>
           </form>

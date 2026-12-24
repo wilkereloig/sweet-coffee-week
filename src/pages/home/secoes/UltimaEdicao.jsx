@@ -5,9 +5,12 @@ import { ULTIMA_EDICAO as T } from '../../../data/conteudo/home'
 import { Botao } from '../../../components/Botao'
 import { Pessoas } from '../../../components/blocos/Pessoas'
 import { fotoEntregaLovers, fotoSuperLover } from '../../../data/imageLibrary'
+import { useCelular } from '../useHome'
 import { GaleriaPremiados } from './GaleriaPremiados'
 import { Agradecimento } from './Agradecimento'
 
+/* Celular: só o pódio de Melhor Combo; os outros ficam a um toque (Wilker, 24/12). */
+const MELHOR_COMBO = CARTOON_AWARDS.cats.filter((c) => c.nome === 'Melhor Combo').slice(0, 1)
 const LOVERS = T.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome))
 
 /* ============================================================================
@@ -20,7 +23,10 @@ const LOVERS = T.lovers.pessoas.map(([nome, slug]) => fotoSuperLover(slug, nome)
    ========================================================================= */
 
 export function UltimaEdicao({ ir }) {
+  const celular = useCelular()
   if (CARTOON_AWARDS.code !== EDICAO_EM_DESTAQUE) return null
+
+  const verPodios = <Botao desenho="medalha" className="d-mesma" href="/sweet-awards" onClick={ir('/sweet-awards')}>{T.podios}</Botao>
 
   return (
     <section id="ultima-edicao" className="hm-ult" aria-labelledby="hm-ult-titulo">
@@ -34,14 +40,15 @@ export function UltimaEdicao({ ir }) {
         </header>
 
         <div className="hm-ult__palco is-podio">
-          <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />
+          <GaleriaPremiados cats={celular ? MELHOR_COMBO : CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />
+          {celular && <div className="scw-acoes">{verPodios}</div>}
         </div>
       </div>
 
       <div className="hm-ult__palco is-lovers" data-tela="coluna">
         <Pessoas titulo={T.lovers.titulo} texto={T.lovers.texto} pessoas={LOVERS} registro={{ ...T.lovers.entrega, foto: fotoEntregaLovers }}>
           <div className="scw-acoes">
-            <Botao desenho="medalha" className="d-mesma" href="/sweet-awards" onClick={ir('/sweet-awards')}>{T.podios}</Botao>
+            {!celular && verPodios}
             <Botao desenho="laco" className="d-edicoes" href="/edicoes/2026.2" onClick={ir('/edicoes/2026.2')}>{T.secundaria}</Botao>
           </div>
         </Pessoas>

@@ -2,6 +2,7 @@ import React from 'react'
 import '../../styles/scw-home.css'
 import '../../styles/telas/home-a.css'
 import '../../styles/telas/home-b.css'
+import '../../styles/telas/home-celular.css'
 import { useMovimentoReduzido } from '../../hooks/useCrossfade'
 import { Abertura } from './secoes/Abertura'
 import { UltimaEdicao } from './secoes/UltimaEdicao'
@@ -22,6 +23,8 @@ import { useCelular, useDestaqueTitulos } from './useHome'
    · 07 Quero participar (três portas) · 08 F2 Experience.
    Tela a tela (Wilker, 24/12: "tem muitas seções que podem estar na mesma tela"):
    04 com 05, no computador, e 07 com 08, sempre, dividem a tela.
+   Celular (Wilker, 24/12): leitura descendo o dedo (`data-leitura`), sem encaixe nem
+   galeria; `data-tela` só vale na abertura. CSS: styles/telas/home-celular.css.
    Texto: src/data/conteudo/home.js. Dado: festivalFacts, base histórica.
    ========================================================================= */
 
@@ -46,7 +49,7 @@ export function HomePage({ navigate }) {
   }
 
   return (
-    <div className="hm" ref={raizRef}>
+    <div className="hm" ref={raizRef} data-leitura="">
       <Abertura ir={ir} rolarPara={rolarPara} />
       <UltimaEdicao ir={ir} />
       <ComoFunciona ir={ir} />

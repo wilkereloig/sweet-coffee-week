@@ -1,0 +1,112 @@
+/* ============================================================================
+   HOME NO CELULAR (24/12/2026; pedido do Wilker: "uma navegação mais guiada e não
+   fazer muitos cliques para ver o conteúdo"). Até 900 px tudo se lê descendo o
+   dedo: nenhum carrossel, nenhuma aba. Computador: home-a.css e home-b.css.
+
+   Uma régua só: título de 32 px, texto de 16 ou 17, 28 px do título ao conteúdo e
+   do conteúdo ao botão, e o mesmo respiro em cima e embaixo de cada bloco (--bloco).
+   ========================================================================= */
+@media (max-width: 900px) {
+  .scw-raiz .hm > .scw-secao, .scw-raiz .hm .hm-colecao > .scw-secao, .scw-raiz .hm-fim > .hm-portas { padding: var(--bloco) var(--scw-trilho); }
+  .scw-raiz .hm .hm-fim[data-tela] { padding: 0; }
+  .scw-raiz .hm .scw-tit { max-width: 22ch; margin: 0 0 28px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .hm .scw-tit--ic { flex-direction: column; gap: 12px; } /* ícone em cima: o título alinha com o texto e usa a largura toda */
+  .scw-raiz .hm .scw-acoes { justify-content: flex-start; margin-top: 28px; }
+
+  /* ---- Obrigado e o pódio de Melhor Combo */
+  .scw-raiz .hm .hm-ult__abre[data-tela] { padding: 0; }
+  .scw-raiz .hm-ult__topo { padding: 40px var(--scw-trilho) var(--bloco); text-align: left; }
+  .scw-raiz .hm-ult__titulo { justify-content: flex-start; gap: 4px 14px; font-size: clamp(40px, 11.6vw, 72px); }
+  .scw-raiz .hm-ult__titulo img { width: clamp(150px, 42vw, 280px); }
+  .scw-raiz .hm-ult__apoio { margin: 16px 0 0; font-size: 17px; }
+  .scw-raiz .hm-ult__palco { padding: var(--bloco) var(--scw-trilho); }
+  .scw-raiz .hm .hm-ult__palco.is-podio { padding-bottom: 0; }
+  .scw-raiz .is-podio .scw-podio__topo { margin: 0 0 20px; }
+  .scw-raiz .is-podio .scw-podio__nome { font-size: clamp(30px, 8.2vw, 44px); }
+  .scw-raiz .is-podio .scw-podio__palco { height: auto; grid-auto-rows: clamp(168px, 46vw, 260px); gap: 10px; }
+
+  /* ---- Super Sweet Lovers: os três juntos, iguais */
+  .scw-raiz .is-lovers .scw-pessoas { display: flex; flex-direction: column; margin: 0; text-align: left; }
+  .scw-raiz .is-lovers .scw-pessoas__cabeca { display: contents; }
+  .scw-raiz :is(.is-lovers, .hm-grato) .scw-pessoas__tit { font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .is-lovers .scw-pessoas__cabeca > p { margin: 12px 0 0; font: 400 17px/1.45 var(--scw-font-texto); text-wrap: balance; }
+  .scw-raiz .is-lovers .scw-pessoas > .scw-pessoas__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 10px; margin: 24px 0 0; }
+  .scw-raiz .is-lovers .scw-pessoas li { animation: none; }
+  .scw-raiz .is-lovers .scw-pessoas li:not(.is-registro) img { border-radius: 18px; }
+  .scw-raiz .is-lovers .scw-pessoas li strong { margin-top: 10px; font-size: clamp(16px, 4.3vw, 22px); line-height: 1.15; text-align: center; }
+  .scw-raiz .is-lovers .scw-pessoas li.is-registro { grid-column: 1 / -1; }
+  .scw-raiz .is-lovers .scw-pessoas__registro { max-width: none; margin: 0; grid-template-columns: minmax(0, 1fr); text-align: left; }
+  .scw-raiz .is-lovers .scw-pessoas .scw-pessoas__registro > img { height: auto; }
+  .scw-raiz .is-lovers .scw-pessoas__registro figcaption { gap: 8px; padding: 20px; }
+  .scw-raiz .is-lovers .scw-pessoas__registro span { font-size: 17px; line-height: 1.45; }
+  .scw-raiz .is-lovers .scw-acoes { order: 3; }
+
+  /* ---- Quem fez a Cartoon acontecer */
+  .scw-raiz .hm .hm-grato[data-tela] { margin: 0; padding: 0 var(--scw-trilho) var(--bloco); text-align: left; }
+  .scw-raiz .hm-grato__texto { margin: 12px 0 0; font: 400 17px/1.45 var(--scw-font-texto); }
+  .scw-raiz .hm-grato .scw-casas__pilha { margin-top: 28px; }
+  .scw-raiz .hm-grato .scw-casas__dica { margin-top: 16px; text-align: center; }
+  .scw-raiz .hm-grato__marcas { margin-top: 28px; }
+  .scw-raiz .hm-grato__marcas .scw-creditos__casa { min-height: 84px; }
+
+  /* ---- Como funciona: quatro passos em lista */
+  .scw-raiz .hm-como .scw-tit { margin-bottom: 12px; }
+  .scw-raiz .hm-caminho__apoio { margin: 0; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .hm-caminho.hm-caminho { display: grid; gap: 24px; margin: 28px 0 0; }
+  .scw-raiz .hm-caminho__passo { --foto: clamp(112px, 36vw, 300px); display: grid; grid-template: auto 1fr / var(--foto) minmax(0, 1fr); gap: 0 18px; align-items: start; }
+  .scw-raiz .hm-caminho__foto { grid-area: 1 / 1 / 3; aspect-ratio: 1; border-radius: 20px; }
+  .scw-raiz .hm-caminho__fio { grid-area: 1 / 1 / 3; align-self: start; justify-self: end; z-index: 1; margin: calc(var(--foto) - 40px) -10px 0 0; } /* no canto da foto, com o texto da altura que for */
+  .scw-raiz .hm-caminho__passo .hm-caminho__fio::after { content: none; }
+  .scw-raiz .hm-caminho__marco { width: 48px; height: 48px; border: 4px solid var(--scw-bege); }
+  .scw-raiz .hm-caminho__passo h3 { grid-area: 1 / 2; padding: 0; font-size: clamp(20px, 5.4vw, 28px); line-height: 1.12; }
+  .scw-raiz .hm-caminho__passo > p { grid-area: 2 / 2; margin-top: 8px; font-size: 16px; line-height: 1.42; }
+
+  /* ---- Tema a tema: as seis edições mais novas */
+  .scw-raiz .hm-selos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; }
+  .scw-raiz .hm-selos__peca { width: 100%; }
+  .scw-raiz .hm-selos a { grid-template-columns: minmax(0, 1fr); }
+  .scw-raiz .hm-selos__tema { font-size: clamp(15px, 4.3vw, 17px); letter-spacing: -.01em; }
+
+  /* ---- Os números: os três numa tela só, sem foto */
+  .scw-raiz .hm-gr__lista { gap: 10px; }
+  .scw-raiz .hm-gr__faixa { padding: 14px 18px 18px; border-radius: 22px; }
+  .scw-raiz .hm-gr__numero { font-size: min(13.4cqw, 84px); }
+  .scw-raiz .hm-gr__mede { margin: 0; font-size: clamp(20px, 5.4vw, 30px); }
+  .scw-raiz .hm-gr__escala { font-size: 16px; }
+  .scw-raiz .hm-gr__fim { gap: 16px; margin-top: 18px; }
+
+  /* ---- Quem viveu conta */
+  .scw-raiz .hm-viveu .scw-rostos__quem { margin: 0; }
+
+  /* ---- As três portas: uma linha para cada público */
+  .scw-raiz .hm-portas__lista { flex-direction: column; gap: 12px; }
+  .scw-raiz .hm-porta { grid-template: auto / 31% minmax(0, 1fr); flex: none; }
+  .hm-porta__foto { position: relative; }
+  .scw-raiz .hm-porta__foto img { position: absolute; inset: 0; }
+  .hm-porta__texto { gap: 8px; padding: 20px 14px 20px 18px; }
+  .scw-raiz .hm-porta h3 { font-size: clamp(23px, 6vw, 34px); }
+  .scw-raiz .hm-porta p { margin: 0 0 6px; font-size: 16px; line-height: 1.4; text-wrap: balance; }
+  .scw-raiz .hm-porta--lover p { font-size: 19px; line-height: 1.3; } /* 19 em negrito: contraste no magenta */
+  .scw-raiz .hm-porta .scw-bt { height: 48px; padding: 0 16px; }
+  .scw-raiz .hm-porta .scw-bt .ic-duplo { display: none; }
+
+  /* ---- F2 Experience */
+  .scw-raiz .hm .scw-f2 { padding: var(--bloco) var(--scw-trilho); }
+  .scw-raiz .hm .scw-f2__lead { text-wrap: balance; }
+}
+/* Tablet em pé */
+@media (min-width: 701px) and (max-width: 900px) {
+  .scw-raiz .is-podio .scw-podio__palco { grid-template-rows: 300px; }
+  .scw-raiz .hm-caminho.hm-caminho { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+  .scw-raiz .hm-caminho__passo { --foto: 17vw; }
+  .scw-raiz .hm-caminho__passo h3 { font-size: 23px; }
+}
+/* Celular estreito: a foto cede largura ao botão; no menor, vai para cima. */
+@media (max-width: 385px) {
+  .scw-raiz .hm-porta { grid-template-columns: 29% minmax(0, 1fr); }
+  .scw-raiz .hm-porta .scw-bt { padding: 0 14px; }
+}
+@media (max-width: 350px) {
+  .scw-raiz .hm-selos__tema { letter-spacing: -.045em; }
+  .scw-raiz .hm-porta { grid-template: 150px auto / minmax(0, 1fr); }
+}

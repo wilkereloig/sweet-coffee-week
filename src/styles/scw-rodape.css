@@ -61,3 +61,4 @@
   .tem-abas .scw-footer { margin-bottom: calc(-76px - var(--scw-safe-b)); padding-bottom: calc(100px + var(--scw-safe-b) + var(--scw-aviso-h, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .scw-footer__portas li { transition: none; } }
+@media (max-width: 389px) { .scw-raiz .scw-footer .scw-footer__legal { box-sizing: border-box; padding-right: 54px; } } /* lugar do Voltar ao topo */

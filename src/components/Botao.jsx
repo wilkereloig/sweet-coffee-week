@@ -11,7 +11,7 @@ export function Botao({ desenho, claro = false, escuro = false, className = '', 
   return (
     <a className={`scw-bt${claro ? ' scw-bt--claro' : ''}${escuro ? ' scw-bt--escuro' : ''}${className ? ' ' + className : ''}`} {...resto}>
       {desenho && <IconeDuplo nome={desenho} cor="currentColor" cor2="var(--bt-ic2)" tamanho={26} />}
-      {children}
+      <span className="scw-bt__texto">{children}</span>
     </a>
   )
 }

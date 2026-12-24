@@ -59,6 +59,20 @@
 }
 
 /* ----------------------------------------------------------------------------
+   LEITURA NO CELULAR (Wilker, 24/12/2026: "não fazer muitos cliques para ver o
+   conteúdo da seção"). Página com `data-leitura` na raiz: até 900 px a seção tem a
+   altura do conteúdo e se lê descendo o dedo, sem encaixe. Só a abertura enche a
+   tela, e deixa ver o começo da próxima no lugar da seta.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  html:has(main [data-leitura]) { scroll-snap-type: none; }
+  .scw-raiz [data-leitura] { --bloco: clamp(52px, 13vw, 88px); }
+  .scw-raiz [data-leitura] [data-tela]:not(.scw-heroi-forma) { min-height: 0; padding-block: var(--bloco); }
+  .scw-raiz.tem-abas [data-leitura] > .scw-heroi-forma[data-tela] { --tela-pe: calc(20px + var(--scw-aviso-h, 0px)); min-height: calc(var(--tela) - 76px - 22px - var(--scw-safe-b)); }
+  body:has(main [data-leitura]) .scw-guia-seta, body:has(.ed-abre) .scw-guia-seta { display: none; } /* Edições: a linha do tempo mora ali */
+}
+
+/* ----------------------------------------------------------------------------
    GALERIA QUE DESLIZA: mostra sempre itens inteiros (--cabem por vez), sem
    pedaço do próximo, e traz o controle embaixo (ControleFaixa.jsx).
    -------------------------------------------------------------------------- */

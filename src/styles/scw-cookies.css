@@ -34,7 +34,7 @@
 @media (max-width: 900px) {
   .cookie-consent { right: 0; bottom: var(--scw-base-ocupada, 0px); left: 0; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; width: auto; max-width: none; padding: 8px 12px 8px 16px; border-radius: 20px 20px 0 0; }
   .scw-raiz:not(.tem-abas) .cookie-consent { padding-bottom: calc(8px + var(--scw-safe-b)); }
-  .scw-raiz.tem-abas .cookie-consent { bottom: calc(76px + var(--scw-safe-b) + var(--scw-base-ocupada, 0px)); border-bottom: 2px solid var(--scw-choco); }
+  .scw-raiz.tem-abas .cookie-consent { bottom: calc(75px + var(--scw-safe-b) + var(--scw-base-ocupada, 0px)); border-bottom: 2px solid var(--scw-choco); }
   .cookie-consent > .ic[data-ic] { width: 30px; height: 30px; }
   .cookie-consent__longo { display: none; }
   .cookie-consent__curto { display: inline; }

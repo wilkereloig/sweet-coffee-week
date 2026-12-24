@@ -17,6 +17,7 @@ import IconeSCW from '../IconeSCW'
                 a página pode mostrar `.scw-podio__trilhas` e só as abas da trilha da vez)
    fotoDe(cat, marca) → { src, srcSet?, alt } | null · logoDe(marca) → url | null
    `chave` troca o conteúdo inteiro (ex.: outra edição) e volta para a 1ª aba.
+   Uma categoria só: sem abas, sem pausa e sem arrasto (Home no celular, 24/12).
    pedida / aoEscolher = { nome, trilha } da categoria que a pessoa escolheu, para vários
    pódios seguirem a mesma (Edições). Quem não a teve mostra a 1ª.
    ========================================================================= */
@@ -51,6 +52,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   }, [])
 
   const total = cats.length
+  const varias = total > 1
   const ir = (n) => {
     const alvo = (n + total) % total
     setAuto(false)
@@ -66,6 +68,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
     requestAnimationFrame(() => ref.current?.querySelectorAll('[role="tab"]')[n].focus()) // a aba da outra trilha pode estar escondida até aqui
   }
   const arrasto = (e) => {
+    if (!varias) return
     const dx = e.changedTouches[0].clientX - toque.current
     if (Math.abs(dx) > 48) ir(i + (dx < 0 ? 1 : -1))
   }
@@ -87,7 +90,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
           ))}
         </div>
       )}
-      <div ref={faixa} className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
+      {varias && <div ref={faixa} className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
         {cats.map((c, n) => {
           const [curto, icone] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, ''), 'medalha']
           const ativa = n === i
@@ -100,17 +103,17 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
             </button>
           )
         })}
-      </div>
+      </div>}
 
       <div className="scw-podio__topo">
         <h3 className="scw-podio__nome">{cat.nome}{trilha(cat) && <span className="scw-podio__trilha"> · {trilha(cat)}</span>}</h3>
-        <button type="button" className="scw-podio__pausa" onClick={() => setAuto(!auto)}
+        {varias && <button type="button" className="scw-podio__pausa" onClick={() => setAuto(!auto)}
           aria-label={auto ? pausar : passar}>
           <IconeSCW nome={auto ? 'pausa' : 'play'} cor="currentColor" tamanho={24} contorno />
-        </button>
+        </button>}
       </div>
 
-      <ol key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} role="tabpanel" aria-labelledby={`${uid}aba-${i}`}
+      <ol key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} {...(varias ? { role: 'tabpanel', 'aria-labelledby': `${uid}aba-${i}` } : { 'aria-label': cat.nome })}
         className={`scw-podio__palco is-${itens.length}${deitado ? ' is-deitado' : ''}`} style={{ '--colunas': colunas }}
         onTouchStart={(e) => { toque.current = e.touches[0].clientX }} onTouchEnd={arrasto}>
         {itens.map(({ pos, marca }, n) => {

@@ -75,7 +75,7 @@ export function Teste({ perguntas, primeira = null, ir }) {
           </ul>
           <div className="cu-teste__fim" ref={pe} data-aberta={abriu || undefined}>
             <p role="status">{abriu && <><b>{aposta === certa.nome ? T.acertou : T.errou(certa.nome)}</b> {T.perguntas[q.id].conta(certa)}</>}</p>
-            {abriu && <button type="button" className="scw-bt" onClick={seguir}>{n === total - 1 ? T.verNota : T.proxima}</button>}
+            {abriu && <button type="button" className="scw-bt" onClick={seguir}><span className="scw-bt__texto">{n === total - 1 ? T.verNota : T.proxima}</span></button>}
           </div>
         </div>
       </div>

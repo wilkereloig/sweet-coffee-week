@@ -78,7 +78,7 @@ function FormMarca({ nota }) {
         <textarea rows={3} {...liga('mensagem')} />
       </div>
       <div className="scw-form__fim">
-        <button type="submit" className="scw-bt d-mesma" disabled={sending}>{sending ? M.enviando : falta ? 'Continuar' : M.enviar}</button>
+        <button type="submit" className="scw-bt d-mesma" disabled={sending}><span className="scw-bt__texto">{sending ? M.enviando : falta ? 'Continuar' : M.enviar}</span></button>
         {state === 'error' && <p className="scw-form__erro" role="alert">{M.erro}</p>}
         {nota}
       </div>
