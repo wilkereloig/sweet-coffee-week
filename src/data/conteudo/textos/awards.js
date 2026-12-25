@@ -7,7 +7,7 @@ export const awards = {
     partes: { antes: 'Quem venceu ', destaque: 'em cada\u00a0edição', depois: '.' },
     leitorTitulo: 'Sweet Awards: quem venceu em cada edição.',
     /* Desde 2019: CUR 2019.1. */
-    apoio: 'O Sweet Awards é o prêmio do festival desde 2019. Quem prova dá a nota. O festival entrega o\u00a0prêmio.',
+    apoio: 'Desde 2019, quem prova dá a nota e o Sweet Awards entrega o\u00a0prêmio.',
     /* Uma frase por júri (awa-56). Júri Técnico: só 2020.2, 2021.1 e 2021.2 (awardsData.js). */
     decidiu: { sweet_lovers: 'Avaliação dos Sweet Lovers, o público que provou os combos.', juri_tecnico: 'Avaliação do Júri Técnico.' },
     trilhas: { sweet_lovers: 'Sweet Lovers', juri_tecnico: 'Júri Técnico' },
