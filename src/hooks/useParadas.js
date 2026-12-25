@@ -94,10 +94,11 @@ export function useParadas(ativo, rota) {
       const paradas = []
       if (innerWidth <= 900 && document.querySelector('main [data-leitura]')) {
         const base = parseFloat(getComputedStyle(caixa.parentElement).getPropertyValue('--scw-base-ocupada')) || 0
-        const vis = regua.offsetHeight - (document.querySelector('.scw-abas')?.offsetHeight || 0) - base - RESPIRO
+        const tela = regua.offsetHeight - (document.querySelector('.scw-abas')?.offsetHeight || 0) - RESPIRO
         const origem = topoDe(caixa.parentElement)
         document.querySelectorAll('[data-tela]').forEach((s) => {
           if (!s.offsetHeight) return
+          const vis = tela - (s.hasAttribute('data-sem-base') ? 0 : base) // a barra presa da página ainda não entrou nesta seção
           const inicio = topoDe(s)
           const marcadas = [...s.querySelectorAll('[data-marca]')]
           if (marcadas.length) { [s, ...marcadas].forEach((el) => paradas.push(topoDe(el) - origem)); return }

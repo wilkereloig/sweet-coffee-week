@@ -40,7 +40,7 @@ const medir = () => {
       if (!visivel(e) || e.closest('.scw-faixa, [data-trilho]')) continue // cena presa: tests/passos-navegador.mjs
       const c = e.getBoundingClientRect(); const de = c.top + scrollY; const ate = c.bottom + scrollY
       if (c.height < 4 || c.height > vh - base - 24) continue
-      if (!paradas.some((y) => de >= y - 3 && ate <= y + vh - base + (e.matches('a,button') ? 10 : 3))) saida.push({ tela: 'paradas', erro: `nunca aparece inteiro: ${nome(e)} "${e.textContent.trim().slice(0, 30)}" (${Math.round(de)}–${Math.round(ate)})` })
+      if (!paradas.some((y) => de >= y - 3 && ate <= y + vh - (e.closest('[data-sem-base]') ? document.querySelector('.scw-abas').offsetHeight : base) + (e.matches('a,button') ? 10 : 3))) saida.push({ tela: 'paradas', erro: `nunca aparece inteiro: ${nome(e)} "${e.textContent.trim().slice(0, 30)}" (${Math.round(de)}–${Math.round(ate)})` })
     }
   }
   if (document.documentElement.scrollWidth > vw + 1) saida.push({ tela: 'página', erro: `mais larga que a tela: ${document.documentElement.scrollWidth}` })

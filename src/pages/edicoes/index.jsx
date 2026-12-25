@@ -38,6 +38,7 @@ import { EDICOES, detalhe } from './acervo'
 import { PADRAO, abasDe, destinoDe, enderecoDe } from './abas'
 import { Abertura, Edicao, EdicaoLida, Fecho } from './Telas'
 import { Regua } from './secoes/Regua'
+import { Troca } from './secoes/Troca'
 import { useCelular } from './useCelular'
 
 const SOME = 280            // ms da troca suave num salto longo
@@ -85,9 +86,12 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
     salto.current = setTimeout(() => { pular(); requestAnimationFrame(largarSalto) }, SOME)
   }, [largarSalto])
   /* Trocar de edição mantém o assunto: a aba aberta vai junto, se a outra tiver. */
-  const ir = React.useCallback((code) => (e) => {
+  const ir = React.useCallback((code, mesmoAssunto) => (e) => {
     e.preventDefault()
-    const { atual: de, abas: abertas } = aqui.current
+    const { atual: de, abas: abertas, celular: lida } = aqui.current
+    /* No celular, as setas da barra caem no capítulo que se estava lendo. */
+    const partes = lida && mesmoAssunto ? [...raiz.current.querySelectorAll('[id^="painel-"]')].filter((p) => p.getBoundingClientRect().top <= innerHeight * 0.45) : []
+    const assunto = partes.at(-1)?.id.split('-')[1]
     const aba = (de && abertas[de]) || PADRAO
     const la = abasDe(detalhe(code)).includes(aba) ? aba : PADRAO
     if (de && de !== code) setAbas((v) => ({ ...v, [code]: la }))
@@ -97,7 +101,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       history.pushState(null, '', enderecoDe(code, de ? la : abertas[code], location.search))
       applyPageMeta(`/edicoes/${code}`)
     }
-    levar(code)
+    levar(code, 'suave', assunto)
   }, [levar])
 
   const trocar = React.useCallback((code, aba) => {
@@ -223,7 +227,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       {celular ? <EdicaoLida key={aberta} code={aberta} ir={ir} aoTopo={aoTopo} navigate={navigate} />
         : EDICOES.map((e) => <Edicao key={e.code} code={e.code} aba={abas[e.code]} trocar={trocar} categoria={categoria} escolherCategoria={setCategoria} navigate={navigate} />)}
       <Fecho navigate={navigate} />
-      <Regua ref={regua} atual={atual} ir={ir} />
+      {celular ? <Troca ref={regua} atual={atual} ir={ir} /> : <Regua ref={regua} atual={atual} ir={ir} />}
     </div>
   )
 }

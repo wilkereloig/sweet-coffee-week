@@ -41,8 +41,8 @@ async function pagina (w, h, reducedMotion = 'no-preference') {
   page.on('pageerror', (e) => falhas.push(`${w}×${h}: ${e.message}`))
   return page
 }
-const aberta = (p) => p.evaluate(() => document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label') || null)
-const espera = (p, rotulo) => p.waitForFunction((r) => document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label') === r, rotulo, { timeout: 8000 }).catch(() => {})
+const aberta = (p) => p.evaluate(() => document.querySelector('.ed-troca')?.dataset.atual || document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label') || null)
+const espera = (p, rotulo) => p.waitForFunction((r) => (document.querySelector('.ed-troca')?.dataset.atual || document.querySelector('.ed-regua [aria-current]')?.getAttribute('aria-label')) === r, rotulo, { timeout: 8000 }).catch(() => {})
 
 async function tela ([w, h, reduz]) {
   const rot = `${w}×${h}${reduz ? ' reduzido' : ''}`
@@ -184,8 +184,21 @@ async function celular ([w, h, reduz]) {
     confere(p.url() === `${BASE}/edicoes/${e.code}`, `${rot}: endereço ${p.url()}`)
   }
   /* Régua, próxima edição, o Voltar do navegador e a volta às 17. */
-  await p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === '2022')).evaluate((a) => a.click())
+  const naFolha = async (c) => { await p.locator('.ed-troca__nome').evaluate((b) => b.click()); await p.locator(`.ed-folha a[href="/edicoes/${c}"]`).evaluate((a) => a.click()) }
+  await naFolha('2022')
   await espera(p, 'Movies, 2022')
+  await p.waitForSelector('.ed-folha', { state: 'detached', timeout: 3000 }).catch(() => {})
+  confere(await p.locator('.ed-folha').count() === 0, `${rot}: a folha das 17 não fechou`)
+  /* A seta da barra leva à edição seguinte no mesmo assunto; a outra desfaz. */
+  await p.evaluate(() => { document.documentElement.dataset.semEncaixe = ''; scrollTo({ top: document.getElementById('painel-podio-2022').getBoundingClientRect().top + scrollY, behavior: 'instant' }) })
+  await p.waitForTimeout(400)
+  await p.locator('.ed-troca__seta').last().evaluate((a) => a.click())
+  await espera(p, 'Trip, 2023')
+  await p.waitForTimeout(900)
+  confere(Math.abs(await p.evaluate(() => document.getElementById('painel-podio-2023').getBoundingClientRect().top)) < 24, `${rot}: a seta não manteve o assunto`)
+  await p.locator('.ed-troca__seta').first().evaluate((a) => a.click())
+  await espera(p, 'Movies, 2022')
+  await p.waitForTimeout(900)
   await p.locator('.pp-edicoes-vizinhas li:last-child a').evaluate((a) => a.click())
   await espera(p, 'Trip, 2023')
   confere(await aberta(p) === 'Trip, 2023', `${rot}: a próxima de 2022 levou a ${await aberta(p)}`)
@@ -202,7 +215,7 @@ async function celular ([w, h, reduz]) {
   await p.goto(`${BASE}/edicoes/2024`)
   await espera(p, 'Books, 2024')
   await p.waitForTimeout(900)
-  const regua = (c) => p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === c)).evaluate((a) => a.click())
+  const regua = (c) => p.locator(`.ed-troca a[href="/edicoes/${c}"]`).first().evaluate((a) => a.click())
   await regua('2025'); await p.waitForTimeout(80); await regua('2024')
   await p.waitForTimeout(900)
   confere(await aberta(p) === 'Books, 2024', `${rot}: dois toques seguidos pararam em ${await aberta(p)}`)

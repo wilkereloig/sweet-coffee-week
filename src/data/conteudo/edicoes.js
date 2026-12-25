@@ -90,6 +90,15 @@ export const PAGINA = {
     escolher: 'Escolha uma edição',
   },
   linha: { navegar: 'Anos do festival', abas: (tema) => `Edição ${tema}` },
+  /* Barra de troca, no celular. */
+  troca: {
+    navegar: 'Trocar de edição',
+    folha: 'Escolha a edição',
+    fechar: 'Fechar a lista',
+    onde: (ano, n, total) => `${ano} · ${n} de ${total}`,
+    anterior: (tema, ano) => `Edição anterior: ${tema}, ${ano}`,
+    proxima: (tema, ano) => `Próxima edição: ${tema}, ${ano}`,
+  },
   /* No celular a edição se lê inteira, sem aba. */
   celular: {
     lead: 'Tudo começou com 13 casas, em 2016. Toque num tema para abrir a edição.',

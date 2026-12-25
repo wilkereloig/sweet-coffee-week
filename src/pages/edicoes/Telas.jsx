@@ -98,10 +98,10 @@ const CAPAS = {
 export function Abertura({ ir }) {
   const A = T.abertura
   const ultima = EDICOES[EDICOES.length - 1]
-  /* Celular em pé, duas colunas: a parada cai sempre no começo de uma fileira. */
-  const paradas = !matchMedia('(max-width: 599px)').matches ? [] : matchMedia('(max-height: 600px)').matches ? [0, 3, 7, 13] : [1, 5, 11]
+  /* Celular em pé: título e a mais nova, as quatro seguintes, as doze antigas em três colunas. Três telas. */
+  const paradas = matchMedia('(max-width: 599px)').matches ? [1, 5] : []
   return (
-    <section className="pp-edicoes-abre" data-tela="" data-fundo="choco" aria-labelledby="pp-edicoes-t">
+    <section className="pp-edicoes-abre" data-tela="" data-sem-base="" data-fundo="choco" aria-labelledby="pp-edicoes-t">
       <div className="pp-edicoes-abre__texto">
         <h1 id="pp-edicoes-t" tabIndex={-1}>{A.partes.antes}<em>{A.partes.destaque}</em>{A.partes.depois}</h1>
         <p>{A.apoio}</p>
@@ -375,6 +375,7 @@ export function EdicaoLida({ code, ir, aoTopo, navigate }) {
   const logo = logoDaEdicao(d)
   return (
     <article id={`ed-${code}`} className="ed-edicao ed-lida pp-edicoes-lida" data-tela="" data-edicao={code} data-cor={d.cor} aria-labelledby={`ed-${code}-t`}>
+      <div className="pp-edicoes-lida__abre">
       <header className="pp-edicoes-lida__capa">
         <div className="pp-edicoes-lida__quem">
           <p className="pp-edicoes-ano">{d.ano}</p>
@@ -384,11 +385,12 @@ export function EdicaoLida({ code, ir, aoTopo, navigate }) {
         </div>
         <div className="pp-edicoes-lida__foto"><Fotos d={d} fotos={capa} prioridade /></div>
       </header>
-      <section className="pp-edicoes-parte" id={`painel-edicao-${code}`} data-parada="" aria-labelledby={`historia-${code}`}>
+      <section className="pp-edicoes-parte is-edicao" id={`painel-edicao-${code}`} aria-labelledby={`historia-${code}`}>
         <h3 id={`historia-${code}`} className="pp-edicoes-tit is-historia">{H.titulo}</h3>
         <p className="pp-edicoes-texto">{H.texto}</p>
         {d.ilustrativa && <Numeros />}
       </section>
+      </div>
       <section className="pp-edicoes-parte is-combos" id={`painel-combos-${code}`} data-parada="" aria-labelledby={`combos-${code}`}><Combos d={d} celular /></section>
       {premiada && <section className="pp-edicoes-parte is-podio" id={`painel-podio-${code}`} data-parada="" aria-labelledby={`venceu-${code}`}><VenceuLista d={d} navigate={navigate} /></section>}
       <section className="pp-edicoes-parte is-marcas" id={`painel-marcas-${code}`} aria-labelledby={`fez-${code}`}><QuemFez d={d} celular navigate={navigate} /></section>
