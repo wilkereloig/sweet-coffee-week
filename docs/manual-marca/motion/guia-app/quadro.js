@@ -8,6 +8,7 @@ const QUADROS = {
   guardar: { alto: [-330, -270, 330, 200], largo: [-400, -260, 400, 190], sobra: .55 },
   hoje: { alto: [-330, -432, 330, 28], largo: [-306, -442, 306, 28], sobra: 1, linha: 27 },
   ocasiao: { alto: [-330, -432, 330, 28], largo: [-306, -442, 306, 28], sobra: 1, linha: 27 },
+  lugar: { alto: [-330, -432, 330, 28], largo: [-306, -442, 306, 28], sobra: 1, linha: 27 },
   saiu: { alto: [-260, -210, 260, 130], largo: [-330, -200, 330, 120], sobra: .6 },
 };
 // w e h = tamanho da caixa em px; lado = onde o meio do desenho fica na largura; vaga = que parte da largura é dele (o resto é do texto);

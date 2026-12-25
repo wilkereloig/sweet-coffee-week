@@ -7,6 +7,7 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import IconeSCW from '../../components/IconeSCW'
 import { TIPO } from '../../data/conteudo/guiaApp'
+import { tintaSobre } from './partes'
 
 const CHAVE = import.meta.env.VITE_GOOGLE_MAPS_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
@@ -32,6 +33,25 @@ function carregarGoogle() {
   return carregando
 }
 
+/* Longe, casas vizinhas caem uma em cima da outra: cada pino se afasta só o bastante para aparecer inteiro (no máximo FOLGA px). */
+const LADO = 30
+const FOLGA = 18
+function afasta(casas, zoom) {
+  const escala = 256 * 2 ** zoom
+  const P = casas.map((c) => { const s = Math.sin((c.lat * Math.PI) / 180); return { x: (escala * c.lng) / 360, y: (-escala * Math.log((1 + s) / (1 - s))) / (4 * Math.PI), dx: 0, dy: 0 } })
+  for (let n = 0; n < 40; n++) {
+    let mexeu = false
+    P.forEach((a, i) => P.slice(i + 1).forEach((b) => {
+      const x = b.x + b.dx - a.x - a.dx, y = b.y + b.dy - a.y - a.dy, d = Math.hypot(x, y) || 0.01, falta = (LADO - d) / 2
+      if (falta <= 0.2) return
+      mexeu = true
+      a.dx -= (x / d) * falta; a.dy -= (y / d) * falta; b.dx += (x / d) * falta; b.dy += (y / d) * falta
+    }))
+    if (!mexeu) break
+  }
+  return P.map(({ dx, dy }) => { const d = Math.hypot(dx, dy), k = d > FOLGA ? FOLGA / d : 1; return [dx * k, dy * k] })
+}
+
 const umaVez = (fazer) => { let ultimo = 0; return () => { const t = performance.now(); if (t - ultimo < 400) return; ultimo = t; fazer() } }
 
 /* `todas` cria os pinos uma vez só (cada mapa aberto é cobrado pelo Google); `casas` diz quais aparecem. */
@@ -55,22 +75,29 @@ export default function MapaGoogle({ todas, casas, selecionada, realce, aoSeleci
         disableDefaultUI: true, zoomControl: !window.matchMedia('(max-width: 900px)').matches, gestureHandling: 'greedy', clickableIcons: false,
       })
       mapa.current = m
-      // Longe (cidade inteira), os pinos viram pontos para não se amontoarem; perto, o ícone do tipo.
-      const densidade = () => caixa.current?.classList.toggle('is-longe', (m.getZoom() ?? 12) < 14)
+      // Longe (cidade inteira), o pino encolhe e se afasta do vizinho; perto, volta ao tamanho e ao lugar exato.
+      const densidade = () => {
+        const zoom = m.getZoom() ?? 12
+        caixa.current?.classList.toggle('is-longe', zoom < 14)
+        const passo = zoom < 14 ? afasta(todas, zoom) : null
+        todas.forEach((c, i) => { marcadores.current.get(c.id)?.el.style.setProperty('translate', passo ? passo[i].map((v) => `${v.toFixed(1)}px`).join(' ') : 'none') })
+      }
       m.addListener('zoom_changed', densidade)
-      densidade()
       todas.forEach((c) => {
-        // Pino = selo redondo com o ícone do tipo da casa; o nome aparece quando escolhida.
+        // Pino = selo redondo na cor e com o ícone do tipo da casa; o nome aparece quando escolhida.
+        const { cor, desenho } = TIPO[c.tipo], [corpo, detalhe] = tintaSobre(cor)
         const el = document.createElement('span')
         el.className = 'gd-pin'
+        el.style.setProperty('--tipo', `var(--scw-${cor})`)
         const raiz = createRoot(el)
-        raiz.render(<><span className="gd-pin__selo"><IconeSCW nome={TIPO[c.tipo]?.desenho || 'guia-docura'} cor="#FEF0DD" cor2="#FDBB1A" tamanho={22} /></span><span className="gd-pin__nome">{c.nome}</span></>)
+        raiz.render(<><span className="gd-pin__selo"><IconeSCW nome={desenho} cor={corpo} cor2={detalhe} tamanho={26} /></span><span className="gd-pin__nome">{c.nome}</span></>)
         const mk = new AdvancedMarkerElement({ map: null, position: { lat: c.lat, lng: c.lng }, content: el, title: `${c.nome}, ${c.bairro}`, gmpClickable: true })
         const tocar = umaVez(() => aoSelecionar(c.id))
         mk.addListener('click', tocar)
         mk.addEventListener?.('gmp-click', tocar)
         marcadores.current.set(c.id, { mk, el, raiz })
       })
+      densidade()
       const ponto = document.createElement('span')
       ponto.className = 'gd-eu'
       meu.current = new AdvancedMarkerElement({ map: null, position: { lat: 0, lng: 0 }, content: ponto, title: 'Você está aqui', zIndex: 20 })

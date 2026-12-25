@@ -1,14 +1,27 @@
-/* Casas (a entrada do Guia): a pergunta e a busca, os tipos ou as ocasiões, as novas, a temporada do momento,
-   as ocasiões e os roteiros. Nada de "aberto agora": horário quem diz é a casa, no Google. */
+/* Casas (a entrada do Guia): a pergunta e a busca, os tipos ou as ocasiões, as novas, a temporada do momento
+   e os roteiros. Nada de "aberto agora": horário quem diz é a casa, no Google. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
-import { APP, INICIO as T, TIPOS, OCASIOES, TEMPORADA } from '../../../data/conteudo/guiaApp'
-import { temporadaDeHoje, diaMes, gravarFiltro, link, semMovimento } from '../nucleo'
-import { Acao, CartaoCasa, Ir, CHOCO, DET } from '../partes'
+import { useMidia } from '../../../components/blocos/useMidia'
+import { CardGaleria } from '../../../components/blocos/CardGaleria'
+import { APP, INICIO as T, ROTEIRO, TIPO, TIPOS, OCASIOES, TEMPORADA } from '../../../data/conteudo/guiaApp'
+import { temporadaDeHoje, diaMes, gravarFiltro, ir, km, link, semMovimento } from '../nucleo'
+import { Acao, CartaoCasa, Caminho, Coracao, Ir, percurso, CHOCO, DET } from '../partes'
 import { Cena } from '../Cena'
+import { Lugar } from '../Lugar'
 
-/** Computador: quatro casas por vez, com setas. Celular: uma embaixo da outra. */
+/** Celular: um card só; as casas passam sozinhas nele, e tocar na foto abre a da vez. */
+function NovasNoCelular({ casas, lista, alternar }) {
+  const itens = casas.map((c) => ({
+    casa: c, src: c.fotos[0].mini, srcSet: `${c.fotos[0].mini} 600w, ${c.fotos[0].src} 1200w`, alt: c.fotos[0].alt,
+    nome: c.nome, nota: `${c.tipo} · ${c.bairro}`, icone: <IconeSCW nome={TIPO[c.tipo].desenho} cor="#FEF0DD" cor2="#FDBB1A" tamanho={52} />,
+  }))
+  return <CardGaleria itens={itens} nome={T.novas} aoAbrir={(n) => ir('casa', { id: casas[n].id })} abrir={(x) => T.abrirCasa(x.nome)} acao={(x) => <Coracao key={x.casa.id} casa={x.casa} salva={lista.includes(x.casa.id)} alternar={alternar} />} />
+}
+
+/** Computador: quatro casas por vez, com setas. */
 function Novas({ casas, total, lista, alternar }) {
+  const largo = useMidia('(min-width: 600px)')
   const trilho = React.useRef(null)
   const [ponta, setPonta] = React.useState('inicio')
   const ler = () => { const t = trilho.current; setPonta(t.scrollLeft < 8 ? 'inicio' : t.scrollLeft > t.scrollWidth - t.clientWidth - 8 ? 'fim' : '') }
@@ -23,9 +36,9 @@ function Novas({ casas, total, lista, alternar }) {
           <button type="button" aria-label={T.proxima} disabled={ponta === 'fim'} onClick={() => andar(1)}><IconeSCW nome="seta-direita" cor="currentColor" tamanho={22} /></button>
         </div>
       </div>
-      <ul ref={trilho} className="gd-trilho" onScroll={ler}>
-        {casas.map((c) => <li key={c.id}><CartaoCasa casa={c} salva={lista.includes(c.id)} alternar={alternar} sizes="(min-width: 901px) 23vw, 92vw" /></li>)}
-      </ul>
+      {largo ? <ul ref={trilho} className="gd-trilho" onScroll={ler}>
+        {casas.map((c) => <li key={c.id}><CartaoCasa casa={c} salva={lista.includes(c.id)} alternar={alternar} sizes="(min-width: 901px) 23vw, 46vw" /></li>)}
+      </ul> : <NovasNoCelular casas={casas} lista={lista} alternar={alternar} />}
       <Acao tela="explorar" desenho="vitrine" className="gd-novas__todas">{APP.verTodas(total)}</Acao>
     </section>
   )
@@ -131,7 +144,7 @@ export default function Inicio({ dados, endereco, lista, alternar }) {
 
       <Novas casas={dados.novas.map(casa)} total={dados.casas.length} lista={lista} alternar={alternar} />
 
-      {temporada && (
+      {temporada && (temporada.cena === undefined ? (
         <section className={`gd-temp gd-cor--${temporada.cor}`} aria-labelledby="gd-temp-t">
           <div className="gd-temp__txt">
             <h2 id="gd-temp-t">{temporada.nome}</h2>
@@ -141,24 +154,33 @@ export default function Inicio({ dados, endereco, lista, alternar }) {
           </div>
           <img src={temporada.foto.src} alt={temporada.foto.alt} loading="lazy" decoding="async" />
         </section>
-      )}
-
-      <section className="gd-quando" aria-labelledby="gd-quando-t">
-        <h2 id="gd-quando-t">{T.paraQue}</h2>
-        <ul>{OCASIOES.map((o) => <li key={o.id}><Ir tela="explorar" params={{ para: o.id }} className="ic-anima"><IconeSCW nome={o.desenho} cor={CHOCO} cor2={DET} tamanho={44} /><span>{o.id}</span></Ir></li>)}</ul>
-      </section>
+      ) : (
+        <section aria-labelledby="gd-temp-t">
+          <Lugar so={temporada.cena} titulo={temporada.nome} titulo2="h2" id="gd-temp-t" className="gd-lugar--alto">
+            <p>{temporada.resumo}</p>
+            <Acao tela="temporada" tipo="creme" desenho={temporada.desenho}>{T.verTemporada}</Acao>
+          </Lugar>
+        </section>
+      ))}
 
       <section className="gd-roteiros" aria-labelledby="gd-rot-t">
         <h2 id="gd-rot-t">{T.roteiros}</h2>
-        <ul>{dados.roteiros.map((r) => (
-          <li key={r.id}>
-            <Ir tela="roteiro" id={r.id}>
-              <span className="gd-roteiros__fotos">{r.casas.map((id) => <img key={id} src={casa(id).fotos[0].mini} alt="" loading="lazy" decoding="async" />)}</span>
-              <h3>{r.nome}</h3>
-              <p>{r.resumo}</p>
-            </Ir>
-          </li>
-        ))}</ul>
+        <ul>{dados.roteiros.map((r) => {
+          const paradas = r.casas.map(casa)
+          return (
+            <li key={r.id}>
+              <Ir tela="roteiro" id={r.id}>
+                <span className="gd-roteiros__fotos">{paradas.map((c) => <img key={c.id} src={c.fotos[0].mini} alt="" loading="lazy" decoding="async" />)}</span>
+                <span className="gd-roteiros__txt">
+                  <h3>{r.nome}</h3>
+                  <p>{r.resumo}</p>
+                  <Caminho casas={paradas} />
+                  <small>{ROTEIRO.resumo(paradas.length, km(percurso(paradas)))}</small>
+                </span>
+              </Ir>
+            </li>
+          )
+        })}</ul>
       </section>
 
       <section className="gd-prova" aria-labelledby="gd-prova-t">

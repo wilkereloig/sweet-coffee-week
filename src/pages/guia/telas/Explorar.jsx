@@ -1,5 +1,5 @@
 /* Busca e filtros. Computador: filtros à esquerda, casas em grade. Celular: busca fixa no
-   alto, filtros numa folha. O estado vive no endereço: dá para voltar e compartilhar.
+   alto, filtros numa folha. Com um tipo ou uma ocasião só, a lista abre com o cenário dela, o mesmo da entrada. O estado vive no endereço: dá para voltar e compartilhar.
    Ordem: por bairro, ou a mais perto de você. Nunca por nota (o Guia não tem ranking). */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
@@ -7,6 +7,7 @@ import { useMidia } from '../../../components/blocos/useMidia'
 import { APP, EXPLORAR as T, TIPOS, OCASIOES, SELOS, NOME_DO_SELO } from '../../../data/conteudo/guiaApp'
 import { casaCombina, distancia, usePosicao, link, gravarFiltro, porBairro } from '../nucleo'
 import { AcaoBt, CartaoCasa, Folha, CHOCO, DET } from '../partes'
+import { Lugar } from '../Lugar'
 
 const LISTAS = ['tipo', 'para', 'rest', 'amb', 'selo']
 const SIMPLES = ['perto', 'encomenda']
@@ -28,6 +29,15 @@ const Ficha = ({ on, desenho, children, ...resto }) => (
   <button type="button" className="gd-ficha" aria-pressed={on} {...resto}>{desenho && <IconeSCW nome={desenho} cor={on ? '#FEF0DD' : CHOCO} cor2={on ? '#FDBB1A' : DET} tamanho={28} />}{children}</button>
 )
 const Grupo = ({ nome, nota, children }) => <fieldset className="gd-grupo"><legend>{nome}</legend><div>{children}</div>{nota && <p>{nota}</p>}</fieldset>
+
+/** O cenário da lista: vale quando ela é de um tipo só ou, sem tipo, de uma ocasião só. */
+function lugarDe(f) {
+  if (f.q) return null
+  const [cena, lista, [id, ...mais]] = f.tipo.length ? ['hoje', TIPOS, f.tipo] : ['ocasiao', OCASIOES, f.para]
+  const so = mais.length ? -1 : lista.findIndex((o) => o.id === id)
+  return so < 0 ? null : { cena, so, titulo: id }
+}
+const FAIXA = { pc: { lado: 0.78, vaga: 0.62 }, cel: { lado: 0.6, sobra: 0.35 } }
 
 export default function Explorar({ dados, endereco, lista, alternar }) {
   const [f, setF] = React.useState(() => lerFiltros(endereco.q))
@@ -64,6 +74,8 @@ export default function Explorar({ dados, endereco, lista, alternar }) {
       <Grupo nome={T.selo}>{fichas('selo', SELOS.map((s) => [s.id, s.desenho, s.nome]), (c) => c.selos)}</Grupo>
     </>
   )
+  const lugar = lugarDe(f)
+  const quantas = T.titulo(casas.length, nFiltros > 0 || !!f.q)
   const marcados = [...LISTAS.flatMap((k) => f[k].map((v) => [k, v, NOME_DO_SELO[v] || v])), ...SIMPLES.filter((k) => f[k]).map((k) => [k, null, T[k]])]
 
   return (
@@ -78,11 +90,12 @@ export default function Explorar({ dados, endereco, lista, alternar }) {
       </div>
       {largo && <aside aria-label={T.filtros}>{filtros}</aside>}
       <div className="gd-explorar__res">
+        {lugar && <Lugar {...lugar} topo className="gd-lugar--faixa" pc={FAIXA.pc} cel={FAIXA.cel} />}
         <div className="gd-explorar__topo">
-          <h1 aria-live="polite">{T.titulo(casas.length, nFiltros > 0 || !!f.q)}</h1>
+          {lugar ? <p className="gd-explorar__n" aria-live="polite">{quantas}</p> : <h1 aria-live="polite">{quantas}</h1>}
           {(nFiltros > 0 || f.q) && <button type="button" className="gd-lk" onClick={limpar}>{T.limpar}</button>}
         </div>
-        {!largo && marcados.length > 0 && (
+        {!largo && marcados.length > (lugar ? 1 : 0) && (
           <div className="gd-explorar__marcados">{marcados.map(([k, v, nome]) => <button key={k + v} type="button" className="gd-ficha" aria-pressed="true" aria-label={`Tirar ${nome}`} onClick={() => (v ? troca(k, v) : mudar(k, false))}>{nome}<IconeSCW nome="fechar" cor="#FEF0DD" tamanho={18} /></button>)}</div>
         )}
         {f.perto && falhou && <p className="gd-aviso" role="status">{T.semGeo}</p>}

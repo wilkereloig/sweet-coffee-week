@@ -30,7 +30,7 @@ const SAIDAS = [
   { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
   { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
   { nome: 'guia-postura', exporta: 'posturaProva, QUADRO_PROVA', fontes: ['guia-prova/postura.js'], solto: true },
-  { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
+  { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, lugarGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/lugares.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
   { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/historia.js'] },
   { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },

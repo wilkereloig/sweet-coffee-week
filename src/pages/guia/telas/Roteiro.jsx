@@ -1,9 +1,10 @@
-/* Roteiro: três casas na ordem de visitar, com a distância entre elas e a rota pronta no Google Maps. */
+/* Roteiro: o caminho desenhado (as paradas, o bairro e quanto falta até a próxima), as casas na ordem de visitar
+   e a rota pronta no Google Maps. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
 import { ROTEIRO as T } from '../../../data/conteudo/guiaApp'
 import { distancia, km, rotaNoMapa } from '../nucleo'
-import { Acao, AcaoBt, CartaoCasa, Ir, CHOCO, DET } from '../partes'
+import { Acao, AcaoBt, CartaoCasa, Caminho, Ir, percurso, CHOCO, DET } from '../partes'
 import Fora from './Fora'
 
 export default function Roteiro({ dados, id, lista, alternar }) {
@@ -15,7 +16,8 @@ export default function Roteiro({ dados, id, lista, alternar }) {
     <div className="gd-roteiro">
       <div className="gd-roteiro__cab">
         <h1>{r.nome}</h1>
-        <p>{r.resumo}</p>
+        <p>{r.resumo} <b>{T.resumo(casas.length, km(percurso(casas)))}.</b></p>
+        <Caminho casas={casas} />
         <div>
           <Acao desenho="trajeto" href={rotaNoMapa(casas)} target="_blank" rel="noopener noreferrer">{T.rota}</Acao>
           <AcaoBt tipo="fio" desenho="pin-coracao" disabled={!faltam.length} onClick={() => faltam.forEach((c) => alternar(c.id))}>{faltam.length ? T.guardar : T.guardadas}</AcaoBt>
@@ -23,8 +25,9 @@ export default function Roteiro({ dados, id, lista, alternar }) {
       </div>
       <ol className="gd-paradas">{casas.map((c, i) => (
         <li key={c.id}>
-          <span className="gd-paradas__n"><b>{i + 1}</b>{casas[i + 1] && <span>{T.ate(km(distancia(c, casas[i + 1])))}</span>}</span>
+          <b className="gd-paradas__n">{i + 1}</b>
           <CartaoCasa casa={c} titulo="h2" salva={lista.includes(c.id)} alternar={alternar} sizes="(min-width: 901px) 30vw, 92vw" />
+          {casas[i + 1] && <p className="gd-paradas__ate">{T.ate(km(distancia(c, casas[i + 1])))}</p>}
         </li>
       ))}</ol>
       <section className="gd-roteiro__outros">

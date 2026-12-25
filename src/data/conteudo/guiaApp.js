@@ -78,6 +78,33 @@ export const SELOS = [
 export const SELO = Object.fromEntries(SELOS.map((s) => [s.id, s]))
 export const NOME_DO_SELO = Object.fromEntries(SELOS.map((s) => [s.id, s.nome]))
 
+/* O que cada cenário mostra, para quem ouve a tela (na ordem de TIPOS, de OCASIOES e dos lugares), e a cor de fundo dele
+   (a mesma do desenho em motion/guia-app; claro = o título escurece). */
+export const CENAS = {
+  hoje: [
+    { cor: 'magenta', alt: 'Doceria com toldo listrado, potes de bala e um brigadeiro.' },
+    { cor: 'marrom', alt: 'Cafeteria com xícaras no trilho, moedor e café coado.' },
+    { cor: 'roxo', alt: 'Confeitaria com bandeirinhas, torre de macarons e bolo de andares.' },
+    { cor: 'laranja', alt: 'Cozinha com formas na parede e bolo de rolo.' },
+    { cor: 'amarelo', claro: true, alt: 'Padaria com forno a lenha e pães.' },
+    { cor: 'ciano', claro: true, alt: 'Sorveteria na praia, com guarda-sol, jangada e taça de sorvete.' },
+    { cor: 'bege', claro: true, alt: 'Chocolateria com fonte de chocolate e caixas de presente.' },
+    { cor: '#015F78', alt: 'Barraca de tapioca à noite.' },
+  ],
+  ocasiao: [
+    { cor: 'amarelo', claro: true, alt: 'Cuscuz e café ao nascer do sol.' },
+    { cor: 'laranja', alt: 'Bolo com calda na varanda, no fim da tarde.' },
+    { cor: 'ciano', claro: true, alt: 'Sanduíche na praça, com pipas no céu.' },
+    { cor: 'magenta', alt: 'Festa de aniversário com balões e velas.' },
+    { cor: 'roxo', alt: 'Caixa de presente com laço.' },
+    { cor: 'bege', claro: true, alt: 'Bolo de casamento sob um arco de flores.' },
+  ],
+  lugar: [
+    { cor: 'amarelo', claro: true, alt: 'A mesa da prova: um lápis marca os cinco pontos na prancheta, ao lado de uma fatia de bolo na balança.' },
+    { cor: 'ciano', claro: true, alt: 'Uma kombi chega à praia com mala e caixa de doces no bagageiro; picolés saem da caixa térmica.' },
+  ],
+}
+
 export const INICIO = {
   titulo: 'O que vai ser hoje?',
   por: { rotulo: 'Escolher por', tipo: 'Tipo de casa', ocasiao: 'Ocasião' },
@@ -87,9 +114,9 @@ export const INICIO = {
   cenaOcasiao: 'Um balcão com seis cenários que se revezam: cuscuz e café ao nascer do sol, bolo com calda na varanda, sanduíche na praça, festa de aniversário com balões, caixa de presente com laço e bolo de casamento sob um arco de flores.',
   passar: 'Ver o próximo cenário',
   novas: 'Novas no Guia',
+  abrirCasa: (nome) => `Abrir a página: ${nome}`,
   anterior: 'Casas anteriores',
   proxima: 'Próximas casas',
-  paraQue: 'Para quando?',
   roteiros: 'Roteiros para um dia',
   verTemporada: 'Ver tudo',
   prova: { titulo: 'Toda casa daqui passou na prova.', texto: 'E as casas pagam para ficar. Veja quem prova, quem paga a conta e por que não tem nota.', botao: 'Como avaliamos' },
@@ -97,6 +124,7 @@ export const INICIO = {
 
 export const EXPLORAR = {
   titulo: (n, filtrado) => (n === 0 ? 'Nenhuma casa.' : filtrado ? `${n} ${plural(n, 'casa', 'casas')}.` : `As ${n} casas do Guia.`),
+  quantas: (n) => (n ? `${n} ${plural(n, 'casa', 'casas')} no Guia` : 'Nenhuma casa'),
   filtros: 'Filtros',
   limpar: 'Limpar tudo',
   limparBusca: 'Limpar a busca',
@@ -168,6 +196,7 @@ export const CARIMBOS = {
   aVisitar: 'Ainda não visitada',
   parede: 'As casas do Guia',
   simular: {
+    abrir: 'Simular uma visita',
     titulo: 'Simule uma visita',
     texto: 'Nesta demonstração, você carimba sem ir à loja.',
     casa: 'Escolha a casa',
@@ -200,7 +229,7 @@ export const AVALIAMOS = {
   ver: 'Ver as casas',
   quem: { titulo: 'Quem prova', texto: 'A equipe vai até a casa e prova lá. A palavra final é da Eline Eulália, jornalista e fundadora do Sweet & Coffee Week.' },
   conta: { titulo: 'Quem paga a conta', texto: 'A organização. A assinatura só é oferecida depois do resultado, e só para quem passou.' },
-  olha: { titulo: 'O que a gente olha', lista: ['Sabor', 'Ingrediente', 'Constância', 'Atendimento', 'A casa'], nota: 'Lista de exemplo: quem define os critérios é a Eline.' },
+  olha: { titulo: 'O que a gente olha', lista: [['coracao', 'Sabor'], ['folha', 'Ingrediente'], ['relogio', 'Constância'], ['atendimento', 'Atendimento'], ['casa', 'A casa']], nota: 'Lista de exemplo: quem define os critérios é a Eline.' },
   pagam: { titulo: 'As casas pagam para ficar.', texto: 'A casa aprovada assina o Guia por um ano. Quem passa e não assina também fica de fora, então pode faltar aqui um lugar de que você gosta. A assinatura não muda o resultado da prova nem a ordem da lista.' },
   ano: { titulo: 'Todo ano, outra prova', texto: 'Antes de renovar, a casa é provada de novo. Se não passar, ou se não quiser continuar, a página sai do ar e o selo sai da loja.' },
   nota: { titulo: 'Por que não tem nota', texto: 'A casa está no Guia ou não está. Preço e horário também ficam de fora, porque mudam: confira com a casa antes de ir.' },
@@ -232,6 +261,7 @@ export const ROTEIRO = {
   guardar: 'Guardar as três casas',
   guardadas: 'As três estão em Quero ir',
   ate: (d) => `${d} até a próxima`,
+  resumo: (n, d) => `${n} paradas, ${d} no total`,
   outros: 'Outros roteiros',
 }
 

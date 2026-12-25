@@ -14,8 +14,10 @@ import '../../styles/telas/card-galeria.css'
    chocolate; a barrinha enche no tempo de cada foto. Só passa o card que está no meio
    da tela. Pausa no botão, ao tocar na barrinha, ao deslizar de lado e no foco.
 
-   itens   = [{ src, srcSet?, alt, position?, nome, logo?, lugar?, ig? }] (foto do acervo + quem é)
-   deitada = foto 5:4; sem isso, em pé 4:5 · aoAbrir(n) = tocar na foto amplia
+   itens   = [{ src, srcSet?, alt, position?, nome, nota?, logo?, icone?, lugar?, ig? }] (foto do acervo + quem é;
+             nota = linha menor embaixo do nome; icone = desenho no lugar da logo)
+   deitada = foto 5:4; sem isso, em pé 4:5 · aoAbrir(n) = tocar na foto amplia (ou o que `abrir(item)` disser)
+   acao(item) = botão por cima da foto da vez
    Mais de 8 fotos: um traço só, com "3 de 27" e setas.
    ========================================================================= */
 const MUITAS = 8
@@ -26,15 +28,16 @@ function Quem({ item, ativo }) {
       {item.lugar && <b>{item.lugar}º</b>}
       <div className="scw-cg__nome">
         <span>{item.nome}</span>
+        {item.nota && <small>{item.nota}</small>}
         {item.ig && <a className="scw-ig" href={item.ig.href} target="_blank" rel="noopener noreferrer">{item.ig.arroba}</a>}
       </div>
-      {item.logo ? <img src={item.logo} alt="" width="320" height="320" loading="lazy" decoding="async" />
+      {item.icone ? <i className="scw-cg__icone">{item.icone}</i> : item.logo ? <img src={item.logo} alt="" width="320" height="320" loading="lazy" decoding="async" />
         : <i className="scw-inicial" aria-hidden="true">{inicialDe(item.nome)}</i>}
     </div>
   )
 }
 
-export function CardGaleria({ itens, nome, deitada = false, aoAbrir, className = '' }) {
+export function CardGaleria({ itens, nome, deitada = false, aoAbrir, abrir = (x) => `Ampliar: ${x.alt || nome}`, acao, className = '' }) {
   const reduzido = useMovimentoReduzido()
   const caixa = React.useRef(null)
   const toque = React.useRef(null)
@@ -77,7 +80,7 @@ export function CardGaleria({ itens, nome, deitada = false, aoAbrir, className =
       onFocus={(e) => setFoco(e.target.matches(':focus-visible') && !e.target.closest('.scw-cg__pausa'))} onBlur={() => setFoco(false)}>
       {item.lugar && <ol className="scw-sr">{itens.map((x) => <li key={x.nome}>{x.lugar}º lugar: {x.nome}</li>)}</ol>}
 
-      <Foto className="scw-cg__foto" {...(aoAbrir ? { type: 'button', onClick: () => { setPausado(true); aoAbrir(atual) }, 'aria-label': `Ampliar: ${item.alt || nome}` } : {})}
+      <Foto className="scw-cg__foto" {...(aoAbrir ? { type: 'button', onClick: () => { setPausado(true); aoAbrir(atual) }, 'aria-label': abrir(item) } : {})}
         onTouchStart={(e) => { toque.current = e.touches[0].clientX }} onTouchEnd={solta}>
         {camadas.sort((a, b) => a - b).map((n) => {
           const f = itens[n]
@@ -90,6 +93,7 @@ export function CardGaleria({ itens, nome, deitada = false, aoAbrir, className =
           )
         })}
       </Foto>
+      {acao?.(item)}
 
       <div className="scw-cg__base">
         {/* A cor do lugar entra junto com a foto, por trás do texto. */}

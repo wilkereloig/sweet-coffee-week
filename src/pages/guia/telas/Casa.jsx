@@ -67,13 +67,14 @@ function Ficha({ casa, dados, lista, alternar }) {
         <h1>{casa.nome}</h1>
         <p className="gd-meta">{T.de(casa.tipo, casa.bairro, casa.cidade)}</p>
         {casa.selos.length > 0 && <ul className="gd-selos">{casa.selos.map((s) => <li key={s}><IconeSCW nome={SELO[s].desenho} cor={CHOCO} cor2={DET} tamanho={26} />{SELO[s].nome}</li>)}</ul>}
+        {/* As ações ficam sempre à mão: grudam no pé da tela enquanto se lê a página (order no CSS). */}
         <div className="gd-casa__acoes">
           <Acao desenho="trajeto" href={rotaNoMapa([casa])} target="_blank" rel="noopener noreferrer">{T.chegar}</Acao>
           {casa.encomenda && <AcaoBt tipo="fio" desenho="caixa-bolo" onClick={() => setExemplo('pedido')}>{T.pedido}</AcaoBt>}
           <AcaoBt tipo="fio" desenho="instagram" onClick={() => setExemplo('instagram')}>{T.instagram}</AcaoBt>
         </div>
 
-        <section>
+        <section className="gd-casa__porque">
           <h2>{T.porque}</h2>
           <p>{casa.porque}</p>
           <Ir tela="como-avaliamos" className="gd-lk">{T.passou}</Ir>
@@ -81,13 +82,13 @@ function Ficha({ casa, dados, lista, alternar }) {
 
         <section>
           <h2>{T.pedir}</h2>
-          <ul className="gd-pedir">{casa.pedir.map(([nome, desenho]) => <li key={nome}><IconeSCW nome={desenho} cor={CHOCO} cor2={DET} tamanho={30} />{nome}</li>)}</ul>
+          <ul className="gd-pedir">{casa.pedir.map(([nome, desenho]) => <li key={nome}><IconeSCW nome={desenho} cor={CHOCO} cor2={DET} tamanho={48} />{nome}</li>)}</ul>
         </section>
 
         {daEpoca.length > 0 && (
           <section>
             <h2>{temporada.naCasa}</h2>
-            <ul className="gd-pedir">{daEpoca.map((i) => <li key={i.nome}><IconeSCW nome={temporada.desenho} cor={CHOCO} cor2={DET} tamanho={30} /><span>{i.nome}{i.ate && <small>{TEMPORADA.ate(diaMes(i.ate))}</small>}</span></li>)}</ul>
+            <ul className="gd-pedir">{daEpoca.map((i) => <li key={i.nome}><IconeSCW nome={temporada.desenho} cor={CHOCO} cor2={DET} tamanho={48} /><span>{i.nome}{i.ate && <small>{TEMPORADA.ate(diaMes(i.ate))}</small>}</span></li>)}</ul>
           </section>
         )}
 

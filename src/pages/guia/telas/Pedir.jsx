@@ -2,20 +2,25 @@
    O formulário de verdade depende de um lugar próprio no banco (decisão do Wilker). */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
-import { PEDIR as T, TIPOS } from '../../../data/conteudo/guiaApp'
+import { useMidia } from '../../../components/blocos/useMidia'
+import { CENAS, PEDIR as T, TIPOS } from '../../../data/conteudo/guiaApp'
 import { ir } from '../nucleo'
 import { AcaoBt, CHOCO, DET } from '../partes'
+import { Cena } from '../Cena'
 
+const MESA = { amplo: false }
 const Campo = ({ nome, dica, largo, children }) => <label className={largo ? 'is-largo' : undefined}><span>{nome}</span>{children}{dica && <small>{dica}</small>}</label>
 
 export default function Pedir() {
   const c = T.campos
+  const largo = useMidia('(min-width: 901px)') // no celular o formulário vem logo; a mesa da prova só entra onde sobra parede
   return (
     <div className="gd-pedir-prova">
       <div className="gd-pedir-prova__lado">
         <h1>{T.titulo}</h1>
         <p>{T.texto}</p>
         <ul>{T.pontos.map(([desenho, texto]) => <li key={desenho}><i><IconeSCW nome={desenho} cor={CHOCO} cor2={DET} tamanho={26} /></i>{texto}</li>)}</ul>
+        {largo && <div className="gd-pedir-prova__mesa"><Cena nome="lugar" so={0} alt={CENAS.lugar[0].alt} cor="var(--scw-amarelo)" pc={MESA} topo /></div>}
       </div>
       <form autoComplete="off" onSubmit={(e) => { e.preventDefault(); ir('pedido-recebido') }}>
         <Campo nome={c.casa}><input required /></Campo>

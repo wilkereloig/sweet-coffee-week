@@ -3,7 +3,8 @@
    tela, em objetos fixos do módulo; quem envolve a cena (na entrada, a seção) recebe em `--linha` onde
    passa a borda do balcão; `valor` = quantos docinhos há na caixa. As cenas da entrada (hoje, por tipo de casa, e ocasiao) trocam de cenário e conversam com a
    tela: `aoPassar(i, claro)` diz qual está à vista, `comando.current(v)` manda nela e `passar` = { rotulo, ao } põe um
-   botão sobre o desenho: tocar passa ao próximo, arrastar vai e volta. Motor: animacoes/cenaGuia.js. */
+   botão sobre o desenho: tocar passa ao próximo, arrastar vai e volta. `so` = mostra um cenário só (o número dele na lista) e não tem
+   imagem parada: enquanto o desenho é montado, a caixa fica na `cor` dele. `topo` = está no alto da tela: monta já. Motor: animacoes/cenaGuia.js. */
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
 import { useMidia } from '../../components/blocos/useMidia'
@@ -13,11 +14,12 @@ import { APP } from '../../data/conteudo/guiaApp'
 import { RECORTE } from './recortes'
 import { semMovimento } from './nucleo'
 
-const DESENHO = { hoje: 'hojeGuia', ocasiao: 'ocasiaoGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', guardar: 'guardarGuia', saiu: 'saiuGuia' }
+const DESENHO = { hoje: 'hojeGuia', ocasiao: 'ocasiaoGuia', lugar: 'lugarGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', guardar: 'guardarGuia', saiu: 'saiuGuia' }
 const PADRAO = {}
 
-export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, comando, passar }) {
+export function Cena({ nome, so, cor, topo = false, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, comando, passar }) {
   const caixa = React.useRef(null)
+  const unico = so !== undefined
   const motor = React.useRef(null)
   const quantos = React.useRef(valor)
   const [tocando, setTocando] = React.useState(false)
@@ -43,7 +45,7 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
       if (nova.join() === medida) return
       medida = nova.join()
       nova.slice(0, 3).forEach((v, i) => el.style.setProperty(['--x', '--y', '--w'][i], `${v}px`))
-      ;(el.closest('.gd-abre') ?? el.parentElement.parentElement).style.setProperty('--linha', `${nova[3]}px`)
+      ;(el.closest('.gd-abre, .gd-lugar') ?? el.parentElement.parentElement).style.setProperty('--linha', `${nova[3]}px`)
       motor.current?.refaz()
     }
     mede()
@@ -52,8 +54,9 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
     ro.observe(el)
     motor.current = ligarCena(el, {
       importar: () => import('../../animacoes/guia-cenas.gerado.js'),
-      criar: (M, svg, cede) => M[DESENHO[nome]](svg, { ...opcoes, amplo: lado === 'pc', n: quantos.current, calmo: semMovimento(), avisa: (i, claro) => passa.current?.(i, claro) }, cede),
-      jaNaTela: Boolean(comando),
+      criar: (M, svg, cede) => M[DESENHO[nome]](svg, { amplo: lado === 'pc', ...opcoes, so, n: quantos.current, calmo: semMovimento(), avisa: (i, claro) => passa.current?.(i, claro) }, cede),
+      jaNaTela: Boolean(comando) || topo,
+      soDesenho: unico,
       aoTocar: (sim) => {
         setTocando(sim)
         if (!sim) return
@@ -65,7 +68,7 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
       aoDesistir: () => setDesistiu(true),
     })
     return () => { cancelAnimationFrame(quadro); ro.disconnect(); motor.current?.desliga(); motor.current = null; setTocando(false); setParada(false); setViva(false) }
-  }, [nome, lado, opcoes])
+  }, [nome, so, topo, unico, lado, opcoes])
 
   React.useEffect(() => { if (valor !== undefined) motor.current?.valor(valor) }, [valor])
   React.useEffect(() => {
@@ -82,11 +85,11 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
   const fim = nome === 'guardar' ? foto : `${foto}-fim`
   return (
     <div className="gd-cena">
-      <div ref={caixa} className="gd-cena__quadro" role="img" aria-label={alt}>
-        <picture key={lado}>
+      <div ref={caixa} className="gd-cena__quadro" role="img" aria-label={alt} style={cor ? { background: cor } : undefined}>
+        {!unico && <picture key={lado}>
           <source media="(prefers-reduced-motion: reduce)" srcSet={`${fim}.webp`} />
           <img src={`${desistiu ? fim : foto}.webp`} alt="" width={w} height={h} decoding="async" />
-        </picture>
+        </picture>}
       </div>
       {passar && viva && (
         <button type="button" className="gd-cena__passa" aria-label={passar.rotulo}

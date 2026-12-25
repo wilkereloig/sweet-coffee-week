@@ -134,11 +134,11 @@ const casas = [
 const roteiros = [
   { id: 'zona-sul', nome: 'Um sábado de doce na Zona Sul', resumo: 'Do café coado ao sorvete, terminando perto do mar.', casas: ['torra-do-sertao', 'gelato-ventania', 'mare-mansa'] },
   { id: 'manha-potiguar', nome: 'Manhã potiguar', resumo: 'Tapioca no Alecrim, cuscuz em Lagoa Seca e bolo de rolo para levar.', casas: ['tapioca-do-alto', 'cuscuz-e-coado', 'rolo-da-cidade-alta'] },
-  { id: 'presentes', nome: 'Três presentes doces', resumo: 'Bombom de caju, brigadeiro e bolo de rolo: a lista de presentes numa tarde.', casas: ['cacau-do-morcego', 'flor-de-sal', 'rolo-da-cidade-alta'] },
+  { id: 'presentes', nome: 'Três presentes doces', resumo: 'Bombom de caju, brigadeiro e bem-casado: a lista de presentes numa tarde.', casas: ['cacau-do-morcego', 'flor-de-sal', 'atelie-lua'] },
   { id: 'centro', nome: 'Café da manhã no Centro', resumo: 'Sonho quente na Ribeira, café em Petrópolis e a encomenda do bolo no Tirol.', casas: ['padoca-ribeira', 'areia-fina', 'dona-celeste'] },
 ]
 
-/* Temporada: entra e sai pela data. Item com prazo vencido some sozinho (nucleo.js). */
+/* Temporada: entra e sai pela data. Item com prazo vencido some sozinho (nucleo.js). cena = número do cenário desenhado (guia-app/lugares.js); sem ele, a foto. */
 const temporadas = [
   {
     id: 'natal', nome: 'Natal no Guia', naCasa: 'No Natal', desenho: 'arvore-natal', cor: 'natal', de: '2026-12-01', ate: '2026-12-24', foto: F('casa-panetone', 'Panetone aberto numa mesa com pinhas e luzes de Natal'),
@@ -159,7 +159,7 @@ const temporadas = [
     ],
   },
   {
-    id: 'ferias', nome: 'Férias no Guia', naCasa: 'Nas férias', desenho: 'sorvete', cor: 'ciano', de: '2026-12-25', ate: '2027-02-28', foto: F('casa-gelato-ventania', 'Casquinha com sorvete de mangaba e de cajá diante de uma vitrine'),
+    id: 'ferias', nome: 'Férias no Guia', naCasa: 'Nas férias', desenho: 'sorvete', cor: 'ciano', cena: 1, de: '2026-12-25', ate: '2027-02-28', foto: F('casa-gelato-ventania', 'Casquinha com sorvete de mangaba e de cajá diante de uma vitrine'),
     resumo: 'O que provar no calor e o doce que aguenta a viagem de volta.',
     grupos: [
       { id: 'calor', nome: 'Para o calor', desenho: 'picole' },

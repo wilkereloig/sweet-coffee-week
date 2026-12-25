@@ -1,12 +1,16 @@
-/* Peças do Guia usadas por mais de uma tela: link interno, botão, coração, cartão da casa e folha. */
+/* Peças do Guia usadas por mais de uma tela: link interno, botão, coração, cartão da casa, caminho do roteiro e folha. */
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
 import { Botao } from '../../components/Botao'
 import { APP } from '../../data/conteudo/guiaApp'
-import { link, irAte, km, semMovimento } from './nucleo'
+import { link, irAte, km, distancia, semMovimento } from './nucleo'
 
 export const CHOCO = '#3D1308'
 export const DET = '#F10767'
+
+/** Tinta do ícone sobre a cor de um tipo de casa: [corpo, detalhe]. */
+const CLARAS = new Set(['amarelo', 'ciano', 'laranja'])
+export const tintaSobre = (cor) => (CLARAS.has(cor) ? [CHOCO, '#FEF0DD'] : ['#FEF0DD', '#FDBB1A'])
 
 /** Toque num ícone toca o gesto dele (o mesmo do mouse; manual §08). Vai no pai `.ic-anima`. */
 export function tocarGesto(e) {
@@ -72,6 +76,17 @@ export function CartaoCasa({ casa, linha = false, titulo: H = 'h3', salva, alter
       </Ir>
       {alternar && <Coracao casa={casa} salva={salva} alternar={alternar} />}
     </article>
+  )
+}
+
+/** Quanto se anda num roteiro, de parada em parada. */
+export const percurso = (casas) => casas.slice(1).reduce((soma, c, i) => soma + distancia(casas[i], c), 0)
+/** O caminho do roteiro: as paradas numeradas, o bairro de cada uma e quanto falta até a próxima. */
+export function Caminho({ casas }) {
+  return (
+    <ol className="gd-caminho">{casas.map((c, i) => (
+      <li key={c.id}><b>{i + 1}</b><span>{c.bairro}</span>{casas[i + 1] && <small>{km(distancia(c, casas[i + 1]))}</small>}</li>
+    ))}</ol>
   )
 }
 
