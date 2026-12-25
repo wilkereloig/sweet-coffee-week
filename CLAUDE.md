@@ -29,7 +29,7 @@ comercial (Guia da Doçura) entra no git.
 
 - **`master` = publicado** (Vercel publica no push): site institucional novo em `/`
   (`CARTOON_PUBLICA=false`, `MAPA_PUBLICO=false`, `ENTRADA_PRINCIPAL='institucional'`),
-  painel em `/painel/`. Publicado em 25/12 (`1d62fbae`: abertura e "Como funciona" na rolagem, cenário por edição, linha dos anos, menu e painel) com ordem escrita do Wilker. As telas novas do Guia `?demo` (sessão do Guia) ficaram só na dev.
+  painel em `/painel/`. Publicado em 25/12 (`e4bea36e`: tudo o que estava na dev, com as telas novas do Guia `?demo` e os ajustes dos 11 prints) com ordem escrita do Wilker.
 - **`dev/site-completo`** segue sendo o lugar do trabalho; cada nova publicação pede
   nova ordem escrita. Histórico: `docs/regras/02-o-que-o-site-e.md`.
 - Duas camadas: **institucional** (o ano inteiro, o acervo é o produto) e **edição**
