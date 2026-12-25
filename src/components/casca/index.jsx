@@ -57,11 +57,13 @@ export function Cabecalho({ route, path, navigate, onOpenAccess, accessOpen }) {
     let vez = 0, fim = 0, ultima = 0
     const pintar = () => { vez = 0; ultima = performance.now(); pintarMenu(logo.current.closest('.scw-header')) }
     const pedir = () => { if (!vez) vez = setTimeout(pintar, Math.max(0, 100 - (performance.now() - ultima))); clearTimeout(fim); fim = setTimeout(pintar, 480) }
+    const trocou = (e) => { if (e.propertyName === 'background-color' && e.target.closest?.('main')) pedir() } // o fundo terminou de mudar de cor
     pintar()
-    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir, true); addEventListener('scw-fundo', pedir) // scw-fundo: um desenho mudou de cor debaixo do menu
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir, true); addEventListener('transitionend', trocou, true); addEventListener('scw-fundo', pedir) // scw-fundo: um desenho mudou de cor debaixo do menu
     const troca = new MutationObserver(pedir); troca.observe(document.querySelector('main') || document.body, { childList: true })
     const aberto = new MutationObserver(pedir); aberto.observe(document.documentElement, { attributeFilter: ['class'] })
-    return () => { clearTimeout(vez); clearTimeout(fim); removeEventListener('scroll', pedir); removeEventListener('resize', pedir); removeEventListener('load', pedir, true); removeEventListener('scw-fundo', pedir); troca.disconnect(); aberto.disconnect() }
+    const main = document.querySelector('main'); if (main) aberto.observe(main, { subtree: true, attributeFilter: ['aria-selected', 'data-aba', 'hidden'] }) // trocar de aba muda o fundo sem rolar a página
+    return () => { clearTimeout(vez); clearTimeout(fim); removeEventListener('scroll', pedir); removeEventListener('resize', pedir); removeEventListener('load', pedir, true); removeEventListener('transitionend', trocou, true); removeEventListener('scw-fundo', pedir); troca.disconnect(); aberto.disconnect() }
   }, [route, path])
   React.useEffect(() => {
     let pedido = 0

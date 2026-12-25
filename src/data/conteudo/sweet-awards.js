@@ -166,5 +166,5 @@ export const ANTES_DE_2019 = {
 }
 
 export const MENCAO_NOTA = 'Reconhecimento sem ordem de colocação. Não conta como pódio.'
-export const SEM_RESULTADO = 'Resultado ainda não registrado.'
-export const NAO_REGISTRADO = 'não registrado no acervo'
+export const SEM_RESULTADO = 'Resultado ainda não publicado.'
+export const NAO_REGISTRADO = 'sem resultado publicado'

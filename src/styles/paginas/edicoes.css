@@ -182,7 +182,7 @@ body:has(.pp-edicoes) :is(.scw-guia-seta, .scw-guia-regua) { display: none; }
 
 /* Janela baixa (notebook com a barra do navegador): o painel da cor aperta, para as cinco abas da Cartoon caberem. */
 @media (min-width: 901px) and (max-height: 719px) {
-  .scw-raiz .pp-edicoes-lado .ed-aba { min-height: 38px; }
+  .scw-raiz .pp-edicoes-lado .ed-aba { min-height: 36px; }
   .pp-edicoes-lado { gap: 6px; }
 }
 /* Janela estreita (901 a 1180): ao lado do menu não cabe título nem foto. Tudo começa embaixo dele. */

@@ -143,3 +143,37 @@ function edGramofone(q) {
 // o balde de pipoca: devolve as de cima, que pulam
 function edPipoca(q) { const P = [[-60, -168, .95, 0], [-20, -176, 1.05, 60], [24, -178, 1.05, 140], [62, -168, .95, 210], [-40, -202, .95, 80], [2, -212, 1.05, 20], [44, -202, .9, 160], [-10, -238, .85, 100], [24, -236, .8, 40]].map(([x, y, k, r]) => { const w = G1(q), z = G1(w); pipoca(z, x, y, k, r); return z; }), d = 'M-84 -170L-60 -4C-34 6 34 6 60 -4L84 -170C50 -158 -50 -158 -84 -170Z'; V(q, d, 'gelo', [-20, -4], .85); const c = recorte(q, d); [-66, -22, 22, 66].forEach(x => forma(c, `M${x - 12} -176H${x + 12}L${x * .72 + 9} 8H${x * .72 - 9}Z`, 'laranja')); return P; }
 function edAviao(av) { V(av, 'M-6 -6L-40 -66H-18L34 -8Z', 'ceu', [-4, -4], .6); V(av, 'M-74 -8L-96 -48H-76L-46 -12Z', 'magenta', [-4, -4], .5); V(av, 'M-90 0C-90 -16 -60 -22 0 -22H60C88 -22 104 -8 104 2C104 12 84 18 50 18H-50C-76 18 -90 12 -90 0Z', 'gelo', [-14, -10], .85); [-40, -16, 8, 32].forEach(x => forma(av, redondo(x, -12, 13, 12, 5), 'mata')); forma(av, 'M70 -14C84 -12 94 -6 97 0H72Z', 'mata'); V(av, 'M10 4L-44 66H-18L52 6Z', 'ceu', [-5, -5], .6); }
+// 2026.2 · o combo do Marlon Vinicius, 1º lugar em Melhor Combo da Cartoon (Wilker, 25/12: "aqui eu quero o cenário do combo do Marlon").
+// Parte da foto aprovada: a casinha de bolo com o fantasma, o pão na caixa colorida e o achocolatado. Sem personagem nem marca de terceiros.
+Object.assign(COR, { telha: '#8E63D6', leiteCacau: '#B0714E' }); Object.assign(TOM, { telha: '#5E3BA6', leiteCacau: '#83492C' }); Object.assign(LUZ, { telha: '#B79BEA', leiteCacau: '#D09B78' });
+function edTronco(g, a, h) { V(g, `M${-a} ${-h}V-4C${-a * .6} ${a * .15} ${a * .6} ${a * .15} ${a} -4V${-h}Z`, 'marrom', [-a * .14, -3], .8); V(g, oval(0, -h, a, a * .15), '#E0AC74', [-8, -4], .6); [.72, .46, .2].forEach(k => el(g, 'path', { d: oval(2, -h, a * k, a * .15 * k), fill: 'none', stroke: '#C08048', 'stroke-width': 2.6 })); }
+// devolve o fantasma e as janelas acesas, para a cena mexer
+function edCasarao(g) {
+  const fa = G1(g), f1 = G1(fa); { V(f1, suave([[-30, 34], [-34, -8], [-26, -44], [0, -56], [26, -44], [34, -8], [30, 34], [16, 26], [0, 36], [-16, 26]]), 'gelo', [-9, -8], .7); [[-13, -24], [7, -26]].forEach(([x, y]) => forma(f1, oval(x, y, 5.4, 8), 'choco')); forma(f1, oval(-3, -4, 6, 8), 'choco'); }
+  V(g, 'M-76 -132L-92 -124V-6L-76 0Z', '#5A220F', [0, 0], 0); const d = 'M-76 0V-132L0 -206L76 -132V0Z'; V(g, d, 'cacau', [-14, -8], .9); const c = recorte(g, d), s = sorte(12); for (let i = 0; i < 60; i++) forma(c, oval(-72 + s() * 144, -190 + s() * 188, 1.6 + s() * 1.8), i % 3 ? TOM.cacau : LUZ.cacau, { opacity: .55 });
+  const jan = [[-36, -78], [30, -104]].map(([x, y], i) => { const q = G1(g, { transform: `translate(${x} ${y})` }), e = 'M-18 22V-6C-18 -28 18 -28 18 -6V22Z'; forma(q, e, '#3F1407'); const a = G1(q); V(a, e, 'amarelo', [-4, -4], .5); risco(q, 'M0 -22V22M-18 2H18', 'choco', 3.6); risco(q, e, 'choco', 3); return a; });
+  V(g, 'M-6 2V-38C-6 -62 44 -62 44 -38V2Z', 'choco', [-6, -5], .5); V(g, oval(34, -24, 4.6), 'caramelo', [-1, -1], 0);
+  [[-1, 'M-112 -108L-2 -216L14 -200L-94 -90Z'], [1, 'M112 -108L4 -220L-12 -204L94 -90Z']].forEach(([v, e]) => { V(g, e, 'telha', [-5, -5], .7); const r = recorte(g, e); for (let i = 1; i < 6; i++) risco(r, `M${v * (i * 19 - 8)} ${-216 + i * 18}l${v * -18} 20`, TOM.telha, 3); });
+  // a terra de farofa com verdinho, em volta da casa
+  V(g, gomos('M-118 6C-104 -12 -84 -14 -70 -8C-40 0 40 0 70 -8C86 -14 106 -10 118 6C80 16 -80 16 -118 6Z', 15, { raio: .5, semente: 9, fecha: true }), 'cacau', [-4, -4], .6); [[-100, 0], [-86, -8], [-72, 4], [-48, 6], [-18, 8], [16, 8], [52, 5], [76, -6], [92, 0], [104, 4], [-60, -2], [66, 6]].forEach(([x, y], i) => forma(g, oval(x, y, 4.6 + i % 3, 4), i % 3 ? '#7DBB3C' : '#4F9A3A'));
+  return { fa: f1, jan };
+}
+function edPaoCaixa(g) {
+  const cx = G1(g, { transform: 'translate(0 2)' }); g = G1(g, { transform: 'translate(0 -20)' }); // o pão passa bem acima da caixa
+  V(g, 'M-128 -34C-146 -84 -112 -116 -74 -116H78C116 -116 146 -84 130 -34Z', 'massa', [-14, -14], .9); const s = sorte(5), c = recorte(g, 'M-128 -34C-146 -84 -112 -116 -74 -116H78C116 -116 146 -84 130 -34Z'); for (let i = 0; i < 34; i++) forma(c, oval(-120 + s() * 240, -96 + s() * 44, 1.8), TOM.massa, { opacity: .7 });
+  // o recheio: carne, folhas, molho em fio e farofa crocante
+  V(g, gomos('M-104 -96C-70 -126 76 -128 108 -98C76 -88 -70 -86 -104 -96Z', 22, { semente: 3, fecha: true }), 'cacau', [-6, -6], .7); [[-86, -104, -20], [-52, -116, 12], [-14, -112, -14], [22, -120, 18], [58, -112, -10], [90, -106, 22]].forEach(([x, y, a]) => { const q = G1(g, { transform: `translate(${x} ${y}) rotate(${a})` }); V(q, 'M-18 4C-12 -12 10 -16 20 -4C10 8 -8 10 -18 4Z', '#4F9A3A', [-3, -3], .4); });
+  fio(g, Array.from({ length: 23 }, (_, i) => [-96 + i * 8.8, i % 2 ? -88 - 4 * Math.sin(i) : -124 - 4 * Math.cos(i)]), 5.5, 'gelo'); for (let i = 0; i < 40; i++) V(g, oval(-94 + s() * 188, -130 + s() * 22, 3.4 + s() * 2.6, 3), i % 4 ? 'caramelo' : 'massa', [-1, -1], 0);
+  g = cx;
+  // a caixinha: ondas e flores
+  const d = 'M-138 -52L-124 0H126L140 -52Z'; V(g, d, 'ciano', [-10, -6], .6); const q = recorte(g, d); [['roxo', 0], ['magenta', 11], ['laranja', 22], ['amarelo', 33]].forEach(([k, y]) => pincel(q, [[-150, -14 + y * .6], [-84, -40 + y], [-20, -16 + y], [40, -44 + y], [100, -20 + y], [160, -46 + y]], 13, k, { ini: 1, fim: 1 }));
+  [[-104, -36, 13, 'magenta', 'amarelo'], [-44, -40, 11, 'gelo', 'laranja'], [16, -20, 14, 'laranja', 'amarelo'], [72, -42, 11, 'gelo', 'magenta'], [112, -20, 13, 'magenta', 'amarelo']].forEach(([x, y, r, k, m]) => edFlor(q, x, y, r, k, m)); pincel(g, [[-138, -52], [0, -53], [140, -52]], 5, LUZ.ciano, { ini: 1, fim: 1 });
+}
+function edAchocolatado(g) {
+  const d = 'M-60 -196L-44 -8C-28 5 28 5 44 -8L60 -196Z', l = 'M-56 -184L-41 -12C-26 0 26 0 41 -12L56 -184Z'; edVidro(g, d, .45); V(g, l, 'leiteCacau', [-13, -4], .85); const c = recorte(g, l); V(c, gomos('M-70 -210V-172C-40 -156 -20 -176 0 -164C24 -152 40 -174 70 -166V-210Z', 26, { semente: 4, fecha: true }), 'gelo', [-6, -4], .5);
+  // a coleira azul com a medalha, e as manchas
+  V(c, 'M-70 -146H70V-120H-70Z', 'ciano', [0, -5], .4); [[-34, -92, 9, 13], [-24, -42, 12, 10], [30, -66, 13, 16], [22, -104, 7, 9], [8, -22, 9, 7]].forEach(([x, y, a, b], i) => forma(c, suave([[x - a, y], [x - a * .3, y - b], [x + a * .7, y - b * .7], [x + a, y + b * .3], [x + a * .2, y + b], [x - a * .8, y + b * .7]]), 'choco'));
+  V(g, oval(0, -102, 21), 'amarelo', [-5, -5], .7); forma(g, coracao(0, -101, 10), 'magenta'); risco(g, 'M0 -122V-128', 'amarelo', 6); edBrilho(g, [[-47, -176], [-42, -110], [-36, -44]], 6, '#FFFFFF', .7);
+  const z = G1(g, { transform: 'translate(38 -240) rotate(-62)' }), b = 'M-40 -10C-44 -30 -66 -26 -62 -10C-78 -6 -74 18 -58 14C-52 28 -36 20 -38 10H38C36 20 52 28 58 14C74 18 78 -6 62 -10C66 -26 44 -30 40 -10Z'; V(z, b, 'massa', [-5, -6], .8);
+  edCreme(g, 0, -206, 66, 27); edCreme(g, -6, -236, 47, 23, -4); edCreme(g, -8, -262, 28, 18, -6); pingo(g, -8, -276, 12); [[[-48, -214], [-22, -200], [6, -212], [34, -200]], [[-38, -240], [-14, -230], [10, -242], [26, -234]], [[-24, -264], [-8, -258], [8, -266]]].forEach(p => pincel(g, p, 6, 'caramelo', { ini: .4, fim: .3 }));
+}

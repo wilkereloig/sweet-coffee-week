@@ -38,10 +38,10 @@ const historias = {
     texto: 'Começou no Dia das Crianças. Receita de avó, lanche da escola e almoço de domingo voltaram em forma de combo. Numa das casas, cada pedido vinha com um balão que podia valer brinde.',
   },
   '2019.1': {
-    cenario: 'Torre de macarons, éclair, croissant e café, com uma torre de ferro na janela',
+    cenario: 'Torre de macarons, éclair, croissant e café, com a Torre Eiffel na janela',
     titulo: 'O público pediu um\u00a0prêmio.',
     /* CAR 2019.1, CUR 2019.1, PAR 2019.1 (lançamento na UnP em 13/05/2019). */
-    texto: 'E ganhou: o Sweet Awards nasceu aqui, com uma categoria só, Melhor Combo. Na cozinha, as casas deram a sua versão do gâteau e da quiche Lorraine. O lançamento foi dentro da UnP, a primeira patrocinadora que o acervo do festival registra.',
+    texto: 'E ganhou: o Sweet Awards nasceu aqui, com uma categoria só, Melhor Combo. Na cozinha, as casas deram a sua versão do gâteau e da quiche Lorraine. O lançamento foi dentro da UnP, a primeira patrocinadora do festival.',
   },
   '2019.2': {
     cenario: 'Castelo de casquinha no morro, cupcake com cauda de sereia e uma cesta de pães',
@@ -95,7 +95,7 @@ const historias = {
     cenario: 'Bolo arco-íris, coxinha e drinque, com globo espelhado, balão de São João e bandeirinhas',
     titulo: 'Carnaval e São João em\u00a0novembro.',
     /* CUR 2025, NAR 2025; mesa de jantar da Espaço Reduzido: IG 06 e 13/11/2025. */
-    texto: 'As festas do ano viraram combo: carnaval, São João, aniversário e até premiação. Quem avaliava concorria a uma mesa de jantar de quatro lugares da Espaço Reduzido. Foi a última edição antes dos dez anos.',
+    texto: 'As festas do ano viraram combo: carnaval, São João, aniversário e até premiação. Quem avaliava concorria a uma mesa de jantar de quatro lugares da Espaço Reduzido. No ano seguinte, o festival fez dez anos.',
   },
   '2026.1': {
     cenario: 'Balão em forma de coração preso a um bolo de morango, na mesa de toalha xadrez',
@@ -104,7 +104,7 @@ const historias = {
     texto: 'Para comemorar os dez anos, cada casa escolheu uma edição passada e criou de novo. O Mr. Cupcake voltou ao cinema, a Jolie voltou ao São João, a Bolomania foi ao Japão e a Wow Cookies, a Caicó.',
   },
   '2026.2': {
-    cenario: 'Lápis desenhando um arco-íris sobre o jardim, com bolo, suco e biscoito de estrela',
+    cenario: 'Casinha de chocolate com um fantasma atrás, achocolatado com chantilly e pão recheado sobre livros antigos, com vela, mapa e lupa',
     titulo: 'Cada casa escolheu um\u00a0desenho.',
     /* NAR e CUR 2026.2. Sem citar os desenhos: são marcas de terceiros. */
     texto: 'O desenho animado de cada casa virou doce, salgado e bebida. Um mapa ilustrado mostrava o caminho, e toda visita rendia um carimbo no celular. Era a Caça aos Carimbos.',

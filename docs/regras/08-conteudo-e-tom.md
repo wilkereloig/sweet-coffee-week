@@ -59,7 +59,10 @@ conceitos longos ficam no acervo como subtítulo de campanha.
 
 - **Não inventar dado.** Não criar ranking fake. Não esconder ausência de dado
   importante. **2º e 3º lugares que o acervo não registra: ausência honesta, nunca
-  preenchida.**
+  preenchida.** O texto público não comenta a lacuna: nada de "o acervo registra"
+  (Wilker, 25/12); diz o que se sabe e para aí.
+- ⛔ **"A última edição"** (Wilker, 25/12: soa como se o festival tivesse acabado). Dizer
+  "a edição mais recente", com a data.
 - ⛔ **Edições não competem entre si.** Nenhum gráfico ou dado comparando edições — o
   gráfico de "participantes por edição" com pico e recorde foi rejeitado: *"parece
   competição entre edições, isso não deve ocorrer"*. **Comparação e ranking só entre

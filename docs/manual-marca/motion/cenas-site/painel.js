@@ -2,7 +2,7 @@
 // organizacao: a Eline confere a lista da edição; cada casa conferida acende e abre o toldo. marca: a confeiteira põe a bebida, fecha o combo e vê o pedido chegar.
 // A pessoa fica à direita e o texto da porta à esquerda, fora do desenho. (0, 0) = borda de trás do balcão, embaixo do olho dela.
 (() => {
-  const { quadro } = DUPLA, X = 4000, K = .62, KE = .78, YE = -446;
+  const { quadro } = DUPLA, X = 4000, K = .62, KE = .64, /* a Eline na mesma medida da outra pessoa */ YE = -446;
   /* ---------- objetos ---------- */
   // tablet de pé, visto de frente; (0, 0) = meio da tela
   function tablet(pai, W, H) { const g = G1(pai); V(g, redondo(-W / 2 - 15, -H / 2 - 15, W + 30, H + 30, 26), 'choco', [10, -10], .7, { ate: 2.4 }); const d = redondo(-W / 2, -H / 2, W, H, 13); forma(g, d, 'creme'); return { g, tela: recorte(g, d) }; }

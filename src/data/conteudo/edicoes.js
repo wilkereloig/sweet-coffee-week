@@ -44,7 +44,7 @@ export const LANCAMENTOS = {
 
 export const PREMIACAO = {
   'nao-teve': 'Sem premiação nesta edição',
-  'nao-encontrada': 'Sem registro no acervo',
+  'nao-encontrada': 'Premiação sem resultado publicado',
   completa: 'Premiação registrada',
   completa_em_publicacoes_oficiais: 'Premiação registrada',
   parcial: 'Premiação parcial',
@@ -64,7 +64,7 @@ export const TEXTOS = {
   /* Galeria por marca: um combo de cada participante. Quando nem toda marca tem
      foto no acervo, a nota diz quantas têm — a ausência fica dita. */
   notaCombos: (fotos, marcas) => (marcas && fotos < marcas
-    ? `${fotos} das ${marcas} marcas têm foto no acervo.`
+    ? `Combos de ${fotos} das ${marcas} casas.`
     : ''),
   verInteira: 'Ver foto inteira',
   /* Galeria com cenário ilustrativo (CENAS[].ilustrativa). */

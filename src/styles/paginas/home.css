@@ -89,9 +89,11 @@ body:has(.pp-home-abre) .scw-guia-seta { display: none; } /* o botão "Como func
 .scw-raiz .pp-home-podio__edicao { font: 700 var(--t-apoio)/1.42 var(--scw-font-texto); }
 .scw-raiz .pp-home-podio__nota { font: 400 clamp(15px, .95vw, 18px)/1.35 var(--scw-font-texto); }
 .scw-raiz .pp-home-podio .scw-podio__nome { margin-right: auto; }
-/* "Cartoon foi a última edição" e a data, ao lado da logo da edição */
-.scw-raiz .pp-home-podio__ultima p { margin: 0; font: 700 clamp(16px, 1.15vw, 21px)/1.3 var(--scw-font-texto); text-wrap: balance; }
-.scw-raiz .pp-home-podio__ultima b { display: block; margin-bottom: .3em; font: 900 clamp(22px, min(1.75vw, 3.3svh), 34px)/1.08 var(--scw-font-slab); }
+/* Que edição é e quando foi, ao lado da logo dela */
+.scw-raiz .pp-home-podio__ultima p { display: grid; gap: clamp(8px, 1.5svh, 16px); margin: 0; }
+.scw-raiz .pp-home-podio__ultima b { font: 900 clamp(22px, min(1.75vw, 3.3svh), 34px)/1.08 var(--scw-font-slab); text-wrap: balance; }
+.scw-raiz .pp-home-podio__ultima p > span { display: flex; align-items: center; gap: .55em; font: 700 clamp(16px, 1.15vw, 21px)/1.25 var(--scw-font-texto); text-wrap: balance; }
+.pp-home-podio__ultima svg { flex: none; width: clamp(30px, 2.7vw, 44px); height: auto; }
 @media (min-width: 901px) {
   /* A logo da Cartoon mora no alto deste painel (cabeçalho, `data-marca`): ao lado dela, a edição e a data; o resto começa embaixo. */
   .pp-home-podio .hm-ult__topo { position: relative; }

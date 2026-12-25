@@ -21,8 +21,8 @@ export const home = {
   },
   podio: {
     titulo: 'Obrigado, Sweet Lovers.',
-    ultima: 'Cartoon foi a\u00a0última edição.', // Wilker, 25/12: "deixar claro que a Cartoon foi a última edição, data"
-    quando: PERIODO_CARTOON.replace('de 5', 'De 5'),
+    edicao: 'Cartoon, a\u00a0edição mais\u00a0recente.', // Wilker, 25/12: nunca "a última edição", que soa como se o festival tivesse acabado
+    quando: PERIODO_CARTOON.replace('de 5 a 15', '5\u00a0a\u00a015').replace('de novembro', 'de\u00a0novembro'),
     apoio: 'Vocês rodaram Natal atrás dos combos, provaram, avaliaram e decidiram os\u00a0vencedores.', // só o público avaliou em 2026.2 (awardsData)
     linha: `Foram ${AVALIACOES}\u00a0avaliações em ${CASAS_CARTOON}\u00a0casas.`,
     botao: { texto: 'Ver todos os pódios', para: '/sweet-awards' },

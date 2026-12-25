@@ -45,13 +45,15 @@
 .scw-raiz .ed-porta__lead { grid-column: 1 / -1; margin: clamp(8px, 1.8svh, 20px) 0 0; font: 400 clamp(16px, min(1.25vw, 2.4svh), 23px)/1.38 var(--scw-font-texto); text-wrap: pretty; }
 .ed-edicao[data-cor='laranja'] .ed-porta__lead { font-size: clamp(19px, min(1.4vw, 2.5svh), 26px); line-height: 1.32; }
 
-/* A aba aberta tem a cor do conteúdo e encosta nele, como numa pasta. */
-.ed-abas-ed { display: grid; gap: 2px; margin-right: calc(var(--lat) * -1); margin-left: -14px; }
-.scw-raiz .ed-aba { --ic-repouso: color-mix(in srgb, currentColor 46%, var(--ed-cor)); display: flex; align-items: center; gap: 12px; min-width: 0; min-height: clamp(44px, 6.4svh, 64px); padding: 0 14px; border: 0; border-radius: 16px 0 0 16px; background: transparent; color: inherit; font: 900 clamp(18px, min(1.45vw, 2.8svh), 26px)/1 var(--scw-font-slab); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: background-color 320ms var(--mo-ease), color 320ms var(--mo-ease); }
-.scw-raiz .ed-aba[aria-selected='true'] { background: var(--fundo); color: var(--fundo-tinta); }
-.scw-raiz .ed-aba:focus-visible { outline: 3px solid var(--ed-tinta); outline-offset: -5px; }
-.scw-raiz .ed-aba[aria-selected='true']:focus-visible { outline-color: var(--fundo-tinta); }
-@media (hover: hover) { .scw-raiz .ed-aba:not([aria-selected='true']):hover { background: color-mix(in srgb, currentColor 13%, transparent); } }
+/* Cada aba é um botão solto, do tamanho do próprio nome; a aberta fica cheia, na cor que salta do painel
+   (Wilker, 25/12: "tira essa barra branca… quando o botão estiver selecionado, ele fica diferente"). */
+.ed-edicao { --aba-viva: var(--scw-choco); --aba-letra: var(--scw-creme); }
+.ed-edicao:is([data-cor='roxo'], [data-cor='choco']) { --aba-viva: var(--scw-amarelo); --aba-letra: var(--scw-choco); }
+.ed-abas-ed { display: grid; justify-items: start; gap: clamp(6px, 1svh, 10px); }
+.scw-raiz .ed-aba { --ic-repouso: color-mix(in srgb, currentColor 46%, var(--ed-cor)); display: flex; align-items: center; gap: 12px; min-width: 0; min-height: clamp(44px, 6.4svh, 64px); padding: 0 1.15em 0 .8em; border: 0; border-radius: 999px; background: color-mix(in srgb, currentColor 11%, transparent); color: inherit; font: 900 clamp(18px, min(1.45vw, 2.8svh), 26px)/1 var(--scw-font-slab); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: background-color 320ms var(--mo-ease), color 320ms var(--mo-ease), padding 320ms var(--mo-ease); }
+.scw-raiz .ed-aba[aria-selected='true'] { padding-inline: 1em 1.6em; background: var(--aba-viva); color: var(--aba-letra); }
+.scw-raiz .ed-aba:focus-visible { outline: 3px solid var(--ed-tinta); outline-offset: 2px; }
+@media (hover: hover) { .scw-raiz .ed-aba:not([aria-selected='true']):hover { background: color-mix(in srgb, currentColor 22%, transparent); } }
 
 /* --- o palco: uma aba por vez, sempre da mesma altura --------------------- */
 .ed-palco { display: flex; min-width: 0; min-height: 0; background: var(--fundo); color: var(--fundo-tinta); transition: background-color 320ms var(--mo-ease); }
@@ -186,7 +188,7 @@
   .scw-pg--edicoes { --ed-regua: 78px; }
   .ed-edicao { --pe: 14px; }
   .ed-lado { gap: 6px; padding-top: calc(var(--tela-topo) + 3px); padding-bottom: 8px; }
-  .ed-abas-ed { gap: 0; }
+  .ed-abas-ed { gap: 4px; }
   .scw-raiz .ed-lado h2 { margin-top: 5px; }
   .scw-raiz .ed-porta__lead { margin-top: 7px; line-height: 1.32; }
   .ed-edicao[data-cor='laranja'] .ed-porta__lead { font-size: 18px; line-height: 1.28; }

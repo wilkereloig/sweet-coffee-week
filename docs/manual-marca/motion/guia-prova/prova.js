@@ -20,7 +20,7 @@ function provaGuia(svg, { acao } = {}) {
   forma(cam, ret(-4000, -4000, 8000, 8000), 'bege'); const halo = G1(cam), haloG = G1(halo); V(haloG, selo(0, 0, 352, 40), 'amarelo', [-26, -20], .8, { ate: 2.4 });
   /* gente. A Eline olha para a esquerda e não se espelha (pinta e olhar): a cena toda é que vira, e só ela volta ao natural.
      Em `cn`, Eline à esquerda e Téo à direita; na tela, o contrário. (EX, EY) = olho dela; (MX, MY) = boca. */
-  const cn = G1(cam, { transform: 'scale(-1 1)' }), KE = .78, EX = -208, EY = -446, MX = EX + 80, MY = EY + 108, EL = { tez: 'eline', manga: { cor: 'ciano', barra: 'creme' } };
+  const cn = G1(cam, { transform: 'scale(-1 1)' }), KE = .64, EX = -196, EY = -446, MX = EX + 102 * KE, MY = EY + 138 * KE, /* na mesma medida do Téo (25/12) */ EL = { tez: 'eline', manga: { cor: 'ciano', barra: 'creme' } };
   const teo = pessoa(cn, 'teo', { x: 214, y: -452, k: K, vira: 1 }), eline = atrizEline(G1(cn, { transform: 'scale(-1 1)' }), { k: KE, roupa: ['blazer', 'ciano', 'creme'], cabelo: 'solto' });
   const [bx, by] = teo.p.W(57, 124), mT = G1(teo.extra, { transform: `translate(${f(bx)} ${f(by)})` }), susto = bocaO(G1(mT), ELENCO.teo.batom, .56), prende = G1(mT); bocaFecha(prende, ELENCO.teo.batom, teo.p.P, .8);
   /* braço da Eline com o garfo; depois, o caderno */

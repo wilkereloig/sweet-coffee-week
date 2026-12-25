@@ -115,7 +115,6 @@ function cara(pai, o) {
   }));
   molda(g, W); return g;
 }
-function media2(a, b, k) { return '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join(''); }
 
 /* ---------- barba, cabelo, óculos ---------- */
 const barbaCurta = ([b, s, l]) => (g, r, P, p, F) => {

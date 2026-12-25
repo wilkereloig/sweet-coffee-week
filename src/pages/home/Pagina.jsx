@@ -91,7 +91,7 @@ function PodioCartoon({ ir }) {
         <header className="hm-ult__topo">
           <div className="pp-home-podio__ultima">
             {celular && <img className="pp-home-podio__selo" src={LOGO_CARTOON} alt="" />}
-            <p><b>{C.ultima}</b>{C.quando}</p>
+            <p><b>{C.edicao}</b><span><IconeSCW nome="calendario" cor="currentColor" cor2="var(--scw-magenta)" /><time dateTime="2026-11-05/2026-11-15">{C.quando}</time></span></p>
           </div>
           <h2 id="pp-home-podio-tit" className="hm-ult__titulo" tabIndex={-1}>
             <span>{obrigado}</span>{' '}

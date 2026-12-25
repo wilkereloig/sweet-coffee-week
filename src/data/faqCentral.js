@@ -380,7 +380,7 @@ const FAQ_DADOS = (function () {
         '. Cada participante cria o próprio combo a partir dele.'],
     } : {
       p: 'Qual é o tema da próxima edição?',
-      r: ['O tema da próxima edição ainda não foi anunciado: ele sai no site e nos canais oficiais do Sweet & Coffee Week antes de cada edição. A última edição realizada foi a ' +
+      r: ['O tema da próxima edição ainda não foi anunciado: ele sai no site e nos canais oficiais do Sweet & Coffee Week antes de cada edição. A edição mais recente foi a ' +
         EDICAO.ultima.tema + (EDICAO.ultima.periodo ? ', de ' + EDICAO.ultima.periodo : '') + '.'],
     },
     /* Edição em destaque com o Sweet Awards em apuração (resultadosEdicao.js):

@@ -66,6 +66,8 @@ function pincel(pai, pts, w, cor, { pico = .45, ini = .06, fim = .06, at = {} } 
   for (let i = 0; i <= n; i++) { const u = i / n, q = p.getPointAtLength(L * u), a = p.getPointAtLength(Math.max(0, L * u - .6)), b = p.getPointAtLength(Math.min(L, L * u + .6)), dx = b.x - a.x, dy = b.y - a.y, h = Math.hypot(dx, dy) || 1, v = u < pico ? ini + (1 - ini) * Math.sin(u / pico * 1.571) : fim + (1 - fim) * Math.cos((u - pico) / (1 - pico) * 1.571), m = w / 2 * v; A.push([q.x + dy / h * m, q.y - dx / h * m]); B.unshift([q.x - dy / h * m, q.y + dx / h * m]); }
   return forma(pai, suave([...A, ...B]), cor, at);
 }
+// mistura duas cores em hexadecimal
+function media2(a, b, k) { return '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join(''); }
 const riscos = (pai, lista, w, cor, o) => lista.forEach(p => pincel(pai, p, w, cor, o));
 const tr = (e, s) => e.setAttribute('transform', s);
 const mola = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + Math.pow(2, -9 * k) * Math.sin((k * 7 - .75) * 2.094);
