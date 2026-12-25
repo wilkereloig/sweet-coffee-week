@@ -130,7 +130,8 @@
     {"source": "/termos", "destination": "/_p/termos.html"},
     {"source": "/uso-de-imagem", "destination": "/_p/uso-de-imagem.html"},
     {"source": "/painel/", "destination": "/painel-app/index.html"},
-    {"source": "/quero-participar", "destination": "/quero-participar/index.html"},
+    {"source": "/quero-participar", "destination": "/_p/quero-participar.html"},
+    {"source": "/quero-participar/", "destination": "/_p/quero-participar.html"},
     {"source": "/preencher", "destination": "/preencher/index.html"},
     {"source": "/opiniao", "destination": "/opiniao/index.html"},
     {"source": "/mapa", "destination": "/_p/app.html"},
@@ -153,6 +154,9 @@
     {"source": "/q/:codigo", "destination": "/api/q?c=:codigo"}
   ],
   "redirects": [
+    {"source": "/:pagina(edicoes|sweet-awards|curiosidades|participar|contato|guia-da-docura|privacidade|cookies|termos|uso-de-imagem)/", "destination": "/:pagina", "permanent": false},
+    {"source": "/:pagina(edicoes|sweet-awards|curiosidades|participar)/:dentro/", "destination": "/:pagina/:dentro", "permanent": false},
+    {"source": "/curiosidades/casas/:casa/", "destination": "/curiosidades/casas/:casa", "permanent": false},
     {"source": "/home", "destination": "/", "permanent": true},
     {"source": "/blank", "destination": "/", "permanent": true},
     {"source": "/territoriomexicano", "destination": "/", "permanent": true},
