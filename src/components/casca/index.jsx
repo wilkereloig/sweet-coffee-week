@@ -11,6 +11,7 @@ import { REALIZADORA } from '../../data/conteudo/realizadora'
 import { precarregar } from '../../pages/carregadores'
 import { useArrastarFechar } from '../../hooks/useArrastarFechar'
 import { irParaTela } from '../../hooks/useTelas'
+import { semEncaixe } from '../../hooks/semEncaixe'
 import { abrirPreferencias } from '../../lib/consentimento'
 import IconeSCW, { IconeDuplo } from '../IconeSCW'
 import IconeSite from '../IconeSite'
@@ -20,7 +21,12 @@ const LETTERING_CREME = '/images/scw-lettering-creme.svg'
 const [CHOCO, CREME, AMARELO, MAGENTA] = ['#3D1308', '#FEF0DD', '#FDBB1A', '#F10767']
 /* Serviço: quem não veio para comer. A imprensa cai no assunto dela, já aberto (Contato lê `?assunto=`). */
 const SERVICO = [['/participar/marcas', 'Quero patrocinar', 'apoio', 'Quero patrocinar'], ['/contato?assunto=imprensa', 'Para a imprensa', 'imprensa', 'Imprensa']] // o último é o nome curto, para o celular
-const aoIr = (navigate, href, depois) => (e) => { e.preventDefault(); navigate(href); depois?.(); scrollTo({ top: 0, behavior: 'instant' }) }
+const aoIr = (navigate, href, depois) => (e) => {
+  const jaEstou = location.pathname === href // o item da página aberta sobe até o começo dela
+  e.preventDefault(); navigate(href); depois?.()
+  if (jaEstou) semEncaixe()
+  scrollTo({ top: 0, behavior: jaEstou && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' })
+}
 
 /* Página que não existe não é "O festival": nenhum item do menu acende. */
 const useAqui = (route) => (route === 'nao-encontrada' ? null : route)
@@ -75,14 +81,15 @@ export function Cabecalho({ route, path, navigate, onOpenAccess, accessOpen }) {
     return () => { removeEventListener('scroll', pedir); removeEventListener('resize', pedir); olho.disconnect(); troca.disconnect(); cancelAnimationFrame(pedido) }
   }, [route, path])
   const go = (href) => aoIr(navigate, href)
+  const marca = accessOpen ? null : v.marca // a tela do painel, creme, passa por trás do menu
   return (
-    <header className={['scw-header pp-cab', v.rolado && 'is-rolado', v.marca && 'tem-marca-edicao', v.claro && 'is-claro', v.rodape && 'is-rodape'].filter(Boolean).join(' ')}>
+    <header className={['scw-header pp-cab', v.rolado && 'is-rolado', marca && 'tem-marca-edicao', (accessOpen || v.claro) && 'is-claro', v.rodape && !accessOpen && 'is-rodape'].filter(Boolean).join(' ')}>
       <div className="scw-header__linha">
         <a href={INICIO_INSTITUCIONAL} className="scw-marca" onClick={go(INICIO_INSTITUCIONAL)} ref={logo} tabIndex={v.rodape ? -1 : undefined}>
           <img src={MARCA_SCW} alt="Sweet & Coffee Week, início" /><img src={LETTERING_SCW} alt="" />
         </a>
-        {v.marca && (
-          <a href={INICIO_INSTITUCIONAL} className="scw-marca-edicao" onClick={go(INICIO_INSTITUCIONAL)} aria-label="Sweet &amp; Coffee Week, início"><img key={v.marca} src={v.marca} alt="" /></a>
+        {marca && (
+          <a href={INICIO_INSTITUCIONAL} className="scw-marca-edicao" onClick={go(INICIO_INSTITUCIONAL)} aria-label="Sweet &amp; Coffee Week, início"><img key={marca} src={marca} alt="" /></a>
         )}
         <NavPrincipal route={aqui} aoNavegar={go} />
         <AcessoTopo onOpenAccess={onOpenAccess} accessOpen={accessOpen} />
@@ -177,7 +184,7 @@ export function Menu({ open, route, navigate, onClose, onOpenAccess }) {
           {NAV_LINKS.map((l) => {
             const aqui = atual === l.id
             return (
-              <li key={l.id}><a href={l.href} aria-current={aqui ? 'page' : undefined} onTouchStart={() => precarregar(l.id)} onClick={aqui && location.pathname === l.href ? (e) => { e.preventDefault(); onClose() } : aoIr(navigate, l.href, onClose)}>
+              <li key={l.id}><a href={l.href} aria-current={aqui ? 'page' : undefined} onTouchStart={() => precarregar(l.id)} onClick={aoIr(navigate, l.href, onClose)}>
                 <IconeSCW nome={l.ic} cor="currentColor" cor2={aqui && escura ? MAGENTA : DET_PORTA[l.id]} tamanho={30} /><span>{l.label}</span>
               </a></li>
             )

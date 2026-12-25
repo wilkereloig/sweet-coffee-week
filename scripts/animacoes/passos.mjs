@@ -13,6 +13,7 @@
    cena-bilhete   formulário enviado: a cozinha recebe o bilhete
    cena-bandeja   página não encontrada: a bandeja vazia
    cena-bolo      a nota do teste de Curiosidades: uma camada por acerto
+   cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
    Mudou uma das duas aberturas: `quadros-aberturas.mjs`. */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -23,19 +24,22 @@ const raiz = fileURLToPath(new URL('../../', import.meta.url)), motion = raiz + 
 const TRACO = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'etapas-home/etapas.js', 'pessoas/aprovado/v2/elenco.js', 'pessoas/aprovado/v2/retratos.js', 'pessoas/aprovado/v2/novos.js', 'pessoas/aprovado/v2/gestos.js']
 const PALCO = ['filme-home/pessoas.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'filme-home/filme.js']
 const FILME = [...PALCO, 'passos-lovers/objetos.js']
+/* A Eline aprovada e a atriz: roupas, cabelo e expressões para cada cena (ATRIZ vem depois de PALCO) */
+const ELINE = ['pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js'], ATRIZ = 'pessoas/eline/atriz.js', COMER = 'pessoas/comer.js'
 const HERO = ['hero/comum.js', 'hero/servida.js', 'hero/gente.js', 'hero/sentados.js']
 /* As cenas do meio das páginas (components/blocos/CenaDesenhada.jsx): cada arquivo põe a sua em CENAS. */
 const cena = (nome, ...antes) => ({ nome: `cena-${nome}`, exporta: 'palco, criar', fontes: [...TRACO, ...PALCO, ...HERO, ...antes, `cenas-site/${nome}.js`], abre: 'const CENAS = {};', fecha: `const criar = CENAS.${nome};` })
 const SAIDAS = [
   { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
-  { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
+  { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...ELINE, ...FILME, ATRIZ, COMER, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
   { nome: 'guia-postura', exporta: 'posturaProva, QUADRO_PROVA', fontes: ['guia-prova/postura.js'], solto: true },
-  { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, lugarGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/lugares.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
+  { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, lugarGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, COMER, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/lugares.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
-  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/historia.js'] },
+  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...ELINE, ...PALCO, ATRIZ, COMER, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/provam.js', 'hero/historia.js'] },
   { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
   cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
+  cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
 ]
 
 const ler = f => readFileSync(motion + f, 'utf8')

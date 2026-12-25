@@ -3,11 +3,9 @@
 .scw-cena--balcao, .scw-cena--bilhete { --cena: var(--scw-ciano); }
 .scw-cena--bandeja { --cena: var(--scw-choco); }
 .scw-cena--bolo { --cena: var(--scw-amarelo); }
+.scw-cena--painel { --cena: var(--porta); } /* a cor da porta, em scw-acesso.css */
 .scw-cena__quadro { position: absolute; inset: 0; background: var(--cena); }
-.scw-cena__quadro :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.scw-cena__quadro > svg { visibility: hidden; }
-/* scw-blocos.css liga `transform-box: fill-box` em toda .scw-cena (as cenas de ícone); aqui ela deslocava a medida das peças giradas e cortava o desenho. */
-.scw-cena .scw-cena__quadro svg * { transform-box: view-box; }
+.scw-cena__quadro canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .scw-cena__quadro > canvas { opacity: 0; transition: opacity 320ms var(--mo-ease); }
 .scw-cena__quadro[data-pronta] > canvas { opacity: 1; }
 /* Com o desenho na tela, a cor sai de trás: ela riscava o canto arredondado de quem recorta a cena. */

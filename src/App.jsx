@@ -243,8 +243,8 @@ export default function App() {
         <>
           <a href="#conteudo" className="scw-skip">Ir para o conteúdo</a>
           {soParticipar
-            ? <SiteHeader route={route} navigate={navigate} accessOpen={accessOpen} onOpenAccess={() => setAccessOpen(true)} semNav />
-            : <Cabecalho route={noMenu} path={path} navigate={navigate} accessOpen={accessOpen} onOpenAccess={() => setAccessOpen(true)} />}
+            ? <SiteHeader route={route} navigate={navigate} accessOpen={accessOpen} onOpenAccess={() => setAccessOpen((v) => !v)} semNav />
+            : <Cabecalho route={noMenu} path={path} navigate={navigate} accessOpen={accessOpen} onOpenAccess={() => setAccessOpen((v) => !v)} />}
         </>
       )}
       {/* A landing não tem menu — mas precisa da porta de acesso, senão o painel
@@ -258,7 +258,7 @@ export default function App() {
           route={route}
           navigate={navigate}
           accessOpen={accessOpen}
-          onOpenAccess={() => setAccessOpen(true)}
+          onOpenAccess={() => setAccessOpen((v) => !v)}
         />
       )}
       {/* O respiro acima da barra de abas vem de `.scw-raiz.tem-abas`; a classe
@@ -283,7 +283,7 @@ export default function App() {
             route={noMenu}
             navigate={navigate}
             onClose={() => setMenuOpen(false)}
-            onOpenAccess={() => setAccessOpen(true)}
+            onOpenAccess={() => setAccessOpen((v) => !v)}
           />
         </>
       )}

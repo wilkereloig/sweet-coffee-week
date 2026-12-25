@@ -11,7 +11,7 @@ export const BREVE = {
   lead: ['O Guia da Doçura vai indicar onde comer doce e tomar café no Rio Grande do Norte.', 'As primeiras casas aparecem aqui depois da prova.'],
   instagram: 'Acompanhar no Instagram',
   casa: 'Tenho uma casa',
-  cena: 'Num balcão de doceria, uma mulher prova uma fatia de bolo e escreve num caderno. Do outro lado, o confeiteiro tenta espiar.',
+  cena: 'Num balcão de doceria, Eline Eulália prova uma fatia de bolo e escreve num caderno. Do outro lado, o confeiteiro tenta espiar.',
   pausar: 'Pausar a cena',
   tocar: 'Tocar a cena',
   pedir: { botao: 'Pedir a prova', apoio: 'A conta é nossa. Pedir não garante a entrada.', rota: '/contato?assunto=casa&guia' },

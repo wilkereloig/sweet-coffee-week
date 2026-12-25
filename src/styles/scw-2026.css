@@ -641,7 +641,7 @@ body { margin: 0; }
 
 .scw-header {
   position: fixed;
-  left: 0; right: 0; top: 0;
+  left: 0; right: var(--scw-barra, 0px); top: 0; /* --scw-barra: largura da rolagem que some com o painel aberto */
   z-index: 60;
   background: transparent;
 }

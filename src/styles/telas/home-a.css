@@ -19,7 +19,7 @@
 .hm-abre :is(.hm-abre__acao p, .scw-bt) { animation: hm-sobe 700ms cubic-bezier(.2, .8, .2, 1) calc(var(--ja, 240ms) + 480ms) backwards; }
 .scw-raiz .hm-abre .scw-bt { flex: none; white-space: nowrap; }
 .scw-raiz .hm-abre .scw-bt:focus-visible { outline-color: var(--scw-creme); }
-.hm-abre [data-selo] { --ja: 860ms; } /* na primeira página, espera o selo abrir */
+.hm-abre [data-selo] { --ja: 440ms; } /* na primeira página, espera o selo passar do título */
 /* Contada pela rolagem: a seção é alta, o quadro fica preso e cada data-marca é uma parada. As quatro frases dividem o
    mesmo lugar; --d e --v (animacoes/historia.js) fazem a que sai subir e a que chega vir de baixo, linha por linha. */
 .scw-raiz .hm .hm-abre[data-historia][data-historia][data-tela][data-tela] { --quadro: var(--tela); --passo: 70svh; position: relative; height: calc(var(--quadro) + 3 * var(--passo)); overflow: visible; }

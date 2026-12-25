@@ -2,26 +2,31 @@
    As duas aberturas desenhadas (Wilker, 25/12/2026):
    · servida: Natal servida em cima de um bolo, de dia (Home). Com `historia`, a rolagem conta o resto da frase (historia.js);
    · sentados: três pessoas à mesa, à noite, e a xícara de quem chega (Quero participar).
-   O céu, a mesa e o título já estão na página, em CSS; a cena começa pelo que chega à mesa.
+   O céu, a mesa e o título já estão na página, em CSS; a cena começa pelo que chega à mesa. Na Home o bolo já cai em imagem,
+   assim que a página abre (Wilker, 25/12: "tá demorando pra iniciar"), e o desenho continua dali, da calda em diante.
    O motor é o cenaGuia.js; o desenho mora em docs/manual-marca/motion/hero/ (npm run animacoes).
    ========================================================================= */
 import { ligarCena } from './cenaGuia'
 import { ligarHistoria } from './historia'
+import { BOLO_ABERTURA } from '../data/imageLibrary'
 
 const celular = () => window.matchMedia('(max-width: 900px)').matches
 
 const CEU = { amarelo: '#FDBB1A', ciano: '#01AFCC', laranja: '#FF4810', roxo: '#4D257E' }
 
-/* `de` = o ponto da história em que a mesa já está posta; `depois` = a cor da faixa que vem embaixo da toalha. */
+/* `de` = o ponto da história em que a mesa já está posta; `bolo` = o instante em que ele está parado na mesa, igual ao da imagem que cai; `depois` = a cor da faixa que vem embaixo da toalha. */
 const CENAS = {
-  servida: { importar: () => import('./hero-servida.gerado.js'), criar: 'heroServida', de: 0.6, depois: () => (celular() ? 'creme' : 'roxo') },
+  servida: { importar: () => import('./hero-servida.gerado.js'), criar: 'heroServida', de: 0.6, bolo: 1.58, depois: () => (celular() ? 'creme' : 'roxo') },
   sentados: { importar: () => import('./hero-sentados.gerado.js'), criar: 'heroSentados', de: 0.78, depois: () => 'ciano' },
 }
 
-/** Liga a cena em `caixa`, depois de `antes` (o selo abrindo). O desenho acompanha o mouse; `olhar(-1 a 1)` faz o mesmo para o teclado.
+/* Quem abre o site pela Home já vem buscando a cena e o bolo enquanto a página monta. */
+if (window.location.pathname === '/' && !navigator.connection?.saveData) { CENAS.servida.importar().catch(() => {}); new Image().src = BOLO_ABERTURA.src }
+
+/** Liga a cena em `caixa`, que começa a tocar depois de `antes` (o selo abrindo ou o bolo caindo). O desenho acompanha o mouse; `olhar(-1 a 1)` faz o mesmo para o teclado.
     `quadro`, quando vem, é a abertura contada pela rolagem: a cena corre até o momento em que a página está, para a frente ou para trás. */
 export function ligarAbertura(caixa, nome, avisos, antes, quadro) {
-  const { importar, criar, de, depois } = CENAS[nome]
+  const { importar, criar, de, depois, bolo } = CENAS[nome]
   let alvo = 0, andando = false
   const olhar = (v) => { alvo = v }
   const mouse = (e) => { if (e.pointerType === 'mouse') olhar((e.clientX / window.innerWidth) * 2 - 1) }
@@ -41,10 +46,15 @@ export function ligarAbertura(caixa, nome, avisos, antes, quadro) {
     criar: async (M, svg, cede) => {
       const c = await M[criar](svg, { aberta: true, depois: depois(), cede, historia: Boolean(historia) })
       const conta = historia && (() => {
-        const marcos = c.marcos.map((m) => m - de), alvo = () => historia.ate(marcos)
+        /* `ate` = até onde a história já foi montada: no começo, só o primeiro momento. */
+        let ate = () => marcos[0]
+        const marcos = c.marcos.map((m) => m - de), alvo = () => Math.min(historia.ate(marcos), Math.max(marcos[0], ate()))
         const ceu = (t) => { const { g, f, base, cx, chao, s } = c.B.P, em = (x, y) => c.ceu(t + de, (x - cx) / s, (y - chao) / s); dizerCeu(em(g + 2.2 * f, base - 1.3 * f), em(quadro.clientWidth - 260, 44)) }
         return {
-          inicio: () => { const p = alvo(), t = p > marcos[0] + 0.1 ? p : 0; ceu(t); return t },
+          inicio: () => { const t = bolo - de; ceu(t); return t },
+          pede: () => historia.ate(marcos) > marcos[0] + 0.02,
+          completa: async (cede) => { await c.completa(cede); return c.FIM - de },
+          libera: (f) => { ate = f; cena?.valor() },
           falta: (t) => Math.abs(alvo() - t) > 0.01,
           /* Quem rola depressa não espera a cena inteira: quanto mais longe, mais ela corre. */
           segue: (t, d) => { const falta = alvo() - t, novo = falta > 0 ? t + Math.min(falta, d * (1.1 + Math.max(0, falta - 3.4) * 0.8)) : t + Math.max(falta, d * Math.min(-3, falta * 1.6)); ceu(novo); return novo },
@@ -79,5 +89,5 @@ export function abrirNoSelo(el, x, y) {
   abriu = true
   if (!primeira || !el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null
   const w = el.clientWidth, h = el.clientHeight, r = 1.12 * Math.hypot(Math.max(x, w - x), Math.max(y, h - y))
-  return el.animate([{ clipPath: selo(x, y, 1) }, { clipPath: selo(x, y, r) }], { duration: 950, easing: 'cubic-bezier(.55, 0, .3, 1)' }).finished.catch(() => {})
+  return el.animate([{ clipPath: selo(x, y, 1) }, { clipPath: selo(x, y, r) }], { duration: 800, easing: 'cubic-bezier(.55, 0, .3, 1)' }).finished.catch(() => {})
 }

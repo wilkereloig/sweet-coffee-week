@@ -4,7 +4,8 @@
    cena caem sempre no mesmo lugar. Motor: animacoes/aberturas.js. CSS: .scw-cenario, em scw-blocos.css.
 
    const { quadro, P, medidas, cena, pausa, olhar } = useAbertura('servida', 'texto para o leitor de tela', historia)
-   historia  a rolagem conduz: o quadro fica preso numa seção mais alta e as frases são [data-frase] (animacoes/historia.js)
+   historia  a rolagem conduz: o quadro fica preso numa seção mais alta e as frases são [data-frase] (animacoes/historia.js).
+             O bolo cai em imagem assim que a página abre; o desenho, que demora a montar, continua dele
    quadro  ref do elemento que tem o tamanho da cena
    P       as medidas em px, ou null antes da primeira conta; `medidas` = as mesmas em variáveis de CSS
    cena    o desenho, para pôr dentro do quadro; `pausa` = o botão, ou null quando não há o que pausar */
@@ -12,7 +13,7 @@ import React from 'react'
 import IconeSCW from '../IconeSCW'
 import { postura } from '../../animacoes/hero-postura.gerado.js'
 import { abrirNoSelo, ligarAbertura } from '../../animacoes/aberturas'
-import { cenaAbertura } from '../../data/imageLibrary'
+import { BOLO_ABERTURA, cenaAbertura } from '../../data/imageLibrary'
 
 const VERSAO = { servida: 'a', historia: 'h', sentados: 'b' }
 
@@ -39,6 +40,8 @@ export function useAbertura(nome, rotulo, historia = false) {
   const [toca, setToca] = React.useState(false)
   const [parada, setParada] = React.useState(false)
   const [fixa, setFixa] = React.useState(false)
+  const [veio, setVeio] = React.useState(false)
+  const [caiu] = React.useState(() => { let pronto; const p = new Promise((r) => { pronto = r }); return { p, pronto } })
 
   React.useLayoutEffect(() => {
     const el = quadro.current
@@ -56,20 +59,27 @@ export function useAbertura(nome, rotulo, historia = false) {
   }, [versao])
 
   React.useEffect(() => {
-    motor.current = ligarAbertura(caixa.current, nome, { aoTocar: setToca, aoDesistir: () => setFixa(true) }, selo.current, historia ? quadro.current : undefined)
-    return () => { motor.current.desliga(); motor.current = null; setToca(false); setParada(false) }
-  }, [nome, historia])
+    const tarde = setTimeout(caiu.pronto, 5000) // a imagem não veio: o desenho entra assim mesmo
+    motor.current = ligarAbertura(caixa.current, nome, { aoTocar: setToca, aoDesistir: () => setFixa(true) }, historia ? caiu.p : selo.current, historia ? quadro.current : undefined)
+    return () => { clearTimeout(tarde); motor.current.desliga(); motor.current = null; setToca(false); setParada(false) }
+  }, [nome, historia, caiu])
   React.useEffect(() => { motor.current?.refaz() }, [P])
 
   const medidas = P ? { '--s': P.s, ...Object.fromEntries(['g', 'f', 'mesa', 'base', 'acao', 'barra', 'cx', 'chao'].map((k) => [`--${k}`, `${P[k]}px`])) } : undefined
-  const foto = fixa && P && cenaAbertura(nome, P.pc ? 'pc' : 'cel')
+  const foto = fixa && P && cenaAbertura(nome, P.pc ? 'pc' : 'cel'), lugar = (f) => ({ left: P.cx + f.x * P.s, top: P.chao + f.y * P.s, width: f.w * P.s })
   return {
     quadro, P, medidas,
     olhar: (v) => motor.current?.olhar(v),
     cena: (
       <div ref={caixa} className={`scw-cenario scw-cenario--${nome}`} role="img" aria-label={rotulo} data-parada={fixa || undefined}>
         {P && <Barra P={P} />}
-        {foto && <img src={foto.src} alt="" style={{ left: P.cx + foto.x * P.s, top: P.chao + foto.y * P.s, width: foto.w * P.s }} />}
+        {historia && P && (
+          <span className="scw-cenario__bolo" data-veio={veio || undefined}>
+            {!foto && <i />}
+            <img src={BOLO_ABERTURA.src} alt="" fetchPriority="high" onLoad={() => setVeio(true)} onError={caiu.pronto} onAnimationEnd={caiu.pronto} style={lugar(BOLO_ABERTURA)} />
+          </span>
+        )}
+        {foto && <img src={foto.src} alt="" style={lugar(foto)} />}
       </div>
     ),
     pausa: toca ? (

@@ -109,6 +109,7 @@ async function historia () {
     const ver = async (n, espera) => {
       if (!(await p.locator('.hm-abre canvas').count())) return
       await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), paradas[n]); await p.waitForTimeout(espera)
+      if (!(await p.locator('.hm-abre canvas').count())) return // desistiu no meio: quem reprova é a última conferência
       const m = await p.evaluate(() => {
         const s = document.querySelector('.hm-abre'), r = (e) => e.getBoundingClientRect(), bate = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1
         const frases = [...s.querySelectorAll('[data-frase]')], vistas = frases.filter((e) => getComputedStyle(e).opacity > 0.02), linhas = vistas.flatMap((f) => [...f.children].map((e) => { const x = document.createRange(); x.selectNodeContents(e); return x.getBoundingClientRect() }))

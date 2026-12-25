@@ -1,11 +1,13 @@
 import React from 'react'
+import '../../docs/manual-marca/scw-forma.js'
 import IconeSCW from './IconeSCW'
 import { telasDaPagina, irParaTela } from '../hooks/useTelas'
 
 /*
  * GUIA DA NAVEGAÇÃO TELA A TELA (Wilker, 24/12/2026: "um guia de navegação de
  * forma sutil, com uma seta indicando para rolar a página").
- * Na abertura, uma seta embaixo, que some quando a pessoa rola. No computador,
+ * Na abertura, uma seta embaixo, que some quando a pessoa rola: a forma do selo, viva, e a seta que cai por dentro
+ * dela e volta pelo alto (Wilker, 25/12: "melhorar"). No computador,
  * da segunda tela em diante, a régua na lateral: um traço por tela e a seta da
  * próxima. No celular a régua não entra: a margem é do conteúdo.
  */
@@ -49,7 +51,8 @@ export default function GuiaTelas({ rota }) {
   return (
     <>
       <button type="button" className="scw-guia-seta" data-fora={atual > 0 ? '' : undefined} inert={atual > 0 ? '' : undefined} onClick={descer} aria-label={`Rolar para ${nomes[1]}`}>
-        <IconeSCW nome="seta-direita" tamanho={24} />
+        <scw-forma cor="var(--seta-forma)" ondas="13" />
+        <span className="scw-guia-seta__cai" aria-hidden="true"><i /><i /></span>
       </button>
       {nomes.length > 2 && (
         <nav className="scw-guia-regua" data-fora={atual === 0 ? '' : undefined} inert={atual === 0 ? '' : undefined} aria-label="Telas desta página">

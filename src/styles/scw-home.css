@@ -412,8 +412,7 @@
 .hm-caminho__passo.is-combo { --fundo: var(--scw-ciano); }
 .hm-caminho__passo.is-mesa { --fundo: var(--scw-laranja); }
 .hm-caminho__passo.is-premio { --fundo: var(--scw-roxo); }
-.scw-raiz .hm-caminho__foto > :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
-.hm-caminho__foto > svg { visibility: hidden; }
+.scw-raiz .hm-caminho__foto > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 .hm-caminho__foto > canvas { opacity: 0; transition: opacity 320ms ease-out; }
 .hm-caminho__foto[data-pronta] > canvas { opacity: 1; }
 .hm-caminho__fio { position: relative; margin: 18px 0 14px; }

@@ -31,7 +31,6 @@
 .scw-cenario--sentados { --ceu: var(--scw-roxo); }
 .scw-cenario--sentados[data-parada] { --ceu: var(--scw-roxo) calc(var(--chao) - 266px * var(--s)), #7A54B0 0, #7A54B0 calc(var(--chao) - 259px * var(--s)), #371661 0, #371661; } /* o mar */
 .scw-cenario :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.scw-cenario > svg:not(.scw-cenario__barra) { visibility: hidden; }
 .scw-cenario canvas { opacity: 0; transition: opacity 320ms var(--mo-ease); }
 .scw-cenario[data-pronta] canvas { opacity: 1; }
 .scw-cenario__barra { fill: var(--scw-roxo); }
@@ -41,6 +40,14 @@
 @media (max-width: 900px) { .scw-cenario--servida .scw-cenario__barra { fill: var(--scw-creme); } }
 @media (max-width: 900px) and (max-aspect-ratio: 13/10) { .scw-cenario--servida .scw-cenario__barra { z-index: 1; } }
 .scw-raiz .scw-cenario img { position: absolute; max-width: none; height: auto; animation: moSurge 420ms var(--mo-ease) both; }
+.scw-cenario__bolo { visibility: hidden; } /* a Home abre com ele caindo na mesa; o desenho entra por cima, igual, e segue dali */
+.scw-cenario__bolo[data-veio] { visibility: visible; }
+.scw-raiz .scw-cenario .scw-cenario__bolo img { transform-origin: 50% 97%; animation: none; }
+.scw-raiz .scw-cenario .scw-cenario__bolo[data-veio] img { animation: scw-bolo 660ms both; }
+.scw-cenario__bolo i { position: absolute; left: calc(var(--cx) - 164px * var(--s)); top: calc(var(--chao) - 21px * var(--s)); width: calc(380px * var(--s)); height: calc(54px * var(--s)); border-radius: 50%; background: #B80650; opacity: .8; }
+.scw-cenario__bolo[data-veio] i { animation: scw-bolo-sombra 660ms both; }
+@keyframes scw-bolo { 0% { transform: translateY(calc(-1 * var(--chao))); animation-timing-function: cubic-bezier(.5, .05, .9, .6); } 48% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .5, 1); } 60% { transform: scale(1.045, .925) rotate(-1.2deg); animation-timing-function: ease-in-out; } 78% { transform: scale(.985, 1.025) rotate(.7deg); animation-timing-function: ease-in-out; } 100% { transform: none; } }
+@keyframes scw-bolo-sombra { 0% { opacity: 0; transform: scale(.3); } 48%, 100% { opacity: .8; transform: none; } }
 .scw-cenario__pausa { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 78%, transparent); color: var(--scw-creme); cursor: pointer; animation: moSurge 420ms var(--mo-ease) both; }
 .scw-raiz .scw-cenario__pausa:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; }
 body:has(.scw-quadro) .scw-guia-seta { display: none; } /* os botões já levam à próxima tela */
