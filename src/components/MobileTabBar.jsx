@@ -11,7 +11,7 @@ import { IconeDuplo } from './IconeSCW'
  *
  * ⚠️ 27/08/2026 (pedido do Wilke): a cor da página deixou de pintar só o
  * ÍCONE ativo — agora pinta a BARRA INTEIRA. Antes, roxo (Awards) e marrom
- * (Apoiar) caíam num fallback amarelo em `pageColorDark()` porque sobre o
+ * (Apoiar) caíam num fallback amarelo porque sobre o
  * chocolate fixo davam 1,45:1/1,53:1, ilegíveis (§10.6). Virando a barra a
  * própria `--scw-pagina` e o ícone/rótulo `--scw-pagina-tinta` — o MESMO par
  * já testado AA no §6.2 (pior caso: laranja/chocolate 4,78:1) — o fallback

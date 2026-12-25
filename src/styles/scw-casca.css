@@ -1,49 +1,39 @@
 /* ============================================================================
    CASCA DO SITE: cabeçalho, abas, menu "Mais" e rodapé. Componentes: components/casca/index.jsx.
    Medidas que as páginas podem usar:
-   --cab-menu-pe  onde a cápsula do menu termina no alto da página (nenhum título acima disso)
+   --cab-menu-pe  onde o menu termina no alto da página (nenhum título acima disso)
    --cab-logo-pe  onde a logo grande termina (abertura: título 32 px abaixo)
    --cab-pe       onde a logo compacta termina, com a página rolada (seção: título 24 px abaixo = --tela-topo)
    ========================================================================= */
 @media (min-width: 901px) {
   .scw-raiz {
-    --cab-topo: 40px; --cab-topo-rolado: 14px; --cab-capsula: 52px;
+    --cab-topo: 18px; /* onde começam a logo e os ícones do menu: os dois alinhados pelo topo (Wilker, 25/12) */
+    --cab-item: 52px; --cab-ic: 26px;
     --cab-logo: clamp(84px, 7.2vw, 104px); --cab-logo-rolada: 56px;
-    --cab-menu-pe: calc(var(--cab-topo) + var(--cab-capsula));
-    --cab-logo-pe: calc(var(--cab-topo) + (var(--cab-capsula) + var(--cab-logo)) / 2);
-    --cab-pe: calc(var(--cab-topo-rolado) + (var(--cab-capsula) + var(--cab-logo-rolada)) / 2);
+    --cab-menu-pe: calc(var(--cab-topo) + (var(--cab-item) + var(--cab-ic)) / 2);
+    --cab-logo-pe: calc(var(--cab-topo) + var(--cab-logo));
+    --cab-pe: calc(var(--cab-topo) + var(--cab-logo-rolada));
     --tela-topo: clamp(92px, 11.8svh, 116px);
   }
-  .scw-raiz .pp-cab .scw-header__linha { padding-block: var(--cab-topo); }
-  .scw-raiz .pp-cab.is-rolado .scw-header__linha { padding-block: var(--cab-topo-rolado); }
-  .scw-raiz .pp-cab .scw-nav { min-height: var(--cab-capsula); }
-  .scw-raiz .pp-cab .scw-acesso-topo { min-height: var(--cab-capsula); }
-
-  /* Logo e menu no mesmo eixo, no alto e rolado. */
-  .scw-raiz .pp-cab .scw-marca, .scw-raiz .pp-cab.is-rolado .scw-marca {
-    top: calc(var(--cab-topo) + var(--cab-capsula) / 2); transform: translateY(-50%); scale: 1;
-    transition: top 420ms var(--mo-ease), opacity 320ms var(--mo-ease), visibility 0s;
-  }
-  .scw-raiz .pp-cab.is-rolado .scw-marca { top: calc(var(--cab-topo-rolado) + var(--cab-capsula) / 2); }
+  .scw-raiz .pp-cab .scw-header__linha, .scw-raiz .pp-cab.is-rolado .scw-header__linha { gap: 0; padding-block: calc(var(--cab-topo) - (var(--cab-item) - var(--cab-ic)) / 2); }
+  .scw-raiz .pp-cab .scw-marca, .scw-raiz .pp-cab.is-rolado .scw-marca { top: var(--cab-topo); transform: none; scale: 1; transition: opacity 320ms var(--mo-ease), visibility 0s; }
   .scw-raiz .pp-cab .scw-marca img { grid-area: 1 / 1; height: var(--cab-logo); transition: height 420ms var(--mo-ease), opacity 320ms var(--mo-ease); }
   .scw-raiz .pp-cab.is-rolado .scw-marca img { height: var(--cab-logo-rolada); }
 
-  /* O nome da página atual fica sempre; os outros, só no alto da página. */
+  /* Sem caixa: tinta, corpo aceso e traço vêm do fundo embaixo de cada item (casca/corDoMenu.js). */
+  .scw-raiz .pp-cab .scw-nav { gap: 0; padding: 0; background: none; }
+  .scw-raiz .pp-cab :is(.scw-nav a, .scw-acesso-topo) {
+    --ic-repouso: color-mix(in srgb, var(--menu-tinta, var(--scw-creme)) 46%, var(--menu-chao, var(--scw-choco)));
+    min-height: var(--cab-item); padding: 0 13px; border-radius: 0; background: none; color: var(--menu-tinta, var(--scw-creme)); font-style: normal;
+    transition: color 260ms var(--mo-ease), padding 620ms var(--mo-ease);
+  }
+  .scw-raiz .pp-cab :is(.scw-nav a, .scw-acesso-topo)::after { left: 13px; right: 13px; bottom: 6px; background: var(--menu-traco, var(--scw-amarelo)); }
   .scw-raiz .pp-cab .scw-nav__nome { transition: max-width 620ms var(--mo-ease), margin-left 620ms var(--mo-ease), opacity 320ms var(--mo-ease); }
-  .scw-raiz .pp-cab :is(.scw-nav a, .scw-acesso-topo) { padding-inline: 12px; transition: color 260ms var(--mo-ease), padding 620ms var(--mo-ease); }
-  .scw-raiz .pp-cab .scw-nav { gap: 0; }
-  .scw-raiz .pp-cab .scw-nav a.is-ativo { font-style: normal; }
-  .scw-raiz .pp-cab .scw-nav a.is-ativo .scw-nav__nome { max-width: 9em; margin-left: 8px; opacity: 1; }
-  .scw-raiz .pp-cab :is(.scw-nav a, .scw-acesso-topo)::after { left: 12px; right: 12px; bottom: 5px; }
-  .scw-raiz .pp-cab :is(a, button):focus-visible { border-radius: 26px; outline: 3px solid var(--scw-amarelo); outline-offset: -4px; }
-  .scw-raiz .pp-cab .scw-marca:focus-visible { border-radius: 12px; outline-offset: 4px; }
+  .scw-raiz .pp-cab .scw-nav--guia { padding-inline: 11px; } /* ícone 4 px maior, mesmo passo */
+  .scw-raiz .pp-cab :is(a, button):focus-visible { border-radius: 14px; outline: 3px solid currentColor; outline-offset: -4px; }
+  .scw-raiz .pp-cab .scw-marca:focus-visible { border-radius: 12px; outline-color: var(--scw-amarelo); outline-offset: 4px; }
 }
-@media (min-width: 1270px) {
-  .scw-raiz .pp-cab:not(.is-rolado) .scw-nav__nome { max-width: 9em; margin-left: 6px; opacity: 1; }
-  .scw-raiz .pp-cab:not(.is-rolado) :is(.scw-nav a, .scw-acesso-topo) { padding-inline: clamp(5px, calc((100vw - 1280px) * .06), 14px); }
-  .scw-raiz .pp-cab:not(.is-rolado) :is(.scw-nav a, .scw-acesso-topo)::after { left: clamp(5px, calc((100vw - 1280px) * .06), 14px); right: clamp(5px, calc((100vw - 1280px) * .06), 14px); }
-}
-@media (min-width: 1270px) and (max-width: 1360px) { .scw-raiz .pp-cab:not(.is-rolado) .scw-nav__nome { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .scw-raiz .pp-cab :is(.scw-nav a, .scw-acesso-topo) { transition: none; } }
 
 .pp-cab .scw-marca img:last-child { opacity: 0; }
 .pp-cab.is-claro .scw-marca img:last-child { opacity: 1; }

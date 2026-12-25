@@ -37,7 +37,7 @@
 .scw-trilho__quem strong { display: block; font: 900 clamp(19px, min(5.7cqw, 4.6cqh), 40px)/1.06 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; }
 .scw-raiz .scw-trilho__quem .scw-ig { max-width: 100%; min-height: 28px; margin: 0; color: inherit; font-size: clamp(15px, 1.15vw, 18px); overflow-wrap: anywhere; }
 
-/* O comando: a mesma cápsula chocolate do menu, no canto da foto. */
+/* O comando: uma cápsula chocolate, no canto da foto. */
 .scw-trilho__comando { position: absolute; z-index: 2; top: calc(var(--alto) - 56px - 16px); right: var(--ed-margem, 24px); display: flex; align-items: center; height: 56px; padding: 0 6px; border-radius: 28px; background: var(--scw-choco); color: var(--scw-creme); }
 .scw-raiz .scw-trilho__comando button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background-color 280ms var(--mo-ease); }
 .scw-trilho__comando .is-volta svg { rotate: 180deg; }

@@ -1015,7 +1015,7 @@ export const cenaGuia = (lado) => ({ src: `/images/guia/prova-${lado}.webp`, fim
     x, y, w = onde a imagem entra, na medida da cena. Geradas por scripts/animacoes/quadros-aberturas.mjs. */
 const CENAS_ABERTURA = {
   servida: { pc: { x: -448, y: -470, w: 810 }, cel: { x: -388, y: -450, w: 808 } },
-  sentados: { pc: { x: -470, y: -746, w: 1110 }, cel: { x: -469, y: -660, w: 1109 } },
+  sentados: { pc: { x: -470, y: -718, w: 1110 }, cel: { x: -469, y: -660, w: 1109 } },
 }
 export const cenaAbertura = (nome, lado) => ({ src: `/images/aberturas/${nome}-${lado}.webp`, ...CENAS_ABERTURA[nome][lado] })
 

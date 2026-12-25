@@ -218,15 +218,13 @@ html[data-sem-encaixe][data-sem-encaixe][data-sem-encaixe] { scroll-snap-type: n
 @media (min-width: 901px) { .scw-raiz .scw-guia-seta { bottom: calc(4px + var(--scw-aviso-h, 0px)); width: 36px; height: 36px; margin-left: -18px; } } /* no respiro do pé: não cobre card */
 
 /* ----------------------------------------------------------------------------
-   Menu sem sombra (Wilker, 24/12: "tira a sombra do menu"). Sai o degradê do
-   topo; os ícones ficam numa cápsula chocolate lisa, que lê sobre foto e sobre
-   fundo claro e some no chocolate.
+   Menu sem sombra (Wilker, 24/12) e sem caixa (Wilker, 25/12): os ícones ficam
+   soltos e tomam a cor que contrasta com o fundo (casca/corDoMenu.js).
    -------------------------------------------------------------------------- */
 .scw-raiz .scw-header .scw-header__veu, .scw-raiz .scw-header::before { display: none; }
 @media (min-width: 901px) {
   .scw-raiz .scw-header:not(.scw-header--so-acesso) .scw-header__linha { gap: 6px; }
-  .scw-raiz .scw-header .scw-nav { padding: 0 6px; border-radius: 26px; background: var(--scw-choco); }
-  .scw-raiz .scw-header:not(.scw-header--so-acesso) .scw-acesso-topo { border-radius: 26px; background: var(--scw-choco); }
+  .scw-raiz .scw-header--sem-nav .scw-acesso-topo { border-radius: 26px; background: var(--scw-choco); } /* publicação "só Participar": botão sozinho */
 }
 body:has(.scw-folha) .scw-guia-seta { opacity: 0 !important; pointer-events: none; } /* menu aberto por cima */
 /* A linha do cabeçalho é só arrumação: quem recebe o toque é o que está nela. */
@@ -242,7 +240,8 @@ body:has(.ed-abre) .scw-guia-regua { display: none; } /* Edições já tem a lin
   .scw-raiz .scw-nav__nome { transition: max-width 620ms var(--mo-ease), margin-left 620ms var(--mo-ease), opacity 320ms var(--mo-ease); }
   .scw-raiz :is(.scw-nav a, .scw-acesso-topo) { transition: color 260ms var(--mo-ease), padding 620ms var(--mo-ease); }
   .scw-menu-apresenta .scw-header:not(.scw-header--so-acesso) .scw-nav__nome { max-width: 9em; margin-left: 6px; opacity: 1; }
-  .scw-menu-apresenta .scw-raiz .scw-header:not(.scw-header--so-acesso) :is(.scw-nav a, .scw-acesso-topo) { padding-inline: clamp(4px, calc((100vw - 1280px) * .06), 14px); }
+  .scw-menu-apresenta .scw-raiz.scw-raiz .scw-header:not(.scw-header--so-acesso) :is(.scw-nav a, .scw-acesso-topo) { padding-inline: clamp(5px, calc((100vw - 1280px) * .06), 14px); }
+  .scw-menu-apresenta .scw-raiz.scw-raiz .scw-header:not(.scw-header--so-acesso) :is(.scw-nav a, .scw-acesso-topo)::after { left: clamp(5px, calc((100vw - 1280px) * .06), 14px); right: clamp(5px, calc((100vw - 1280px) * .06), 14px); }
   .scw-menu-apresenta .scw-raiz .scw-nav { gap: 0; }
 }
 .scw-menu-apresenta .scw-abas .scw-aba:not(.is-ativa) .scw-aba__rotulo { max-height: 14px; opacity: 1; }

@@ -107,9 +107,9 @@
   .scw-raiz .scw-pg--participar .scw-heroi-forma { padding-top: clamp(132px, 19svh, 190px); padding-bottom: 48px; }
   .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-abre__texto { max-width: min(760px, 41vw); }
   .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-abre__titulo { font-size: clamp(38px, min(4.6vw, 9.4svh), 92px); }
-  .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-abre__lead { font-size: clamp(17px, min(1.4vw, 2.7svh), 25px); }
-  .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-abre__forma { --lado: max(84vw, 1080px, 128svh); inset: 0; width: auto; aspect-ratio: auto; transform: none; }
-  .scw-raiz .scw-pg--participar .scw-heroi-forma scw-forma { position: absolute; left: 45vw; top: calc(50% - var(--lado) / 2); width: var(--lado); height: var(--lado); }
+  .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-abre__lead { max-width: 37vw; font-size: clamp(17px, min(1.4vw, 2.7svh), 25px); }
+  .scw-raiz .scw-pg--participar .scw-heroi-forma .scw-abre__forma { --lado: max(84vw, 1080px, 128svh); inset: calc(var(--cab-menu-pe) + 14px) 0 0; width: auto; aspect-ratio: auto; transform: none; }
+  .scw-raiz .scw-pg--participar .scw-heroi-forma scw-forma { position: absolute; left: 45vw; top: 0; /* a foto começa abaixo do menu, que não tem caixa (Wilker, 25/12) */ width: var(--lado); height: var(--lado); }
 }
 /* Celular: o quadro passa 140 px por baixo do texto (a onda corta antes): a foto
    sobe e as cabeças ficam à vista. */

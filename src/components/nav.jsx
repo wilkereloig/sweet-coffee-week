@@ -38,21 +38,6 @@ export const corFolha = (route) => COR_FOLHA[route] || COR_FOLHA.home
 
 export const pageColor = (route) => PAGE_COLORS[route] || PAGE_COLORS.home
 
-/** Variante para superfície ESCURA (rodapé, folha do menu, barra de abas):
- *  sobre chocolate, roxo dá 1,45:1 e marrom 1,53:1 — ilegível. Essas duas caem
- *  no amarelo (9,5:1), que é o que o PATCH 01 §1.1 manda usar para ESCREVER
- *  sobre chocolate. Laranja (4,78:1) e cyan (6,23:1) passam e ficam. */
-const MENU_ESCURO = {
-  home: '#FDBB1A', edicoes: '#FF4810', 'historico-awards': '#FDBB1A',
-  participar: '#01AFCC', apoiar: '#FDBB1A', contato: '#F8E4C1',
-  curiosidades: '#FDBB1A', guia: '#FEF0DD',
-}
-export const pageColorDark = (id) => MENU_ESCURO[id] || '#FDBB1A'
-
-/** Detalhe do ícone aberto sobre fundo escuro: nunca igual ao corpo (manual §09).
- *  Contato tem corpo bege, quase creme (1,11:1): detalhe magenta (3,4:1). */
-export const detalheEscuro = (id) => (id === 'contato' ? '#F10767' : '#FEF0DD')
-
 /* Marca do cabeçalho, da folha "mais" e do rodapé. O selo tem disco escuro
    (#381610) e letras creme — sobre o véu chocolate do header o disco some e
    ficam as letras; é o comportamento esperado da peça. */
@@ -70,17 +55,10 @@ export const NAV_LINKS = [
   { id: 'guia',              label: 'Guia da Doçura',   href: '/guia-da-docura',   ic: 'guia-docura', destaque: true },
 ]
 
-/** Passar o mouse mostra a cor da página — mas só amarelo e cyan têm contraste
- *  suficiente sobre o véu escuro; as demais caem no amarelo. */
-function hoverColor(id) {
-  const tom = pageColor(id).menu
-  return tom === '#FDBB1A' || tom === '#01AFCC' ? tom : '#FDBB1A'
-}
-
 /* Chave do "Painel SCW" — adaptador do registro de ícones (v3): desenho
    "chave", 20px, mesmo nas três entradas (topo, folha, diálogo). */
-export function ChaveIcon({ tamanho = 24 }) {
-  return <IconeDuplo nome="usuario" cor="currentColor" cor2="#FDBB1A" tamanho={tamanho} />
+export function ChaveIcon({ tamanho = 26 }) {
+  return <IconeDuplo nome="usuario" cor="currentColor" cor2="var(--menu-viva, #FDBB1A)" tamanho={tamanho} />
 }
 
 /*
@@ -107,38 +85,28 @@ export function AcessoTopo({ onOpenAccess, accessOpen }) {
 }
 
 /*
- * NavPrincipal — os seis links do menu de desktop. Uma peça para os dois
- * cabeçalhos (o do site e o próprio de Edições), que repetiam a marcação e já
- * tinham divergido: o de Edições usava a cor crua da página no hover, e roxo e
- * marrom somem sobre o chocolate da cápsula (§6.2). `aoNavegar(href)` devolve o
- * handler de clique de cada cabeçalho.
+ * NavPrincipal — os links do menu de computador. Sem caixa (Wilker, 25/12/2026): as cores de cada item vêm do
+ * fundo que está embaixo dele (casca/corDoMenu.js); `data-cor` é a cor da página do item, usada no ícone aceso e no traço
+ * quando contrasta. `aoNavegar(href)` devolve o handler de clique do cabeçalho.
  */
 export function NavPrincipal({ route, aoNavegar }) {
   return (
     <nav className="scw-nav" aria-label="Navegação principal">
       {NAV_LINKS.map((l) => {
         const ativo = route === l.id
-        const c = pageColor(l.id)
         return (
           <a
             key={l.id}
             href={l.href}
             className={[ativo && 'is-ativo', l.destaque && 'scw-nav--guia'].filter(Boolean).join(' ') || undefined}
+            data-cor={pageColor(l.id).menu}
             aria-current={ativo ? 'page' : undefined}
             onClick={ativo ? (e) => e.preventDefault() : aoNavegar(l.href)}
             onPointerEnter={() => precarregar(l.id)}
             onFocus={() => precarregar(l.id)}
-            style={{
-              '--scw-nav-cor': pageColorDark(l.id),
-              '--scw-nav-tinta': c.tinta,
-              '--scw-nav-hover': hoverColor(l.id),
-            }}
           >
-            {/* Fundo escuro (véu): ícone creme; na página aberta fica só o ícone, na cor dela.
-                Guia da Doçura: maior e sempre cheio, granulado magenta (manual B1). */}
-            {l.destaque
-              ? <IconeDuplo nome={l.ic} cor="#FEF0DD" cor2="#F10767" tamanho={32} />
-              : <IconeDuplo nome={l.ic} cor={ativo ? pageColorDark(l.id) : '#FEF0DD'} cor2={ativo ? detalheEscuro(l.id) : '#FDBB1A'} />}
+            {/* Guia da Doçura: maior e sempre cheio (manual B1). */}
+            <IconeDuplo nome={l.ic} cor="currentColor" cor2="var(--menu-viva)" tamanho={l.destaque ? 30 : 26} />
             <span className="scw-nav__nome">{l.label}</span>
           </a>
         )

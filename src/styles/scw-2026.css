@@ -148,8 +148,7 @@ body.route-contato         { --scw-pagina: #F10767; --scw-pagina-tinta: #3D1308;
 /* Roxo (1,45:1) e marrom (1,53:1) não existem como TINTA sobre chocolate.
    Quando a cor dessas duas páginas aparece dentro de seção chocolate, ela entra
    como chapa com anel de creme — nunca como cor de texto (PATCH 01 §1.1).
-   Para ESCREVER sobre chocolate essas páginas usam --scw-amarelo (9,5:1); é o
-   que pageColorDark() já devolve em nav.jsx. */
+   Para ESCREVER sobre chocolate essas páginas usam --scw-amarelo (9,5:1). */
 body.route-historico-awards .scw-secao--choco .scw-pill--pagina,
 body.route-apoiar .scw-secao--choco .scw-pill--pagina {
   color: var(--scw-creme);
@@ -706,7 +705,7 @@ body { margin: 0; }
   font-size: 14px;
 }
 /* Menu M3 (Wilker, 11/12): sem chapa; traço grosso de ponta redonda na cor da
-   página, cresce do centro; a página atual leva o traço inteiro + itálico. */
+   página, cresce do centro; a página atual leva o traço inteiro. */
 .scw-nav a {
   position: relative;
   display: inline-flex;
@@ -717,7 +716,7 @@ body { margin: 0; }
   font: 700 14px/1.4 var(--scw-font-ui);
   font-style: normal;
   text-transform: lowercase;
-  color: rgba(255, 244, 236, .92);
+  color: var(--menu-tinta, var(--scw-creme));
   cursor: pointer;
   transition: color var(--mo-rapido) var(--mo-ease, ease-out);
 }
@@ -729,16 +728,12 @@ body { margin: 0; }
   bottom: 4px;
   height: 4px;
   border-radius: 4px;
-  background: var(--scw-nav-cor);
+  background: var(--menu-traco, var(--scw-amarelo));
   transform: scaleX(0);
   transition: transform var(--mo-rapido) cubic-bezier(.2, .8, .2, 1);
 }
 @media (hover: hover) {
   .scw-nav a:hover::after { transform: scaleX(.5); }
-}
-.scw-nav a.is-ativo {
-  color: var(--scw-nav-cor);
-  font-style: italic;
 }
 .scw-nav a.is-ativo::after { transform: scaleX(1); }
 /* Ícone em dois estados: src/components/icones-scw/icones.css. */

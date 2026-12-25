@@ -18,8 +18,8 @@ import '../../styles/paginas/casas.css'
 
 /* As duas equipes premiadas, com o centro dos rostos medido (cas-100): ninguém perde a testa no celular. */
 const FOTOS = [
-  { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', foco: [0.5, 0.43] },
-  { src: '/images/awards-entrega/02.jpg', alt: 'Equipe d’O Maestro Café reunida com os prêmios do Sweet Awards do Sweet & Coffee Week', foco: [0.5, 0.42] },
+  { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', foco: [0.5, 0.42] },
+  { src: '/images/awards-entrega/02.jpg', alt: 'Equipe d’O Maestro Café reunida com os prêmios do Sweet Awards do Sweet & Coffee Week', foco: [0.44, 0.35] },
 ]
 /* No celular a logo fica em cima da foto: os rostos descem para baixo dela. */
 const FOTOS_CEL = [{ ...FOTOS[0], foco: [0.5, 0.385] }, { ...FOTOS[1], foco: typeof innerHeight === 'number' && innerHeight < 600 ? [0.47, 0.38] : [0.56, 0.36] }]

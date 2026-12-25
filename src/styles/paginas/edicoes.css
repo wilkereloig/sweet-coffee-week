@@ -55,16 +55,16 @@ body:has(.pp-edicoes) :is(.scw-guia-seta, .scw-guia-regua) { display: none; }
    ========================================================================= */
 @media (min-width: 901px) {
   /* Alinhada à margem, com o respiro das outras páginas em cima. */
-  .scw-raiz .pp-cab .scw-marca-edicao { top: 30px; }
+  .scw-raiz .pp-cab .scw-marca-edicao { top: var(--cab-topo); }
   .scw-raiz .scw-marca-edicao img { object-position: 0 50%; }
 
-  .scw-raiz .pp-edicoes .pp-edicoes-ed[data-tela] { --faixa: clamp(74px, 11svh, 92px); --lat: clamp(24px, 2.6vw, 60px); --menu: 471px; /* largura da cápsula do menu, com a página rolada */
+  .scw-raiz .pp-edicoes .pp-edicoes-ed[data-tela] { --faixa: clamp(74px, 11svh, 92px); --lat: clamp(24px, 2.6vw, 60px); --menu: 424px; /* largura do menu recolhido */ --cab-pe: 68px; /* aqui só o menu passa por cima do conteúdo; a logo mora no painel da cor */
     --painel: clamp(300px, 29vw, 640px);
     --livre: calc(100vw - var(--painel) - var(--lat) - var(--menu) - var(--ed-margem) - 28px); /* entre o painel e o menu */
     grid-template-columns: var(--painel) minmax(0, 1fr); }
 
   /* --- o painel da cor: logo (no cabeçalho), ano, tema e abas --- */
-  .pp-edicoes-lado { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; padding: calc(30px + var(--ed-logo) + clamp(18px, 3.8svh, 44px)) var(--lat) var(--pe) var(--ed-margem); background: var(--ed-cor); color: var(--ed-tinta); }
+  .pp-edicoes-lado { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; padding: calc(var(--cab-topo) + var(--ed-logo) + clamp(24px, 4.4svh, 52px)) var(--lat) var(--pe) var(--ed-margem); background: var(--ed-cor); color: var(--ed-tinta); }
   .pp-edicoes-lado > * { opacity: var(--mostra); translate: 0 calc((1 - var(--mostra)) * 24px); }
   .scw-raiz .pp-edicoes-ano { margin: 0 0 0 -.03em; font: 900 clamp(80px, min(8.6vw, 16.4svh), 196px)/.8 var(--scw-font-slab); letter-spacing: -.06em; color: var(--ed-ano); }
   .scw-raiz .pp-edicoes-lado h2 { margin: clamp(12px, 2.4svh, 26px) 0 0; font: 900 clamp(25px, min(2.3vw, 4.6svh), 50px)/1.03 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; }

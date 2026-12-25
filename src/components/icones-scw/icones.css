@@ -6,7 +6,7 @@
 .ic-duplo { display: inline-flex; flex: 0 0 auto; }
 
 /* Tom de repouso por superfície: mistura do traço com o fundo, sempre opaca. */
-.scw-nav, .scw-acesso-topo { --ic-repouso: #D2AE98; }
+.scw-nav, .scw-acesso-topo { --ic-repouso: #D2AE98; } /* no site, tinta e fundo de cada item: scw-casca.css */
 .scw-podio__aba { --ic-repouso: color-mix(in srgb, currentColor 50%, var(--podio-chao, var(--scw-roxo))); }
 .scw-ed-podio { --podio-chao: var(--scw-choco); }
 .scw-abas, .scw-folha { --ic-repouso: color-mix(in srgb, currentColor 48%, var(--folha-cor, var(--scw-pagina, var(--scw-choco)))); }

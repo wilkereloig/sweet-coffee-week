@@ -14,6 +14,7 @@ import { irParaTela } from '../../hooks/useTelas'
 import { abrirPreferencias } from '../../lib/consentimento'
 import IconeSCW, { IconeDuplo } from '../IconeSCW'
 import IconeSite from '../IconeSite'
+import { pintarMenu } from './corDoMenu'
 
 const LETTERING_CREME = '/images/scw-lettering-creme.svg'
 const [CHOCO, CREME, AMARELO, MAGENTA] = ['#3D1308', '#FEF0DD', '#FDBB1A', '#F10767']
@@ -25,8 +26,9 @@ const aoIr = (navigate, href, depois) => (e) => { e.preventDefault(); navigate(h
 const useAqui = (route) => (route === 'nao-encontrada' ? null : route)
 
 /* ------------------------------------------------------------ cabeçalho ---
-   Nomes à vista enquanto a pessoa está no alto da página; ao rolar, recolhem e só o da página atual fica.
-   Logo no centro do menu nos dois estados. Sobre creme e bege, o lettering chocolate (regra do manual);
+   Sem caixa: cada item toma a cor que contrasta com o fundo embaixo dele (corDoMenu.js). Os nomes aparecem ao
+   abrir o site, ficam 3,2 s e recolhem todos; depois, só no mouse e no foco (Wilker, 25/12).
+   Logo e menu alinhados pelo topo. Sobre creme e bege, o lettering chocolate (regra do manual);
    nos outros fundos, o selo. Com o rodapé na tela, a logo do alto sai: a do rodapé já está ali. */
 const CLAROS = ['rgb(254, 240, 221)', 'rgb(248, 228, 193)', 'rgb(255, 255, 255)']
 function fundoSobALogo(logo) {
@@ -43,8 +45,18 @@ function fundoSobALogo(logo) {
 export function Cabecalho({ route, path, navigate, onOpenAccess, accessOpen }) {
   const [v, setV] = React.useState({ rolado: false, marca: null, claro: false, rodape: false })
   const logo = React.useRef(null), aqui = useAqui(route)
-  /* Quem abre e recolhe os nomes é a posição da página, não o tempo. */
-  React.useLayoutEffect(() => document.documentElement.classList.remove('scw-menu-apresenta'), [])
+  React.useEffect(() => { const t = setTimeout(() => document.documentElement.classList.remove('scw-menu-apresenta'), 3200); return () => clearTimeout(t) }, [])
+  /* As cores do menu seguem a rolagem, no máximo dez vezes por segundo, e conferem de novo quando tudo assenta. */
+  React.useLayoutEffect(() => {
+    let vez = 0, fim = 0, ultima = 0
+    const pintar = () => { vez = 0; ultima = performance.now(); pintarMenu(logo.current.closest('.scw-header')) }
+    const pedir = () => { if (!vez) vez = setTimeout(pintar, Math.max(0, 100 - (performance.now() - ultima))); clearTimeout(fim); fim = setTimeout(pintar, 480) }
+    pintar()
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir, true); addEventListener('scw-fundo', pedir) // scw-fundo: um desenho mudou de cor debaixo do menu
+    const troca = new MutationObserver(pedir); troca.observe(document.querySelector('main') || document.body, { childList: true })
+    const aberto = new MutationObserver(pedir); aberto.observe(document.documentElement, { attributeFilter: ['class'] })
+    return () => { clearTimeout(vez); clearTimeout(fim); removeEventListener('scroll', pedir); removeEventListener('resize', pedir); removeEventListener('load', pedir, true); removeEventListener('scw-fundo', pedir); troca.disconnect(); aberto.disconnect() }
+  }, [route, path])
   React.useEffect(() => {
     let pedido = 0
     const medir = () => {
