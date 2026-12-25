@@ -1,9 +1,9 @@
-/* Casas (a entrada do Guia): a pergunta e a busca, os tipos, as novas, a temporada do momento,
+/* Casas (a entrada do Guia): a pergunta e a busca, os tipos ou as ocasiões, as novas, a temporada do momento,
    as ocasiões e os roteiros. Nada de "aberto agora": horário quem diz é a casa, no Google. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
 import { APP, INICIO as T, TIPOS, OCASIOES, TEMPORADA } from '../../../data/conteudo/guiaApp'
-import { temporadaDeHoje, diaMes, semMovimento } from '../nucleo'
+import { temporadaDeHoje, diaMes, gravarFiltro, link, semMovimento } from '../nucleo'
 import { Acao, CartaoCasa, Ir, CHOCO, DET } from '../partes'
 import { Cena } from '../Cena'
 
@@ -31,44 +31,103 @@ function Novas({ casas, total, lista, alternar }) {
   )
 }
 
-/** A pergunta do balcão: atrás dele passam oito cenários, um para cada tipo de casa. O tipo aceso é o do
-    cenário à vista; o mouse ou o foco num tipo traz o cenário dele; tocar ou arrastar o desenho passa ao seguinte. */
-const BALCAO = { pc: { lado: 0.72 }, cel: {} }
-function Abertura() {
+/** A pergunta do balcão, com dois jeitos de escolher: por tipo de casa (oito cenários) ou por ocasião (seis). O item aceso é o do
+    cenário à vista; o mouse ou o foco num item traz o cenário dele; tocar ou arrastar o desenho passa ao seguinte.
+    O jeito escolhido fica no endereço (`por=ocasiao`): quem volta de uma casa encontra a barra como deixou. */
+const BALCAO = { pc: { lado: 0.715, vaga: 0.57 }, cel: {} }
+const JEITOS = { tipo: { itens: TIPOS, nome: 'hoje', alt: T.cena, nav: T.tipos }, ocasiao: { itens: OCASIOES, nome: 'ocasiao', alt: T.cenaOcasiao, nav: T.ocasioes } }
+const CORTINA = 760 // ms; o mesmo tempo de gd-cortina em scw-guia.css
+
+/** A imagem parada do outro jeito, já decodificada: a cortina nunca abre sobre um vazio. */
+const chamaFoto = (nome) => {
+  const foto = new Image()
+  foto.src = `/images/guia/app/${nome}-${window.matchMedia('(min-width: 901px)').matches ? 'pc' : 'cel'}${semMovimento() ? '-fim' : ''}.webp`
+  return Promise.race([foto.decode().catch(() => {}), new Promise((r) => { setTimeout(r, 900) })])
+}
+
+function Abertura({ endereco }) {
+  const doEndereco = endereco.q.get('por') === 'ocasiao' ? 'ocasiao' : 'tipo'
   const secao = React.useRef(null)
-  const tipos = React.useRef(null)
-  const manda = React.useRef(null)
+  const itens = React.useRef(null)
+  const manda = { tipo: React.useRef(null), ocasiao: React.useRef(null) }
+  const vista = React.useRef({ tipo: { i: 0, claro: false }, ocasiao: { i: 0, claro: true } })
   const mexeu = React.useRef(false)
+  const [por, setPor] = React.useState(doEndereco) // o jeito marcado na chave
+  const [cena, setCena] = React.useState(doEndereco) // o jeito da cena na frente
+  const [montadas, setMontadas] = React.useState([doEndereco])
+  const [saindo, setSaindo] = React.useState(null)
   const [agora, setAgora] = React.useState('')
-  const acende = (i, claro) => {
+  const naFrente = React.useRef(doEndereco)
+
+  const mostra = React.useCallback(() => {
+    const { i, claro } = vista.current[naFrente.current]
     secao.current?.toggleAttribute('data-claro', claro)
-    ;[...tipos.current?.children ?? []].forEach((a, j) => a.toggleAttribute('data-frente', j === i))
-    if (mexeu.current) { mexeu.current = false; setAgora(TIPOS[i].id) } // o leitor de tela só ouve a troca que a pessoa pediu
+    ;[...itens.current?.children ?? []].forEach((a, j) => a.toggleAttribute('data-frente', j === i))
+  }, [])
+  const acende = (jeito, i, claro) => {
+    vista.current[jeito] = { i, claro }
+    if (jeito !== naFrente.current) return
+    mostra()
+    if (mexeu.current) { mexeu.current = false; setAgora(JEITOS[jeito].itens[i].id) } // o leitor de tela só ouve a troca que a pessoa pediu
   }
+
+  const troca = React.useCallback((jeito) => {
+    if (jeito === naFrente.current) return
+    const de = naFrente.current
+    naFrente.current = jeito
+    setPor(jeito)
+    chamaFoto(JEITOS[jeito].nome).then(() => {
+      if (naFrente.current !== jeito) return
+      setMontadas((m) => (m.includes(jeito) ? m : [...m, jeito]))
+      setCena(jeito)
+      setSaindo(semMovimento() ? null : de)
+    })
+  }, [])
+  React.useEffect(() => { troca(doEndereco) }, [doEndereco, troca])
+  React.useLayoutEffect(mostra, [por, mostra])
+  React.useEffect(() => {
+    if (!saindo) return undefined
+    const k = setTimeout(() => setSaindo(null), CORTINA)
+    return () => clearTimeout(k)
+  }, [saindo, cena])
+
+  const { itens: lista, nav } = JEITOS[por]
   return (
     <section ref={secao} className="gd-abre" aria-labelledby="gd-abre-t">
-      <Cena nome="hoje" alt={T.cena} pc={BALCAO.pc} cel={BALCAO.cel} aoPassar={acende} comando={manda} passar={{ rotulo: T.passar, ao: () => { mexeu.current = true } }} />
+      {montadas.map((j) => (
+        <div key={j} className={`gd-abre__cena${j === cena ? ` is-frente${saindo ? ` is-${j}` : ''}` : ''}`} hidden={j !== cena && j !== saindo}>
+          <Cena nome={JEITOS[j].nome} alt={JEITOS[j].alt} pc={BALCAO.pc} cel={BALCAO.cel} aoPassar={(i, claro) => acende(j, i, claro)} comando={manda[j]} passar={{ rotulo: T.passar, ao: () => { mexeu.current = true } }} />
+        </div>
+      ))}
       <h1 id="gd-abre-t">{T.titulo}</h1>
       <Ir tela="explorar" params={{ foco: 1 }} className="gd-busca"><IconeSCW nome="busca" cor={CHOCO} cor2={DET} tamanho={24} /><span>{APP.buscar}</span></Ir>
-      <nav ref={tipos} className="gd-tipos" aria-label={T.tipos} onPointerLeave={() => manda.current?.(-1)} onBlur={() => manda.current?.(-1)}>
-        {TIPOS.map((t, i) => (
-          <Ir key={t.id} tela="explorar" params={{ tipo: t.id }} className="ic-anima"
-            onPointerEnter={(e) => { if (e.pointerType === 'mouse') manda.current?.(i) }} onFocus={() => manda.current?.(i)}>
-            <IconeSCW nome={t.desenho} cor="currentColor" cor2={DET} tamanho={34} />{t.id}
-          </Ir>
-        ))}
-      </nav>
+      <div className="gd-escolha">
+        <div className="gd-por" role="group" aria-label={T.por.rotulo} data-por={por}>
+          {Object.keys(JEITOS).map((j) => (
+            <button key={j} type="button" aria-pressed={por === j} onPointerEnter={() => chamaFoto(JEITOS[j].nome)}
+              onClick={() => { troca(j); gravarFiltro(link('inicio', { por: j === 'tipo' ? '' : j })) }}>{T.por[j]}</button>
+          ))}
+        </div>
+        <nav key={por} ref={itens} className={`gd-tipos gd-tipos--${por}`} aria-label={nav} onPointerLeave={() => manda[por].current?.(-1)} onBlur={() => manda[por].current?.(-1)}>
+          {lista.map((t, i) => (
+            <Ir key={t.id} tela="explorar" params={{ [por === 'tipo' ? 'tipo' : 'para']: t.id }} className="ic-anima" style={{ '--i': i }}
+              onPointerEnter={(e) => { if (e.pointerType === 'mouse') manda[por].current?.(i) }} onFocus={() => manda[por].current?.(i)}>
+              <IconeSCW nome={t.desenho} cor="currentColor" cor2={DET} tamanho={34} />{t.id}
+            </Ir>
+          ))}
+        </nav>
+      </div>
       <p className="gd-sr" role="status">{agora}</p>
     </section>
   )
 }
 
-export default function Inicio({ dados, lista, alternar }) {
+export default function Inicio({ dados, endereco, lista, alternar }) {
   const casa = (id) => dados.casas.find((c) => c.id === id)
   const temporada = temporadaDeHoje(dados.temporadas)
   return (
     <div className="gd-inicio">
-      <Abertura />
+      <Abertura endereco={endereco} />
 
       <Novas casas={dados.novas.map(casa)} total={dados.casas.length} lista={lista} alternar={alternar} />
 

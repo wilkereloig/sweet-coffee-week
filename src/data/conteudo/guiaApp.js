@@ -36,7 +36,7 @@ export const DEMO = {
   folha: 'Telas do Guia',
   texto: 'Tudo aqui é exemplo: casas, fotos e endereços. Nada é enviado.',
   grupos: [
-    { nome: 'Achar uma casa', telas: [['Casas', 'inicio'], ['Busca e filtros', 'explorar'], ['Mapa', 'mapa'], ['Página da casa', 'casa', { id: 'mare-mansa' }], ['Roteiro', 'roteiro', { id: 'zona-sul' }], ['Temporada', 'temporada']] },
+    { nome: 'Achar uma casa', telas: [['Casas', 'inicio'], ['Casas, por ocasião', 'inicio', { params: { por: 'ocasiao' } }], ['Busca e filtros', 'explorar'], ['Mapa', 'mapa'], ['Página da casa', 'casa', { id: 'mare-mansa' }], ['Roteiro', 'roteiro', { id: 'zona-sul' }], ['Temporada', 'temporada']] },
     { nome: 'Guardar e visitar', telas: [['Quero ir', 'quero-ir'], ['Meus carimbos', 'carimbos'], ['Carimbo ganho', 'carimbado', { id: 'mare-mansa' }]] },
     { nome: 'Para as casas', telas: [['Como avaliamos', 'como-avaliamos'], ['Pedir a prova', 'pedir'], ['Pedido recebido', 'pedido-recebido']] },
     { nome: 'Quando algo muda', telas: [['Casa que saiu do Guia', 'casa', { id: 'salgaderia-esquina' }], ['Endereço errado', 'casa', { id: 'nao-existe' }]] },
@@ -80,8 +80,11 @@ export const NOME_DO_SELO = Object.fromEntries(SELOS.map((s) => [s.id, s.nome]))
 
 export const INICIO = {
   titulo: 'O que vai ser hoje?',
+  por: { rotulo: 'Escolher por', tipo: 'Tipo de casa', ocasiao: 'Ocasião' },
   tipos: 'Tipos de casa',
+  ocasioes: 'Ocasiões',
   cena: 'Um balcão com oito cenários que se revezam: baleiro e brigadeiro, café coado, bolo de andares, bolo de rolo na cozinha, pão no forno a lenha, sorvete na praia, fonte de chocolate e barraca de tapioca à noite.',
+  cenaOcasiao: 'Um balcão com seis cenários que se revezam: cuscuz e café ao nascer do sol, bolo com calda na varanda, sanduíche na praça, festa de aniversário com balões, caixa de presente com laço e bolo de casamento sob um arco de flores.',
   passar: 'Ver o próximo cenário',
   novas: 'Novas no Guia',
   anterior: 'Casas anteriores',

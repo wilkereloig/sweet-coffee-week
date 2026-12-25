@@ -1,7 +1,7 @@
 /* Uma cena desenhada do Guia: a imagem parada já nasce no lugar e a animação entra por cima,
    na mesma medida (animacoes/guia-quadro). `pc` e `cel` = enquadramento de cada tamanho de
-   tela, em objetos fixos do módulo; quem envolve a cena recebe em `--linha` onde passa a borda
-   do balcão; `valor` = quantos docinhos há na caixa. A cena da entrada (hoje) troca de cenário e conversa com a
+   tela, em objetos fixos do módulo; quem envolve a cena (na entrada, a seção) recebe em `--linha` onde
+   passa a borda do balcão; `valor` = quantos docinhos há na caixa. As cenas da entrada (hoje, por tipo de casa, e ocasiao) trocam de cenário e conversam com a
    tela: `aoPassar(i, claro)` diz qual está à vista, `comando.current(v)` manda nela e `passar` = { rotulo, ao } põe um
    botão sobre o desenho: tocar passa ao próximo, arrastar vai e volta. Motor: animacoes/cenaGuia.js. */
 import React from 'react'
@@ -13,7 +13,7 @@ import { APP } from '../../data/conteudo/guiaApp'
 import { RECORTE } from './recortes'
 import { semMovimento } from './nucleo'
 
-const DESENHO = { hoje: 'hojeGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', guardar: 'guardarGuia', saiu: 'saiuGuia' }
+const DESENHO = { hoje: 'hojeGuia', ocasiao: 'ocasiaoGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', guardar: 'guardarGuia', saiu: 'saiuGuia' }
 const PADRAO = {}
 
 export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, comando, passar }) {
@@ -26,6 +26,7 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
   const [viva, setViva] = React.useState(false)
   const passa = React.useRef(aoPassar)
   const dedo = React.useRef(null)
+  const pedido = React.useRef(undefined) // o que a tela pediu antes de o desenho ficar pronto
   const lado = useMidia('(min-width: 901px)') ? 'pc' : 'cel'
   const opcoes = lado === 'pc' ? pc : cel
   quantos.current = valor
@@ -42,7 +43,7 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
       if (nova.join() === medida) return
       medida = nova.join()
       nova.slice(0, 3).forEach((v, i) => el.style.setProperty(['--x', '--y', '--w'][i], `${v}px`))
-      el.parentElement.parentElement.style.setProperty('--linha', `${nova[3]}px`)
+      ;(el.closest('.gd-abre') ?? el.parentElement.parentElement).style.setProperty('--linha', `${nova[3]}px`)
       motor.current?.refaz()
     }
     mede()
@@ -51,8 +52,16 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
     ro.observe(el)
     motor.current = ligarCena(el, {
       importar: () => import('../../animacoes/guia-cenas.gerado.js'),
-      criar: (M, svg) => M[DESENHO[nome]](svg, { ...opcoes, n: quantos.current, calmo: semMovimento(), avisa: (i, claro) => passa.current?.(i, claro) }),
-      aoTocar: (sim) => { setTocando(sim); if (sim) { setViva(true); if (quantos.current !== undefined) motor.current?.valor(quantos.current) } },
+      criar: (M, svg, cede) => M[DESENHO[nome]](svg, { ...opcoes, amplo: lado === 'pc', n: quantos.current, calmo: semMovimento(), avisa: (i, claro) => passa.current?.(i, claro) }, cede),
+      jaNaTela: Boolean(comando),
+      aoTocar: (sim) => {
+        setTocando(sim)
+        if (!sim) return
+        setViva(true)
+        const v = quantos.current ?? pedido.current
+        pedido.current = undefined
+        if (v !== undefined) motor.current?.valor(v)
+      },
       aoDesistir: () => setDesistiu(true),
     })
     return () => { cancelAnimationFrame(quadro); ro.disconnect(); motor.current?.desliga(); motor.current = null; setTocando(false); setParada(false); setViva(false) }
@@ -61,7 +70,7 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, co
   React.useEffect(() => { if (valor !== undefined) motor.current?.valor(valor) }, [valor])
   React.useEffect(() => {
     if (!comando) return undefined
-    comando.current = (v) => motor.current?.valor(v)
+    comando.current = (v) => { pedido.current = v; motor.current?.valor(v) }
     return () => { comando.current = null }
   }, [comando])
 
