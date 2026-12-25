@@ -44,7 +44,7 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 :is(.ed-edicao, .ed-cartao)[data-cor='choco'] { --ed-cor: var(--scw-choco); --ed-tinta: var(--scw-creme); --ed-ano: var(--scw-laranja); }
 
 /* O objeto desenhado de cada edição (Objeto.jsx), na linha dos anos, na barra e na folha do celular. */
-.ed-objeto { flex: none; display: block; width: var(--o, 44px); height: var(--o, 44px); background: url('/images/edicoes/cenarios/objetos.webp') no-repeat; }
+.ed-objeto { flex: none; display: block; width: var(--o, 44px); height: var(--o, 44px); background-repeat: no-repeat; }
 
 /* --- a linha dos anos é uma vitrine: um objeto por edição, pousado na prateleira, e o ano na beira dela --- */
 .ed-regua { position: sticky; bottom: var(--ed-abas); z-index: 5; height: var(--ed-regua); background: var(--scw-choco); color: var(--scw-creme); }

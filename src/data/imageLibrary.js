@@ -1241,3 +1241,8 @@ export function instagramDaMarca(nome) {
   const bruto = String(p.instagram || casa?.instagram || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '')
   return bruto ? { arroba: `@${bruto}`, href: `https://www.instagram.com/${bruto}/` } : null
 }
+
+/** Cenário desenhado de uma edição (Wilker, 25/12/2026): `lado` = computador, `topo` = celular, `mini` = prévia da linha dos anos.
+    Imagens feitas por scripts/animacoes/quadros-edicoes.mjs; `objetosDasEdicoes` é a tira com um objeto por edição. */
+export const cenarioDaEdicao = (code, modo) => `/images/edicoes/cenarios/${code}-${modo}.webp`
+export const objetosDasEdicoes = '/images/edicoes/cenarios/objetos.webp'

@@ -1,7 +1,7 @@
 import React from 'react'
 import { PAGINA } from '../../../data/conteudo/edicoes'
 import { ANOS } from '../acervo'
-import { PASTA_CENARIO } from './Cenario'
+import { cenarioDaEdicao } from '../../../data/imageLibrary'
 import { Objeto } from './Objeto'
 
 /*
@@ -48,7 +48,7 @@ export const Regua = React.forwardRef(function Regua({ atual, ir }, ref) {
       </ol>
       {vista && (
         <div className="ed-previa" data-aberta={aberta ? '' : undefined} style={{ '--x': `${vista.x}px` }} aria-hidden="true">
-          <figure><img key={vista.e.code} src={`${PASTA_CENARIO}/${vista.e.code}-mini.webp`} alt="" width="480" height="360" decoding="async" /></figure>
+          <figure><img key={vista.e.code} src={cenarioDaEdicao(vista.e.code, 'mini')} alt="" width="480" height="360" decoding="async" /></figure>
           <b>{vista.e.tema}</b>
         </div>
       )}

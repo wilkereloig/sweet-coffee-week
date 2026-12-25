@@ -7,11 +7,11 @@ import React from 'react'
 import '../../../components/blocos/cenaDesenhada.css'
 import IconeSCW from '../../../components/IconeSCW'
 import { ligarCena } from '../../../animacoes/cenaGuia'
+import { cenarioDaEdicao } from '../../../data/imageLibrary'
 import { CORES_EDICAO, RECORTE_EDICAO, enquadraEdicao } from '../../../animacoes/edicoes-quadro.gerado.js'
 
 const LIVRE = -176 // no desenho, onde começa o que está à direita do texto
 const CHEGOU = 260 // quem só passa por uma edição não monta o desenho dela
-export const PASTA_CENARIO = '/images/edicoes/cenarios'
 
 /* As cores da capa: parede e letra, e o pé, onde a história continua no celular. */
 export function coresDaCapa(code, modo) {
@@ -66,7 +66,7 @@ export function Cenario({ code, modo, alt, prioridade }) {
   return (
     <div className={`scw-cena pp-edicoes-cenario is-${modo}`}>
       <div ref={caixa} className="scw-cena__quadro" role="img" aria-label={alt}>
-        <img src={`${PASTA_CENARIO}/${code}-${modo}.webp`} alt="" width={w} height={h} decoding="async" loading={prioridade ? 'eager' : 'lazy'} fetchpriority={prioridade ? 'high' : undefined} />
+        <img src={cenarioDaEdicao(code, modo)} alt="" width={w} height={h} decoding="async" loading={prioridade ? 'eager' : 'lazy'} fetchpriority={prioridade ? 'high' : undefined} />
       </div>
       {toca && (
         <button type="button" className="scw-cena__pausa" aria-label={parada ? 'Continuar a animação' : 'Pausar a animação'} onClick={() => { motor.current?.pausar(!parada); setParada(!parada) }}>
