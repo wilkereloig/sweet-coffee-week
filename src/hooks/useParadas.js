@@ -9,7 +9,8 @@ import { semEncaixe } from './semEncaixe.js'
  * sem adiantar a seguinte. No toque quem encaixa é o navegador (scroll-snap em
  * scw-telas.css); no mouse, useTelas.js lê as mesmas paradas.
  *
- * `data-parada` num elemento força a parada ali, como numa <section>.
+ * `data-parada` num elemento força a parada ali, como numa <section>. Seção com cena presa
+ * (Como funciona, na Home) diz as próprias paradas com `data-marca`.
  */
 const RESPIRO = 16
 
@@ -98,6 +99,8 @@ export function useParadas(ativo, rota) {
         document.querySelectorAll('[data-tela]').forEach((s) => {
           if (!s.offsetHeight) return
           const inicio = topoDe(s)
+          const marcadas = [...s.querySelectorAll('[data-marca]')]
+          if (marcadas.length) { [s, ...marcadas].forEach((el) => paradas.push(topoDe(el) - origem)); return }
           const fim = inicio + s.offsetHeight
           if (s.matches('.scw-footer')) { // já traz o respiro da barra de abas
             paradas.push(inicio - origem)

@@ -37,7 +37,7 @@ const medir = () => {
     if (!paradas.length) saida.push({ tela: 'paradas', erro: 'página de leitura sem paradas' })
     paradas.forEach((y, n) => { if (n && y - paradas[n - 1] < 12) saida.push({ tela: 'paradas', erro: `duas quase juntas: ${paradas[n - 1]} e ${y}` }) })
     for (const e of document.querySelectorAll('main [data-tela] :is(h1,h2,h3,p,a,button,input,textarea,select)')) {
-      if (!visivel(e) || e.closest('.scw-faixa')) continue
+      if (!visivel(e) || e.closest('.scw-faixa, [data-trilho]')) continue // cena presa: tests/passos-navegador.mjs
       const c = e.getBoundingClientRect(); const de = c.top + scrollY; const ate = c.bottom + scrollY
       if (c.height < 4 || c.height > vh - base - 24) continue
       if (!paradas.some((y) => de >= y - 3 && ate <= y + vh - base + (e.matches('a,button') ? 10 : 3))) saida.push({ tela: 'paradas', erro: `nunca aparece inteiro: ${nome(e)} "${e.textContent.trim().slice(0, 30)}" (${Math.round(de)}–${Math.round(ate)})` })
@@ -60,6 +60,7 @@ const medir = () => {
       if (!e.matches('img,video')) { fundo = Math.max(fundo, c.bottom - r.top); topo = Math.min(topo, c.top - r.top) }
       const s = getComputedStyle(e)
       if (e.matches('h1,h2,h3,h4,p,a,button,dd,dt,figcaption') && /hidden|clip/.test(s.overflow + s.overflowX) && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4)) saida.push({ tela: id, erro: `texto cortado: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
+      if (e.closest('[data-trilho]')) continue // espera a vez fora da tela: tests/passos-navegador.mjs confere
       if (!comSetas(e) && e.matches('h1,h2,h3,h4,p,dd,dt,button,a') && (c.right > vw + 2 || c.left < -2)) saida.push({ tela: id, erro: `sai pela lateral: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
     }
     if (!livre && r.height <= vh + 2 && fundo > vh - base + 1) saida.push({ tela: id, erro: `conteúdo termina em ${Math.round(fundo)}, livre até ${vh - base}` })

@@ -53,6 +53,7 @@
     "test:contato-navegador": "node tests/contato-navegador.mjs",
     "test:participar-navegador": "node tests/participar-navegador.mjs",
     "test:aberturas": "node tests/aberturas-navegador.mjs",
+    "test:passos": "node tests/passos-navegador.mjs",
     "test:cenas": "node tests/cenas-navegador.mjs",
     "test:enderecos": "node tests/enderecos-navegador.mjs",
     "test:registro": "node tests/registro-navegador.mjs",

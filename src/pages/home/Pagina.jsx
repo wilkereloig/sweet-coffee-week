@@ -10,7 +10,7 @@ import '../../styles/telas/home-celular.css'
 import '../../styles/paginas/home.css'
 import { ligarPassos } from '../../animacoes/passosLovers'
 import { semEncaixe } from '../../hooks/semEncaixe'
-import { useCelular } from './useHome'
+import { useCelular, useTrilho } from './useHome'
 import { GaleriaPremiados } from './secoes/GaleriaPremiados'
 import { Abertura } from './secoes/Abertura'
 import { PodioGaleria } from './secoes/PodioGaleria'
@@ -38,20 +38,24 @@ const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const fora = { target: '_blank', rel: 'noopener noreferrer' }
 
 /* -------------------------------------------------------- 2 · como funciona ---
-   As quatro animações aprovadas em 24/12 (src/animacoes/passosLovers), agora na 2ª tela. */
+   As quatro animações aprovadas em 24/12 (src/animacoes/passosLovers), agora na 2ª tela.
+   Celular (Wilker, 25/12: "motion na rolagem, com os textos acompanhando"): a tela prende e a rolagem
+   passa de um passo ao outro, com o desenho na tela cheia e o texto junto; o botão chega com o último. */
 function ComoFunciona({ ir }) {
   const lista = React.useRef(null)
   const [visto, setVisto] = React.useState(false)
-  React.useEffect(() => ligarPassos(lista.current), [])
+  const trilho = useTrilho()
+  React.useEffect(() => ligarPassos(lista.current, trilho), [trilho])
   React.useEffect(() => {
     const io = new IntersectionObserver((lista) => { const e = lista.at(-1); if (e.isIntersecting) { setVisto(true); io.disconnect() } }, { threshold: .2 })
     io.observe(lista.current); return () => io.disconnect()
   }, [])
   const C = T.comoFunciona
+  const botao = <Botao icone="laco" destino="edicoes" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
   return (
-    <section id="festival" className="pp-tela pp-home-como" data-tela="" data-fundo="choco" aria-labelledby="pp-home-como-tit">
-      <CabecaDeSecao id="pp-home-como-tit" icone="combo" det="var(--scw-amarelo)" titulo={C.titulo} apoio={C.apoio}
-        acao={<Botao icone="laco" destino="edicoes" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>} />
+    <section id="festival" className="pp-tela pp-home-como" data-tela="" data-trilho={trilho || undefined} data-fundo="choco" aria-labelledby="pp-home-como-tit">
+      <div className="pp-home-pista"><div className="pp-home-preso">
+      <CabecaDeSecao id="pp-home-como-tit" icone="combo" det="var(--scw-amarelo)" titulo={C.titulo} apoio={trilho ? undefined : C.apoio} acao={trilho ? undefined : botao} />
       <ol ref={lista} className="hm-caminho pp-home-passos" data-visto={visto || undefined}>
         {C.passos.map((p, i) => (
           <li key={p.id} className={`hm-caminho__passo is-${p.id}`} style={{ '--i': i }}>
@@ -59,9 +63,13 @@ function ComoFunciona({ ir }) {
             <div className="hm-caminho__fio" aria-hidden="true"><span className="hm-caminho__marco"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></span></div>
             <h3>{i + 1}. {p.titulo}</h3>
             <p>{p.texto}</p>
+            {trilho && i === C.passos.length - 1 && <div className="pp-home-passos__acao">{botao}</div>}
           </li>
         ))}
       </ol>
+      {trilho && <span className="pp-home-barra" aria-hidden="true" />}
+      </div></div>
+      {trilho && C.passos.slice(1).map((p, i) => <i key={p.id} data-marca="" aria-hidden="true" style={{ '--n': i + 1 }} />)}
     </section>
   )
 }
