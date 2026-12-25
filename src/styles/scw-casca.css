@@ -52,7 +52,18 @@
 @keyframes ed-logo { from { opacity: 0; scale: .8; rotate: -10deg; } }
 @media (prefers-reduced-motion: reduce) { .scw-marca-edicao img { animation: none; } }
 .scw-raiz .pp-cab.is-rodape :is(.scw-marca, .scw-marca-edicao) { opacity: 0; pointer-events: none; }
-@media (max-width: 900px) { .pp-cab .scw-marca img { grid-area: 1 / 1; } }
+/* No celular a logo fica nas seções que levam `data-logo`: na Home, a abertura e "Como funciona", onde ela
+   encolhe para caber ao lado do título (Wilker, 25/12: "permanece nas primeira e segunda sessão da home").
+   Nas outras seções e páginas ela sai com a rolagem. */
+@media (max-width: 900px) {
+  .scw-raiz { --logo-menor: clamp(64px, 11.6svh, 80px); }
+  .scw-raiz .pp-cab .scw-marca { transition: none; }
+  .pp-cab .scw-marca img { grid-area: 1 / 1; transition: height 380ms var(--mo-ease), opacity 320ms var(--mo-ease); }
+  .scw-raiz .pp-cab.pp-cab.is-rolado:is(.logo-inteira, .logo-menor) { opacity: 1; }
+  .pp-cab.is-rolado:is(.logo-inteira, .logo-menor) .scw-marca { pointer-events: auto; }
+  .scw-raiz .pp-cab.logo-menor .scw-marca img { height: var(--logo-menor); }
+}
+@media (min-width: 600px) and (max-width: 900px) { .scw-raiz { --logo-menor: 104px; } }
 @media (prefers-reduced-motion: reduce) { .scw-raiz .pp-cab :is(.scw-marca, .scw-marca img, .scw-nav__nome, .scw-nav a, .scw-acesso-topo) { transition: none; } }
 
 /* --- abas do celular ----------------------------------------------------------- */

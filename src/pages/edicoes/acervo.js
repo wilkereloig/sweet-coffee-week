@@ -19,7 +19,7 @@ import { EDICOES_DADOS } from '../../data/handoff/edicoesData.js'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData.js'
 import { EDICOES_NARRATIVA } from '../../data/edicoesNarrativa.js'
 import { PARCEIROS_EDICOES } from '../../data/parceirosEdicoes.js'
-import { editionComboCover, editionCombos, editionHero, editionPhotos, videoLancamentoEdicao } from '../../data/imageLibrary.js'
+import { editionComboCover, editionCombos, editionGaleria, editionHero, videoLancamentoEdicao } from '../../data/imageLibrary.js'
 import { editionMark } from '../../data/editionAssets.js'
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
@@ -182,7 +182,7 @@ export function detalhe(code) {
       const nova = (f) => f.src !== editionComboCover(code)?.src
       return combos.length
         ? { fotos: [...combos.filter(nova), ...combos.filter((c) => !nova(c))], porMarca: true }
-        : { fotos: editionPhotos(code).filter((f) => nova(f) && !editionHero(code).some((h) => h.src === f.src)), porMarca: false }
+        : { fotos: editionGaleria(code).filter((f) => nova(f) && !editionHero(code).some((h) => h.src === f.src)), porMarca: false }
     })(),
     fotosHeroi: editionHero(code),
     narrativa: EDICOES_NARRATIVA[code] || {},

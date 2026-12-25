@@ -65,7 +65,7 @@ export function useAbertura(nome, rotulo, historia = false) {
   }, [nome, historia, caiu])
   React.useEffect(() => { motor.current?.refaz() }, [P])
 
-  const medidas = P ? { '--s': P.s, ...Object.fromEntries(['g', 'f', 'mesa', 'base', 'acao', 'barra', 'cx', 'chao'].map((k) => [`--${k}`, `${P[k]}px`])) } : undefined
+  const medidas = P ? { '--s': P.s, ...Object.fromEntries(['g', 'f', 'mesa', 'base', 'acao', 'barra', 'cx', 'chao', 'cad'].filter((k) => P[k]).map((k) => [`--${k}`, `${P[k]}px`])) } : undefined
   const foto = fixa && P && cenaAbertura(nome, P.pc ? 'pc' : 'cel'), lugar = (f) => ({ left: P.cx + f.x * P.s, top: P.chao + f.y * P.s, width: f.w * P.s })
   return {
     quadro, P, medidas,

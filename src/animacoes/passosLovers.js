@@ -94,6 +94,7 @@ export function ligarPassos(lista, trilho = false) {
       await folga(() => perto || fim); if (fim) return
       // e para no meio, se a história da abertura voltar a andar
       const parte = emPartes(() => fim, 10, 0.6), cede = async () => { await parte(); while (!perto && !fim && aberturaConta()) await new Promise(r => setTimeout(r, 80)) }, cena = await M[CENAS[o.caixa.dataset.cena]](o.svg, cede); if (fim) return
+      if (guia && !lado()) o.svg.querySelectorAll('[data-canto]').forEach(el => el.remove()) // no celular a logo fica nesse canto (Wilker, 25/12)
       o.cena = cena
       const palco = await M.palco(o.svg, o.tela, { ...o.cena, render: t => o.cena.render(t, t) }, { teto: 1e9, ja: 1e9, cede }) // `ja` sem limite: as figuras também se fazem em partes
       if (fim) return

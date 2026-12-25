@@ -107,7 +107,8 @@ test('detalhe: fotos, história, marcas e vizinhas de cada edição', () => {
       assert.equal(new Set(nomes).size, nomes.length, `${e.code}: marca repetida na galeria`)
       assert.ok(d.fotos.every((f) => f.src.startsWith(`/images/edicoes/${e.code}/combos/`) || (e.code === '2026.1' && f.src.startsWith('/images/combos/'))), `${e.code}: foto de outra edição`)
     } else {
-      assert.ok(d.fotos.length >= 8, `${e.code}: galeria`)
+      // 2018.2 só tem seis fotos com o combo inteiro (Wilker, 25/12: "é pra mostrar a foto do combo completo").
+      assert.ok(d.fotos.length >= (e.code === '2018.2' ? 6 : 8), `${e.code}: galeria`)
       assert.ok(!d.fotos.some((f) => f.src === d.capa.src), `${e.code}: foto grande da edição repetida na galeria`)
       assert.ok(d.fotos.every((f) => f.src.startsWith(`/images/edicoes/${e.code}/`)), `${e.code}: foto de outra edição`)
     }

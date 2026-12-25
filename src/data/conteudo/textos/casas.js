@@ -6,7 +6,7 @@ export const casas = {
   abertura: {
     titulo: 'A cidade na porta da\u00a0sua\u00a0casa.',
     partes: { antes: 'A cidade ', destaque: 'na porta', depois: ' da\u00a0sua\u00a0casa.' },
-    apoio: 'Você cria um combo para o tema. O festival chama o público para provar.',
+    apoio: 'Você cria um combo para o tema. O\u00a0festival chama o\u00a0público para provar.',
     botao: { texto: 'Registrar interesse', para: '/quero-participar/#formulario' },
     link: { texto: 'Como funciona', para: '#passos' },
   },

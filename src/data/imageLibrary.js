@@ -71,7 +71,7 @@ export function editionPhotos(code) {
     // Alt contextual: edição + posição. O acervo não identifica a marca de cada
     // foto, então a legenda não afirma participante (ver cabeçalho).
     alt: `Registro ${i + 1} da edição ${rotulo} do Sweet & Coffee Week`,
-    position: focalPosition(src),
+    position: focoDoCombo(src) || focalPosition(src),
   }))
 }
 
@@ -94,6 +94,13 @@ export function editionCombos(code) {
     position: focoDoCombo(c.src) || focalPosition(c.src),
   }))
 }
+
+/* Edição sem vínculo de foto e marca: na galeria entram só os registros do combo
+   inteiro. 2016 e 2017.1 já são assim; em 2018.2 as fotos 01 a 12 são de um item só. */
+const GALERIA_INTEIRA = { '2018.2': 13 }
+
+/** Registros da edição para a galeria, só com o combo inteiro. */
+export const editionGaleria = (code) => editionPhotos(code).filter((f) => f.indice >= (GALERIA_INTEIRA[code] || 1))
 
 /** Primeira foto da edição — capa/cena. `null` se a edição não tiver acervo. */
 export function editionCover(code) {
@@ -179,7 +186,7 @@ const COMBO_COUNT = {
   'canutos': 16,
   'caroli-douces': 11,
   'casa-1190': 13,
-  'casa-de-taipa-tapiocaria': 4,
+  'casa-de-taipa-tapiocaria': 5,
   'delicato-bolos': 13,
   'douce-di-maria': 13,
   'jolie-cafe-patisserie': 12,
@@ -187,13 +194,22 @@ const COMBO_COUNT = {
   'mangai': 11,
   'mr-cupcake-confeitaria': 10,
   'o-maestro-cafe': 11,
-  'oli-gastro': 4,
+  'oli-gastro': 5,
   'padoca-do-bosque': 8,
   'paneer-patisserie': 13,
   'parma-doces': 12,
   'rollab-confeitaria': 14,
   'sweet-duo-confeitaria': 10,
   'wow-cookies': 13,
+}
+
+/* A foto que representa cada combo mostra o combo INTEIRO: doce, salgado e bebida
+   (Wilker, 25/12/2026: "é pra mostrar a foto do combo completo"). Escolhidas uma a
+   uma; sem número aqui, a `main.jpg` já é a do combo inteiro. */
+const COMBO_INTEIRO = {
+  'adocee-doceria': 2, 'caroli-douces': 5, 'casa-de-taipa-tapiocaria': 5, 'delicato-bolos': 5, 'douce-di-maria': 2,
+  'jolie-cafe-patisserie': 4, 'just-food-coffee': 3, 'mangai': 5, 'mr-cupcake-confeitaria': 8, 'o-maestro-cafe': 9,
+  'oli-gastro': 5, 'paneer-patisserie': 3, 'parma-doces': 3, 'wow-cookies': 3,
 }
 
 export const COMBO_SLUGS = Object.keys(COMBO_COUNT)
@@ -226,9 +242,10 @@ export function comboPhotos(nomeOuSlug, { limite } = {}) {
   })
 }
 
-/** Foto principal do combo de um participante, ou `null`. */
+/** Foto principal do combo de um participante (o combo inteiro), ou `null`. */
 export function comboMain(nomeOuSlug) {
-  return comboPhotos(nomeOuSlug, { limite: 1 })[0] || null
+  const fotos = comboPhotos(nomeOuSlug)
+  return fotos[(COMBO_INTEIRO[fotos[0]?.slug] || 1) - 1] || null
 }
 
 /**

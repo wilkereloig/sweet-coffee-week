@@ -3,7 +3,7 @@
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
 import IconeSite from '../../components/IconeSite'
-import { HeroiForma } from '../../components/blocos/HeroiForma'
+import { AberturaLarga } from '../../components/blocos/AberturaLarga'
 import { Dado } from '../../components/blocos/Dado'
 import { useMidia } from '../../components/blocos/useMidia'
 import { irPara } from './comum'
@@ -16,13 +16,9 @@ import '../../styles/telas/participar.css'
 import '../../styles/telas/participar-celular.css'
 import '../../styles/paginas/casas.css'
 
-/* As duas equipes premiadas, com o centro dos rostos medido (cas-100): ninguém perde a testa no celular. */
-const FOTOS = [
-  { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', foco: [0.5, 0.42] },
-  { src: '/images/awards-entrega/02.jpg', alt: 'Equipe d’O Maestro Café reunida com os prêmios do Sweet Awards do Sweet & Coffee Week', foco: [0.44, 0.35] },
-]
-/* No celular a logo fica em cima da foto: os rostos descem para baixo dela. */
-const FOTOS_CEL = [{ ...FOTOS[0], foco: [0.5, 0.385] }, { ...FOTOS[1], foco: typeof innerHeight === 'number' && innerHeight < 600 ? [0.47, 0.38] : [0.56, 0.36] }]
+/* A equipe d'O Maestro Café na porta da casa dela. A foto é grande (2200 px) e aguenta a tela inteira. */
+const FOTO = { src: '/images/momentos/08.jpg', alt: 'Equipe d’O Maestro Café, vestida de roqueira, comemora na porta da casa durante o Sweet & Coffee Week' }
+const GIRO = -.044 // uma crista da borda cai sobre a cabeça mais alta
 const CHOCO = '#3D1308', CREME = '#FEF0DD', AMARELO = '#FDBB1A', MAGENTA = '#F10767', CIANO = '#01AFCC', LARANJA = '#FF4810', ROXO = '#4D257E'
 
 /* ------------------------------------------------ quem já participou ---
@@ -132,7 +128,7 @@ function Combinado() {
 
 /* -------------------------------------------------- os quatro passos ---
    A cena avisa onde cada momento fica no balcão e quando acende; a legenda obedece. */
-const PADRAO = { passo: 3, livre: .235, legenda: { y0: .797 }, modo: 'lado', passos: [[0, .175], [.175, .456], [.456, .667], [.667, 1]].map(([x0, x1]) => ({ x0, x1 })) }
+const PADRAO = { passo: 3, livre: .235, legenda: { y0: .797 }, modo: 'lado', passos: [[.05, .208], [.208, .46], [.46, .65], [.65, .95]].map(([x0, x1]) => ({ x0, x1 })) }
 const PASSO = [1, 2, 3, 4].map((passo) => ({ passo })) // celular: um momento da cena por passo
 function Passos({ celular }) {
   const T = casas.passos
@@ -204,17 +200,11 @@ export default function Casas() {
   const T = casas.abertura, celular = useMidia('(max-width: 900px)')
   return (
     <div className="scw-pg scw-pg--participar qp-casas pp-casas" data-leitura="">
-      <HeroiForma
-        id="casas-titulo"
-        recorte=".scw-abre__forma"
-        fotos={celular ? FOTOS_CEL : FOTOS}
-        titulo={<>{T.partes.antes}<em className="scw-abre__enfase">{T.partes.destaque}</em>{T.partes.depois}</>}
-        lead={T.apoio}
+      <AberturaLarga id="casas-titulo" className="pp-casas-abre" partes={T.partes} apoio={T.apoio} foto={FOTO} giro={GIRO}
         acoes={<>
           <Botao icone="loja" tamanho="abertura" tom="amarelo" href={T.botao.para}>{T.botao.texto}</Botao>
-          <Botao icone="trajeto" tamanho="abertura" tom="creme" href={T.link.para} onClick={irPara('passos')}>{T.link.texto}</Botao>
-        </>}
-      />
+          <a className="pp-link" href={T.link.para} onClick={irPara('passos')}>{T.link.texto}</a>
+        </>} />
       <Falas celular={celular} />
       <Combinado />
       <Passos celular={celular} />

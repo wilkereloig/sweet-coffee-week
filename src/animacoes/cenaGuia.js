@@ -117,6 +117,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
     if (calmo) t = T = cena.DUR; else if (cena.inicio) t = cena.inicio()
     cena.pronta?.()
     await palco.em(t); await primeiro; if (fim) return
+    svg.dataset.pronta = '' // o balcão só avisa a página onde pôr as legendas depois desta marca
     pinta(); caixa.dataset.pronta = ''
     if (calmo) return
     io.observe(caixa)

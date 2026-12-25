@@ -1,4 +1,8 @@
-/* Tenho uma casa. A abertura usa o CSS real da página (src/styles/telas/participar*.css); daqui para baixo, só o que é novo. */
+/* TENHO UMA CASA (src/pages/participar/Casas.jsx). */
+/* 1 · abertura (abertura-larga.css): começa abaixo do letreiro da parede, nas cabeças */
+.scw-larga.pp-casas-abre { --foto-a: 75vw; --sobe: 14.4vw; --destaque: var(--scw-ciano); }
+@media (max-width: 900px) { .scw-larga.pp-casas-abre { --zoom: 1.26; } .scw-raiz .pp-casas-abre h1 { font-size: clamp(32px, 9.3vw, 60px); } }
+
 .scw-raiz .pp-casas { --tela-util: calc(var(--tela) - var(--tela-topo) - var(--tela-pe)); --vao-tit: 0px; }
 @media (min-width: 901px) { .scw-raiz .pp-casas { --tela-topo: clamp(92px, 11.8svh, 116px); } }
 
@@ -196,7 +200,6 @@
   .scw-raiz .pp-casas-promessa { font-size: 16px; }
 }
 @media (max-width: 389px) {
-  .scw-raiz .scw-pg--participar.pp-casas .scw-heroi-forma .scw-bt, .scw-raiz .pp-casas .scw-heroi-forma .pp-bt { padding: 0 10px; }
   .scw-raiz .pp-casas-numeros .scw-dado__frase { font-size: 18.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .pp-casas :is(.pp-casas-dobra, .pp-casas-legendas li, .ic, .pp-casas-fala span) { transition: none; } .scw-raiz .pp-casas :is(.pp-casas-video, .pp-casas-destaque, .pp-casas-fala) { animation: none; } }

@@ -34,7 +34,7 @@ function AberturaFestival({ ir, rolarPara }) {
   const historia = useHistoria()
   const { quadro, P, medidas, cena, pausa } = useAbertura('servida', historia ? T.historia : T.cena, historia)
   return (
-    <section className="hm-abre" data-tela="" data-historia={historia || undefined} data-mo-fora aria-labelledby="hm-abre-titulo">
+    <section className="hm-abre" data-tela="" data-logo={historia ? 'inteira' : undefined} data-historia={historia || undefined} data-mo-fora aria-labelledby="hm-abre-titulo">
       <div ref={quadro} className="scw-quadro" style={medidas} data-linhas={P?.linhas} data-curto={P?.curto || undefined}>
         {cena}
         {historia ? <Momentos /> : <Frase />}

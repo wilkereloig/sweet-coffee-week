@@ -1,0 +1,32 @@
+/* ABERTURA LARGA (components/blocos/AberturaLarga.jsx): texto no chocolate, em cima; a forma do selo sobe do pé da
+   tela, de ponta a ponta, com a foto dentro. */
+.scw-larga { --foto-a: 66.7vw; --sobe: 0vw; --zoom: 1; --destaque: var(--scw-amarelo); }
+:where(.scw-larga) :where(h1, p) { margin: 0; }
+.scw-raiz .scw-larga[data-tela] { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: calc(var(--cab-logo-pe, 134px) + clamp(8px, 2svh, 28px)) 0 0; }
+.scw-larga__fala { position: relative; z-index: 2; flex: none; padding-inline: var(--scw-trilho); }
+.scw-raiz .scw-larga h1 { max-width: none; color: inherit; font: 900 clamp(38px, min(4.7vw, 8.6svh), 92px)/1 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
+.scw-larga h1 em { color: var(--destaque); font-style: normal; white-space: nowrap; }
+.scw-larga__linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin-top: clamp(14px, 2.6svh, 28px); }
+.scw-raiz .scw-larga__linha > p { max-width: 44ch; font: 400 var(--t-apoio, clamp(18px, 1.35vw, 24px))/1.42 var(--scw-font-texto); text-wrap: balance; }
+.scw-raiz .scw-larga .pp-acoes { align-items: center; gap: 10px 28px; }
+.scw-raiz .scw-larga .pp-link { font-size: 18px; }
+.scw-larga__foto { position: relative; flex: 1 1 0; min-height: 200px; margin-top: clamp(4px, 1svh, 12px); animation: scw-larga-sobe 900ms var(--mo-ease) both; }
+/* A forma tem três telas de largura: as ondas da borda são as do selo, vistas de perto. A <scw-forma> soma 3% dela
+   em volta do quadro (9vw); o quadro nasce menor nessa medida, e a foto fica de ponta a ponta. */
+.scw-larga__quadro { position: absolute; top: calc(9vw - var(--sobe) * var(--zoom)); left: calc(9vw - (var(--zoom) - 1) * 50vw); width: calc(100vw * var(--zoom) - 18vw); height: max(100% - 18vw + var(--sobe) * var(--zoom), var(--foto-a) * var(--zoom) - 18vw); }
+.scw-larga__quadro scw-forma { position: absolute !important; top: calc(var(--sobe) * var(--zoom) - 9.6vw); left: calc(50% - 150vw); display: block; width: 300vw; height: 300vw; }
+@keyframes scw-larga-sobe { from { transform: translateY(12%); } }
+@media (prefers-reduced-motion: reduce) { .scw-larga__foto { animation: none; } }
+
+@media (max-width: 900px) {
+  .scw-raiz.tem-abas .scw-larga.scw-larga[data-tela] { min-height: calc(var(--tela) - 76px - 22px - var(--scw-safe-b)); padding: clamp(116px, 19svh, 150px) 0 0; }
+  .scw-raiz .scw-larga h1 { font-size: clamp(34px, 10.2vw, 60px); }
+  .scw-larga__linha { gap: 14px; margin-top: 10px; }
+  .scw-raiz .scw-larga .pp-acoes { gap: 4px 20px; }
+  .scw-raiz .scw-larga .pp-link { font-size: 17px; white-space: nowrap; }
+  .scw-larga__foto { min-height: 150px; margin-top: 0; }
+}
+@media (max-width: 900px) and (max-height: 600px) {
+  .scw-raiz.tem-abas .scw-larga.scw-larga[data-tela] { padding-top: 104px; }
+  .scw-raiz .scw-larga .pp-link { display: none; } /* a tela seguinte já é ela */
+}

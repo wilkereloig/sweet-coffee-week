@@ -18,11 +18,11 @@ const br = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: 
    edições; nenhuma data aparece antes de a edição ser anunciada. */
 export const ENTRADA = {
   titulo: { antes: 'Tem lugar', destaque: 'à\u00a0mesa', depois: '.' },
-  lead: 'Sente do lado que é o\u00a0seu.',
-  cena: 'Desenho de três pessoas que brindam à mesa, à noite, com um doce, um salgado e um café. A quarta xícara desliza até quem olha.',
+  lead: 'Puxe a cadeira que é a\u00a0sua.',
+  cena: 'Desenho de três pessoas que brindam à mesa, à noite, com um doce, um salgado e um café. Ao lado, duas cadeiras vazias esperam quem chega.',
   portas: [
-    { id: 'casas', rota: '/participar/casas', titulo: 'Tenho uma casa', texto: 'Cafeteria, doceria, restaurante. Você cria o combo, a cidade vem provar.', icone: 'loja' },
-    { id: 'marcas', rota: '/participar/marcas', titulo: 'Quero patrocinar', texto: 'A sua marca junto de quem saiu de casa para provar.', icone: 'megafone' },
+    { id: 'casas', rota: '/participar/casas', titulo: 'Tenho uma casa', texto: 'Você cria o combo e a cidade vem\u00a0provar.', icone: 'loja' },
+    { id: 'marcas', rota: '/participar/marcas', titulo: 'Quero patrocinar', texto: 'A sua marca junto de quem sai para\u00a0provar.', icone: 'megafone' },
   ],
   publico: 'Veio para provar? Não tem ingresso nem inscrição. É só ir às casas quando o festival acontece.',
 }

@@ -4,8 +4,9 @@ import IconeSite from '../../../components/IconeSite'
 import { useAbertura } from '../../../components/blocos/Abertura'
 import { ENTRADA as T, PERGUNTAS } from '../../../data/conteudo/queroParticipar'
 
-/* A escolha: uma tela só, a mesa à noite (Wilker, 25/12/2026). Os dois lugares ficam postos na toalha, ao
-   lado da xícara que chega; quem está à mesa olha para o mouse e, no teclado, para o lugar em foco.
+/* A escolha: uma tela só, a mesa à noite (Wilker, 25/12/2026). Cada porta é um lugar vazio à mesa: a cadeira
+   atrás, o prato e o jogo americano na toalha. Quem está à mesa olha para o mouse e, no teclado, para o lugar em
+   foco. No celular a cadeira não cabe: ficam a gente e os dois lugares.
    Bloco e medidas: components/blocos/Abertura.jsx. CSS: styles/telas/participar.css. */
 export function Entrada({ ir }) {
   const jp = PERGUNTAS.jaParticipou
@@ -23,6 +24,7 @@ export function Entrada({ ir }) {
             {T.portas.map((p, n) => (
               <li key={p.id}>
                 <a className={`qp-lugar qp-lugar--${p.id}`} href={p.rota} onClick={ir(p.rota)} onFocus={() => olhar(n ? -0.3 : -0.9)}>
+                  <span className="qp-lugar__cadeira" aria-hidden="true"><img src={`/images/aberturas/cadeira-${p.id}.webp`} width="680" height="840" alt="" loading="lazy" decoding="async" /></span>
                   <span className="qp-lugar__prato"><IconeSCW nome={p.icone} cor="var(--scw-choco)" cor2="var(--miolo)" tamanho="100%" /></span>
                   <span className="qp-lugar__texto"><strong>{p.titulo}</strong> <span>{p.texto}</span></span>
                   <IconeSite nome="seta-direita" tamanho={24} />

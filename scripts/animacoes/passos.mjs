@@ -18,7 +18,7 @@
    edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela
    edicoes-quadro só as cores e o enquadramento deles, que a página também usa
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
-   Mudou uma das duas aberturas: `quadros-aberturas.mjs`. Mudou o cenário de uma edição ou o objeto dela na linha dos anos: `quadros-edicoes.mjs`. */
+   Mudou uma das duas aberturas: `quadros-aberturas.mjs`; as cadeiras de Quero participar: `quadros-cadeiras.mjs`. Mudou o cenário de uma edição ou o objeto dela na linha dos anos: `quadros-edicoes.mjs`. */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseSync, traverse } from '@babel/core'

@@ -5,23 +5,7 @@
 .scw-raiz .pp-marcas h3 { color: inherit; font: 900 clamp(20px, min(1.6vw, 3svh), 30px)/1.12 var(--scw-font-slab); letter-spacing: 0; text-wrap: balance; }
 .scw-raiz .pp-marcas img { display: block; }
 
-/* ---- 1 · abertura ----------------------------------------------------------
-   Texto no chocolate, em cima; a forma do selo sobe do pé da tela, de margem a margem, com a foto dentro. */
-.scw-raiz .pp-marcas-abre[data-tela] { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: calc(var(--cab-logo-pe, 134px) + clamp(8px, 2svh, 28px)) 0 0; }
-.pp-marcas-abre__fala { position: relative; z-index: 2; flex: none; padding-inline: var(--margem); }
-.scw-raiz .pp-marcas-abre h1 { color: inherit; font: 900 clamp(38px, min(4.7vw, 8.6svh), 92px)/1 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
-.pp-marcas-abre h1 em { color: var(--scw-amarelo); font-style: normal; }
-.pp-marcas-abre__linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin-top: clamp(14px, 2.6svh, 28px); }
-.scw-raiz .pp-marcas-abre__linha > p { max-width: 44ch; font: 400 var(--t-apoio)/1.42 var(--scw-font-texto); text-wrap: balance; }
-.scw-raiz .pp-marcas-abre .pp-acoes { align-items: center; gap: 10px 28px; }
-.scw-raiz .pp-marcas-abre .pp-link { font-size: 18px; }
-.pp-marcas-abre__foto { position: relative; flex: 1 1 0; min-height: 200px; margin-top: clamp(4px, 1svh, 12px); animation: pp-marcas-sobe 900ms var(--mo-ease) both; }
-/* A forma tem três telas de largura: as ondas da borda são as do selo, vistas de perto. A <scw-forma> soma 3% dela
-   em volta do quadro (9vw); o quadro nasce menor nessa medida, e a foto fica de margem a margem, a partir do alto. */
-.pp-marcas-abre__quadro { position: absolute; top: 9vw; left: 9vw; width: 82vw; height: max(100% - 18vw, 48.7vw); }
-.pp-marcas-abre__quadro scw-forma { position: absolute !important; top: -9.6vw; left: calc(50% - 150vw); display: block; width: 300vw; height: 300vw; }
-@keyframes pp-marcas-sobe { from { transform: translateY(12%); } }
-@media (prefers-reduced-motion: reduce) { .pp-marcas-abre__foto { animation: none; } }
+/* 1 · abertura: abertura-larga.css */
 
 /* ---- 2 · números ----------------------------------------------------------- */
 .scw-raiz .pp-marcas-num[data-tela] { grid-template-rows: auto minmax(min-content, 1fr) auto; padding-bottom: 0; }
@@ -99,12 +83,6 @@
 
 /* ---- celular: leitura descendo o dedo ------------------------------------------ */
 @media (max-width: 900px) {
-  .scw-raiz.tem-abas .pp-marcas > .pp-marcas-abre[data-tela] { min-height: calc(var(--tela) - 76px - 22px - var(--scw-safe-b)); padding: clamp(116px, 19svh, 150px) 0 0; }
-  .scw-raiz .pp-marcas-abre h1 { font-size: clamp(34px, 10.2vw, 60px); }
-  .pp-marcas-abre__linha { gap: 14px; margin-top: 10px; }
-  .scw-raiz .pp-marcas-abre .pp-acoes { gap: 4px 20px; }
-  .scw-raiz .pp-marcas-abre .pp-link { font-size: 17px; white-space: nowrap; }
-  .pp-marcas-abre__foto { min-height: 150px; margin-top: 0; }
 
   .scw-raiz .pp-marcas .pp-marcas-num[data-tela] { grid-template-rows: auto auto auto; align-content: space-between; padding-top: 24px; padding-bottom: 0; }
   .scw-raiz .pp-marcas-num .pp-cabeca__ic { display: none; }
@@ -161,12 +139,10 @@
   .scw-raiz .pp-marcas { --bloco: 20px; }
   .scw-raiz .pp-marcas :is(.pp-marcas-num, .pp-marcas-onde, .pp-marcas-casos, .pp-marcas-prop) .pp-cabeca__ic { display: none; }
   .scw-raiz .pp-marcas .pp-cabeca { margin-bottom: 14px; }
-  .scw-raiz.tem-abas .pp-marcas > .pp-marcas-abre[data-tela] { padding-top: 104px; }
   .scw-raiz .pp-marcas .pp-marcas-num[data-tela] { padding-top: 18px; }
   .scw-raiz .pp-marcas-num__lista { gap: 14px; padding-block: 16px; }
   .scw-raiz .pp-marcas-num__cartoon { gap: 12px; padding-block: 8px; font-size: 16px; }
   .pp-marcas-num__cartoon img { height: 46px; }
-  .scw-raiz .pp-marcas-abre .pp-link { display: none; } /* a tela seguinte já é ela */
   .pp-marcas-onde__lista { gap: 14px; } .scw-raiz .pp-marcas .pp-marcas-onde[data-tela] { padding-bottom: 30px; }
   .pp-marcas-casos__lista { gap: 22px; }
   .pp-marcas-casos__lista > li { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }

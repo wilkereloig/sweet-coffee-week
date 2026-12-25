@@ -42,6 +42,14 @@ async function casas(tela) {
   const p = await pagina(tela, '/participar/casas')
   const cenas = p.locator('.scw-cena--balcao')
   confere(await cenas.count() === (tela[0] <= 900 ? 4 : 1), `${tela}: ${await cenas.count()} balcões`)
+  // No computador as legendas acendem uma a uma com a cena e a primeira começa na margem do título (25/12: ficavam todas acesas, na posição de reserva).
+  if (tela[0] > 900) {
+    await p.evaluate(() => document.querySelector('.pp-casas-passos').scrollIntoView({ behavior: 'instant' }))
+    const seguiu = await p.waitForFunction(() => { const n = document.querySelectorAll('.pp-casas-legendas li[data-acesa]').length; return n > 0 && n < 4 }, null, { timeout: 20000 }).then(() => true, () => false)
+    confere(seguiu, `${tela}: as legendas do balcão não acompanham a cena`)
+    const fora = await p.evaluate(() => Math.abs(document.querySelector('.pp-casas-legendas h3').getBoundingClientRect().left - document.querySelector('.pp-casas-passos .pp-cabeca').getBoundingClientRect().left - parseFloat(getComputedStyle(document.querySelector('.pp-casas-passos .pp-cabeca')).paddingLeft)))
+    confere(fora < 6, `${tela}: a primeira legenda está ${Math.round(fora)} px fora da margem`)
+  }
   for (let i = 0; i < await cenas.count(); i++) await desenhou(p, `${tela} balcão ${i + 1}`, '.scw-cena--balcao', i)
   confere(await livre(p, '.pp-casas-passos .scw-bt'), `${tela}: a cena cobre o botão dos passos`)
   await p.context().close()

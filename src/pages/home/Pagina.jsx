@@ -54,7 +54,7 @@ function ComoFunciona({ ir }) {
   const C = T.comoFunciona
   const botao = <Botao icone="laco" destino="edicoes" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
   return (
-    <section id="festival" className="pp-tela pp-home-como" data-tela="" data-trilho={trilho || undefined} data-fundo="choco" aria-labelledby="pp-home-como-tit">
+    <section id="festival" className="pp-tela pp-home-como" data-tela="" data-logo={trilho ? 'menor' : undefined} data-trilho={trilho || undefined} data-fundo="choco" aria-labelledby="pp-home-como-tit">
       <div className="pp-home-pista"><div className="pp-home-preso">
       <CabecaDeSecao id="pp-home-como-tit" icone="combo" det="var(--scw-amarelo)" titulo={C.titulo} apoio={trilho ? undefined : C.apoio} acao={trilho ? undefined : botao} />
       <ol ref={lista} className="hm-caminho pp-home-passos" data-visto={visto || undefined}>

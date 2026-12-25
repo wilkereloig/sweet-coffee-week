@@ -47,6 +47,7 @@ const FOCO = {
     'suisse-brownie': { x: 44 },
     'very-sugar': { x: 32 },
   },
+  '2018.2': { 14: { x: 78 }, 16: { x: 56 } },
   '2019.1': {
     'balzac-cafe': { x: 30 },
     'boca-d-agua': { x: 74 },
@@ -103,7 +104,7 @@ const FOCO = {
     'lasweets-por-larissa-pio': { x: 0 },
     'mr-cupcake-confeitaria': { x: 48 },
     'nick-buffet': { x: 40 },
-    'paneer-patisserie': { y: 100 },
+    'paneer-patisserie': { y: 66 },
     'parma-doces': { x: 56 },
     'pinga-fogo-doceria': { x: 56 },
     'rafaela-fontes-chocolateria': { x: 26 },
@@ -163,8 +164,8 @@ const FOCO = {
   },
   '2021.1': {
     'atelier-mine-confeitaria': { y: 100 },
-    'aumer-restaurante': { x: 60 },
-    'bell-s-cafe': { y: 100 },
+    'aumer-restaurante': { y: 88 },
+    'bell-s-cafe': { y: 88 },
     'bella-douces': { y: 100 },
     'bem-eu-confeitaria': { y: 100 },
     'bendita-confeitaria': { y: 98 },
@@ -174,22 +175,22 @@ const FOCO = {
     'cafe-leviz': { y: 100 },
     'carol-dantas': { y: 91 },
     'caroli-douces': { y: 100 },
-    'casa-dos-salgados-gourmet': { y: 76 },
+    'casa-dos-salgados-gourmet': { y: 66 },
     'casa-nacre': { y: 100 },
     'cassia-ribeiro': { y: 100 },
     'cecilia-mindelo': { y: 100 },
     'chocolatudos-por-lais': { y: 100 },
     'das-melo': { y: 100 },
     'fran-s-cafe': { y: 100 },
-    'lulu-cafe': { x: 44 },
+    'lulu-cafe': { y: 80 },
     'mangai': { y: 100 },
     'marlon-vinicius': { y: 100 },
     'momento-gourmet': { y: 100 },
     'mr-cupcake-confeitaria': { y: 95 },
     'paneer-patisserie': { y: 100 },
     'radio-cafe': { y: 100 },
-    'rafaela-fontes-chocolateria': { y: 92 },
-    'royal-trudel': { y: 95 },
+    'rafaela-fontes-chocolateria': { y: 84 },
+    'royal-trudel': { y: 86 },
     'suisse-brownie': { y: 100 },
     'very-sugar': { y: 100 },
   },
@@ -238,7 +239,7 @@ const FOCO = {
     'caroli-douces': { y: 100 },
     'cassia-ribeiro': { y: 100 },
     'cecilia-mindelo': { y: 91 },
-    'chocolateria-sandra-maia': { y: 85 },
+    'chocolateria-sandra-maia': { y: 74 },
     'daniel-bezerra': { y: 100 },
     'dedo-de-moca': { y: 100 },
     'delicato-bolos': { y: 94 },
@@ -296,7 +297,7 @@ const FOCO = {
   },
   '2024': {
     'adocee-doceria': { x: 44 },
-    'bell-s-cafe': { y: 100 },
+    'bell-s-cafe': { y: 88 },
     'bella-douces': { x: 50 },
     'bocaditos': { x: 60 },
     'bolomania': { x: 64 },
@@ -318,7 +319,7 @@ const FOCO = {
     'marlon-vinicius': { x: 74 },
     'o-maestro-cafe': { x: 36 },
     'parma-doces': { x: 34 },
-    'puro-cafe': { y: 91 },
+    'puro-cafe': { y: 76 },
     'sol-e-cafe': { x: 60 },
     'suisse-brownie': { x: 38 },
     'sweet-duo-confeitaria': { x: 54 },
@@ -353,6 +354,13 @@ const FOCO = {
     'territorio-mexicano': { x: 30 },
     'wow-cookies': { x: 60 },
   },
+  /* Lovers: a foto do combo inteiro (COMBO_INTEIRO, em imageLibrary.js), pelo slug da casa. */
+  '2026.1': {
+    'adocee-doceria': { x: 46 },
+    'caroli-douces': { y: 68 },
+    'mr-cupcake-confeitaria': { x: 52 },
+    'parma-doces': { x: 68 },
+  },
   '2026.2': {
     'adocee-doceria': { y: 63 },
     'boldfood-confeitaria-inclusiva': { y: 50 },
@@ -386,7 +394,7 @@ const FOCO = {
 
 /** object-position de uma foto de combo, ou `null` se ela não foi marcada. */
 export function focoDoCombo(src) {
-  const m = /^\/images\/edicoes\/([^/]+)\/combos\/(.+)\.webp$/.exec(src || '')
-  const f = m && FOCO[m[1]]?.[m[2]]
+  const m = /^\/images\/edicoes\/([^/]+)\/(?:combos\/)?(.+)\.webp$/.exec(src || ''), l = /^\/images\/combos\/([^/]+)\//.exec(src || '')
+  const f = l ? FOCO['2026.1'][l[1]] : m && FOCO[m[1]]?.[m[2]]
   return f ? `${f.x ?? 50}% ${f.y ?? 50}%` : null
 }

@@ -22,7 +22,9 @@ function postura(v, w, h) {
     // tela baixa (celular deitado): o título numa linha, ao lado da gente, e uma faixa de 94 px de toalha para os dois lugares
     const mesa = baixo ? barra - 94 : h * .71, s = Math.min((mesa - h * .13) / 590, w * .5 / 744), cx = w - g * .6 - 352 * s;
     if (baixo) return { ...P, mesa, f: Math.max(24, Math.min((cx - 403 * s - g) / 9.4, 60)), linhas: 1, base: mesa - h * .12, acao: mesa, barra, s, cx, chao: mesa + 66 * s };
-    return { ...P, mesa, f: Math.max(48, Math.min((cx - 403 * s - g) / 5.15, (mesa * .52 - 84) / 1.7, 210)), linhas: 2, base: mesa - h * .12, acao: mesa, barra, s, cx, chao: mesa + 66 * s };
+    // cad = altura das duas cadeiras vazias, atrás da mesa; o título fica no céu limpo, entre o cabeçalho e elas
+    const cad = h * .19;
+    return { ...P, cad, mesa, f: Math.max(48, Math.min((cx - 403 * s - g) / 5.15, (mesa - cad - 164 - h * .112) / 1.68, 210)), linhas: 2, base: mesa - h * .12, acao: mesa, barra, s, cx, chao: mesa + 66 * s };
   }
   // celular: a frase abre em cima, a cena no meio e a ação embaixo, tudo na mesma mesa
   const barra = h - Math.max(22, w * .06), fl = Math.max(18.7, Math.min(24, w * .046)), curto = h < 640; // celular baixo: fica só a ação

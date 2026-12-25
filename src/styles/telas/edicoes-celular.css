@@ -63,8 +63,7 @@
 
   /* Fotos: uma grande por vez (no tablet, duas), com o controle embaixo. */
   .ed-lida .edx-gal { display: block; min-height: 0; container-type: inline-size; }
-  .ed-lida .edx-gal .scw-cg { --cg-foto-max: max(200px, calc(100svh - 376px - var(--scw-base-ocupada, 0px))); }
-  .ed-lida .edx-gal .scw-cg.is-deitada .scw-cg__foto img[data-inteira] { object-fit: contain; }
+  .ed-lida .edx-gal .scw-cg { --cg-foto-max: max(200px, calc(100svh - 312px - var(--scw-base-ocupada, 0px))); }
   .scw-raiz .ed-lida .edx-gal__nota { margin-top: 12px; }
 
   /* Marcas: todas à vista, em duas colunas; tocar abre o Instagram da casa. */

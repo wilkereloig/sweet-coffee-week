@@ -22,15 +22,6 @@ import { instagramDaMarca, logoDaMarca } from '../../../data/imageLibrary'
  */
 const pad2 = (n) => String(n).padStart(2, '0')
 
-/* Edição com fotos em pé e deitadas: a que não combina com o palco entra inteira,
-   em vez de perder o doce ou a bebida no corte. */
-function inteiraSePreciso(e) {
-  const f = e.target
-  const palco = f.clientWidth / f.clientHeight
-  const foto = f.naturalWidth / f.naturalHeight
-  f.toggleAttribute('data-inteira', Math.min(palco / foto, foto / palco) < 0.68)
-}
-
 export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, tema, ano, ilustrativa = false, emPe = false }) {
   const celular = useCelular()
   const [i, setI] = React.useState(0)
@@ -80,7 +71,7 @@ export function GaleriaEdicao({ fotos, porMarca = false, marcas = null, code, te
   }
 
   return (
-    <section onLoadCapture={inteiraSePreciso} className="edx-gal" aria-labelledby={`gal-${code}`}>
+    <section className="edx-gal" aria-labelledby={`gal-${code}`}>
       <h3 id={`gal-${code}`} className={celular ? 'scw-h2' : 'scw-sr'}>{titulo}</h3>
 
       {celular ? <CardGaleria nome={`${titulo} ${tema}`} deitada={!emPe} aoAbrir={abrir} itens={itens} />

@@ -16,22 +16,27 @@
    --onde = até onde a gente e a xícara deixam o texto ir. */
 .scw-raiz .qp-entrada[data-tela][data-tela] { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: var(--tela); min-height: 480px; padding: 0; overflow: hidden; background: var(--scw-choco); color: var(--scw-creme); }
 .qp-entrada__palco { position: relative; min-height: 0; overflow: hidden; }
-.qp-entrada__texto { position: absolute; left: var(--g); bottom: calc(100% - var(--mesa) + clamp(16px, 2.8svh, 34px)); width: calc(var(--cx) - 403px * var(--s) - var(--g)); pointer-events: none; }
+.qp-entrada__texto { position: absolute; left: var(--g); bottom: calc(100% - var(--mesa) + var(--cad, 0px) + clamp(14px, 2.4svh, 30px)); width: calc(var(--cx) - 403px * var(--s) - var(--g)); pointer-events: none; }
 .scw-raiz .qp-entrada h1 { max-width: none; margin: 0 0 0 -.03em; color: var(--scw-creme); font: 900 var(--f)/.94 var(--scw-font-slab); letter-spacing: -.035em; white-space: nowrap; }
 .scw-raiz .qp-entrada h1 em { color: var(--scw-ciano); font-style: italic; }
 [data-linhas='2'] h1 em::before { content: '\A'; white-space: pre; }
 .scw-raiz .qp-entrada__texto p { margin: clamp(10px, 1.8svh, 20px) 0 0; font: 400 clamp(19px, min(1.6vw, 3svh), 30px)/1.35 var(--scw-font-texto); }
 
 /* Os dois lugares: um jogo americano com o prato, em cima da toalha. */
-.scw-raiz .qp-lugares { position: absolute; left: var(--g); top: calc(var(--mesa) + clamp(12px, 2.2svh, 24px)); display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); gap: clamp(12px, 1.4vw, 24px); width: calc(var(--cx) - 104px * var(--s) - var(--g) - clamp(16px, 2vw, 40px)); height: calc(var(--barra) - var(--mesa) - clamp(46px, 7svh, 72px)); margin: 0; padding: 0; list-style: none; }
-.scw-raiz .qp-lugar { --miolo: var(--scw-magenta); box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 1.2vw, 22px); height: 100%; padding: clamp(8px, 1.3svh, 14px) clamp(14px, 1.3vw, 24px) clamp(8px, 1.3svh, 14px) clamp(10px, .9vw, 16px); border-radius: var(--scw-r); background: var(--scw-ciano); color: var(--scw-choco); text-decoration: none; transition: scale var(--mo-estado) var(--mo-ease); }
+.scw-raiz .qp-lugares { position: absolute; left: var(--g); top: calc(var(--mesa) + var(--vao)); --vao: clamp(12px, 2.2svh, 24px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 24px); width: calc(var(--cx) - 250px * var(--s) - var(--g)); height: calc(var(--barra) - var(--mesa) - clamp(46px, 7svh, 72px)); margin: 0; padding: 0; list-style: none; }
+.scw-raiz .qp-lugar { --miolo: var(--scw-magenta); position: relative; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(10px, 1vw, 20px); height: 100%; padding: clamp(8px, 1.3svh, 14px) clamp(14px, 1.3vw, 24px) clamp(8px, 1.3svh, 14px) clamp(10px, .9vw, 16px); border-radius: var(--scw-r); background: var(--scw-ciano); color: var(--scw-choco); text-decoration: none; transition: scale var(--mo-estado) var(--mo-ease); }
 .scw-raiz .qp-lugar--marcas { --miolo: var(--scw-laranja); background: var(--scw-creme); }
-.qp-lugar__prato { position: relative; display: grid; place-items: center; height: 100%; max-height: clamp(76px, 7.4vw, 132px); aspect-ratio: 1; border-radius: 50%; background: var(--scw-creme); transition: rotate var(--mo-longo) var(--mo-mola); }
+.qp-lugar__prato { position: relative; display: grid; place-items: center; height: 100%; max-height: clamp(70px, 6.4vw, 124px); aspect-ratio: 1; border-radius: 50%; background: var(--scw-creme); transition: rotate var(--mo-longo) var(--mo-mola); }
 .qp-lugar--marcas .qp-lugar__prato { background: var(--scw-amarelo); }
 .qp-lugar__prato::before { content: ''; position: absolute; inset: 11%; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 9%, transparent); }
 .qp-lugar__prato .ic { position: relative; width: 52% !important; height: 52% !important; transition: scale var(--mo-estado) var(--mo-mola); }
+/* A cadeira vazia, atrás da mesa: a janela acaba na borda da toalha e a cadeira sobe por ela. */
+.qp-lugar__cadeira { position: absolute; left: 50%; bottom: calc(100% + var(--vao) + 4px * var(--s)); width: calc(var(--cad) * 1.26); height: calc(var(--cad) + 14px); translate: -50% 0; overflow: hidden; pointer-events: none; }
+.qp-lugar__cadeira img { position: absolute; top: 14px; left: 0; display: block; width: 100%; height: auto; transform-origin: 50% 80%; animation: qp-cadeira 900ms var(--mo-mola) 700ms backwards; transition: translate var(--mo-longo) var(--mo-mola), rotate var(--mo-longo) var(--mo-mola); }
+li + li .qp-lugar__cadeira img { animation-delay: 860ms; }
+@keyframes qp-cadeira { from { transform: translateY(110%); } }
 .qp-lugar__texto { display: grid; gap: clamp(3px, .7svh, 8px); }
-.scw-raiz .qp-lugar__texto strong { font: 900 clamp(20px, min(1.95vw, 3.7svh), 38px)/1.05 var(--scw-font-slab); white-space: nowrap; }
+.scw-raiz .qp-lugar__texto strong { font: 900 clamp(20px, min(1.78vw, 3.6svh), 36px)/1.05 var(--scw-font-slab); white-space: nowrap; }
 .qp-lugar__texto span { font: 400 clamp(15.5px, min(1.18vw, 2.2svh), 22px)/1.34 var(--scw-font-texto); text-wrap: pretty; }
 .qp-lugar > .ic:last-child { transition: translate var(--mo-estado) var(--mo-mola); }
 .scw-raiz .qp-lugar:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 4px; }
@@ -39,6 +44,7 @@
 @media (hover: hover) {
   .qp-lugar:hover > .ic:last-child { translate: 6px 0; }
   .qp-lugar:hover .qp-lugar__prato { rotate: -10deg; }
+  .qp-lugar:hover .qp-lugar__cadeira img { translate: 0 -10px; rotate: -3deg; }
   .qp-lugar:hover .qp-lugar__prato .ic { scale: 1.1; }
 }
 .qp-entrada .scw-cenario__pausa { position: absolute; right: var(--g); top: calc(var(--barra) - 30px * var(--s) - 52px); }
@@ -46,7 +52,7 @@
 .scw-raiz .qp-entrada__pe { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px clamp(24px, 3vw, 64px); min-height: 66px; padding: 0 var(--scw-trilho) 8px; background: var(--scw-ciano); color: var(--scw-choco); }
 .scw-raiz .qp-entrada__pe p { margin: 0; font: 400 clamp(16px, 1.18vw, 21px)/1.35 var(--scw-font-texto); }
 .qp-entrada__pe p:first-child { text-wrap: balance; }
-.scw-raiz .qp-entrada__pe p:last-child { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7em; }
+.scw-raiz .qp-entrada__pe p:last-child { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7em; }
 .qp-entrada__pe .scw-saiba { margin-top: 0; }
 .scw-raiz .qp-entrada__pe .scw-saiba:focus-visible { outline-color: var(--scw-choco); }
 
@@ -59,6 +65,7 @@
   .scw-raiz .qp-entrada h1 { line-height: 1; } /* uma linha: a segunda batia no morro */
   .scw-raiz .qp-entrada__texto p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* sem céu para ela: fica para o leitor de tela */
   .scw-raiz .qp-lugares { right: var(--g); top: calc(100% - 250px); grid-template-columns: minmax(0, 1fr); gap: 8px; width: auto; height: auto; }
+  .qp-lugar__cadeira { display: none; }
   .scw-raiz .qp-lugar { gap: 12px; padding: 10px 12px 9px 10px; border-radius: var(--scw-r-cel); }
   .qp-lugar__prato { height: 58px; }
   .scw-raiz .qp-lugar__texto strong { font-size: 20px; }
@@ -85,12 +92,15 @@
   body:has(.cookie-consent) .qp-entrada .scw-cenario__barra { z-index: 1; translate: 0 -78px; }
 }
 @media (min-width: 1000px) and (max-width: 1300px) { .scw-raiz .qp-lugar { grid-template-columns: auto minmax(0, 1fr); } .qp-lugar > .ic:last-child { display: none; } }
+/* Computador estreito: a cadeira já marca o lugar; sem o prato, o nome e a frase cabem inteiros. */
+@media (min-width: 1000px) and (max-width: 1220px) { .scw-raiz .qp-lugar { grid-template-columns: minmax(0, 1fr); padding-inline: 18px; } .qp-lugar__prato { display: none; } }
 @media (max-width: 345px) { .scw-raiz .qp-lugar__texto strong { font-size: 18px; } }
 /* Celular deitado: a do computador, com os dois lugares numa linha baixa. */
 @media (max-width: 999px) and (min-aspect-ratio: 13/10) {
   .scw-raiz .qp-entrada[data-tela][data-tela] { display: block; height: auto; min-height: 0; }
   .qp-entrada .scw-quadro { height: max(290px, 100svh - 76px); }
   .scw-raiz .qp-entrada__texto p, .qp-lugar__texto span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .qp-lugar__cadeira { display: none; }
   .scw-raiz .qp-lugar { grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 6px 10px; }
   .qp-lugar > .ic:last-child { display: none; }
   .scw-raiz .qp-lugar__prato { height: 40px; max-height: 40px; }

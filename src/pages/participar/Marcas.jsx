@@ -1,8 +1,8 @@
 /* QUERO PATROCINAR (/participar/marcas). Cinco telas para levar ao chefe em três minutos:
    quem vê, onde a marca entra, quem já fez, e a conversa. Só foto real; a única ilustração é o bilhete do envio. */
 import React from 'react'
-import '../../../docs/manual-marca/scw-forma.js' /* <scw-forma>: a forma fluida do selo (manual da marca) */
 import IconeSCW from '../../components/IconeSCW'
+import { AberturaLarga } from '../../components/blocos/AberturaLarga'
 import { GradeCreditos } from '../../components/blocos/Creditos'
 import { CREDITOS_ULTIMA_EDICAO, fotosQueroParticipar } from '../../data/imageLibrary'
 import { useCiclo } from '../../hooks/useCiclo'
@@ -31,38 +31,16 @@ const FOTO = {
 }
 const descer = (para) => ({ href: para, onClick: irPara(para.slice(1)) })
 
-/* ------------------------------------------------------------ 1 · abertura ---
-   A forma do selo, gigante, sobe do pé da tela com a foto inteira dentro. O menu e a logo ficam no chocolate,
-   longe das cabeças. A borda gira com a rolagem; a foto fica parada. */
-const CRISTA = Math.PI / 40 // meia onda: as duas cristas do meio caem sobre as duas marcas do telão
+/* 1 · abertura (blocos/AberturaLarga). O giro põe as duas cristas do meio sobre as duas marcas do telão. */
+const CRISTA = Math.PI / 40
 function Abertura() {
   const A = T.abertura
-  const forma = React.useRef(null)
-  React.useEffect(() => {
-    const por = (anda) => { const f = forma.current; if (f?.path) { f.giro = CRISTA - anda * .16; f.desenhar() } }
-    por(0)
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    let pedido = 0
-    const girar = () => { pedido ||= requestAnimationFrame(() => { pedido = 0; por(scrollY / innerHeight) }) }
-    addEventListener('scroll', girar, { passive: true })
-    return () => { removeEventListener('scroll', girar); cancelAnimationFrame(pedido) }
-  }, [])
   return (
-    <section data-tela="" data-mo-fora="" className="pp-marcas-abre" data-fundo="choco" aria-labelledby="marcas-titulo">
-      <div className="pp-marcas-abre__fala">
-        <h1 id="marcas-titulo">{A.partes.antes}<em>{A.partes.destaque}</em>{A.partes.depois}</h1>
-        <div className="pp-marcas-abre__linha">
-          <p>{A.apoio}</p>
-          <div className="pp-acoes">
-            <Botao icone="envelope" tamanho="abertura" {...descer(A.botao.para)}>{A.botao.texto}</Botao>
-            <a className="pp-link" {...descer(A.link.para)}>{A.link.texto}</a>
-          </div>
-        </div>
-      </div>
-      <div className="pp-marcas-abre__foto" role="img" aria-label={FOTO.abertura.alt}>
-        <div className="pp-marcas-abre__quadro"><scw-forma ref={forma} foto={FOTO.abertura.src} recorte=".pp-marcas-abre__quadro" ondas="40" parada="" /></div>
-      </div>
-    </section>
+    <AberturaLarga id="marcas-titulo" partes={A.partes} apoio={A.apoio} foto={FOTO.abertura} giro={CRISTA}
+      acoes={<>
+        <Botao icone="envelope" tamanho="abertura" {...descer(A.botao.para)}>{A.botao.texto}</Botao>
+        <a className="pp-link" {...descer(A.link.para)}>{A.link.texto}</a>
+      </>} />
   )
 }
 

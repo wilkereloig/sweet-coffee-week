@@ -213,17 +213,17 @@ async function folhaMais(navegador) {
 }
 
 async function movimentoETimers(navegador) {
-  console.log('\n5 · movimento reduzido e timers do crossfade')
+  console.log('\n5 · movimento reduzido e o que passa sozinho')
   const reduzido = await navegador.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
   await reduzido.addInitScript(() => localStorage.setItem('scw_privacidade', JSON.stringify({ v: 1, analise: false, em: Date.now(), ate: Date.now() + 864e5 * 180 })))
   let page = await reduzido.newPage()
   await page.goto(`${BASE}/?preview=1#/participar/casas`, { waitUntil: 'networkidle' })
   const r = await page.evaluate(() => ({
-    camadas: document.querySelectorAll('.scw-heroi-forma .scw-abre__forma').length,
+    camadas: document.querySelectorAll('.scw-larga__foto').length,
     pausa: document.querySelectorAll('.scw-pausa-fotos').length,
     motor: document.documentElement.classList.contains('scw-mo-on'),
   }))
-  if (r.camadas !== 1) falha(`sem movimento: ${r.camadas} camadas de foto (esperado 1)`)
+  if (r.camadas !== 1) falha(`sem movimento: ${r.camadas} fotos na abertura (esperado 1)`)
   if (r.pausa) falha('sem movimento: botão de pausa não deveria existir')
   if (r.motor) falha('sem movimento: o motor de movimento não deveria ligar')
   await reduzido.close()
@@ -243,39 +243,29 @@ async function movimentoETimers(navegador) {
   await page.goto(`${BASE}/?preview=1#/participar/casas`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(400)
   const conta = () => page.evaluate(() => window.__relogiosHeroi())
-  if ((await conta()) < 1) falha('com movimento: o herói não agendou a troca de foto')
-  // O herói em forma tem pausa própria (useCiclo, 23/12/2026): pausado, a foto não troca.
-  const heroi = page.locator('.scw-heroi-forma > .scw-pausa-fotos')
-  if (await heroi.count()) {
-    const foto = () => page.locator('.scw-heroi-forma scw-forma').first().getAttribute('foto')
-    await heroi.click()
-    const antes = await foto()
-    await page.waitForTimeout(5200)
-    if ((await foto()) !== antes) falha('herói pausado: a foto trocou')
-    await heroi.click()
-    await page.mouse.move(2, 2)
-    await page.waitForTimeout(5200)
-    if ((await foto()) === antes) falha('herói retomado: a foto não trocou')
-  }
-  else falha('herói sem botão de pausa')
-  await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
-    document.dispatchEvent(new Event('visibilitychange'))
-  })
-  const naAba = () => page.locator('.scw-heroi-forma scw-forma').first().getAttribute('foto')
-  const oculta = await naAba()
-  await page.waitForTimeout(5200)
-  if ((await naAba()) !== oculta) falha('aba oculta: a foto do herói trocou')
-  await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
-    document.dispatchEvent(new Event('visibilitychange'))
-    // Página sem nada que passe sozinho: o relógio da anterior tem de parar.
-    window.location.hash = '#/privacidade'
-  })
+  if ((await page.locator('.scw-larga__foto').count()) !== 1) falha('com movimento: Tenho uma casa abre com uma foto só')
+  if (await conta()) falha('Tenho uma casa não tem nada que passe sozinho na abertura, mas há relógio ligado')
+  // O pódio da Home passa sozinho (uma categoria a cada 6 s): pausado, a categoria não troca; retomado, troca.
+  await page.goto(`${BASE}/?preview=1#/`, { waitUntil: 'networkidle' })
+  await page.locator('.scw-podio').first().waitFor()
+  await page.evaluate(() => document.querySelector('.scw-podio').scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const pausa = page.locator('.scw-podio__pausa').first()
+  const aba = () => page.locator('.scw-podio [role="tab"][aria-selected="true"]').first().getAttribute('id')
+  await pausa.click()
+  const antes = await aba()
+  await page.mouse.move(2, 400)
+  await page.waitForTimeout(6600)
+  if ((await aba()) !== antes) falha('pódio pausado: a categoria trocou')
+  await pausa.click()
+  await page.mouse.move(2, 400)
+  await page.waitForTimeout(7200)
+  if ((await aba()) === antes) falha('pódio retomado: a categoria não trocou')
+  // Página sem nada que passe sozinho: o relógio da anterior tem de parar.
+  await page.evaluate(() => { window.location.hash = '#/privacidade' })
   await page.waitForTimeout(1200)
-  if (await conta()) falha('saiu da página: o relógio do herói anterior ficou agendado')
+  if (await conta()) falha('saiu da página: um relógio da anterior ficou agendado')
   await normal.close()
-  if (!falhas.some((f) => /movimento|pausa|relógio|retomar/.test(f))) ok('reduzido: 1 foto, sem pausa, sem motor; relógio some ao pausar, ocultar e sair')
+  if (!falhas.some((f) => /movimento|paus|relógio|retomado/.test(f))) ok('reduzido: 1 foto, sem pausa, sem motor; o pódio obedece à pausa e nenhum relógio sobra ao sair')
 }
 
 await exigirPortaLivre(PORT)
