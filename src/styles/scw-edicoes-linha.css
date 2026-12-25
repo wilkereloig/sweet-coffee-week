@@ -46,27 +46,31 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 /* O objeto desenhado de cada edição (Objeto.jsx), na linha dos anos, na barra e na folha do celular. */
 .ed-objeto { flex: none; display: block; width: var(--o, 44px); height: var(--o, 44px); background-repeat: no-repeat; }
 
-/* --- a linha dos anos é uma vitrine: um objeto por edição, pousado na prateleira, e o ano na beira dela --- */
-.ed-regua { position: sticky; bottom: var(--ed-abas); z-index: 5; height: var(--ed-regua); background: var(--scw-choco); color: var(--scw-creme); }
-.scw-raiz .ed-linha { --aqui: clamp(196px, 15.4vw, 330px); --vao: clamp(6px, .6vw, 14px); --beira: 27px; --o: 44px; position: relative; display: flex; height: 100%; margin: 0; padding: 0 calc(var(--ed-margem) - var(--vao) / 2); list-style: none; }
-.ed-linha::before { content: ''; position: absolute; inset: auto 0 0; height: var(--beira); background: var(--scw-marrom); }
-/* A edição aberta tem sempre a mesma largura: ao trocar, os outros quase não se mexem. */
-.ed-linha > li { box-sizing: content-box; position: relative; display: flex; flex: var(--n) 1 0; min-width: 0; padding: 0 calc(var(--vao) / 2); transition: flex-grow 480ms var(--mo-ease), flex-basis 480ms var(--mo-ease); }
-.ed-linha > li[data-aqui] { flex-grow: calc(var(--n) - 1); flex-basis: var(--aqui); }
-.ed-linha a { box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; gap: 10px; flex: 1 1 0; min-width: 0; height: 100%; padding: 0 0 calc(var(--beira) - 1px); color: inherit; text-decoration: none; transition: flex-grow 480ms var(--mo-ease), flex-basis 480ms var(--mo-ease); }
-.ed-linha > li[data-n='2'] a[aria-current] { flex: 0 0 var(--aqui); }
-.ed-linha .ed-objeto { transform-origin: 50% 100%; transition: scale 420ms var(--mo-ease); }
-.ed-linha a[aria-current] .ed-objeto { scale: 1.32; }
-.ed-linha a[aria-current] { padding-left: 14px; }
-/* o tema em até duas linhas, na base do objeto */
-.ed-linha b { padding-bottom: 9px; max-width: calc(var(--aqui) - 80px); font: 900 clamp(18px, 1.28vw, 25px)/1.04 var(--scw-font-slab); letter-spacing: -.01em; text-wrap: balance; opacity: 0; transition: opacity 160ms var(--mo-ease); }
-.ed-linha a:not([aria-current]) b { position: absolute; visibility: hidden; }
-.ed-linha a[aria-current] b { opacity: 1; transition: opacity 300ms var(--mo-ease) 200ms; }
-.ed-linha span { position: absolute; inset: auto 0 0; display: grid; place-items: center; height: var(--beira); color: var(--scw-creme); font: 700 clamp(15px, .95vw, 18px)/1 var(--scw-font-texto); pointer-events: none; transition: color 300ms var(--mo-ease); }
-.ed-linha > li[data-aqui] span { color: var(--scw-amarelo); }
+/* --- a linha do tempo: a barra enche de 2016 até a edição em que se está, e cada edição é um objeto em pé nela --- */
+.ed-regua { --p: 0; position: sticky; bottom: var(--ed-abas); z-index: 5; box-sizing: border-box; height: var(--ed-regua); background: var(--scw-choco); color: var(--scw-creme); }
+.ed-regua:has(.ed-linha) { display: flex; align-items: stretch; gap: clamp(18px, 2vw, 40px); padding: 0 var(--ed-margem); }
+/* onde se está: o tema e a conta */
+.scw-raiz .ed-regua__onde { flex: 0 0 clamp(158px, 14.5vw, 290px); display: flex; flex-direction: column; justify-content: center; gap: 7px; margin: 0; animation: ed-onde 420ms var(--mo-ease) backwards; }
+@keyframes ed-onde { from { opacity: 0; translate: -14px 0; } }
+.ed-regua__onde b { font: 900 clamp(18px, 1.42vw, 27px)/1.04 var(--scw-font-slab); letter-spacing: -.01em; text-wrap: balance; }
+.ed-regua__onde span { font: 400 clamp(15px, 1vw, 18px)/1 var(--scw-font-texto); }
+.scw-raiz .ed-linha { --o: clamp(30px, 3.05vw, 44px); --beira: 28px; --grossa: 8px; position: relative; flex: 1 1 0; display: flex; min-width: 0; height: 100%; margin: 0; padding: 0; list-style: none; }
+.ed-linha > li:not(.ed-barra) { position: relative; display: flex; flex: var(--n) 1 0; min-width: 0; }
+.ed-linha a { box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; flex: 1 1 0; min-width: 0; height: 100%; padding-bottom: calc(var(--beira) + var(--grossa) - 1px); }
+.ed-linha .ed-objeto { position: relative; z-index: 1; transform-origin: 50% 100%; transition: scale 420ms var(--mo-ease); }
+.ed-linha a[aria-current] .ed-objeto { scale: 1.3; }
+.ed-linha > li > span { position: absolute; inset: auto 0 0; display: grid; place-items: center; height: var(--beira); font: 700 clamp(15px, .95vw, 18px)/1 var(--scw-font-texto); pointer-events: none; transition: color 300ms var(--mo-ease); }
+.ed-linha > li[data-depois] > span { color: color-mix(in srgb, var(--scw-creme) 70%, var(--scw-choco)); }
+.ed-linha > li[data-aqui] > span { color: var(--scw-amarelo); }
 @media (hover: hover) { .ed-linha a:not([aria-current]):hover .ed-objeto { scale: 1.18; } }
 .ed-linha a:not([aria-current]):focus-visible .ed-objeto { scale: 1.18; }
 .scw-raiz .ed-linha a:focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: -4px; border-radius: 14px; }
+/* A barra (BarraDosAnos.jsx): um trecho por ano, com um respiro entre eles; enche até --p. */
+.ed-barra { --anda: 380ms var(--mo-ease); display: flex; pointer-events: none; }
+.ed-linha > .ed-barra { position: absolute; inset: auto 0 var(--beira); height: var(--grossa); }
+.ed-barra i { position: relative; flex: var(--n) 1 0; margin: 0 1.5px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--scw-creme) 24%, var(--scw-choco)); }
+.ed-barra i::after { content: ''; position: absolute; inset: 0; background: var(--scw-amarelo); transform-origin: 0 50%; scale: clamp(0, (var(--p) - var(--de)) / var(--n), 1) 1; transition: scale var(--anda); }
+.ed-barra u { position: absolute; z-index: 2; top: 50%; left: calc(var(--p) / var(--total) * 100%); width: 18px; height: 18px; border: 4px solid var(--scw-choco); border-radius: 50%; background: var(--scw-amarelo); translate: -50% -50%; transition: left var(--anda); }
 
 /* A prévia: o cenário e o tema da edição apontada, em cima do objeto dela. */
 .ed-previa { --largo: clamp(196px, 15vw, 320px); position: absolute; bottom: calc(100% + 10px); left: clamp(var(--largo) / 2 + 12px, var(--x), 100% - var(--largo) / 2 - 12px); width: var(--largo); overflow: hidden; border-radius: var(--scw-r-peca, 16px); background: var(--scw-choco); color: var(--scw-creme); pointer-events: none; visibility: hidden; opacity: 0; translate: -50% 12px; transition: opacity 260ms var(--mo-ease), translate 300ms var(--mo-ease), left 300ms var(--mo-ease), visibility 0s 300ms; }
@@ -75,7 +79,7 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 .ed-previa img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ed-previa b { display: block; padding: 17px 14px; font: 900 clamp(18px, 1.28vw, 25px)/1.05 var(--scw-font-slab); letter-spacing: -.01em; text-box: trim-both cap alphabetic; text-align: center; text-wrap: balance; }
 
-@media (max-width: 900px) { .scw-pg--edicoes { --ed-regua: 62px; --ed-abas: calc(75px + var(--scw-safe-b, 0px)); } }
+@media (max-width: 900px) { .scw-pg--edicoes { --ed-regua: 78px; --ed-abas: calc(75px + var(--scw-safe-b, 0px)); } }
 /* O botão de subir fica acima da régua, não em cima dela. */
 @media (max-width: 900px) { body:has(.scw-pg--edicoes) .scw-topo { bottom: calc(91px + var(--scw-safe-b, 0px) + var(--scw-aviso-h, 0px) + var(--scw-base-ocupada, 0px)); } }
-@media (prefers-reduced-motion: reduce) { .ed-linha > li, .ed-linha :is(a, .ed-objeto, b, span), .ed-previa, .ed-fila :is(a, b), .scw-pg--edicoes > * { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ed-regua__onde, .ed-linha :is(.ed-objeto, span), .ed-barra :is(i, u), .ed-barra i::after, .ed-previa, .ed-fila :is(a, b), .scw-pg--edicoes > * { transition: none; animation: none; } }

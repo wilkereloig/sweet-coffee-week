@@ -1,7 +1,6 @@
 /* ============================================================================
    As duas aberturas desenhadas (Wilker, 25/12/2026):
    · servida: Natal servida em cima de um bolo, de dia (Home). Com `historia`, a rolagem conta o resto da frase (historia.js);
-   · sentados: três pessoas à mesa, à noite, e a xícara de quem chega (Quero participar).
    O céu, a mesa e o título já estão na página, em CSS; a cena começa pelo que chega à mesa. Na Home o bolo já cai em imagem,
    assim que a página abre (Wilker, 25/12: "tá demorando pra iniciar"), e o desenho continua dali, da calda em diante.
    O motor é o cenaGuia.js; o desenho mora em docs/manual-marca/motion/hero/ (npm run animacoes).
@@ -17,7 +16,6 @@ const CEU = { amarelo: '#FDBB1A', ciano: '#01AFCC', laranja: '#FF4810', roxo: '#
 /* `de` = o ponto da história em que a mesa já está posta; `bolo` = o instante em que ele está parado na mesa, igual ao da imagem que cai; `depois` = a cor da faixa que vem embaixo da toalha. */
 const CENAS = {
   servida: { importar: () => import('./hero-servida.gerado.js'), criar: 'heroServida', de: 0.6, bolo: 1.58, depois: () => (celular() ? 'creme' : 'roxo') },
-  sentados: { importar: () => import('./hero-sentados.gerado.js'), criar: 'heroSentados', de: 0.78, depois: () => 'ciano' },
 }
 
 /* Quem abre o site pela Home já vem buscando a cena e o bolo enquanto a página monta. */

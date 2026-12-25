@@ -45,17 +45,18 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 |---|---|---|---|
 | B1 Cabeçalho e menu | Regra · no site | `src/components/casca/index.jsx` (cabeçalho, barra do celular, folha do menu) · itens em `nav.jsx` · `scw-casca.css` | já é do sistema |
 | B2 Herói com a forma | Regra · em Tenho uma casa e Quero patrocinar (saiu da Home em 25/12) | `blocos/AberturaLarga.jsx` + `styles/paginas/abertura-larga.css`: título no alto, apoio à esquerda, ações à direita, e a forma do selo gigante com uma foto inteira, de ponta a ponta, subindo do pé da tela; altura e recorte da foto em `--foto-a`, `--sobe` e `--zoom` · `<scw-forma>` (`HeroiForma.jsx` ficou sem uso) | `scw-larga` |
-| Abertura desenhada | Regra · na Home e em Quero participar (Wilker, 25/12) | `blocos/Abertura.jsx` + `animacoes/aberturas.js`: uma cena de ponta a ponta; o título num tamanho só, no céu, e as ações na toalha; na Home, a rolagem conta quatro momentos (`useAbertura(…, historia)` + `animacoes/historia.js`); desenho em `docs/manual-marca/motion/hero/` | `scw-cenario` |
+| Abertura desenhada | Regra · na Home (Wilker, 25/12) | `blocos/Abertura.jsx` + `animacoes/aberturas.js`: uma cena de ponta a ponta; o título num tamanho só, no céu, e as ações na toalha; na Home, a rolagem conta quatro momentos (`useAbertura(…, historia)` + `animacoes/historia.js`); desenho em `docs/manual-marca/motion/hero/` | `scw-cenario` |
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
 | B5 Mosaico | Regra · sem uso no site desde 24/12 (dado não leva foto) | `blocos/Mosaico.jsx` · `useMosaico`, `GaleriaCard` (cada card de foto é um carrossel com barrinha) | `scw-mosaico` |
+| Galeria no card | Regra · Home, Quero patrocinar e Curiosidades (Wilker, 25/12) | `components/GaleriaCard.jsx` com `pe` + `useGalerias`: a foto do card vira carrossel, com a barrinha embaixo; `docs/regras/06` | `scw-gcard` |
 | B6 Números | Ponto de partida · na Home (`NaCidade.jsx`) e nas duas páginas de Quero participar (`Publico.jsx`), sempre sem foto e sem card colorido | `blocos/Dado.jsx` · `.scw-dado` (ícone + número por extenso, sem card; o ícone cai e o número sai de trás dele; o "+" quase no tamanho do número e o R$ menor, no alto) · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
 | B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista. Em Edições e Sweet Awards, no computador, as casas vão no quadro de ponta a ponta (`blocos/Quadro.jsx`, Wilker 25/12) | `scw-podio`, `scw-podios`, `scw-quadro` |
 | Card-galeria | Regra · celular (Home, Edições, Sweet Awards) | `blocos/CardGaleria.jsx`: foto, nome e logo passam sozinhos num card só, com barrinha; `docs/regras/06` | `scw-cg` |
 | Trilho de fotos | Ponto de partida · computador (combos da edição) | `blocos/TrilhoFotos.jsx`: fotos na altura da tela, lado a lado, com a casa embaixo de cada uma; `docs/regras/06` | `scw-trilho` |
-| Cena desenhada | Regra · Tenho uma casa, formulário enviado, nota do teste, página não encontrada e rodapé (25/12) | `blocos/CenaDesenhada.jsx`: `balcao`, `bilhete`, `bolo`, `bandeja`, `orla`; desenho em `motion/cenas-site/`, `npm run animacoes` | `scw-cena` |
+| Cena desenhada | Regra · Tenho uma casa, formulário enviado, nota do teste, página não encontrada, Quero participar e rodapé (25/12) | `blocos/CenaDesenhada.jsx`: `balcao`, `bilhete`, `bolo`, `bandeja`, `painel`, `encontro` (dois lados de um balcão), `orla` (um marco por página); desenho em `motion/cenas-site/`, `npm run animacoes` | `scw-cena` |
 | Peças comuns | Regra · em todas as páginas (25/12) | `components/pecas/` · `scw-pecas.css`: cabeça de seção, botão, campo, filtro, orelhas, setas, pausa, carregando, vazio e erro; fundo por `data-fundo` | `pp-*` |
 | B10 Passo a passo | Ponto de partida | não construído | `scw-passos` |
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |
@@ -80,7 +81,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
 | Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio em quadro (`pages/sweet-awards/Pagina.jsx`, `blocos/Quadro.jsx`) | só resultados, sem outros blocos |
-| Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | Abertura desenhada, B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
+| Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | Cena desenhada (`encontro`), B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
 | Contato `/contato` | B18 (seis assuntos), B12, B13 em balão | busca ao lado do título |
 
 Ordem sugerida: **Quero participar** primeiro (é a que converte e a que mais reaproveita), depois **Sweet Awards**, **Edições** e **Edição**, **Curiosidades** e **Marca**, **O festival em Natal**, **Contato**. Em cada uma, os blocos "Ponto de partida" são mostrados ao Wilker antes de virar regra.

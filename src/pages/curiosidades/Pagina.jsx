@@ -6,12 +6,13 @@
 import React from 'react'
 import '../../styles/paginas/curiosidades.css'
 import { FotoAcervo } from '../../components/FotoAcervo'
+import { GaleriaCard, useGalerias } from '../../components/GaleriaCard'
 import IconeSCW from '../../components/IconeSCW'
 import { ControleFaixa } from '../../components/ControleFaixa'
 import { useMidia } from '../../components/blocos/useMidia'
 import { inicialDe } from '../../components/blocos/inicial'
 import { irParaTela } from '../../hooks/useTelas'
-import { SIZES, fotoDaMarca, fotosCuriosidades, instagramDaMarca, logoDaMarca, srcSet } from '../../data/imageLibrary'
+import { SIZES, fotosDaMarca, fotosCuriosidades, instagramDaMarca, logoDaMarca, srcSet } from '../../data/imageLibrary'
 import { editionMark } from '../../data/editionAssets'
 import { EDICOES } from '../edicoes/acervo'
 import { buscar, historiaDaMarca, maisParticiparam, marcasDoFestival, momentoDaRota, teste } from './consulta'
@@ -65,10 +66,14 @@ const Logo = ({ nome }) => {
 
 /* --------------------------------------------------------------- 1 · as cartas ---
    Computador: quatro por vez, viram. Celular: já abertas, quatro no começo e oito no fim. */
-const FOTOS_CARTAS = fotosCuriosidades('cartas')
+const CAPAS = fotosCuriosidades('cartas')
+const MAIS_CARTAS = fotosCuriosidades('maisCartas')
+const fotosDaCarta = (code) => [CAPAS[code], ...MAIS_CARTAS[code]].map((f) => ({ ...f, alt: '' }))
+/* Tocar na foto faz o mesmo que o botão do card; na barrinha, não. */
+const naFoto = (faz) => (e) => { if (!e.target.closest('.scw-gcard__barra, button, a')) faz() }
 const linkDaCarta = (c) => c.link || T.cartas.link(EDICAO[c.edicao])
 
-function Carta({ c, i, ir }) {
+function Carta({ c, i, ir, vez }) {
   const [virada, setVirada] = React.useState(false)
   const frente = React.useRef(null)
   const verso = React.useRef(null)
@@ -83,10 +88,10 @@ function Carta({ c, i, ir }) {
   }, [virada])
   return (
     <li className="pp-cur-carta" data-virada={virada || undefined}>
-      <button ref={frente} type="button" className="pp-cur-carta__frente" aria-expanded={virada} aria-controls={id} aria-label={T.cartas.leitor.virar(c.pergunta)} inert={virada ? '' : undefined} onClick={() => virar(true)}>
-        <span className="pp-cur-carta__foto"><FotoAcervo foto={FOTOS_CARTAS[c.edicao]} alt="" papel="cartao" prioridade={i < 4} /></span>
-        <span className="pp-cur-carta__pergunta"><b>{c.pergunta}</b><IconeSCW nome="virar" tamanho={30} cor="#3D1308" cor2="#F10767" /></span>
-      </button>
+      <div className="pp-cur-carta__frente" inert={virada ? '' : undefined} onClick={naFoto(() => virar(true))}>
+        <GaleriaCard pe fotos={fotosDaCarta(c.edicao)} vez={vez} nome={T.cartas.leitor.fotos(EDICAO[c.edicao].ano)} prioridade={i < 4} />
+        <button ref={frente} type="button" className="pp-cur-carta__pergunta" aria-expanded={virada} aria-controls={id} aria-label={T.cartas.leitor.virar(c.pergunta)} onClick={() => virar(true)}><b>{c.pergunta}</b><IconeSCW nome="virar" tamanho={30} cor="#3D1308" cor2="#F10767" /></button>
+      </div>
       <div id={id} className="pp-cur-carta__verso" data-curta={c.titulo.length < 15 || undefined} inert={virada ? undefined : ''} onClick={(e) => { if (!e.target.closest('a')) virar(false) }}>
         <p className="pp-cur-carta__repete">{c.pergunta}</p>
         <div>
@@ -105,16 +110,18 @@ function Carta({ c, i, ir }) {
 /* Uma parada do celular = um grupo. História sozinha no grupo abre com a foto larga; em dupla, foto ao lado.
    Celular baixo (iPhone SE): duas não cabem, então é uma por parada. */
 function Lidas({ grupos: emGrupos, itens, ir, nivel: H, prioridade }) {
+  const gal = useGalerias(itens.length)
   const baixo = useMidia('(max-height: 600px)')
   const grupos = baixo ? itens.map(() => 1) : emGrupos
   let de = 0
-  return grupos.map((n, g) => {
+  return <div {...gal.grade} className="pp-cur-grupos">{grupos.map((n, g) => {
+    const antes = de
     const grupo = itens.slice(de, de += n)
     return (
       <ul key={grupo[0].edicao} className="pp-cur-lidas" data-parada={g || (baixo && prioridade) ? '' : undefined}>
-        {grupo.map((c) => (
+        {grupo.map((c, k) => (
           <li key={c.edicao} data-ed={c.edicao} data-larga={n === 1 && (baixo || g > 0 || !prioridade) ? '' : undefined}>
-            <div className="pp-cur-lidas__foto"><FotoAcervo foto={FOTOS_CARTAS[c.edicao]} alt="" papel="cartao" prioridade={prioridade && !g} /></div>
+            <div className="pp-cur-lidas__foto"><GaleriaCard pe fotos={fotosDaCarta(c.edicao)} vez={gal.vez[antes + k]} nome={T.cartas.leitor.fotos(EDICAO[c.edicao].ano)} prioridade={prioridade && !g} />{k === n - 1 && gal.pausa}</div>
             <div className="pp-cur-lidas__fala">
               <H>{c.pergunta}</H>
               <p className="pp-cur-lidas__resposta">{c.titulo}</p>
@@ -125,10 +132,11 @@ function Lidas({ grupos: emGrupos, itens, ir, nivel: H, prioridade }) {
         ))}
       </ul>
     )
-  })
+  })}</div>
 }
 
 function Cartas({ ir, celular }) {
+  const gal = useGalerias(4) // quatro à vista por vez: a coluna anda, uma de cada vez
   const lista = React.useRef(null)
   const C = T.cartas
   return (
@@ -136,11 +144,12 @@ function Cartas({ ir, celular }) {
       <CabecaDeSecao id="pp-cur-tit" nivel={1} icone={celular ? undefined : 'estrela'} titulo={C.titulo}
         acao={celular && <Botao icone="duvidas" tom="choco" href={C.atalho.para} onClick={rolarPara('teste')}>{C.atalho.texto}</Botao>} />
       {celular ? <Lidas grupos={[1, 2, 1]} itens={C.itens.filter((c) => C.noComeco.includes(c.edicao))} ir={ir} nivel="h2" prioridade /> : (
-        <div className="pp-cur-cartas__corpo" data-mo-fora>
-          <ul ref={lista} className="scw-faixa pp-cur-cartas__lista">{C.itens.map((c, i) => <Carta key={c.edicao} c={c} i={i} ir={ir} />)}</ul>
+        <div className="pp-cur-cartas__corpo" data-mo-fora {...gal.grade}>
+          <ul ref={lista} className="scw-faixa pp-cur-cartas__lista">{C.itens.map((c, i) => <Carta key={c.edicao} c={c} i={i} ir={ir} vez={gal.vez[i % 4]} />)}</ul>
           <div className="pp-cur-cartas__pe">
             <ControleFaixa alvo={lista} nome="cartas" />
             <p>{C.instrucao.pc}</p>
+            {gal.pausa}
           </div>
         </div>
       )}
@@ -476,23 +485,26 @@ function Casas({ marca, escolher, ir, celular }) {
    Os cinco primeiros em cards iguais, na cor do lugar; os outros em lista, com a chamada das casas ao lado. */
 const CARTOES = MAIS.filter((m) => m.pos <= 3)
 const RESTO = MAIS.filter((m) => m.pos > 3)
-function Lugar({ m, foto, abrir }) {
+function Lugar({ m, foto, abrir, vez, pausa }) {
   return (
+    <>
+    {foto && <div className="pp-cur-lugar__foto" onClick={naFoto(() => abrir(m))}><GaleriaCard pe fotos={fotosDaMarca(m.nome)} vez={vez} nome={`Combos: ${m.nome}`} />{pausa}</div>}
     <a href={rotaDaCasa(m)} onClick={(e) => { e.preventDefault(); abrir(m) }}>
-      {foto && <span className="pp-cur-lugar__foto"><FotoAcervo foto={{ ...fotoDaMarca(m.nome), position: undefined }} papel="cartao" /></span>}
       <span className="pp-cur-lugar__num" aria-hidden="true">{m.pos}º</span>
       <Logo nome={m.nome} />
       <span className="pp-cur-lugar__nome"><span className="scw-sr">{m.pos}º lugar: </span><b>{m.nome}</b><small>{T.participaram.valor(m.n)}</small></span>
     </a>
+    </>
   )
 }
 function Participaram({ abrir, ir, celular }) {
+  const gal = useGalerias(CARTOES.length)
   const C = T.participaram
   return (
     <section id="participaram" className="pp-tela pp-cur-mais" data-tela="" data-fundo="bege" aria-labelledby="pp-cur-mais-tit">
       <CabecaDeSecao id="pp-cur-mais-tit" icone="medalha" titulo={C.titulo} />
       <div className="pp-cur-mais__corpo">
-        <ol className="pp-cur-lugares" style={{ '--n': CARTOES.length }}>{CARTOES.map((m) => <li key={m.nome} className={`is-lugar-${m.pos}`}><Lugar m={m} abrir={abrir} foto={!celular} /></li>)}</ol>
+        <ol {...gal.grade} className="pp-cur-lugares" style={{ '--n': CARTOES.length }}>{CARTOES.map((m, i) => <li key={m.nome} className={`is-lugar-${m.pos}`}><Lugar m={m} abrir={abrir} foto={!celular} vez={gal.vez[i]} pausa={i === CARTOES.length - 1 && gal.pausa} /></li>)}</ol>
         <ol className="pp-cur-resto" data-parada="" start={CARTOES.length + 1}>{RESTO.map((m) => <li key={m.nome}><Lugar m={m} abrir={abrir} /></li>)}</ol>
         <aside className="pp-cur-chamada" data-fundo="ciano" aria-labelledby="pp-cur-chamada-tit">
           <h3 id="pp-cur-chamada-tit">{C.chamada.titulo}</h3>

@@ -89,7 +89,7 @@ export const PAGINA = {
     ultima: (tema) => `Ir para a ${tema}`,
     escolher: 'Escolha uma edição',
   },
-  linha: { navegar: 'Anos do festival', abas: (tema) => `Edição ${tema}` },
+  linha: { navegar: 'Linha do tempo do festival', onde: (n, total) => `Edição ${n} de ${total}`, abas: (tema) => `Edição ${tema}` },
   /* Barra de troca, no celular. */
   troca: {
     navegar: 'Trocar de edição',

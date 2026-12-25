@@ -215,10 +215,20 @@ const PORTA = {
   participar: ['#01AFCC', CHOCO, CREME], contato: [MAGENTA, CREME, CHOCO], guia: ['#6A2C15', CREME, MAGENTA],
 }
 const NA_BARRA = ABAS.map((a) => a.id)
-/* A orla de Natal feita de doce, em cima do chocolate do rodapé (Wilker, 25/12). Vem à parte: só quem chega perto do fim baixa. */
+/* Um marco de Natal por página, feito de doce, em cima do chocolate do rodapé (Wilker, 25/12: "cada rodapé em página diferente
+   poderia ter um elemento da cidade diferente, para não ficar muita coisa junta"). Vem à parte: só quem chega perto do fim baixa. */
+const MARCO = {
+  home: ['careca', 'O Morro do Careca, em Ponta Negra, com a faixa de areia de creme'],
+  edicoes: ['forte', 'O Forte dos Reis Magos em forma de torta, com a passarela de waffle'],
+  curiosidades: ['farol', 'O Farol de Mãe Luíza em forma de bolo de andares, aceso'],
+  'historico-awards': ['arena', 'A Arena das Dunas em forma de doce na forminha'],
+  participar: ['ponte', 'A Ponte Newton Navarro de canudinhos e fios de açúcar, com um buggy passando'],
+  contato: ['jangada', 'Uma jangada de Ponta Negra com vela de biscoito, diante do sol'],
+  guia: ['dunas', 'As dunas de Genipabu feitas de creme, com um buggy passando'],
+}
 const Cena = React.lazy(() => import('../blocos/CenaDesenhada'))
 export function Rodape({ navigate, route }) {
-  const aqui = useAqui(route)
+  const aqui = useAqui(route), [marco, cidade] = MARCO[aqui] || MARCO.home
   const subir = () => { const um = document.querySelector('main [data-tela]'); um ? irParaTela(um) : scrollTo({ top: 0, behavior: 'smooth' }) }
   return (
     <footer className="scw-footer pp-rodape" data-tela="coluna">
@@ -226,7 +236,7 @@ export function Rodape({ navigate, route }) {
         <p className="pp-rodape__frase"><span>Quando tem <span className="pp-junto">Sweet &amp; Coffee Week,</span></span> <em>Natal vira a cidade mais doce do{'\u00a0'}Brasil.</em></p>
         <a href={INICIO_INSTITUCIONAL} className="pp-rodape__marca" onClick={aoIr(navigate, INICIO_INSTITUCIONAL)}><img src={LETTERING_CREME} alt="Sweet & Coffee Week, início" width="222" height="221" /></a>
       </div>
-      <div className="pp-rodape__cidade"><React.Suspense fallback={null}><Cena nome="orla" titulo="A orla de Natal em forma de doces, do Morro do Careca à Ponte Newton Navarro" /></React.Suspense></div>
+      <div className="pp-rodape__cidade"><React.Suspense fallback={null}><Cena nome="orla" titulo={cidade} params={{ marco }} /></React.Suspense></div>
       <nav aria-label="Páginas do site">
         <ul className="pp-rodape__portas">
           {NAV_LINKS.map((l) => {

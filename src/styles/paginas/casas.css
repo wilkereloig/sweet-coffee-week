@@ -100,7 +100,7 @@
   .pp-casas-combinado > div { padding: var(--bloco) var(--scw-trilho); }
   .pp-casas-numeros { box-sizing: border-box; display: flex; flex-direction: column; min-height: calc(100svh - 76px); }
   .pp-casas-numeros > ul { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; }
-  .scw-raiz .pp-casas-numeros .scw-dado { --dado: min(11.6vw, 72px); --ic: min(15vw, 84px); column-gap: 14px; }
+  .scw-raiz .pp-casas-numeros .scw-dado { --dado: min(11.2vw, 72px); --ic: min(15vw, 84px); column-gap: 14px; }
   .scw-raiz .pp-casas-numeros .scw-dado__frase { font-size: 20px; line-height: 1.12; } .scw-raiz .pp-casas-numeros .scw-dado__texto { font-size: 16px; }
   .scw-raiz .pp-casas-lado { box-sizing: border-box; display: grid; align-content: center; gap: 12px; min-height: calc((100svh - 76px) * .42); padding-block: 24px 26px; }
   .scw-raiz .pp-casas-lado + .pp-casas-lado { min-height: calc((100svh - 76px) * .58); }

@@ -28,6 +28,19 @@ const cortados = () => {
   })
   return fora
 }
+/* A escolha: os dois lados inteiros na primeira tela, sem encostar na logo, e a metade toda leva ao caminho dela. */
+const escolha = () => {
+  const erros = [], r = (e) => e.getBoundingClientRect(), bate = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
+  const barra = document.querySelector('.scw-abas'), chao = barra && r(barra).height && innerWidth <= 900 ? r(barra).top : innerHeight, logo = r(document.querySelector('.scw-header :is(img, svg)'))
+  document.querySelectorAll('.qp-porta').forEach((m) => {
+    const b = m.querySelector('.scw-bt'), h = m.querySelector('h2'), g = r(m), nome = h.textContent.trim(), rota = b.getAttribute('href')
+    if (r(b).bottom > chao + 1) erros.push(`"${nome}": botão abaixo da primeira tela (${Math.round(r(b).bottom)} de ${Math.round(chao)})`)
+    if (bate(r(h), logo)) erros.push(`"${nome}": título em cima da logo`)
+    if (r(b).height < 44) erros.push(`"${nome}": botão menor que o toque`)
+    for (const [x, y] of [[.5, .5], [.9, .35], [.2, .8]]) { const q = document.elementFromPoint(g.left + g.width * x, Math.min(g.top + g.height * y, chao - 6)); if (!q?.closest(`a[href="${rota}"]`) && !q?.closest('.scw-header, .cookie-consent')) erros.push(`"${nome}": a metade não leva ao caminho em ${x},${y} (${q?.className})`) }
+  })
+  return erros
+}
 async function telas([w, h, reduz]) {
   await Promise.all(['', '/casas', '/marcas'].map(async (r) => {
     const p = await pagina([w, h], `/participar${r}`, { reducedMotion: reduz ? 'reduce' : undefined })
@@ -36,6 +49,7 @@ async function telas([w, h, reduz]) {
     await geral(p, rot)
     const fora = await p.evaluate(cortados)
     confere(!fora.length, `${rot}: texto cortado: ${fora.join(' | ')}`)
+    if (!r) for (const f of await p.evaluate(escolha)) falhas.push(`${rot}: ${f}`)
     await p.context().close()
   }))
 }
@@ -46,7 +60,7 @@ const vistos = (p, sel) => p.evaluate((s) => [...document.querySelectorAll(s)].f
 
 async function casas(tela) {
   const p = await pagina(tela, '/participar'), cel = tela[0] <= 900
-  await p.locator('.qp-lugar--casas').click()
+  await p.locator('.qp-porta--casas .scw-bt').click()
   await p.waitForSelector('.pp-casas')
   confere(rota(p) === '/participar/casas' && await foco(p) === 'H1,0', `${tela}: a porta das casas levou a ${rota(p)}, foco e topo ${await foco(p)}`)
   confere(!(await p.locator('.pp-form, .scw-creditos').count()), `${tela}: conteúdo de marca na página das casas`)
@@ -60,11 +74,13 @@ async function casas(tela) {
   const dados = await p.evaluate(() => ({ fotos: document.querySelectorAll('.pp-casas-numeros img').length, n: [...document.querySelectorAll('.pp-casas-numeros li')].map((e) => /\d/.test(e.textContent)) }))
   confere(!dados.fotos && dados.n.length === 3 && dados.n.every(Boolean), `${tela}: números com foto ou vazios ${JSON.stringify(dados)}`)
   confere(await vistos(p, '.pp-casas-lado li') === 6, `${tela}: falta item no que fica com cada um`)
-  /* O segundo botão da abertura para nos passos. */
-  await p.locator('.scw-heroi-forma .scw-bt[href*="#passos"]').click()
-  await p.waitForTimeout(300)
-  const y = await parada(p, '#passos')
-  confere(Math.abs(y) < 4, `${tela}: o botão dos passos parou a ${y}px`)
+  /* O link da abertura para nos passos. No celular ele sai: a tela seguinte já vem depois. */
+  if (!cel) {
+    await p.locator('.scw-larga a[href*="#passos"]').click()
+    await p.waitForTimeout(300)
+    const y = await parada(p, '#passos')
+    confere(Math.abs(y) < 4, `${tela}: o link dos passos parou a ${y}px`)
+  }
   /* Dúvidas: uma aberta por vez; a fechada sai do teclado. */
   const bt = p.locator('.pp-casas-duvidas button')
   for (let i = 0; i < await bt.count(); i++) {

@@ -160,6 +160,11 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       /* A régua fica fora na abertura: o álbum já é a escolha da edição. */
       regua.current.toggleAttribute('data-fora', n < 0)
       regua.current.toggleAttribute('inert', n < 0)
+      /* A barra enche junto com a rolagem. Computador: parada numa edição, chega ao objeto dela; celular: anda
+         enquanto se lê a edição aberta. */
+      const lidas = caixas.map((c) => Math.min(1, Math.max(0, -c.top / c.height)))
+      const p = artigos.length === 1 ? i + Math.max(0.12, Math.min(1, (vh * 0.45 - caixas[0].top) / caixas[0].height)) : lidas.reduce((s, x) => s + x, 0.5)
+      regua.current.style.setProperty('--p', Math.min(EDICOES.length, p).toFixed(3))
       const code = n < 0 ? null : EDICOES[i].code
       if (code === ultimo) return
       ultimo = code

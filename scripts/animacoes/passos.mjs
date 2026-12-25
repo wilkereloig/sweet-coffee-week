@@ -7,18 +7,18 @@
    guia-cenas     as cinco cenas do app do Guia: os cenários da entrada, carimbo, pedido recebido, caixa de docinhos e migalhas
    guia-quadro    só o enquadramento delas, que as telas também usam
    hero-servida   a abertura da Home: Natal servida em cima de um bolo e o resto da frase, contado pela rolagem
-   hero-sentados  a abertura de Quero participar: três pessoas à mesa e a xícara de quem chega
    hero-postura   só a conta de onde fica cada coisa nas duas, que o título e os botões também usam
    cena-balcao    Tenho uma casa: do interesse ao combo no balcão, em quatro momentos
    cena-bilhete   formulário enviado: a cozinha recebe o bilhete
    cena-bandeja   página não encontrada: a bandeja vazia
    cena-bolo      a nota do teste de Curiosidades: uma camada por acerto
    cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
-   cena-orla      o rodapé: a orla de Natal feita de doce, em cima do chocolate
+   cena-encontro  Quero participar: a casa fecha o combo e a bandeja chega a quem prova, com a marca no copo, na sacola e no display
+   cena-orla      o rodapé: um marco de Natal por página, feito de doce, em cima do chocolate
    edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela
    edicoes-quadro só as cores e o enquadramento deles, que a página também usa
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
-   Mudou uma das duas aberturas: `quadros-aberturas.mjs`; as cadeiras de Quero participar: `quadros-cadeiras.mjs`. Mudou o cenário de uma edição ou o objeto dela na linha dos anos: `quadros-edicoes.mjs`. */
+   Mudou a abertura da Home: `quadros-aberturas.mjs`. Mudou o cenário de uma edição ou o objeto dela na linha dos anos: `quadros-edicoes.mjs`. */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseSync, traverse } from '@babel/core'
@@ -42,10 +42,10 @@ const SAIDAS = [
   { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, lugarGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, COMER, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/lugares.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
   { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...ELINE, ...PALCO, ATRIZ, COMER, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/provam.js', 'hero/historia.js'] },
-  { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
   cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
   cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
+  { ...cena('encontro', 'cenas-site/lugares.js', 'cenas-site/dupla.js'), vazada: true }, // o fundo é o da página
   { nome: 'cena-orla', exporta: 'palco, criar', fontes: ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'cenas-site/orla.js'], abre: 'const MAO = {}, CENAS = {};', fecha: 'const criar = CENAS.orla;' },
   { nome: 'edicoes-mundos', exporta: 'palco, mundoEdicao', fontes: EDICOES, abre: 'const MAO = {};' },
   { nome: 'edicoes-quadro', exporta: 'enquadraEdicao, RECORTE_EDICAO, CORES_EDICAO', fontes: ['edicoes/quadro.js', 'edicoes/cores.js'], solto: true },
@@ -64,7 +64,7 @@ const rapido = ler('filme-home/rapido.js')
 const DO_NAVEGADOR = new Set(['window', 'document', 'Image', 'Path2D', 'OffscreenCanvas', 'SVGElement', 'SVGPathElement', 'XMLSerializer', 'requestAnimationFrame', 'cancelAnimationFrame', 'getComputedStyle', 'matchMedia', 'devicePixelRatio', 'innerWidth', 'innerHeight', 'MutationObserver', 'ResizeObserver', 'IntersectionObserver'])
 const soltos = texto => { let nomes; traverse(parseSync(texto, { configFile: false, babelrc: false, sourceType: 'module', compact: true }), { Program(p) { nomes = Object.keys(p.scope.globals); p.stop() } }); return nomes.filter(n => !(n in globalThis) && !DO_NAVEGADOR.has(n)) }
 
-async function junta({ exporta, fontes, solto, abre = '', fecha = '' }) {
+async function junta({ exporta, fontes, solto, vazada, abre = '', fecha = '' }) {
   let codigo = fontes.map(f => {
     let s = ler(f)
     if (f === 'etapas-home/pintura.js') s = s.replace(/\bolho(?=\()/g, 'olhoAntigo') // nome repetido no elenco
@@ -75,6 +75,10 @@ async function junta({ exporta, fontes, solto, abre = '', fecha = '' }) {
     .replace(/\b([A-Za-z_$]\w*)\.getTotalLength\(\)/g, 'comprimento($1)')
     .replace(/\b([A-Za-z_$]\w*)\.getPointAtLength\(/g, 'pontoEm($1, ')
     .replace(/const NATAL = [^;]+;/, 'const NATAL = false;')
+  if (vazada) { // sem fundo próprio: a página aparece atrás do desenho, e cada quadro começa limpo
+    codigo = codigo.replace('{ alpha: false }', '{ alpha: true }').replace('ctx2.setTransform(k0, 0, 0, k0, 0, 0);', 'ctx2.setTransform(1, 0, 0, 1, 0, 0); ctx2.clearRect(0, 0, tela.width, tela.height); ctx2.setTransform(k0, 0, 0, k0, 0, 0);')
+    if (!codigo.includes('alpha: true') || !codigo.includes('clearRect(0, 0, tela.width')) throw new Error('palco.js mudou: a cena vazada não limpa o quadro')
+  }
   if (/\.get(TotalLength|PointAtLength)\(/.test(codigo)) throw new Error('medida de curva sem trocar')
   const saida = await build({
     stdin: { contents: `${solto ? '' : rapido}\n${abre}\n${codigo}\n${fecha}\nexport { ${exporta} }`, resolveDir: raiz, loader: 'js' },

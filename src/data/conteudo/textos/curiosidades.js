@@ -17,7 +17,7 @@ export const curiosidades = {
     noComeco: ['2016', '2020.1', '2022', '2024'], // as quatro do alto no celular; as outras oito vão para o fim
     fim: { titulo: 'Mais oito histórias.' },
     link: (e) => `Ver a edição ${e.tema}, ${e.ano}`, // a de 2016 usa o `link` dela
-    leitor: { virar: (pergunta) => `Virar a carta: ${pergunta}`, voltar: 'Virar a carta de volta' },
+    leitor: { virar: (pergunta) => `Virar a carta: ${pergunta}`, voltar: 'Virar a carta de volta', fotos: (ano) => `Combos da edição de ${ano}` },
   },
   convite: {
     ancora: 'teste',

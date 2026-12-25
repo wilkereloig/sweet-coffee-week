@@ -4,11 +4,13 @@ import { useArrastarFechar } from '../../../hooks/useArrastarFechar'
 import { PAGINA } from '../../../data/conteudo/edicoes'
 import { EDICOES } from '../acervo'
 import { Objeto } from './Objeto'
+import { BarraDosAnos } from './BarraDosAnos'
 
 /*
  * TROCA DE EDIÇÃO NO CELULAR (Wilker, 25/12/2026: "muito ruim de navegar"), no lugar
  * da linha dos anos: o botão do meio diz em que edição se está, com o objeto desenhado dela, e
  * abre a folha com as 17; de cada lado, a seta com o nome da edição para onde ela leva, no mesmo assunto.
+ * Em cima, a barra da linha do tempo, de 2016 até hoje, que anda enquanto se lê a edição (BarraDosAnos).
  */
 const SAIDA = 260
 /* Nome comprido em duas linhas parecidas ("Sabores / da Infância"): assim o botão fica
@@ -73,6 +75,7 @@ export const Troca = React.forwardRef(function Troca({ atual, ir }, ref) {
     : <span aria-hidden="true" />)
   return (
     <nav ref={ref} className="ed-regua ed-troca" data-atual={achada >= 0 ? `${e.tema}, ${e.ano}` : undefined} aria-label={T.navegar}>
+      <div className="ed-troca__linha" aria-hidden="true"><span>{EDICOES[0].ano}</span><BarraDosAnos /><span>{EDICOES.at(-1).ano}</span></div>
       {seta(EDICOES[i - 1], 'seta-esquerda', T.anterior)}
       <button type="button" className="ed-troca__nome" aria-haspopup="dialog" aria-expanded={aberta} onClick={() => setAberta(true)}>
         <Objeto code={e.code} /><b><Nome tema={e.tema} /></b>

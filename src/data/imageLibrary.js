@@ -422,9 +422,22 @@ const HOME = {
   /* 03 Em registros — a casa do depoimento, com os prêmios. */
   /* Portas (crítica 12/12): cada público com a sua foto real, no lugar do ícone. */
   portas: {
-    casa: { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 45%' },
-    empresa: { src: '/images/momentos/02.jpg', alt: 'Participantes no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 50%' },
-    lover: { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos numa casa participante do Sweet & Coffee Week', position: 'center 35%' },
+    /* Cada porta é uma galeria (Wilker, 25/12/2026). Nenhuma destas fotos aparece em outra página. */
+    casa: [
+      { src: '/images/participantes-lojas/04.jpg', alt: 'Equipe da Sweet Duo Confeitaria com Eline Eulália na loja, durante o Sweet & Coffee Week', position: 'center 38%' },
+      { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie reunida na loja, com as placas do Sweet Awards', position: 'center 46%' },
+      { src: '/images/awards-entrega/02.jpg', alt: 'Equipe d’O Maestro Café com as placas do Sweet Awards', position: 'center 36%' },
+    ],
+    /* A primeira da marca é a do palco, com recorte próprio (src/pages/midia/home-porta-marca). */
+    empresa: [
+      { src: '/images/onde-aparece/display-cartoon-2.webp', alt: 'Display da edição Cartoon numa mesa, com as marcas dos parceiros no pé', position: 'center 70%' },
+      { src: '/images/imprensa/02.jpg', alt: 'Eline Eulália num estúdio de TV, na cobertura de imprensa do Sweet & Coffee Week', position: 'center 26%' },
+    ],
+    lover: [
+      { src: '/images/lovers-publico/03.jpg', alt: 'Sweet Lovers reunidos numa casa participante do Sweet & Coffee Week', position: 'center 38%' },
+      { src: '/images/lovers-publico/07.jpg', alt: 'Público à mesa na calçada da Caffè Basilico’s, durante o Sweet & Coffee Week', position: 'center 60%' },
+      { src: '/images/lovers-publico/04.jpg', alt: 'Grupo de Sweet Lovers durante a edição Lovers do Sweet & Coffee Week', position: 'center 45%' },
+    ],
   },
   jolie: { src: '/images/awards-entrega/03.jpg', alt: 'Equipe da Jolie Café Pâtisserie na loja com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 32%' },
   /* 03 Em registros — pessoas, casas, combos e detalhe, alternados. */
@@ -941,9 +954,15 @@ const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
 const QUERO_PARTICIPAR = {
   /* O que uma marca já fez (Quero patrocinar): um combo de cada edição citada. */
   casos: {
-    2022: { src: '/images/edicoes/2022/11.webp', l: 1067, a: 1600, alt: 'Combo da edição Movies diante da claquete Sweetwood' },
-    2025: { src: '/images/edicoes/2025/06.webp', l: 1600, a: 1067, alt: 'Combo da edição Celebration diante do letreiro Vamos Celebrar' },
-    2021.2: { src: '/images/edicoes/2021.2/09.webp', l: 1600, a: 1067, alt: 'Combo da edição Terras Potiguares numa tábua de madeira, com cajus' },
+    /* Uma galeria por caso (Wilker, 25/12/2026): só combo inteiro, da edição em que a marca entrou. */
+    2022: ['11', '02', '06'].map((n) => ({ src: `/images/edicoes/2022/${n}.webp`, position: '50% 68%', alt: 'Combo da edição Movies diante da claquete Sweetwood' })),
+    2025: ['06', '01', '03'].map((n) => ({ src: `/images/edicoes/2025/${n}.webp`, position: '50% 60%', alt: 'Combo da edição Celebration diante do letreiro Vamos Celebrar' })),
+    2021.2: [
+      { src: '/images/edicoes/2021.2/09.webp', position: '50% 60%', alt: 'Combo da edição Terras Potiguares numa tábua de madeira, com cajus' },
+      { src: '/images/edicoes/2021.2/11.webp', position: '50% 60%', alt: 'Combo da edição Terras Potiguares numa tábua de madeira' },
+      { src: '/images/edicoes/2021.2/02.webp', position: '50% 60%', alt: 'Combo da edição Terras Potiguares com cactos e tábuas de madeira' },
+    ],
+    2019.1: ['08', '06'].map((n) => ({ src: `/images/edicoes/2019.1/${n}.webp`, position: '55% 60%', alt: 'Combo da edição Pâtisserie Francesa' })),
   },
   heroi: [
     { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 45%' },
@@ -1028,11 +1047,10 @@ export function fotosGuia(id) {
     `fim` para quem pede menos movimento. Geradas por scripts/animacoes/quadros-prova.mjs. */
 export const cenaGuia = (lado) => ({ src: `/images/guia/prova-${lado}.webp`, fim: `/images/guia/prova-${lado}-fim.webp` })
 
-/** Último quadro das duas aberturas desenhadas, para quem não recebe a animação (blocos/Abertura.jsx).
+/** Último quadro da abertura desenhada, para quem não recebe a animação (blocos/Abertura.jsx).
     x, y, w = onde a imagem entra, na medida da cena. Geradas por scripts/animacoes/quadros-aberturas.mjs. */
 const CENAS_ABERTURA = {
   servida: { pc: { x: -448, y: -470, w: 810 }, cel: { x: -388, y: -450, w: 808 } },
-  sentados: { pc: { x: -470, y: -718, w: 1110 }, cel: { x: -469, y: -660, w: 1109 } },
 }
 /** O bolo que cai na mesa quando a Home abre, antes do desenho (o mesmo quadro dele). Mesma medida e mesmo script. */
 export const BOLO_ABERTURA = { src: '/images/aberturas/bolo.webp', x: -304, y: -291, w: 608 }
@@ -1054,6 +1072,8 @@ export function fotosHome(chave) {
 /* Curiosidades (22/12/2026): convite, teste, nota e mural. O teste usa `alt`
    próprio na página, para a descrição da foto não entregar a resposta. */
 const daEdicao = (code, n) => editionPhotos(code)[n - 1]
+const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const comboDaCasa = (code, marca) => editionCombos(code).find((c) => semAcento(c.marca) === semAcento(marca))
 export function fotosCuriosidades(parte) {
   const solta = (src, alt, position = 'center') => ({ src: `/images/${src}`, alt, position })
   return {
@@ -1066,6 +1086,16 @@ export function fotosCuriosidades(parte) {
     }),
     nota: () => solta('sweet-lovers/05.jpg', 'Sweet Lovers posando juntas numa casa participante', 'center 40%'),
     /* As fotos das cartas não aparecem em nenhum outro lugar do site. */
+    /* Cada carta é uma galeria da edição (Wilker, 25/12/2026): a foto da história e mais dois combos inteiros. */
+    maisCartas: () => ({
+      2016: [8, 2].map((n) => daEdicao('2016', n)), '2017.1': [11, 5].map((n) => daEdicao('2017.1', n)),
+      ...Object.fromEntries(Object.entries({
+        '2017.2': ['Caroli Douces', 'Realize Gourmet'], '2019.1': ['FitNeza Coffee', 'Casa Nacre'], '2019.2': ['Flor e Flor', 'Realize Gourmet'],
+        '2020.1': ['Casa dos Salgados Gourmet', 'Cuore di Panna'], '2020.2': ['Casa dos Salgados Gourmet', 'Jolie Café Pâtisserie'], '2021.2': ['Caroli Douces', 'Da Terra'],
+        2022: ['Caroli Douces', 'Marlon Vinicius'], 2023: ['Mint Coffee', 'Sweet Duo Confeitaria'], 2024: ['Mangai', 'Bocaditos'],
+        '2026.1': ['Casa de Taipa Tapiocaria', 'Just Food&Coffee'],
+      }).map(([code, casas]) => [code, casas.map((m) => comboDaCasa(code, m))])),
+    }),
     cartas: () => ({
       2016: { ...daEdicao('2016', 10), position: 'center 58%' }, '2017.1': daEdicao('2017.1', 10), '2017.2': daEdicao('2017.2', 12), '2019.1': daEdicao('2019.1', 5),
       '2019.2': daEdicao('2019.2', 7), '2020.1': daEdicao('2020.1', 11), '2020.2': daEdicao('2020.2', 12), '2021.2': daEdicao('2021.2', 3),
@@ -1235,6 +1265,14 @@ export function fotoDaMarca(marca) {
   const codes = [COMBO_DA_MARCA[marca], ...Object.keys(AWARDS_FOTOS).sort().reverse()].filter(Boolean)
   const code = codes.find((c) => AWARDS_FOTOS[c]?.[`${marca}|combo`])
   return code ? fotoDoPodio(code, 'Melhor Combo', marca) : editionCombos(COMBO_DO_ACERVO[marca]).find((c) => c.marca === marca) || null
+}
+
+/** Os combos de uma marca, para a galeria dela no ranking: o de `fotoDaMarca` e mais dois, das edições mais recentes. */
+export function fotosDaMarca(marca, total = 3) {
+  const primeira = fotoDaMarca(marca)
+  const daCapa = primeira?.src.match(/\/(\d{4}(?:\.\d)?)\//)?.[1]
+  const outras = Object.keys(EDITION_GALLERY).sort().reverse().filter((c) => c !== daCapa).map((c) => comboDaCasa(c, marca))
+  return [primeira, ...outras].filter(Boolean).slice(0, total)
 }
 
 /** Logo de uma marca do acervo para ranking e pódio: a do acervo de

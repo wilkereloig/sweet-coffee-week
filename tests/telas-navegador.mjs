@@ -67,6 +67,7 @@ const medir = () => {
     if (!livre && r.height <= vh + 2 && fundo > vh - base + 1) saida.push({ tela: id, erro: `conteúdo termina em ${Math.round(fundo)}, livre até ${vh - base}` })
     for (const e of t.querySelectorAll('*')) {
       const s = getComputedStyle(e)
+      if (e.matches('.scw-gcard__trilho')) continue // uma foto por vez, na largura do card: o que aparece pela metade é a passagem
       if (!/auto|scroll/.test(s.overflowX) || e.scrollWidth <= e.clientWidth + 4 || !visivel(e)) continue
       const f = e.getBoundingClientRect()
       const meios = [...e.children].filter((x) => { const c = x.getBoundingClientRect(); const v = Math.min(c.right, f.right, vw) - Math.max(c.left, f.left, 0); return v > 4 && v < c.width - 4 })

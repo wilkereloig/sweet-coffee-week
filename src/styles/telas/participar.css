@@ -11,104 +11,60 @@
   html:has(.scw-pg--participar :is(input, select, textarea):focus) { scroll-snap-type: none; }
 }
 
-/* ---- Entrada: a mesa à noite ------------------------------------------------
-   Medidas da conta da cena (components/blocos/Abertura.jsx): o título no céu, os dois lugares na toalha.
-   --onde = até onde a gente e a xícara deixam o texto ir. */
-.scw-raiz .qp-entrada[data-tela][data-tela] { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: var(--tela); min-height: 480px; padding: 0; overflow: hidden; background: var(--scw-choco); color: var(--scw-creme); }
-.qp-entrada__palco { position: relative; min-height: 0; overflow: hidden; }
-.qp-entrada__texto { position: absolute; left: var(--g); bottom: calc(100% - var(--mesa) + var(--cad, 0px) + clamp(14px, 2.4svh, 30px)); width: calc(var(--cx) - 403px * var(--s) - var(--g)); pointer-events: none; }
-.scw-raiz .qp-entrada h1 { max-width: none; margin: 0 0 0 -.03em; color: var(--scw-creme); font: 900 var(--f)/.94 var(--scw-font-slab); letter-spacing: -.035em; white-space: nowrap; }
-.scw-raiz .qp-entrada h1 em { color: var(--scw-ciano); font-style: italic; }
-[data-linhas='2'] h1 em::before { content: '\A'; white-space: pre; }
-.scw-raiz .qp-entrada__texto p { margin: clamp(10px, 1.8svh, 20px) 0 0; font: 400 clamp(19px, min(1.6vw, 3svh), 30px)/1.35 var(--scw-font-texto); }
+/* ---- Entrada: um balcão, dois lados -----------------------------------------
+   Cada metade é um caminho, na cor dele; o botão pega a metade inteira. `.qp-porta__gente` é o lugar da pessoa:
+   a base dele é a borda de trás do balcão, e o desenho (cenas-site/encontro.js) segue essa medida. */
+.scw-raiz .qp-entrada[data-tela][data-tela] { --sob-menu: #FDBB1A; --tampo: clamp(34px, 5.4svh, 56px); --vao: clamp(12px, 2.2svh, 26px); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: max(var(--tela), 540px); min-height: 0; padding: 0; overflow: hidden; background: var(--scw-creme); }
+.qp-entrada__lados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
+.qp-porta { position: relative; min-width: 0; min-height: 0; --topo: max(138px, calc(var(--tela-topo) + 3svh)); padding: var(--topo) 0 0 var(--scw-trilho); color: var(--scw-choco); }
+.qp-porta--casas { background: var(--scw-ciano); }
+.qp-porta--marcas { padding-left: clamp(44px, 4.4vw, 96px); background: var(--scw-amarelo); }
+/* a borda entre os dois lados é a onda do selo */
+.qp-porta--marcas::before { content: ''; position: absolute; top: 0; bottom: 0; left: -13px; width: 14px; background: var(--scw-amarelo); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='72'%3E%3Cpath d='M14 0H13C13 13 1 23 1 36S13 59 13 72H14Z'/%3E%3C/svg%3E") 0 0 / 14px 72px repeat-y; }
+.qp-porta__texto { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.scw-raiz .qp-porta h2 { margin: 0 0 var(--vao) -.03em; color: inherit; font: 900 clamp(38px, min(4.7vw, 9.2svh), 98px)/.94 var(--scw-font-slab); letter-spacing: -.035em; }
+.qp-porta h2 span { display: block; white-space: nowrap; }
+.scw-raiz .qp-porta p { max-width: 15.5em; margin: 0 0 var(--vao); color: inherit; font-size: clamp(17px, min(1.4vw, 2.7svh), 26px); line-height: 1.34; }
+/* a metade inteira leva ao mesmo lugar; o texto e o botão ficam na frente do desenho */
+.qp-porta__texto { z-index: 2; pointer-events: none; }
+.scw-raiz .qp-porta .pp-bt { position: static; pointer-events: auto; }
+.qp-porta .pp-bt::after { content: ''; position: absolute; left: calc(var(--scw-trilho) * -1); top: calc(var(--topo) * -1); width: 50vw; height: 200svh; }
+.qp-porta__gente { position: absolute; right: 0; bottom: 0; top: clamp(56px, 8svh, 96px); width: 49%; pointer-events: none; }
+.scw-raiz .qp-entrada .scw-cena { z-index: auto; pointer-events: none; }
+.qp-entrada .scw-cena__quadro { z-index: 1; }
+.scw-raiz .qp-entrada .scw-cena__pausa { z-index: 3; right: var(--scw-trilho); bottom: clamp(8px, 1.6svh, 18px); pointer-events: auto; }
+.qp-entrada__pe { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 8px 40px; min-height: calc(var(--tampo) + 64px); padding: calc(var(--tampo) + 10px) calc(var(--scw-trilho) + 64px) 12px var(--scw-trilho); background: linear-gradient(transparent var(--tampo), #E9CFA6 0 calc(var(--tampo) + 3px), var(--scw-bege) 0); color: var(--scw-choco); }
+.scw-raiz .qp-entrada__pe p { margin: 0; color: inherit; font-size: clamp(15px, 1.12vw, 19px); line-height: 1.36; }
+.qp-entrada__pe a { white-space: nowrap; }
+body:has(.qp-entrada) .scw-guia-seta { display: none; }
+body:has(.qp-entrada) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 
-/* Os dois lugares: um jogo americano com o prato, em cima da toalha. */
-.scw-raiz .qp-lugares { position: absolute; left: var(--g); top: calc(var(--mesa) + var(--vao)); --vao: clamp(12px, 2.2svh, 24px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 24px); width: calc(var(--cx) - 250px * var(--s) - var(--g)); height: calc(var(--barra) - var(--mesa) - clamp(46px, 7svh, 72px)); margin: 0; padding: 0; list-style: none; }
-.scw-raiz .qp-lugar { --miolo: var(--scw-magenta); position: relative; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(10px, 1vw, 20px); height: 100%; padding: clamp(8px, 1.3svh, 14px) clamp(14px, 1.3vw, 24px) clamp(8px, 1.3svh, 14px) clamp(10px, .9vw, 16px); border-radius: var(--scw-r); background: var(--scw-ciano); color: var(--scw-choco); text-decoration: none; transition: scale var(--mo-estado) var(--mo-ease); }
-.scw-raiz .qp-lugar--marcas { --miolo: var(--scw-laranja); background: var(--scw-creme); }
-.qp-lugar__prato { position: relative; display: grid; place-items: center; height: 100%; max-height: clamp(70px, 6.4vw, 124px); aspect-ratio: 1; border-radius: 50%; background: var(--scw-creme); transition: rotate var(--mo-longo) var(--mo-mola); }
-.qp-lugar--marcas .qp-lugar__prato { background: var(--scw-amarelo); }
-.qp-lugar__prato::before { content: ''; position: absolute; inset: 11%; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 9%, transparent); }
-.qp-lugar__prato .ic { position: relative; width: 52% !important; height: 52% !important; transition: scale var(--mo-estado) var(--mo-mola); }
-/* A cadeira vazia, atrás da mesa: a janela acaba na borda da toalha e a cadeira sobe por ela. */
-.qp-lugar__cadeira { position: absolute; left: 50%; bottom: calc(100% + var(--vao) + 4px * var(--s)); width: calc(var(--cad) * 1.26); height: calc(var(--cad) + 14px); translate: -50% 0; overflow: hidden; pointer-events: none; }
-.qp-lugar__cadeira img { position: absolute; top: 14px; left: 0; display: block; width: 100%; height: auto; transform-origin: 50% 80%; animation: qp-cadeira 900ms var(--mo-mola) 700ms backwards; transition: translate var(--mo-longo) var(--mo-mola), rotate var(--mo-longo) var(--mo-mola); }
-li + li .qp-lugar__cadeira img { animation-delay: 860ms; }
-@keyframes qp-cadeira { from { transform: translateY(110%); } }
-.qp-lugar__texto { display: grid; gap: clamp(3px, .7svh, 8px); }
-.scw-raiz .qp-lugar__texto strong { font: 900 clamp(20px, min(1.78vw, 3.6svh), 36px)/1.05 var(--scw-font-slab); white-space: nowrap; }
-.qp-lugar__texto span { font: 400 clamp(15.5px, min(1.18vw, 2.2svh), 22px)/1.34 var(--scw-font-texto); text-wrap: pretty; }
-.qp-lugar > .ic:last-child { transition: translate var(--mo-estado) var(--mo-mola); }
-.scw-raiz .qp-lugar:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 4px; }
-.scw-raiz .qp-lugar:active { scale: .985; }
-@media (hover: hover) {
-  .qp-lugar:hover > .ic:last-child { translate: 6px 0; }
-  .qp-lugar:hover .qp-lugar__prato { rotate: -10deg; }
-  .qp-lugar:hover .qp-lugar__cadeira img { translate: 0 -10px; rotate: -3deg; }
-  .qp-lugar:hover .qp-lugar__prato .ic { scale: 1.1; }
+/* Celular e tablet em pé: um lado embaixo do outro, os dois à vista na primeira tela. */
+@media (max-width: 900px) {
+  .scw-raiz .qp-entrada[data-tela][data-tela] { --tampo: 24px; --vao: clamp(8px, 1.5svh, 18px); display: block; height: auto; }
+  .qp-entrada__lados { grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); height: calc(100svh - 76px - var(--scw-safe-b, 0px)); min-height: 470px; }
+  .qp-entrada__lados { grid-template-rows: minmax(0, calc(50% + 52px)) minmax(0, 1fr); }
+  .scw-raiz .qp-porta { --topo: 134px; padding: var(--topo) 0 var(--tampo) var(--scw-trilho); }
+  .scw-raiz .qp-porta--marcas { --topo: clamp(12px, 3svh, 40px); }
+  .qp-porta::before, .qp-porta--marcas::before { content: ''; top: auto; left: 0; right: 0; width: auto; height: var(--tampo); background: var(--scw-creme); mask: none; position: absolute; bottom: 0; }
+  .scw-raiz .qp-porta h2 { font-size: clamp(30px, min(9vw, 5.4svh), 64px); line-height: .98; }
+  .scw-raiz .qp-porta p { max-width: 13em; font-size: clamp(16px, 2.3svh, 22px); line-height: 1.3; }
+  .qp-porta .pp-bt::after { top: calc(var(--topo) * -1); width: 100vw; height: calc(50svh + 20px); }
+  .qp-porta__gente { top: 16px; bottom: var(--tampo); right: 6px; width: 45%; }
+  .scw-raiz .qp-entrada .scw-cena__pausa { top: 46px; bottom: auto; }
+  .scw-raiz .qp-entrada__pe { flex-direction: column; align-items: flex-start; min-height: 0; padding: 18px var(--scw-trilho) 26px; background: var(--scw-creme); }
+  .scw-raiz .qp-entrada__pe p { font-size: 16px; line-height: 1.4; }
 }
-.qp-entrada .scw-cenario__pausa { position: absolute; right: var(--g); top: calc(var(--barra) - 30px * var(--s) - 52px); }
-
-.scw-raiz .qp-entrada__pe { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px clamp(24px, 3vw, 64px); min-height: 66px; padding: 0 var(--scw-trilho) 8px; background: var(--scw-ciano); color: var(--scw-choco); }
-.scw-raiz .qp-entrada__pe p { margin: 0; font: 400 clamp(16px, 1.18vw, 21px)/1.35 var(--scw-font-texto); }
-.qp-entrada__pe p:first-child { text-wrap: balance; }
-.scw-raiz .qp-entrada__pe p:last-child { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7em; }
-.qp-entrada__pe .scw-saiba { margin-top: 0; }
-.scw-raiz .qp-entrada__pe .scw-saiba:focus-visible { outline-color: var(--scw-choco); }
-
-/* Celular: os dois lugares ficam sempre acima da barra de abas e do aviso de cookies; a cena cabe no que sobra,
-   entre o título e eles. Os lugares começam 250 px acima do fim da cena, a mesma conta de `postura`. */
-@media (max-width: 999px) and (max-aspect-ratio: 13/10) {
-  .scw-raiz .qp-entrada[data-tela][data-tela] { --portas: 223px; display: block; height: auto; min-height: 0; }
-  .qp-entrada .scw-quadro { height: calc(max(300px, 100svh - 76px - var(--scw-safe-b, 0px) - var(--scw-aviso-h, 0px) - var(--portas)) + 270px); }
-  .qp-entrada__texto { top: 134px; bottom: auto; right: var(--g); width: auto; }
-  .scw-raiz .qp-entrada h1 { line-height: 1; } /* uma linha: a segunda batia no morro */
-  .scw-raiz .qp-entrada__texto p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* sem céu para ela: fica para o leitor de tela */
-  .scw-raiz .qp-lugares { right: var(--g); top: calc(100% - 250px); grid-template-columns: minmax(0, 1fr); gap: 8px; width: auto; height: auto; }
-  .qp-lugar__cadeira { display: none; }
-  .scw-raiz .qp-lugar { gap: 12px; padding: 10px 12px 9px 10px; border-radius: var(--scw-r-cel); }
-  .qp-lugar__prato { height: 58px; }
-  .scw-raiz .qp-lugar__texto strong { font-size: 20px; }
-  .qp-lugar__texto span { font-size: 15px; line-height: 1.28; }
-  .qp-entrada .scw-cenario__pausa { top: 56px; }
-  .scw-raiz .qp-entrada__pe { position: relative; margin-top: calc(var(--portas) - 237px); flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 16px 28px; }
-  .scw-raiz .qp-entrada__pe p { font-size: 16px; line-height: 1.38; }
-  .scw-raiz .qp-entrada__pe p:last-child { gap: 0 .4em; font-size: min(16px, 4.05vw); white-space: nowrap; }
+@media (max-width: 599px) { .scw-raiz .qp-porta .pp-bt { --bt-ic: 22px; height: 46px; padding-inline: 14px 16px; gap: 8px; } }
+@media (max-width: 900px) and (max-height: 600px) { .scw-raiz .qp-porta--casas { --topo: 112px; } .scw-raiz .qp-porta p { display: none; } }
+/* Celular deitado: os dois lados lado a lado, sem a frase; a tela rola se precisar. */
+@media (max-width: 900px) and (min-aspect-ratio: 13/10) {
+  .qp-entrada__lados { grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); height: max(300px, calc(100svh - 76px)); min-height: 0; }
+  .scw-raiz .qp-porta, .scw-raiz .qp-porta--marcas { --topo: 104px; padding-left: 20px; }
+  .qp-porta .pp-bt::after { width: 50vw; height: 100svh; }
+  .scw-raiz .qp-porta h2 { font-size: clamp(24px, 4.4vw, 40px); }
+  .qp-porta__gente { width: 44%; }
 }
-@media (max-width: 385px) { .scw-raiz .qp-lugar { gap: 8px; padding-inline: 8px; } .qp-lugar__prato { height: 48px; } } /* a frase em três linhas */
-/* Tela baixa (iPhone SE, ou o aviso de cookies aberto): só o nome de cada lugar; o texto fica na página que abre. */
-@media (max-width: 999px) and (max-aspect-ratio: 13/10) and (max-height: 599px) {
-  .scw-raiz .qp-entrada[data-tela][data-tela] { --portas: 145px; }
-  .scw-raiz .qp-lugar { padding-block: 6px; }
-  .qp-lugar__prato { height: 42px; }
-  .qp-lugar__texto span { display: none; }
-  .qp-entrada .scw-cenario__barra { z-index: 1; translate: 0 -78px; } /* a toalha acaba 78 px antes: a onda sobe junto */
-}
-@media (max-width: 999px) and (max-aspect-ratio: 13/10) and (max-height: 779px) {
-  body:has(.cookie-consent) .scw-raiz .qp-entrada[data-tela][data-tela] { --portas: 145px; }
-  body:has(.cookie-consent) .scw-raiz .qp-lugar { padding-block: 6px; }
-  body:has(.cookie-consent) .qp-lugar__prato { height: 42px; }
-  body:has(.cookie-consent) .qp-lugar__texto span { display: none; }
-  body:has(.cookie-consent) .qp-entrada .scw-cenario__barra { z-index: 1; translate: 0 -78px; }
-}
-@media (min-width: 1000px) and (max-width: 1300px) { .scw-raiz .qp-lugar { grid-template-columns: auto minmax(0, 1fr); } .qp-lugar > .ic:last-child { display: none; } }
-/* Computador estreito: a cadeira já marca o lugar; sem o prato, o nome e a frase cabem inteiros. */
-@media (min-width: 1000px) and (max-width: 1220px) { .scw-raiz .qp-lugar { grid-template-columns: minmax(0, 1fr); padding-inline: 18px; } .qp-lugar__prato { display: none; } }
-@media (max-width: 345px) { .scw-raiz .qp-lugar__texto strong { font-size: 18px; } }
-/* Celular deitado: a do computador, com os dois lugares numa linha baixa. */
-@media (max-width: 999px) and (min-aspect-ratio: 13/10) {
-  .scw-raiz .qp-entrada[data-tela][data-tela] { display: block; height: auto; min-height: 0; }
-  .qp-entrada .scw-quadro { height: max(290px, 100svh - 76px); }
-  .scw-raiz .qp-entrada__texto p, .qp-lugar__texto span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .qp-lugar__cadeira { display: none; }
-  .scw-raiz .qp-lugar { grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 6px 10px; }
-  .qp-lugar > .ic:last-child { display: none; }
-  .scw-raiz .qp-lugar__prato { height: 40px; max-height: 40px; }
-  .scw-raiz .qp-lugar__texto strong { font-size: 17px; }
-  .qp-entrada .scw-cenario__pausa { right: auto; left: calc(var(--g) + 124px); top: 34px; }
-}
-@media (max-width: 800px) and (min-aspect-ratio: 13/10) { .qp-lugar__prato { display: none; } .scw-raiz .qp-lugar { grid-template-columns: minmax(0, 1fr); padding-inline: 18px; } .scw-raiz .qp-lugar__texto strong { font-size: 16px; } }
-@media (prefers-reduced-motion: reduce) { .qp-lugar, .qp-lugar__prato, .qp-lugar__prato .ic, .qp-lugar > .ic:last-child { transition: none; } }
 
 /* ---- Heróis ----------------------------------------------------------------
    O quadro da foto (.scw-abre__forma, `recorte`) é o que o texto deixa livre. */

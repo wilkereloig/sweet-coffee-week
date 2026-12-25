@@ -85,7 +85,6 @@ body.route-contato { --scw-heroi: var(--scw-magenta); --scw-heroi-tinta: var(--s
   html .scw-raiz .pp-cur-lidas .pp-link { font-size: 15px; white-space: normal; }
   html .scw-raiz .pp-cur-jogo__opcoes[data-tipo='marca'] button { font-size: 15px; }
   html .scw-raiz .pp-cur-teste .pp-link { font-size: 15px; }
-  html .scw-raiz .qp-entrada__pe p:last-child { font-size: 15px; white-space: normal; }
 }
 /* Tablet em pé: a primeira fileira de combos e o parceiro da edição cabem inteiros numa parada. */
 @media (min-width: 600px) and (max-width: 900px) {

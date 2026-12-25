@@ -1,9 +1,11 @@
 /* QUERO PATROCINAR (/participar/marcas). Cinco telas para levar ao chefe em três minutos:
-   quem vê, onde a marca entra, quem já fez, e a conversa. Só foto real; a única ilustração é o bilhete do envio. */
+   quem vê, onde a marca entra, quem já fez, e a conversa. Todo card de foto é galeria com a barrinha embaixo (Wilker,
+   25/12/2026), com as edições mais recentes na frente; a única ilustração é o bilhete do envio. */
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
 import { AberturaLarga } from '../../components/blocos/AberturaLarga'
 import { GradeCreditos } from '../../components/blocos/Creditos'
+import { GaleriaCard, useGalerias } from '../../components/GaleriaCard'
 import { CREDITOS_ULTIMA_EDICAO, fotosQueroParticipar } from '../../data/imageLibrary'
 import { useCiclo } from '../../hooks/useCiclo'
 import { irPara } from './comum'
@@ -14,18 +16,35 @@ import { marcas as T } from '../../data/conteudo/textos/marcas.js'
 import capaReel from '../midia/marcas-reel.webp' /* quadro do próprio reel (1,7 s), com a logo na tela */
 import '../../styles/paginas/marcas.css'
 
-/* A lista de fotos fica aqui (no site vai para imageLibrary.js). Todas reais. A da UnP também aparece no apoio da edição 2019.1, em Edições: é a única do acervo. */
+/* A lista de fotos fica aqui; as dos casos, em imageLibrary.js. A da UnP também aparece no apoio da edição 2019.1, em
+   Edições: é a única do acervo. Primeiro a edição mais recente; foto nova = mais um item na lista. */
 const FOTO = {
   abertura: { src: '/images/momentos/10.jpg', alt: 'Participantes comemoram no palco do Sweet & Coffee Week. No telão, a marca do festival e a do Sebrae.' },
   onde: {
-    digital: { video: '/videos/onde-aparece/reel.mp4', src: capaReel, l: 432, a: 768, alt: 'Reel do festival em que Eline Eulália apresenta o Sicredi, patrocinador da edição Cartoon, com a logo na tela' },
-    casas: { src: '/images/onde-aparece/display-cartoon.webp', l: 960, a: 1280, alt: 'Display da edição Cartoon na mesa de uma casa, com as logos dos parceiros no pé' },
-    relacionamento: { src: '/images/onde-aparece/press-kit.webp', l: 720, a: 900, alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com etiqueta' },
-    awards: { src: '/images/awards-entrega/05.jpg', l: 892, a: 1600, alt: 'Entrega das placas do Sweet Awards numa casa premiada' },
+    digital: [
+      { video: '/videos/onde-aparece/reel.mp4', src: capaReel, l: 432, a: 768, alt: 'Reel do festival em que Eline Eulália apresenta o Sicredi, patrocinador da edição Cartoon, com a logo na tela' },
+      { src: '/images/onde-aparece/site-3.webp', inteira: true, fundo: 'var(--scw-roxo)', alt: 'O mapa das casas no site da edição Lovers, na tela do celular' },
+      { src: '/images/onde-aparece/site-2.webp', inteira: true, fundo: 'var(--scw-amarelo)', alt: 'A lista de participantes no site da edição Lovers, na tela do celular' },
+    ],
+    casas: [
+      { src: '/images/onde-aparece/display-cartoon.webp', position: '50% 80%', alt: 'Display da edição Cartoon na mesa de uma casa, com as logos dos parceiros no pé' },
+      { src: '/images/onde-aparece/adesivo-cartoon.webp', position: '40% 50%', alt: 'Cartaz da edição Cartoon na vitrine de uma casa participante, com as logos dos parceiros no pé' },
+    ],
+    relacionamento: [
+      { src: '/images/onde-aparece/press-kit-cartoon.webp', position: '50% 100%', alt: 'Press kit da edição Cartoon: pote de vidro Sweet Lovers com doces da Docinhos da Lalá e a sacola amarela' },
+      { src: '/images/onde-aparece/press-kit.webp', position: '50% 20%', alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com etiqueta' },
+    ],
+    awards: [
+      { src: '/images/awards-entrega/05.jpg', position: '50% 34%', alt: 'Entrega das placas do Sweet Awards numa casa premiada' },
+      { src: '/images/onde-aparece/resultado-1.webp', inteira: true, fundo: 'var(--scw-roxo)', alt: 'Card de resultado do Sweet Awards na edição Lovers: O Maestro Café, 1º lugar em Melhor Combo' },
+    ],
   },
   casos: {
     ...fotosQueroParticipar('casos'),
-    2019.1: { src: '/images/marcas-edicoes/2019.1-lancamento-unp.jpg', l: 800, a: 533, alt: 'Eline Eulália Santos no palco do lançamento de 2019, com a marca da UnP no telão e no púlpito' },
+    2019.1: [
+      { src: '/images/marcas-edicoes/2019.1-lancamento-unp.jpg', position: '78% 50%', alt: 'Eline Eulália Santos no palco do lançamento de 2019, com a marca da UnP no telão e no púlpito' },
+      ...fotosQueroParticipar('casos')['2019.1'],
+    ],
   },
   proposta: { src: '/images/imprensa/01.jpg', l: 1254, a: 1254, alt: 'Wow Cookies num estúdio de TV, na cobertura de imprensa do Sweet & Coffee Week' },
 }
@@ -88,15 +107,19 @@ function Reel({ foto }) {
 }
 function Onde() {
   const O = T.onde
+  const g = useGalerias(O.frentes.length)
   return (
     <section id={O.ancora} data-tela="" className="pp-tela pp-marcas-onde" data-fundo="creme" aria-labelledby="marcas-onde">
       <CabecaDeSecao id="marcas-onde" icone="megafone" titulo={O.titulo} />
-      <ul className="pp-marcas-onde__lista">
+      <ul {...g.grade} className="pp-marcas-onde__lista">
         {O.frentes.map((f, n) => {
-          const foto = FOTO.onde[f.id]
+          const fotos = FOTO.onde[f.id].map((x) => (x.video ? { ...x, peca: <Reel foto={x} /> } : x))
           return (
             <li key={f.id} data-frente={f.id} data-parada={n === 2 ? '' : undefined}>
-              <span className="pp-marcas-onde__foto">{foto.video ? <Reel foto={foto} /> : <img src={foto.src} alt={foto.alt} width={foto.l} height={foto.a} loading="lazy" decoding="async" />}</span>
+              <div className="pp-marcas-onde__foto">
+                <GaleriaCard pe fotos={fotos} vez={g.vez[n]} nome={`Fotos: ${f.titulo}`} />
+                {n === O.frentes.length - 1 && g.pausa}
+              </div>
               <div>
                 <h3>{f.titulo}</h3>
                 <p>{f.entra}</p>
@@ -116,15 +139,18 @@ function Onde() {
 function Casos() {
   const C = T.casos
   const creditos = CREDITOS_ULTIMA_EDICAO(C.ultima.creditos).filter((c) => c.rotulo)
+  const g = useGalerias(C.lista.length)
   return (
     <section data-tela="" className="pp-tela pp-marcas-casos" data-fundo="bege" aria-labelledby="marcas-casos">
       <CabecaDeSecao id="marcas-casos" icone="apoiador" titulo={C.titulo} />
-      <ul className="pp-marcas-casos__lista">
+      <ul {...g.grade} className="pp-marcas-casos__lista">
         {C.lista.map((c, n) => {
-          const foto = FOTO.casos[c.edicao]
           return (
             <li key={c.edicao} data-edicao={c.edicao} data-parada={n === 2 ? '' : undefined}>
-              <img src={foto.src} alt={foto.alt} width={foto.l} height={foto.a} loading="lazy" decoding="async" />
+              <div className="pp-marcas-casos__foto">
+                <GaleriaCard pe fotos={FOTO.casos[c.edicao]} vez={g.vez[n]} nome={`Fotos: ${c.marca}`} />
+                {n === C.lista.length - 1 && g.pausa}
+              </div>
               <div>
                 <p className="pp-marcas-casos__quem"><strong>{c.marca}</strong> {c.edicao.slice(0, 4)}</p>
                 <h3>{c.titulo}</h3>

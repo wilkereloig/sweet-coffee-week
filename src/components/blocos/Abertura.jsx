@@ -1,4 +1,4 @@
-/* A abertura desenhada, usada na Home e em Quero participar (Wilker, 25/12/2026):
+/* A abertura desenhada da Home (Wilker, 25/12/2026):
    uma cena só, de ponta a ponta. A mesa cruza a tela, o título fica no céu e os botões, na toalha.
    Quem diz onde fica cada coisa é `postura`, a mesma conta do desenho: o texto da página e a
    cena caem sempre no mesmo lugar. Motor: animacoes/aberturas.js. CSS: .scw-cenario, em scw-blocos.css.
@@ -15,7 +15,7 @@ import { postura } from '../../animacoes/hero-postura.gerado.js'
 import { abrirNoSelo, ligarAbertura } from '../../animacoes/aberturas'
 import { BOLO_ABERTURA, cenaAbertura } from '../../data/imageLibrary'
 
-const VERSAO = { servida: 'a', historia: 'h', sentados: 'b' }
+const VERSAO = { servida: 'a', historia: 'h' }
 
 /* A barra da toalha, na onda do selo (passo 76 e fundo 11, na escala e na origem da cena), e o fio creme. */
 function Barra({ P }) {

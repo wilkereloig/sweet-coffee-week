@@ -14,6 +14,7 @@ import { GaleriaPremiados } from './secoes/GaleriaPremiados'
 import { Abertura } from './secoes/Abertura'
 import { PodioGaleria } from './secoes/PodioGaleria'
 import { Casas } from '../../components/blocos/Casas'
+import { GaleriaCard, useGalerias } from '../../components/GaleriaCard'
 import { GradeCreditos } from '../../components/blocos/Creditos'
 import { Dado } from '../../components/blocos/Dado'
 import { FotoAcervo } from '../../components/FotoAcervo'
@@ -243,26 +244,35 @@ function Fala() {
 }
 
 /* ------------------------------------------------------------ 7 · portas e a F2 ---
-   Três portas encostadas, de margem a margem: a foto real em cima, a cor de cada público embaixo. */
+   Três portas encostadas, de margem a margem: em cima, a galeria de fotos reais de cada público (uma porta anda por
+   vez); embaixo, a cor dele. */
 const FOTOS = fotosHome('portas')
 const PORTA = {
-  casa: { icone: 'loja', foto: FOTOS.casa },
-  marca: { icone: 'megafone', foto: { src: marcaG, menor: marcaP, celular: marcaCel, alt: 'Participantes do Sweet & Coffee Week abraçados no palco do festival' } },
-  publico: { icone: 'instagram', foto: FOTOS.lover },
+  casa: { icone: 'loja', fotos: FOTOS.casa },
+  marca: {
+    icone: 'megafone',
+    fotos: [{
+      src: marcaG,
+      peca: <picture><source media="(max-width: 900px)" srcSet={marcaCel} /><img src={marcaG} srcSet={`${marcaP} 800w, ${marcaG} 1480w`} sizes="40vw" alt="Participantes do Sweet & Coffee Week abraçados no palco do festival" loading="lazy" decoding="async" style={{ objectPosition: '50% 0' }} /></picture>,
+    }, ...FOTOS.empresa],
+  },
+  publico: { icone: 'instagram', fotos: FOTOS.lover },
 }
 function Portas({ ir }) {
   const C = T.portas
   const vai = (para) => (/^https?:/.test(para) ? fora : { onClick: ir(para) })
+  const g = useGalerias(C.portas.length)
   return (
     <section className="pp-home-fim" data-tela="" data-fundo="bege" aria-labelledby="pp-home-fim-tit">
       <CabecaDeSecao id="pp-home-fim-tit" icone="pessoas" det="var(--scw-magenta)" titulo={C.titulo} />
-      <ul className="pp-home-portas">
-        {C.portas.map((p) => {
-          const { icone, foto } = PORTA[p.id]
+      <ul {...g.grade} className="pp-home-portas">
+        {C.portas.map((p, n) => {
+          const { icone, fotos } = PORTA[p.id]
           return (
             <li key={p.id} className={`pp-home-porta is-${p.id}`} data-parada={p.id === 'publico' ? '' : undefined}>
               <div className="pp-home-porta__foto">
-                {foto.menor ? <picture><source media="(max-width: 900px)" srcSet={foto.celular} /><img src={foto.src} srcSet={`${foto.menor} 800w, ${foto.src} 1480w`} sizes="40vw" alt={foto.alt} loading="lazy" decoding="async" /></picture> : <FotoAcervo foto={{ ...foto, position: undefined }} papel="cartao" />}
+                <GaleriaCard pe fotos={fotos} vez={g.vez[n]} nome={`Fotos: ${p.titulo}`} />
+                {n === C.portas.length - 1 && g.pausa}
               </div>
               <div className="pp-home-porta__fala">
                 <h3>{p.titulo}</h3>

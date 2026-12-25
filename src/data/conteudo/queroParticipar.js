@@ -14,15 +14,14 @@ import FAQ from '../faqCentral.js'
 
 const br = (n, casas = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas })
 
-/* Entrada (cena da mesa, Wilker 25/12/2026). A participação é sobre as próximas
+/* Entrada: um balcão, dois lados (Wilker, 25/12/2026). A participação é sobre as próximas
    edições; nenhuma data aparece antes de a edição ser anunciada. */
 export const ENTRADA = {
-  titulo: { antes: 'Tem lugar', destaque: 'à\u00a0mesa', depois: '.' },
-  lead: 'Puxe a cadeira que é a\u00a0sua.',
-  cena: 'Desenho de três pessoas que brindam à mesa, à noite, com um doce, um salgado e um café. Ao lado, duas cadeiras vazias esperam quem chega.',
+  titulo: 'Quero participar do Sweet\u00a0&\u00a0Coffee\u00a0Week',
+  cena: 'Desenho de um balcão com dois lados. De um, uma cozinheira fecha o combo com a bebida e empurra a bandeja. Do outro, um rapaz recebe o combo com um copo na mão; no copo, na sacola e no display está escrito Sua marca.',
   portas: [
-    { id: 'casas', rota: '/participar/casas', titulo: 'Tenho uma casa', texto: 'Você cria o combo e a cidade vem\u00a0provar.', icone: 'loja' },
-    { id: 'marcas', rota: '/participar/marcas', titulo: 'Quero patrocinar', texto: 'A sua marca junto de quem sai para\u00a0provar.', icone: 'megafone' },
+    { id: 'casas', rota: '/participar/casas', titulo: ['Tenho', 'uma casa'], texto: 'Você cria o combo e a cidade vem\u00a0provar.', acao: 'Como participar', icone: 'loja' },
+    { id: 'marcas', rota: '/participar/marcas', titulo: ['Quero', 'patrocinar'], texto: 'A sua marca junto de quem sai para\u00a0provar.', acao: 'Como apoiar', icone: 'megafone' },
   ],
   publico: 'Veio para provar? Não tem ingresso nem inscrição. É só ir às casas quando o festival acontece.',
 }

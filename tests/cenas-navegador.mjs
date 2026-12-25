@@ -1,5 +1,5 @@
 /*
- * As quatro cenas desenhadas no lugar delas: aparecem de verdade (o desenho tem mais de uma cor), não
+ * As cenas desenhadas no lugar delas: aparecem de verdade (o desenho tem mais de uma cor), não
  * tapam botão nem seguram o texto, e com movimento reduzido entram paradas, sem botão de pausa.
  *   SCW_DIST=<pasta> node tests/cenas-navegador.mjs · SCW_BASE=http://localhost:3000 node tests/cenas-navegador.mjs
  */
@@ -82,7 +82,22 @@ async function nota(tela) {
   await p.context().close()
 }
 
+/* A escolha de Quero participar: um desenho só atravessa os dois lados. */
+async function escolha(tela, reducedMotion) {
+  const p = await pagina(tela, '/participar', { reducedMotion })
+  await desenhou(p, `${tela} encontro`, '.scw-cena--encontro')
+  for (const l of ['casas', 'marcas']) confere(await livre(p, `.qp-porta--${l} .scw-bt`), `${tela}: a cena cobre o botão de ${l}`)
+  await p.context().close()
+}
+
+/* `npm run test:cenas -- <parte>` roda só uma: dá para rodar duas lado a lado. Sem argumento, todas. */
+const PARTES = {
+  casas: () => Promise.all([casas([1440, 900]), casas([390, 664])]),
+  escolha: () => Promise.all([escolha([1440, 900]), escolha([390, 664]), escolha([375, 553], 'reduce')]),
+  perdida: () => Promise.all([perdida([1440, 900]), perdida([390, 664], 'reduce')]),
+  enviada: () => Promise.all([enviada([390, 664]), enviada([1440, 900])]),
+  nota: () => nota([390, 664]),
+}
 await terminar(async () => {
-  await Promise.all([casas([1440, 900]), casas([390, 664]), perdida([1440, 900])])
-  await Promise.all([perdida([390, 664], 'reduce'), enviada([390, 664]), enviada([1440, 900]), nota([390, 664])])
-}, 'Cenas: balcão, bandeja, bilhete e bolo desenhados no computador e no celular')
+  for (const parte of PARTES[process.argv[2]] ? [process.argv[2]] : Object.keys(PARTES)) await PARTES[parte]()
+}, 'Cenas: balcão, encontro, bandeja, bilhete e bolo desenhados no computador e no celular')

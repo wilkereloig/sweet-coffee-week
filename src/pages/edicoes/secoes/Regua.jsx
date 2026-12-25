@@ -1,15 +1,17 @@
 import React from 'react'
 import { PAGINA } from '../../../data/conteudo/edicoes'
-import { ANOS } from '../acervo'
+import { ANOS, EDICOES } from '../acervo'
 import { cenarioDaEdicao } from '../../../data/imageLibrary'
 import { Objeto } from './Objeto'
+import { BarraDosAnos } from './BarraDosAnos'
 
 /*
- * LINHA DOS ANOS, no computador. É uma vitrine (Wilker, 25/12/2026, depois de reprovar os pontos e os traços
- * coloridos: "não gosto, melhorar"): cada edição é o objeto desenhado do tema dela, pousado na prateleira, com o
- * ano na beira. O da edição em que se está cresce e mostra o tema por escrito; nos outros, o mouse e o teclado
+ * LINHA DO TEMPO, no computador (Wilker, 25/12/2026: "deixar claro que é uma linha do tempo que está sendo seguida
+ * ano a ano e colocar uma barra de progresso"). A barra é o festival inteiro, de 2016 até hoje: um trecho por ano,
+ * todas as edições com a mesma largura, e ela enche junto com a rolagem (`--p`, escrito por ../index.jsx). O objeto
+ * desenhado de cada edição fica em pé na barra; à esquerda, onde se está. Nos outros objetos, o mouse e o teclado
  * mostram o tema com o cenário da edição antes de ir. Presa na base da tela.
- * No celular quem faz esse papel é Troca.jsx.
+ * No celular quem faz esse papel é Troca.jsx, com a mesma barra (BarraDosAnos).
  */
 const CHEGA = 140 // o mouse só de passagem não abre a prévia
 const SAI = 90
@@ -30,21 +32,31 @@ export const Regua = React.forwardRef(function Regua({ atual, ir }, ref) {
     }, aberta ? 0 : CHEGA)
   }
   const esconder = () => { clearTimeout(relogio.current); relogio.current = setTimeout(() => setAberta(false), SAI) }
+  /* Na abertura a linha está fora da tela: guarda a última edição para não sair vazia. */
+  const ultima = React.useRef(0)
+  const achada = EDICOES.findIndex((x) => x.code === atual)
+  if (achada >= 0) ultima.current = achada
+  const n = ultima.current
+  const e = EDICOES[n]
   const clicar = (code) => (ev) => { clearTimeout(relogio.current); setAberta(false); ir(code)(ev) }
 
   return (
     <nav ref={ref} className="ed-regua" aria-label={PAGINA.linha.navegar} onPointerLeave={esconder} onKeyDown={(ev) => { if (ev.key === 'Escape') esconder() }}>
+      <p className="ed-regua__onde" aria-hidden="true" key={e.code}>
+        <b>{e.tema}</b><span>{PAGINA.linha.onde(n + 1, EDICOES.length)}</span>
+      </p>
       <ol className="ed-linha">
         {ANOS.map(({ ano, edicoes }) => (
-          <li key={ano} style={{ '--n': edicoes.length }} data-n={edicoes.length} data-aqui={edicoes.some((e) => e.code === atual) ? '' : undefined}>
+          <li key={ano} style={{ '--n': edicoes.length }} data-aqui={edicoes.some((x) => x.code === atual) ? '' : undefined} data-depois={EDICOES.indexOf(edicoes[0]) > n ? '' : undefined}>
             {edicoes.map((e) => (
               <a key={e.code} href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={clicar(e.code)} onPointerEnter={mostrar(e)} onFocus={mostrar(e)} onBlur={esconder}>
-                <Objeto code={e.code} /><b aria-hidden="true">{e.tema}</b>
+                <Objeto code={e.code} />
               </a>
             ))}
             <span aria-hidden="true">{ano}</span>
           </li>
         ))}
+        <BarraDosAnos as="li" ponta />
       </ol>
       {vista && (
         <div className="ed-previa" data-aberta={aberta ? '' : undefined} style={{ '--x': `${vista.x}px` }} aria-hidden="true">

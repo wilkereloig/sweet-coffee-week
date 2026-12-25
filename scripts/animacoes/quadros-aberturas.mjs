@@ -1,4 +1,4 @@
-/* Imagens paradas das aberturas da Home e de Quero participar, tiradas do próprio desenho
+/* Imagens paradas da abertura da Home, tiradas do próprio desenho
    (src/animacoes/hero-*.gerado.js): o último quadro, com fundo transparente, sem o céu e a mesa, que a
    página já desenha. Vão para quem economiza dados ou tem um aparelho que não dá conta da animação.
    Uso: npm run animacoes && node scripts/animacoes/quadros-aberturas.mjs
@@ -10,7 +10,7 @@ import { chromium } from 'playwright'
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url)), pasta = raiz + 'public/images/aberturas/'
 const TELAS = { pc: { width: 1440, height: 900, larg: 1500 }, cel: { width: 430, height: 760, larg: 1100 } }
-const CENAS = { servida: 'heroServida', sentados: 'heroSentados' }, BOLO = 1.58
+const CENAS = { servida: 'heroServida' }, BOLO = 1.58
 mkdirSync(pasta, { recursive: true })
 
 const nav = await chromium.launch()

@@ -1,8 +1,7 @@
 /*
- * As duas aberturas desenhadas (Home e Quero participar) no navegador.
+ * A abertura desenhada da Home no navegador.
  *   npm run build && npm run test:aberturas
  *   SCW_DIST=<pasta> node tests/aberturas-navegador.mjs   (build fora do projeto)
- *   npm run test:aberturas -- --so=/participar   (uma página só)
  *   SCW_BASE=http://localhost:5317 node tests/aberturas-navegador.mjs   (servidor já no ar)
  * Confere: a frase num tamanho e numa cor só; título, botões e lugares à vista, sem um cobrir o outro nem
  * a barra de abas ou o aviso de cookies; na Home, os quatro momentos da rolagem: frase, cor e botões em cada um; o toque que chega aos botões e à pausa; a cena pronta e a pausa; menos movimento e economia de dados.
@@ -13,6 +12,7 @@ import { spawn, execSync } from 'node:child_process'
 const PORT = 5218
 const BASE = process.env.SCW_BASE || `http://localhost:${PORT}`
 const so = process.argv.find((a) => a.startsWith('--so='))?.slice(5)
+const parte = process.argv.find((a) => a.startsWith('--parte='))?.slice(8)
 const falhas = []
 const confere = (cond, m) => { if (!cond) { falhas.push(m); console.log(`  ✗ ${m}`) } }
 if (!process.env.SCW_BASE) try { await fetch(BASE, { signal: AbortSignal.timeout(1500) }); console.error(`✗ a porta ${PORT} já está ocupada`); process.exit(1) } catch { /* livre */ }
@@ -22,7 +22,7 @@ const servidor = process.env.SCW_BASE ? null : spawn('npx', args, { shell: true,
 const parar = () => { if (servidor) try { process.platform === 'win32' ? execSync(`taskkill /pid ${servidor.pid} /T /F`, { stdio: 'ignore' }) : servidor.kill() } catch { /* já parou */ } }
 for (let t = 0; t < 80; t++) { try { if ((await fetch(BASE)).ok) break } catch { await new Promise((r) => setTimeout(r, 350)) } }
 
-const PAGINAS = { '/': { secao: '.hm-abre', itens: '.hm-abre .scw-bt' }, '/participar': { secao: '.qp-entrada', itens: '.qp-lugar' } }
+const PAGINAS = { '/': { secao: '.hm-abre', itens: '.hm-abre .scw-bt' } }
 const TELAS = [[1440, 900], [1920, 1080], [1280, 720], [1024, 768], [768, 1024], [430, 932], [390, 844], [390, 664], [375, 667], [320, 568], [844, 390], [667, 375]]
 const navegador = await chromium.launch()
 async function pagina ([w, h], { reduz, poupa, aviso } = {}) {
@@ -133,8 +133,9 @@ async function historia () {
 }
 
 try {
-  if (!so || so === '/') await historia()
-  await Promise.all(Object.entries(PAGINAS).filter(([r]) => !so || r === so).map(async ([rota, alvo]) => { await telas(rota, alvo); await cena(rota, alvo) }))
+  /* `--parte=historia` ou `--parte=telas` roda só uma. A história mede uma cena ao vivo: rodar sem outro teste ao lado. */
+  if (parte !== 'telas' && (!so || so === '/')) await historia()
+  if (parte !== 'historia') await Promise.all(Object.entries(PAGINAS).filter(([r]) => !so || r === so).map(async ([rota, alvo]) => { await telas(rota, alvo); await cena(rota, alvo) }))
 } finally { await navegador.close(); parar() }
 console.log(falhas.length ? `\n✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '\n✓ aberturas desenhadas: título, botões, cena, pausa e os quatro momentos da Home certos em 12 telas')
 process.exit(falhas.length ? 1 : 0)

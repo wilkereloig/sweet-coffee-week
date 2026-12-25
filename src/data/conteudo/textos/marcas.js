@@ -43,7 +43,7 @@ export const marcas = {
     /* Reserva, se faltar foto para um dos quatro. IG 18, 21, 23 e 25/11/2020. Corrige "curtir a publicação": o like era no aplicativo. */
     reserva: { edicao: '2020.2', marca: 'Easy Menu', titulo: 'Curtir a casa favorita valia uma cafeteira.', texto: 'Na Heróis & Vilões, os likes no aplicativo Easy Menu concorriam a uma máquina de café.' },
     /* Rótulos do CEREBRO, 12/12. Sem número da ação do Sicredi: precisa de autorização dele. */
-    ultima: { titulo: 'Quem esteve na última\u00a0edição.', edicao: `Cartoon, ${PERIODO_CARTOON}.`, creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio' } },
+    ultima: { titulo: 'Quem esteve na edição mais\u00a0recente.', edicao: `Cartoon, ${PERIODO_CARTOON}.`, creditos: { patrocinador: 'Patrocinador', apoio: 'Apoio' } },
     botao: { texto: 'Enviar proposta', para: '#proposta' },
   },
   proposta: {
