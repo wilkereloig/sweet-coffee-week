@@ -1,14 +1,10 @@
-/* EDIÇÕES: as telas da página. Quem navega entre elas é ./index.jsx. Texto: data/conteudo/textos/edicoes.js.
+/* EDIÇÕES: as telas da página. Quem abre e troca é ./index.jsx. Texto: data/conteudo/textos/edicoes.js.
    CSS: styles/paginas/edicoes.css (prefixo pp-edicoes-).
 
-   Abertura: álbum com uma foto por edição, as cinco mais novas maiores, as 17 na mesma tela. A régua dos anos só entra
-   depois dela, porque ali o álbum já faz o mesmo papel. No celular, o álbum vira um atalho por edição, na cor dela,
-   com as 17 numa tela só (Wilker, 25/12: "coloca o atalho das edições numa tela").
-   Computador: uma tela por edição, como hoje. O painel da cor diz qual é e traz as abas; a capa é um cenário
-   desenhado do tema (secoes/Cenario.jsx; Wilker, 25/12: "a gente refaz essa capa, adaptada à ilustração").
-   Celular: a abertura e uma edição por vez, lida de cima a baixo, sem aba; a primeira tela é o cenário.
-
-   Do site atual, sem mudança: Regua, GaleriaEdicao (trilho e card), Podio, GradeCreditos e os dados de src/pages/edicoes. */
+   Uma edição por vez (Wilker, 25/12). A capa é o cenário desenhado do tema, de ponta a ponta (secoes/Cenario.jsx): na
+   parede calma à esquerda ficam a logo da edição (no cabeçalho), o tema, os fatos e a história; na mesa, um botão só,
+   que leva aos combos ("tem 2 botões para ver os combos"). Depois, um assunto por tela.
+   Computador: EdicaoAberta. Celular: EdicaoLida, lida de cima a baixo. */
 import React from 'react'
 import '../../styles/scw-edicoes.css'
 import '../../styles/scw-edicoes-linha.css'
@@ -22,69 +18,24 @@ import { Dado } from '../../components/blocos/Dado'
 import { Podio } from '../../components/blocos/Podio'
 import { GradeCreditos } from '../../components/blocos/Creditos'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
-import { fotoDoPodio, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
+import { cenarioDaEdicao, fotoDoPodio, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
 import { resolveParticipant } from '../../data/participantAssets'
 import { ULTIMA_EDICAO } from '../../data/conteudo/home'
 import { PODIOS } from '../../data/conteudo/sweetAwards'
-import { PAGINA, TEXTOS } from '../../data/conteudo/edicoes'
+import { TEXTOS } from '../../data/conteudo/edicoes'
 import { edicaoCartoon } from '../../data/festivalFacts'
-import { semEncaixe } from '../../hooks/semEncaixe'
 import { catsComNome } from '../sweet-awards/consulta'
-import { EDICOES, detalhe as detalheDoAcervo, fichaCurta } from './acervo'
-import { PADRAO, abasDe, destinoDe, enderecoDe } from './abas'
-import { ALBUM } from './fotos'
+import { detalhe as detalheDoAcervo, rotuloMarcas } from './acervo'
+import { PADRAO, abasDe } from './abas'
 import { FOTOS_EM_PE } from './secoes/partes'
 import { Cenario, coresDaCapa } from './secoes/Cenario'
 import { GaleriaEdicao } from './secoes/GaleriaEdicao'
-import { useCelular } from './useCelular'
 import { Botao } from '../../components/pecas'
 import { edicoes as T } from '../../data/conteudo/textos/edicoes.js'
 
-const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const fora = { target: '_blank', rel: 'noopener noreferrer' }
-/* "33 marcas" não se separa na quebra de linha. */
 /* Séries: o vermelho da logo sumia no chocolate; no bege ela aparece inteira. */
 const detalhe = (code) => { const d = detalheDoAcervo(code); return code === '2021.1' ? { ...d, cor: 'bege' } : d }
-const partes = (d) => fichaCurta(d).replace(/(\d) (?=marcas|de )/g, '$1\u00a0').split(' · ')
-const Ficha = ({ d }) => { const l = partes(d), dois = /edição/.test(l[0]); return <p className="pp-edicoes-ficha">{dois && <span>{l.shift()}</span>}<span>{l.join(' · ')}</span></p> }
-
-/* ------------------------------------------------------------- abertura --- */
-export function Abertura({ ir, celular }) {
-  const A = T.abertura
-  const ultima = EDICOES[EDICOES.length - 1]
-  return (
-    <section className="pp-edicoes-abre" data-tela="" data-sem-base="" data-fundo="choco" aria-labelledby="pp-edicoes-t">
-      <div className="pp-edicoes-abre__texto">
-        <h1 id="pp-edicoes-t" tabIndex={-1}>{A.partes.antes}<em>{A.partes.destaque}</em>{A.partes.depois}</h1>
-        <p>{celular ? A.apoioCelular : A.apoio}</p>
-        <Botao icone="edicao" destino="edicoes" tamanho="abertura" href={`/edicoes/${ultima.code}`} onClick={ir(ultima.code)}>{A.botao.texto}</Botao>
-      </div>
-      {celular ? (
-        <ol className="pp-edicoes-album is-atalhos" aria-label={A.leitor.grade}>
-          {EDICOES.slice().reverse().map((e, i) => (
-            <li key={e.code} style={{ '--i': i }}>
-              <a href={`/edicoes/${e.code}`} data-cor={e.cor} onClick={ir(e.code)} aria-label={A.leitor.cartao(e.tema, e.ano)}>
-                <b>{e.ano}</b>
-                <span>{e.tema}</span>
-                {i === 0 && <figure><FotoAcervo foto={ALBUM[e.code]} papel="cartao" alt="" prioridade /></figure>}
-              </a>
-            </li>
-          ))}
-        </ol>
-      ) : <ol className="pp-edicoes-album" aria-label={A.leitor.grade}>
-        {EDICOES.slice().reverse().map((e, i) => (
-          <li key={e.code} style={{ '--i': i }} className={i === 0 ? 'is-maior' : i < 5 ? 'is-grande' : undefined}>
-            <a href={`/edicoes/${e.code}`} onClick={ir(e.code)} aria-label={A.leitor.cartao(e.tema, e.ano)}>
-              <figure><FotoAcervo foto={ALBUM[e.code]} papel={i < 5 ? 'cartao' : 'miniatura'} alt="" prioridade={i < 7} /></figure>
-              <b>{e.ano}</b>
-              <span>{e.tema}</span>
-            </a>
-          </li>
-        ))}
-      </ol>}
-    </section>
-  )
-}
 
 /* ------------------------------------------------------- capa e história --- */
 /* Só a Cartoon tem estes números publicados. A escala é a do formulário: de 5 a 10. Quantas pessoas avaliaram não entra (Wilker, 25/12). */
@@ -95,19 +46,28 @@ const NUMEROS = [
 ]
 const Numeros = () => <ul className="pp-edicoes-numeros">{NUMEROS.map((n, i) => <Dado key={n.icone} ordem={i} {...n} />)}</ul>
 
-/* O texto se apoia na parede do cenário, que é calma daquele lado; as fotos dos combos ficam na aba deles. */
+/* Os fatos da capa, com ícone (Wilker, 25/12: "melhorar as infors com ícones"). */
+const fatosDe = (d) => [
+  ['calendario', (d.periodo || '').replace(new RegExp(` de ${d.ano}$`), '')],
+  ['loja', d.n != null && rotuloMarcas(d.n).replace(' ', '\u00a0')],
+  ...(d.ilustrativa ? [['avaliacao', T.historia.avaliacoes(br(edicaoCartoon.avaliacoes))], ['estrela', T.historia.nota(br(edicaoCartoon.notaMedia))]] : []),
+].filter(([, texto]) => texto)
+const Fatos = ({ lista }) => <ul className="pp-edicoes-fatos">{lista.map(([icone, texto]) => <li key={icone}><IconeSCW nome={icone} cor="currentColor" tamanho={26} contorno />{texto}</li>)}</ul>
+
 function Capa({ d, verCombos }) {
   const H = T.historia.porEdicao[d.code]
+  const cores = coresDaCapa(d.code)
   return (
-    <div className="pp-edicoes-capa" style={coresDaCapa(d.code, 'lado')}>
-      <Cenario code={d.code} modo="lado" alt={H.cenario} />
+    <header id={`painel-edicao-${d.code}`} className="pp-edicoes-capa" data-tela="" data-marca={logoDaCapa(d)} style={cores}>
+      <Cenario code={d.code} modo="lado" alt={H.cenario} prioridade />
       <div className="pp-edicoes-capa__texto">
+        <h2 id={`ed-${d.code}-t`} tabIndex={-1}>{d.tema} <em>{d.ano}</em></h2>
+        <Fatos lista={fatosDe(d)} />
         <h3>{H.titulo}</h3>
         <p>{H.texto}</p>
-        {d.ilustrativa && <Numeros />}
-        <Botao icone="combo" tamanho="faixa" tom="choco" href={`#combos-${d.code}`} onClick={verCombos}>{T.historia.botao.texto}</Botao>
       </div>
-    </div>
+      <Botao className="pp-edicoes-capa__acao" icone="combo" tamanho="abertura" tom={cores['--letra-pe'].includes('creme') ? 'creme' : 'choco'} href={`#combos-${d.code}`} onClick={verCombos}>{T.historia.botao.texto}</Botao>
+    </header>
   )
 }
 
@@ -117,7 +77,7 @@ const Combos = ({ d, celular }) => {
   const galeria = <GaleriaEdicao fotos={d.fotos} porMarca={d.porMarca} marcas={d.n} code={d.code} tema={d.tema} ano={d.ano} emPe={FOTOS_EM_PE.has(d.code)} />
   return (
     <>
-      <h3 id={`combos-${d.code}`} className="pp-edicoes-tit">{T.combos.titulo}</h3>
+      <h3 id={`combos-${d.code}`} className="pp-edicoes-tit" tabIndex={-1}>{T.combos.titulo}</h3>
       {celular
         /* <figure>: para as paradas, galeria e nota são uma peça só. */
         ? <figure className={`pp-edicoes-gal${d.porMarca ? '' : ' is-sem-nome'}`}>{galeria}{d.ilustrativa && <figcaption className="pp-edicoes-nota">{T.combos.nota}</figcaption>}</figure>
@@ -142,7 +102,7 @@ function Venceu({ d, categoria, escolher, navigate }) {
   if (duas) cats.sort((a, b) => doJuri(a) - doJuri(b))
   return (
     <>
-      <h3 className="pp-edicoes-tit">{T.venceu.titulo}</h3>
+      <h3 id={`venceu-${d.code}`} className="pp-edicoes-tit" tabIndex={-1}>{T.venceu.titulo}</h3>
       <Podio cats={cats} categorias={CATEGORIAS} trilhas={duas ? PODIOS.trilhas : {}} chave={d.code} pedida={categoria} aoEscolher={escolher}
         quadro emPe={d.code === '2026.2'} fotoDe={(cat, marca) => fotoDoPodio(d.code, cat.nome, marca)} logoDe={logoDaMarca}
         nota={premios.mencao && <p className="pp-edicoes-mencao"><b>{PODIOS.mencao(premios.mencao.categoria)}</b> {premios.mencao.nomes.join(', ')}.</p>}
@@ -223,7 +183,7 @@ function QuemFez({ d, celular, navigate }) {
   return (
     <>
       <div className="pp-edicoes-fez">
-        <h3 id={`fez-${d.code}`} className="pp-edicoes-tit">{F.titulo}</h3>
+        <h3 id={`fez-${d.code}`} className="pp-edicoes-tit" tabIndex={-1}>{F.titulo}</h3>
         <Casas d={d} celular={celular} />
         {!P && patrocinar}
       </div>
@@ -246,7 +206,7 @@ function Lancamento({ d }) {
   return (
     <div className="ed-lanc pp-edicoes-lanc">
       <div className="ed-lanc__texto">
-        <h3 className="pp-edicoes-tit">{L.titulo}</h3>
+        <h3 id={`lancamento-${d.code}`} className="pp-edicoes-tit" tabIndex={-1}>{L.titulo}</h3>
         <p className="scw-corpo">{L.texto}</p>
         <a className="pp-link" href={d.lancamento.instagram} {...fora}><IconeSite nome="instagram" tamanho={24} /> {L.instagram}</a>
       </div>
@@ -255,84 +215,70 @@ function Lancamento({ d }) {
   )
 }
 
-/* ------------------------------------------------- a edição no computador --- */
-const DESENHO = { edicao: 'laco', combos: 'combo', fotos: 'foto', podio: 'trofeu', marcas: 'loja', lancamento: 'play' }
-const NOME = { ...Object.fromEntries(Object.entries(PAGINA.abas).map(([k, [v]]) => [k, v])), marcas: 'Quem fez' }
-const PASSO = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
+/* ------------------------------------------------- a edição no computador ---
+   Um assunto por tela, de ponta a ponta. A logo da edição fica no cabeçalho: grande na capa, menor ao lado do título. */
 const logoDaEdicao = (d) => (d.cor === 'choco' ? d.marca.logoNoEscuro : d.marca.logo)
+const logoDaCapa = (d) => (coresDaCapa(d.code)['--tinta'].includes('creme') ? d.marca.logoNoEscuro : d.marca.logo) || undefined
+const ESCURO = new Set(['podio', 'lancamento'])
+const TITULO = { combos: 'combos', podio: 'venceu', marcas: 'fez', lancamento: 'lancamento' }
 
-export const Edicao = React.memo(function Edicao({ code, aba: pedida, trocar, categoria, escolherCategoria, navigate }) {
+export function EdicaoAberta({ code, ir, verCombos, categoria, escolherCategoria, navigate }) {
   const d = React.useMemo(() => detalhe(code), [code])
-  const abas = abasDe(d)
-  const aba = abas.includes(pedida) ? pedida : abas[0]
-  const [mexeu, setMexeu] = React.useState(false)
-  const viu = React.useRef(new Set())
-  viu.current.add(aba)
-  const abrir = (nova) => { setMexeu(true); trocar(code, nova) }
-  const tecla = (e) => {
-    const i = abas.indexOf(aba)
-    const n = e.key === 'Home' ? 0 : e.key === 'End' ? abas.length - 1 : PASSO[e.key] ? (i + PASSO[e.key] + abas.length) % abas.length : -1
-    if (n < 0 || e.altKey || e.ctrlKey || e.metaKey) return
-    e.preventDefault()
-    abrir(abas[n])
-    e.currentTarget.children[n].focus({ preventScroll: true })
-  }
-  const verCombos = (e) => { e.preventDefault(); abrir('combos'); document.getElementById(`aba-combos-${code}`).focus({ preventScroll: true }) }
   const conteudo = {
-    edicao: () => <Capa d={d} verCombos={verCombos} />,
-    combos: () => viu.current.has('combos') && <Combos d={d} />,
+    combos: () => <Combos d={d} />,
     podio: () => <Venceu d={d} categoria={categoria} escolher={escolherCategoria} navigate={navigate} />,
     marcas: () => <QuemFez d={d} navigate={navigate} />,
-    lancamento: () => aba === 'lancamento' && <Lancamento d={d} />,
+    lancamento: () => <Lancamento d={d} />,
   }
-  const logo = logoDaEdicao(d)
   return (
-    <article id={`ed-${code}`} className="ed-edicao ed-porta pp-edicoes-ed" data-tela="" data-marca={logo || undefined} data-edicao={code} data-cor={d.cor} data-aba={aba} aria-labelledby={`ed-${code}-t`}>
-      <div className="pp-edicoes-lado">
-        <header>
-          <p className="pp-edicoes-ano">{d.ano}</p>
-          <h2 id={`ed-${code}-t`} tabIndex={-1}>{d.tema}</h2>
-          <Ficha d={d} />
-        </header>
-        <div className="ed-abas-ed" role="tablist" aria-label={PAGINA.linha.abas(d.tema)} aria-orientation="vertical" onKeyDown={tecla}>
-          {abas.map((a) => {
-            const chave = a === 'combos' && !d.porMarca ? 'fotos' : a
-            const ativa = a === aba
-            return (
-              <button key={a} type="button" role="tab" id={`aba-${a}-${code}`} aria-controls={`painel-${a}-${code}`} aria-selected={ativa} tabIndex={ativa ? 0 : -1} className="ed-aba" onClick={() => abrir(a)}>
-                <IconeSCW nome={DESENHO[chave]} cor="currentColor" tamanho={28} contorno={!ativa} />
-                <span>{NOME[chave]}</span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
-      <div className="ed-palco" data-trocou={mexeu ? '' : undefined}>
-        {abas.map((a) => (
-          <div key={a} role="tabpanel" id={`painel-${a}-${code}`} aria-labelledby={`aba-${a}-${code}`} hidden={a !== aba} className={`ed-painel is-${a}${a === 'marcas' && d.parceiros ? ' is-par' : ''}`}>
-            {conteudo[a]()}
-          </div>
-        ))}
-      </div>
+    <article id={`ed-${code}`} className="ed-edicao pp-edicoes-ed" data-edicao={code} data-cor={d.cor} aria-labelledby={`ed-${code}-t`}>
+      <Capa d={d} verCombos={verCombos} />
+      {abasDe(d).filter((a) => a !== PADRAO).map((a) => (
+        <section key={a} id={`painel-${a}-${code}`} className="pp-edicoes-tela" data-assunto={a} data-tela="" data-marca={(ESCURO.has(a) ? d.marca.logoNoEscuro : d.marca.logo) || undefined} data-marca-menor="" aria-labelledby={`${TITULO[a]}-${code}`}>
+          <div className={`ed-painel is-${a}${a === 'marcas' && d.parceiros ? ' is-par' : ''}`}>{conteudo[a]()}</div>
+        </section>
+      ))}
+      <Vizinhas d={d} ir={ir} />
     </article>
   )
-})
+}
+
+/* O fim da leitura: a edição seguinte, no cenário dela, e a anterior ao lado. */
+function Vizinhas({ d, ir }) {
+  const portas = [[d.anterior, T.historia.portaAnterior, '', 'seta-esquerda'], [d.proxima, T.historia.portaProxima, ' is-proxima', 'seta-direita']].filter(([e]) => e)
+  return (
+    <nav className="pp-edicoes-vizinhas" data-tela="" aria-label={T.historia.outras}>
+      <ul data-so={portas.length === 1 ? '' : undefined}>
+        {portas.map(([e, frase, classe, seta]) => {
+          const modo = classe || portas.length === 1 ? 'lado' : 'topo' // a porta estreita usa o cenário em pé
+          return (
+            <li key={e.code} className={`pp-edicoes-porta${classe}`} style={coresDaCapa(e.code)}>
+              <a href={`/edicoes/${e.code}`} onClick={ir(e.code)}>
+                <img src={cenarioDaEdicao(e.code, modo)} alt="" loading="lazy" decoding="async" />
+                <span><i>{classe ? <>{frase} <IconeSite nome={seta} tamanho={26} /></> : <><IconeSite nome={seta} tamanho={26} /> {frase}</>}</i><b>{e.tema} <em>{e.ano}</em></b></span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
 
 /* ------------------------------------------------------ a edição no celular --- */
-export function EdicaoLida({ code, ir, aoTopo, navigate }) {
+export function EdicaoLida({ code, ir, navigate }) {
   const d = React.useMemo(() => detalhe(code), [code])
   const H = T.historia.porEdicao[code]
   const premiada = premiosDe(code)?.cats.length > 0
   const logo = logoDaEdicao(d)
   return (
-    <article id={`ed-${code}`} className="ed-edicao ed-lida pp-edicoes-lida" data-tela="" data-edicao={code} data-cor={d.cor} style={coresDaCapa(code, 'topo')} aria-labelledby={`ed-${code}-t`}>
+    <article id={`ed-${code}`} className="ed-edicao ed-lida pp-edicoes-lida" data-tela="" data-edicao={code} data-cor={d.cor} style={coresDaCapa(code)} aria-labelledby={`ed-${code}-t`}>
       <header className="pp-edicoes-lida__capa">
         <Cenario code={code} modo="topo" alt={H.cenario} prioridade />
         <div className="pp-edicoes-lida__quem">
-          <p className="pp-edicoes-ano">{d.ano}</p>
           {logo && <img src={logo} alt="" decoding="async" />}
-          <h2 id={`ed-${code}-t`} tabIndex={-1}>{d.tema}</h2>
-          <Ficha d={d} />
+          <h2 id={`ed-${code}-t`} tabIndex={-1}>{d.tema} <em>{d.ano}</em></h2>
+          <Fatos lista={fatosDe(d).slice(0, 2)} />
         </div>
       </header>
       <section className="pp-edicoes-parte is-edicao" id={`painel-edicao-${code}`} data-parada="" aria-labelledby={`historia-${code}`}>
@@ -344,13 +290,12 @@ export function EdicaoLida({ code, ir, aoTopo, navigate }) {
       {premiada && <section className="pp-edicoes-parte is-podio" id={`painel-podio-${code}`} data-parada="" aria-labelledby={`venceu-${code}`}><VenceuLista d={d} navigate={navigate} /></section>}
       <section className="pp-edicoes-parte is-marcas" id={`painel-marcas-${code}`} aria-labelledby={`fez-${code}`}><QuemFez d={d} celular navigate={navigate} /></section>
       {d.lancamento && <section className="pp-edicoes-parte is-lancamento" id={`painel-lancamento-${code}`} aria-label={TEXTOS.lancamento.titulo}><Lancamento d={d} /></section>}
-      <nav className="pp-edicoes-vizinhas" aria-label="Outras edições">
+      <nav className="pp-edicoes-vizinhas" aria-label={T.historia.outras}>
         <ul>
-          {[[d.anterior, T.historia.anterior], [d.proxima, T.historia.proxima]].filter(([e]) => e).map(([e, frase]) => (
-            <li key={e.code}><a href={`/edicoes/${e.code}`} onClick={ir(e.code)}><figure><FotoAcervo foto={ALBUM[e.code]} papel="cartao" alt="" /></figure><span>{frase(e.tema)}</span></a></li>
+          {[[d.anterior, T.historia.portaAnterior], [d.proxima, T.historia.portaProxima]].filter(([e]) => e).map(([e, frase]) => (
+            <li key={e.code}><a href={`/edicoes/${e.code}`} onClick={ir(e.code)}><figure><img src={cenarioDaEdicao(e.code, 'mini')} alt="" width="480" height="360" loading="lazy" decoding="async" /></figure><span>{frase}<b>{e.tema} <em>{e.ano}</em></b></span></a></li>
           ))}
         </ul>
-        <a className="pp-link" href="/edicoes" onClick={aoTopo}>{PAGINA.celular.todas(EDICOES.length)}</a>
       </nav>
     </article>
   )

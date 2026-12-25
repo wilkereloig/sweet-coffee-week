@@ -27,6 +27,9 @@ function Folha({ atual, ir, fechar }) {
   const caixa = React.useRef(null)
   const [saindo, setSaindo] = React.useState(false)
   const sair = React.useCallback(() => setSaindo(true), [])
+  /* Fechar a folha devolve o foco ao botão que a abriu; quem escolheu uma edição vai para o título dela. */
+  const escolhida = React.useRef(null)
+  React.useEffect(() => () => { const c = escolhida.current; if (c) requestAnimationFrame(() => document.getElementById(`ed-${c}-t`)?.focus({ preventScroll: true })) }, [])
   const puxador = useArrastarFechar(sair)
   React.useEffect(() => {
     caixa.current.showModal()
@@ -50,7 +53,7 @@ function Folha({ atual, ir, fechar }) {
         <ol>
           {EDICOES.slice().reverse().map((e) => (
             <li key={e.code}>
-              <a href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={(ev) => { sair(); if (atual === e.code) ev.preventDefault(); else ir(e.code)(ev) }}>
+              <a href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={(ev) => { sair(); if (atual === e.code) return ev.preventDefault(); escolhida.current = e.code; ir(e.code)(ev) }}>
                 <Objeto code={e.code} /><span>{e.ano}</span><b>{e.tema}</b>
               </a>
             </li>

@@ -131,15 +131,12 @@ async function cookies(navegador) {
       const rot = `${rota} @${w}×${h}`
       if (!aviso) { falha(`${rot}: aviso não apareceu na primeira visita`); await ctx.close(); continue }
       if (rota === '/edicoes' && w > 1000) {
-        // Edições não tem ação no herói: no desktop, o que não pode ficar sob o
-        // aviso é a navegação por ano, que abre a coleção. No celular (14/10/2026)
-        // o herói é o compartilhado (§6.9) e a faixa de anos começa logo abaixo
-        // dele — vale o título, como em todo herói sem ação (retanguloAcao).
-        const anos = await retanguloDe(page, '.pp-edicoes-album a')
-        if (!anos) falha(`${rot}: navegação por ano não encontrada`)
-        // a escolha da edição na abertura é o álbum (25/12/2026): vale a primeira capa
-        else if (anos.top + 44 > h) falha(`${rot}: navegação por ano abaixo da dobra (y=${Math.round(anos.top)})`)
-        else if (cruza(aviso, anos)) falha(`${rot}: o aviso cobre a navegação por ano`)
+        // Edições abre direto na primeira edição (25/12/2026): a ação da tela é o botão dos combos,
+        // e o que troca de edição é a linha do tempo presa na base. O aviso não cobre o botão.
+        const anos = await retanguloDe(page, '.pp-edicoes-capa__acao')
+        if (!anos) falha(`${rot}: botão dos combos não encontrado`)
+        else if (anos.bottom > h) falha(`${rot}: botão dos combos abaixo da dobra (y=${Math.round(anos.bottom)})`)
+        else if (cruza(aviso, anos)) falha(`${rot}: o aviso cobre o botão dos combos`)
       } else {
         const acao = await retanguloAcao(page)
         if (!acao) falha(`${rot}: ação principal do herói não encontrada`)

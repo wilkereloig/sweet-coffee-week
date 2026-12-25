@@ -42,15 +42,17 @@
 /* A logo da edição entra no lugar da do festival, maior, enquanto a tela é de uma edição: a seção leva
    `data-marca` com o arquivo da logo (cada edição em Edições; as duas da Cartoon na Home, Wilker 25/12).
    Troca sozinha com a rolagem. No celular não há logo fixa: ela fica dentro da seção. */
-.scw-raiz { --ed-logo: clamp(108px, min(10.6vw, 21svh), 220px); }
+.scw-raiz { --ed-logo: clamp(108px, min(10.6vw, 21svh), 220px); --ed-logo-menor: clamp(58px, 8.6svh, 76px); }
 .scw-raiz .scw-marca-edicao { display: none; }
 @media (min-width: 901px) {
-  .scw-raiz .pp-cab .scw-marca-edicao { position: fixed; z-index: 1; left: max(clamp(24px, 5vw, 96px), calc((100vw - 2200px) / 2)); top: var(--cab-topo); display: block; width: var(--ed-logo); height: var(--ed-logo); line-height: 0; }
+  .scw-raiz .pp-cab .scw-marca-edicao { position: fixed; z-index: 1; left: max(clamp(24px, 5vw, 96px), calc((100vw - 2200px) / 2)); top: var(--cab-topo); display: block; width: var(--ed-logo); height: var(--ed-logo); line-height: 0; transition: width 420ms var(--mo-ease), height 420ms var(--mo-ease), top 420ms var(--mo-ease); }
+  /* `data-marca-menor`: dentro da edição a logo encolhe e fica na linha do título, ao lado dele. */
+  .scw-raiz .pp-cab.marca-menor .scw-marca-edicao { top: calc((clamp(74px, 11svh, 92px) - var(--ed-logo-menor)) / 2); width: var(--ed-logo-menor); height: var(--ed-logo-menor); }
   .scw-marca-edicao img { width: 100%; height: 100%; object-fit: contain; object-position: 0 50%; animation: ed-logo 420ms var(--mo-ease) backwards; }
   .scw-header.tem-marca-edicao .scw-marca { visibility: hidden; }
 }
 @keyframes ed-logo { from { opacity: 0; scale: .8; rotate: -10deg; } }
-@media (prefers-reduced-motion: reduce) { .scw-marca-edicao img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scw-marca-edicao img { animation: none; } .scw-raiz .pp-cab .scw-marca-edicao { transition: none; } }
 .scw-raiz .pp-cab.is-rodape :is(.scw-marca, .scw-marca-edicao) { opacity: 0; pointer-events: none; }
 /* No celular a logo fica nas seções que levam `data-logo`: na Home, a abertura e "Como funciona", onde ela
    encolhe para caber ao lado do título (Wilker, 25/12: "permanece nas primeira e segunda sessão da home").

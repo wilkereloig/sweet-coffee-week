@@ -49,7 +49,7 @@ function fundoSobALogo(logo) {
   return false
 }
 export function Cabecalho({ route, path, navigate, onOpenAccess, accessOpen }) {
-  const [v, setV] = React.useState({ rolado: false, marca: null, claro: false, rodape: false, fica: null })
+  const [v, setV] = React.useState({ rolado: false, marca: null, menor: false, claro: false, rodape: false, fica: null })
   const logo = React.useRef(null), aqui = useAqui(route)
   React.useEffect(() => { const t = setTimeout(() => document.documentElement.classList.remove('scw-menu-apresenta'), 3200); return () => clearTimeout(t) }, [])
   /* As cores do menu seguem a rolagem, no máximo dez vezes por segundo, e conferem de novo quando tudo assenta. */
@@ -73,7 +73,7 @@ export function Cabecalho({ route, path, navigate, onOpenAccess, accessOpen }) {
       const dona = [...document.querySelectorAll('main [data-marca]')].find((el) => { const r = el.getBoundingClientRect(); return r.top <= meio && r.bottom > meio })
       const fica = [...document.querySelectorAll('main [data-logo]')].find((el) => { const r = el.getBoundingClientRect(); return r.top <= 128 && r.bottom > (el.dataset.logo === 'menor' ? innerHeight * 0.8 : 128) }) // no celular a logo acompanha só estas seções; na última, sai junto com a tela
       const pe = document.querySelector('.scw-footer')?.getBoundingClientRect().top ?? Infinity
-      const novo = { rolado: scrollY > 40, marca: dona?.dataset.marca || null, claro: fundoSobALogo(logo.current), rodape: scrollY > 40 && pe < innerHeight * 0.7, fica: fica?.dataset.logo || null }
+      const novo = { rolado: scrollY > 40, marca: dona?.dataset.marca || null, menor: !!dona?.hasAttribute('data-marca-menor'), claro: fundoSobALogo(logo.current), rodape: scrollY > 40 && pe < innerHeight * 0.7, fica: fica?.dataset.logo || null }
       setV((a) => (Object.keys(novo).every((k) => a[k] === novo[k]) ? a : novo))
     }
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(medir) }
@@ -86,7 +86,7 @@ export function Cabecalho({ route, path, navigate, onOpenAccess, accessOpen }) {
   const go = (href) => aoIr(navigate, href)
   const marca = accessOpen ? null : v.marca // a tela do painel, creme, passa por trás do menu
   return (
-    <header className={['scw-header pp-cab', v.rolado && 'is-rolado', marca && 'tem-marca-edicao', (accessOpen || v.claro) && 'is-claro', v.rodape && !accessOpen && 'is-rodape', v.fica && `logo-${v.fica}`].filter(Boolean).join(' ')}>
+    <header className={['scw-header pp-cab', v.rolado && 'is-rolado', marca && 'tem-marca-edicao', marca && v.menor && 'marca-menor', (accessOpen || v.claro) && 'is-claro', v.rodape && !accessOpen && 'is-rodape', v.fica && `logo-${v.fica}`].filter(Boolean).join(' ')}>
       <div className="scw-header__linha">
         <a href={INICIO_INSTITUCIONAL} className="scw-marca" onClick={go(INICIO_INSTITUCIONAL)} ref={logo} tabIndex={v.rodape ? -1 : undefined}>
           <img src={MARCA_SCW} alt="Sweet & Coffee Week, início" /><img src={LETTERING_SCW} alt="" />

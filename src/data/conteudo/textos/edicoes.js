@@ -112,19 +112,13 @@ const historias = {
 }
 
 export const edicoes = {
-  abertura: {
-    titulo: 'Dez anos, uma história por\u00a0edição.',
-    partes: { antes: 'Dez anos, uma história ', destaque: 'por\u00a0edição', depois: '.' },
-    apoio: 'São 17. Escolha pela foto.', apoioCelular: 'São 17. Escolha pelo tema.',
-    botao: { texto: 'Ir para a Cartoon', para: '/edicoes/2026.2' },
-    leitor: { grade: 'Escolher a edição', cartao: (tema, ano) => `Abrir a edição ${tema}, ${ano}` },
-  },
+  titulo: 'As 17 edições do festival', // só para o leitor de tela: a página já abre dentro da primeira
   historia: {
     porEdicao: historias,
     botao: { texto: 'Ver os combos', para: '#combos' },
     /* 2016 não teve tema: "Início" é só o nome na lista. */
-    anterior: (tema) => `Edição anterior: ${tema}`,
-    proxima: (tema) => `Próxima edição: ${tema}`,
+    outras: 'A edição de antes e a de depois', portaAnterior: 'Edição anterior', portaProxima: 'Próxima edição',
+    avaliacoes: (n) => `${n}\u00a0avaliações dos combos`, nota: (n) => `Nota média ${n}, numa escala de 5 a\u00a010`, // só na 2026.2
   },
   combos: {
     titulo: 'O que as casas\u00a0criaram.',

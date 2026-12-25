@@ -1,7 +1,7 @@
 /* O cenário de uma edição: a capa dela inteira, desenhada a partir do tema, com a comida dos combos daquele ano
    (Wilker, 25/12/2026: "para cada edição, uma ilustração, um cenário"). A imagem parada já nasce no lugar e o
-   desenho entra por cima, na mesma medida, só na edição que está na tela: são 17, e cada um ocupa memória.
-   `modo` = lado (computador: texto à esquerda, na parede calma) · topo (celular: texto em cima, combo embaixo).
+   desenho entra por cima, na mesma medida.
+   `modo` = lado (computador: de ponta a ponta, texto à esquerda, na parede lisa, e o botão na mesa) · topo (celular: texto em cima, combo embaixo).
    Desenho: docs/manual-marca/motion/edicoes/ · motor: animacoes/cenaGuia.js · imagens: scripts/animacoes/quadros-edicoes.mjs. */
 import React from 'react'
 import '../../../components/blocos/cenaDesenhada.css'
@@ -10,13 +10,14 @@ import { ligarCena } from '../../../animacoes/cenaGuia'
 import { cenarioDaEdicao } from '../../../data/imageLibrary'
 import { CORES_EDICAO, RECORTE_EDICAO, enquadraEdicao } from '../../../animacoes/edicoes-quadro.gerado.js'
 
-const LIVRE = -176 // no desenho, onde começa o que está à direita do texto
-const CHEGOU = 260 // quem só passa por uma edição não monta o desenho dela
+const LIVRE = -176, LISA = -300 // no desenho: onde começa o que está à direita do título, e até onde a parede é lisa (o texto corrido)
+const MESA = 24 // a altura do meio do tampo, onde o botão se apoia
+const CHEGOU = 260 // quem só passa pela capa não monta o desenho dela
 
 /* As cores da capa: parede e letra, e o pé, onde a história continua no celular. */
-export function coresDaCapa(code, modo) {
-  const c = CORES_EDICAO[code], [parede, tinta] = (modo === 'topo' && c.topo) || [c.parede, c.tinta]
-  return { '--parede': parede, '--tinta': `var(--scw-${tinta})`, '--pe-cena': c.pe, '--letra-pe': `var(--scw-${c.letra})` }
+export function coresDaCapa(code) {
+  const c = CORES_EDICAO[code]
+  return { '--parede': c.parede, '--tinta': `var(--scw-${c.tinta})`, '--pe-cena': c.pe, '--letra-pe': `var(--scw-${c.letra})` }
 }
 
 export function Cenario({ code, modo, alt, prioridade }) {
@@ -35,8 +36,8 @@ export function Cenario({ code, modo, alt, prioridade }) {
       const nova = [(x - e) * s, (y - t) * s, largo * s].map((v) => v.toFixed(2))
       if (nova.join() === medida) return
       medida = nova.join()
-      /* até onde vai a parede calma: a largura do texto da capa */
-      if (modo === 'lado') el.closest('.pp-edicoes-capa').style.setProperty('--ate', `${Math.round((LIVRE - e) * s)}px`)
+      /* onde a página põe o título, o texto e o botão da capa */
+      if (modo === 'lado') Object.entries({ '--ate': LIVRE - e, '--lisa': LISA - e, '--mesa': MESA - t }).forEach(([nome, v]) => el.closest('.pp-edicoes-capa').style.setProperty(nome, `${Math.round(v * s)}px`))
       nova.forEach((v, i) => el.style.setProperty(['--x', '--y', '--w'][i], `${v}px`))
       motor.current?.refaz()
     }

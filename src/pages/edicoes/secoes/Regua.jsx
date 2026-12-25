@@ -32,13 +32,10 @@ export const Regua = React.forwardRef(function Regua({ atual, ir }, ref) {
     }, aberta ? 0 : CHEGA)
   }
   const esconder = () => { clearTimeout(relogio.current); relogio.current = setTimeout(() => setAberta(false), SAI) }
-  /* Na abertura a linha está fora da tela: guarda a última edição para não sair vazia. */
-  const ultima = React.useRef(0)
-  const achada = EDICOES.findIndex((x) => x.code === atual)
-  if (achada >= 0) ultima.current = achada
-  const n = ultima.current
+  const n = EDICOES.findIndex((x) => x.code === atual)
   const e = EDICOES[n]
-  const clicar = (code) => (ev) => { clearTimeout(relogio.current); setAberta(false); ir(code)(ev) }
+  /* Em outra edição, cai no mesmo assunto; na que já está aberta, volta à capa. */
+  const clicar = (code) => (ev) => { clearTimeout(relogio.current); setAberta(false); ir(code, code !== atual)(ev) }
 
   return (
     <nav ref={ref} className="ed-regua" aria-label={PAGINA.linha.navegar} onPointerLeave={esconder} onKeyDown={(ev) => { if (ev.key === 'Escape') esconder() }}>
