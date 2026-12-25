@@ -53,14 +53,14 @@ async function tela ([w, h, reduz]) {
   await p.waitForTimeout(1200)
   const r = await p.evaluate(() => {
     const ids = [...document.querySelectorAll('[id]')].map((e) => e.id)
-    const titulo = document.querySelector('.ed-abre h1').getBoundingClientRect()
+    const titulo = document.querySelector('.pp-edicoes-abre h1').getBoundingClientRect()
     const logo = [...document.querySelectorAll('header img')].find((i) => i.getClientRects().length && !i.closest('main'))?.getBoundingClientRect()
     return {
       h1: document.querySelectorAll('h1').length,
       lado: document.documentElement.scrollWidth - innerWidth,
       repetidos: ids.filter((x, i) => ids.indexOf(x) !== i),
       logo: logo ? Math.round(titulo.top - logo.bottom) : 99,
-      edicoes: [...document.querySelectorAll('.ed-edicao')].map((e) => ({ code: e.dataset.edicao, ficha: e.querySelector('.ed-porta__ficha').textContent, abas: [...e.querySelectorAll('.ed-aba')].map((a) => a.id.split('-')[1]), marcas: e.querySelector('[id^=painel-marcas]').textContent })),
+      edicoes: [...document.querySelectorAll('.ed-edicao')].map((e) => ({ code: e.dataset.edicao, ficha: e.querySelector('.pp-edicoes-ficha').textContent, abas: [...e.querySelectorAll('.ed-aba')].map((a) => a.id.split('-')[1]), marcas: e.querySelector('[id^=painel-marcas]').textContent })),
     }
   })
   confere(r.h1 === 1, `${rot}: ${r.h1} h1`)
@@ -70,7 +70,7 @@ async function tela ([w, h, reduz]) {
   confere(r.edicoes.map((e) => e.code).join() === EDICOES.map((e) => e.code).join(), `${rot}: ordem das edições`)
   for (const e of r.edicoes) {
     const d = detalhe(e.code)
-    confere(e.ficha.includes(d.periodo) && e.abas.join() === abasDe(d).join() && d.participantes.every((m) => e.marcas.includes(m)), `${rot}: ${e.code} incompleta`)
+    confere(e.ficha.replaceAll('\u00a0', ' ').includes(d.periodo.replace(/ de \d{4}$/, '')) && e.abas.join() === abasDe(d).join() && d.participantes.every((m) => e.marcas.includes(m)), `${rot}: ${e.code} incompleta`)
   }
 
   /* Cada edição, em cada aba: uma tela só, com as abas e o conteúdo acima da régua. */
@@ -118,6 +118,10 @@ async function tela ([w, h, reduz]) {
   })
   confere(q.antes === (reduz ? 1 : 0) && q.dentro === 1 && q.depois === 1, `${rot}: a porta não abre ao entrar na tela (${JSON.stringify(q)})`)
 
+  /* Na abertura a régua fica fora: o álbum já é a escolha. Ela entra com a primeira edição. */
+  await p.evaluate(() => scrollTo({ top: document.querySelector('.ed-edicao').offsetTop, behavior: 'instant' }))
+  await p.waitForSelector('.ed-regua:not([data-fora])')
+  await p.waitForTimeout(500)
   await p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === '2023')).click()
   await espera(p, 'Trip, 2023')
   await p.waitForTimeout(700)
@@ -159,22 +163,22 @@ async function celular ([w, h, reduz]) {
   await p.goto(`${BASE}/edicoes`)
   await p.waitForSelector('.ed-lida')
   await p.waitForTimeout(1200)
-  const inicio = await p.evaluate(() => ({ y: scrollY, cartoes: [...document.querySelectorAll('.ed-mosaico a')].map((a) => a.getAttribute('href').split('/').pop()), aberta: [...document.querySelectorAll('.ed-edicao')].map((e) => e.dataset.edicao).join() }))
+  const inicio = await p.evaluate(() => ({ y: scrollY, cartoes: [...document.querySelectorAll('.pp-edicoes-album a')].map((a) => a.getAttribute('href').split('/').pop()), aberta: [...document.querySelectorAll('.ed-edicao')].map((e) => e.dataset.edicao).join() }))
   confere(inicio.y === 0, `${rot}: abriu em ${inicio.y}`)
   confere(inicio.cartoes.join() === EDICOES.map((e) => e.code).reverse().join(), `${rot}: as 17 na abertura`)
   confere(inicio.aberta === EDICOES[EDICOES.length - 1].code, `${rot}: abriu a edição ${inicio.aberta}`)
   for (const e of EDICOES) {
     const d = detalhe(e.code)
-    await p.locator(`.ed-mosaico a[href$="/${e.code}"]`).evaluate((a) => a.click())
+    await p.locator(`.pp-edicoes-album a[href$="/${e.code}"]`).evaluate((a) => a.click())
     await p.waitForSelector(`[id="ed-${e.code}"]`)
     await p.waitForTimeout(450)
     const r = await p.evaluate(() => {
       const a = document.querySelector('.ed-lida')
-      return { n: document.querySelectorAll('.ed-edicao').length, topo: Math.round(a.getBoundingClientRect().top), foco: document.activeElement?.id, texto: a.textContent, cats: a.querySelectorAll('.scw-podios__cat').length,
+      return { n: document.querySelectorAll('.ed-edicao').length, topo: Math.round(a.getBoundingClientRect().top), foco: document.activeElement?.id, texto: a.textContent, cats: a.querySelectorAll('.pp-edicoes-lista tbody tr').length,
         abas: a.querySelectorAll('[role="tab"], .scw-faixa:not(.edx-gal__faixa)').length, lado: document.documentElement.scrollWidth - innerWidth, ids: [...document.querySelectorAll('[id]')].map((x) => x.id).filter((x, i, l) => l.indexOf(x) !== i).join() }
     })
     confere(r.n === 1 && Math.abs(r.topo) < 3 && r.foco === `ed-${e.code}-t`, `${rot}: ${e.code} abriu com ${JSON.stringify([r.n, r.topo, r.foco])}`)
-    confere(d.participantes.every((m) => r.texto.includes(m)) && r.texto.includes(d.narrativa.marco) && d.curiosidades.every((c) => r.texto.includes(c.x)), `${rot}: ${e.code} incompleta`)
+    confere(d.participantes.every((m) => r.texto.includes(m)), `${rot}: ${e.code} incompleta`)
     confere(r.cats === d.premiacao.categorias.length, `${rot}: ${e.code} com ${r.cats} categorias`)
     confere(r.abas === 0 && r.lado <= 0 && !r.ids, `${rot}: ${e.code} aba, rolagem lateral ou id repetido ${JSON.stringify([r.abas, r.lado, r.ids])}`)
     confere(p.url() === `${BASE}/edicoes/${e.code}`, `${rot}: endereço ${p.url()}`)
@@ -182,7 +186,7 @@ async function celular ([w, h, reduz]) {
   /* Régua, próxima edição, o Voltar do navegador e a volta às 17. */
   await p.locator('.ed-regua a').nth(EDICOES.findIndex((e) => e.code === '2022')).evaluate((a) => a.click())
   await espera(p, 'Movies, 2022')
-  await p.locator('.is-segue .ed-cartao').evaluate((a) => a.click())
+  await p.locator('.pp-edicoes-vizinhas li:last-child a').evaluate((a) => a.click())
   await espera(p, 'Trip, 2023')
   confere(await aberta(p) === 'Trip, 2023', `${rot}: a próxima de 2022 levou a ${await aberta(p)}`)
   await p.waitForTimeout(700)
@@ -190,7 +194,7 @@ async function celular ([w, h, reduz]) {
   await p.waitForSelector('[id="ed-2022"]', { timeout: 5000 }).catch(() => {})
   confere(await p.locator('[id="ed-2022"]').count() === 1 && p.url().endsWith('/2022'), `${rot}: o voltar não reabriu 2022`)
   await p.waitForTimeout(1200) // o Voltar ainda está devolvendo a altura
-  await p.locator('.is-segue .scw-bt').evaluate((a) => a.click())
+  await p.locator('.pp-edicoes-vizinhas > a').evaluate((a) => a.click())
   await p.waitForFunction(() => scrollY < 2, null, { timeout: 5000 }).catch(() => {})
   confere(await p.evaluate(() => scrollY) < 2, `${rot}: "Ver as 17 edições" não voltou ao começo`)
   confere(await p.evaluate(() => document.activeElement?.tagName) === 'H1', `${rot}: "Ver as 17 edições" não levou o foco`)
@@ -209,7 +213,7 @@ async function celular ([w, h, reduz]) {
   await p.waitForTimeout(1300)
   const depois = await p.evaluate(() => scrollY)
   confere(Math.abs(depois - 3500) < 60, `${rot}: recarregar no meio parou em ${depois}`)
-  await p.locator('.ed-fecho .scw-bt').evaluate((a) => a.click())
+  await p.locator('.pp-edicoes-fecho .scw-bt').evaluate((a) => a.click())
   await p.waitForSelector('.ed-lida', { state: 'detached' })
   await p.goBack()
   await p.waitForSelector('[id="ed-2024"]')

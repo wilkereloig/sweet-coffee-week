@@ -34,8 +34,7 @@ test('o institucional não conhece a paleta nem a fonte da edição', () => {
 test('a abertura da Home é a do festival (o destaque de edição está desligado)', () => {
   assert.equal(destaqueValido(), false)
   assert.equal(destaqueEdicao.ativo, false)
-  const index = ler('src/pages/home/index.jsx')
-  assert.match(index, /<Abertura[^>]*\/>\s*<UltimaEdicao/, 'o obrigado da última edição vem logo depois da abertura')
+  const index = ler('src/pages/home/Pagina.jsx')
+  assert.match(index, /<Abertura[^>]*\/>\s*<ComoFunciona[^>]*\/>\s*<PodioCartoon[^>]*\/>\s*<QuemFez/, 'abertura, como funciona, o pódio da Cartoon e quem fez, nesta ordem')
   assert.doesNotMatch(index, /Encerramento|CapituloCartoon|Agradecimento/)
-  assert.match(ler('src/pages/home/secoes/UltimaEdicao.jsx'), /<Pessoas[\s\S]*<Agradecimento \/>/, 'casas e parceiros fecham a seção da Cartoon, abaixo dos Lovers')
 })

@@ -11,7 +11,7 @@ test('Curiosidades está no menu e tem rota e página próprias', () => {
   const rotas = read('src/lib/rotas.js')
   const app = read('src/App.jsx')
   assert.match(nav, /id:\s*'curiosidades'[^\n]*label:\s*'Curiosidades'/)
-  assert.match(rotas, /path\.startsWith\('\/curiosidades'\)\) return 'curiosidades'/)
+  assert.match(rotas, /curiosidades: 'curiosidades'/)
   assert.match(app, /RETIRED_PUBLIC_PATHS\s*=\s*\[\]/)
   assert.match(read('src/pages/carregadores.js'), /curiosidades: \(\) => import\('\.\/curiosidades'\)/)
 })
@@ -19,5 +19,5 @@ test('Curiosidades está no menu e tem rota e página próprias', () => {
 test('Guia da Doçura fecha o menu, em destaque, com página em construção', () => {
   const nav = read('src/components/nav.jsx')
   assert.match(nav, /id:\s*'guia'[^\n]*href:\s*'\/guia-da-docura'[^\n]*ic:\s*'guia-docura', destaque: true/)
-  assert.match(read('src/lib/rotas.js'), /path\.startsWith\('\/guia-da-docura'\)\) return 'guia'/)
+  assert.match(read('src/lib/rotas.js'), /'guia-da-docura': 'guia'/)
 })

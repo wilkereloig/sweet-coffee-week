@@ -23,7 +23,9 @@ const medir = () => {
   const nav = document.querySelector('.scw-abas')
   const base = nav && nav.getClientRects().length ? nav.offsetHeight : 0
   const nome = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}.${String(e.className?.baseVal ?? e.className).trim().split(/\s+/).slice(0, 2).join('.')}`
-  const visivel = (e) => { const s = getComputedStyle(e); return e.getClientRects().length && s.visibility !== 'hidden' && !e.closest('.scw-sr, [aria-hidden="true"]') }
+  const visivel = (e) => { const s = getComputedStyle(e); return e.getClientRects().length && s.visibility !== 'hidden' && !e.closest('.scw-sr, [aria-hidden="true"], [inert]') }
+  /* Trilho de fotos com setas: a foto cortada na borda avisa que há mais, sem legenda até entrar inteira. */
+  const comSetas = (e) => !!e.closest('.pp-cur-trilho')?.querySelector('.pp-setas')
   /* Página de leitura no celular (data-leitura): a seção tem a altura do conteúdo. */
   const leitura = vw <= 900 && !!document.querySelector('main [data-leitura]')
   const telas = [...document.querySelectorAll('[data-tela]')].filter((e) => e.offsetHeight)
@@ -58,7 +60,7 @@ const medir = () => {
       if (!e.matches('img,video')) { fundo = Math.max(fundo, c.bottom - r.top); topo = Math.min(topo, c.top - r.top) }
       const s = getComputedStyle(e)
       if (e.matches('h1,h2,h3,h4,p,a,button,dd,dt,figcaption') && /hidden|clip/.test(s.overflow + s.overflowX) && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4)) saida.push({ tela: id, erro: `texto cortado: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
-      if (e.matches('h1,h2,h3,h4,p,dd,dt,button,a') && (c.right > vw + 2 || c.left < -2)) saida.push({ tela: id, erro: `sai pela lateral: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
+      if (!comSetas(e) && e.matches('h1,h2,h3,h4,p,dd,dt,button,a') && (c.right > vw + 2 || c.left < -2)) saida.push({ tela: id, erro: `sai pela lateral: ${nome(e)} "${e.textContent.trim().slice(0, 30)}"` })
     }
     if (!livre && r.height <= vh + 2 && fundo > vh - base + 1) saida.push({ tela: id, erro: `conteúdo termina em ${Math.round(fundo)}, livre até ${vh - base}` })
     for (const e of t.querySelectorAll('*')) {
@@ -66,7 +68,7 @@ const medir = () => {
       if (!/auto|scroll/.test(s.overflowX) || e.scrollWidth <= e.clientWidth + 4 || !visivel(e)) continue
       const f = e.getBoundingClientRect()
       const meios = [...e.children].filter((x) => { const c = x.getBoundingClientRect(); const v = Math.min(c.right, f.right, vw) - Math.max(c.left, f.left, 0); return v > 4 && v < c.width - 4 })
-      if (meios.length) saida.push({ tela: id, erro: `galeria com item pela metade: ${nome(e)} (${meios.length})` })
+      if (meios.length && !comSetas(e)) saida.push({ tela: id, erro: `galeria com item pela metade: ${nome(e)} (${meios.length})` })
       if (!t.querySelector('[data-faixa-controle]')) saida.push({ tela: id, erro: `galeria sem controle: ${nome(e)}` })
     }
     /* Vazio: no celular e no computador a tela se preenche. */
@@ -92,7 +94,7 @@ await Promise.all(TELAS.map(async ([w, h]) => {
     await p.waitForSelector('main h1, main h2', { timeout: 20000 })
     await p.waitForTimeout(900)
     const abriu = await p.evaluate(() => Math.round(scrollY))
-    if (abriu > 2) { falhas++; linhas.push(`  FALHA a página abriu em ${abriu}, não no topo`) }
+    if (abriu > 2 && !/^\/(edicoes|sweet-awards)\/./.test(rota)) { falhas++; linhas.push(`  FALHA a página abriu em ${abriu}, não no topo`) } // o endereço de uma edição abre nela
     const topos = await p.evaluate(() => [...document.querySelectorAll('[data-tela]')].filter((e) => e.offsetHeight).map((e) => Math.round(e.getBoundingClientRect().top + scrollY)))
     for (const [i, y] of topos.entries()) {
       await p.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y)

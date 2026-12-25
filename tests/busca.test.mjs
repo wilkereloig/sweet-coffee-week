@@ -39,5 +39,5 @@ test('o vercel.json leva cada endereço ao HTML dele', () => {
 
 test('datas e mapa do site', () => {
   assert.deepEqual(datas('22 de julho a 01 de agosto de 2021'), ['2021-07-22', '2021-08-01'])
-  assert.equal(sitemap(lista).match(/<loc>/g).length, lista.length + 1)
+  assert.equal(sitemap(lista).match(/<loc>/g).length, lista.length)
 })

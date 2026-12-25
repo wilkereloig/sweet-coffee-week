@@ -34,7 +34,7 @@ const TELAS = [
 ]
 const TITULO_HEROI =
   '.hm-abre h1, .aw-abre h1, .scw-hero__titulo, .scw-abre__titulo, .pa-hero__titulo, .ctt-abre h1, .ctt-inicio h1, .swa-hero .scw-h1, ' +
-  '.ed-abre .scw-h1'
+  '.ed-abre .scw-h1, main h1'
 
 const falhas = []
 
@@ -152,7 +152,7 @@ async function auditar(page, rota, tela, reduzido) {
   // 4. o motor obedece à preferência do sistema
   const ligado = await page.evaluate(() => document.documentElement.classList.contains('scw-mo-on'))
   if (reduzido && ligado) falhas.push(`${rotulo}: motor ligou apesar de prefers-reduced-motion`)
-  if (!reduzido && !ligado && !['/edicoes', '/sweet-awards'].includes(rota)) falhas.push(`${rotulo}: motor não ligou`)
+  if (!reduzido && !ligado && !['/edicoes', '/sweet-awards', '/contato', '/participar/casas'].includes(rota)) falhas.push(`${rotulo}: motor não ligou`) // essas quatro têm movimento próprio
 
   if (erros.length) falhas.push(`${rotulo}: console → ${erros.slice(0, 3).join(' | ')}`)
 

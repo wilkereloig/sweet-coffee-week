@@ -26,7 +26,7 @@ const PAGINAS = [
      scw-blocos.css, importado em main.jsx, e não um arquivo da página. */
   ['src/pages/institutional/Participar.jsx', 'src/styles/scw-participar-apoiar.css'],
   ['src/pages/institutional/Apoiar.jsx', 'src/styles/scw-participar-apoiar.css'],
-  ['src/pages/institutional/Contato.jsx', 'src/styles/scw-contato.css'],
+  ['src/pages/institutional/Contato.jsx', 'src/styles/paginas/contato.css'],
 ]
 
 const CASCA = [

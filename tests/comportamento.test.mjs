@@ -223,13 +223,14 @@ test('o aud acompanha o serviço de push, e não fica preso ao Google', async ()
 
 // ⚠️ 'marca' e 'organizacao' saíram em 27/08/2026 — /marca e /organizacao
 // passaram a servir o painel React (painel-app/), que passa pelo Vite e não
-// tem esta classe de bug (build falha antes). 'quero-participar' continua
+// tem esta classe de bug (build falha antes). 'quero-participar' virou
+// página do site em 25/12/2026; 'preencher' continua
 // estático, fora do bundle, e continua exposto ao mesmo risco.
 test('nenhuma função declarada como arrow na página estática que resta', () => {
   // O motivo é hoisting: arrow em `const` referenciada acima da própria linha
   // estoura em ReferenceError, e como esses scripts nunca passam pelo Vite,
   // isso só apareceria com a tela aberta na frente de alguém.
-  for (const pagina of ['quero-participar']) {
+  for (const pagina of ['preencher']) {
     const js = (ler('public/' + pagina + '/index.html')
       .match(/<script>([\s\S]*?)<\/script>/) || [, ''])[1]
     const achadas = [...js.matchAll(
@@ -240,7 +241,7 @@ test('nenhuma função declarada como arrow na página estática que resta', () 
 })
 
 test('a página estática que resta traz exatamente um bloco de script', () => {
-  for (const pagina of ['quero-participar']) {
+  for (const pagina of ['preencher']) {
     const html = ler('public/' + pagina + '/index.html')
     assert.equal((html.match(/<script>/g) || []).length, 1, pagina + ': mais de um <script> inline') // o do kit de fontes tem src
   }

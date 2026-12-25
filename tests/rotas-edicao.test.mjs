@@ -29,7 +29,13 @@ test('/cartoon só vira a edição com a rota pública (ou preview)', () => {
     assert.equal(resolverRota(p, FECHADA), 'home', p)
     assert.equal(resolverRota(p, PUBLICA), 'cartoon', p)
   }
-  assert.equal(resolverRota('/cartoonx', PUBLICA), 'home')
+  assert.equal(resolverRota('/cartoonx', PUBLICA), 'nao-encontrada')
+})
+
+test('endereço desconhecido é a página não encontrada; os antigos e impressos seguem na Home', () => {
+  for (const p of ['/contatos', '/sobre', '/ana@x.com']) assert.equal(resolverRota(p, FECHADA), 'nao-encontrada', p)
+  for (const p of ['/', '', '/index.html', '/mapa', '/rota', '/participantes', '/lovers/combos/x', '/vencedores', '/premiacao', '/cartoon/mapa']) assert.equal(resolverRota(p, FECHADA), 'home', p)
+  for (const p of ['/quero-participar', '/quero-participar/']) for (const f of [FECHADA, { comingSoon: true }, { soParticipar: true }]) assert.equal(resolverRota(p, f), 'registro', p)
 })
 
 test('/ só mostra a edição com entrada E rota pública; /festival é sempre a Home', () => {

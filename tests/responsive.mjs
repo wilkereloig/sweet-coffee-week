@@ -290,7 +290,7 @@ async function run() {
         }
         const fecharForcado = async () => {
           if (await aberta()) {
-            await page.locator('.scw-folha__fechar').click({ force: true }).catch(() => {})
+            await page.locator('.pp-folha__fechar').click({ force: true }).catch(() => {})
             await folha.waitFor({ state: 'detached', timeout: 1500 }).catch(() => {})
           }
         }
@@ -310,7 +310,7 @@ async function run() {
           if (folhaOverflow > OVERFLOW_TOLERANCE) issues.push(`folha aberta gera overflow: +${folhaOverflow}px`)
 
           // a folha carrega a navegação completa — NAV_LINKS, as 6 rotas
-          const linkCount = await page.locator('.scw-folha__nav a').count()
+          const linkCount = await page.locator('.pp-folha__portas a').count()
           if (linkCount < 6) issues.push(`folha com poucos links: ${linkCount} (esperado ≥6)`)
 
           // fecha com Esc
@@ -326,7 +326,7 @@ async function run() {
 
           // fecha ao clicar num link (clique real — valida que o link é tocável)
           await abrir()
-          const link = page.locator('.scw-folha__nav a').nth(1)
+          const link = page.locator('.pp-folha__portas a').nth(1)
           await link.scrollIntoViewIfNeeded().catch(() => {})
           await link.click().catch((e) => issues.push(`clique no link falhou: ${e.message?.split('\n')[0]}`))
           if (!(await fechouEm())) issues.push('folha não fechou ao clicar em link')

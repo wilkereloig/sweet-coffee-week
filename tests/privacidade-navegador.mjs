@@ -177,7 +177,7 @@ async function okRevogacaoRetorno (nav) {
   if (scriptsGA(reqs).length !== 1) falha(`gtag.js pedido ${scriptsGA(reqs).length}×, esperado 1`)
 
   // Revogação: rodapé → preferências → desliga → Salvar.
-  await page.locator('.scw-footer__legal button').click()
+  await page.locator('.pp-rodape__docs button').click()
   await page.locator('.scw-pref[open]').waitFor()
   const chave = page.locator('.scw-pref__chave')
   // O diálogo abre e o estado chega no render seguinte: esperar, não ler na hora.
@@ -226,7 +226,7 @@ async function dialogo (nav) {
   const { ctx } = await contexto(nav)
   const page = await ctx.newPage()
   await page.goto(`${BASE}/#/contato`, { waitUntil: 'networkidle' })
-  const gatilho = page.locator('.scw-footer__legal button')
+  const gatilho = page.locator('.pp-rodape__docs button')
   await gatilho.focus()
   await page.keyboard.press('Enter')
   await page.locator('.scw-pref[open]').waitFor()
@@ -249,7 +249,7 @@ async function dialogo (nav) {
   await parada(page, 400)
   const depois = await page.evaluate(() => ({
     aberto: !!document.querySelector('.scw-pref[open]'),
-    noGatilho: !!document.activeElement.closest('.scw-footer__legal'),
+    noGatilho: !!document.activeElement.closest('.pp-rodape__docs'),
     pref: localStorage.getItem('scw_privacidade'),
   }))
   if (depois.aberto) falha('Escape não fechou o diálogo')
@@ -275,7 +275,7 @@ async function documentos (nav) {
     const h1 = (await page.locator('h1').first().textContent() || '').trim()
     if (h1 !== titulo) falha(`${url}: h1 "${h1}", esperado "${titulo}"`)
     else ok(`${url} abre "${titulo}" depois de recarregar`)
-    if ((await page.locator('.scw-footer__legal a').count()) !== 4) falha(`${url}: rodapé sem os 4 links legais`)
+    if ((await page.locator('.pp-rodape__docs a').count()) !== 4) falha(`${url}: rodapé sem os 4 links legais`)
     await ctx.close()
   }
   const { ctx } = await contexto(nav)
@@ -317,7 +317,7 @@ async function telas (nav) {
     if (Math.min(...m.botoes) < 44) falha(`${nome}: botão abaixo de 44px`)
     if (m.fonte < 14) falha(`${nome}: texto do aviso abaixo de 14px`)
     await page.screenshot({ path: join(CAPTURAS, `aviso-${nome}.png`) })
-    await page.evaluate(() => document.querySelector('.scw-footer__legal button').click())
+    await page.evaluate(() => document.querySelector('.pp-rodape__docs button').click())
     await page.locator('.scw-pref[open]').waitFor()
     const anim = await page.evaluate(() => getComputedStyle(document.querySelector('.scw-pref')).animationName)
     if (anim !== 'none') falha(`${nome}: diálogo anima com movimento reduzido (${anim})`)
@@ -343,20 +343,20 @@ async function telas (nav) {
   const zz = await pz.evaluate(() => { const r = document.querySelector('.cookie-consent').getBoundingClientRect(); return { top: r.top } })
   if (zz.top < 0) falha(`zoom 200%: aviso sai pelo topo (y=${Math.round(zz.top)})`)
   else ok('zoom 200% (640×360): aviso dentro da tela')
-  await pz.evaluate(() => document.querySelector('.scw-footer__legal button').click())
+  await pz.evaluate(() => document.querySelector('.pp-rodape__docs button').click())
   const dz = await pz.evaluate(() => { const r = document.querySelector('.scw-pref').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, ih: innerHeight } })
   if (dz.top < 0 || dz.bottom > dz.ih + 1) falha('zoom 200%: diálogo sai da tela')
   else ok('zoom 200%: diálogo dentro da tela')
   await pz.screenshot({ path: join(CAPTURAS, 'dialogo-zoom200.png') })
   await z.ctx.close()
 
-  // Pré-cadastro estático: sem Analytics, nota com link.
+  // Registro das casas: sem Analytics, nota com link.
   const q = await contexto(nav, { viewport: { width: 390, height: 844 } })
   const pq = await q.ctx.newPage()
   await pq.goto(`${BASE}/quero-participar/`, { waitUntil: 'networkidle' })
   await parada(pq, 2500)
   if (doGA(q.reqs).length) falha('/quero-participar/ chamou o Analytics')
-  if (!(await pq.locator('.pa-nota a[href="/#/privacidade"]').count())) falha('/quero-participar/: nota sem link para a Política de Privacidade')
+  if (!(await pq.locator('.pp-formulario-privacidade a[href="/privacidade"]').count())) falha('/quero-participar/: nota sem link para a Política de Privacidade')
   else ok('/quero-participar/: nota com link para a Política de Privacidade')
   info(`/quero-participar/ fala com: ${[...new Set(q.reqs.map((u) => new URL(u).host).filter((h) => !h.startsWith('localhost')))].join(', ') || 'nenhum host externo'}`)
   await q.ctx.close()
@@ -369,11 +369,8 @@ let nav
 try {
   await esperar(`${BASE}/festival`)
   nav = await chromium.launch()
-  await primeiraVisitaERecusa(nav)
-  await okRevogacaoRetorno(nav)
-  await dialogo(nav)
-  await documentos(nav)
-  await telas(nav)
+  // Três filas ao mesmo tempo, cada parte no seu contexto: as mensagens se misturam, as falhas não.
+  await Promise.all([[primeiraVisitaERecusa, dialogo], [okRevogacaoRetorno, telas], [documentos]].map(async (fila) => { for (const parte of fila) await parte(nav) }))
 } catch (e) {
   falha(`erro: ${e.message}`)
 } finally {

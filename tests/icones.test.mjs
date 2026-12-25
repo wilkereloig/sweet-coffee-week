@@ -61,10 +61,10 @@ test('SVG de interface só nasce no registro (sem desenho solto em tela)', () =>
   // Exceção consciente: o traçado da rota do Mundo da Doçura é dado desenhado (caminho entre as paradas), não ícone.
   // Os Olhinhos são personagem da Cartoon (manual §1.3), não ícone: o desenho tem expressões e giro próprios.
   // O cartão do voucher virtual é a arte do impresso em SVG (imagem + QR + código em mm), não ícone.
+  // A xícara que enche no carregamento (components/pecas) e a barra da toalha das aberturas (blocos/Abertura) são ilustração.
   // As três cenas dos passos da campanha são ilustrações próprias, não controles de interface.
   // O anel do bloco Números é gráfico de dado (porcentagem), não ícone; as cenas das portas (Cena, Palco) são ilustração animada.
-  // Na Abertura, o SVG é a barra da toalha da cena desenhada, na conta do próprio desenho.
-  const NAO_E_ICONE = ['src/components/IconeSCW.jsx', 'src/components/blocos/Numeros.jsx', 'src/components/blocos/Abertura.jsx', 'src/components/blocos/Cena.jsx', 'src/components/blocos/Palco.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
+  const NAO_E_ICONE = ['src/components/IconeSCW.jsx', 'src/components/blocos/Numeros.jsx', 'src/components/blocos/Cena.jsx', 'src/components/blocos/Palco.jsx', 'src/components/blocos/Abertura.jsx', 'src/components/pecas/index.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
   const soltos = CODIGO.filter((a) => /\.jsx$/.test(a) && /<svg\b/.test(ler(a)) && !a.endsWith('scw-icons/registro.jsx') && !NAO_E_ICONE.includes(a))
   assert.deepEqual(soltos, [])
 })

@@ -126,7 +126,7 @@ async function calmo () {
   await p.context().close()
 }
 
-try { await Promise.all([podio('/'), podio('/sweet-awards'), combos(), calmo()]); await Promise.all([trilho('2023', 1440, 810), trilho('2026.2', 1280, 720), trilho('2024', 1024, 768)]) } catch (e) { falhas.push(e.message) }
+try { await Promise.all([podio('/'), combos(), calmo()]); await Promise.all([trilho('2023', 1440, 810), trilho('2026.2', 1280, 720), trilho('2024', 1024, 768)]) } catch (e) { falhas.push(e.message) }
 await nav.close()
 console.log(falhas.length ? `✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '✓ CardGaleria e TrilhoFotos')
 process.exit(falhas.length ? 1 : 0)

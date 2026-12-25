@@ -117,11 +117,11 @@ test('só exige Turnstile de formulário que DESENHA o widget', () => {
   for (const form of EXIGE_TURNSTILE) {
     assert.ok(RPC_PERMITIDA[form], 'formulário fora da allowlist: ' + form)
     // Página estática em public/<form>/; a avaliação da edição é componente React.
-    const PAGINA_REACT = { avaliacao: 'src/edicao/cartoon/paginas/awards/Formulario.jsx' }
+    const PAGINA_REACT = { avaliacao: 'src/edicao/cartoon/paginas/awards/Formulario.jsx', quero_participar: 'src/pages/registro/useTurnstile.js' }
     const pagina = ler(PAGINA_REACT[form] || 'public/' + form.replace(/_/g, '-') + '/index.html')
-    assert.match(pagina, /cf-turnstile/,
+    assert.match(pagina, /turnstile\.render\(/,
       form + ' exige Turnstile mas a página não desenha o widget')
-    assert.match(pagina, new RegExp("data-action'?,\\s*'" + form + "'"),
+    assert.match(pagina, new RegExp("(data-action'?,|action:)\\s*'" + form + "'"),
       form + ": o widget precisa mandar data-action='" + form + "'")
   }
 

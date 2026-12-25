@@ -164,10 +164,12 @@ test('/painel/ serve o painel React; as outras formas redirecionam para ele', ()
   }
 })
 
-test('/quero-participar continua página estática própria', () => {
-  const r = VERCEL.rewrites.find((x) => x.source === '/quero-participar')
-  assert.ok(r, 'sem rewrite para /quero-participar')
-  assert.equal(r.destination, '/quero-participar/index.html')
+test('/quero-participar abre com e sem a barra no fim', () => {
+  for (const source of ['/quero-participar', '/quero-participar/']) {
+    const r = VERCEL.rewrites.find((x) => x.source === source)
+    assert.ok(r, 'sem rewrite para ' + source)
+    assert.equal(r.destination, '/_p/quero-participar.html')
+  }
 })
 
 /* ─────────────────────────────────────────────────────────────────────────

@@ -135,9 +135,9 @@ async function cookies(navegador) {
         // aviso é a navegação por ano, que abre a coleção. No celular (14/10/2026)
         // o herói é o compartilhado (§6.9) e a faixa de anos começa logo abaixo
         // dele — vale o título, como em todo herói sem ação (retanguloAcao).
-        const anos = await retanguloDe(page, '.ed-regua li')
+        const anos = await retanguloDe(page, '.pp-edicoes-album a')
         if (!anos) falha(`${rot}: navegação por ano não encontrada`)
-        // a régua (22/12/2026) corre no rodapé da linha do tempo: vale o primeiro ano
+        // a escolha da edição na abertura é o álbum (25/12/2026): vale a primeira capa
         else if (anos.top + 44 > h) falha(`${rot}: navegação por ano abaixo da dobra (y=${Math.round(anos.top)})`)
         else if (cruza(aviso, anos)) falha(`${rot}: o aviso cobre a navegação por ano`)
       } else {
@@ -175,7 +175,7 @@ async function rotasDiferidas(navegador, janelas = [[1440, 900], [390, 844]]) {
       await page.waitForFunction(() => !document.querySelector('.scw-carregando'), null, { timeout: 15000 })
       await page.waitForTimeout(500)
       const rot = `${rota} @${w}`
-      if (!['/edicoes', '/sweet-awards'].includes(rota)) { // as duas são tela a tela, sem reveal (data-mo-fora)
+      if (!['/edicoes', '/sweet-awards', '/contato', '/participar/casas'].includes(rota)) { // têm movimento próprio, sem reveal (data-mo-fora)
         const ligado = await page.evaluate(() => document.documentElement.classList.contains('scw-mo-on') && document.querySelectorAll('[data-mo]').length)
         if (!ligado) falha(`${rot}: o motor de movimento não ligou na página carregada sob demanda`)
       }
