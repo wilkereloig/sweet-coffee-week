@@ -34,8 +34,8 @@ export const contato = {
     partes: { antes: 'Sobre o que você quer\u00a0', destaque: 'falar', depois: '?' },
     /* `id` casa com ASSUNTOS (src/data/conteudo/contato.js), que diz as respostas e o assunto do banco. */
     lista: [
-      { id: 'provar', rotulo: 'Vou provar' }, { id: 'casa', rotulo: 'Tenho uma casa' }, { id: 'marca', rotulo: 'Quero patrocinar' },
-      { id: 'imprensa', rotulo: 'Sou da imprensa' }, { id: 'problema', rotulo: 'Tive um problema' }, { id: 'opiniao', rotulo: 'Quero opinar' },
+      { id: 'provar', rotulo: 'Vou provar', dentro: 'Datas, preço, restrições' }, { id: 'casa', rotulo: 'Tenho uma casa', dentro: 'Como participar' }, { id: 'marca', rotulo: 'Quero patrocinar', dentro: 'Parceria e uso da marca' },
+      { id: 'imprensa', rotulo: 'Sou da imprensa', dentro: 'Texto, números, entrevista' }, { id: 'problema', rotulo: 'Tive um problema', dentro: 'Pedido, entrega, troca' }, { id: 'opiniao', rotulo: 'Quero opinar', dentro: 'Elogio, crítica, ideia' },
     ],
     busca: { rotulo: 'Buscar nas respostas', dica: 'Ou busque: ingresso, lactose', limpar: 'Limpar a busca', vazio: 'Nenhuma resposta com essas palavras. Tente outra ou escreva para a organização.' },
     /* As seis à vista. Fatos de src/data/faqCentral.js (mesmo `id`), com menos palavras. */
@@ -53,9 +53,12 @@ export const contato = {
   imprensa: {
     ancora: 'imprensa',
     titulo: 'Para quem vai contar essa\u00a0história.',
-    apoio: 'Um texto pronto, os números com a fonte e o que já saiu por aí.',
+    apoio: 'Copie o texto, cite os números com a fonte e veja o que já foi publicado.',
     /* 2016, Eline e F2: acervo §1 e conteudo/realizadora.js. Cartoon: acervo §17. */
-    paragrafo: `O Sweet & Coffee Week é um festival gastronômico de Natal, no Rio Grande do Norte. Foi criado em 2016 pela jornalista Eline Eulália e é realizado pela F2 Experience. Desde 2017, cada edição tem um tema: cafeterias, docerias e restaurantes criam um combo só para ele, e o público prova e avalia. De 2016 a 2026 foram ${F.editions.value} edições. A mais recente, Cartoon, aconteceu ${PERIODO_CARTOON}, com ${CASAS_CARTOON} casas, e recebeu ${AVALIACOES} avaliações de ${PESSOAS} pessoas.`,
+    paragrafos: [
+      'O Sweet & Coffee Week é o festival que faz Natal, no Rio Grande do Norte, sair de casa para provar. A cada edição, um tema: cafeterias, docerias e restaurantes criam um combo inédito para ele, e o público monta o próprio roteiro, prova e dá nota.',
+      `A jornalista Eline Eulália criou o festival em 2016 e, em toda edição, percorre as casas e prova todos os combos. De lá para cá foram ${F.editions.value} edições, com realização da F2 Experience. A mais recente, Cartoon, reuniu ${CASAS_CARTOON} casas ${PERIODO_CARTOON} e recebeu ${AVALIACOES} avaliações de ${PESSOAS} pessoas.`,
+    ],
     botao: { texto: 'Copiar o texto', copiado: 'Texto copiado.' },
     link: { texto: 'Pedir entrevista', para: '/contato?assunto=imprensa#mensagem' },
     numeros: {

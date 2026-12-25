@@ -35,7 +35,7 @@ const SAIDAS = [
   { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/historia.js'] },
   { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
-  cena('balcao'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
+  cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
 ]
 
 const ler = f => readFileSync(motion + f, 'utf8')
@@ -51,6 +51,7 @@ async function junta({ exporta, fontes, solto, abre = '', fecha = '' }) {
   let codigo = fontes.map(f => {
     let s = ler(f)
     if (f === 'etapas-home/pintura.js') s = s.replace(/\bolho(?=\()/g, 'olhoAntigo') // nome repetido no elenco
+    if (f === 'pessoas/aprovado/eline-coque.js') s = s.replace(/\bbeira(?=\(| =)/g, 'beiraEline') // nome repetido no bolo da hero
     return s
   }).join('\n')
   codigo = codigo

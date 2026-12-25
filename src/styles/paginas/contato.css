@@ -11,13 +11,18 @@
 .scw-raiz .pp-contato-assuntos { display: grid; }
 .scw-raiz .pp-contato-assuntos button {
   --ic: var(--scw-creme); --ic2: var(--scw-choco);
-  display: grid; align-items: center; margin: 0; border: 0; border-radius: var(--scw-r-peca); background: color-mix(in srgb, var(--scw-choco) 16%, transparent); color: var(--scw-creme);
+  --linha-cor: color-mix(in srgb, var(--scw-creme) 38%, transparent);
+  display: grid; align-items: center; position: relative; margin: 0; border: 0; border-radius: 0; background: none; color: var(--scw-creme);
   font: 900 19px/1.08 var(--scw-font-slab); text-align: left; cursor: pointer; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease);
 }
-.scw-raiz .pp-contato-assuntos button > span:last-child { text-box: trim-both cap alphabetic; }
+/* Lista aberta, sem caixa: um filete separa os assuntos e some ao lado do escolhido (Wilker, 25/12: "melhorar"). */
+.scw-raiz .pp-contato-assuntos button::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: var(--linha-cor); transition: opacity var(--mo-estado) var(--mo-ease); }
+.scw-raiz .pp-contato-assuntos button:is([aria-pressed='true'], [aria-pressed='true'] + button, :first-child)::before { opacity: 0; }
+.scw-raiz .pp-contato-assuntos button > span:last-child { display: block; text-box: trim-both cap alphabetic; }
+.scw-raiz .pp-contato-assuntos small { display: block; margin-top: 4px; font: 700 clamp(15px, 1.15vw, 21px)/1.1 var(--scw-font-texto); letter-spacing: -.01em; }
 .scw-raiz .pp-contato-assuntos button svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .scw-raiz .pp-contato-assuntos button[aria-pressed='true'] { --ic: var(--scw-choco); --ic2: var(--scw-magenta); background: var(--scw-creme); color: var(--scw-choco); }
-@media (hover: hover) { .scw-raiz .pp-contato-assuntos button:not([aria-pressed='true']):hover { background: color-mix(in srgb, var(--scw-choco) 34%, transparent); } }
+@media (hover: hover) { .scw-raiz .pp-contato-assuntos button:not([aria-pressed='true']):hover > span:last-child { translate: 8px 0; } .scw-raiz .pp-contato-assuntos button > span:last-child { transition: translate var(--mo-estado) var(--mo-ease); } }
 .scw-raiz .pp-contato-assuntos button:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; border-radius: var(--scw-r-peca); }
 
 /* --- o painel de respostas ------------------------------------------------------ */
@@ -40,7 +45,8 @@
 .scw-raiz .pp-contato-lista[data-fixa] .pp-contato-perg { min-height: 0; padding: 18px 2px 6px; }
 .scw-raiz .pp-contato-painel footer { display: flex; }
 .scw-raiz .pp-contato-pronto { display: grid; gap: 14px; }
-.scw-raiz .pp-contato-pronto blockquote { margin: 0; font: 400 clamp(16px, min(1.36vw, 2.5svh), 25px)/1.46 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-contato-pronto blockquote p { margin: 0; }
+.scw-raiz .pp-contato-pronto blockquote { display: grid; gap: .7em; margin: 0; font: 400 clamp(16px, min(1.36vw, 2.5svh), 25px)/1.46 var(--scw-font-texto); text-wrap: pretty; }
 .scw-raiz .pp-contato-pronto .pp-acoes { align-items: center; gap: 10px 24px; }
 .scw-raiz .pp-contato-pronto .pp-bt { min-width: 206px; }
 
@@ -49,10 +55,10 @@
   .scw-raiz .pp-contato-lado { --vaos: clamp(12px, 2.2svh, 26px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--vaos); min-width: 0; padding: calc(var(--cab-logo-pe, 122px) + clamp(14px, 2.6svh, 28px)) 0 calc(clamp(16px, 2.6svh, 32px) + var(--scw-aviso-h, 0px)) var(--scw-trilho); }
   .scw-raiz .pp-contato h1 { padding-right: 20px; font-size: clamp(33px, min(3.1vw, 5.9svh), 60px); }
   .scw-raiz .pp-contato-lado .pp-busca { padding-right: clamp(20px, 2.2vw, 44px); }
-  .scw-raiz .pp-contato-assuntos { grid-auto-rows: minmax(48px, 1fr); gap: 4px; }
-  .scw-raiz .pp-contato-assuntos button { grid-template-columns: clamp(28px, 4.4svh, 44px) minmax(0, 1fr); gap: 14px; margin-right: clamp(20px, 2.2vw, 44px); padding: 0 14px; font-size: clamp(19px, 1.5vw, 28px); }
+  .scw-raiz .pp-contato-assuntos { grid-auto-rows: minmax(48px, 1fr); }
+  .scw-raiz .pp-contato-assuntos button { grid-template-columns: clamp(36px, 6.4svh, 72px) minmax(0, 1fr); gap: clamp(16px, 1.4vw, 26px); margin-right: clamp(20px, 2.2vw, 44px); padding: 0; font-size: clamp(22px, min(1.85vw, 3.4svh), 38px); }
   /* O escolhido emenda no painel. */
-  .scw-raiz .pp-contato-assuntos button[aria-pressed='true'] { margin-right: 0; border-radius: var(--scw-r-peca) 0 0 var(--scw-r-peca); }
+  .scw-raiz .pp-contato-assuntos button[aria-pressed='true'] { margin-right: 0; margin-left: -16px; padding-left: 16px; border-radius: var(--scw-r) 0 0 var(--scw-r); }
 
   .scw-raiz .pp-contato-painel { --linha: clamp(48px, 7.4svh, 74px); --perg: clamp(17px, 1.36vw, 25px); display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2svh, 24px); padding: calc(var(--cab-menu-pe, 92px) + clamp(16px, 2.8svh, 34px)) var(--scw-trilho) calc(clamp(16px, 2.8svh, 34px) + var(--scw-aviso-h, 0px)) clamp(28px, 3.4vw, 72px); }
   .scw-raiz .pp-contato-painel:has(li:nth-child(7)) { --linha: clamp(44px, 6.4svh, 66px); }
@@ -133,8 +139,11 @@
   .scw-raiz .pp-contato[data-leitura] > .pp-contato-tela[data-tela] { --alto: 134px; display: block; padding: var(--alto) 0 0; }
   .scw-raiz .pp-contato-lado { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; box-sizing: border-box; min-height: calc(100svh - 76px - var(--alto)); padding: 0 var(--scw-trilho) 22px; }
   .scw-raiz .pp-contato h1 { font-size: clamp(33px, 10vw, 60px); }
-  .scw-raiz .pp-contato-assuntos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
-  .scw-raiz .pp-contato-assuntos button { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; min-height: 56px; padding: 6px 8px 6px 10px; letter-spacing: -.02em; }
+  .scw-raiz .pp-contato-assuntos { grid-auto-rows: minmax(44px, 1fr); }
+  .scw-raiz .pp-contato-assuntos button { grid-template-columns: clamp(30px, 5svh, 48px) minmax(0, 1fr); gap: 14px; margin: 0 -10px; padding: 0 10px; font-size: clamp(21px, 3.3svh, 28px); letter-spacing: -.01em; }
+  .scw-raiz .pp-contato-assuntos button::before { inset-inline: 10px; }
+  .scw-raiz .pp-contato-assuntos button[aria-pressed='true'] { border-radius: var(--scw-r-peca); }
+  .scw-raiz .pp-contato-assuntos small { display: none; }
   .scw-raiz .pp-contato-painel { --linha: 50px; --perg: 17px; display: grid; gap: 12px; padding: 20px var(--scw-trilho) 20px; }
   .scw-raiz .pp-contato .pp-contato-perg { padding-block: 6px; }
   .scw-raiz .pp-contato-lista .scw-perguntas__resposta p { margin-bottom: 12px; line-height: 1.4; }
@@ -170,7 +179,9 @@
 @media (max-width: 900px) and (max-height: 600px) {
   .scw-raiz .pp-contato[data-leitura] > .pp-contato-tela[data-tela] { --alto: 114px; }
   .scw-raiz .pp-contato-lado { gap: 12px; padding-bottom: 14px; }
-  .scw-raiz .pp-contato-assuntos { gap: 6px; }
+  .scw-raiz .pp-contato-assuntos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+  .scw-raiz .pp-contato-assuntos button:nth-child(2)::before { opacity: 0; }
+  .scw-raiz .pp-contato-assuntos button { font-size: 19px; }
   .scw-raiz .pp-contato-form textarea { min-height: 88px; height: 100px; }
   .scw-raiz .pp-contato .scw-f2 { padding-block: 10px 8px; }
   .scw-raiz .pp-contato .scw-f2 .scw-f2__logo { width: 132px; margin-bottom: 6px; }
@@ -181,12 +192,14 @@
 }
 /* Tablet em pé: o painel tem largura para duas colunas e o formulário também. */
 @media (min-width: 600px) and (max-width: 900px) {
-  .scw-raiz .pp-contato-assuntos button { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 10px 18px; font-size: 26px; }
+  .scw-raiz .pp-contato-assuntos button { grid-template-columns: 56px minmax(0, 1fr); gap: 20px; font-size: 30px; }
+  .scw-raiz .pp-contato-assuntos small { display: block; font-size: 21px; }
   .scw-raiz .pp-contato-painel { --linha: 84px; --perg: 24px; padding-block: 44px; }
   .scw-raiz .pp-contato-lista .scw-perguntas__resposta p, .scw-raiz .pp-contato-pronto blockquote, .scw-raiz .pp-contato-painel__topo p { font-size: 19px; }
   .scw-raiz .pp-contato-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
   .scw-raiz .pp-contato-form textarea { min-height: 260px; }
   .scw-raiz .pp-contato-materias ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 }
-@media (max-width: 380px) { .scw-raiz .pp-contato .pp-contato-assuntos button { grid-template-columns: 28px minmax(0, 1fr); gap: 7px; } }
-@media (max-width: 350px) { .scw-raiz .pp-contato .pp-contato-assuntos button { grid-template-columns: minmax(0, 1fr); } .scw-raiz .pp-contato .pp-contato-assuntos button svg { display: none; } } /* a palavra não cabe ao lado do ícone */
+/* Janela estreita ou baixa: só o nome do assunto. */
+@media (min-width: 901px) and (max-width: 1240px), (min-width: 901px) and (max-height: 679px) { .scw-raiz .pp-contato-assuntos small { display: none; } }
+@media (max-width: 374px) and (max-height: 600px) { .scw-raiz .pp-contato .pp-contato-assuntos button { grid-template-columns: minmax(0, 1fr); } .scw-raiz .pp-contato .pp-contato-assuntos button svg { display: none; } } /* em duas colunas, a palavra não cabe ao lado do ícone */

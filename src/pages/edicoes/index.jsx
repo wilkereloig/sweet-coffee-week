@@ -226,7 +226,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
 
   return (
     <div ref={raiz} className="scw-pg scw-pg--edicoes pp-edicoes" data-leitura="">
-      <Abertura ir={ir} />
+      <Abertura ir={ir} celular={celular} />
       {celular ? <EdicaoLida key={aberta} code={aberta} ir={ir} aoTopo={aoTopo} navigate={navigate} />
         : EDICOES.map((e) => <Edicao key={e.code} code={e.code} aba={abas[e.code]} trocar={trocar} categoria={categoria} escolherCategoria={setCategoria} navigate={navigate} />)}
       <Fecho navigate={navigate} />

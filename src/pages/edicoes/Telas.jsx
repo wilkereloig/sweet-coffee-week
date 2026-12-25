@@ -2,7 +2,8 @@
    CSS: styles/paginas/edicoes.css (prefixo pp-edicoes-).
 
    Abertura: álbum com uma foto por edição, as cinco mais novas maiores, as 17 na mesma tela. A régua dos anos só entra
-   depois dela, porque ali o álbum já faz o mesmo papel.
+   depois dela, porque ali o álbum já faz o mesmo papel. No celular, o álbum vira um atalho por edição, na cor dela,
+   com as 17 numa tela só (Wilker, 25/12: "coloca o atalho das edições numa tela").
    Computador: uma tela por edição, como hoje. O painel da cor diz qual é e traz as abas; a capa tem três arranjos (CAPAS).
    Celular: a abertura e uma edição por vez, lida de cima a baixo, sem aba.
 
@@ -71,21 +72,31 @@ const CAPAS = {
 }
 
 /* ------------------------------------------------------------- abertura --- */
-export function Abertura({ ir }) {
+export function Abertura({ ir, celular }) {
   const A = T.abertura
   const ultima = EDICOES[EDICOES.length - 1]
-  /* Celular em pé: título e a mais nova, as quatro seguintes, as doze antigas em três colunas. Três telas. */
-  const paradas = matchMedia('(max-width: 599px)').matches ? [1, 5] : []
   return (
     <section className="pp-edicoes-abre" data-tela="" data-sem-base="" data-fundo="choco" aria-labelledby="pp-edicoes-t">
       <div className="pp-edicoes-abre__texto">
         <h1 id="pp-edicoes-t" tabIndex={-1}>{A.partes.antes}<em>{A.partes.destaque}</em>{A.partes.depois}</h1>
-        <p>{A.apoio}</p>
+        <p>{celular ? A.apoioCelular : A.apoio}</p>
         <Botao icone="edicao" destino="edicoes" tamanho="abertura" href={`/edicoes/${ultima.code}`} onClick={ir(ultima.code)}>{A.botao.texto}</Botao>
       </div>
-      <ol className="pp-edicoes-album" aria-label={A.leitor.grade}>
+      {celular ? (
+        <ol className="pp-edicoes-album is-atalhos" aria-label={A.leitor.grade}>
+          {EDICOES.slice().reverse().map((e, i) => (
+            <li key={e.code} style={{ '--i': i }}>
+              <a href={`/edicoes/${e.code}`} data-cor={e.cor} onClick={ir(e.code)} aria-label={A.leitor.cartao(e.tema, e.ano)}>
+                <b>{e.ano}</b>
+                <span>{e.tema}</span>
+                {i === 0 && <figure><FotoAcervo foto={ALBUM[e.code]} papel="cartao" alt="" prioridade /></figure>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : <ol className="pp-edicoes-album" aria-label={A.leitor.grade}>
         {EDICOES.slice().reverse().map((e, i) => (
-          <li key={e.code} style={{ '--i': i }} data-parada={paradas.includes(i) ? '' : undefined} className={i === 0 ? 'is-maior' : i < 5 ? 'is-grande' : undefined}>
+          <li key={e.code} style={{ '--i': i }} className={i === 0 ? 'is-maior' : i < 5 ? 'is-grande' : undefined}>
             <a href={`/edicoes/${e.code}`} onClick={ir(e.code)} aria-label={A.leitor.cartao(e.tema, e.ano)}>
               <figure><FotoAcervo foto={ALBUM[e.code]} papel={i < 5 ? 'cartao' : 'miniatura'} alt="" prioridade={i < 7} /></figure>
               <b>{e.ano}</b>
@@ -93,7 +104,7 @@ export function Abertura({ ir }) {
             </a>
           </li>
         ))}
-      </ol>
+      </ol>}
     </section>
   )
 }

@@ -33,11 +33,12 @@ function temaCinema(g, luz) {
 }
 // fatia do bolo de cinema, com pipoca em cima
 function fatiaCinema(g) { fatia(g, 'amarelo'); pipoca(g, 34, -112, .74, 30); pipoca(g, 72, -106, .66, 150); }
-// coxinhas servidas numa caixa de pipoca; base no (0, 0). devolve a da frente, para a mordida
+// três coxinhas inteiras, em pé, cada uma na forminha de papel, num pratinho; base no (0, 0). devolve a da frente por último, para a mordida
 function caixaCoxinha(g) {
-  forma(g, 'M-70 -118H70L62 -96H-62Z', TOM.laranja); const C = [[-38, -62, .56, -9], [40, -60, .56, 10], [2, -52, .64, 1]].map(([x, y, k, r]) => { const q = G1(g, { transform: `translate(${x} ${y}) rotate(${r})` }); coxinha(q, 0, 0, k); return q; });
-  const n = 7, X = (i, y) => entre(-72, 72, i / n) * entre(1, .74, (y + 118) / 118); let borda = ''; for (let i = 0; i < n; i++) borda += `Q${f((X(i, -118) + X(i + 1, -118)) / 2)} -138 ${f(X(i + 1, -118))} -118`; const d = `M${f(X(0, -118))} -118${borda}L${f(X(n, 0))} 0C20 8 -20 8 ${f(X(0, 0))} 0Z`; V(g, d, 'creme', [-14, -3], .8); const c = recorte(g, d);
-  for (let i = 0; i < n; i += 2) V(c, `M${f(X(i, -118))} -140H${f(X(i + 1, -118))}V-118L${f(X(i + 1, 0))} 12H${f(X(i, 0))}L${f(X(i, -118))} -118Z`, 'laranja', [i < 3 ? -3 : -7, 0], .7); V(g, selo(0, -56, 27, 14), 'creme', [-4, -4], .4); V(g, coracao(0, -56, 13), 'magenta', [-3, -3], 0); return C;
+  forma(g, oval(6, -4, 150, 15), TOM.creme, { opacity: .55 }); V(g, 'M-146 -30C-138 -8 -92 2 -46 2H46C92 2 138 -8 146 -30Z', 'ciano', [-16, -6], .8); V(g, oval(0, -30, 148, 22), 'creme', [-12, -6], .5); forma(g, oval(4, -28, 118, 14), TOM.creme, { opacity: .7 });
+  // forminha: saia pregueada, da boca (y) à base
+  const forminha = (q, w, cor) => { const n = 9, h = 23, X = (i, e) => entre(-w, w, i / n) * e; let d = `M${f(X(0, 1))} ${-h}`; for (let i = 0; i < n; i++) d += `Q${f((X(i, 1) + X(i + 1, 1)) / 2)} ${-h - 8} ${f(X(i + 1, 1))} ${-h}`; d += `L${f(X(n, .74))} -3C${f(w * .3)} 7 ${f(-w * .3)} 7 ${f(X(0, .74))} -3Z`; V(q, d, cor, [-9, -3], .75); const c = recorte(q, d); for (let i = 1; i < n; i++) pincel(c, [[X(i, 1), -h + 2], [X(i, .86), -h / 2], [X(i, .74), 0]], 4, TOM[cor], { pico: .3, at: { opacity: .8 } }); };
+  return [[-80, -44, .6, -5, 'laranja'], [80, -44, .6, 5, 'laranja'], [0, -28, .64, 0, 'magenta']].map(([x, y, k, r, c], i) => { if (i === 2) forma(g, oval(8, -20, 58, 10), '#D9B48C', { opacity: .5 }); const q = G1(g, { transform: `translate(${x} ${y}) rotate(${r})` }); coxinha(q, 0, 0, k); forminha(G1(g, { transform: `translate(${x} ${y + 8}) rotate(${r})` }), 58 * k / .6, c); return q; });
 }
 // café gelado de cinema: copo alto, creme, pipoca e canudo; base no (0, 0). nivel(1 a 0) = quanto ainda tem
 function cafeGelado(g) {

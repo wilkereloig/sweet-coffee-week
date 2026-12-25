@@ -10,7 +10,7 @@
 <script src="../pessoas/aprovado/v2/elenco.js"></script><script src="../pessoas/aprovado/v2/retratos.js"></script><script src="../pessoas/aprovado/v2/novos.js"></script><script src="../pessoas/aprovado/v2/gestos.js"></script>
 <script src="../filme-home/pessoas.js"></script><script src="../filme-home/pecas.js"></script><script src="../filme-home/cenarios.js"></script><script src="../filme-home/palco.js"></script><script src="../filme-home/filme.js"></script>
 <script src="../hero/comum.js"></script><script src="../hero/servida.js"></script><script src="../hero/gente.js"></script><script src="../hero/sentados.js"></script>
-<script>const CENAS = {};</script><script src="dupla.js"></script><script src="balcao.js"></script><script src="bandeja.js"></script><script src="bilhete.js"></script><script src="bolo.js"></script>
+<script>const CENAS = {};</script><script>/* a Eline aprovada traz nomes que a mesa do hero já usa: entra num escopo só dela */ { const le = u => { const x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); return x.responseText; }; window.elineViva = new Function(le('../pessoas/aprovado/eline-coque.js') + '\n' + le('../pessoas/aprovado/animados/eline.js') + '\nreturn elineViva;')(); }</script><script src="lugares.js"></script><script src="dupla.js"></script><script src="balcao.js"></script><script src="bandeja.js"></script><script src="bilhete.js"></script><script src="bolo.js"></script>
 <script>
 const QS = new URLSearchParams(location.search), svg = document.getElementById('desenho'), tela = document.getElementById('tela'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let PAL, CEN, alvo = 0, t = 0, T = 0, antes = 0, vista = true, parado = location.hash === '#parado', t0 = performance.now();

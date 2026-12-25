@@ -38,8 +38,8 @@ export const casas = {
       { titulo: 'Com você', itens: ['Criar o combo no tema', 'Receber o público', 'Divulgar na sua rede'] },
       { titulo: 'Com o festival', itens: ['Pôr a sua casa na campanha', 'Entregar os materiais oficiais', 'Mandar o relatório das suas avaliações'] },
     ],
-    /* conteudo/queroParticipar.js › CAMPANHA. É relato, não promessa: ação muda por edição. */
-    costuma: 'Costuma ter também foto do combo e visita da Eline Eulália, que idealizou o festival. Isso muda de uma edição para outra.',
+    /* Wilker, 25/12/2026: "toda edição Eline faz o percurso provando todos os combos para divulgar". A foto do combo segue como relato. */
+    percurso: 'Em toda edição, a Eline Eulália, que idealizou o festival, percorre as casas, prova todos os combos e mostra cada um para divulgar. Costuma ter também foto do\u00a0combo.',
   },
   passos: {
     ancora: 'passos',
@@ -51,7 +51,7 @@ export const casas = {
       { titulo: 'O festival abre e a cidade entra', texto: 'O público prova e dá nota. No fim, você recebe o relatório das suas avaliações.' },
     ],
     botao: { texto: 'Registrar interesse', para: '/quero-participar/#formulario' },
-    leitor: 'Desenho de um balcão de doceria enquanto o tempo passa: a dona registra o interesse, conversa com a organização, testa o combo e recebe a fila de gente.', // cena `balcao`
+    leitor: 'Desenho de quatro lugares ao longo de um dia: na cafeteria, de manhã, Eline Eulália recebe o interesse da casa pelo celular; na confeitaria, com o Morro do Careca ao fundo, conversa com o dono; na cozinha, ele testa o combo; de noite, a casa abre, uma cliente chega e Eline prova.', // cena `balcao`
   },
   perguntas: {
     titulo: 'Antes de\u00a0registrar.',

@@ -97,7 +97,7 @@ export const edicoes = {
   abertura: {
     titulo: 'Dez anos, uma história por\u00a0edição.',
     partes: { antes: 'Dez anos, uma história ', destaque: 'por\u00a0edição', depois: '.' },
-    apoio: 'São 17. Escolha pela foto.',
+    apoio: 'São 17. Escolha pela foto.', apoioCelular: 'São 17. Escolha pelo tema.',
     botao: { texto: 'Ir para a Cartoon', para: '/edicoes/2026.2' },
     leitor: { grade: 'Escolher a edição', cartao: (tema, ano) => `Abrir a edição ${tema}, ${ano}` },
   },

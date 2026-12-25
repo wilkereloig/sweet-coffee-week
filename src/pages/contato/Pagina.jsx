@@ -100,7 +100,7 @@ function TextoPronto({ comLink = true }) {
   const texto = React.useRef(null)
   React.useEffect(() => { if (!copiado) return undefined; const t = setTimeout(() => setCopiado(false), 4000); return () => clearTimeout(t) }, [copiado])
   const copiar = async () => {
-    try { await navigator.clipboard.writeText(I.paragrafo) } catch {
+    try { await navigator.clipboard.writeText(I.paragrafos.join('\n\n')) } catch {
       /* Navegador sem permissão de copiar: seleciona o texto e tenta do jeito antigo. */
       const r = document.createRange(); r.selectNodeContents(texto.current)
       const s = getSelection(); s.removeAllRanges(); s.addRange(r)
@@ -111,7 +111,7 @@ function TextoPronto({ comLink = true }) {
   }
   return (
     <div className="pp-contato-pronto">
-      <blockquote ref={texto}>{I.paragrafo}</blockquote>
+      <blockquote ref={texto}>{I.paragrafos.map((t) => <p key={t}>{t}</p>)}</blockquote>
       <div className="pp-acoes">
         <Botao icone="documento" tom="amarelo" onClick={copiar}><span aria-live="polite">{copiado ? I.botao.copiado : I.botao.texto}</span></Botao>
         {comLink && <a className="pp-link" href="#mensagem" onClick={escrever}>{I.link.texto}</a>}
@@ -194,12 +194,12 @@ function Assuntos({ assunto, cel, aoEscrever }) {
       <div className="pp-contato-lado">
         <h1 id="ctt-t">{A.partes.antes}<em>{A.partes.destaque}</em>{A.partes.depois}</h1>
         <div className="pp-contato-assuntos" role="group" aria-label={A.leitor.assuntos}>
-          {A.lista.map(({ id, rotulo }) => {
+          {A.lista.map(({ id, rotulo, dentro }) => {
             const a = ASSUNTOS.find((x) => x.id === id)
             const direto = id === 'opiniao'
             return (
               <button key={id} type="button" aria-pressed={direto ? undefined : a === assunto && !nenhum} aria-controls={direto ? M.ancora : 'ctt-painel'} onClick={escolher(a)}>
-                <IconeSCW nome={a.icone} cor="var(--ic)" cor2="var(--ic2)" tamanho="100%" /><span>{rotulo}</span>
+                <IconeSCW nome={a.icone} cor="var(--ic)" cor2="var(--ic2)" tamanho="100%" /><span>{rotulo}<small>{dentro}</small></span>
               </button>
             )
           })}

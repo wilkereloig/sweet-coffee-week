@@ -123,7 +123,7 @@ function Combinado() {
         <div key={l.titulo} className="pp-casas-lado" data-parada={i ? undefined : ''} data-fundo={i ? 'creme' : 'amarelo'}>
           <h3>{TITULO_LADO[i]}</h3>
           <ul>{l.itens.map((t, k) => <li key={t}><IconeSCW nome={LADO[i][k]} cor={CHOCO} cor2={i ? CIANO : MAGENTA} tamanho="100%" /><span>{t}</span></li>)}</ul>
-          {i === 1 && <p>{T.costuma}</p>}
+          {i === 1 && <p>{T.percurso}</p>}
         </div>
       ))}
     </section>

@@ -60,7 +60,7 @@ async function caminho(tela) {
   const enviar = p.locator('#mensagem button[type=submit]')
   await enviar.click()
   confere(await p.locator('#mensagem [aria-invalid="true"]').count() === 3 && p.enviados.length === 0, `${tela}: mensagem vazia não foi barrada`)
-  confere(await p.evaluate(() => document.activeElement.matches('#mensagem textarea')), `${tela}: o foco não foi ao primeiro erro`)
+  await p.waitForFunction(() => document.activeElement.matches('#mensagem textarea'), null, { timeout: 1500 }).catch(() => confere(false, `${tela}: o foco não foi ao primeiro erro`)) // o foco vai no quadro seguinte ao clique
   await p.fill('#mensagem textarea', 'Teste'); await p.fill('#mensagem [name=name]', 'Teste'); await p.fill('#mensagem [name=email]', 'teste@example.com')
   p.resposta = 500
   await enviar.click()
