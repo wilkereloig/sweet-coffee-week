@@ -218,7 +218,8 @@ export function SiteHeader({ route, navigate, onOpenAccess, accessOpen, apenasAc
       <div className="scw-header__linha">
         {!apenasAcesso && (
         <a href={INICIO_INSTITUCIONAL} className="scw-marca" onClick={go(INICIO_INSTITUCIONAL)}>
-          <img src={MARCA_SCW} alt="Sweet & Coffee Week" />
+          {/* O Guia tem fundo bege, onde o "&" creme do selo some: ali vai o lettering. */}
+          <img src={route === 'guia' ? LETTERING_SCW : MARCA_SCW} alt="Sweet & Coffee Week" />
         </a>
         )}
         {marca && (

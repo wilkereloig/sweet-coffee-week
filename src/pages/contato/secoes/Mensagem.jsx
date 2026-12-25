@@ -30,8 +30,8 @@ function Campo({ chave, form, erros, mudarCampo, dica, children }) {
   )
 }
 
-export function Mensagem({ assunto }) {
-  const { form, erros, estado, mudarCampo, definirAssunto, enviar, recomecar } = useFormularioContato()
+export function Mensagem({ assunto, comeco }) {
+  const { form, erros, estado, mudarCampo, definirAssunto, enviar, recomecar } = useFormularioContato(comeco)
   const okRef = React.useRef(null)
   const envio = assunto?.envio
   React.useEffect(() => { if (envio) definirAssunto(envio) }, [envio, definirAssunto])
@@ -72,7 +72,7 @@ export function Mensagem({ assunto }) {
                 </select>
               )}
             </Campo>
-            <Campo chave="message" dica={assunto?.envio === form.subject ? assunto?.dica : null} {...base}>{(p) => <textarea {...p} rows={4} />}</Campo>
+            <Campo chave="message" dica={assunto?.envio === form.subject ? assunto?.dica : null} {...base}>{(p) => <textarea {...p} rows={comeco ? 6 : 4} />}</Campo>
             <Campo chave="name" {...base}>{(p) => <input {...p} type="text" autoComplete={c.name.autoComplete} />}</Campo>
             <Campo chave="email" {...base}>{(p) => <input {...p} type="email" inputMode="email" autoComplete={c.email.autoComplete} />}</Campo>
             <div className="scw-form__fim">

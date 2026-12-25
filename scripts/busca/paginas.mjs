@@ -79,6 +79,7 @@ export function paginas() {
   const da = (cats) => FAQ.perguntas.filter((q) => cats.includes(q.cat))
   const sobre = ['o-que-e-o-sweet-coffee-week', 'como-funciona-o-festival', 'quem-idealizou-o-festival', 'quando-acontece-a-proxima-edicao', 'preciso-comprar-ingresso', 'o-que-e-o-sweet-awards'].map(pergunta)
   const casas = da(['participacao'])
+  const guia = BREVE.perguntas.map((q) => ({ p: q.pergunta, r: q.resposta }))
   const marcas = ['como-patrocinar-ou-apoiar', 'tipos-de-parceria', 'uso-da-marca-do-festival'].map(pergunta)
   const f = festivalFacts
   const lista = [
@@ -114,7 +115,7 @@ export function paginas() {
       ld: [ldFaq(casas), trilha(['/participar', 'Quero participar'], ['/participar/casas', 'Casas'])] },
     { rota: '/participar/marcas', titulo: junta(MARCAS_PG.titulo), corpo: p(MARCAS_PG.lead) + perguntas(marcas), ld: [ldFaq(marcas), trilha(['/participar', 'Quero participar'], ['/participar/marcas', 'Marcas'])] },
     { rota: '/contato', titulo: 'Contato do Sweet & Coffee Week', corpo: `<p>${a(`mailto:${CONTATO_EMAIL}`, CONTATO_EMAIL)} · ${a(INSTAGRAM_URL, 'Instagram')}</p>` + perguntas(FAQ.perguntas), ld: [ldFaq(FAQ.perguntas), trilha(['/contato', 'Contato'])] },
-    { rota: '/guia-da-docura', titulo: BREVE.titulo, corpo: h(2, BREVE.fazer.titulo) + BREVE.fazer.lista.map((x) => h(3, x.titulo) + p(x.texto)).join(''), ld: [trilha(['/guia-da-docura', 'Guia da Doçura'])] },
+    { rota: '/guia-da-docura', titulo: `Guia da Doçura: ${BREVE.titulo.join(' ').toLowerCase()}`, corpo: p(BREVE.lead.join(' ')) + h(2, BREVE.como.titulo) + BREVE.como.lista.map((x) => h(3, x.titulo) + p(x.texto)).join('') + h(2, 'Perguntas') + perguntas(guia), ld: [ldFaq(guia), trilha(['/guia-da-docura', 'Guia da Doçura'])] },
     ...['privacidade', 'cookies', 'termos', 'uso-de-imagem'].map((r) => ({ rota: `/${r}`, titulo: metaForPath(`/${r}`).title.split(' | ')[0], corpo: p(metaForPath(`/${r}`).description), ld: [], legal: true })),
   ]
   return lista.map((x) => {

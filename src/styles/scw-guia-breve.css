@@ -1,42 +1,52 @@
-/* O Guia da Doçura antes da primeira casa (23/12/2026): a bússola aponta.
-   Tamanho de cada tela: telas/guia.css. */
-.scw-raiz .gb-abre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(28px, 4vw, 80px); padding-inline: var(--scw-trilho, 20px); background: var(--scw-bege); color: var(--scw-choco); }
-.scw-raiz .gb-abre h1 { margin: 0; text-wrap: balance; }
-.scw-raiz .gb-abre .scw-lead { max-width: 44ch; margin: 20px 0 30px; }
+/* A abertura do Guia da Doçura (24/12/2026): uma cena só, da parede ao balcão.
+   --mesa --barra --g --f1 --cx --s vêm de `posturaProva` (Abertura.jsx), a mesma
+   conta do desenho. Passos e perguntas: telas/guia.css. */
+.scw-raiz .gb-abre[data-tela] { position: relative; box-sizing: border-box; height: var(--tela); min-height: 560px; padding: 0; overflow: hidden; background: var(--scw-bege); }
+.gb-cena, .gb-cena :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.gb-cena svg { visibility: hidden; }
+.gb-cena canvas { opacity: 0; transition: opacity 420ms var(--mo-ease); }
+.gb-cena[data-pronta] canvas { opacity: 1; }
+/* Enquanto o desenho não chega (e em quem fica só com a imagem parada), o balcão é CSS. */
+.gb-cena__balcao { position: absolute; inset: calc(var(--mesa) - 6px * var(--s)) 0 0; background: linear-gradient(#F7D2A8 calc(5px * var(--s)), var(--scw-creme) calc(16px * var(--s)), var(--scw-creme) calc(36px * var(--s)), #632812 0, var(--scw-marrom) calc(58px * var(--s))); }
+.gb-cena__balcao::after { content: ""; position: absolute; inset: calc(var(--barra) - var(--mesa) - 24px * var(--s)) 0 0; background: url(/images/guia/balcao-onda.svg) var(--cx) 0 / calc(76px * var(--s)) calc(44px * var(--s)) repeat-x, linear-gradient(transparent calc(43px * var(--s)), var(--scw-creme) 0); }
+.scw-raiz .gb-cena img { position: absolute; left: calc(var(--cx) + var(--x) * var(--s)); top: calc(var(--mesa) + var(--y) * var(--s)); width: calc(var(--w) * var(--s)); max-width: none; height: auto; }
 
-/* Tudo medido pela largura da peça (cqw): a mesma cena do iPhone ao monitor. */
-.gb-bussola { position: relative; justify-self: center; width: min(100%, 690px, 78svh); aspect-ratio: 1; container-type: inline-size; }
-.scw-raiz .gb-bussola ul { margin: 0; padding: 0; list-style: none; }
-.gb-bussola li { --a: calc(var(--k) * 60deg - 90deg); position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 1.4cqw; width: 25cqw; translate: calc(-50% + cos(var(--a)) * 36.5cqw) calc(-50% + sin(var(--a)) * 36.5cqw); }
-.gb-bussola li > span { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: clamp(16px, 3.6cqw, 24px); transition: scale var(--mo-longo) var(--mo-mola); }
-.scw-raiz .gb-bussola li img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.gb-bussola li b { font: 900 clamp(15px, 2.9cqw, 20px)/1 var(--scw-font-slab); transition: color var(--mo-longo) var(--mo-ease); }
-.gb-bussola li:not([data-alvo]) > span { scale: .84; }
-.gb-bussola li[data-alvo] > span { scale: 1.04; }
-.gb-bussola__disco { position: absolute; left: 50%; top: 50%; width: 35cqw; overflow: visible; translate: -50% -50%; pointer-events: none; }
-.gb-bussola__disco g { transform-origin: 24px 24px; transition: transform 1100ms var(--mo-mola); }
-.gb-bussola__pausa { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--scw-creme); color: var(--scw-choco); cursor: pointer; }
-.gb-bussola__pausa:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
+.scw-raiz .gb-abre h1 { position: absolute; z-index: 2; left: var(--g); bottom: calc(100% - var(--mesa) + 34px); max-width: none; margin: 0; color: var(--scw-choco); font-size: var(--f1); line-height: .98; letter-spacing: -.012em; }
+.gb-abre h1 span { display: block; white-space: nowrap; }
+.gb-abre__balcao { position: absolute; z-index: 2; left: var(--g); right: var(--g); top: calc(var(--mesa) + 24px * var(--s)); bottom: calc(100% - var(--barra)); display: flex; align-items: center; color: var(--scw-creme); }
+.gb-abre__acao { display: flex; align-items: center; gap: clamp(24px, 2.8vw, 56px); }
+.scw-raiz .gb-abre__acao p { max-width: 44ch; margin: 0; font: 400 clamp(17px, calc(.4vw + 14px), 22px)/1.42 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .gb-abre .scw-acoes { flex: none; flex-wrap: nowrap; gap: 12px; margin: 0; }
+.gb-abre__pausa { position: absolute; z-index: 3; right: var(--g); top: calc(var(--mesa) - 60px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 78%, transparent); color: var(--scw-creme); cursor: pointer; animation: gb-surge 320ms var(--mo-ease); }
+.gb-abre__pausa:focus-visible { outline: 3px solid var(--scw-magenta); outline-offset: 3px; }
+@keyframes gb-surge { from { opacity: 0; } }
 
-.scw-raiz .gb-fazer ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.gb-fazer li { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 2.4vw, 40px); border-radius: var(--scw-r); background: var(--card); color: var(--scw-choco); }
-.gb-fazer [data-cor="amarelo"] { --card: var(--scw-amarelo); }
-.gb-fazer [data-cor="ciano"] { --card: var(--scw-ciano); }
-.gb-fazer [data-cor="laranja"] { --card: var(--scw-laranja); }
-.scw-raiz .gb-fazer h3 { margin: auto 0 0; padding-top: 28px; color: inherit; font: 900 clamp(26px, 2.3vw, 38px)/1.04 var(--scw-font-slab); text-wrap: balance; }
-.scw-raiz .gb-fazer li p { max-width: 34ch; margin: 10px 0 0; color: inherit; font: 400 clamp(17px, 1.25vw, 20px)/1.4 var(--scw-font-texto); }
-
+@media (max-width: 1240px) { .gb-abre__acao { gap: 24px; } .scw-raiz .gb-abre__acao p { font-size: 17px; line-height: 1.34; } }
 @media (max-width: 900px) {
-  .scw-raiz .gb-abre { grid-template-columns: minmax(0, 1fr); }
-  .gb-bussola { width: min(100%, 560px); }
+  /* Até a barra de abas; embaixo da onda do balcão já aparece o creme da próxima seção. */
+  .scw-raiz [data-leitura] .gb-abre[data-tela] { height: calc(var(--tela) - 76px - var(--scw-safe-b)); min-height: 440px; padding: 0; }
+  .scw-raiz .gb-abre h1 { top: 66px; bottom: auto; line-height: 1; }
+  .gb-abre__balcao { top: calc(var(--mesa) + 30px * var(--s) + 6px); bottom: calc(100% - var(--barra) + 26px * var(--s)); }
+  .gb-abre__acao { flex-direction: column; align-items: stretch; gap: 14px; width: 100%; padding-bottom: var(--scw-aviso-h, 0px); }
+  .scw-raiz .gb-abre__acao p { max-width: 60ch; font-size: 16px; line-height: 1.4; }
+  .scw-raiz .gb-abre .scw-acoes { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+  .scw-raiz .gb-abre .scw-acoes .scw-bt { min-width: 0; height: 54px; padding: 0 12px 0 10px; gap: 8px; font-size: 16px; line-height: 1.05; text-align: left; white-space: normal; }
+  .gb-abre__pausa { top: 58px; background: radial-gradient(circle, color-mix(in srgb, var(--scw-choco) 78%, transparent) 17px, transparent 17.5px); }
+  /* Tela baixa: "Antes de indicar," numa linha só, e a segunda frase do texto sai. */
+  .gb-abre[data-linhas="2"] h1 { white-space: nowrap; }
+  .gb-abre[data-linhas="2"] h1 span:not(:last-child) { display: inline; }
+  .gb-abre[data-linhas="2"] .gb-abre__acao p span { display: none; }
+  .gb-abre[data-linhas="2"] .gb-abre__pausa { top: 10px; }
+  /* A marca pequena no alto: o título e a cena começam logo abaixo dela. */
+  body.route-guia .scw-header:not(.scw-header--so-acesso) .scw-header__linha { padding-top: 12px; }
+  body.route-guia .scw-marca img { height: 46px; }
 }
-@media (max-width: 700px) {
-  .gb-bussola li { width: 27cqw; }
-  .scw-raiz .gb-fazer ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .gb-fazer li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; min-height: 0; }
-  .gb-fazer li .ic { grid-row: 1 / span 2; width: 56px !important; height: 56px !important; }
-  .scw-raiz .gb-fazer h3 { margin: 0; padding: 0; }
+/* O aviso de cookies nunca cobre os botões; no computador ele empurrava a seta para cima deles. */
+@media (max-width: 900px) { body:has(.cookie-consent) .gb-abre__acao p { display: none; } }
+@media (min-width: 901px) { body.route-guia:has(.cookie-consent) .scw-guia-seta { display: none; } }
+@media (max-width: 350px) {
+  .scw-raiz .gb-abre .scw-acoes { gap: 8px; }
+  .scw-raiz .gb-abre .scw-acoes .scw-bt { padding: 0 14px; font-size: 15px; }
+  .gb-abre .scw-acoes .ic-duplo { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .gb-bussola li > span, .gb-bussola__disco g { transition: none; } }
-/* Celular de 320 px: o botão do Instagram passava da tela. */
-@media (max-width: 350px) { .gb-abre .scw-bt { max-width: 100%; padding-inline: 14px 18px; gap: 8px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .gb-cena canvas { transition: none; } .gb-abre__pausa { animation: none; } }

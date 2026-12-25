@@ -1001,6 +1001,7 @@ body { margin: 0; }
   cursor: pointer;
 }
 .scw-folha__item { display: inline-flex; align-items: center; gap: 14px; }
+.scw-folha__item[data-destaque] > .ic-duplo { margin: -3px; } /* ícone de 34 no lugar de 28: o nome fica alinhado com os outros */
 .scw-folha__nav a.is-ativo { font-weight: 900; font-style: italic; color: var(--scw-folha-cor, var(--scw-amarelo)); }
 .scw-folha__acesso {
   display: flex;

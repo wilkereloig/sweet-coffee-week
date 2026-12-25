@@ -30,7 +30,7 @@ export function metaForPath(path) {
   if (p.startsWith('/curiosidades'))
     return { title: `Curiosidades do ${BASE}, o festival de doces e cafés de Natal`, description: 'As histórias que pouca gente conhece do Sweet & Coffee Week, o que cada casa já criou em cada edição e um teste para saber quanto você conhece do festival.' }
   if (p.startsWith('/guia-da-docura'))
-    return { title: `Guia da Doçura: onde comer doce e tomar café em Natal | ${BASE}`, description: 'Um guia das casas de doce, café e bolo de Natal que valem a visita, escolhidas pelo festival. Em preparação.' }
+    return { title: `Guia da Doçura: docerias e cafés do Rio Grande do Norte | ${BASE}`, description: 'O guia de doce, café e bolo do Sweet & Coffee Week. Toda casa passa por uma prova antes de entrar. As primeiras ainda não entraram.' }
   const premiada = /^\/sweet-awards\/([^/?#]+)/.exec(p)
   const cenaPremiada = premiada && CENAS.find((c) => c.code === premiada[1])
   if (cenaPremiada)

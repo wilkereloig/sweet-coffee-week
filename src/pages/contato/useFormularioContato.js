@@ -19,11 +19,12 @@ const ORDEM = ['subject', 'message', 'name', 'email']
 
 export const idCampo = (chave) => `ctt-campo-${chave}`
 
-export function useFormularioContato() {
+/* `comeco` = texto que já vem na mensagem (o pedido da prova do Guia). */
+export function useFormularioContato(comeco = '') {
   // A porta guarda o momento em que a tela abriu (o servidor recusa envio em
   // menos de 3s); uma por montagem da página.
   const rpc = React.useMemo(() => criarEnvioProtegido(), [])
-  const [form, setForm] = React.useState(EMPTY_CONTACT)
+  const [form, setForm] = React.useState({ ...EMPTY_CONTACT, message: comeco })
   const [erros, setErros] = React.useState({})
   const [estado, setEstado] = React.useState('idle')
 

@@ -1011,15 +1011,17 @@ const FOTOS_CONTATO = {
   problema: { src: '/images/participantes-lojas/10.jpg', alt: 'Dupla numa casa participante do Sweet & Coffee Week', position: 'center 25%' },
   opiniao: { src: '/images/lovers-publico/06.jpg', alt: 'Amigas posando juntas durante a edição Lovers do Sweet & Coffee Week', position: 'center 40%' },
 }
-/** Página de espera do Guia: um tipo de casa por foto, todas reais do acervo e sem
-    nome de casa à vista (nenhuma foi provada ainda); `prova` = a Eline na cozinha. */
+/** Página de espera do Guia: fotos reais do acervo, sem nome nem telefone de casa à
+    vista (nenhuma foi provada ainda). */
 export function fotosGuia(id) {
   return {
-    doceria: daEdicao('2018.1', 7), cafeteria: daEdicao('2020.1', 3), confeitaria: daEdicao('2019.2', 9),
-    bolos: { src: '/images/sweet-gift/09.webp', alt: '' }, padaria: daEdicao('2019.1', 8), sorveteria: daEdicao('2023', 12),
-    prova: { src: '/images/imprensa/03.jpg', alt: 'Eline Eulália com outras duas pessoas numa cozinha, com um bolo em fatias', position: '50% 42%' },
+    passos: { ...daEdicao('2019.2', 9), alt: 'Cupcake de cobertura azul servido com café, numa edição do Sweet & Coffee Week', position: '50% 78%' },
+    perguntas: { src: '/images/sweet-gift/09.webp', alt: 'Fatia de bolo com cobertura cremosa e calda de caramelo', position: '46% 60%' },
   }[id] || null
 }
+/** Imagens paradas da abertura do Guia (`lado` = pc ou cel): `src` antes da animação,
+    `fim` para quem pede menos movimento. Geradas por scripts/animacoes/quadros-prova.mjs. */
+export const cenaGuia = (lado) => ({ src: `/images/guia/prova-${lado}.webp`, fim: `/images/guia/prova-${lado}-fim.webp` })
 
 /** As duas portas do Painel SCW (AccessDialog). */
 const FOTOS_ACESSO = {

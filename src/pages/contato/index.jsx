@@ -18,8 +18,9 @@ import '../../styles/telas/contato-celular.css'
 import FAQ_DADOS from '../../data/faqCentral'
 import { Realizadora } from '../../components/blocos/Realizadora'
 import { useMidia } from '../../components/blocos/useMidia'
-import { ASSUNTOS } from '../../data/conteudo/contato'
+import { ASSUNTOS, PEDIDO_GUIA } from '../../data/conteudo/contato'
 import { buscarRespostas, respostasDoAssunto } from './respostas'
+import { semEncaixe } from '../../hooks/semEncaixe'
 import { Abertura } from './secoes/Abertura'
 import { Lida } from './secoes/Lida'
 import { Mensagem } from './secoes/Mensagem'
@@ -51,12 +52,31 @@ function useSchemaFaq() {
 /* Enter na busca: o resultado já está na tela; só o foco vai para ele. */
 const verRespostas = () => document.getElementById('ctt-respostas-titulo')?.focus({ preventScroll: true })
 
+/* Um link pode chegar com o assunto escolhido (`?assunto=casa`) e, do Guia, com o
+   pedido começado (`&guia`): a página abre direto na mensagem. */
+const lerPedido = () => {
+  const q = new URLSearchParams(window.location.search)
+  const a = ASSUNTOS.find((x) => x.id === q.get('assunto'))
+  return a ? { id: a.id, tema: a.cats?.[0] || null, texto: q.has('guia') ? PEDIDO_GUIA : '' } : null
+}
+
 export function ContatoPage() {
-  const [id, setId] = React.useState(null)
-  const [tema, setTema] = React.useState(null)
+  const [pedido] = React.useState(lerPedido)
+  const [id, setId] = React.useState(pedido?.id || null)
+  const [tema, setTema] = React.useState(pedido?.tema || null)
   const [busca, setBusca] = React.useState('')
   const celular = useMidia('(max-width: 900px)')
   useSchemaFaq()
+  /* Depois do salto ao topo que o roteador dá ao trocar de página. */
+  React.useEffect(() => {
+    if (!pedido) return
+    const quadro = requestAnimationFrame(() => {
+      semEncaixe()
+      document.getElementById('mensagem')?.scrollIntoView({ behavior: 'instant', block: 'start' })
+      document.getElementById('ctt-form-titulo')?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(quadro)
+  }, [pedido])
 
   const assunto = ASSUNTOS.find((a) => a.id === id) || null
   const escolher = (novo) => {
@@ -79,7 +99,7 @@ export function ContatoPage() {
           lista={busca.trim() ? buscarRespostas(busca) : respostasDoAssunto(assunto, tema)}
         />
       </section>}
-      <Mensagem assunto={assunto} />
+      <Mensagem assunto={assunto} comeco={pedido?.texto} />
       <Realizadora id="ctt-f2" comContato />
     </div>
   )

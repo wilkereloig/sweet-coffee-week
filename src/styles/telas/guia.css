@@ -1,139 +1,55 @@
-/* Guia da Doçura em breve, tela a tela (24/12/2026). Medidas (--tela-*) e
-   galeria (.scw-faixa) vêm de scw-telas.css. */
-
-/* ---- Abertura: a bússola cresce com a altura ------------------------------ */
-@media (min-width: 901px) {
-  /* O texto fica abaixo da logo inteira; a bússola, abaixo do menu. */
-  .gb-abre__texto { padding-top: clamp(48px, 9svh, 72px); }
-  .scw-raiz .gb-abre .scw-h1 { font-size: clamp(42px, min(5vw, 9.4svh), 100px); }
-  .scw-raiz .gb-abre .scw-lead { font-size: clamp(18px, min(1.5vw, 3svh), 27px); }
-  .scw-raiz .gb-bussola { align-self: end; width: min(100%, calc(var(--tela-util) - 32px)); }
-}
-@media (max-width: 900px) {
-  /* Título ao lado da logo; a bússola vira oval e fica com a altura que sobra. */
-  .scw-raiz .gb-abre[data-tela] { display: flex; flex-direction: column; align-items: stretch; gap: clamp(10px, 2svh, 20px); min-height: var(--tela); padding-top: 18px; }
-  .gb-abre__texto { flex: none; }
-  .scw-raiz .gb-abre .scw-h1 { display: grid; align-content: center; min-height: 104px; padding-left: 118px; font-size: clamp(26px, 7.4vw, 36px); line-height: 1; }
-  .scw-raiz .gb-abre .scw-lead { max-width: 60ch; margin: clamp(8px, 1.6svh, 16px) 0; font-size: 16px; line-height: 1.38; }
-  .scw-raiz .gb-bussola { flex: 1 0 250px; width: 100%; max-width: 620px; align-self: center; aspect-ratio: auto; container-type: size; --lado: min(27cqh, 21cqw); }
-  /* A pausa é o miolo do ponteiro: fora dele encostava nos nomes. */
-  .gb-bussola__pausa { left: 50%; top: 50%; right: auto; bottom: auto; translate: -50% -50%; background: radial-gradient(circle, var(--scw-creme) 15px, transparent 15.5px); }
-  .gb-bussola__pausa svg { width: 16px; height: 16px; }
-  .gb-bussola li:not(:nth-child(3n + 1)) { --y: 1.3; }
-  /* Coluna fixa: sem ela, a foto crescia até a largura do nome. */
-  .gb-bussola li { grid-template-columns: 100%; gap: 4px; width: var(--lado); translate: calc(-50% + cos(var(--a)) * 38cqw) calc(-50% + sin(var(--a)) * var(--y, 1) * (50cqh - var(--lado) / 2 - 11px)); }
-  .gb-bussola li b { font-size: 15px; }
-  .gb-bussola__disco { width: min(31cqh, 30cqw); }
-}
-@media (max-width: 600px) {
-  .scw-raiz .gb-abre .scw-acoes { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; }
-  .scw-raiz .gb-abre .scw-acoes .scw-bt { min-width: 0; height: 54px; padding: 0 12px 0 10px; gap: 8px; font-size: 16px; line-height: 1.05; text-align: left; white-space: normal; }
-}
-
-/* ---- O que você vai fazer · como uma casa entra (tela dupla) --------------- */
-.gb-guia { --lados: minmax(0, 5fr) minmax(0, 7fr); }
-.scw-raiz .gb-fazer > ul { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(max-content, 1fr); gap: clamp(10px, 1.6svh, 18px); }
-.scw-raiz .gb-fazer li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: clamp(16px, 1.8vw, 36px); row-gap: 4px; padding: clamp(10px, 1.8svh, 28px) clamp(16px, 1.8vw, 36px); }
-.scw-raiz .gb-fazer li > .ic { grid-row: 1 / span 2; align-self: center; }
-.scw-raiz .gb-fazer h3 { align-self: end; margin: 0; padding: 0; }
-.scw-raiz .gb-fazer li p { margin: 0; line-height: 1.35; }
+/* Guia da Doçura em breve (24/12/2026): como uma casa entra e as perguntas. No
+   computador cada parte é uma tela, com a foto em pé; no celular, leitura corrida.
+   Medidas (--tela-*) vêm de scw-telas.css; a abertura, de scw-guia-breve.css. */
+.scw-raiz .gb-perguntas { background: var(--scw-bege); }
 .scw-raiz .gb .scw-passos__foto { position: relative; top: auto; margin: 0; }
-.scw-raiz .gb .scw-passos__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 901px) {
-  .gb-fazer li > .ic { width: clamp(72px, min(6.6vw, 14svh), 140px) !important; height: clamp(72px, min(6.6vw, 14svh), 140px) !important; }
-  .scw-raiz .gb-fazer h3 { font-size: clamp(23px, min(2vw, 4.2svh), 40px); }
-  .scw-raiz .gb-fazer li p { font-size: clamp(18px, min(1.3vw, 2.6svh), 24px); }
-  /* A foto fica com a altura que os passos deixam livre. */
-  .scw-raiz .gb-como.scw-passos--foto { display: flex; }
-  .scw-raiz .gb-como > .scw-passos__foto { order: 1; flex: 1 1 0; min-height: 0; aspect-ratio: auto; max-height: none; margin-top: clamp(14px, 2.4svh, 28px); }
-  .scw-raiz .gb-como.scw-passos--foto .scw-passos__lista { flex: none; display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 1.9svh, 22px); overflow: visible; }
-  .scw-raiz .gb-como .scw-passos__lista li { --m: clamp(48px, 7.4svh, 68px); grid-template-columns: var(--m) minmax(0, 1fr); align-content: center; column-gap: clamp(14px, 1.3vw, 24px); row-gap: 2px; padding-bottom: 0; }
-  .scw-raiz .gb-como .scw-passos__marco { width: var(--m); height: var(--m); }
-  .scw-raiz .gb-como li:not(:last-child)::before { display: none; }
-  .scw-raiz .gb-como li h3 { margin-top: 0; font-size: clamp(19px, min(1.45vw, 3svh), 28px); }
-  .scw-raiz .gb-como li p { max-width: none; font-size: clamp(16px, min(1.1vw, 2.2svh), 20px); line-height: 1.35; }
-  .scw-raiz .gb-como > .scw-faixa-controle { display: none; }
-}
-@media (min-width: 901px) and (max-height: 759px) { /* sem altura para a foto: os passos respiram */
-  .scw-raiz .gb-como > .scw-passos__foto { display: none; }
-  .scw-raiz .gb-como.scw-passos--foto .scw-passos__lista { flex: 1 0 auto; align-content: space-between; }
-}
-@media (max-width: 900px) {
-  .scw-raiz .gb-fazer li { padding: 12px 18px; border-radius: var(--scw-r-cel); }
-  .scw-raiz .gb-fazer li > .ic { width: clamp(64px, 11svh, 104px) !important; height: clamp(64px, 11svh, 104px) !important; }
-  .scw-raiz .gb-fazer h3 { font-size: clamp(21px, 5.8vw, 34px); }
-  .scw-raiz .gb-fazer li p { font-size: clamp(17px, 4.5vw, 22px); line-height: 1.32; }
-  /* Uma etapa por vez, inteira, e a foto com a altura que sobra. */
-  .scw-raiz .gb-como > .scw-passos__foto { flex: 1 1 0; min-height: 120px; margin-bottom: 14px; aspect-ratio: auto; }
-  .scw-raiz .gb-como .scw-passos__lista { grid-auto-flow: column; grid-template: auto / none; grid-auto-columns: 100%; gap: var(--vao); }
-  .scw-raiz .gb-como .scw-passos__lista li { row-gap: 2px; }
-  .scw-raiz .gb-como .scw-passos__lista p { font-size: 17px; line-height: 1.4; }
-  .scw-raiz .gb-como > .scw-faixa-controle { margin-top: 8px; }
-}
-
-/* ---- Perguntas · convite a quem tem uma casa ---------------------------------
-   Computador: dois painéis. Celular: as perguntas e, embaixo, o convite. */
-.scw-raiz .gb-final[data-tela] { display: flex; flex-direction: column; padding: 0; }
-.scw-raiz .gb-final > .gb-perguntas { box-sizing: border-box; flex: 1 0 auto; display: flex; flex-direction: column; background: var(--scw-creme); }
-.scw-raiz .gb-perguntas .scw-perguntas__lista { flex: none; max-width: none; }
-.scw-raiz .gb-perguntas .scw-perguntas__lista button { min-height: var(--linha); padding-block: 4px; transition: min-height var(--mo-estado, 300ms) var(--mo-ease); }
+.scw-raiz .gb :is(.scw-passos__foto, .scw-perguntas__foto) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gb-convite { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.scw-raiz .gb-convite p { margin: 0; font: 400 17px/1.4 var(--scw-font-texto); }
 .gb-perguntas .scw-perguntas__resposta { visibility: hidden; transition: grid-template-rows var(--mo-estado) var(--mo-ease), visibility var(--mo-estado); }
 .gb-perguntas .is-aberta > .scw-perguntas__resposta { visibility: visible; }
-@media (prefers-reduced-motion: reduce) { .scw-raiz .gb-perguntas :is(.scw-perguntas__resposta, .scw-perguntas__lista button) { transition: none; } }
-.scw-perguntas__foto { display: none; }
-.scw-raiz .gb-final > .scw-chamada { box-sizing: border-box; padding: 0; background: var(--scw-choco); }
-.scw-raiz .gb-final .scw-chamada__banner { position: static; min-height: 0; border-radius: 0; }
-.scw-raiz .gb-final .scw-chamada .d-contato { color: var(--scw-creme); font-size: 18px; }
-.scw-raiz .gb-final .scw-chamada .d-contato .ic { color: var(--scw-choco); }
+@media (prefers-reduced-motion: reduce) { .gb-perguntas .scw-perguntas__resposta { transition: none; } }
+
 @media (min-width: 901px) {
-  .scw-raiz .gb-final[data-tela] { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: var(--tela); }
-  .scw-raiz .gb-final > .gb-perguntas { padding: var(--tela-topo) clamp(28px, 2.8vw, 56px) var(--tela-pe) var(--scw-trilho); }
-  .scw-raiz .gb-final .gb-perguntas .scw-tit { margin: 0 0 clamp(12px, 2.4svh, 28px); font-size: clamp(30px, min(2.9vw, 6svh), 58px); }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista { --linha: clamp(56px, 8.4svh, 88px); }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista button { font-size: clamp(19px, min(1.5vw, 3svh), 28px); }
-  .scw-raiz .gb-perguntas .scw-perguntas__resposta p { margin-bottom: 14px; font-size: clamp(17px, min(1.2vw, 2.4svh), 21px); line-height: 1.42; }
-  .scw-perguntas__foto { order: 1; display: block; position: relative; flex: 1 1 0; min-height: 0; margin-top: clamp(16px, 2.8svh, 32px); overflow: hidden; border-radius: var(--scw-r); }
-  .scw-raiz .scw-perguntas__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* O convite: a frase em cima, a loja grande embaixo, na altura que sobra. */
-  .scw-raiz .gb-final > .scw-chamada { display: grid; overflow: hidden; }
-  .scw-raiz .gb-final .scw-chamada__banner { display: grid; grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: clamp(20px, 4svh, 48px); padding: var(--tela-topo) var(--scw-trilho) var(--tela-pe) clamp(28px, 2.8vw, 56px); }
-  .scw-raiz .gb-final .scw-chamada__texto { gap: clamp(16px, 3svh, 32px); max-width: none; }
-  .scw-raiz .gb-final .scw-chamada__tit { font-size: clamp(30px, min(2.9vw, 6svh), 58px); line-height: 1.04; letter-spacing: -.02em; }
-  .scw-raiz .gb-final .scw-chamada__marca { position: relative; inset: auto; translate: none; place-self: end; width: min(100%, 36svh, 24vw); }
+  .scw-raiz .gb-como[data-tela] { box-sizing: border-box; display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; gap: 0 clamp(32px, 5vw, 96px); min-height: var(--tela); padding: var(--tela-topo) var(--scw-trilho) var(--tela-pe); }
+  .scw-raiz .gb-como > .scw-tit { grid-area: 2 / 2; margin: 0; font-size: clamp(32px, min(3.2vw, 6svh), 64px); }
+  .scw-raiz .gb-como > .scw-passos__foto { grid-area: 1 / 1 / -1 / 2; aspect-ratio: auto; max-height: none; min-height: 0; }
+  .scw-raiz .gb-como > .scw-passos__lista { grid-area: 3 / 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(10px, 2svh, 24px); margin: clamp(16px, 3.2svh, 38px) 0; }
+  .scw-raiz .gb-como .scw-passos__lista li { --m: clamp(48px, 7svh, 60px); grid-template-columns: var(--m) minmax(0, 1fr); align-content: center; column-gap: 18px; row-gap: 4px; padding: 0; }
+  .scw-raiz .gb-como .scw-passos__marco { align-self: center; width: var(--m); height: var(--m); }
+  .scw-raiz .gb-como li:not(:last-child)::before { display: none; }
+  .scw-raiz .gb-como li h3 { align-self: end; margin: 0; font-size: clamp(18px, min(1.5vw, 2.8svh), 25px); }
+  .scw-raiz .gb-como li p { max-width: 62ch; font-size: clamp(16px, min(1.2vw, 2.2svh), 19px); line-height: 1.42; }
+  .gb-convite { grid-area: 4 / 2; }
+  @media (max-height: 790px) {
+    .scw-raiz .gb-como > .scw-tit { font-size: clamp(28px, min(2.7vw, 5svh), 40px); }
+    .scw-raiz .gb-como > .scw-passos__lista { gap: 14px; margin: 16px 0; }
+    .scw-raiz .gb-como .scw-passos__lista li { row-gap: 2px; }
+    .scw-raiz .gb-como li p { line-height: 1.34; }
+  }
+  @media (max-height: 690px) { .scw-raiz .gb-como > .scw-passos__lista { gap: 8px; margin: 12px 0; } }
+
+  .scw-raiz .gb-perguntas[data-tela] { box-sizing: border-box; display: grid; grid-template: 1fr auto auto 1fr / minmax(0, 7fr) minmax(0, 5fr); min-height: var(--tela); padding: 0; }
+  .scw-raiz .gb-perguntas > .scw-tit { grid-area: 2 / 1; margin: 0; padding: 0 clamp(32px, 4vw, 72px) 0 var(--scw-trilho); font-size: clamp(32px, min(3.2vw, 6svh), 64px); }
+  .scw-raiz .gb-perguntas > .scw-perguntas__lista { grid-area: 3 / 1; max-width: none; margin: clamp(16px, 3svh, 32px) clamp(32px, 4vw, 72px) 0 var(--scw-trilho); }
+  .scw-raiz .gb-perguntas > .scw-perguntas__foto { grid-area: 1 / 2 / -1 / 3; position: relative; }
+  .scw-raiz .gb-perguntas .scw-perguntas__lista button { min-height: clamp(52px, 8.8svh, 96px); padding-block: 6px; font-size: clamp(18px, min(1.4vw, 2.8svh), 26px); line-height: 1.15; }
+  .scw-raiz .gb-perguntas .scw-perguntas__resposta p { max-width: 62ch; margin-bottom: 18px; font-size: clamp(16px, min(1.2vw, 2.3svh), 20px); line-height: 1.45; }
 }
 @media (max-width: 900px) {
-  .scw-raiz .gb-final > .gb-perguntas { padding: var(--tela-topo) var(--scw-trilho) 10px; }
-  .scw-raiz .gb-final .gb-perguntas .scw-tit { margin-bottom: 8px; font-size: clamp(26px, 7.2vw, 44px); }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista { --linha: clamp(52px, 10.1svh, 96px); }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista:has(.is-aberta) { --linha: 46px; }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista button { gap: 16px; font-size: 17px; line-height: 1.12; }
-  .scw-raiz .gb-perguntas .scw-perguntas__resposta p { margin-bottom: 7px; font-size: 16px; line-height: 1.33; }
-  .scw-raiz .gb-final > .scw-chamada { flex: none; }
-  .scw-raiz .gb-final > .gb-perguntas:has(.is-aberta) { padding-bottom: 0; }
-  .scw-raiz .gb-final .scw-chamada__banner { position: relative; overflow: hidden; padding: 16px 124px var(--tela-pe) var(--scw-trilho); }
-  .scw-raiz .gb-final .scw-chamada__texto { gap: 12px; }
-  .scw-raiz .gb-final .scw-chamada__tit { font-size: clamp(20px, 5.4vw, 34px); }
-  .scw-raiz .gb-final .scw-chamada .scw-bt { height: 48px; white-space: nowrap; }
-  .scw-raiz .gb-final .scw-chamada__marca { top: 18px; right: var(--scw-trilho); bottom: auto; width: 84px; translate: none; }
-}
-
-/* ---- iPhone SE: menos respiro e apoio, tudo à vista -------------------------- */
-@media (max-width: 900px) and (max-height: 600px) {
-  .scw-raiz .gb-abre[data-tela] { gap: 8px; padding-bottom: calc(80px + var(--scw-aviso-h, 0px)); }
-  .scw-raiz .gb-abre .scw-lead { margin: 0 0 8px; font-size: 16px; line-height: 1.3; }
-  .scw-raiz .gb-abre .scw-lead span { display: none; }
-  .scw-raiz .gb-abre .scw-acoes .scw-bt { height: 46px; }
-  .scw-raiz .gb-bussola { flex-basis: 190px; }
-  .gb-bussola__disco { width: min(27cqh, 30cqw); }
-  .scw-raiz .gb-fazer li { padding-block: 8px; }
-  .scw-raiz .gb-fazer li p { font-size: 16px; line-height: 1.25; }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista:has(.is-aberta) { --linha: 44px; }
-  .scw-raiz .gb-perguntas .scw-perguntas__lista button { font-size: 16px; }
-  .scw-raiz .gb-perguntas .scw-perguntas__resposta p { margin-bottom: 6px; font-size: 15px; line-height: 1.3; }
-  .scw-raiz .gb-final > .gb-perguntas { padding-top: 10px; }
-  .scw-raiz .gb-final .gb-perguntas .scw-tit { margin-bottom: 4px; }
-  .scw-raiz .gb-final .scw-chamada__marca { display: none; }
-  .scw-raiz .gb-final .scw-chamada__banner { padding: 8px var(--scw-trilho) 78px; }
-  .scw-raiz .gb-final .scw-chamada__texto { gap: 8px; }
-  .scw-raiz .gb-final .scw-chamada__tit { font-size: 18px; }
+  .scw-raiz .gb[data-leitura] > .scw-secao[data-tela] { padding-inline: var(--scw-trilho); }
+  .scw-raiz .gb[data-leitura] [data-tela] > .scw-tit { max-width: 22ch; margin: 0 0 26px; font-size: clamp(30px, 8.2vw, 44px); line-height: 1.06; }
+  .scw-raiz .gb[data-leitura] .scw-tit--ic { flex-direction: column; gap: 12px; }
+  .scw-raiz .gb-como > .scw-passos__foto { aspect-ratio: 4 / 3; margin-bottom: 28px; }
+  .scw-raiz .gb-como > .scw-passos__lista { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .scw-raiz .gb-como .scw-passos__lista li { grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; }
+  .scw-raiz .gb-como .scw-passos__marco { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; }
+  .scw-raiz .gb-como .scw-passos__lista h3 { font-size: 21px; }
+  .scw-raiz .gb-como .scw-passos__lista p { grid-column: 2; font-size: 17px; line-height: 1.42; }
+  .gb-convite { margin-top: 30px; }
+  .gb-convite .scw-bt { width: 100%; }
+  .scw-perguntas__foto { display: none; }
+  .scw-raiz .gb-perguntas .scw-perguntas__lista { max-width: none; }
+  .scw-raiz .gb-perguntas .scw-perguntas__lista button { gap: 16px; min-height: 66px; padding: 12px 0; font-size: 18px; line-height: 1.2; }
+  .scw-raiz .gb-perguntas .scw-perguntas__resposta p { margin-bottom: 18px; font-size: 17px; line-height: 1.45; }
 }

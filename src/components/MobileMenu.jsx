@@ -130,7 +130,7 @@ export function MobileMenu({ open, route, navigate, onClose, onOpenAccess }) {
                 onTouchStart={() => precarregar(l.id)}
                 onFocus={() => precarregar(l.id)}
               >
-                <span className="scw-folha__item">
+                <span className="scw-folha__item" data-destaque={l.destaque ? '' : undefined}>
                   <IconeDuplo nome={l.ic} cor="currentColor" cor2="currentColor" tamanho={l.destaque ? 34 : 28} />
                   {l.label}
                 </span>

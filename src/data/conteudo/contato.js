@@ -89,6 +89,9 @@ export const RESPOSTAS = {
    validada na função do Supabase; trocar lá exige migração). */
 export const NOME_ASSUNTO = { 'Sugestão ou feedback': 'Sugestão ou opinião' }
 
+/* Quem vem do Guia da Doçura (`/contato?assunto=casa&guia`) já encontra o pedido começado. */
+export const PEDIDO_GUIA = 'Quero pedir a prova do Guia da Doçura.\n\nNome da casa:\nCidade:\nInstagram ou site:'
+
 export const FORMULARIO = {
   titulo: 'Escreva para a organização',
   prazo: 'A equipe responde por e-mail, em dias úteis.',

@@ -3,43 +3,35 @@
    comercial (preço, contrato, cotas) nunca entra aqui: o repositório é público.
    Selo do Guia, ícones dos selos temáticos e cor da página: pendência da marca. */
 
-export const ABERTURA = {
-  preparo: {
-    titulo: 'O Guia da Doçura está sendo preparado.',
-    lead: 'As casas de doce, café e bolo do Rio Grande do Norte que valem a visita, provadas e aprovadas pelo Sweet & Coffee Week.',
-  },
-  aberto: {
-    titulo: 'Onde a cidade continua saindo para provar.',
-    lead: 'As casas de doce, café e bolo do Rio Grande do Norte que a equipe do Sweet & Coffee Week provou e aprovou.',
-  },
+/* A página enquanto nenhuma casa entrou (EmBreve.jsx; textos aprovados em 24/12/2026).
+   Só promete o que existe: o aviso por e-mail entra quando houver onde guardar o
+   endereço; até lá, Instagram. `COMO` e `PERGUNTAS`, abaixo, são do app. */
+export const BREVE = {
+  titulo: ['Antes de', 'indicar,', 'a gente prova.'],
+  lead: ['O Guia da Doçura vai indicar onde comer doce e tomar café no Rio Grande do Norte.', 'As primeiras casas aparecem aqui depois da prova.'],
   instagram: 'Acompanhar no Instagram',
   casa: 'Tenho uma casa',
-  busca: 'Buscar casa, doce ou bairro',
-}
-
-/* A página enquanto nenhuma casa entrou (EmBreve.jsx). */
-export const BREVE = {
-  titulo: 'O Guia da Doçura está chegando.',
-  espera: 'As primeiras aparecem aqui em breve.',
-  pausar: 'Pausar a bússola',
-  tocar: 'Girar a bússola',
-  /* Em ordem no relógio, a partir do alto. */
-  tipos: [
-    { id: 'doceria', nome: 'Doceria', alt: 'Sobremesa com calda de frutas vermelhas' },
-    { id: 'cafeteria', nome: 'Cafeteria', alt: 'Xícara de café ao lado de salgados e trufas' },
-    { id: 'confeitaria', nome: 'Confeitaria', alt: 'Cupcake com cobertura azul' },
-    { id: 'bolos', nome: 'Bolos', alt: 'Fatia de bolo com cobertura e calda de caramelo' },
-    { id: 'padaria', nome: 'Padaria', alt: 'Croissant servido com café' },
-    { id: 'sorveteria', nome: 'Sorveteria', alt: 'Bola de sorvete com massa folhada e morango' },
-  ],
-  fazer: {
-    titulo: 'O que você vai fazer com ele.',
+  cena: 'Num balcão de doceria, uma mulher prova uma fatia de bolo e escreve num caderno. Do outro lado, o confeiteiro tenta espiar.',
+  pausar: 'Pausar a cena',
+  tocar: 'Tocar a cena',
+  pedir: { botao: 'Pedir a prova', apoio: 'A conta é nossa. Pedir não garante a entrada.', rota: '/contato?assunto=casa&guia' },
+  como: {
+    titulo: 'Como uma casa entra no Guia.',
     lista: [
-      { desenho: 'binoculos', cor: 'amarelo', titulo: 'Achar onde ir', texto: 'Pelo tipo de casa, pela ocasião, pelo bairro ou no mapa.' },
-      { desenho: 'pin-coracao', cor: 'ciano', titulo: 'Guardar para depois', texto: 'Toque no coração e a casa entra na sua lista.' },
-      { desenho: 'carimbo', cor: 'laranja', titulo: 'Juntar carimbos', texto: 'Visite, carimbe na loja e ganhe presente dos parceiros do Guia.' },
+      { desenho: 'loja', titulo: 'A casa pede a prova', texto: 'Vale para qualquer casa do Rio Grande do Norte cujo forte é doce, café ou bolo. A organização também convida.' },
+      { desenho: 'avaliacao', titulo: 'A gente vai até lá', texto: 'A equipe prova na casa e paga a conta. A palavra final é da Eline Eulália, fundadora do Sweet & Coffee Week.' },
+      { desenho: 'documento', titulo: 'Nem toda casa passa', texto: 'Quem não passa fica de fora, mesmo querendo pagar. Pode pedir outra prova mais adiante.' },
+      { desenho: 'guia-docura', titulo: 'Aprovada, assina por ano', texto: 'Só depois da prova a casa pode assinar o Guia. Quem passa e não assina também fica de fora.' },
+      { desenho: 'calendario', titulo: 'Todo ano, outra prova', texto: 'Antes de renovar, a casa é provada de novo. Se não passar, sai do Guia e tira o selo.' },
     ],
   },
+  perguntas: [
+    { id: 'encontrar', pergunta: 'O que eu vou encontrar no Guia?', resposta: ['Casas de doce, café e bolo que passaram na prova, com o motivo de cada uma estar lá e o que pedir quando chegar. De graça e sem criar conta.'] },
+    { id: 'quando', pergunta: 'Quando o Guia abre?', resposta: ['Quando as primeiras casas passarem na prova e assinarem. Ainda não há data. A gente avisa no Instagram do festival.'] },
+    { id: 'paga', pergunta: 'A casa paga para estar no Guia?', resposta: ['Paga. A casa aprovada assina por ano. Mas a prova vem antes de qualquer pagamento, quem não passa não pode assinar, e a assinatura não muda a ordem da lista.'] },
+    { id: 'nota', pergunta: 'Tem nota ou ranking?', resposta: ['Não. A casa está no Guia ou não está.'] },
+    { id: 'edicao', pergunta: 'Vale vaga na edição ou ponto no Sweet Awards?', resposta: ['Não. O Guia, as edições e o Sweet Awards são separados. Um não dá vantagem no outro.'] },
+  ],
 }
 
 export const LISTA = {
