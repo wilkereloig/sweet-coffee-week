@@ -14,6 +14,7 @@
    cena-bandeja   página não encontrada: a bandeja vazia
    cena-bolo      a nota do teste de Curiosidades: uma camada por acerto
    cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
+   cena-orla      o rodapé: a orla de Natal feita de doce, em cima do chocolate
    edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela
    edicoes-quadro só as cores e o enquadramento deles, que a página também usa
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
@@ -45,6 +46,7 @@ const SAIDAS = [
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
   cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
   cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
+  { nome: 'cena-orla', exporta: 'palco, criar', fontes: ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'cenas-site/orla.js'], abre: 'const MAO = {}, CENAS = {};', fecha: 'const criar = CENAS.orla;' },
   { nome: 'edicoes-mundos', exporta: 'palco, mundoEdicao', fontes: EDICOES, abre: 'const MAO = {};' },
   { nome: 'edicoes-quadro', exporta: 'enquadraEdicao, RECORTE_EDICAO, CORES_EDICAO', fontes: ['edicoes/quadro.js', 'edicoes/cores.js'], solto: true },
 ]

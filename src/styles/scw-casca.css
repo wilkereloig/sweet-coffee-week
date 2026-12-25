@@ -103,6 +103,12 @@
 .scw-raiz .pp-rodape .pp-rodape__frase em { color: var(--scw-amarelo); font-style: normal; }
 .pp-junto { white-space: nowrap; }
 .pp-curto { display: none; }
+/* A cidade em cima do bolo: de ponta a ponta; a calda termina logo acima das portas (desenho: motion/cenas-site/orla.js). */
+.pp-rodape__cidade { position: relative; height: clamp(200px, min(27vw, 62svh - 142px), 700px); width: 100vw; margin: 0 calc(50% - 50vw) clamp(-26px, -2.4svh, -12px); }
+.scw-raiz .pp-rodape { overflow-x: clip; }
+.scw-raiz .pp-rodape__cidade .scw-cena__pausa { right: var(--scw-trilho); } /* longe dos pontinhos da navegação */
+/* no fim da página a tela é só do rodapé: o menu fica no chocolate, e não por cima da seção anterior */
+@media (min-width: 901px) and (min-aspect-ratio: 5/4) { .scw-raiz .pp-rodape[data-tela][data-tela] { box-sizing: border-box; min-height: 100svh; padding-top: calc(var(--cab-menu-pe) + 14px); } }
 .pp-rodape__marca { flex: none; }
 .scw-raiz .pp-rodape__marca img { width: auto; height: clamp(76px, 12svh, 124px); }
 .scw-raiz .pp-rodape .pp-rodape__portas { flex-wrap: nowrap; gap: 8px; }
@@ -121,6 +127,7 @@
 .scw-raiz .pp-rodape .pp-rodape__docs { gap: 0 clamp(14px, 1.7vw, 28px); }
 .scw-raiz .pp-rodape :is(.pp-rodape__docs a, .pp-rodape__docs button, .pp-rodape__subir) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--scw-creme); font: 400 15px/1.2 var(--scw-font-texto); cursor: pointer; }
 .scw-raiz .pp-rodape .pp-rodape__subir { justify-self: end; font-weight: 700; }
+@media (min-width: 901px) and (max-width: 1180px) { .scw-raiz .pp-rodape .pp-rodape__subir { margin-right: var(--scw-topo-livre-x); } } /* o botão fixo cobria o fim da palavra */
 @media (hover: hover) { .scw-raiz .pp-rodape :is(.pp-rodape__docs a, .pp-rodape__docs button, .pp-rodape__servico a, .pp-rodape__subir):hover { text-decoration: underline 2px; text-underline-offset: 5px; } }
 .scw-raiz .pp-rodape :is(a, button):focus-visible { border-radius: 10px; outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
 .scw-raiz .pp-rodape .pp-rodape__portas a:focus-visible { border-radius: var(--scw-r-peca); outline-color: var(--scw-creme); }
@@ -135,6 +142,8 @@
   .scw-raiz .pp-rodape[data-tela][data-tela] { justify-content: flex-start; gap: 14px; min-height: 0; padding-top: 26px; padding-bottom: calc(76px + 8px + var(--scw-safe-b) + var(--scw-aviso-h, 0px)); }
   .scw-raiz .pp-rodape .pp-rodape__frase { font-size: clamp(24px, 7.2vw, 46px); line-height: 1.06; }
   .pp-rodape__alto { gap: 12px; }
+  .pp-rodape__cidade { height: clamp(140px, min(53vw, 100svh - 399px - 30.5vw), 440px); margin-bottom: -10px; }
+  .pp-rodape__cidade .scw-cena { overflow: visible; } .scw-raiz .pp-rodape__cidade .scw-cena__pausa { inset: -50px 14px auto auto; } /* ao lado da frase: embaixo cobria a ponte */
   .pp-rodape__marca, .pp-rodape__subir, .pp-rodape__portas li[data-na-barra] { display: none !important; }
   .scw-raiz .pp-rodape__portas a { flex-direction: column; gap: 4px; height: 72px; padding: 0 3px; font-size: 15px; line-height: 1.02; white-space: normal; text-align: center; }
   .scw-raiz .pp-rodape__portas .ic { width: 24px !important; height: 24px !important; }
@@ -149,7 +158,7 @@
 }
 /* Página chocolate até o fim (404): um filete separa o rodapé, da mesma cor. */
 .scw-raiz:has(main > * > [data-tela]:last-child[data-fundo='choco']) .pp-rodape::before { background: var(--scw-creme); opacity: .3; }
-@media (max-width: 379px) { .scw-raiz .pp-rodape__portas a { font-size: 14px; } .scw-raiz .pp-rodape__portas a[data-porta='contato'] { font-size: 19px; } .scw-raiz .pp-rodape__servico a { font-size: 15px; } }
+@media (max-width: 379px) { .scw-raiz .pp-rodape .pp-rodape__docs { gap: 0 8px; } .scw-raiz .pp-rodape__portas a { font-size: 14px; } .scw-raiz .pp-rodape__portas a[data-porta='contato'] { font-size: 19px; } .scw-raiz .pp-rodape__servico a { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .pp-rodape__portas li { transition: none; } }
 @media (max-width: 349px) { .scw-raiz .pp-folha__portas :is(a, button) { gap: 5px; padding-left: 6px; font-size: 14px; } .scw-raiz .pp-folha__portas .ic { width: 24px !important; height: 24px !important; } .scw-raiz .pp-rodape__portas a { font-size: 13px; } .scw-raiz .pp-folha .pp-folha__servico, .scw-raiz .pp-rodape .pp-rodape__servico { gap: 0 8px; } }
 @media (max-width: 900px) and (max-height: 600px) { .scw-raiz .pp-cab .scw-marca img { height: 76px; } } /* celular baixo: a logo grande cobria o título */

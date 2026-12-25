@@ -4,7 +4,7 @@
    no último quadro. Ocupa o elemento que a envolve (que precisa de `position` e altura).
 
    <CenaDesenhada nome="balcao" titulo="..." params={{ passo: 1 }} onAviso={(d) => ...} />
-   nome     balcao · bilhete · bandeja · bolo · painel
+   nome     balcao · bilhete · bandeja · bolo · painel · orla (rodapé)
    titulo   texto para o leitor de tela; sem ele, a cena é enfeite
    params   balcao { passo: 1 a 4 } (um momento só) · bilhete { cor: '01AFCC' | 'FDBB1A' | 'FEF0DD' } · bolo { n: 0 a 10 } · painel { quem: 'organizacao' | 'marca' }
    onPronta o desenho entrou na tela
@@ -22,6 +22,7 @@ const CENAS = {
   bandeja: () => import('../../animacoes/cena-bandeja.gerado.js'),
   bolo: () => import('../../animacoes/cena-bolo.gerado.js'),
   painel: () => import('../../animacoes/cena-painel.gerado.js'),
+  orla: () => import('../../animacoes/cena-orla.gerado.js'),
 }
 const NENHUM = {}
 

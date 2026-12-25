@@ -1,7 +1,7 @@
 /* Cena desenhada no meio da página (CenaDesenhada.jsx). --cena = a cor de fundo do desenho, na tela desde o início. */
 .scw-cena { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .scw-cena--balcao, .scw-cena--bilhete { --cena: var(--scw-ciano); }
-.scw-cena--bandeja { --cena: var(--scw-choco); }
+.scw-cena--bandeja, .scw-cena--orla { --cena: var(--scw-choco); }
 .scw-cena--bolo { --cena: var(--scw-amarelo); }
 .scw-cena--painel { --cena: var(--porta); } /* a cor da porta, em scw-acesso.css */
 .scw-cena__quadro { position: absolute; inset: 0; background: var(--cena); }
