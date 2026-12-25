@@ -2,6 +2,7 @@ import React from 'react'
 import { destaqueEdicao, destaqueValido } from '../../../data/destaqueEdicao'
 import { fotoAte } from '../../../data/imageLibrary'
 import { useAbertura } from '../../../components/blocos/Abertura'
+import { useHistoria } from '../useHome'
 import { ABERTURA as T } from '../../../data/conteudo/home'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
@@ -25,19 +26,20 @@ export function Abertura({ ir, rolarPara, destaque = destaqueEdicao }) {
     : <AberturaFestival ir={ir} rolarPara={rolarPara} />
 }
 
-/* Desenho no lugar da foto (Wilker, 25/12/2026): a seção inteira é uma cena. A frase tem o mesmo tamanho e a
-   mesma cor nas três linhas ("tem que estar na mesma hierarquia"), em pé na borda da mesa; "Natal à mesa"
-   cai palavra por palavra. Bloco e medidas: components/blocos/Abertura.jsx. CSS: styles/telas/home-a.css. */
+/* Desenho no lugar da foto (Wilker, 25/12/2026): a seção inteira é uma cena, e quem conta é a rolagem. A frase
+   toda tem o tamanho do título: um momento por vez no céu, a cena muda junto e os botões ficam na toalha.
+   Celular deitado e movimento reduzido: a cena parada, com o começo no título e o resto no texto de apoio.
+   Bloco e medidas: components/blocos/Abertura.jsx. A rolagem: animacoes/historia.js. CSS: styles/telas/home-a.css. */
 function AberturaFestival({ ir, rolarPara }) {
-  const { quadro, P, medidas, cena, pausa } = useAbertura('servida', T.cena)
-  const [o, festival, ...resto] = T.titulo.antes.trim().split(' ')
+  const historia = useHistoria()
+  const { quadro, P, medidas, cena, pausa } = useAbertura('servida', historia ? T.historia : T.cena, historia)
   return (
-    <section className="hm-abre" data-tela="" data-mo-fora aria-labelledby="hm-abre-titulo">
+    <section className="hm-abre" data-tela="" data-historia={historia || undefined} data-mo-fora aria-labelledby="hm-abre-titulo">
       <div ref={quadro} className="scw-quadro" style={medidas} data-linhas={P?.linhas} data-curto={P?.curto || undefined}>
         {cena}
-        <h1 id="hm-abre-titulo"><span>{o} {festival}</span> <span>{resto.join(' ')}</span> <em>{(T.titulo.destaque + T.titulo.depois).split(' ').map((p, i) => <React.Fragment key={p}>{i > 0 && ' '}<i style={{ '--i': i }}>{p}</i></React.Fragment>)}</em></h1>
+        {historia ? <Momentos /> : <Frase />}
         <div className="hm-abre__acao">
-          <p>{T.lead}</p>
+          {!historia && <p>{T.lead}</p>}
           <div className="hm-abre__botoes">
             <Botao desenho="laco" className="d-mesma" href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
             <Botao desenho="combo" className="d-festival" href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>
@@ -45,7 +47,31 @@ function AberturaFestival({ ir, rolarPara }) {
           </div>
         </div>
       </div>
+      {historia && T.momentos.slice(1).map((_, i) => <i key={i} data-marca="" aria-hidden="true" style={{ '--n': i + 1 }} />)}
     </section>
+  )
+}
+
+/* "Natal à mesa" cai palavra por palavra quando a página abre. */
+const Pousa = ({ children }) => children.split(' ').map((p, i) => <React.Fragment key={p}>{i > 0 && ' '}<i style={{ '--i': i }}>{p}</i></React.Fragment>)
+
+function Frase() {
+  const [o, festival, ...resto] = T.titulo.antes.trim().split(' ')
+  return <h1 id="hm-abre-titulo"><span>{o} {festival}</span> <span>{resto.join(' ')}</span> <em><Pousa>{T.titulo.destaque + T.titulo.depois}</Pousa></em></h1>
+}
+
+function Momentos() {
+  return (
+    <h1 id="hm-abre-titulo">
+      {T.momentos.map((linhas, n) => (
+        <span key={n} data-frase="" style={{ '--d': Math.min(n, 1), '--v': n ? 0 : 1 }}>
+          {linhas.map(([texto, forte], i) => {
+            const Linha = forte ? 'em' : 'span'
+            return <React.Fragment key={texto}><Linha style={{ '--l': i }}>{n === 0 && forte ? <Pousa>{texto}</Pousa> : texto}</Linha>{' '}</React.Fragment>
+          })}
+        </span>
+      ))}
+    </h1>
   )
 }
 

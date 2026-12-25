@@ -49,7 +49,8 @@ const medir = () => {
     const r = t.getBoundingClientRect()
     const livre = leitura && !!t.closest('[data-leitura]') && !t.matches('.scw-heroi-forma, .hm-abre')
     if (livre && t.querySelector('.scw-faixa:not(.edx-gal__faixa), [role="tablist"]')) saida.push({ tela: id, erro: 'leitura no celular com galeria ou aba' })
-    if (r.height > vh + 2 && !livre) saida.push({ tela: id, altura: true, erro: `altura ${Math.round(r.height)} > ${vh}` })
+    const presa = !!t.querySelector('[data-marca]') // cena presa, mais alta que a tela de propósito: um momento por marca
+    if (r.height > vh + 2 && !livre && !presa) saida.push({ tela: id, altura: true, erro: `altura ${Math.round(r.height)} > ${vh}` })
     let fundo = 0; let topo = 1e9
     for (const e of t.querySelectorAll('h1,h2,h3,h4,p,a,button,img,video,li,dd,dt,input,textarea,figcaption')) {
       if (!visivel(e)) continue
@@ -110,6 +111,7 @@ await Promise.all(TELAS.map(async ([w, h]) => {
       linhas.push(`  ${soAvisa ? 'aviso' : 'FALHA'} [${a.tela}] ${a.erro || a.aviso}`)
     }
     if (op.rolar && !toque) {
+      topos.push(...await p.evaluate(() => [...document.querySelectorAll('main [data-tela] [data-marca]')].map((e) => Math.round(e.getBoundingClientRect().top + scrollY))))
       await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
       await p.mouse.move(w / 2, h / 2)
       for (let n = 0; n < Math.min(topos.length - 1, 12); n++) {

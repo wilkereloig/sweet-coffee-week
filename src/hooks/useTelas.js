@@ -8,7 +8,8 @@ import { semEncaixe } from './semEncaixe.js'
  * Toque (celular, tablet): quem faz é o navegador, por scroll-snap (scw-telas.css).
  * Mouse e teclado: aqui. Uma volta da roda = uma tela. Seção mais alta que a
  * janela (zoom, janela baixa) anda por dentro antes de passar: nada fica inalcançável.
- * No celular, a seção alta tem paradas por dentro (useParadas.js), lidas também aqui.
+ * No celular, a seção alta tem paradas por dentro (useParadas.js), lidas também aqui. No computador, a seção
+ * com cena presa (abertura da Home) diz as próprias paradas com `data-marca`: uma volta da roda = um momento.
  *
  * Fica de fora: movimento reduzido, janela com menos de 520 px de altura, janela
  * modal aberta, área que rola por dentro e `data-rolagem-livre` (mapa, vídeo).
@@ -42,6 +43,12 @@ export function proximaParada(caixas, y, vh, sentido) {
   if (y > topo + 8) return y - topo < vh ? topo : y - vh * 0.8
   const antes = caixas[i - 1]
   return antes ? Math.max(antes.topo, antes.topo + antes.altura - vh) : topo > 0 ? 0 : null
+}
+
+/* A seção com cena presa vira uma caixa por momento, cada uma do tamanho da tela. */
+const comMarcas = (caixa, el) => {
+  const marcas = [...el.querySelectorAll('[data-marca]')].map((m) => Math.round(m.getBoundingClientRect().top + scrollY)).filter((y) => y > caixa.topo)
+  return marcas.length ? [caixa.topo, ...marcas].map((topo) => ({ topo, altura: innerHeight })) : [caixa]
 }
 
 /* Só conta como rolagem de dentro enquanto houver para onde ir naquele sentido:
@@ -87,7 +94,7 @@ export function useTelas(ativo = true) {
       if (!telas.length) return false
       /* No celular as paradas já cobrem tudo (useParadas.js): vai direto à seguinte. */
       const paradas = [...document.querySelectorAll('.scw-paradas i')].map((el) => Math.round(el.getBoundingClientRect().top + scrollY))
-      const caixas = telas.map((el) => { const r = el.getBoundingClientRect(); return { topo: Math.round(r.top + scrollY), altura: r.height } })
+      const caixas = telas.map((el) => { const r = el.getBoundingClientRect(); return { topo: Math.round(r.top + scrollY), altura: r.height } }).flatMap((c, i) => comMarcas(c, telas[i]))
       const destino = !paradas.length ? proximaParada(caixas, scrollY, innerHeight, sentido)
         : sentido > 0 ? paradas.find((y) => y > scrollY + 8) : paradas.filter((y) => y < scrollY - 8).pop()
       if (destino == null) return false

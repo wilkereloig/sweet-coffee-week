@@ -13,7 +13,7 @@ export const home = {
     leitor: 'Desenho de Natal servida em cima de um bolo, de dia.', // cena A, motion/hero
   },
   comoFunciona: {
-    titulo: 'Um tema, um combo por casa, a cidade inteira provando.',
+    titulo: 'O combo é um\u00a0doce, um\u00a0salgado e\u00a0uma\u00a0bebida.', // Wilker, 25/12: a abertura conta a história; aqui se explica o combo
     apoio: 'Veja como foi com o combo d’O\u00a0Maestro\u00a0Café na edição Lovers.', // 1º em Melhor Combo, awardsData 2026.1
     /* Texto e descrição das quatro animações aprovadas em 24/12: { id, titulo, texto, cena }. */
     passos: COMO.passos,

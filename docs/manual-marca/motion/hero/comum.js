@@ -3,12 +3,17 @@ const entre = (a, b, k) => a + (b - a) * k, esc = v => Math.max(.001, v).toFixed
 const curva = (P, u) => { const n = P.length - 1, v = lim(u) * n, i = Math.min(n - 1, v | 0), k = v - i, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(n, i + 2)]; return [0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * k + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * k * k + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * k * k * k)); };
 function ondas(cx, cy, r, n = 40, giro = 0, amp = 1, bate = 0, T = 0) { const a = .1 * 2 * Math.PI * r / n * amp, p = []; for (let i = 0; i < n * 6; i++) { const t = 2 * Math.PI * i / (n * 6), R = r - a + a * Math.cos(n * t) + bate * r * .05 * Math.sin(3 * t + T * 9); p.push([cx + R * Math.cos(t + giro), cy + R * Math.sin(t + giro)]); } return suave(p); }
 // A hero é uma cena só: céu, mesa de ponta a ponta e a barra da toalha, em ondas, sobre a seção seguinte. Texto e desenho saem desta mesma conta (px):
-// v = 'a' (a cidade servida) | 'b' (a cidade senta à mesa); w, h = o quadro da cena.
+// v = 'a' (a cidade servida) | 'h' (a mesma, contada pela rolagem) | 'b' (a cidade senta à mesa); w, h = o quadro da cena.
 // g = margem; f = corpo do título, igual em todas as linhas (Wilker, 25/12); linhas = em quantas ele quebra; base = linha de base da última; mesa = borda de trás; acao = onde o texto e os botões começam; barra = fim da toalha; (cx, chao, s) = origem e escala do desenho
 function postura(v, w, h) {
   const pc = matchMedia('(min-width: 1000px), (min-aspect-ratio: 13/10)').matches, g = pc ? Math.max(Math.min(w * .05, 96), (w - 2200) / 2) : Math.max(24, w * .05), larg = w - 2 * g, baixo = h < 480, P = { pc, g, larg, baixo };
   if (pc) {
     const barra = h - Math.max(baixo ? 18 : 26, h * .036), cab = baixo ? 20 : 112; // cab = o que o cabeçalho ocupa no alto
+    if (v === 'h') {
+      // na rolagem a frase inteira tem o tamanho do título: três linhas em cada momento, no meio do céu; na toalha ficam só os botões
+      const mesa = h * .675, chao = mesa + h * .085, s = Math.min((chao - cab) / 452, w * .00067), cx = w - g * .5 - 306 * s, linhas = 3, f = Math.min(h * .158, (cx - 330 * s - 14 - g) / 6.9), alto = 2.62 * f;
+      return { ...P, mesa, f, linhas, base: mesa - Math.max(.2 * f, (mesa - cab - alto) / 2), acao: mesa, barra, s, cx, chao };
+    }
     if (v === 'a') {
       // o título fica no meio do céu: a mesma folga até o cabeçalho e até a mesa (Wilker, 25/12: "sobe mais esse título")
       const mesa = h * .655, chao = mesa + h * .085, s = Math.min((chao - cab) / 440, w * .0007), cx = w - g * .5 - 306 * s, linhas = h < 270 ? 1 : baixo ? 2 : 3, f = Math.min(h * (baixo ? .132 : .148), (cx - 336 * s - 18 - g) / [0, 15.8, 8.95, 6.5][linhas]), alto = (.7 + .96 * (linhas - 1)) * f;
@@ -21,6 +26,10 @@ function postura(v, w, h) {
   }
   // celular: a frase abre em cima, a cena no meio e a ação embaixo, tudo na mesma mesa
   const barra = h - Math.max(22, w * .06), fl = Math.max(18.7, Math.min(24, w * .046)), curto = h < 640; // celular baixo: fica só a ação
+  if (v === 'h') {
+    const folga = 10 + 26 * Math.min(1, (w - 8) / 800), acao = barra - folga - 50, f = Math.min(larg / 7.45, h * .083), base = 130 + 2.62 * f, s = Math.min((w - 8) / 800, (acao - 8 - base - .3 * f) / 600), sobra = acao - 8 - base - .3 * f - 600 * s, chao = acao - 8 - 130 * s - sobra * .4;
+    return { ...P, linhas: 3, f, base, s, curto, fl, mesa: chao - 66 * s, acao, barra, cx: w / 2, chao };
+  }
   if (v === 'a') {
     const folga = 10 + 26 * Math.min(1, (w - 8) / 800); // o fio creme passa logo abaixo dos botões
     const acao = barra - folga - 50 - (curto ? 0 : 14 + 3 * 1.28 * fl), monta = (linhas, f) => { const alto = 134 + (.7 + .96 * (linhas - 1)) * f, s = Math.min((w - 8) / 800, (acao - 10 - alto - .34 * f) / 612); return { linhas, f, base: alto, s }; };

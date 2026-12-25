@@ -15,6 +15,10 @@ const ouvir = (avisar) => { const m = matchMedia(CELULAR); m.addEventListener('c
 const TRILHO = '(max-width: 700px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)'
 const ouvirTrilho = (avisar) => { const m = matchMedia(TRILHO); m.addEventListener('change', avisar); return () => m.removeEventListener('change', avisar) }
 export const useTrilho = () => React.useSyncExternalStore(ouvirTrilho, () => matchMedia(TRILHO).matches, () => false)
+/* Abertura contada pela rolagem: só onde a tela tem altura para prender a cena. Celular deitado e movimento reduzido ficam com a cena parada e a frase inteira. */
+const HISTORIA = '(min-height: 480px) and (prefers-reduced-motion: no-preference)'
+const ouvirHistoria = (avisar) => { const m = matchMedia(HISTORIA); m.addEventListener('change', avisar); return () => m.removeEventListener('change', avisar) }
+export const useHistoria = () => React.useSyncExternalStore(ouvirHistoria, () => matchMedia(HISTORIA).matches, () => false)
 export const useCelular = () => React.useSyncExternalStore(ouvir, () => matchMedia(CELULAR).matches, () => false)
 
 /**

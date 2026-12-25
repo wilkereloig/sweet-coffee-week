@@ -44,9 +44,11 @@ export default function GuiaTelas({ rota }) {
   if (nomes.length < 2) return null
   const ultima = atual >= nomes.length - 1
   const ir = (n) => () => irParaTela(telas.current[n])
+  /* Na abertura contada pela rolagem, a seta passa um momento por vez antes de ir à próxima tela. */
+  const descer = () => irParaTela([...(telas.current[0]?.querySelectorAll('[data-marca]') || [])].find((m) => m.getBoundingClientRect().top > 8) || telas.current[1])
   return (
     <>
-      <button type="button" className="scw-guia-seta" data-fora={atual > 0 ? '' : undefined} inert={atual > 0 ? '' : undefined} onClick={ir(1)} aria-label={`Rolar para ${nomes[1]}`}>
+      <button type="button" className="scw-guia-seta" data-fora={atual > 0 ? '' : undefined} inert={atual > 0 ? '' : undefined} onClick={descer} aria-label={`Rolar para ${nomes[1]}`}>
         <IconeSCW nome="seta-direita" tamanho={24} />
       </button>
       {nomes.length > 2 && (

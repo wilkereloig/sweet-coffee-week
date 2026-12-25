@@ -1,0 +1,56 @@
+// Versão A, na rolagem · os temas que saem de baixo da tampa, o combo de cinema e a cidade que vem à mesa.
+// O bolo é sempre o mesmo; o tema troca a lateral, a calda e o que vai em cima. Medidas do bolo em servida.js (BX, BR, BT, BB).
+// pedaço da lateral entre dois ângulos (0 = ponta esquerda, 1 = ponta direita), seguindo a curva do bolo
+const gomo = (u0, u1, y, h) => { const X = u => -BX * Math.cos(Math.PI * u), L = [0, .5, 1].map(k => u0 + (u1 - u0) * k), a = L.map(u => `${f(X(u))} ${f(beira(X(u), y))}`), b = L.map(u => `${f(X(u))} ${f(beira(X(u), y + h))}`).reverse(); return `M${a.join('L')}L${b.join('L')}Z`; };
+// calda no bolo inteiro: cobre o topo e escorre em volta
+function cobertura(g, cor, s) { const r = sorte(s), fundo = []; for (let i = 0; i <= 10; i++) { const a = Math.PI * i / 10; fundo.push([(BX - 6) * Math.cos(a), BT - (BR - 4) * Math.sin(a)]); } const n = 12, P = Array.from({ length: n }, (_, i) => { const u = (i + .5) / n; return [-(BX - 14) * Math.cos(Math.PI * u), 22 + r() * 46, 20 + 16 * Math.sin(Math.PI * u)]; }); V(g, calda(fundo, P), cor, [-12, -9], .85); P.forEach(([x, h, w], i) => i % 3 === 0 && pincel(g, [[x - w * .16, beira(x) + 6], [x - w * .18, beira(x) + h * .5], [x - w * .1, beira(x) + h * .86]], 5, LUZ[cor], { pico: .4 })); }
+// a tampa de porcelana magenta; a borda encosta no prato da boleira
+function tampaBolo(g) {
+  V(g, oval(0, -494, 27, 24), 'creme', [-6, -6], .7); V(g, redondo(-17, -478, 34, 22, 8), 'creme', [-5, 0], .5);
+  const d = 'M-284 -118C-286 -330 -178 -464 0 -464C178 -464 286 -330 284 -118A284 40 0 0 1 -284 -118Z'; V(g, d, 'magenta', [-30, -18], .95, { ate: 2.6 }); const c = recorte(g, d);
+  pincel(c, [[-214, -176], [-208, -296], [-138, -392], [-52, -432]], 30, LUZ.magenta, { pico: .5, at: { opacity: .8 } }); pincel(c, [[-176, -168], [-172, -236]], 13, LUZ.magenta, { at: { opacity: .7 } });
+  let b = ''; for (let i = 0; i <= 60; i++) { const a = Math.PI * i / 60, x = -284 * Math.cos(a), y = -152 + 40 * Math.sin(a) + 5.5 * Math.cos(i * 2 * Math.PI / 5); b += `${i ? 'L' : 'M'}${f(x)} ${f(y)}`; } el(c, 'path', { d: b, fill: 'none', stroke: COR.creme, 'stroke-width': 8 });
+}
+/* ---- Books: a lateral é uma fila de lombadas; em cima, o livro aberto */
+function temaLivros(g) {
+  const L = [['magenta', 1.1], ['creme', .8], ['amarelo', 1], ['roxo', 1.3], ['laranja', .9], ['creme', 1.1], ['magenta', 1], ['amarelo', .8], ['roxo', 1.2], ['creme', .9], ['laranja', 1.1], ['magenta', .9], ['amarelo', 1]], T = L.reduce((a, l) => a + l[1], 0); let u = 0;
+  L.forEach(([c, w], i) => { const a = u, b = u += w / T; V(g, gomo(a, b, BT, BB - BT), c, [-7, 0], .7); const k = (b - a) * .16, m = c === 'creme' ? ['magenta', 'roxo', 'laranja'][i % 3] : c === 'amarelo' ? 'choco' : 'creme'; [[24, 7], [86, 7]].forEach(([y, h]) => forma(g, gomo(a + k, b - k, BT + y, h), m)); if (i % 2) forma(g, gomo(a + k * 2, b - k * 2, BT + 40, 34), m, { opacity: .9 }); });
+  V(g, oval(0, BT, BX, BR), 'creme', [-14, -8], .4); forma(g, oval(20, BT + 2, 172, 17), TOM.creme, { opacity: .8 });
+  const q = G1(g, { transform: `translate(0 ${BT - 104}) scale(1.2)` }); naEscala(1.2, () => TEMA.livro(G1(q))); return q;
+}
+/* ---- Contos de Fadas: o castelo de torres de casquinha */
+function temaCastelo(g) {
+  const b = G1(g, { transform: `translate(0 ${BB}) scale(1 .74) translate(0 ${-BB})` }); massaBolo(b); cobertura(b, 'amarelo', 6); const topo = BB + (BT - BB) * .74;
+  forma(g, oval(14, topo + 2, 158, 15), TOM.amarelo, { opacity: .8 }); const q = G1(g, { transform: `translate(0 ${topo + 8}) scale(.7)` }); let c; naEscala(.7, () => { c = castelo(q); }); c.prato.remove(); return { q, pano: c.pano, bandeira: c.bandeira };
+}
+/* ---- Movies: rolo de filme na lateral, claquete e pipoca */
+const PIPOCA = 'M-19 15C-33 17 -40 3 -30 -6C-37 -21 -21 -31 -11 -24C-7 -38 14 -37 15 -23C29 -28 39 -14 31 -3C42 6 32 22 19 17C15 27 -2 28 -6 19C-10 23 -17 21 -19 15Z';
+function pipoca(g, x, y, k = 1, gira = 0) { const q = G1(g, { transform: `translate(${f(x)} ${f(y)}) rotate(${gira}) scale(${k})` }); naEscala(k, () => { V(q, PIPOCA, 'creme', [-8, -8], .9); const c = recorte(q, PIPOCA); V(c, 'M2 30C-2 16 8 8 20 10C32 12 36 24 26 34Z', DOURADO, [-3, -3], .6); riscos(c, [[[-11, -24], [-4, -14], [-9, -4]], [[15, -23], [7, -12], [12, -2], [24, -1]], [[-30, -6], [-18, -2], [-14, 8]]], 4.6, '#E3AE77', { pico: .4, ini: .3, fim: .1 }); }); return q; }
+function temaCinema(g, luz) {
+  massaBolo(g); const a = .03; forma(g, gomo(0, 1, -214, 66), 'choco'); for (let i = 0; i < 9; i++) { const u = i / 9, c = ['ciano', 'amarelo', 'laranja'][i % 3]; V(g, gomo(u + a * .55, u + 1 / 9 - a * .55, -200, 38), i % 2 ? 'creme' : c, [-5, -4], .5); } for (let i = 0; i < 27; i++) [-210, -157].forEach(y => forma(g, gomo((i + .28) / 27, (i + .72) / 27, y, 5), 'creme'));
+  cobertura(g, 'amarelo', 9); forma(g, oval(20, BT + 3, 190, 18), TOM.amarelo, { opacity: .75 }); const cl = G1(g), k = 1.22; let barra; naEscala(k, () => { const q = G1(cl, { transform: `translate(-26 ${BT - 100}) rotate(-7) scale(${k})` }); TEMA.claquete(q); barra = q.lastElementChild; });
+  const P = [[-196, 0, .82, 10], [-150, 14, .95, 70], [186, -4, .95, 40], [140, -10, 1.1, 130], [168, -40, .95, 200], [112, 10, 1.05, 20], [58, 20, .92, 80], [-100, 22, .86, 160], [206, 12, .8, 260]].map(([x, y, e, r]) => { const q = G1(g); pipoca(q, 0, 0, e, r); return { q, x, y: BT + y }; }); return { cl, barra, P };
+}
+// fatia do bolo de cinema, com pipoca em cima
+function fatiaCinema(g) { fatia(g, 'amarelo'); pipoca(g, 34, -112, .74, 30); pipoca(g, 72, -106, .66, 150); }
+// coxinhas servidas numa caixa de pipoca; base no (0, 0). devolve a da frente, para a mordida
+function caixaCoxinha(g) {
+  forma(g, 'M-70 -118H70L62 -96H-62Z', TOM.laranja); const C = [[-38, -62, .56, -9], [40, -60, .56, 10], [2, -52, .64, 1]].map(([x, y, k, r]) => { const q = G1(g, { transform: `translate(${x} ${y}) rotate(${r})` }); coxinha(q, 0, 0, k); return q; });
+  const n = 7, X = (i, y) => entre(-72, 72, i / n) * entre(1, .74, (y + 118) / 118); let borda = ''; for (let i = 0; i < n; i++) borda += `Q${f((X(i, -118) + X(i + 1, -118)) / 2)} -138 ${f(X(i + 1, -118))} -118`; const d = `M${f(X(0, -118))} -118${borda}L${f(X(n, 0))} 0C20 8 -20 8 ${f(X(0, 0))} 0Z`; V(g, d, 'creme', [-14, -3], .8); const c = recorte(g, d);
+  for (let i = 0; i < n; i += 2) V(c, `M${f(X(i, -118))} -140H${f(X(i + 1, -118))}V-118L${f(X(i + 1, 0))} 12H${f(X(i, 0))}L${f(X(i, -118))} -118Z`, 'laranja', [i < 3 ? -3 : -7, 0], .7); V(g, selo(0, -56, 27, 14), 'creme', [-4, -4], .4); V(g, coracao(0, -56, 13), 'magenta', [-3, -3], 0); return C;
+}
+// café gelado de cinema: copo alto, creme, pipoca e canudo; base no (0, 0). nivel(1 a 0) = quanto ainda tem
+function cafeGelado(g) {
+  const ca = G1(g, { transform: 'translate(22 -150) rotate(13)' }), dc = redondo(-9, -118, 18, 200, 8); V(ca, dc, 'creme', [-4, 0], .4); const cc = recorte(ca, dc); for (let i = 0; i < 9; i++) forma(cc, `M-14 ${-116 + i * 26}L14 ${-130 + i * 26}V${-117 + i * 26}L-14 ${-103 + i * 26}Z`, 'ciano');
+  const d = 'M-62 -178H62L48 -8C30 5 -30 5 -48 -8Z'; V(g, d, '#FFD9A6', [-10, 0], .4); const dl = 'M-54 -172H54L42 -14C26 -4 -26 -4 -42 -14Z', c = recorte(g, dl), liq = G1(c); forma(liq, 'M-70 -172H70V20H-70Z', '#C97B45'); V(liq, 'M-70 -122C-44 -134 -30 -108 -4 -118C22 -128 40 -104 70 -120V20H-70Z', 'marrom', [-10, -5], .8); V(liq, 'M-70 -62C-40 -74 -22 -50 6 -60C30 -68 46 -48 70 -58V20H-70Z', 'choco', [-8, -4], .6); [[-22, -146, 16], [22, -136, -12], [-6, -104, 30]].forEach(([x, y, r]) => { const q = G1(liq, { transform: `translate(${x} ${y}) rotate(${r})` }); forma(q, redondo(-14, -14, 28, 28, 7), '#FFF1DC', { opacity: .55 }); });
+  const topo = G1(g); [[-34, -178, 26], [34, -178, 26], [0, -184, 30], [-16, -204, 24], [16, -206, 22]].forEach(([x, y, r]) => pingo(topo, x, y, r)); pipoca(topo, -8, -238, .66, 20); pincel(g, [[-46, -156], [-41, -90], [-34, -28]], 8, '#FFFFFF', { pico: .35, at: { opacity: .75 } });
+  return { nivel: k => { const v = 1 - k; tr(liq, `translate(0 ${f(124 * v)})`); tr(topo, `translate(0 ${f(58 * Math.min(1, v * 1.6))}) scale(${esc(1 - rampa(v, .15, .5))})`); mostra(topo, v < .5); } };
+}
+/* ---- a cidade de noite, atrás da mesa: mar, morro, casas de telhado confeitado e coqueiros. Pé das casas em y = 0 */
+function cidade(g, pc) {
+  const mar = G1(g); V(mar, 'M-3000 -46H3000V120H-3000Z', 'mata', [0, 10], .7, { ate: 3 }); const ondasM = [0, 1].map(i => { const q = G1(mar); for (let x = -1500 + i * 90; x < 1500; x += 210) pincel(q, [[x, -30 + i * 20], [x + 34, -37 + i * 20], [x + 76, -30 + i * 20], [x + 116, -36 + i * 20]], 5, LUZ.mata, { pico: .5 }); return q; });
+  const barco = G1(g), k = 1.5, mo = G1(g), mq = G1(mo, { transform: `translate(${pc ? -330 : -350} ${236 * k + 40}) scale(${k})` }); naEscala(k, () => { morro(mq); V(mq, DUNA, 'creme', [-15, -6], .95); riscos(recorte(mq, DUNA), [[[110, -420], [92, -372], [54, -314], [6, -256]], [[128, -418], [118, -366], [92, -312], [70, -254]]], 7, TOM.creme, { at: { opacity: .7 } }); });
+  const L = pc ? [[-404, 92, 96, 'laranja', 1], [-306, 96, 146, 'creme', 0], [-206, 100, 112, 'magenta', 1], [196, 92, 150, 'creme', 1], [292, 98, 232, 'magenta', 0], [394, 104, 168, 'laranja', 1], [500, 108, 250, 'creme', 0]] : [[-484, 116, 140, 'laranja', 1], [-368, 108, 190, 'creme', 0], [-258, 108, 130, 'magenta', 1], [226, 104, 150, 'creme', 1], [332, 104, 250, 'magenta', 0], [438, 108, 180, 'laranja', 1], [548, 112, 250, 'creme', 0]];
+  const casas = L.map(([x, w, h, c, i]) => { const q = G1(g); casinha(G1(q), 0, 0, w, h, c, i, 1); return { q, x }; }), cocos = (pc ? [[-462, 190, -1, .8], [580, 300, 1, .8]] : [[-430, 260, -1, .8], [520, 330, -1, .85]]).map(([x, h, l, e]) => { const q = G1(g); let o; naEscala(e, () => { o = coqueiro(q, 0, 20, h, l, e); }); return { q, x, cp: o.cp, h }; });
+  return { mar, ondasM, barco, mo, casas, cocos };
+}

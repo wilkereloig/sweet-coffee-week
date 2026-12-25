@@ -5,7 +5,7 @@
  *   npm run test:aberturas -- --so=/participar   (uma página só)
  *   SCW_BASE=http://localhost:5317 node tests/aberturas-navegador.mjs   (servidor já no ar)
  * Confere: a frase num tamanho e numa cor só; título, botões e lugares à vista, sem um cobrir o outro nem
- * a barra de abas ou o aviso de cookies; o toque que chega aos botões e à pausa; a cena pronta e a pausa; menos movimento e economia de dados.
+ * a barra de abas ou o aviso de cookies; na Home, os quatro momentos da rolagem: frase, cor e botões em cada um; o toque que chega aos botões e à pausa; a cena pronta e a pausa; menos movimento e economia de dados.
  */
 import { chromium } from 'playwright'
 import { spawn, execSync } from 'node:child_process'
@@ -37,7 +37,7 @@ async function pagina ([w, h], { reduz, poupa, aviso } = {}) {
 /* Tudo na mesma medida da tela: o que o olho vê quando a página abre. */
 const medir = ({ secao, itens }) => {
   const r = (e) => e.getBoundingClientRect(), bate = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1
-  const s = document.querySelector(secao), h1 = s.querySelector('h1'), faixa = document.createRange(); faixa.selectNodeContents(h1)
+  const s = document.querySelector(secao), h1 = s.querySelector('h1'), faixa = document.createRange(); faixa.selectNodeContents(h1.querySelector('[data-frase]') || h1) // na Home, a frase do primeiro momento; as outras esperam escondidas
   const partes = [h1, ...h1.querySelectorAll('span, em, i')].map((e) => getComputedStyle(e))
   const chao = Math.min(innerHeight, ...['.scw-abas', '.cookie-consent'].map((q) => document.querySelector(q)).filter((e) => e && r(e).height && innerWidth <= 900).map((e) => r(e).top))
   const lista = [...document.querySelectorAll(itens)], titulo = faixa.getBoundingClientRect(), letras = { left: titulo.left, right: titulo.right, top: titulo.top, bottom: titulo.bottom - parseFloat(partes[0].fontSize) * 0.25 }, // sem a perna do p e do ç
@@ -98,8 +98,42 @@ async function cena (rota, alvo) {
   })])
 }
 
+/* A Home contada pela rolagem: em cada parada, uma frase só, inteira, legível sobre o céu daquele momento e longe do resto. */
+async function historia () {
+  // Poucas telas por vez: com a máquina cheia a cena anda devagar demais e dá lugar à imagem parada.
+  for (const grupo of [[[1920, 1080], [390, 664]], [[1440, 900], [320, 568]], [[1280, 720], [768, 1024]], [[1024, 768], [430, 932]]]) await Promise.all(grupo.map(async (t) => {
+    const p = await pagina(t), rot = `história ${t.join('×')}`
+    await p.goto(BASE); await p.waitForSelector('.hm-abre .scw-cenario[data-pronta]', { timeout: 20000 })
+    const paradas = await p.evaluate(() => { document.documentElement.style.scrollSnapType = 'none'; return [0, ...[...document.querySelectorAll('.hm-abre [data-marca]')].map((e) => e.getBoundingClientRect().top + scrollY)] })
+    confere(paradas.length === 4, `${rot}: ${paradas.length} momentos`)
+    const ver = async (n, espera) => {
+      if (!(await p.locator('.hm-abre canvas').count())) return
+      await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), paradas[n]); await p.waitForTimeout(espera)
+      const m = await p.evaluate(() => {
+        const s = document.querySelector('.hm-abre'), r = (e) => e.getBoundingClientRect(), bate = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1
+        const frases = [...s.querySelectorAll('[data-frase]')], vistas = frases.filter((e) => getComputedStyle(e).opacity > 0.02), linhas = vistas.flatMap((f) => [...f.children].map((e) => { const x = document.createRange(); x.selectNodeContents(e); return x.getBoundingClientRect() }))
+        const letra = parseFloat(getComputedStyle(frases[0]).fontSize), caixa = { left: Math.min(...linhas.map((l) => l.left)), right: Math.max(...linhas.map((l) => l.right)), top: Math.min(...linhas.map((l) => l.top)) + letra * 0.2, bottom: Math.max(...linhas.map((l) => l.bottom)) - letra * 0.25 }
+        const c = s.querySelector('canvas'), q = r(c), pinta = c.getContext('2d', { willReadFrequently: true }), pixel = pinta.getImageData((caixa.left + 4 - q.left) * c.width / q.width, (caixa.top - 6 - q.top) * c.height / q.height, 1, 1).data
+        const luz = ([a, b, d]) => [a, b, d].map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((soma, v, i) => soma + v * [0.2126, 0.7152, 0.0722][i], 0), tinta = luz(getComputedStyle(s.querySelector('h1')).color.match(/\d+/g).map(Number)), ceu = luz(pixel)
+        const outros = [...s.querySelectorAll('.scw-bt, .scw-cenario__pausa')], logo = scrollY < 40 || innerWidth > 900 ? document.querySelector('.scw-header :is(img, svg)') : null
+        return { qual: frases.indexOf(vistas[0]) + 1, quantas: vistas.length, cabe: caixa.left >= 0 && caixa.right <= innerWidth && caixa.bottom < Math.min(...[...s.querySelectorAll('.scw-bt')].map((e) => r(e).top)), bate: [...outros, ...(logo ? [logo] : [])].some((e) => bate(r(e), caixa)), contraste: (Math.max(tinta, ceu) + 0.05) / (Math.min(tinta, ceu) + 0.05),
+          surdos: outros.filter((e) => { const b = r(e); return !e.contains(document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2)) }).length, preso: Math.round(r(s.querySelector('.scw-quadro')).top) }
+      })
+      confere(m.quantas === 1 && m.qual === n + 1, `${rot}: na parada ${n + 1}, ${m.quantas} frase(s) à vista, a ${m.qual}`)
+      confere(m.cabe && !m.bate, `${rot}: frase ${n + 1} cortada ou em cima da logo, da pausa ou dos botões`)
+      confere(m.contraste >= 3, `${rot}: frase ${n + 1} com contraste ${m.contraste.toFixed(1)}`)
+      confere(!m.surdos && !m.preso, `${rot}: parada ${n + 1}, ${m.surdos} botões sem toque, quadro em ${m.preso}`)
+    }
+    for (const n of [0, 1, 2, 3]) await ver(n, n === 1 ? 6500 : 4600)
+    await ver(0, 4200) // e volta ao começo
+    confere(await p.locator('.hm-abre canvas').count(), `${rot}: a cena desistiu (máquina ocupada?)`)
+    await p.context().close()
+  }))
+}
+
 try {
+  if (!so || so === '/') await historia()
   await Promise.all(Object.entries(PAGINAS).filter(([r]) => !so || r === so).map(async ([rota, alvo]) => { await telas(rota, alvo); await cena(rota, alvo) }))
 } finally { await navegador.close(); parar() }
-console.log(falhas.length ? `\n✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '\n✓ aberturas desenhadas: título, botões, cena e pausa certos em 12 telas')
+console.log(falhas.length ? `\n✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '\n✓ aberturas desenhadas: título, botões, cena, pausa e os quatro momentos da Home certos em 12 telas')
 process.exit(falhas.length ? 1 : 0)

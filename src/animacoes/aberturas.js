@@ -1,13 +1,16 @@
 /* ============================================================================
    As duas aberturas desenhadas (Wilker, 25/12/2026):
-   · servida: Natal servida em cima de um bolo, de dia (Home);
+   · servida: Natal servida em cima de um bolo, de dia (Home). Com `historia`, a rolagem conta o resto da frase (historia.js);
    · sentados: três pessoas à mesa, à noite, e a xícara de quem chega (Quero participar).
    O céu, a mesa e o título já estão na página, em CSS; a cena começa pelo que chega à mesa.
    O motor é o cenaGuia.js; o desenho mora em docs/manual-marca/motion/hero/ (npm run animacoes).
    ========================================================================= */
 import { ligarCena } from './cenaGuia'
+import { ligarHistoria } from './historia'
 
 const celular = () => window.matchMedia('(max-width: 900px)').matches
+
+const CEU = { amarelo: '#FDBB1A', ciano: '#01AFCC', laranja: '#FF4810', roxo: '#4D257E' }
 
 /* `de` = o ponto da história em que a mesa já está posta; `depois` = a cor da faixa que vem embaixo da toalha. */
 const CENAS = {
@@ -15,19 +18,41 @@ const CENAS = {
   sentados: { importar: () => import('./hero-sentados.gerado.js'), criar: 'heroSentados', de: 0.78, depois: () => 'ciano' },
 }
 
-/** Liga a cena em `caixa`, depois de `antes` (o selo abrindo). O desenho acompanha o mouse; `olhar(-1 a 1)` faz o mesmo para o teclado. */
-export function ligarAbertura(caixa, nome, avisos, antes) {
+/** Liga a cena em `caixa`, depois de `antes` (o selo abrindo). O desenho acompanha o mouse; `olhar(-1 a 1)` faz o mesmo para o teclado.
+    `quadro`, quando vem, é a abertura contada pela rolagem: a cena corre até o momento em que a página está, para a frente ou para trás. */
+export function ligarAbertura(caixa, nome, avisos, antes, quadro) {
   const { importar, criar, de, depois } = CENAS[nome]
   let alvo = 0, andando = false
   const olhar = (v) => { alvo = v }
   const mouse = (e) => { if (e.pointerType === 'mouse') olhar((e.clientX / window.innerWidth) * 2 - 1) }
   window.addEventListener('pointermove', mouse, { passive: true })
+  const historia = quadro && ligarHistoria(quadro, () => cena?.valor())
+  /* O céu muda de cor com a cena: o título e o menu precisam contrastar com o que está atrás deles agora. */
+  let ditos = ''
+  const dizerCeu = (texto, menu) => {
+    if (ditos === texto + menu) return
+    ditos = texto + menu
+    quadro.style.setProperty('--tinta', `var(--scw-${texto === 'roxo' ? 'creme' : 'choco'})`)
+    quadro.style.setProperty('--sob-menu', CEU[menu])
+    window.dispatchEvent(new Event('scw-fundo'))
+  }
   const cena = ligarCena(caixa, {
-    ...avisos, importar, jaNaTela: true, antes,
+    ...avisos, ...(historia && { aoDesistir: () => { dizerCeu('amarelo', 'amarelo'); avisos.aoDesistir() } }), importar, jaNaTela: true, antes,
     criar: async (M, svg, cede) => {
-      const c = await M[criar](svg, { aberta: true, depois: depois(), cede })
+      const c = await M[criar](svg, { aberta: true, depois: depois(), cede, historia: Boolean(historia) })
+      const conta = historia && (() => {
+        const marcos = c.marcos.map((m) => m - de), alvo = () => historia.ate(marcos)
+        const ceu = (t) => { const { g, f, base, cx, chao, s } = c.B.P, em = (x, y) => c.ceu(t + de, (x - cx) / s, (y - chao) / s); dizerCeu(em(g + 2.2 * f, base - 1.3 * f), em(quadro.clientWidth - 260, 44)) }
+        return {
+          inicio: () => { const p = alvo(), t = p > marcos[0] + 0.1 ? p : 0; ceu(t); return t },
+          falta: (t) => Math.abs(alvo() - t) > 0.01,
+          /* Quem rola depressa não espera a cena inteira: quanto mais longe, mais ela corre. */
+          segue: (t, d) => { const falta = alvo() - t, novo = falta > 0 ? t + Math.min(falta, d * (1.1 + Math.max(0, falta - 3.4) * 0.8)) : t + Math.max(falta, d * Math.min(-3, falta * 1.6)); ceu(novo); return novo },
+          descanso: 2,
+        }
+      })()
       return {
-        ...c, DUR: c.DUR - de, pronta: () => { andando = true },
+        ...c, ...conta, DUR: c.DUR - de, pronta: () => { andando = true },
         render: (t, T) => { if (andando) c.B.mira = (c.B.mira || 0) + (alvo - (c.B.mira || 0)) * 0.07; c.render(t + de, T + de) },
       }
     },
@@ -36,7 +61,7 @@ export function ligarAbertura(caixa, nome, avisos, antes) {
     olhar,
     pausar: (sim) => cena?.pausar(sim),
     refaz: () => cena?.refaz(),
-    desliga: () => { window.removeEventListener('pointermove', mouse); cena?.desliga() },
+    desliga: () => { window.removeEventListener('pointermove', mouse); historia?.desliga(); cena?.desliga() },
   }
 }
 

@@ -6,7 +6,7 @@
    guia-postura   só a conta de onde fica cada coisa nela, que o texto da página também usa
    guia-cenas     as cinco cenas do app do Guia: os cenários da entrada, carimbo, pedido recebido, caixa de docinhos e migalhas
    guia-quadro    só o enquadramento delas, que as telas também usam
-   hero-servida   a abertura da Home: Natal servida em cima de um bolo
+   hero-servida   a abertura da Home: Natal servida em cima de um bolo e o resto da frase, contado pela rolagem
    hero-sentados  a abertura de Quero participar: três pessoas à mesa e a xícara de quem chega
    hero-postura   só a conta de onde fica cada coisa nas duas, que o título e os botões também usam
    cena-balcao    Tenho uma casa: do interesse ao combo no balcão, em quatro momentos
@@ -32,7 +32,7 @@ const SAIDAS = [
   { nome: 'guia-postura', exporta: 'posturaProva, QUADRO_PROVA', fontes: ['guia-prova/postura.js'], solto: true },
   { nome: 'guia-cenas', exporta: 'palco, hojeGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
-  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js'] },
+  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/historia.js'] },
   { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
   cena('balcao'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),

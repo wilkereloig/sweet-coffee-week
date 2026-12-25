@@ -19,6 +19,14 @@ export const ABERTURA = {
      FESTIVAL (o destaque de edição está desligado). Frase curta que diz o que o
      festival é para a cidade; casas e Sweet Lovers entram no lead. */
   titulo: { antes: 'O festival que põe ', destaque: 'Natal à mesa', depois: '.' },
+  /* Na rolagem a frase inteira vira título, um momento por vez (Wilker, 25/12). [texto, ênfase?] = uma linha; todas do mesmo tamanho. */
+  momentos: [
+    [['O festival'], ['que põe'], ['Natal à\u00a0mesa.', true]],
+    [['A cada'], ['edição,'], ['um\u00a0tema.', true]],
+    [['As casas criam'], ['um\u00a0combo', true], ['só para ele.']],
+    [['E a cidade'], ['sai para'], ['provar.', true]],
+  ],
+  historia: 'Desenho que muda com a rolagem. Natal aparece servida em cima de um bolo; uma tampa cobre o bolo e, a cada vez que sobe, surge outro tema: livros, castelo e cinema; chegam uma fatia do bolo, coxinhas numa caixa de pipoca e um café gelado; anoitece e a cidade sobe atrás da mesa enquanto o combo é provado.',
   lead: 'A cada edição, um tema. As casas criam um combo só para ele, e a cidade sai para\u00a0provar.',
   cena: 'Desenho de Natal servida em cima de um bolo, com o mar, o Morro do Careca, as casas e os coqueiros. Na frente, uma fatia com uma jangada, duas coxinhas e um café.',
   acaoPrincipal: 'Conhecer as edições',
@@ -61,15 +69,14 @@ export const ULTIMA_EDICAO = {
    B14 créditos. Texto aqui; dado em festivalFacts e na base histórica.
    ========================================================================= */
 export const COMO = {
-  titulo: 'Um tema, um combo por casa, a cidade inteira provando.',
+  titulo: 'O combo é um\u00a0doce, um\u00a0salgado e\u00a0uma\u00a0bebida.',
   /* Um caso real do começo ao fim (Wilker 22/12). Pódio conferido em
      awardsData.js, edição 2026.1. */
   apoio: 'Veja como foi com o combo d’O Maestro Café na edição Lovers.',
   passos: [
     { id: 'tema', desenho: 'tema', titulo: 'O festival lança um tema', texto: 'Cada edição tem o seu. A Lovers convidou as casas a recriar temas de edições passadas.',
       cena: 'Eline sente o café. O vapor traz os temas de outras edições, um livro, uma claquete e um castelo, que se juntam num coração, o tema da Lovers.' },
-    /* Padrão, não regra: ações como o Sweet Gift variam (Wilker 15/12). */
-    { id: 'combo', desenho: 'manga-confeitar', titulo: 'Cada casa cria um combo', texto: 'Em geral, um doce, um salgado e uma bebida, feitos só para aquela edição.',
+    { id: 'combo', desenho: 'manga-confeitar', titulo: 'Cada casa cria um combo', texto: 'Os três itens seguem o tema e são feitos só para aquela edição.',
       cena: 'Um chef rege a cozinha com um batedor, como um maestro. No ritmo dele ficam prontos o sanduíche, a torta de morango e a bebida vermelha.' },
     { id: 'mesa', desenho: 'estrela', titulo: 'A cidade prova e avalia', texto: 'O público vai de casa em casa e dá nota para cada combo que experimenta.',
       cena: 'À mesa, uma moça prova a bebida e um rapaz morde o sanduíche. Cinco estrelas acendem no balão de fala.' },

@@ -4,6 +4,8 @@
    toca uma vez e depois a cena só respira. Fora da tela nada é desenhado. Com movimento
    reduzido, o desenho fica no último quadro. Com economia de dados e no aparelho que não
    dá conta, só a imagem parada; na cena sem imagem (`soDesenho`), o próprio desenho entra parado.
+   Quem conduz pode ser a página, e não o relógio (abertura da Home): a cena traz `segue(t, d)`, que diz o novo
+   instante, `falta(t)`, se ainda tem para onde ir, e `inicio()`, de onde começa; `valor()` avisa que a rolagem andou.
    Usos: abertura do Guia (provaGuia.js), app do Guia (pages/guia/Cena.jsx), as aberturas da Home e de
    Quero participar (aberturas.js) e as cenas do meio das páginas (components/blocos/CenaDesenhada.jsx).
    ========================================================================= */
@@ -39,24 +41,33 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   let calmo = poupa || window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const celular = window.matchMedia('(max-width: 900px)').matches
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tela = document.createElement('canvas')
-  let cena, palco, t = 0, T = 0, antes = 0, vista = true, parada = false, quieta = calmo, fim = false, rodando = false, n = 0, conta = 0, relogio = 0, acordou = 0, mudou = false
+  let cena, palco, t = 0, T = 0, antes = 0, vista = true, parada = false, quieta = calmo, fim = false, rodando = false, n = 0, conta = 0, lentas = 0, solta = false, relogio = 0, acordou = 0, mudou = false
 
+  let k
+  const sai = () => { fim = true; clearTimeout(k); io.disconnect(); svg.remove(); tela.remove(); delete caixa.dataset.pronta }
   const pinta = () => { if (palco && !fim) { cena.render(Math.min(t, cena.DUR), T); palco.pinta() } }
   /* Para de vez, com o desenho no lugar; o botão de pausa sai. */
   const descansa = () => { quieta = true; aoTocar(false) }
   /* Não deu conta no meio da história: a tela apaga e volta no último quadro, sem corte. */
-  const desiste = () => { descansa(); delete caixa.dataset.pronta; setTimeout(() => { if (fim) return; t = T = cena.DUR; pinta(); caixa.dataset.pronta = '' }, 460) }
+  const desiste = () => { if (cena.segue) { sai(); aoTocar(false); aoDesistir(); return } descansa(); delete caixa.dataset.pronta; setTimeout(() => { if (fim) return; t = T = cena.DUR; pinta(); caixa.dataset.pronta = '' }, 460) }
   const quadro = agora => {
     if (celular && T > acordou + cena.DUR + (cena.descanso ?? DESCANSO) && !quieta) descansa()
-    if (fim || parada || quieta || !vista) { rodando = false; return }
+    if (fim || quieta || !vista || presa()) { rodando = false; return }
     const d = Math.min(0.1, (agora - antes) / 1000); relogio += (agora - antes) / 1000; antes = agora
-    t += d; T += d; n++
-    if (t <= cena.DUR || n % 2) pinta() // só respirando, meia velocidade de quadros basta
+    t = cena.segue ? cena.segue(t, d) : t + d; n++
+    if (!parada) T += d
+    if ((cena.falta ? cena.falta(t) : t <= cena.DUR) || n % 2) pinta() // só respirando, meia velocidade de quadros basta
     conta++
-    if (relogio > 2.4 && conta) { if (conta / relogio < MINIMO && t < 6) { desiste(); return } relogio = 0; conta = 0 }
+    if (relogio > 2.4 && conta) {
+      lentas = conta / relogio < MINIMO && (cena.segue || t < 6) ? lentas + 1 : 0
+      if (lentas > (cena.segue ? 1 : 0)) { desiste(); return } // a cena da rolagem vive mais: um tropeço só não a derruba
+      relogio = 0; conta = 0
+    }
     requestAnimationFrame(quadro)
   }
-  const liga = () => { if (rodando || fim || parada || quieta || !vista || !palco) return; rodando = true; antes = performance.now(); relogio = 0; conta = 0; requestAnimationFrame(quadro) }
+  /* Na pausa a cena não anda sozinha; só a rolagem, que chega por valor(), a leva até o próximo momento. */
+  const presa = () => parada && !(solta && cena.falta?.(t))
+  const liga = () => { if (rodando || fim || quieta || !vista || !palco || presa()) return; rodando = true; antes = performance.now(); relogio = conta = lentas = 0; requestAnimationFrame(quadro) }
   const io = new IntersectionObserver(e => {
     const { isIntersecting, intersectionRatio, intersectionRect } = e.at(-1)
     vista = isIntersecting && (!soDesenho || t > 0 || intersectionRatio >= 0.35 || intersectionRect.height > window.innerHeight * 0.4)
@@ -77,7 +88,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
     if (mudou) await p.assa() // a tela girou durante a montagem
     if (fim) return
     palco = p
-    if (calmo) t = T = cena.DUR
+    if (calmo) t = T = cena.DUR; else if (cena.inicio) t = cena.inicio()
     svg.dataset.pronta = ''
     cena.pronta?.()
     await palco.em(t); if (fim) return
@@ -89,11 +100,11 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   }
   monta().catch(erro => { if (fim) return; if (import.meta.env.DEV) console.error(erro); delete caixa.dataset.pronta; aoDesistir() })
 
-  let k
   return {
-    pausar(sim) { parada = sim; liga() },
+    pausar(sim) { parada = sim; solta = false; liga() },
     /* A cena responde à tela (a caixa de docinhos recebe quantas casas estão guardadas; a entrada, qual cenário mostrar). */
     valor(v) {
+      solta = true
       if (!palco || fim) return
       cena.valor?.(v, T)
       if (calmo) { T += 9; pinta() } else { const dormia = quieta; acordou = T; quieta = false; if (dormia) aoTocar(true); liga() }
@@ -105,6 +116,6 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
       capa.getContext('2d').drawImage(tela, 0, 0); caixa.append(capa)
       try { await palco.assa(Math.min(t, cena.DUR)); pinta() } finally { capa.remove() }
     }, 160) },
-    desliga() { fim = true; clearTimeout(k); io.disconnect(); svg.remove(); tela.remove(); delete caixa.dataset.pronta },
+    desliga: sai,
   }
 }

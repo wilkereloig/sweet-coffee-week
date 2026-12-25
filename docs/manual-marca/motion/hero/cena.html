@@ -5,13 +5,13 @@
 <script src="../filme-home/rapido.js"></script><script src="../estilo-ilustracao/traco.js"></script><script src="../etapas-home/pintura.js"></script><script src="../etapas-home/etapas.js"></script>
 <script src="../pessoas/aprovado/v2/elenco.js"></script><script src="../pessoas/aprovado/v2/retratos.js"></script><script src="../pessoas/aprovado/v2/novos.js"></script><script src="../pessoas/aprovado/v2/gestos.js"></script>
 <script src="../filme-home/pessoas.js"></script><script src="../filme-home/pecas.js"></script><script src="../filme-home/cenarios.js"></script><script src="../filme-home/palco.js"></script><script src="../filme-home/filme.js"></script>
-<script src="comum.js"></script><script src="servida.js"></script><script src="gente.js"></script><script src="sentados.js"></script>
+<script src="comum.js"></script><script src="servida.js"></script><script src="temas.js"></script><script src="historia.js"></script><script src="gente.js"></script><script src="sentados.js"></script>
 <script>
 const QS = new URLSearchParams(location.search), svg = document.getElementById('desenho'), tela = document.getElementById('tela'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let PAL, CEN, alvo = 0, t = 0, T = 0, antes = 0, vista = true, parado = location.hash === '#parado', t0 = performance.now();
 const pinta = () => { CEN.render(Math.min(t, CEN.DUR), T); PAL.pinta(); };
 (async () => {
-  CEN = await (QS.get('v') === 'b' ? heroSentados : heroServida)(svg); const monta = performance.now() - t0; PAL = await palco(svg, tela, { ...CEN, render: t => CEN.render(t, t) }, { teto: 1e9 }); parent.heroPronta?.(); window.medidas = { monta: Math.round(monta), tudo: Math.round(performance.now() - t0), peso: Math.round(PAL.peso()) };
+  CEN = await (QS.get("v") === "b" ? heroSentados : heroServida)(svg, { historia: QS.get("v") === "h", aberta: QS.get("v") === "h" }); const monta = performance.now() - t0; PAL = await palco(svg, tela, { ...CEN, render: t => CEN.render(t, t) }, { teto: 1e9 }); parent.heroPronta?.(); window.medidas = { monta: Math.round(monta), tudo: Math.round(performance.now() - t0), peso: Math.round(PAL.peso()) };
   if (calmo) t = T = CEN.DUR; pinta(); document.documentElement.dataset.pronto = ''; window.quadros = [];
   const q = agora => { const d = Math.min(.1, (agora - antes) / 1000); antes = agora; CEN.B.mira = (CEN.B.mira || 0) + (alvo - (CEN.B.mira || 0)) * Math.min(1, d * 4); if (!parado && !calmo && vista) { quadros.push(d); t += d; T += d; if (t <= CEN.DUR || quadros.length % 2) pinta(); } requestAnimationFrame(q); }; antes = performance.now(); requestAnimationFrame(q);
   new IntersectionObserver(e => { vista = e.at(-1).isIntersecting; }).observe(tela); window.repete = () => { t = 0; parent.heroPronta?.(); }; window.mira = v => { alvo = v; }; addEventListener('click', repete); window.irPara = (a, b = a) => { parado = true; CEN.render(Math.min(a, CEN.DUR), b); PAL.pinta(); };

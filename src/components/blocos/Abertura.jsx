@@ -3,7 +3,8 @@
    Quem diz onde fica cada coisa é `postura`, a mesma conta do desenho: o texto da página e a
    cena caem sempre no mesmo lugar. Motor: animacoes/aberturas.js. CSS: .scw-cenario, em scw-blocos.css.
 
-   const { quadro, P, medidas, cena, pausa, olhar } = useAbertura('servida', 'texto para o leitor de tela')
+   const { quadro, P, medidas, cena, pausa, olhar } = useAbertura('servida', 'texto para o leitor de tela', historia)
+   historia  a rolagem conduz: o quadro fica preso numa seção mais alta e as frases são [data-frase] (animacoes/historia.js)
    quadro  ref do elemento que tem o tamanho da cena
    P       as medidas em px, ou null antes da primeira conta; `medidas` = as mesmas em variáveis de CSS
    cena    o desenho, para pôr dentro do quadro; `pausa` = o botão, ou null quando não há o que pausar */
@@ -13,7 +14,7 @@ import { postura } from '../../animacoes/hero-postura.gerado.js'
 import { abrirNoSelo, ligarAbertura } from '../../animacoes/aberturas'
 import { cenaAbertura } from '../../data/imageLibrary'
 
-const VERSAO = { servida: 'a', sentados: 'b' }
+const VERSAO = { servida: 'a', historia: 'h', sentados: 'b' }
 
 /* A barra da toalha, na onda do selo (passo 76 e fundo 11, na escala e na origem da cena), e o fio creme. */
 function Barra({ P }) {
@@ -31,7 +32,8 @@ function Barra({ P }) {
   )
 }
 
-export function useAbertura(nome, rotulo) {
+export function useAbertura(nome, rotulo, historia = false) {
+  const versao = VERSAO[historia ? 'historia' : nome]
   const quadro = React.useRef(null), caixa = React.useRef(null), motor = React.useRef(null), selo = React.useRef(null)
   const [P, setP] = React.useState(null)
   const [toca, setToca] = React.useState(false)
@@ -42,21 +44,21 @@ export function useAbertura(nome, rotulo) {
     const el = quadro.current
     const mede = () => {
       const w = el.clientWidth, h = el.clientHeight
-      if (w && h) setP((a) => (a && a.w === w && a.h === h ? a : { ...postura(VERSAO[nome], w, h), w, h }))
+      if (w && h) setP((a) => (a && a.w === w && a.h === h ? a : { ...postura(versao, w, h), w, h }))
     }
     mede()
-    const { cx, chao, s } = postura(VERSAO[nome], el.clientWidth, el.clientHeight)
+    const { cx, chao, s } = postura(versao, el.clientWidth, el.clientHeight)
     const abrindo = abrirNoSelo(el, cx, chao - 140 * s)
     if (abrindo) { selo.current = abrindo; el.dataset.selo = '' }
     const o = new ResizeObserver(mede)
     o.observe(el)
     return () => o.disconnect()
-  }, [nome])
+  }, [versao])
 
   React.useEffect(() => {
-    motor.current = ligarAbertura(caixa.current, nome, { aoTocar: setToca, aoDesistir: () => setFixa(true) }, selo.current)
+    motor.current = ligarAbertura(caixa.current, nome, { aoTocar: setToca, aoDesistir: () => setFixa(true) }, selo.current, historia ? quadro.current : undefined)
     return () => { motor.current.desliga(); motor.current = null; setToca(false); setParada(false) }
-  }, [nome])
+  }, [nome, historia])
   React.useEffect(() => { motor.current?.refaz() }, [P])
 
   const medidas = P ? { '--s': P.s, ...Object.fromEntries(['g', 'f', 'mesa', 'base', 'acao', 'barra', 'cx', 'chao'].map((k) => [`--${k}`, `${P[k]}px`])) } : undefined
