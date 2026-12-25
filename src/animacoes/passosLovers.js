@@ -92,7 +92,8 @@ export function ligarPassos(lista, trilho = false) {
     await Promise.race([aberturaPronta(), new Promise(r => vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); perto = true; r() } }, { rootMargin: '-4% 0px' }))])
     for (const o of cenas) {
       await folga(() => perto || fim); if (fim) return
-      const cede = emPartes(() => fim, 10, 0.6), cena = await M[CENAS[o.caixa.dataset.cena]](o.svg, cede); if (fim) return
+      // e para no meio, se a história da abertura voltar a andar
+      const parte = emPartes(() => fim, 10, 0.6), cede = async () => { await parte(); while (!perto && !fim && aberturaConta()) await new Promise(r => setTimeout(r, 80)) }, cena = await M[CENAS[o.caixa.dataset.cena]](o.svg, cede); if (fim) return
       o.cena = cena
       const palco = await M.palco(o.svg, o.tela, { ...o.cena, render: t => o.cena.render(t, t) }, { teto: 1e9, ja: 1e9, cede }) // `ja` sem limite: as figuras também se fazem em partes
       if (fim) return
