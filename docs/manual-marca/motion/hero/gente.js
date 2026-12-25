@@ -1,0 +1,50 @@
+// Três pessoas novas para a hero, na técnica do elenco v2: Ayo, Raul e Lis.
+// sorriso de quem está à vontade: dentes à mostra, menor que a gargalhada
+const menor = (fn, x, y) => (g, P, c) => fn(el(g, 'g', { transform: `scale(${x} ${y})` }), P, c);
+const sorriso = (g, P, [a, b]) => { forma(g, 'M-68 -24C-44 -21 -22 -25 -6 -24C2 -24 6 -22 12 -23C28 -25 44 -22 58 -26C56 8 34 33 -2 33C-40 33 -66 8 -68 -24Z', b); forma(g, 'M-68 -24C-44 -23 -22 -31 -6 -30C1 -29 5 -27 10 -28C24 -31 44 -25 58 -26L48 -10H-58Z', a); const d = 'M-58 -18C-34 -11 26 -11 50 -19C46 7 28 24 -2 24C-34 24 -55 6 -58 -18Z'; forma(g, d, ESCURO); const c = recorte(g, d); forma(c, 'M-64 -26H56V3C34 17 -38 17 -64 1Z', DENTE); pincel(g, [[-74, -34], [-77, -22], [-69, -10]], 4.6, P.f); };
+Object.assign(BOCA, { sorrisoLis: [menor(sorriso, .86, .84), BOCA.farta[1]], sorrisoAyo: [menor(BOCA.coracao[1], .96, .88), BOCA.farta[1]], sorrisoRaul: [menor(sorriso, .8, .7), BOCA.farta[1]] });
+/* ---------- cabelos ---------- */
+// black power redondo com faixa
+const blackPower = (c, faixa) => ({ g, tras, p, F }) => {
+  const [b, s, l] = c; const dt = gomos('M40 -160L-70 60L-150 104C-206 78 -240 10 -238 -70C-236 -170 -150 -250 -30 -250Z', 40, { raio: .56, semente: 5, fecha: true }); corpo(tras, dt, b, s, [14, -10], { k: .8 }); cachos(tras, 'M-60 -200C-160 -210 -232 -140 -232 -60C-232 10 -200 66 -156 92L-110 60V-120Z', c, 46, 7); g.append(p.orelha);
+  corpo(g, 'M-84 -110C-92 -70 -92 -38 -94 -4C-98 14 -104 24 -108 36C-116 30 -120 20 -122 6C-124 -6 -134 -18 -148 -14C-162 -10 -164 10 -160 40C-186 10 -200 -46 -188 -110Z', b, s, [10, -8], { k: .7 });
+  const t = p.caudas = el(g, 'g'), d = gomos('M126 -120C-20 -160 -140 -110 -196 -50C-240 -90 -268 -150 -264 -216C-256 -334 -150 -414 -20 -414C96 -412 184 -340 188 -250C190 -190 160 -140 126 -120Z', 46, { raio: .56, varia: .3, semente: 12, fecha: true }); corpo(t, d, b, s, [22, -18], { k: .85 }); p.luz.push(luzAlta(t, d)); cachos(t, d, c, 52, 14);
+  const f1 = 'M126 -98C70 -134 -8 -132 -72 -102C-112 -82 -148 -52 -180 -16C-198 -46 -206 -84 -206 -122C-180 -176 -110 -214 -20 -216C62 -218 116 -196 132 -166C134 -140 132 -120 126 -98Z'; projeta(g, F, f1, [-2, 14], p.P.f, { borra: 12, k: .7 }); corpo(g, f1, faixa, TOM[faixa], [17, -11], { k: .85 }); const q = recorte(g, f1); riscos(q, [[[-190, -60], [-110, -134], [-10, -168], [126, -140]], [[-176, -122], [-90, -178], [20, -198], [110, -184]]], 8, TOM[faixa], { pico: .4 }); pincel(q, [[-176, -46], [-104, -114], [-10, -142], [122, -120]], 5, LUZ[faixa], { at: { opacity: .8 } });
+  p.brinco = el(g, 'g'); corpo(p.brinco, selo(-122, 104, 34, 11), 'amarelo', TOM.amarelo, [5, -5], { k: .4 }); forma(p.brinco, oval(-122, 104, 11), COR.magenta); risco(p.brinco, 'M-122 58V74', 'amarelo', 6);
+};
+// chapéu de palha de aba larga, com o cabelo curto por baixo
+const chapeuPalha = ([b, s, l], fita) => ({ g, tras, p, r, F }) => {
+  const dt = gomos('M-20 -200C-120 -206 -190 -150 -188 -60C-186 -4 -170 40 -136 64L-70 30L40 -150Z', 32, { raio: .54, semente: 5, fecha: true }); corpo(tras, dt, b, s, [12, -8], { k: .75 }); g.append(p.orelha);
+  corpo(g, gomos('M-80 -120C-90 -76 -90 -40 -94 -6C-98 20 -100 44 -104 62C-114 56 -120 38 -122 14C-124 -6 -134 -18 -148 -14C-164 -8 -164 10 -160 40C-184 8 -196 -40 -188 -120Z', 26, { raio: .5, semente: 4, fecha: true }), b, s, [10, -8], { k: .7 });
+  const t = p.caudas = el(g, 'g', { }), aba = (dy = 0) => `M-272 ${-74 + dy}C-250 ${-126 + dy} -150 ${-168 + dy} 0 ${-172 + dy}C120 ${-174 + dy} 226 ${-160 + dy} 238 ${-128 + dy}C244 ${-96 + dy} 150 ${-84 + dy} 40 ${-88 + dy}C-90 ${-92 + dy} -180 ${-46 + dy} -236 ${-38 + dy}C-268 ${-36 + dy} -280 ${-52 + dy} -272 ${-74 + dy}Z`; projeta(g, F, aba(0), [-2, 30], p.P.f, { borra: 16, k: .85 }); g.append(t);
+  const cop = 'M-176 -100C-196 -180 -190 -270 -140 -300C-96 -324 -58 -300 -24 -306C20 -318 78 -322 104 -286C130 -246 134 -190 132 -136C40 -170 -90 -150 -176 -100Z'; corpo(t, cop, 'creme', TOM.creme, [22, -16], { k: .95 }); const q = recorte(t, cop); pincel(q, [[-130, -290], [-60, -262], [20, -274], [96, -300]], 16, TOM.creme, { pico: .5 }); for (let i = 0; i < 7; i++) pincel(q, [[-200, -150 - i * 24], [-90, -196 - i * 24], [30, -212 - i * 22], [140, -196 - i * 20]], 3, TOM.creme, { ini: 1, fim: 1, at: { opacity: .8 } });
+  const ft = 'M-180 -118C-90 -168 40 -188 133 -154V-198C40 -232 -92 -214 -188 -162Z'; corpo(t, ft, fita, TOM[fita], [14, -8], { k: .8 });
+  const a = aba(0); corpo(t, a, 'creme', TOM.creme, [16, -12], { k: .95 }); const w = recorte(t, a); for (let i = 0; i < 5; i++) pincel(w, [[-266, -62 - i * 9], [-150, -104 - i * 12], [0, -112 - i * 13], [236, -112 - i * 10]], 3, TOM.creme, { ini: 1, fim: 1, at: { opacity: .85 } }); pincel(t, [[-262, -78], [-180, -128], [-60, -156], [40, -164]], 7, '#FFFFFF', { pico: .5 });
+};
+// repartido no meio, trança grossa caindo no ombro e flor na orelha
+const trancaLado = (c, flor) => ({ g, tras, p }) => {
+  const [b, s, l] = c; p.cabelo = tras; corpo(tras, 'M-20 -248C-150 -248 -210 -160 -204 -50C-200 40 -186 96 -150 124L-60 60L60 -120Z', b, s, [14, -10], { k: .8 });
+  const t = el(g, 'g'), d = 'M116 -78C106 -116 86 -138 56 -148C12 -136 -48 -104 -84 -64C-100 -40 -106 0 -112 40C-120 80 -140 112 -168 128C-206 90 -214 20 -208 -50C-202 -176 -118 -252 -10 -252C76 -250 130 -186 132 -96C134 -64 130 -36 126 -12C126 -40 122 -60 116 -78Z'; corpo(t, d, b, s, [18, -12], { k: .85 }); p.luz.push(luzAlta(t, d)); const q = recorte(t, d);
+  riscos(q, [[[54, -156], [-28, -152], [-108, -90], [-150, 40]], [[52, -170], [-50, -200], [-144, -120], [-182, 30]], [[52, -190], [-30, -234], [-140, -190], [-196, -60]], [[50, -150], [-8, -126], [-70, -84], [-104, -10]], [[-124, 20], [-146, 70], [-176, 110]], [[64, -158], [92, -148], [116, -110], [126, -60]]], 7, l, { ini: .4, fim: .3, at: { opacity: .75 } }); pincel(q, [[-180, -96], [-126, -168], [-46, -204], [16, -208]], 20, l, { pico: .5, at: { opacity: .35 } });
+  p.orelha.style.display = 'none'; p.solta = el(g, 'g'); tranca(p.solta, [[-158, 96], [-196, 190], [-176, 300], [-196, 410], [-184, 500]], 62, c, { anel: [.93] });
+  const fl = el(g, 'g', { transform: 'translate(-118 -38) rotate(-12)' }); corpo(fl, selo(0, 0, 50, 7), flor, TOM[flor], [-7, -7], { k: .85 }); corpo(fl, oval(0, 0, 15), 'amarelo', TOM.amarelo, [-3, -3], { k: .5 }); for (let i = 0; i < 7; i++) { const a = i * .8976 + .45; pincel(fl, [[20 * Math.cos(a), 20 * Math.sin(a)], [34 * Math.cos(a), 34 * Math.sin(a)]], 4, TOM[flor]); }
+};
+/* ---------- roupas ---------- */
+const camisaFlor = (g, P, h) => { camisa('amarelo')(g, P, h); const c = recorte(g, TRONCO(h)); [[-120, 470], [-60, 560], [-130, 640], [70, 470], [150, 420], [120, 560], [190, 520], [60, 650], [180, 640], [-330, 420], [-270, 480], [-340, 540], [-280, 600]].forEach(([x, y], i) => { forma(c, selo(x, y, 21, 6, i), i % 3 ? 'magenta' : 'roxo'); forma(c, oval(x, y, 6), 'creme'); }); };
+const cruzada = cor => (g, P, h) => {
+  colo(g, P, h); const d = 'M-206 318C-250 334 -288 352 -314 384C-346 424 -354 490 -358 570L-352 1000H226C240 760 242 600 228 488C218 414 190 356 122 322C96 390 40 446 -26 480C-104 440 -170 390 -206 318Z'; projeta(g, TRONCO(h), d, [2, 0], P.f, { borra: 12, k: .7 }); corpo(g, d, cor, TOM[cor], [22, -14], { k: .85, caixa: [-360, 316, 230, 760] });
+  corpo(g, 'M122 322C96 390 40 446 -26 480C-70 512 -140 550 -230 580L-232 632C-120 600 10 544 70 484C120 430 150 390 156 344Z', cor, TOM[cor], [12, 12], { k: .7 }); vinco(g, [[[-262, 400], [-236, 470], [-244, 560]], [[-120, 600], [-90, 660], [-104, 720]], [[170, 420], [150, 500], [160, 580]], [[40, 540], [60, 610], [50, 690]]], TOM[cor], 11);
+};
+Object.assign(ROUPA, { malhaAyo: malha('creme', 'magenta'), camisaFlor, cruzadaLis: cruzada('laranja') });
+/* ---------- fichas ---------- */
+Object.assign(ELENCO, {
+  // Ayo: vinte e poucos, maçã cheia, olho grande, riso aberto
+  ayo: { roupa: 'malhaAyo', porte: .97, tez: 'cacau', macio: 1, pesc: -4, corado: 1.4, batom: ['#8E1440', '#D43A6A'], cabelo: blackPower(FIO.preto, 'magenta'), osso: OSSO.cheio, manga: { cor: 'creme', barra: 'magenta' },
+    molde: { y: [-240, -57, 4, 66, 108, 184], x: [1.02, 1.04, 1.08, 1.13, 1.06, .94] }, olho: { w: 65, h: 33, incl: 5, dobra: 7, traco: 9, cil: 1, gato: 8, arco: [.78, 1, .88], ri: 'arco', cor: '#4A1C0B', fundo: .72 }, a2: [-2, 0], nariz: ['botao', 1.12], boca: ['sorrisoAyo', .84, .72, -6], sobr: { a: [[30, -38], [4, -49], [-24, -48], [-44, -35]], b: [[-18, -39], [2, -49], [18, -47], [29, -36]], w: 12 } },
+  // Raul: sessenta e tantos, rosto comprido, barba branca aparada, olho que sorri
+  raul: { roupa: 'camisaFlor', porte: 1.04, tez: 'canela', homem: 1, macio: 1, encova: 1, orelha: 1.12, pesc: 4, corado: 1.1, batom: ['#8E4A34', '#B8705A'], barba: barbaCurta(['#F4E6D4', '#D0AE8C', '#FFFFFF']), cabelo: chapeuPalha(FIO.prata, 'magenta'), osso: OSSO.largo, manga: { cor: 'amarelo', barra: 'roxo' },
+    molde: { y: [-232, -55, 2, 82, 130, 212], x: [1, 1, 1.02, 1.06, 1.08, 1.06] }, olho: { w: 54, h: 26, incl: 0, dobra: 6, pesado: 1, traco: 7.5, bolsa: 1, arco: [.96, .96, .66], ri: 'arco', cor: '#4A2410', fundo: .72 }, a2: [-3, 0], nariz: ['comprido', .9], boca: ['sorrisoRaul', .8, .74, -4], sobr: { a: [[32, -31], [6, -43], [-22, -47], [-46, -37]], b: [[-20, -32], [2, -43], [17, -44], [29, -35]], w: 17, cor: '#F0E0CC' }, marcas: ELENCO.prateada.marcas },
+  // Lis: trinta e poucos, rosto oval, olho verde, sardas leves
+  lis: { roupa: 'cruzadaLis', porte: .96, tez: 'leite', macio: 1, pesc: -6, corado: 1.5, sardas: '#CF8E62', batom: ['#B3203A', '#E8566A'], cabelo: trancaLado(FIO.castanho, 'magenta'), osso: OSSO.cheio, manga: { cor: 'laranja', barra: 'creme' },
+    molde: { y: [-244, -58, 5, 72, 114, 200], x: [1, 1.01, 1.03, 1.06, 1, .88] }, olho: { w: 61, h: 30, incl: 2, dobra: 8, traco: 8, cil: 1, arco: [.82, 1, .86], ri: 'arco', cor: '#3C7A5A', luz: '#86BE86', fundo: .72 }, a2: [-2, 0], nariz: ['gota', .96], boca: ['sorrisoLis', .78, .66, -6], sobr: { a: [[30, -37], [4, -46], [-24, -46], [-44, -34]], b: [[-18, -38], [2, -46], [18, -44], [29, -34]], w: 12, cor: '#4A1D0C' } },
+});

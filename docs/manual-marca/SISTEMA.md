@@ -44,7 +44,8 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | Bloco | Estado | No site hoje | Nome de sistema ao promover |
 |---|---|---|---|
 | B1 Cabeçalho e menu | Regra · no site | `src/components/nav.jsx`, `MobileMenu.jsx`, `MobileTabBar.jsx` | já é do sistema |
-| B2 Herói com a forma | Regra · na Home | `pages/home/secoes/Abertura.jsx` · `.hm-abre--forma` · `<scw-forma>` | `scw-heroi-forma` |
+| B2 Herói com a forma | Regra · em Tenho uma casa e Quero patrocinar (saiu da Home em 25/12) | `blocos/HeroiForma.jsx` · `<scw-forma>` | `scw-heroi-forma` |
+| Abertura desenhada | Regra · na Home e em Quero participar (Wilker, 25/12) | `blocos/Abertura.jsx` + `animacoes/aberturas.js`: uma cena de ponta a ponta; o título num tamanho só, no céu, e as ações na toalha; desenho em `docs/manual-marca/motion/hero/` | `scw-cenario` |
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
 | B5 Mosaico | Regra · sem uso no site desde 24/12 (dado não leva foto) | `blocos/Mosaico.jsx` · `useMosaico`, `GaleriaCard` (cada card de foto é um carrossel com barrinha) | `scw-mosaico` |
@@ -77,7 +78,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
 | Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio (`Estante`, `Abas`, `Resultado`) | só resultados, sem outros blocos |
-| Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
+| Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | Abertura desenhada, B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
 | Contato `/contato` | B18 (seis assuntos), B12, B13 em balão | busca ao lado do título |
 
 Ordem sugerida: **Quero participar** primeiro (é a que converte e a que mais reaproveita), depois **Sweet Awards**, **Edições** e **Edição**, **Curiosidades** e **Marca**, **O festival em Natal**, **Contato**. Em cada uma, os blocos "Ponto de partida" são mostrados ao Wilker antes de virar regra.

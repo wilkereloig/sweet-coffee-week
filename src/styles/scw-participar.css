@@ -1,62 +1,6 @@
 /* Quero participar (Wilker, 22/12/2026): a escolha e as duas páginas. Casas é
    ciano; marcas é amarelo, a cor que cada porta já tem na Home. */
 
-/* Entrada: uma tela, título de um lado e duas portas. */
-.qp-entrada { display: grid; grid-template-columns: minmax(330px, 30fr) 70fr; min-height: max(640px, 100svh); background: var(--scw-choco); color: var(--scw-creme); }
-.qp-entrada__texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 180px clamp(20px, 2.4vw, 44px) 48px var(--scw-trilho); padding-left: max(24px, 5vw); }
-.scw-raiz .qp-entrada h1 { margin: 0; font-size: clamp(40px, 4vw, 76px); text-wrap: balance; }
-.qp-entrada h1 em { color: var(--scw-ciano); font-style: italic; }
-.qp-entrada__lead { max-width: 24ch; margin: 24px 0 0; font: 400 clamp(18px, 1.45vw, 23px)/1.45 var(--scw-font-texto); text-wrap: balance; }
-.qp-entrada__painel { display: grid; gap: 0; margin: clamp(32px, 6vh, 72px) 0 0; font: 400 16px/1.45 var(--scw-font-texto); }
-.qp-entrada__painel a { justify-self: start; }
-
-.scw-raiz .qp-portas { display: flex; margin: 0; padding: 0; list-style: none; container-type: inline-size; }
-/* As portas começam abaixo do cabeçalho: o menu nunca cai sobre a foto. */
-@media (min-width: 1001px) { .scw-raiz .qp-portas { margin-top: 132px; } }
-.scw-raiz .qp-portas > .qp-porta { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--scw-choco); transition: flex-grow 900ms cubic-bezier(.45, .05, .25, 1) 60ms; }
-.qp-porta--casas { background: var(--scw-ciano); }
-.qp-porta--marcas { background: var(--scw-amarelo); }
-.qp-porta__foto { position: relative; overflow: hidden; }
-/* A foto já tem a largura da porta aberta e o texto, a da estreita: nada dá zoom nem muda de linha. */
-.scw-raiz .qp-porta__foto img { position: absolute; top: 0; left: 50%; width: calc(100cqw * 1.18 / 2.18); max-width: none; height: 100%; object-fit: cover; translate: -50% 0; }
-.qp-porta__texto { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: calc(100cqw / 2.18); min-height: 292px; padding: clamp(24px, 2.4vw, 40px); }
-.scw-raiz .qp-porta h2 { margin: 0; max-width: 13ch; font: 900 clamp(28px, 2.7vw, 48px)/1.04 var(--scw-font-slab); text-wrap: balance; }
-.qp-porta p { max-width: 30ch; margin: 0 0 10px; font: 400 clamp(17px, 1.25vw, 20px)/1.45 var(--scw-font-texto); text-wrap: balance; }
-.qp-porta .scw-bt { margin-top: auto; }
-/* Sem encolher no clique: o transform prenderia o ::after no botão e o clique na foto se perderia. */
-.scw-raiz .qp-porta .scw-bt:active { transform: none; }
-.qp-porta .scw-bt::after { content: ''; position: absolute; inset: 0; }
-/* No mouse o botão vira chocolate: o amarelo do botão claro sumia na porta amarela. */
-@media (hover: hover) { .scw-raiz .qp-porta .scw-bt:hover { background: var(--scw-choco); color: var(--scw-creme); --bt-ic2: var(--scw-amarelo); } }
-/* Lado a lado, título e texto ocupam duas linhas nas duas portas: fotos, títulos, textos e botões na mesma linha. */
-@media (min-width: 1001px) {
-  .scw-raiz .qp-porta :is(h2, p) { min-height: 2lh; }
-  .scw-raiz .qp-porta--casas h2 { max-width: 9ch; }
-}
-@media (hover: hover) and (min-width: 1001px) { .scw-raiz .qp-portas > .qp-porta:is(:hover, :has(:focus-visible)) { flex-grow: 1.18; } }
-.qp-porta:has(:focus-visible) { outline: 4px solid var(--scw-choco); outline-offset: -8px; }
-.qp-porta .scw-bt:focus-visible { outline: none; }
-
-/* Celular: o título e as duas portas na mesma tela, foto ao lado do texto. */
-@media (max-width: 1000px) {
-  .qp-entrada { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; min-height: 0; }
-  .qp-entrada__texto { display: contents; }
-  /* O véu do cabeçalho escurecia o título, e aqui o fundo já é chocolate. */
-  body:has(.qp-entrada) .scw-header:not(.is-rolado) .scw-header__veu { display: none; }
-  .scw-raiz .qp-entrada h1 { padding: 166px var(--scw-trilho) 0; font-size: clamp(34px, 9.4vw, 60px); }
-  .qp-entrada__lead { max-width: none; margin: 10px 0 18px; padding: 0 var(--scw-trilho); font-size: 17px; }
-  .qp-portas { order: 1; }
-  .qp-entrada__painel { order: 2; margin: 0; padding: 20px var(--scw-trilho) 24px; }
-  .scw-raiz .qp-portas { flex-direction: column; }
-  .scw-raiz .qp-portas > .qp-porta { flex: 1 0 auto; grid-template: minmax(212px, 1fr) / 34% minmax(0, 1fr); }
-  .scw-raiz .qp-porta__foto img { left: 0; width: 100%; translate: none; }
-  .qp-porta__texto { width: auto; min-height: 0; justify-content: center; gap: 8px; padding: 18px 16px 18px 18px; }
-  .scw-raiz .qp-porta h2 { font-size: clamp(23px, 6.2vw, 40px); }
-  .qp-porta p { margin: 0 0 4px; font-size: 16px; line-height: 1.35; }
-  .qp-porta .scw-bt { margin-top: 0; padding: 0 18px 0 12px; gap: 8px; }
-}
-@media (prefers-reduced-motion: reduce) { .scw-raiz .qp-portas > .qp-porta { transition: none; } }
-
 /* As duas páginas */
 .qp-marcas { --scw-pagina: var(--scw-amarelo); --scw-pagina-destaque: var(--scw-amarelo); }
 .qp-casas { --scw-pagina-destaque: var(--scw-ciano); }

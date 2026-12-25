@@ -1,9 +1,7 @@
 import React from 'react'
 import { destaqueEdicao, destaqueValido } from '../../../data/destaqueEdicao'
-import { proximaEdicao as PROX } from '../../../data/proximaEdicao'
-import { festivalFacts as F } from '../../../data/festivalFacts'
-import { fotoAte, fotosHome } from '../../../data/imageLibrary'
-import { HeroiForma } from '../../../components/blocos/HeroiForma'
+import { fotoAte } from '../../../data/imageLibrary'
+import { useAbertura } from '../../../components/blocos/Abertura'
 import { ABERTURA as T } from '../../../data/conteudo/home'
 import { FotoAcervo } from '../../../components/FotoAcervo'
 import { Seta } from '../../../components/Seta'
@@ -13,7 +11,7 @@ import ScwIcon from '../../../components/IconeSite'
 /* ============================================================================
    01 Abertura — dois modos, uma decisão só: `destaqueValido()`.
    · sem destaque válido (o estado normal): abertura do FESTIVAL, permanente e
-     completa — o que é, um caminho, e registros reais de combos de várias edições;
+     completa — a cena desenhada de Natal servida à mesa, o que é e dois caminhos;
    · com destaque válido (ligado desde 13/10/2026): a EDIÇÃO assume a abertura
      — tema em lettering oficial, período, uma frase e as ações; tema e datas
      vêm de proximaEdicao.js — e o resto da Home segue igual, logo abaixo.
@@ -21,42 +19,33 @@ import ScwIcon from '../../../components/IconeSite'
    A classe `.scw-abre` fica nos dois modos — scw-motion.css coreografa por ela.
    ========================================================================= */
 
-const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1)
-const temTexto = (v) => typeof v === 'string' && v.trim().length > 0
-
-/* Ficha da reestruturação (site cinza, 12/12): edições, anos e a última
-   edição; sem número de marcas na Home. A próxima edição só entra quando
-   proximaEdicao.js tiver o mês (campo null não aparece, A4). */
-const FICHA = [
-  [T.ficha.edicoes, F.editions.value],
-  [T.ficha.anos, F.years.value],
-  PROX.mes
-    ? [T.ficha.proxima, PROX.periodo || maiuscula(PROX.mes)]
-    : F.lastEdition.tema ? [T.ficha.ultima, `${F.lastEdition.tema}, ${F.lastEdition.periodo.split(' de ').slice(1).join(' de ') || F.lastEdition.ano}`] : null,
-].filter(Boolean)
-
 export function Abertura({ ir, rolarPara, destaque = destaqueEdicao }) {
   return destaqueValido(destaque)
     ? <AberturaDestaque d={destaque} ir={ir} rolarPara={rolarPara} />
     : <AberturaFestival ir={ir} rolarPara={rolarPara} />
 }
 
+/* Desenho no lugar da foto (Wilker, 25/12/2026): a seção inteira é uma cena. A frase tem o mesmo tamanho e a
+   mesma cor nas três linhas ("tem que estar na mesma hierarquia"), em pé na borda da mesa; "Natal à mesa"
+   cai palavra por palavra. Bloco e medidas: components/blocos/Abertura.jsx. CSS: styles/telas/home-a.css. */
 function AberturaFestival({ ir, rolarPara }) {
-  /* Registros reais de combos, de várias edições (imageLibrary.js). */
-  const fotos = React.useMemo(() => fotosHome('heroiCombos').filter(Boolean), [])
+  const { quadro, P, medidas, cena, pausa } = useAbertura('servida', T.cena)
+  const [o, festival, ...resto] = T.titulo.antes.trim().split(' ')
   return (
-    <HeroiForma
-      id="hm-abre-titulo"
-      fotos={fotos}
-      titulo={<>{T.titulo.antes}<em className="scw-abre__enfase">{T.titulo.destaque}</em>{T.titulo.depois}</>}
-      lead={T.lead}
-      ficha={FICHA}
-      recorte=".scw-abre__forma"
-      acoes={<>
-        <Botao desenho="laco" className="d-edicoes" href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
-        <Botao desenho="cafe" claro href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>
-      </>}
-    />
+    <section className="hm-abre" data-tela="" data-mo-fora aria-labelledby="hm-abre-titulo">
+      <div ref={quadro} className="scw-quadro" style={medidas} data-linhas={P?.linhas} data-curto={P?.curto || undefined}>
+        {cena}
+        <h1 id="hm-abre-titulo"><span>{o} {festival}</span> <span>{resto.join(' ')}</span> <em>{(T.titulo.destaque + T.titulo.depois).split(' ').map((p, i) => <React.Fragment key={p}>{i > 0 && ' '}<i style={{ '--i': i }}>{p}</i></React.Fragment>)}</em></h1>
+        <div className="hm-abre__acao">
+          <p>{T.lead}</p>
+          <div className="hm-abre__botoes">
+            <Botao desenho="laco" className="d-mesma" href="/edicoes" onClick={ir('/edicoes')}>{T.acaoPrincipal}</Botao>
+            <Botao desenho="combo" className="d-festival" href="#festival" onClick={rolarPara('festival')}>{T.acaoSecundaria}</Botao>
+            {pausa}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 

@@ -4,43 +4,52 @@
    (blocos/Pessoas): o componente importa este arquivo.
    ========================================================================= */
 
-/* ---------------------------------------------------------------- Herói com a forma */
-.scw-raiz .hm .scw-heroi-forma { padding-top: clamp(150px, 21svh, 216px); }
-.scw-raiz .hm .scw-heroi-forma .scw-abre__titulo { margin-top: 0; }
-@media (min-width: 1000px) {
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__texto { max-width: min(720px, 41vw); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__titulo { font-size: clamp(38px, min(4.8vw, 9.4svh), 92px); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__lead { margin-top: clamp(14px, 2.8svh, 28px); font-size: clamp(17px, min(1.4vw, 2.7svh), 23px); }
-  .scw-raiz .hm .scw-heroi-forma .scw-acoes { margin-top: clamp(18px, 3.8svh, 40px); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__ficha { margin-top: clamp(18px, 4svh, 44px); padding-top: clamp(14px, 2.6svh, 26px); }
-  /* O quadro da foto é a seção inteira; a forma mora dentro dele. */
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__forma { --lado: max(84vw, 1080px, 128svh); inset: 0; width: auto; aspect-ratio: auto; transform: none; }
-  .scw-raiz .hm .scw-heroi-forma scw-forma { left: 45vw; top: calc(50% - var(--lado) / 2); width: var(--lado); height: var(--lado); }
+/* ------------------------------------------------------------ Abertura: Natal servida à mesa
+   A frase é uma só, no mesmo tamanho (Wilker, 25/12), em pé na borda da mesa; texto e botões na toalha.
+   --f, --base, --acao… vêm da conta da cena (components/blocos/Abertura.jsx). */
+.scw-raiz .hm .hm-abre[data-tela][data-tela] { height: var(--tela); min-height: 356px; padding: 0; overflow: hidden; background: var(--scw-choco); }
+.scw-raiz .hm-abre h1 { position: absolute; left: var(--g); bottom: calc(100% - var(--base) - .28em); max-width: none; margin: 0; color: var(--scw-choco); font: 900 var(--f)/.96 var(--scw-font-slab); letter-spacing: -.03em; white-space: nowrap; }
+.hm-abre h1 :is(span, em) { display: block; }
+.hm-abre [data-linhas='2'] h1 span, .hm-abre [data-linhas='1'] h1 :is(span, em) { display: inline; }
+.scw-raiz .hm-abre h1 em { color: inherit; font-style: italic; }
+.hm-abre h1 i { display: inline-block; transform-origin: 50% 92%; animation: hm-pousa 620ms cubic-bezier(.3, .7, .3, 1) calc(var(--ja, 240ms) + var(--i) * 115ms) both; }
+.hm-abre__acao { position: absolute; left: var(--g); top: calc(var(--mesa) + 5px * var(--s)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(12px, 2.2svh, 24px); width: calc(var(--cx) - 476px * var(--s) - var(--g)); height: calc(var(--barra) - var(--mesa) - 30px * var(--s)); }
+.scw-raiz .hm-abre__acao p { max-width: 27em; margin: 0; color: var(--scw-creme); font: 700 clamp(18.7px, min(1.5vw, 2.6svh), 28px)/1.3 var(--scw-font-texto); text-wrap: pretty; }
+.hm-abre__botoes { display: flex; align-items: center; gap: 12px; }
+.hm-abre :is(.hm-abre__acao p, .scw-bt) { animation: hm-sobe 700ms cubic-bezier(.2, .8, .2, 1) calc(var(--ja, 240ms) + 480ms) backwards; }
+.scw-raiz .hm-abre .scw-bt { flex: none; white-space: nowrap; }
+.scw-raiz .hm-abre .scw-bt:focus-visible { outline-color: var(--scw-creme); }
+.hm-abre [data-selo] { --ja: 860ms; } /* na primeira página, espera o selo abrir */
+@keyframes hm-pousa { 0% { opacity: 0; transform: translateY(-1.1em) rotate(-5deg); } 12% { opacity: 1; } 46% { transform: translateY(0) scale(1.05, .86); } 68% { transform: translateY(-.05em) scale(.985, 1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes hm-sobe { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+/* Os botões e a pausa cabem antes do prato da fatia. */
+@media (max-width: 1360px) { .hm-abre__botoes { gap: 8px; } .scw-raiz .hm-abre .scw-bt { padding: 0 18px 0 12px; } }
+@media (max-width: 1240px) { .scw-raiz .hm-abre .scw-bt { height: 48px; padding: 0 16px; font-size: 15px; } .scw-raiz .hm-abre .scw-bt .ic-duplo { display: none; } }
+/* Celular: a frase abre em cima, o bolo no meio e os botões embaixo. A pausa fica no céu, na linha da logo. */
+@media (max-width: 999px) and (max-aspect-ratio: 13/10) {
+  .hm-abre__acao { top: var(--acao); justify-content: flex-start; gap: 14px; width: calc(100% - 2 * var(--g)); height: auto; }
+  .scw-raiz .hm-abre__acao p { font-size: clamp(18.7px, 4.6vw, 24px); line-height: 1.28; text-wrap: balance; }
+  .hm-abre [data-curto] .hm-abre__acao p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* sem lugar: fica para o leitor de tela */
+  .hm-abre .scw-cenario__pausa { position: absolute; right: 0; top: calc(56px - var(--acao)); }
+  .scw-raiz .hm-abre .scw-bt { height: 50px; }
 }
-/* Celular: a foto ocupa o que o texto deixa livre e termina na onda. O quadro
-   começa 56 px acima da tela: sobra o fundo, e a comida desce para a vista. */
-@media (max-width: 999px) {
-  .scw-raiz .hm .scw-heroi-forma[data-tela] { display: flex; flex-direction: column; padding-top: 0; }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__forma { position: relative; inset: auto; order: 0; flex: 1 1 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: end; justify-items: center; width: auto; min-height: 196px; margin: -56px calc(var(--scw-trilho) * -1) 0; aspect-ratio: auto; }
-  .scw-raiz .hm .scw-heroi-forma scw-forma { width: 182vw; height: 182vw; }
-  .scw-raiz .hm .scw-heroi-forma > .scw-pausa-fotos { position: relative; inset: auto; order: 1; flex: none; align-self: flex-end; margin-top: -44px; }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__texto { order: 2; flex: none; margin-top: 12px; }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__titulo { font-size: clamp(32px, min(9.2vw, 5.8svh), 72px); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__lead { margin-top: clamp(8px, 1.6svh, 18px); font-size: clamp(16px, min(4.2vw, 2.5svh), 22px); line-height: 1.42; }
-  .scw-raiz .hm .scw-heroi-forma .scw-acoes { gap: 8px; margin-top: clamp(12px, 2.2svh, 26px); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__ficha { gap: 8px clamp(18px, 5vw, 48px); margin-top: clamp(12px, 2.2svh, 26px); padding-top: clamp(10px, 1.8svh, 20px); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__ficha dd { margin-top: 5px; }
-}
+@media (max-width: 900px) { .scw-raiz .hm .hm-abre[data-tela][data-tela] { height: calc(var(--tela) - 76px - 22px - var(--scw-safe-b, 0px) - max(0px, var(--scw-aviso-h, 0px) - 22px)); } } /* deixa ver o começo da próxima; com o aviso de cookies, encolhe */
 @media (max-width: 520px) {
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__ficha { grid-template-columns: auto auto minmax(0, 1fr); }
-  .scw-raiz .hm .scw-heroi-forma .scw-abre__ficha > div:last-child:nth-child(odd) { grid-column: auto; }
-  .scw-raiz .hm .scw-heroi-forma .scw-bt { height: 48px; padding: 0 12px; font-size: 15px; }
-  .scw-raiz .hm .scw-heroi-forma .scw-acoes { gap: 6px; }
-  .scw-raiz .hm .scw-heroi-forma .scw-bt .ic-duplo { display: none; } /* as duas ações na mesma linha */
+  .hm-abre__botoes { gap: 6px; }
+  .scw-raiz .hm-abre .scw-bt { padding: 0 12px; font-size: 16px; } /* as duas ações na mesma linha */
 }
-@media (max-width: 385px) {
-  .scw-raiz .hm .scw-heroi-forma .scw-bt { padding: 0 10px; }
+@media (max-width: 385px) { .scw-raiz .hm-abre .scw-bt { padding: 0 10px; font-size: 15px; } }
+@media (max-width: 345px) { .scw-raiz .hm-abre .scw-bt { padding: 0 9px; font-size: 13.5px; } }
+/* Celular deitado: vira a do computador, baixa. */
+@media (max-width: 999px) and (min-aspect-ratio: 13/10) {
+  .scw-raiz .hm .hm-abre[data-tela][data-tela] { height: max(calc(100svh - 76px - var(--scw-aviso-h, 0px)), 216px); min-height: 0; }
+  .scw-raiz .hm-abre__acao p { font-size: 16px; }
+  .scw-raiz .hm-abre .scw-bt { height: 44px; }
+  .hm-abre .scw-cenario__pausa { position: absolute; left: 124px; top: calc(34px - var(--mesa) - 5px * var(--s)); }
 }
+@media (max-width: 999px) and (min-aspect-ratio: 13/10) and (max-height: 430px) { .scw-raiz .hm-abre__acao p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 720px) and (min-aspect-ratio: 13/10) { .scw-raiz .hm-abre .scw-bt { padding: 0 10px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .scw-raiz .hm-abre :is(h1 i, .hm-abre__acao p, .scw-bt) { animation: none; } }
 
 /* ----------------------------------------------------------------------------
    Daqui para baixo, só o computador. No celular a Home se lê descendo o dedo, sem

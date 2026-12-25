@@ -23,6 +23,30 @@
 }
 
 @media (min-width: 1000px) { .scw-heroi-forma > .scw-pausa-fotos { bottom: calc(20px + var(--scw-aviso-h, 0px)); } }
+/* Abertura desenhada (Wilker, 25/12): blocos/Abertura.jsx. O céu, a mesa e a barra da toalha são daqui; o desenho
+   entra por cima, no mesmo lugar. As medidas (--mesa, --barra, --s…) vêm da conta da própria cena. */
+.scw-quadro { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.scw-cenario { --ceu: var(--scw-amarelo); position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--ceu) calc(var(--mesa) - 4px * var(--s)), #FF6BA6 0, #FF6BA6 calc(var(--mesa) + 5px * var(--s)), var(--scw-magenta) 0); }
+.scw-cenario--sentados { --ceu: var(--scw-roxo); }
+.scw-cenario--sentados[data-parada] { --ceu: var(--scw-roxo) calc(var(--chao) - 266px * var(--s)), #7A54B0 0, #7A54B0 calc(var(--chao) - 259px * var(--s)), #371661 0, #371661; } /* o mar */
+.scw-cenario :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.scw-cenario > svg:not(.scw-cenario__barra) { visibility: hidden; }
+.scw-cenario canvas { opacity: 0; transition: opacity 320ms var(--mo-ease); }
+.scw-cenario[data-pronta] canvas { opacity: 1; }
+.scw-cenario__barra { fill: var(--scw-roxo); }
+.scw-cenario--sentados .scw-cenario__barra { fill: var(--scw-ciano); }
+.scw-cenario__fio { fill: none; stroke: var(--scw-creme); }
+/* Na Home do celular a seção seguinte começa em creme: a barra vira a renda dela. */
+@media (max-width: 900px) { .scw-cenario--servida .scw-cenario__barra { fill: var(--scw-creme); } }
+@media (max-width: 900px) and (max-aspect-ratio: 13/10) { .scw-cenario--servida .scw-cenario__barra { z-index: 1; } }
+.scw-raiz .scw-cenario img { position: absolute; max-width: none; height: auto; animation: moSurge 420ms var(--mo-ease) both; }
+.scw-cenario__pausa { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 78%, transparent); color: var(--scw-creme); cursor: pointer; animation: moSurge 420ms var(--mo-ease) both; }
+.scw-raiz .scw-cenario__pausa:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; }
+body:has(.scw-quadro) .scw-guia-seta { display: none; } /* os botões já levam à próxima tela */
+body:has(.scw-quadro) .scw-header { pointer-events: none; } /* no celular a pausa fica na linha da logo; logo e menu seguem clicáveis */
+body:has(.scw-quadro) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; } /* o véu escurecia o céu */
+@media (prefers-reduced-motion: reduce) { .scw-cenario canvas { transition: none; } .scw-raiz :is(.scw-cenario img, .scw-cenario__pausa) { animation: none; } }
+
 /* Forma fluida do selo como recorte de foto (Wilker, 11/12): gigante, na
    metade direita, cortada pela borda da seção. O texto fica acima dela. */
 .scw-heroi-forma { position: relative; overflow: hidden; }

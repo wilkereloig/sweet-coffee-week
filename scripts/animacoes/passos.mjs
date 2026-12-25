@@ -6,20 +6,28 @@
    guia-postura   só a conta de onde fica cada coisa nela, que o texto da página também usa
    guia-cenas     as quatro cenas do app do Guia: carimbo, pedido recebido, caixa de docinhos e migalhas
    guia-quadro    só o enquadramento delas, que as telas também usam
-   Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas. */
+   hero-servida   a abertura da Home: Natal servida em cima de um bolo
+   hero-sentados  a abertura de Quero participar: três pessoas à mesa e a xícara de quem chega
+   hero-postura   só a conta de onde fica cada coisa nas duas, que o título e os botões também usam
+   Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
+   Mudou uma das duas aberturas: `quadros-aberturas.mjs`. */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url)), motion = raiz + 'docs/manual-marca/motion/'
 const TRACO = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'etapas-home/etapas.js', 'pessoas/aprovado/v2/elenco.js', 'pessoas/aprovado/v2/retratos.js', 'pessoas/aprovado/v2/novos.js', 'pessoas/aprovado/v2/gestos.js']
-const FILME = ['filme-home/pessoas.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'filme-home/filme.js', 'passos-lovers/objetos.js']
+const PALCO = ['filme-home/pessoas.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'filme-home/filme.js']
+const FILME = [...PALCO, 'passos-lovers/objetos.js']
 const SAIDAS = [
   { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
   { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
   { nome: 'guia-postura', exporta: 'posturaProva, QUADRO_PROVA', fontes: ['guia-prova/postura.js'], solto: true },
   { nome: 'guia-cenas', exporta: 'palco, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
+  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js'] },
+  { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },
+  { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
 ]
 
 const ler = f => readFileSync(motion + f, 'utf8')

@@ -45,13 +45,14 @@ const medir = () => {
   for (const [i, t] of telas.entries()) {
     const id = `${i} ${t.id || t.getAttribute('aria-labelledby') || nome(t)}`
     const r = t.getBoundingClientRect()
-    const livre = leitura && !!t.closest('[data-leitura]') && !t.matches('.scw-heroi-forma')
+    const livre = leitura && !!t.closest('[data-leitura]') && !t.matches('.scw-heroi-forma, .hm-abre')
     if (livre && t.querySelector('.scw-faixa:not(.edx-gal__faixa), [role="tablist"]')) saida.push({ tela: id, erro: 'leitura no celular com galeria ou aba' })
     if (r.height > vh + 2 && !livre) saida.push({ tela: id, altura: true, erro: `altura ${Math.round(r.height)} > ${vh}` })
     let fundo = 0; let topo = 1e9
     for (const e of t.querySelectorAll('h1,h2,h3,h4,p,a,button,img,video,li,dd,dt,input,textarea,figcaption')) {
       if (!visivel(e)) continue
       const c = e.getBoundingClientRect()
+      if (c.width < 2) continue // só para leitor de tela
       const faixa = e.parentElement.closest('.scw-faixa')
       if (faixa) { const f = faixa.getBoundingClientRect(); if (c.right > f.right + 2 || c.left < f.left - 2) continue }
       if (!e.matches('img,video')) { fundo = Math.max(fundo, c.bottom - r.top); topo = Math.min(topo, c.top - r.top) }

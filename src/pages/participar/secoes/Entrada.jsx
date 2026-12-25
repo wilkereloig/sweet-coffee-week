@@ -1,36 +1,42 @@
 import React from 'react'
-import { FotoAcervo } from '../../../components/FotoAcervo'
-import { Botao } from '../../../components/Botao'
+import IconeSCW from '../../../components/IconeSCW'
+import IconeSite from '../../../components/IconeSite'
+import { useAbertura } from '../../../components/blocos/Abertura'
 import { ENTRADA as T, PERGUNTAS } from '../../../data/conteudo/queroParticipar'
-import { fotosQueroParticipar } from '../../../data/imageLibrary'
 
-/* A escolha: uma tela só. O título de um lado e duas portas da mesma altura,
-   cada uma com a sua cor (a mesma que segue na página dela) e a foto real
-   daquela gente. No mouse a porta se abre devagar, como na Home. */
-const FOTOS = fotosQueroParticipar('portas')
-
+/* A escolha: uma tela só, a mesa à noite (Wilker, 25/12/2026). Os dois lugares ficam postos na toalha, ao
+   lado da xícara que chega; quem está à mesa olha para o mouse e, no teclado, para o lugar em foco.
+   Bloco e medidas: components/blocos/Abertura.jsx. CSS: styles/telas/participar.css. */
 export function Entrada({ ir }) {
   const jp = PERGUNTAS.jaParticipou
+  const { quadro, P, medidas, cena, pausa, olhar } = useAbertura('sentados', T.cena)
   return (
-    <section className="qp-entrada" data-tela="" data-mo-fora aria-labelledby="qp-titulo">
-      <div className="qp-entrada__texto">
-        <h1 id="qp-titulo" className="scw-h1">{T.titulo.antes}<em>{T.titulo.destaque}</em>{T.titulo.depois}</h1>
-        <p className="qp-entrada__lead">{T.lead}</p>
-        <p className="qp-entrada__painel">{jp.texto} <a className="scw-saiba" href="/painel/">{jp.painel}</a></p>
+    <section className="qp-entrada" data-tela="" data-mo-fora aria-labelledby="qp-titulo" data-linhas={P?.linhas} style={medidas}>
+      <div className="qp-entrada__palco">
+        <div ref={quadro} className="scw-quadro">
+          {cena}
+          <div className="qp-entrada__texto">
+            <h1 id="qp-titulo">{T.titulo.antes} <em>{T.titulo.destaque}</em>{T.titulo.depois}</h1>
+            <p>{T.lead}</p>
+          </div>
+          <ul className="qp-lugares">
+            {T.portas.map((p, n) => (
+              <li key={p.id}>
+                <a className={`qp-lugar qp-lugar--${p.id}`} href={p.rota} onClick={ir(p.rota)} onFocus={() => olhar(n ? -0.3 : -0.9)}>
+                  <span className="qp-lugar__prato"><IconeSCW nome={p.icone} cor="var(--scw-choco)" cor2="var(--miolo)" tamanho="100%" /></span>
+                  <span className="qp-lugar__texto"><strong>{p.titulo}</strong> <span>{p.texto}</span></span>
+                  <IconeSite nome="seta-direita" tamanho={24} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {pausa}
+        </div>
       </div>
-      <ul className="qp-portas">
-        {T.portas.map((p) => (
-          <li key={p.id} className={`qp-porta qp-porta--${p.id}`}>
-            <div className="qp-porta__foto"><FotoAcervo foto={FOTOS[p.id]} papel="cheia" prioridade /></div>
-            <div className="qp-porta__texto">
-              <h2>{p.pergunta}</h2>
-              <p>{p.texto}</p>
-              {/* O clique vale na porta inteira (::after do link). */}
-              <Botao desenho={p.icone} claro href={p.rota} onClick={ir(p.rota)}>{p.botao}</Botao>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="qp-entrada__pe">
+        <p>{T.publico}</p>
+        <p>{jp.texto} <a className="scw-saiba" href="/painel/">{jp.painel}</a></p>
+      </div>
     </section>
   )
 }

@@ -19,15 +19,14 @@ export const ABERTURA = {
      FESTIVAL (o destaque de edição está desligado). Frase curta que diz o que o
      festival é para a cidade; casas e Sweet Lovers entram no lead. */
   titulo: { antes: 'O festival que põe ', destaque: 'Natal à mesa', depois: '.' },
-  lead:
-    'A cada edição, um tema. Cafeterias, docerias e restaurantes criam combos só para ele, o público prova e avalia, e Natal vira a cidade mais doce\u00a0do\u00a0Brasil.',
+  lead: 'A cada edição, um tema. As casas criam um combo só para ele, e a cidade sai para\u00a0provar.',
+  cena: 'Desenho de Natal servida em cima de um bolo, com o mar, o Morro do Careca, as casas e os coqueiros. Na frente, uma fatia com uma jangada, duas coxinhas e um café.',
   acaoPrincipal: 'Conhecer as edições',
   acaoSecundaria: 'Como funciona',
   /* A legenda existe para ninguém ler as fotos como material da próxima
      edição: são registros da Lovers (2026.1). */
   /* Espaços inquebráveis em volta do ponto: a linha nunca começa com ele. */
   legenda: 'Registros da edição Lovers · 2026',
-  ficha: { edicoes: 'Edições', anos: 'Anos', ultima: 'Última edição', proxima: 'Próxima edição' },
   /* Modo destaque: o caminho para o resto da Home continua à vista. */
   destaqueSecundaria: 'Conhecer o festival',
 }

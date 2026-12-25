@@ -36,7 +36,7 @@ export function ParticiparPage({ path = '/participar', navigate }) {
   }, [qual])
   const Pagina = PAGINAS[qual] || Entrada
   return (
-    <div ref={raiz} className={`scw-pg scw-pg--participar${qual ? ` qp-${qual}` : ''}`} data-leitura={qual ? '' : undefined}>
+    <div ref={raiz} className={`scw-pg scw-pg--participar${qual ? ` qp-${qual}` : ''}`} data-leitura="">
       <Pagina key={qual || 'entrada'} ir={ir} />
     </div>
   )

@@ -22,7 +22,6 @@
 @media (max-width: 999px) and (max-height: 600px) { .scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__forma { min-height: 150px; } }
 .scw-raiz .qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { max-width: 7.1em; } /* "onde a cidade" numa linha */
 @media (max-width: 999px) { .scw-raiz .qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(38px, min(12.6vw, 7.6svh), 96px); } }
-@media (min-width: 1000px) { .scw-raiz :is(.hm, .qp-marcas) .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(54px, min(5.9vw, 13svh), 150px); } } /* "Natal à mesa." inteiro, sem tocar a foto */
+@media (min-width: 1000px) { .scw-raiz .qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(54px, min(5.9vw, 13svh), 150px); } }
 @media (max-width: 999px) and (max-height: 600px) { .scw-raiz .scw-pg--participar.qp-marcas .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__forma { min-height: 150px; } }
 @media (max-width: 420px) and (max-height: 600px) { .scw-raiz .scw-pg--participar.qp-marcas .scw-heroi-forma .scw-acoes > :nth-child(n+2) { display: none; } } /* iPhone SE: só a ação principal */
-@media (max-width: 999px) { .scw-raiz .hm .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-abre__titulo { font-size: clamp(38px, min(13vw, 8svh), 96px); } } /* "Natal à mesa." dentro da margem */

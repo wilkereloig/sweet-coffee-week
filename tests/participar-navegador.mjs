@@ -69,7 +69,7 @@ async function caminho ([w, h]) {
   const rota = () => new URL(p.url()).hash.replace('#', '') || new URL(p.url()).pathname
   const foco = () => p.evaluate(() => [document.activeElement?.tagName, scrollY])
   await p.goto(`${BASE}/participar`)
-  await p.click('.qp-porta--casas .qp-porta__foto', { force: true }) // a porta inteira é o link
+  await p.click('.qp-lugar--casas .qp-lugar__prato') // o lugar inteiro é o link; sem `force`: espera a cena abrir até ele
   await p.waitForSelector('.qp-casas')
   await p.waitForTimeout(150)
   confere(rota() === '/participar/casas', `${w}: a porta das casas levou a ${rota()}`)

@@ -402,19 +402,6 @@ const fotoEdicao = (code, n, assunto) => ({
 })
 
 const HOME = {
-  /* Herói: um combo real de cada uma das 17 edições, mais três (Wilker, 23/12/2026:
-     "foto de todas as edições, de vários combos"). Escolhidos no corte da forma, com
-     os itens à vista e sem personagem de terceiro. A ordem alterna épocas e cores. */
-  heroiCombos: [
-    /* `foco` = centro do combo na foto (0 a 1): é o que a forma põe à vista em cada tela. */
-    ...[
-      ['2019.1/10', .44, .57], ['2017.1/09', .5, .4], ['2026.1/03', .5, .52], ['2018.2/09', .5, .63], ['2020.1/07', .5, .6],
-      ['2016/08', .55, .5], ['2023/09', .5, .72], ['2017.2/11', .5, .5], ['2022/11', .5, .72], ['2019.2/05', .42, .55],
-      ['2021.2/02', .55, .62], ['2018.1/05', .48, .5], ['2024/11', .5, .6], ['2016/05', .5, .5], ['2025/12', .5, .66],
-      ['2019.2/07', .48, .5], ['2021.1/10', .5, .7], ['2020.1/05', .5, .58], ['2020.2/12', .5, .6],
-    ].map(([f, x, y]) => ({ ...fotoEdicao(...f.split('/'), 'Combo'), foco: [x, y] })),
-    { src: '/images/awards-2026-2/jolie-cafe-patisserie-combo.webp', alt: 'Combo da Jolie Café Pâtisserie na edição Cartoon 2026 do Sweet & Coffee Week', foco: [.5, .55] },
-  ],
   /* 03 Em registros — a casa do depoimento, com os prêmios. */
   /* Portas (crítica 12/12): cada público com a sua foto real, no lugar do ícone. */
   portas: {
@@ -930,16 +917,11 @@ export function kitTemaEdicao(slug) {
   return Object.hasOwn(KITS_TEMA_EDICAO, slug) ? KITS_TEMA_EDICAO[slug] : null
 }
 
-/** Fotos das seções da Home (`heroiCombos` · `combo` · `jolie` · `mosaico` · `edicoes` · `premio`). */
+/** Fotos das seções da Home (`combo` · `jolie` · `mosaico` · `edicoes` · `premio`). */
 /* Quero participar (14/12/2026): só foto real, cada uma num lugar só da página.
    Casas com a equipe e os prêmios no herói; o público da Lovers no mosaico. */
 const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
 const QUERO_PARTICIPAR = {
-  /* A escolha (Wilker, 22/12): gente de casa participante × o palco com a marca do parceiro. */
-  portas: {
-    casas: { src: '/images/participantes-lojas/06.jpg', alt: 'Dupla da Caroli Douces na loja, durante o Sweet & Coffee Week', position: 'center 30%' },
-    marcas: { src: '/images/momentos/10.jpg', alt: 'Participantes comemorando no palco do Sweet & Coffee Week, com a marca do parceiro no telão', position: 'center 40%' },
-  },
   heroi: [
     { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 45%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe de uma casa participante com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },
@@ -1022,6 +1004,14 @@ export function fotosGuia(id) {
 /** Imagens paradas da abertura do Guia (`lado` = pc ou cel): `src` antes da animação,
     `fim` para quem pede menos movimento. Geradas por scripts/animacoes/quadros-prova.mjs. */
 export const cenaGuia = (lado) => ({ src: `/images/guia/prova-${lado}.webp`, fim: `/images/guia/prova-${lado}-fim.webp` })
+
+/** Último quadro das duas aberturas desenhadas, para quem não recebe a animação (blocos/Abertura.jsx).
+    x, y, w = onde a imagem entra, na medida da cena. Geradas por scripts/animacoes/quadros-aberturas.mjs. */
+const CENAS_ABERTURA = {
+  servida: { pc: { x: -448, y: -470, w: 810 }, cel: { x: -388, y: -450, w: 808 } },
+  sentados: { pc: { x: -470, y: -746, w: 1110 }, cel: { x: -469, y: -660, w: 1109 } },
+}
+export const cenaAbertura = (nome, lado) => ({ src: `/images/aberturas/${nome}-${lado}.webp`, ...CENAS_ABERTURA[nome][lado] })
 
 /** As duas portas do Painel SCW (AccessDialog). */
 const FOTOS_ACESSO = {

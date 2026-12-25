@@ -1,0 +1,27 @@
+# Aberturas desenhadas: Home e Quero participar
+
+Aprovadas pelo Wilker em 25/12/2026 ("As duas entram"). A A abre a Home; a B abre Quero participar. Versões anteriores em `_v1/` e `_v2/`.
+
+**A regra das duas:** a abertura é uma cena só, de ponta a ponta. A mesa magenta atravessa a tela, o título fica em pé no céu, as ações ficam na toalha e a barra da toalha, na onda do selo, já é a passagem para a seção seguinte. O texto é texto de verdade.
+
+**O título tem um tamanho e um peso só** (Wilker, 25/12: "O festival que põe Natal à mesa tem que estar na mesma hierarquia"). Na Home, também uma cor só; "Natal à mesa" se distingue apenas pelo itálico.
+
+## A · A cidade servida (Home)
+Dia, céu amarelo. O texto aparece na hora; a cena chega depois.
+
+1. A mesa sobe e a boleira pousa.
+2. O bolo cresce; a calda azul vira o mar; o Morro do Careca brota e o creme vira a duna.
+3. Casinhas, coqueiros e sol; café e coxinhas; a fatia do mar salta para o prato com a jangada.
+4. Depois fica viva: vapor, ondas e, de tempos em tempos, uma lufada que balança coqueiros e jangada.
+
+## B · A cidade senta à mesa (Quero participar)
+Noite de festa, céu roxo, com um cordão de luzes. Lis, Raul e Ayo chegam com o doce, a bebida e o salgado; a quarta xícara desliza para quem vê; os três brindam. Depois respiram, piscam e olham para o mouse ou para o lugar em foco no teclado.
+
+## Celular
+Desenhado à parte: título inteiro no alto, cena no meio, ações na toalha, acima da barra de abas. Em tela baixa o texto de apoio da Home fica só para o leitor de tela.
+
+## Onde mexer
+- `comum.js`, função `postura`: todas as medidas, usadas pela cena e pelo texto do site.
+- `servida.js` (A), `sentados.js` e `gente.js` (B): o desenho e o movimento.
+- Mudou algo: `npm run animacoes` (refaz `src/animacoes/hero-*.gerado.js`) e `node scripts/animacoes/quadros-aberturas.mjs` (refaz a imagem parada, para economia de dados e aparelho lento). Teste: `npm run test:aberturas`.
+- No site: `src/components/blocos/Abertura.jsx` e `src/animacoes/aberturas.js`. `cena.html` mostra a cena sozinha, para desenhar.
