@@ -1,14 +1,14 @@
 import React from 'react'
-import { FotoAcervo } from '../../../components/FotoAcervo'
 import { PAGINA } from '../../../data/conteudo/edicoes'
 import { ANOS } from '../acervo'
-import { ALBUM } from '../fotos'
+import { PASTA_CENARIO } from './Cenario'
+import { Objeto } from './Objeto'
 
 /*
- * RÉGUA DOS ANOS, no computador (Wilker, 25/12/2026: "melhorar"; os pontos não
- * diziam nada). Um trecho por edição, os do mesmo ano encostados sobre o ano. O da
- * edição em que se está abre e mostra o tema, na cor dela; nos outros, o mouse e o teclado
- * mostram o tema com a foto da edição antes de ir. Presa na base da tela.
+ * LINHA DOS ANOS, no computador. É uma vitrine (Wilker, 25/12/2026, depois de reprovar os pontos e os traços
+ * coloridos: "não gosto, melhorar"): cada edição é o objeto desenhado do tema dela, pousado na prateleira, com o
+ * ano na beira. O da edição em que se está cresce e mostra o tema por escrito; nos outros, o mouse e o teclado
+ * mostram o tema com o cenário da edição antes de ir. Presa na base da tela.
  * No celular quem faz esse papel é Troca.jsx.
  */
 const CHEGA = 140 // o mouse só de passagem não abre a prévia
@@ -38,8 +38,8 @@ export const Regua = React.forwardRef(function Regua({ atual, ir }, ref) {
         {ANOS.map(({ ano, edicoes }) => (
           <li key={ano} style={{ '--n': edicoes.length }} data-n={edicoes.length} data-aqui={edicoes.some((e) => e.code === atual) ? '' : undefined}>
             {edicoes.map((e) => (
-              <a key={e.code} data-cor={e.cor} href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={clicar(e.code)} onPointerEnter={mostrar(e)} onFocus={mostrar(e)} onBlur={esconder}>
-                <i aria-hidden="true"><b>{e.tema}</b></i>
+              <a key={e.code} href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={clicar(e.code)} onPointerEnter={mostrar(e)} onFocus={mostrar(e)} onBlur={esconder}>
+                <Objeto code={e.code} /><b aria-hidden="true">{e.tema}</b>
               </a>
             ))}
             <span aria-hidden="true">{ano}</span>
@@ -48,7 +48,7 @@ export const Regua = React.forwardRef(function Regua({ atual, ir }, ref) {
       </ol>
       {vista && (
         <div className="ed-previa" data-aberta={aberta ? '' : undefined} style={{ '--x': `${vista.x}px` }} aria-hidden="true">
-          <figure><FotoAcervo key={vista.e.code} foto={ALBUM[vista.e.code]} papel="miniatura" alt="" prioridade /></figure>
+          <figure><img key={vista.e.code} src={`${PASTA_CENARIO}/${vista.e.code}-mini.webp`} alt="" width="480" height="360" decoding="async" /></figure>
           <b>{vista.e.tema}</b>
         </div>
       )}

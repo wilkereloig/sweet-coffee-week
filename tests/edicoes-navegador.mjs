@@ -88,7 +88,7 @@ async function tela ([w, h, reduz]) {
         const painel = e.querySelector('.ed-painel:not([hidden])')
         const abas = e.querySelector('.ed-abas-ed').getBoundingClientRect()
         const nome = aba.id.replace('aba-', '')
-        const fim = Math.max(...[...painel.querySelectorAll('h3, p, li, button, figure, img')].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect().bottom))
+        const fim = Math.max(...[...painel.querySelectorAll('h3, p, li, button, figure, img')].filter((x) => x.getClientRects().length && !x.matches('.pp-edicoes-cenario img')).map((x) => x.getBoundingClientRect().bottom)) // a imagem do cenário passa do quadro, que a corta
         if (e.offsetHeight > innerHeight + 1) ruins.push(`${nome} altura ${e.offsetHeight}`)
         if (scrollY !== y) ruins.push(`${nome} rolou ${scrollY - y}`)
         if (abas.top < 0 || abas.bottom > regua.top + 1) ruins.push(`${nome} abas fora da vista`)

@@ -2,10 +2,10 @@
    Quatro animações de "Como funciona" (Wilker 24/12, no lugar das fotos): o caso
    d'O Maestro Café na Lovers, desenhado por código e pintado em <canvas>.
    O que sai pela borda de um card entra no seguinte (coração, copo, estrelas).
-   A história toca uma vez; depois a cena só respira. No computador os quatro
-   contam uma história só; no celular (`trilho`) quem conduz é a rolagem: ela diz
-   até onde a história vai, a cena corre até lá sem passar do ritmo natural e o
-   texto entra e sai com a cena. Voltar a rolagem volta a história.
+   Quem conduz é a rolagem (`trilho`): ela diz até onde a história vai, a cena
+   corre até lá sem passar do ritmo natural e o texto entra e sai com a cena.
+   Voltar a rolagem volta a história. Sem altura para prender a tela, os quatro
+   ficam lado a lado e contam uma história só, uma vez.
    Clicar repete. Fora da tela nada é desenhado; com movimento reduzido fica o
    quadro final. O desenho mora em docs/manual-marca/motion/ (npm run animacoes).
    ========================================================================= */
@@ -48,7 +48,7 @@ export function ligarPassos(lista, trilho = false) {
   const conta = (o, espera = 0) => { o.t = -espera; o.anda = true; liga() }
   const historia = () => { if (contou) return; contou = true; let ini = 0; cenas.forEach((o, i) => { if (i) ini += cenas[i - 1].cena.liga.sai + 0.05 - o.cena.liga.entra; conta(o, ini) }) }
 
-  /* CELULAR: a seção fica presa enquanto a rolagem passa pelos quatro passos (home.css, `data-trilho`). */
+  /* A seção fica presa enquanto a rolagem passa pelos quatro passos (home.css, `data-trilho`). */
   const secao = lista.closest('section')
   const guia = !trilho ? null : (() => {
     const li = cenas.map(o => o.caixa.closest('li')), titulo = secao.querySelector('.pp-cabeca'), marcas = [...secao.querySelectorAll('[data-marca]')]
@@ -70,7 +70,7 @@ export function ligarPassos(lista, trilho = false) {
       const agora = X + '|' + E
       if (agora !== dito) {
         dito = agora; secao.style.setProperty('--x', X.toFixed(4))
-        li.forEach((el, i) => { const v = i - X; el.style.setProperty('--d', Math.max(-1, Math.min(1, v)).toFixed(4)); el.style.setProperty('--v', (lim(1 - Math.abs(v) * 1.6) * (i ? 1 : E)).toFixed(3)) })
+        li.forEach((el, i) => { const v = i - X; el.toggleAttribute('data-vez', Math.abs(v) < .5); el.style.setProperty('--d', Math.max(-1, Math.min(1, v)).toFixed(4)); el.style.setProperty('--v', (lim(1 - Math.abs(v) * 1.6) * (i ? 1 : E)).toFixed(3)) })
       }
       cenas.forEach((o, i) => {
         o.vista = Math.abs(i - X) < .995; if (!o.cena) return
@@ -105,11 +105,14 @@ export function ligarPassos(lista, trilho = false) {
         w = a; h = b; clearTimeout(espera); espera = setTimeout(async () => { if (fim) return; await o.palco.assa(Math.max(0, o.t)); pinta(o) }, 180)
       }); ro.observe(o.svg); vigias.push(ro)
     }
-    if (!calmo && lado()) vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); historia() } }, { threshold: 0.5 })
+    if (!calmo && !guia && lado()) vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); historia() } }, { threshold: 0.5 })
   }
   // o desenho só é baixado e montado quando a seção está a três telas de distância
   vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); monta().catch(erro => { if (import.meta.env.DEV && !fim) console.error(erro) }) } }, { rootMargin: '300% 0px' })
   const repete = e => { const o = cenas.find(c => c.caixa.contains(e.target)); if (!o?.palco || calmo) return; if (guia) o.t = 0; else conta(o) }
   lista.addEventListener('click', repete)
-  return () => { fim = true; window.removeEventListener('scroll', marca); vigias.forEach(v => v.disconnect()); lista.removeEventListener('click', repete); if (guia) { secao.removeAttribute('style'); cenas.forEach((o, i) => { const el = o.caixa.closest('li'); el.removeAttribute('style'); el.style.setProperty('--i', i) }) } }
+  // quem chega ao botão do último passo pelo teclado vê o último passo
+  const foca = e => { const i = cenas.findIndex(c => c.caixa.closest('li').contains(e.target)); if (guia && i > 0 && !e.target.closest('li').hasAttribute('data-vez')) secao.querySelectorAll('[data-marca]')[i - 1]?.scrollIntoView({ behavior: 'instant' }) }
+  lista.addEventListener('focusin', foca)
+  return () => { fim = true; window.removeEventListener('scroll', marca); vigias.forEach(v => v.disconnect()); lista.removeEventListener('click', repete); lista.removeEventListener('focusin', foca); if (guia) { secao.removeAttribute('style'); cenas.forEach((o, i) => { const el = o.caixa.closest('li'); el.removeAttribute('style'); el.style.setProperty('--i', i) }) } }
 }

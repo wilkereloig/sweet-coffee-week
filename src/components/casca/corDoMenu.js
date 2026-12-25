@@ -39,7 +39,7 @@ function corDaImagem(el, x, y) {
 const numeros = (c) => c.match(/[\d.]+/g)?.map(Number)
 export function fundoEm(x, y) {
   for (const el of document.elementsFromPoint(x, y)) {
-    if (el.closest('.scw-header, .scw-folha, .scw-folha-veu')) continue
+    if (el.closest('.scw-header, .scw-folha, .scw-folha-veu, .scw-guia-seta')) continue
     if (/^(IMG|CANVAS)$/.test(el.tagName)) { const c = corDaImagem(el, x, y); if (c) return c }
     const estilo = getComputedStyle(el), dito = estilo.getPropertyValue('--sob-menu').trim()
     if (dito) return hex(dito)

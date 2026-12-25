@@ -76,7 +76,7 @@ export function useAbertura(nome, rotulo, historia = false) {
         {historia && P && (
           <span className="scw-cenario__bolo" data-veio={veio || undefined}>
             {!foto && <i />}
-            <img src={BOLO_ABERTURA.src} alt="" fetchPriority="high" onLoad={() => setVeio(true)} onError={caiu.pronto} onAnimationEnd={caiu.pronto} style={lugar(BOLO_ABERTURA)} />
+            <img src={BOLO_ABERTURA.src} alt="" fetchpriority="high" onLoad={() => setVeio(true)} onError={caiu.pronto} onAnimationEnd={caiu.pronto} style={lugar(BOLO_ABERTURA)} />
           </span>
         )}
         {foto && <img src={foto.src} alt="" style={lugar(foto)} />}

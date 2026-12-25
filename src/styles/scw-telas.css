@@ -180,29 +180,25 @@ html[data-sem-encaixe][data-sem-encaixe][data-sem-encaixe] { scroll-snap-type: n
 
 /* ----------------------------------------------------------------------------
    Guia da navegação (GuiaTelas.jsx): a seta da abertura e a régua lateral.
-   A seta é a forma do selo, amarela (chocolate onde a página é amarela). A régua tem fundo chocolate translúcido.
+   A seta é só o ícone, na margem da página, embaixo dos botões; a cor vem de GuiaTelas.jsx. A régua tem fundo chocolate translúcido.
    -------------------------------------------------------------------------- */
 .scw-raiz .scw-guia-seta {
-  position: fixed; z-index: 40; left: 50%; bottom: calc(14px + var(--scw-base-ocupada, 0px) + var(--scw-aviso-h, 0px));
-  --seta-forma: var(--scw-amarelo); --seta: var(--scw-choco); --seta-lado: 54px;
-  display: grid; place-items: center; width: var(--seta-lado); height: var(--seta-lado); margin-left: calc(var(--seta-lado) / -2); padding: 0; border: 0; border-radius: 50%;
-  background: none; color: var(--seta); cursor: pointer;
-  transition: opacity 320ms var(--mo-ease), translate 320ms var(--mo-ease);
+  position: fixed; z-index: 40; left: var(--seta-x, var(--scw-trilho)); bottom: calc(14px + var(--scw-base-ocupada, 0px) + var(--scw-aviso-h, 0px));
+  display: grid; align-items: center; justify-items: start; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px;
+  background: none; color: var(--seta-cor, var(--seta-auto, var(--scw-choco))); cursor: pointer;
+  transition: opacity 320ms var(--mo-ease), translate 320ms var(--mo-ease), color 320ms var(--mo-ease);
 }
-.scw-guia-seta > * { grid-area: 1 / 1; }
-.scw-raiz .scw-guia-seta scw-forma { display: block; width: 100%; height: 100%; }
-/* Duas setas em fila dentro do miolo: uma sai por baixo enquanto a outra entra pelo alto. */
-.scw-guia-seta__cai { position: relative; z-index: 1; width: 46%; height: 62%; overflow: hidden; }
+/* Duas setas em fila: uma sai por baixo enquanto a outra entra pelo alto. */
+.scw-guia-seta__cai { position: relative; width: 22px; height: 28px; overflow: hidden; }
 .scw-guia-seta__cai i { position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--seta-desenho) center / 100% auto no-repeat; mask: var(--seta-desenho) center / 100% auto no-repeat; animation: scwGuia 2.6s var(--mo-ease) infinite; }
-.scw-raiz .scw-guia-seta { --seta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26' fill='none' stroke='%23000' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.2v19M3.4 14.2l8.6 8.4 8.6-8.4'/%3E%3C/svg%3E"); }
+.scw-raiz .scw-guia-seta { --seta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.2v19M3.4 14.2l8.6 8.4 8.6-8.4'/%3E%3C/svg%3E"); }
 .scw-guia-seta__cai i + i { animation-name: scwGuiaVem; }
 @keyframes scwGuia { 0%, 46% { translate: 0; } 74%, 100% { translate: 0 118%; } }
 @keyframes scwGuiaVem { 0%, 46% { translate: 0 -118%; } 74%, 100% { translate: 0; } }
 .scw-guia-regua__seta .ic { rotate: 90deg; }
-/* página amarela: a forma vira chocolate */
-body:is(.route-curiosidades) .scw-raiz .scw-guia-seta { --seta-forma: var(--scw-choco); --seta: var(--scw-amarelo); }
 .scw-raiz .scw-guia-seta[data-fora] { opacity: 0; translate: 0 12px; pointer-events: none; }
-.scw-guia-seta:focus-visible, .scw-guia-regua button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 2px; }
+.scw-guia-regua button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 2px; }
+.scw-guia-seta:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .scw-guia-regua {
   position: fixed; z-index: 40; right: 6px; top: 50%; translate: 0 -50%; display: none; flex-direction: column; align-items: center;
   padding: 8px 0 2px; border-radius: 16px; background: color-mix(in srgb, var(--scw-choco) 62%, transparent); color: var(--scw-creme);
@@ -222,9 +218,9 @@ body:is(.route-curiosidades) .scw-raiz .scw-guia-seta { --seta-forma: var(--scw-
 @media (prefers-reduced-motion: reduce) { .scw-guia-seta__cai i { animation: none; } .scw-guia-seta__cai i + i { display: none; } .scw-guia-seta, .scw-guia-regua, .scw-guia-regua li i { transition: none; } }
 /* No celular a seta mora na borda da barra de abas: não cobre botão nem texto. */
 @media (max-width: 900px) {
-  .scw-raiz .scw-guia-seta { bottom: calc(60px + var(--scw-safe-b) + var(--scw-aviso-h, 0px)); --seta-lado: 44px; z-index: 90; }
+  .scw-raiz .scw-guia-seta { bottom: calc(60px + var(--scw-safe-b) + var(--scw-aviso-h, 0px)); z-index: 90; }
 }
-@media (min-width: 901px) { .scw-raiz .scw-guia-seta { bottom: calc(10px + var(--scw-aviso-h, 0px)); } }
+@media (min-width: 901px) { .scw-raiz .scw-guia-seta { bottom: calc(var(--seta-pe, 10px) + var(--scw-aviso-h, 0px)); } }
 
 /* ----------------------------------------------------------------------------
    Menu sem sombra (Wilker, 24/12) e sem caixa (Wilker, 25/12): os ícones ficam

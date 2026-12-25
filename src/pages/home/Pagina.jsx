@@ -9,7 +9,7 @@ import '../../styles/telas/home-celular.css'
 import '../../styles/paginas/home.css'
 import { ligarPassos } from '../../animacoes/passosLovers'
 import { semEncaixe } from '../../hooks/semEncaixe'
-import { useCelular, useTrilho } from './useHome'
+import { useCelular, useHistoria } from './useHome'
 import { GaleriaPremiados } from './secoes/GaleriaPremiados'
 import { Abertura } from './secoes/Abertura'
 import { PodioGaleria } from './secoes/PodioGaleria'
@@ -38,12 +38,13 @@ const fora = { target: '_blank', rel: 'noopener noreferrer' }
 
 /* -------------------------------------------------------- 2 · como funciona ---
    As quatro animações aprovadas em 24/12 (src/animacoes/passosLovers), agora na 2ª tela.
-   Celular (Wilker, 25/12: "motion na rolagem, com os textos acompanhando"): a tela prende e a rolagem
-   passa de um passo ao outro, com o desenho na tela cheia e o texto junto; o botão chega com o último. */
+   Em toda tela (Wilker, 25/12: "motion na rolagem, com os textos acompanhando"; depois, no computador, "deve funcionar como
+   funciona no mobile"): a tela prende e a rolagem passa de um passo ao outro, com o desenho grande e o texto junto; o botão
+   chega com o último. */
 function ComoFunciona({ ir }) {
   const lista = React.useRef(null)
   const [visto, setVisto] = React.useState(false)
-  const trilho = useTrilho()
+  const trilho = useHistoria()
   React.useEffect(() => ligarPassos(lista.current, trilho), [trilho])
   React.useEffect(() => {
     const io = new IntersectionObserver((lista) => { const e = lista.at(-1); if (e.isIntersecting) { setVisto(true); io.disconnect() } }, { threshold: .2 })
@@ -59,10 +60,12 @@ function ComoFunciona({ ir }) {
         {C.passos.map((p, i) => (
           <li key={p.id} className={`hm-caminho__passo is-${p.id}`} style={{ '--i': i }}>
             <div className="hm-caminho__foto" data-cena={p.id} role="img" aria-label={p.cena} />
-            <div className="hm-caminho__fio" aria-hidden="true"><span className="hm-caminho__marco"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></span></div>
-            <h3>{i + 1}. {p.titulo}</h3>
-            <p>{p.texto}</p>
-            {trilho && i === C.passos.length - 1 && <div className="pp-home-passos__acao">{botao}</div>}
+            <div className="pp-home-passo__texto">
+              <div className="hm-caminho__fio" aria-hidden="true"><span className="hm-caminho__marco"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></span></div>
+              <h3>{i + 1}. {p.titulo}</h3>
+              <p>{p.texto}</p>
+              {trilho && i === C.passos.length - 1 && <div className="pp-home-passos__acao">{botao}</div>}
+            </div>
           </li>
         ))}
       </ol>

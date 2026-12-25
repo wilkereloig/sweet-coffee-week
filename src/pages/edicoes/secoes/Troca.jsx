@@ -2,13 +2,13 @@ import React from 'react'
 import IconeSite from '../../../components/IconeSite'
 import { useArrastarFechar } from '../../../hooks/useArrastarFechar'
 import { PAGINA } from '../../../data/conteudo/edicoes'
-import { ANOS, EDICOES } from '../acervo'
+import { EDICOES } from '../acervo'
+import { Objeto } from './Objeto'
 
 /*
  * TROCA DE EDIÇÃO NO CELULAR (Wilker, 25/12/2026: "muito ruim de navegar"), no lugar
- * da régua dos anos: o botão do meio diz em que edição se está e abre a folha com as
- * 17; de cada lado, a seta com o nome da edição para onde ela leva, no mesmo assunto.
- * No alto, a linha dos anos em miniatura mostra o ponto da história.
+ * da linha dos anos: o botão do meio diz em que edição se está, com o objeto desenhado dela, e
+ * abre a folha com as 17; de cada lado, a seta com o nome da edição para onde ela leva, no mesmo assunto.
  */
 const SAIDA = 260
 /* Nome comprido em duas linhas parecidas ("Sabores / da Infância"): assim o botão fica
@@ -49,7 +49,7 @@ function Folha({ atual, ir, fechar }) {
           {EDICOES.slice().reverse().map((e) => (
             <li key={e.code}>
               <a href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={(ev) => { sair(); if (atual === e.code) ev.preventDefault(); else ir(e.code)(ev) }}>
-                <span>{e.ano}</span><b>{e.tema}</b>
+                <Objeto code={e.code} /><span>{e.ano}</span><b>{e.tema}</b>
               </a>
             </li>
           ))}
@@ -73,12 +73,9 @@ export const Troca = React.forwardRef(function Troca({ atual, ir }, ref) {
     : <span aria-hidden="true" />)
   return (
     <nav ref={ref} className="ed-regua ed-troca" data-atual={achada >= 0 ? `${e.tema}, ${e.ano}` : undefined} aria-label={T.navegar}>
-      <span className="ed-troca__linha" aria-hidden="true">
-        {ANOS.map((a) => <span key={a.ano} style={{ '--n': a.edicoes.length }}>{a.edicoes.map((x) => <i key={x.code} data-cor={x.cor} data-aqui={x.code === e.code ? '' : undefined} />)}</span>)}
-      </span>
       {seta(EDICOES[i - 1], 'seta-esquerda', T.anterior)}
-      <button type="button" className="ed-troca__nome" data-cor={e.cor} aria-haspopup="dialog" aria-expanded={aberta} onClick={() => setAberta(true)}>
-        <b><Nome tema={e.tema} /></b>
+      <button type="button" className="ed-troca__nome" aria-haspopup="dialog" aria-expanded={aberta} onClick={() => setAberta(true)}>
+        <Objeto code={e.code} /><b><Nome tema={e.tema} /></b>
         <span className="scw-sr">, {T.onde(e.ano, i + 1, EDICOES.length)}. {T.folha}</span>
       </button>
       {seta(EDICOES[i + 1], 'seta-direita', T.proxima)}

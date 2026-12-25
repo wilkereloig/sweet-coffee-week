@@ -11,11 +11,8 @@ export { useContagem } from '../../hooks/useContagem'
 /* Celular e tablet em pé (até 900 px): só onde a divisão em telas muda, e CSS não alcança. */
 const CELULAR = '(max-width: 900px)'
 const ouvir = (avisar) => { const m = matchMedia(CELULAR); m.addEventListener('change', avisar); return () => m.removeEventListener('change', avisar) }
-/* Como funciona no celular: a rolagem conduz as animações. Tablet, tela deitada e movimento reduzido ficam com a lista. */
-const TRILHO = '(max-width: 700px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)'
-const ouvirTrilho = (avisar) => { const m = matchMedia(TRILHO); m.addEventListener('change', avisar); return () => m.removeEventListener('change', avisar) }
-export const useTrilho = () => React.useSyncExternalStore(ouvirTrilho, () => matchMedia(TRILHO).matches, () => false)
-/* Abertura contada pela rolagem: só onde a tela tem altura para prender a cena. Celular deitado e movimento reduzido ficam com a cena parada e a frase inteira. */
+/* Abertura e "Como funciona" contadas pela rolagem: só onde a tela tem altura para prender a cena. Tela muito baixa e movimento reduzido
+   ficam com a cena parada e a frase inteira, e com os quatro passos em lista. */
 const HISTORIA = '(min-height: 480px) and (prefers-reduced-motion: no-preference)'
 const ouvirHistoria = (avisar) => { const m = matchMedia(HISTORIA); m.addEventListener('change', avisar); return () => m.removeEventListener('change', avisar) }
 export const useHistoria = () => React.useSyncExternalStore(ouvirHistoria, () => matchMedia(HISTORIA).matches, () => false)

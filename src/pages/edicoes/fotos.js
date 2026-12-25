@@ -1,11 +1,11 @@
-/* Fotos do acervo que a página de Edições escolhe a dedo.
+/* Fotos do acervo que a página de Edições escolhe a dedo. A capa de cada edição é desenhada (secoes/Cenario.jsx).
    `reg` = registro numerado da edição; `combo` = o combo de uma casa. */
 import { editionCombos, editionPhotos } from '../../data/imageLibrary'
 
-export const reg = (code, n, position) => ({ ...editionPhotos(code)[n - 1], ...(position && { position }) })
-export const combo = (code, parte, position) => ({ ...editionCombos(code).find((f) => f.src.includes(parte)), ...(position && { position }) })
+const reg = (code, n, position) => ({ ...editionPhotos(code)[n - 1], ...(position && { position }) })
+const combo = (code, parte, position) => ({ ...editionCombos(code).find((f) => f.src.includes(parte)), ...(position && { position }) })
 
-/* A foto de cada edição no álbum da abertura e na prévia da régua, da mais nova à estreia. */
+/* A foto de cada edição no álbum da abertura e nas vizinhas do celular, da mais nova à estreia. */
 export const ALBUM = {
   '2026.2': combo('2026.2', 'casa-1190', '50% 66%'),
   '2026.1': combo('2026.1', 'paneer-patisserie', '50% 60%'),
