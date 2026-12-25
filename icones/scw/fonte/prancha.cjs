@@ -1,3 +1,4 @@
+// Histórico: montou a prancha de aprovação de 22/12. Ícone novo entra por somar.cjs.
 const fs=require('fs');const RR='F:/F2 Experience Dropbox/Criação ELOI Design/eloi-workspace/clientes/sweet-coffee-week',M=RR+'/docs/manual-marca';
 const {chromium,webkit}=require(RR+'/node_modules/playwright');const {css}=require('./base.cjs');
 global.window={};eval(fs.readFileSync('dez.js','utf8'));

@@ -107,6 +107,7 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
 .gd .gd-busca:focus-within { outline: 3px solid var(--scw-choco); }
 
 .gd .gd-ficha { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 2px solid var(--scw-filete); border-radius: 999px; background: none; font: 700 16px/1 var(--scw-font-ui); white-space: nowrap; transition: background-color var(--mo-rapido) var(--mo-ease), color var(--mo-rapido) var(--mo-ease), border-color var(--mo-rapido) var(--mo-ease); }
+.gd .gd-ficha > .ic:first-child { margin-left: -4px; }
 .gd .gd-ficha[aria-pressed=true] { background: var(--scw-choco); border-color: var(--scw-choco); color: var(--scw-creme); }
 @media (hover: hover) { .gd .gd-ficha:hover { border-color: var(--scw-choco); } }
 

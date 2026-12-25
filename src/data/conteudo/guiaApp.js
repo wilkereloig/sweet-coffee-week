@@ -51,10 +51,10 @@ export const DEMO = {
 
 export const TIPOS = [
   { id: 'Doceria', desenho: 'docinho-forminha', cor: 'magenta' },
-  { id: 'Cafeteria', desenho: 'coador', cor: 'marrom' },
+  { id: 'Cafeteria', desenho: 'cafeteira', cor: 'marrom' },
   { id: 'Confeitaria', desenho: 'bolo-andares', cor: 'roxo' },
   { id: 'Bolos', desenho: 'bolo-de-rolo', cor: 'laranja' },
-  { id: 'Padaria', desenho: 'pao-frances', cor: 'amarelo' },
+  { id: 'Padaria', desenho: 'cesta-paes', cor: 'amarelo' },
   { id: 'Sorveteria', desenho: 'taca-sorvete', cor: 'ciano' },
   { id: 'Chocolateria', desenho: 'barra-chocolate', cor: 'choco' },
   { id: 'Tapiocaria', desenho: 'tapioqueira', cor: 'magenta' },
@@ -62,18 +62,18 @@ export const TIPOS = [
 export const TIPO = Object.fromEntries(TIPOS.map((t) => [t.id, t]))
 
 export const OCASIOES = [
-  { id: 'Café da manhã', desenho: 'nascer-do-sol' },
+  { id: 'Café da manhã', desenho: 'cafe-da-manha' },
   { id: 'Café da tarde', desenho: 'bule' },
-  { id: 'Lanche', desenho: 'copo-viagem' },
-  { id: 'Aniversário', desenho: 'balao' },
+  { id: 'Lanche', desenho: 'sanduiche-natural' },
+  { id: 'Aniversário', desenho: 'chapeu-festa' },
   { id: 'Presente', desenho: 'presente' },
   { id: 'Casamento', desenho: 'aliancas' },
 ]
 
 export const SELOS = [
-  { id: 'potiguar', desenho: 'coco', nome: 'Doce potiguar', texto: 'Receita ou ingrediente do Rio Grande do Norte.' },
-  { id: 'nova', desenho: 'novo', nome: 'Casa nova', texto: 'Entrou no Guia no primeiro ano de portas abertas.' },
-  { id: 'festival', desenho: 'laco', nome: 'Casa do festival', texto: 'Já participou de edições do Sweet & Coffee Week.' },
+  { id: 'potiguar', desenho: 'caju', nome: 'Doce potiguar', texto: 'Receita ou ingrediente do Rio Grande do Norte.' },
+  { id: 'nova', desenho: 'casa-nova', nome: 'Casa nova', texto: 'Entrou no Guia no primeiro ano de portas abertas.' },
+  { id: 'festival', desenho: 'casa-festival', nome: 'Casa do festival', texto: 'Já participou de edições do Sweet & Coffee Week.' },
 ]
 export const SELO = Object.fromEntries(SELOS.map((s) => [s.id, s]))
 export const NOME_DO_SELO = Object.fromEntries(SELOS.map((s) => [s.id, s.nome]))
@@ -102,10 +102,10 @@ export const EXPLORAR = {
   tipo: 'Tipo de casa',
   para: 'Para quando',
   restricao: 'Restrição',
-  restricoes: [['Sem glúten', 'sem-gluten'], ['Sem lactose', 'sem-lactose'], ['Vegano', 'folha']],
+  restricoes: [['Sem glúten', 'sem-gluten'], ['Sem lactose', 'sem-lactose'], ['Vegano', 'broto']],
   notaRestricao: 'Segundo a própria casa. Se você tem alergia, confirme antes de pedir.',
   ambiente: 'Ambiente',
-  ambientes: ['Para sentar', 'Balcão', 'Ao ar livre', 'Pet friendly', 'Wi-fi'],
+  ambientes: [['Para sentar', 'cadeira'], ['Balcão', 'balcao'], ['Ao ar livre', 'guarda-sol'], ['Pet friendly', 'pata'], ['Wi-fi', 'wifi']],
   selo: 'Selos',
   ver: (n) => (n ? `Ver ${n} ${plural(n, 'casa', 'casas')}` : 'Nenhuma casa'),
   semGeo: 'Não deu para saber onde você está. A lista segue por bairro.',

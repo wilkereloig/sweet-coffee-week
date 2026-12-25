@@ -25,7 +25,7 @@ function filtrar(casas, f) {
 }
 
 const Ficha = ({ on, desenho, children, ...resto }) => (
-  <button type="button" className="gd-ficha" aria-pressed={on} {...resto}>{desenho && <IconeSCW nome={desenho} cor={on ? '#FEF0DD' : CHOCO} cor2={on ? '#FDBB1A' : DET} tamanho={24} />}{children}</button>
+  <button type="button" className="gd-ficha" aria-pressed={on} {...resto}>{desenho && <IconeSCW nome={desenho} cor={on ? '#FEF0DD' : CHOCO} cor2={on ? '#FDBB1A' : DET} tamanho={28} />}{children}</button>
 )
 const Grupo = ({ nome, nota, children }) => <fieldset className="gd-grupo"><legend>{nome}</legend><div>{children}</div>{nota && <p>{nota}</p>}</fieldset>
 
@@ -57,10 +57,10 @@ export default function Explorar({ dados, endereco, lista, alternar }) {
         <Ficha on={f.perto} desenho="pin" onClick={() => mudar('perto', !f.perto)}>{T.perto}</Ficha>
         <Ficha on={f.encomenda} desenho="caixa-bolo" onClick={() => mudar('encomenda', !f.encomenda)}>{T.encomenda}</Ficha>
       </div>
-      <Grupo nome={T.tipo}>{fichas('tipo', TIPOS.map((t) => [t.id]), (c) => [c.tipo])}</Grupo>
-      <Grupo nome={T.para}>{fichas('para', OCASIOES.map((o) => [o.id]), (c) => c.ocasioes)}</Grupo>
+      <Grupo nome={T.tipo}>{fichas('tipo', TIPOS.map((t) => [t.id, t.desenho]), (c) => [c.tipo])}</Grupo>
+      <Grupo nome={T.para}>{fichas('para', OCASIOES.map((o) => [o.id, o.desenho]), (c) => c.ocasioes)}</Grupo>
       <Grupo nome={T.restricao} nota={T.notaRestricao}>{fichas('rest', T.restricoes, (c) => c.restricoes)}</Grupo>
-      <Grupo nome={T.ambiente}>{fichas('amb', T.ambientes.map((a) => [a]), (c) => c.ambiente)}</Grupo>
+      <Grupo nome={T.ambiente}>{fichas('amb', T.ambientes, (c) => c.ambiente)}</Grupo>
       <Grupo nome={T.selo}>{fichas('selo', SELOS.map((s) => [s.id, s.desenho, s.nome]), (c) => c.selos)}</Grupo>
     </>
   )
