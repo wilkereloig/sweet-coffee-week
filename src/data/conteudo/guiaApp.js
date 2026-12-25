@@ -81,6 +81,8 @@ export const NOME_DO_SELO = Object.fromEntries(SELOS.map((s) => [s.id, s.nome]))
 export const INICIO = {
   titulo: 'O que vai ser hoje?',
   tipos: 'Tipos de casa',
+  cena: 'Um balcão com oito cenários que se revezam: baleiro e brigadeiro, café coado, bolo de andares, bolo de rolo na cozinha, pão no forno a lenha, sorvete na praia, fonte de chocolate e barraca de tapioca à noite.',
+  passar: 'Ver o próximo cenário',
   novas: 'Novas no Guia',
   anterior: 'Casas anteriores',
   proxima: 'Próximas casas',

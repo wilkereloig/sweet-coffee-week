@@ -1,7 +1,9 @@
 /* Uma cena desenhada do Guia: a imagem parada já nasce no lugar e a animação entra por cima,
    na mesma medida (animacoes/guia-quadro). `pc` e `cel` = enquadramento de cada tamanho de
    tela, em objetos fixos do módulo; quem envolve a cena recebe em `--linha` onde passa a borda
-   do balcão; `valor` = quantos docinhos há na caixa. Motor: animacoes/cenaGuia.js. */
+   do balcão; `valor` = quantos docinhos há na caixa. A cena da entrada (hoje) troca de cenário e conversa com a
+   tela: `aoPassar(i, claro)` diz qual está à vista, `comando.current(v)` manda nela e `passar` = { rotulo, ao } põe um
+   botão sobre o desenho: tocar passa ao próximo, arrastar vai e volta. Motor: animacoes/cenaGuia.js. */
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
 import { useMidia } from '../../components/blocos/useMidia'
@@ -9,20 +11,25 @@ import { ligarCena } from '../../animacoes/cenaGuia'
 import { enquadraGuia } from '../../animacoes/guia-quadro.gerado.js'
 import { APP } from '../../data/conteudo/guiaApp'
 import { RECORTE } from './recortes'
+import { semMovimento } from './nucleo'
 
-const DESENHO = { carimbo: 'carimboGuia', pedido: 'pedidoGuia', guardar: 'guardarGuia', saiu: 'saiuGuia' }
+const DESENHO = { hoje: 'hojeGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', guardar: 'guardarGuia', saiu: 'saiuGuia' }
 const PADRAO = {}
 
-export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor = 0 }) {
+export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor, aoPassar, comando, passar }) {
   const caixa = React.useRef(null)
   const motor = React.useRef(null)
   const quantos = React.useRef(valor)
   const [tocando, setTocando] = React.useState(false)
   const [parada, setParada] = React.useState(false)
   const [desistiu, setDesistiu] = React.useState(false)
+  const [viva, setViva] = React.useState(false)
+  const passa = React.useRef(aoPassar)
+  const dedo = React.useRef(null)
   const lado = useMidia('(min-width: 901px)') ? 'pc' : 'cel'
   const opcoes = lado === 'pc' ? pc : cel
   quantos.current = valor
+  passa.current = aoPassar
 
   React.useLayoutEffect(() => {
     const el = caixa.current
@@ -44,14 +51,22 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor = 0 }) {
     ro.observe(el)
     motor.current = ligarCena(el, {
       importar: () => import('../../animacoes/guia-cenas.gerado.js'),
-      criar: (M, svg) => M[DESENHO[nome]](svg, { ...opcoes, n: quantos.current }),
-      aoTocar: (sim) => { setTocando(sim); if (sim) motor.current?.valor(quantos.current) },
+      criar: (M, svg) => M[DESENHO[nome]](svg, { ...opcoes, n: quantos.current, calmo: semMovimento(), avisa: (i, claro) => passa.current?.(i, claro) }),
+      aoTocar: (sim) => { setTocando(sim); if (sim) { setViva(true); if (quantos.current !== undefined) motor.current?.valor(quantos.current) } },
       aoDesistir: () => setDesistiu(true),
     })
-    return () => { cancelAnimationFrame(quadro); ro.disconnect(); motor.current?.desliga(); motor.current = null; setTocando(false); setParada(false) }
+    return () => { cancelAnimationFrame(quadro); ro.disconnect(); motor.current?.desliga(); motor.current = null; setTocando(false); setParada(false); setViva(false) }
   }, [nome, lado, opcoes])
 
-  React.useEffect(() => { motor.current?.valor(valor) }, [valor])
+  React.useEffect(() => { if (valor !== undefined) motor.current?.valor(valor) }, [valor])
+  React.useEffect(() => {
+    if (!comando) return undefined
+    comando.current = (v) => motor.current?.valor(v)
+    return () => { comando.current = null }
+  }, [comando])
+
+  const pausa = (sim) => { motor.current?.pausar(sim); setParada(sim) }
+  const anda = (passo) => { if (parada) pausa(false); passar.ao(); motor.current?.valor({ passo }) }
 
   const [, , w, h] = RECORTE[lado]
   const foto = `/images/guia/app/${nome}-${lado}`
@@ -64,8 +79,15 @@ export function Cena({ nome, alt, pc = PADRAO, cel = PADRAO, valor = 0 }) {
           <img src={`${desistiu ? fim : foto}.webp`} alt="" width={w} height={h} decoding="async" />
         </picture>
       </div>
+      {passar && viva && (
+        <button type="button" className="gd-cena__passa" aria-label={passar.rotulo}
+          onPointerDown={(e) => { dedo.current = e.clientX }}
+          onPointerUp={(e) => { const d = e.clientX - (dedo.current ?? e.clientX); dedo.current = null; anda(d > 20 ? -1 : 1) }}
+          onPointerCancel={() => { dedo.current = null }}
+          onClick={(e) => { if (e.detail === 0) anda(1) }} />
+      )}
       {tocando && (
-        <button type="button" className="gd-pausa gd-cena__pausa" aria-label={parada ? APP.tocar : APP.pausar} onClick={() => { motor.current?.pausar(!parada); setParada(!parada) }}>
+        <button type="button" className="gd-pausa gd-cena__pausa" aria-label={parada ? APP.tocar : APP.pausar} onClick={() => pausa(!parada)}>
           <IconeSCW nome={parada ? 'play' : 'pausa'} tamanho={20} />
         </button>
       )}

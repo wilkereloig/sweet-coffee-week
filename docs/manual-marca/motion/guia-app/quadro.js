@@ -6,6 +6,7 @@ const QUADROS = {
   carimbo: { alto: [-300, -480, 300, 160], largo: [-420, -470, 420, 150], sobra: .75, linha: 86 },
   pedido: { alto: [-330, -520, 330, 150], largo: [-420, -500, 420, 130], sobra: .8, linha: 26 },
   guardar: { alto: [-330, -270, 330, 200], largo: [-400, -260, 400, 190], sobra: .55 },
+  hoje: { alto: [-330, -432, 330, 28], largo: [-336, -432, 336, 28], sobra: 1, linha: 27 },
   saiu: { alto: [-260, -210, 260, 130], largo: [-330, -200, 330, 120], sobra: .6 },
 };
 // w e h = tamanho da caixa em px; lado = onde o meio do desenho fica na largura; s = px por unidade; (e, t) = canto de cima à esquerda.

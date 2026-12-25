@@ -139,13 +139,22 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
 .gd .gd-cena__pausa { position: absolute; z-index: 3; right: 24px; bottom: 12px; animation: gd-veu var(--mo-entra) var(--mo-ease); }
 
 /* ---------- Casas (início) ---------- */
-.gd .gd-abre { padding: 26px var(--g) 30px; }
-.gd .gd-abre h1 { font-size: 42px; }
-.gd .gd-abre .gd-busca { margin: 20px 0 14px; }
-.gd .gd-tipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 0; margin: 0 -14px; }
-.gd .gd-tipos a { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 84px; border-radius: var(--scw-r-peca); font: 700 15px/1 var(--scw-font-ui); letter-spacing: -.01em; transition: background-color var(--mo-rapido) var(--mo-ease); }
-@media (hover: hover) { .gd .gd-tipos a:hover { background: var(--scw-bege); } }
-.gd .gd-novas { padding: 6px var(--g) 44px; }
+/* a abertura é o balcão: os cenários em cima, a busca e os tipos na frente dele, uma tela só; em cenário claro o título escurece */
+.gd .gd-abre { position: relative; padding: calc(var(--linha, 252px) + 16px) var(--g) 12px; background: linear-gradient(var(--scw-magenta) var(--linha, 252px), var(--scw-choco) 0); color: var(--scw-creme); }
+.gd .gd-abre .gd-cena { position: absolute; inset: 0 0 auto; height: clamp(228px, calc(var(--ut) - 242px), 360px); }
+.gd .gd-abre h1 { position: absolute; top: 18px; left: var(--g); max-width: 5.6em; font-size: min(38px, 9.7vw); line-height: 1; pointer-events: none; transition: color var(--mo-estado) var(--mo-ease); }
+@media (min-width: 600px) { .gd .gd-abre h1 { font-size: 56px; } }
+.gd .gd-abre[data-claro] h1 { color: var(--scw-choco); }
+.gd .gd-abre .gd-busca { position: relative; color: var(--scw-marrom); }
+.gd .gd-abre .gd-cena__pausa { right: 8px; top: 8px; bottom: auto; }
+.gd .gd-cena__passa { position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.gd .gd-cena__passa:active { cursor: grabbing; }
+.gd .gd-cena__passa:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: -8px; }
+.gd .gd-tipos { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 0; margin: 10px -18px 0; }
+.gd .gd-tipos a { display: grid; justify-items: center; align-content: center; gap: 7px; min-height: 72px; border-radius: var(--scw-r-peca); font: 700 15px/1 var(--scw-font-ui); letter-spacing: -.02em; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease); }
+.gd .gd-tipos a[data-frente] { background: var(--scw-amarelo); color: var(--scw-choco); }
+.gd .gd-tipos a:focus-visible { outline-color: var(--scw-creme); }
+.gd .gd-novas { padding: 36px var(--g) 44px; }
 .gd .gd-cab { display: flex; align-items: center; gap: 28px; margin-bottom: 18px; }
 .gd .gd-cab h2 { margin-right: auto; }
 .gd .gd-cab .gd-lk, .gd .gd-setas { display: none; }
@@ -392,13 +401,15 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
   .gd .gd-folha__rodape { padding: 18px 36px 24px; }
   .gd .gd-cena__pausa { right: var(--g); bottom: 20px; }
 
-  .gd .gd-abre { display: grid; grid-template-columns: 1fr minmax(380px, 520px); align-items: end; gap: 0 48px; padding: clamp(28px, 5.4svh, 60px) var(--g) clamp(26px, 4.4svh, 48px); }
-  .gd .gd-abre h1 { font-size: clamp(52px, min(6.4vw, 11svh), 104px); line-height: .96; }
-  .gd .gd-abre .gd-busca { height: 64px; margin: 0 0 6px; padding: 0 26px; font-size: 18px; }
-  .gd .gd-tipos { grid-column: 1 / -1; grid-template-columns: repeat(8, 1fr); margin: clamp(20px, 3.6svh, 36px) -16px 0; }
-  .gd .gd-tipos a { min-height: 104px; gap: 12px; font-size: 16px; }
+  .gd .gd-abre { display: grid; grid-template-rows: calc(var(--linha, 540px) * .58) calc(var(--linha, 540px) * .42) auto; align-content: start; min-height: var(--ut); padding: 0 var(--g); }
+  .gd .gd-abre .gd-cena { height: clamp(360px, calc(var(--ut) - 142px), 900px); }
+  .gd .gd-abre .gd-cena__pausa { inset: auto auto 4px var(--g); }
+  .gd .gd-abre h1 { position: relative; top: auto; left: auto; z-index: 2; align-self: end; max-width: 4.8em; font-size: clamp(56px, min(7.6vw, 14svh), 148px); line-height: .94; }
+  .gd .gd-abre .gd-busca { z-index: 2; align-self: start; width: clamp(320px, 33vw, 560px); height: 64px; margin-top: clamp(18px, 3.4svh, 34px); padding: 0 26px; font-size: 18px; }
+  .gd .gd-tipos { grid-template-columns: repeat(8, 1fr); gap: 0 4px; align-self: center; margin: 14px -16px; }
+  .gd .gd-tipos a { min-height: 112px; gap: 14px; font-size: 16px; letter-spacing: -.01em; }
   .gd .gd-tipos .ic { scale: 1.2; }
-  .gd .gd-novas { padding: 0 0 clamp(56px, 6vw, 96px); }
+  .gd .gd-novas { padding: clamp(40px, 5vw, 72px) 0 clamp(56px, 6vw, 96px); }
   .gd .gd-cab { margin-bottom: 26px; padding: 0 var(--g); }
   .gd .gd-cab .gd-lk { display: inline-flex; }
   .gd .gd-setas { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--scw-choco); }
@@ -559,8 +570,8 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
 /* celular de 320 px */
 @media (max-width: 350px) {
   .gd .gd-demo { gap: 2px; }
-  .gd .gd-tipos { grid-template-columns: 1fr 1fr; gap: 0 12px; }
-  .gd .gd-tipos a { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; min-height: 54px; padding: 0 14px; }
+  .gd .gd-tipos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2px; }
+  .gd .gd-tipos a { grid-auto-flow: column; justify-content: start; align-items: center; gap: 8px; min-height: 54px; padding: 0 8px; }
 }
 
 /* ---------- troca de tela ---------- */

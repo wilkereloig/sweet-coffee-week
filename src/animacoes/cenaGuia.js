@@ -20,7 +20,7 @@ const emPartes = (parou) => {
 }
 const livre = () => new Promise(r => (window.requestIdleCallback ? window.requestIdleCallback(r, { timeout: 600 }) : setTimeout(r, 60)))
 const MINIMO = 24 // quadros por segundo; abaixo disso a cena engasga e a imagem parada fica melhor
-const DESCANSO = 14 // no celular, a cena para de respirar depois disto (bateria)
+const DESCANSO = 14 // no celular, a cena para de respirar depois disto (bateria); a que tem mais a mostrar traz o próprio `descanso`
 
 /* Montar o desenho trava um aparelho lento por mais de um segundo: uma conta curta diz antes se vale a pena. */
 export function aparelhoLento() {
@@ -47,7 +47,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   /* Não deu conta no meio da história: a tela apaga e volta no último quadro, sem corte. */
   const desiste = () => { descansa(); delete caixa.dataset.pronta; setTimeout(() => { if (fim) return; t = T = cena.DUR; pinta(); caixa.dataset.pronta = '' }, 460) }
   const quadro = agora => {
-    if (celular && T > acordou + cena.DUR + DESCANSO && !quieta) descansa()
+    if (celular && T > acordou + cena.DUR + (cena.descanso ?? DESCANSO) && !quieta) descansa()
     if (fim || parada || quieta || !vista) { rodando = false; return }
     const d = Math.min(0.1, (agora - antes) / 1000); relogio += (agora - antes) / 1000; antes = agora
     t += d; T += d; n++
@@ -92,11 +92,11 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   let k
   return {
     pausar(sim) { parada = sim; liga() },
-    /* A cena responde à tela (a caixa de docinhos recebe quantas casas estão guardadas). */
+    /* A cena responde à tela (a caixa de docinhos recebe quantas casas estão guardadas; a entrada, qual cenário mostrar). */
     valor(v) {
       if (!palco || fim) return
       cena.valor?.(v, T)
-      if (calmo) { T += 9; pinta() } else { acordou = T; quieta = false; liga() }
+      if (calmo) { T += 9; pinta() } else { const dormia = quieta; acordou = T; quieta = false; if (dormia) aoTocar(true); liga() }
     },
     /* O lugar da cena mudou: refaz o desenho na medida nova. */
     refaz() { mudou = true; if (!palco || fim) return; clearTimeout(k); k = setTimeout(async () => {

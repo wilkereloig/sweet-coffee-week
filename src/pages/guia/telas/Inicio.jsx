@@ -5,6 +5,7 @@ import IconeSCW from '../../../components/IconeSCW'
 import { APP, INICIO as T, TIPOS, OCASIOES, TEMPORADA } from '../../../data/conteudo/guiaApp'
 import { temporadaDeHoje, diaMes, semMovimento } from '../nucleo'
 import { Acao, CartaoCasa, Ir, CHOCO, DET } from '../partes'
+import { Cena } from '../Cena'
 
 /** Computador: quatro casas por vez, com setas. Celular: uma embaixo da outra. */
 function Novas({ casas, total, lista, alternar }) {
@@ -30,18 +31,44 @@ function Novas({ casas, total, lista, alternar }) {
   )
 }
 
+/** A pergunta do balcão: atrás dele passam oito cenários, um para cada tipo de casa. O tipo aceso é o do
+    cenário à vista; o mouse ou o foco num tipo traz o cenário dele; tocar ou arrastar o desenho passa ao seguinte. */
+const BALCAO = { pc: { lado: 0.72 }, cel: {} }
+function Abertura() {
+  const secao = React.useRef(null)
+  const tipos = React.useRef(null)
+  const manda = React.useRef(null)
+  const mexeu = React.useRef(false)
+  const [agora, setAgora] = React.useState('')
+  const acende = (i, claro) => {
+    secao.current?.toggleAttribute('data-claro', claro)
+    ;[...tipos.current?.children ?? []].forEach((a, j) => a.toggleAttribute('data-frente', j === i))
+    if (mexeu.current) { mexeu.current = false; setAgora(TIPOS[i].id) } // o leitor de tela só ouve a troca que a pessoa pediu
+  }
+  return (
+    <section ref={secao} className="gd-abre" aria-labelledby="gd-abre-t">
+      <Cena nome="hoje" alt={T.cena} pc={BALCAO.pc} cel={BALCAO.cel} aoPassar={acende} comando={manda} passar={{ rotulo: T.passar, ao: () => { mexeu.current = true } }} />
+      <h1 id="gd-abre-t">{T.titulo}</h1>
+      <Ir tela="explorar" params={{ foco: 1 }} className="gd-busca"><IconeSCW nome="busca" cor={CHOCO} cor2={DET} tamanho={24} /><span>{APP.buscar}</span></Ir>
+      <nav ref={tipos} className="gd-tipos" aria-label={T.tipos} onPointerLeave={() => manda.current?.(-1)} onBlur={() => manda.current?.(-1)}>
+        {TIPOS.map((t, i) => (
+          <Ir key={t.id} tela="explorar" params={{ tipo: t.id }} className="ic-anima"
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') manda.current?.(i) }} onFocus={() => manda.current?.(i)}>
+            <IconeSCW nome={t.desenho} cor="currentColor" cor2={DET} tamanho={34} />{t.id}
+          </Ir>
+        ))}
+      </nav>
+      <p className="gd-sr" role="status">{agora}</p>
+    </section>
+  )
+}
+
 export default function Inicio({ dados, lista, alternar }) {
   const casa = (id) => dados.casas.find((c) => c.id === id)
   const temporada = temporadaDeHoje(dados.temporadas)
   return (
     <div className="gd-inicio">
-      <div className="gd-abre">
-        <h1>{T.titulo}</h1>
-        <Ir tela="explorar" params={{ foco: 1 }} className="gd-busca"><IconeSCW nome="busca" cor={CHOCO} cor2={DET} tamanho={24} /><span>{APP.buscar}</span></Ir>
-        <nav className="gd-tipos" aria-label={T.tipos}>
-          {TIPOS.map((t) => <Ir key={t.id} tela="explorar" params={{ tipo: t.id }} className="ic-anima"><IconeSCW nome={t.desenho} cor={CHOCO} cor2={DET} tamanho={34} />{t.id}</Ir>)}
-        </nav>
-      </div>
+      <Abertura />
 
       <Novas casas={dados.novas.map(casa)} total={dados.casas.length} lista={lista} alternar={alternar} />
 

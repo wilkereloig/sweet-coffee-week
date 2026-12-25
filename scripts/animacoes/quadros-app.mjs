@@ -10,7 +10,7 @@ import { chromium } from 'playwright'
 import { RECORTE } from '../../src/pages/guia/recortes.js'
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url)), pasta = raiz + 'public/images/guia/app/'
-const CENAS = { carimbo: 'carimboGuia', pedido: 'pedidoGuia', saiu: 'saiuGuia', guardar: 'guardarGuia' }, LARGURA = { pc: 1600, cel: 1000 }
+const CENAS = { hoje: 'hojeGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', saiu: 'saiuGuia', guardar: 'guardarGuia' }, LARGURA = { pc: 1600, cel: 1000 }
 const modulo = readFileSync(raiz + 'src/animacoes/guia-cenas.gerado.js', 'utf8'), quadro = readFileSync(raiz + 'src/animacoes/guia-quadro.gerado.js', 'utf8')
 mkdirSync(pasta, { recursive: true })
 
