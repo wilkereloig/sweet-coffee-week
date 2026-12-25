@@ -21,8 +21,8 @@ cada página carrega no próprio chunk (`React.lazy` via `src/pages/carregadores
 
 | Pedido | Onde mexer |
 |---|---|
-| Mudar uma seção (layout, ordem interna, peça) | `src/pages/<pagina>/secoes/<Secao>.jsx`. A ordem das seções está no `index.jsx` da pasta |
-| Mudar texto | `src/data/conteudo/<pagina>.js` (`home`, `edicoes`, `sweet-awards`, `participar`, `apoiar`, `contato`). JSX não guarda texto (§5.6). Perguntas da central: `src/data/faqCentral.js` |
+| Mudar uma seção (layout, ordem interna, peça) | `src/pages/<pagina>/Pagina.jsx` (Edições: `Telas.jsx`; Quero participar: `Casas.jsx` e `Marcas.jsx`), CSS em `src/styles/paginas/`. Título, botão e campo: `src/components/pecas/` |
+| Mudar texto | `src/data/conteudo/textos/<pagina>.js` (desde 25/12/2026; o que não estiver ali segue em `src/data/conteudo/<pagina>.js`). JSX não guarda texto (§5.6). Perguntas da central: `src/data/faqCentral.js` |
 | Atualizar um número (combos, movimentação, Instagram) | `src/data/festivalFacts.js`: `value`, `unit`, `apurado`, `periodo`, `verificado`. Prefixo e unidade saem do fato; nenhuma página digita "mil", "mi" ou "R$". Guia: `docs/numeros-do-site.md` §7 |
 | Publicar resultado (Sweet Awards, Caça, sorteios) | `docs/numeros-do-site.md` §8 — cada resultado tem o próprio estado |
 | Trocar foto | `src/data/imageLibrary.js` (`heroPhotos`, `fotosHome`, `fotoGanho`…). ⛔ **Nunca `imageVariants.js`** — é gerado por `scripts/gerar-variantes.mjs` |

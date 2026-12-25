@@ -43,6 +43,9 @@ duplicada dentro do código para fonte de verdade duplicada entre branches.
 | `npm run build && npm run test:privacidade` | pela REDE: primeira visita carrega o Analytics uma vez com endereço limpo; "Recusar", preferências e Global Privacy Control cortam os envios e apagam `_ga`; diálogo (foco, Tab, Escape); documentos por link direto; capturas em `tests/capturas-privacidade/`. ⚠️ O Analytics não liga em `localhost` — o teste liga com `localStorage.scw_ga_local = '1'` |
 | `npm run build && npm run test:motion` | 6 páginas × 2 telas; reprova herói ilegível na abertura, reveal preso invisível, rolagem horizontal, erro de console e desrespeito a `prefers-reduced-motion` |
 | `npm run build && npm run test:aberturas` | as aberturas desenhadas da Home e de Quero participar em 12 telas (duas com o celular deitado), com e sem o aviso de cookies: título num tamanho e numa cor só, nada cortado ou coberto, botões e pausa recebendo o toque, menos movimento e economia de dados (`-- --so=/participar` roda uma página) |
+| `npm run build && npm run test:cenas` | as quatro cenas no meio das páginas: o desenho aparece, a pausa não cobre palavra, o botão ao lado recebe o clique |
+| `npm run build && npm run test:enderecos` | endereços antigos e novos na página certa, página não encontrada, menu do celular, rodapé e Voltar |
+| `npm run build && npm run test:registro` | registro da casa (`/quero-participar/`): erros, envio respondido no teste (nada chega ao banco) e a confirmação |
 | `npm run test:redesign` | reprova cores/`Archivo` da F2 fora do bloco `.f2-realiza*`; reprova se os tetos de medida de linha saírem |
 | `npm run test:imagens` | reprova componente que monta caminho de imagem na mão |
 | `npm run icones` · `npm run test:icones` | gera o catálogo de ícones a partir de `icones/*.svg` (valida grade, área útil e recorte) · reprova catálogo defasado, nome inexistente, tamanho fora da escala, SVG solto e glifo de texto como ícone |

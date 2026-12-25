@@ -203,7 +203,7 @@ public/images/  logos, combos/<slug>/, edicoes/<code>/, marcas-edicoes/<code>/,
                 + variantes `NN-480.webp` / `NN-960.webp` ao lado do original
 public/fonts/nexa-slab/
 public/manifest.webmanifest   camada de aplicativo (theme-color, ícones, iOS)
-public/quero-participar/   estática, fora do bundle (§10.4-b)
+src/pages/registro/        /quero-participar/ (era estática; antiga em docs/_arquivo/)
 public/painel/ · public/organizacao/ · public/marca/
                 só sw.js + app.webmanifest (ícone instalado). O painel em si é
                 o app React em painel-app/ (docs/PAINEL-REACT-MAPA.md)

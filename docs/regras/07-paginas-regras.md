@@ -7,11 +7,31 @@ Só camada institucional (`src/pages/`); a edição Cartoon (`src/edicao/`) fica
 ## Transversais
 - **Tela a tela em todas as páginas** (Wilker, 24/12): cada seção preenche e cabe na tela, rolagem de seção em seção, galeria com controle e itens inteiros. Regras em `06-sistema-visual-regras.md`; CSS de cada página em `src/styles/telas/`.
 - Número nunca digitado: vem de `festivalFacts`, `AWARDS_DADOS` ou `consulta.js`. (07-1 · 04; 07-3)
-- Link para `/quero-participar/` é `<a href>` com barra final, nunca `navigate()`. (07-4; 07-7)
+- Link para `/quero-participar/` leva a barra final: é o endereço impresso e o que já circula. (07-4; 07-7)
 - Âncora interna por função (`rolar.js`, `irPara`), nunca `href="#x"` cru: o roteador é por hash. (07-3; 07-6)
 - Dado que o acervo não registra fica ausente, nunca preenchido (A4). (07-2; 07-3)
-- **Ícones do site** (22/12/2026): conjunto novo, duas cores e um gesto por ícone. Fonte `icones/scw/`, `npm run icones:scw` gera `src/components/icones-scw/gerado/` e preenche os ícones de `public/quero-participar/index.html` (marcador `<!--scw:nome-->`). Usar `IconeSCW` (`cor` = parte forte, `cor2` = corpo) ou `IconeSite` nos controles. Painel e edição seguem no conjunto v3 (`icones/`).
+- **Ícones do site** (22/12/2026): conjunto novo, duas cores e um gesto por ícone. Fonte `icones/scw/`, `npm run icones:scw` gera `src/components/icones-scw/gerado/`. Usar `IconeSCW` (`cor` = parte forte, `cor2` = corpo) ou `IconeSite` nos controles. Painel e edição seguem no conjunto v3 (`icones/`).
 - **Item de combo recortado é proibido** (Wilker, 22/12/2026): foto entra inteira, no cenário real. Foto com personagem ou marca de terceiro não abre página nem ilustra porta.
+
+## Site do estudo — o que vale desde 25/12/2026 ("Sim, juntar tudo", Wilker)
+As páginas foram refeitas a partir do estudo (`docs/manual-marca/motion/estudo-site/`, fora do git). **Onde uma linha mais abaixo descrever outra ordem de seções, outro arquivo ou outra classe, vale esta seção**; as de baixo seguem úteis pelas decisões e reprovações do Wilker.
+
+**Como é feito**
+- Cada página é um arquivo (`Pagina.jsx`; Edições em `Telas.jsx`), com o texto em `src/data/conteudo/textos/<página>.js` e o CSS em `src/styles/paginas/<página>.css` (prefixo `pp-<página>-`). Título, botão, campo, filtro, aviso e estados vêm de `src/components/pecas/` (`scw-pecas.css`): não refazer na página. Cor de fundo é `data-fundo`, nunca escrita à mão.
+- Casca em `src/components/casca/` (`scw-casca.css`): cabeçalho, barra do celular, folha do menu e rodapé. Correções gerais em `scw-ajustes.css`; CSS de página carrega depois dele, então ali o seletor leva `html` na frente.
+- Cenas desenhadas (`blocos/CenaDesenhada.jsx`): balcão em Tenho uma casa, bilhete no formulário enviado, bolo na nota do teste e bandeja na página não encontrada. O texto e os botões nunca esperam a cena, e a pausa nunca fica em cima de uma palavra. Teste: `npm run test:cenas`.
+
+**As páginas**
+- **Home**: abertura desenhada · como funciona · pódio da Cartoon · quem fez · temas e números · uma fala · portas com a F2.
+- **Edições**: abertura em álbum, uma foto por edição, as 17 na mesma tela; no computador, uma tela por edição com abas; no celular, uma edição por vez, lida de cima a baixo.
+- **Sweet Awards**: doze edições no painel, categorias em ícone e nome soltos no roxo (a escolhida em amarelo) e o pódio; com dois júris, uma linha para cada um; depois, Super Sweet Lovers e o encontro com a Eline.
+- **Curiosidades**: cartas · a primeira pergunta do teste · ache a sua casa · quem mais participou. `/curiosidades/casas/<casa>` é o endereço que se compartilha; `/curiosidades/teste`, dez perguntas e a nota.
+- **Tenho uma casa**: a promessa · quem já participou responde às dúvidas · os números junto do combinado · o caminho até o balcão · a última dúvida ao lado do registro.
+- **Quero patrocinar**: quem vê · onde a marca entra · quem já fez · a conversa.
+- **Contato**: assuntos à esquerda e respostas à direita · mensagem com o assunto já escolhido · F2. "Sou da imprensa" abre os números com fonte e o que já saiu.
+- **Registro da casa** (`/quero-participar/`): agora é página do site (`pages/registro/`), com o mesmo contrato de antes (`lib/registroDaCasa.js`: RPC `submit_quero_participar`, sete campos, verificação anti-robô). `?demo` mostra tudo sem enviar. **O Analytics não mede esta página.** A página estática antiga está em `docs/_arquivo/quero-participar-2026-08.html`.
+- **Página não encontrada** (`pages/nao-encontrada/`): endereço que não existe deixa de abrir a Home; os antigos conhecidos (mapa, rota, participantes, lovers, vencedores) continuam nela (`lib/rotas.js`). Teste: `npm run test:enderecos`.
+- **Erro de tela** (`components/TelaDeErro.jsx`): só texto, para não depender do que quebrou.
 
 ## Home — `/` e `/festival` · chocolate `#3D1308` (aprovado pelo Wilker, 12/12)
 - Não alterar sem pedido explícito (A6); extrair componente só com visual idêntico. (07-1)

@@ -43,7 +43,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 
 | Bloco | Estado | No site hoje | Nome de sistema ao promover |
 |---|---|---|---|
-| B1 Cabeçalho e menu | Regra · no site | `src/components/nav.jsx`, `MobileMenu.jsx`, `MobileTabBar.jsx` | já é do sistema |
+| B1 Cabeçalho e menu | Regra · no site | `src/components/casca/index.jsx` (cabeçalho, barra do celular, folha do menu) · itens em `nav.jsx` · `scw-casca.css` | já é do sistema |
 | B2 Herói com a forma | Regra · em Tenho uma casa e Quero patrocinar (saiu da Home em 25/12) | `blocos/HeroiForma.jsx` · `<scw-forma>` | `scw-heroi-forma` |
 | Abertura desenhada | Regra · na Home e em Quero participar (Wilker, 25/12) | `blocos/Abertura.jsx` + `animacoes/aberturas.js`: uma cena de ponta a ponta; o título num tamanho só, no céu, e as ações na toalha; desenho em `docs/manual-marca/motion/hero/` | `scw-cenario` |
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
@@ -55,13 +55,15 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista | `scw-podio`, `scw-podios` |
 | Card-galeria | Regra · celular (Home, Edições, Sweet Awards) | `blocos/CardGaleria.jsx`: foto, nome e logo passam sozinhos num card só, com barrinha; `docs/regras/06` | `scw-cg` |
 | Trilho de fotos | Ponto de partida · computador (combos da edição) | `blocos/TrilhoFotos.jsx`: fotos na altura da tela, lado a lado, com a casa embaixo de cada uma; `docs/regras/06` | `scw-trilho` |
+| Cena desenhada | Regra · Tenho uma casa, formulário enviado, nota do teste e página não encontrada (25/12) | `blocos/CenaDesenhada.jsx`: `balcao`, `bilhete`, `bolo`, `bandeja`; desenho em `motion/cenas-site/`, `npm run animacoes` | `scw-cena` |
+| Peças comuns | Regra · em todas as páginas (25/12) | `components/pecas/` · `scw-pecas.css`: cabeça de seção, botão, campo, filtro, orelhas, setas, pausa, carregando, vazio e erro; fundo por `data-fundo` | `pp-*` |
 | B10 Passo a passo | Ponto de partida | não construído | `scw-passos` |
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |
-| B12 Perguntas | Ponto de partida | não construído no desenho novo | `scw-perguntas` |
-| B13 Formulário | Ponto de partida | não construído no desenho novo | `scw-form` |
+| B12 Perguntas | Regra · em Contato e Quero participar | páginas `contato/Pagina.jsx` e `participar/Casas.jsx` | `scw-perguntas` |
+| B13 Formulário | Regra · em Contato, Quero patrocinar e no registro da casa | `components/pecas/`: `Campo`, `CampoTexto`, `Escolha`, `Aviso`, `Estado` · `scw-pecas.css` | `pp-form` |
 | B14 Casas e créditos | Regra · na Home | `Agradecimento.jsx` · `.hm-grato` + `blocos/Casas.jsx` | `scw-casas`, `scw-creditos` |
 | B15 Chamada final | Ponto de partida | não construído | `scw-chamada` |
-| B16 Rodapé | Ponto de partida · no site | `SiteFooter.jsx` · `.scw-footer--b16` | já é do sistema |
+| B16 Rodapé | Regra · no site | `components/casca/index.jsx` (`Rodape`) · `.pp-rodape` | já é do sistema |
 | B17 Lista com palco | Ponto de partida · fora da Home desde 22/12 (virou a coleção dos selos, `TemaATema.jsx` · `.hm-selos`) | sem uso no site | `scw-lista-palco` |
 | B18 Portas | Ponto de partida · na Home | `Portas.jsx` · `.hm-tres` | `scw-portas` |
 
