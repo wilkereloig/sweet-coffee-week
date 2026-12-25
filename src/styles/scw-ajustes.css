@@ -58,8 +58,6 @@ body.route-contato { --scw-heroi: var(--scw-magenta); --scw-heroi-tinta: var(--s
 @media (min-width: 901px) and (max-height: 680px) {
   .scw-raiz .hm-ult__abre > .hm-ult__topo { row-gap: 5px; }
   .scw-raiz .hm-ult__abre > .hm-ult__topo .hm-ult__titulo { margin-bottom: 0; }
-  .scw-raiz .pp-home .pp-home-num { padding-block: 12px 14px; }
-  .scw-raiz .pp-home .pp-home-num .scw-dado { --dado: 46px; }
   html .scw-raiz .pp-marcas-prop .pp-form { row-gap: 7px; }
 }
 

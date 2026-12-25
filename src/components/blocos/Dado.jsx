@@ -11,8 +11,12 @@ import '../../styles/telas/dado.css'
    `tinta` = parte forte do ícone; `viva` = o corpo; `ordem` = a vez dele na fila.
    Tamanho do número: `--dado` (font-size) em quem usa.
    ========================================================================= */
+/* '+R$' vira dois sinais: o mais no tamanho do número, a moeda menor no alto dele. */
+const sinais = (antes) => (antes?.startsWith('+') ? ['+', antes.slice(1).trim()] : ['', antes])
+
 export function Dado({ tag: Tag = 'li', icone, tinta = '#3D1308', viva, antes, inteiro, frase, texto, ordem = 0, className = '' }) {
   const ref = React.useRef(null)
+  const [mais, moeda] = sinais(antes)
   const [estado, setEstado] = React.useState('pronto') // pronto | espera | visto
   React.useEffect(() => {
     if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
@@ -31,7 +35,7 @@ export function Dado({ tag: Tag = 'li', icone, tinta = '#3D1308', viva, antes, i
   return (
     <Tag ref={ref} className={`scw-dado ${className}`.trim()} data-estado={estado} style={{ '--ordem': ordem }}>
       <span className="scw-dado__icone" aria-hidden="true"><IconeSCW nome={icone} cor={tinta} cor2={viva} tamanho="100%" /></span>
-      <p className="scw-dado__numero"><span>{antes && <small>{antes}</small>}{inteiro}</span></p>
+      <p className="scw-dado__numero"><span>{mais && <b>{mais}</b>}{moeda && <small>{moeda}</small>}{inteiro}</span></p>
       <p className="scw-dado__frase">{frase}</p>
       {texto && <p className="scw-dado__texto">{texto}</p>}
     </Tag>

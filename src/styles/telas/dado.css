@@ -4,7 +4,8 @@
 .scw-dado__icone { grid-area: 1 / 1; align-self: center; width: var(--ic); height: var(--ic); position: relative; z-index: 1; }
 .scw-raiz .scw-dado__numero { grid-row: 1; margin: 0; font: 900 var(--dado)/1.04 var(--scw-font-slab); letter-spacing: -.02em; white-space: nowrap; }
 .scw-dado__numero > span { display: inline-block; }
-.scw-dado__numero small { margin-right: .14em; font-size: .5em; letter-spacing: 0; }
+.scw-dado__numero b { margin-right: .06em; font-size: .82em; vertical-align: .05em; line-height: 0; }
+.scw-dado__numero small { margin: 0 .16em 0 .04em; font-size: .46em; letter-spacing: 0; vertical-align: .72em; line-height: 0; }
 .scw-raiz .scw-dado__frase { margin: 0; font: 900 22px/1.15 var(--scw-font-slab); text-wrap: balance; }
 .scw-raiz .scw-dado__texto { margin: 6px 0 0; font: 400 17px/1.4 var(--scw-font-texto); text-wrap: pretty; }
 

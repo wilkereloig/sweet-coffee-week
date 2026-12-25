@@ -45,18 +45,19 @@ export const home = {
     titulo: '“Meio como um carnaval, um carnatal das docerias da cidade do\u00a0Natal.”',
     tituloCel: '“Um carnatal das docerias da cidade do\u00a0Natal.”', // três linhas no celular; também literal
     autor: 'Fernando Gurgel', casa: 'Paneer Pâtisserie',
-    botao: { texto: 'Assistir ao depoimento' },
+    botao: { capa: 'Assistir ao depoimento', tocando: 'Pausar', parado: 'Continuar' },
     leitor: 'Depoimento em vídeo de Fernando Gurgel, da Paneer Pâtisserie',
   },
   /* na mesma tela da fala */
   numeros: {
-    /* 200.000 ÷ 31.375 lugares da Arena das Dunas = 6,3 (conteudo/home.js › NATAL). */
+    titulo: 'Em 17 edições, de 2016 a\u00a02026',
+    /* `texto` aparece em toda tela (nos dois primeiros é a ressalva, sempre junto do número); `mais` só onde cabe.
+       200.000 ÷ 31.375 lugares da Arena das Dunas = 6,3 (conteudo/home.js › NATAL). */
     lista: [
-      { chave: 'combosSold', ...NUMEROS.combos, texto: 'Daria para pôr um combo em cada cadeira da Arena das Dunas, seis\u00a0vezes.' },
-      { chave: 'revenue', ...NUMEROS.dinheiro, texto: 'Vendas nas docerias, cafés e restaurantes que participaram.' },
+      { chave: 'combosSold', ...NUMEROS.combos, texto: 'Estimativa da organização.', mais: 'Daria para lotar a Arena das Dunas seis\u00a0vezes.' },
+      { chave: 'revenue', ...NUMEROS.dinheiro, texto: 'Estimativa da organização.', mais: 'Vendas de docerias, cafés e\u00a0restaurantes.' },
       { chave: 'participations', ...NUMEROS.criados },
     ],
-    nota: 'De 2016 a 2026.', // a ressalva já vem em cada número
   },
   portas: {
     titulo: 'E você, entra por qual\u00a0porta?',

@@ -27,6 +27,7 @@ import { FALAS } from '../../data/conteudo/participar'
 import SWEET_COFFEE_HISTORY from '../../data/sweetCoffeeHistory'
 import { editionMark } from '../../data/editionAssets'
 import { CabecaDeSecao, Botao } from '../../components/pecas'
+import { useFalaAoVivo } from '../../components/blocos/falaAoVivo'
 import { home as T } from '../../data/conteudo/textos/home.js'
 import capaFernando from '../midia/home-fernando.webp'
 import marcaG from '../midia/home-porta-marca.webp'
@@ -180,40 +181,60 @@ function Temas({ ir }) {
 const DESENHO = { combosSold: ['combo', '#FF4810'], revenue: ['moedas', '#FDBB1A'], participations: ['manga-confeitar', '#01AFCC'] }
 
 const FERNANDO = FALAS.find((f) => f.slug === 'paneer-patisserie')
-const INTEIRA = FERNANDO.texto?.map(([, palavra]) => palavra).join(' ')
+/* a fala em frases: [[primeira palavra, [palavra, …]], …] */
+const FRASES = FERNANDO.texto.reduce((l, [, p], i, t) => { if (!i || /[.!?]$/.test(t[i - 1][1])) l.push([i, []]); l.at(-1)[1].push(p); return l }, [])
 function Fala() {
   const N = T.numeros
+  const C = T.fala
   const celular = useCelular()
   const video = React.useRef(null)
   const [estado, setEstado] = React.useState('capa') // capa | tocando | parado
-  const C = T.fala
-  const tocarVideo = () => { setEstado('tocando'); video.current.play().catch(() => setEstado('parado')); video.current.focus({ preventScroll: true }) }
+  const [ouvida, setOuvida] = React.useState(false)
+  const acompanha = estado !== 'capa' && !ouvida && !calmo() // a palavra dita ganha destaque só na primeira vez
+  const dita = useFalaAoVivo(video, FERNANDO.texto, estado !== 'capa')
+  const naVez = Math.max(0, FRASES.findLastIndex(([i]) => i <= dita)) // no celular aparece só a frase da vez
+  const alternar = () => {
+    if (estado === 'tocando') return video.current.pause()
+    setEstado('tocando')
+    video.current.play().catch(() => setEstado('capa'))
+  }
   React.useEffect(() => { // saiu da tela: para de falar
     const v = video.current, io = new IntersectionObserver((lista) => { const e = lista.at(-1); if (!e.isIntersecting && !v.paused) v.pause() }, { threshold: .2 })
     io.observe(v); return () => io.disconnect()
   }, [])
   return (
     <section className="pp-home-fala" data-tela="" aria-labelledby="pp-home-fala-tit">
-      <div className="pp-home-fala__cena" data-fundo="ciano">
-        <div className="pp-home-fala__video" data-estado={estado}>
-          <video ref={video} src={FERNANDO.video} poster={capaFernando} preload="none" playsInline controls={estado !== 'capa'} tabIndex={estado === 'capa' ? -1 : 0} aria-label={C.leitor} aria-describedby="pp-home-fala-inteira"
-            width="720" height="720" onEnded={(e) => { e.currentTarget.load(); setEstado('capa') }} />
+      <div className="pp-home-fala__cena" data-fundo="ciano" data-estado={estado}>
+        <div className="pp-home-fala__video" onClick={alternar}>
+          <video ref={video} src={FERNANDO.video} preload="none" playsInline aria-label={C.leitor} aria-describedby="pp-home-fala-inteira" width="720" height="720"
+            onPlay={() => setEstado('tocando')} onPause={(e) => { if (!e.currentTarget.ended) setEstado('parado') }}
+            onEnded={(e) => { e.currentTarget.load(); setOuvida(true); setEstado('capa') }} />
+          <img className="pp-home-fala__capa" src={capaFernando} alt="" width="720" height="720" loading="lazy" />
         </div>
         <figure className="pp-home-fala__quem">
-          <blockquote><h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{celular ? C.tituloCel : C.titulo}</h2></blockquote>
+          {/* parado, a frase; tocando, a fala inteira no mesmo lugar */}
+          <blockquote>
+            <h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{celular ? C.tituloCel : C.titulo}</h2>
+            <p id="pp-home-fala-inteira" className={`pp-home-fala__inteira${acompanha ? ' is-ao-vivo' : ''}`}>
+              {FRASES.map(([i0, palavras], f) => (
+                <span key={i0} className="pp-home-fala__frase" data-vez={f === naVez || undefined}>
+                  {palavras.map((p, i) => <React.Fragment key={i}><i className={i0 + i <= dita ? 'is-dita' : undefined}>{p}</i>{' '}</React.Fragment>)}
+                </span>
+              ))}
+            </p>
+          </blockquote>
           <figcaption><img src={FERNANDO.logo} alt="" width="320" height="320" loading="lazy" /><span><b>{C.autor}</b>{C.casa}</span></figcaption>
-          <Botao icone="play" tom="choco" tamanho="abertura" aria-hidden={estado !== 'capa' || undefined} tabIndex={estado === 'capa' ? undefined : -1} onClick={tocarVideo}>{C.botao.texto}</Botao>
+          <Botao icone={estado === 'tocando' ? 'pausa' : 'play'} tom="choco" tamanho="abertura" onClick={alternar}>{C.botao[estado]}</Botao>
         </figure>
-        <p id="pp-home-fala-inteira" className="scw-sr">{INTEIRA}</p>
       </div>
       <div className="pp-home-num" data-fundo="choco" data-mo-fora>
+        <h3 className="pp-home-num__tit">{N.titulo}</h3>
         <ul>
           {N.lista.map((n, i) => (
             <Dado key={n.chave} className={`hm-gr__dado--${n.chave}`} ordem={i} icone={DESENHO[n.chave][0]} tinta="#FEF0DD" viva={DESENHO[n.chave][1]}
-              antes={n.antes.trim()} inteiro={n.extenso} frase={<>{n.mede}{n.ressalva && <small>{n.ressalva}</small>}</>} texto={n.texto} />
+              antes={n.antes.trim()} inteiro={n.extenso} frase={n.mede} texto={<>{n.texto}{n.mais && <span> {n.mais}</span>}</>} />
           ))}
         </ul>
-        <p className="pp-home-num__nota">{N.nota}</p>
       </div>
     </section>
   )

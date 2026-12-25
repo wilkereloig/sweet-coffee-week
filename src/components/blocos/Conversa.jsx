@@ -1,5 +1,6 @@
 import React from 'react'
 import IconeSCW from '../IconeSCW'
+import { useFalaAoVivo } from './falaAoVivo'
 
 /* ============================================================================
    B11 · Depoimento (manual §15, Regra). Conversa: um balão grande com a fala
@@ -15,25 +16,6 @@ import IconeSCW from '../IconeSCW'
    dessa vez, ou com movimento reduzido, o texto fica inteiro, sem acompanhar.
    ========================================================================= */
 
-/* Índice da palavra que está sendo dita, lido do vídeo a cada quadro. */
-function useFalaAoVivo(videoRef, texto, ativo) {
-  const [dita, setDita] = React.useState(-1)
-  React.useEffect(() => {
-    const v = videoRef.current
-    if (!ativo || !v || !texto) return undefined
-    let raf = 0
-    const passo = () => {
-      const t = v.currentTime
-      let i = -1
-      while (i + 1 < texto.length && texto[i + 1][0] <= t + 0.05) i += 1
-      setDita(i)
-      raf = requestAnimationFrame(passo)
-    }
-    raf = requestAnimationFrame(passo)
-    return () => cancelAnimationFrame(raf)
-  }, [videoRef, texto, ativo])
-  return dita
-}
 /* `rostos` (Wilker 22/12, Home): em vez das logos, as capas dos cinco vídeos lado a
    lado; a escolhida abre e vira o player, e o balão embaixo aponta para ela. */
 export function Conversa({ id = 'scw-conversa-fala', falas, rotulo, verVideo = 'Assistir ao depoimento', rostos = false }) {
