@@ -48,7 +48,7 @@ function useEmVista(ref) {
     /* Sem observer (navegador antigo, teste sem DOM), mostra tudo: a regra do
        §6.15 vale aqui também — quando o mecanismo falha, nada fica escondido. */
     if (!el || typeof IntersectionObserver === 'undefined') { setEmVista(true); return }
-    const obs = new IntersectionObserver(([e]) => {
+    const obs = new IntersectionObserver((lista) => { const e = lista.at(-1);
       if (!e.isIntersecting) return
       setEmVista(true)
       obs.disconnect()          // uma vez pedida, a foto fica: não faz sentido observar de novo

@@ -1,0 +1,373 @@
+/* ============================================================================
+   EDIÇÕES (edicoes.jsx). Entra depois do CSS de Edições do site: cores por edição, régua, abas,
+   trilho, pódio e apoio vêm de lá. Aqui: o álbum da abertura, o painel, os três arranjos da capa, o título de
+   cada aba, a escalação das casas, o fecho e a leitura no celular.
+   ========================================================================= */
+.pp-edicoes { --pe-r: var(--scw-r-peca, 16px); --pe-texto: clamp(17px, min(1.3vw, 2.45svh), 25px); }
+.scw-raiz .pp-edicoes :is(h1, h2):focus { outline: 0; box-shadow: none; }
+.scw-raiz .pp-edicoes figure { margin: 0; overflow: hidden; }
+.scw-raiz .pp-edicoes figure > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* A régua só entra depois do álbum. */
+.pp-edicoes .ed-regua { transition: transform 420ms var(--mo-ease), visibility 0s; }
+.pp-edicoes .ed-regua[data-fora] { transform: translateY(110%); visibility: hidden; transition: transform 420ms var(--mo-ease), visibility 0s 420ms; }
+/* A linha dos anos já diz onde se está e leva a cada edição: a seta e a régua lateral repetiriam. */
+body:has(.pp-edicoes) :is(.scw-guia-seta, .scw-guia-regua) { display: none; }
+
+/* ============================================================================
+   1 · Abertura: o álbum
+   ========================================================================= */
+.pp-edicoes-abre { color: var(--scw-creme); }
+.scw-raiz .pp-edicoes-abre h1 { margin: 0; font: 900 clamp(34px, min(3.7vw, 6.9svh), 72px)/1 var(--scw-font-slab); letter-spacing: -.02em; text-wrap: balance; }
+.pp-edicoes-abre h1 em { color: var(--scw-laranja); font-style: italic; }
+.scw-raiz .pp-edicoes-abre__texto p { margin: 0; font: 400 var(--t-apoio)/1.4 var(--scw-font-texto); }
+.scw-raiz .pp-edicoes-album { margin: 0; padding: 0; list-style: none; }
+.pp-edicoes-album li { min-width: 0; min-height: 0; }
+.scw-raiz .pp-edicoes-album a { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100%; color: inherit; text-decoration: none; }
+.pp-edicoes-album figure { min-height: 0; border-radius: var(--pe-r); background: var(--scw-marrom); }
+.pp-edicoes-album figure > img { transition: scale 700ms var(--mo-ease); }
+.scw-raiz .pp-edicoes-album b { margin-top: 7px; font: 700 16px/1.1 var(--scw-font-texto); color: var(--scw-amarelo); }
+.scw-raiz .pp-edicoes-album span { margin-top: 1px; font: 400 15px/1.15 var(--scw-font-texto); white-space: nowrap; text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color 260ms var(--mo-ease); }
+.scw-raiz .pp-edicoes-album a:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 4px; border-radius: var(--pe-r); }
+.scw-raiz .pp-edicoes-album a:focus-visible span { text-decoration-color: currentColor; }
+@media (hover: hover) { .scw-raiz .pp-edicoes-album a:hover img { scale: 1.06; } .scw-raiz .pp-edicoes-album a:hover span { text-decoration-color: currentColor; } }
+@keyframes pp-edicoes-chega { from { opacity: 0; translate: 0 22px; } }
+.pp-edicoes-album a { animation: pp-edicoes-chega 620ms var(--mo-ease) calc(120ms + var(--i) * 38ms) backwards; }
+
+@media (min-width: 901px) {
+  .scw-raiz .pp-edicoes-abre[data-tela] {
+    --vao-a: clamp(10px, 1vw, 20px);
+    box-sizing: border-box; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)) repeat(2, minmax(0, 1.06fr)); gap: clamp(8px, 1.5svh, 16px) var(--vao-a);
+    height: calc(var(--tela) - var(--scw-aviso-h, 0px)); min-height: 600px; padding: calc(var(--cab-menu-pe) + clamp(12px, 2svh, 22px)) var(--ed-margem) clamp(16px, 2.8svh, 32px);
+  }
+  .pp-edicoes-abre__texto { grid-area: 1 / 1 / 3 / 3; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 1.8svh, 20px); padding: calc(var(--cab-logo-pe) - var(--cab-menu-pe) + 14px) 8px 0 0; }
+  .pp-edicoes-album { display: contents; }
+  .pp-edicoes-album .is-maior { grid-area: 1 / 3 / 3 / 5; }
+  .pp-edicoes-album .is-grande { grid-row: span 2; }
+  .pp-edicoes-album li:nth-child(5) { grid-area: 3 / 1 / 5 / 2; }
+  .pp-edicoes-album :is(.is-maior, .is-grande) figure { border-radius: var(--scw-r); }
+  .scw-raiz .pp-edicoes-album :is(.is-maior, .is-grande) b { font-size: 18px; }
+  .scw-raiz .pp-edicoes-album :is(.is-maior, .is-grande) span { font-size: 17px; }
+}
+
+/* ============================================================================
+   2 · A edição no computador
+   ========================================================================= */
+@media (min-width: 901px) {
+  /* Alinhada à margem, com o respiro das outras páginas em cima. */
+  .scw-raiz .pp-cab .scw-marca-edicao { top: 30px; }
+  .scw-raiz .scw-marca-edicao img { object-position: 0 50%; }
+
+  .scw-raiz .pp-edicoes .pp-edicoes-ed[data-tela] { --faixa: clamp(74px, 11svh, 92px); --lat: clamp(24px, 2.6vw, 60px); --menu: 471px; /* largura da cápsula do menu, com a página rolada */
+    --painel: clamp(300px, 29vw, 640px);
+    --livre: calc(100vw - var(--painel) - var(--lat) - var(--menu) - var(--ed-margem) - 28px); /* entre o painel e o menu */
+    grid-template-columns: var(--painel) minmax(0, 1fr); }
+
+  /* --- o painel da cor: logo (no cabeçalho), ano, tema e abas --- */
+  .pp-edicoes-lado { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; padding: calc(30px + var(--ed-logo) + clamp(18px, 3.8svh, 44px)) var(--lat) var(--pe) var(--ed-margem); background: var(--ed-cor); color: var(--ed-tinta); }
+  .pp-edicoes-lado > * { opacity: var(--mostra); translate: 0 calc((1 - var(--mostra)) * 24px); }
+  .scw-raiz .pp-edicoes-ano { margin: 0 0 0 -.03em; font: 900 clamp(80px, min(8.6vw, 16.4svh), 196px)/.8 var(--scw-font-slab); letter-spacing: -.06em; color: var(--ed-ano); }
+  .scw-raiz .pp-edicoes-lado h2 { margin: clamp(12px, 2.4svh, 26px) 0 0; font: 900 clamp(25px, min(2.3vw, 4.6svh), 50px)/1.03 var(--scw-font-slab); letter-spacing: -.03em; text-wrap: balance; }
+  .scw-raiz .pp-edicoes-ficha { display: grid; gap: 2px; margin: clamp(4px, 1svh, 10px) 0 0; font: 700 clamp(16px, min(1.15vw, 2.2svh), 21px)/1.32 var(--scw-font-texto); text-wrap: balance; }
+  .scw-raiz .pp-edicoes-lado .ed-abas-ed { opacity: 1; translate: none; }
+  .scw-raiz .pp-edicoes-lado .ed-aba { min-height: clamp(44px, 5.8svh, 62px); }
+  .pp-edicoes-lado .ed-aba > span { text-box: trim-both cap alphabetic; }
+
+  /* --- título da aba: na faixa ao lado do menu, no mesmo lugar em todas --- */
+  .scw-raiz .pp-edicoes-ed .pp-edicoes-tit { flex: none; box-sizing: border-box; display: flex; align-items: center; height: var(--faixa); max-width: var(--livre); margin: 0; color: inherit; font: 900 clamp(24px, min(1.92vw, 3.9svh), 40px)/1.02 var(--scw-font-slab); letter-spacing: 0; text-wrap: balance; }
+  .scw-raiz .pp-edicoes-ed .ed-painel { padding: 0 var(--ed-margem) var(--pe) var(--lat); }
+
+  /* --- a capa, em três arranjos --- */
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-edicao { padding: 0; }
+  .pp-edicoes-capa { flex: 1 1 auto; display: grid; min-height: 0; height: var(--alto-ed); overflow: hidden; }
+  .pp-edicoes-capa__texto { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2.2svh, 24px); min-width: 0; opacity: var(--mostra); }
+  .scw-raiz .pp-edicoes-capa h3 { margin: 0; font: 900 var(--tit-tela)/1.03 var(--scw-font-slab); letter-spacing: 0; text-wrap: balance; }
+  .scw-raiz .pp-edicoes-capa__texto > p { margin: 0; font: 400 var(--pe-texto)/1.42 var(--scw-font-texto); text-wrap: pretty; }
+  .pp-edicoes-capa__foto { position: relative; min-width: 0; min-height: 0; clip-path: inset(calc(var(--fecha) * 26%) calc(var(--fecha) * 12%) calc(var(--fecha) * 14%) calc(var(--fecha) * 26%) round calc(var(--fecha) * 28px)); }
+  .scw-raiz .pp-edicoes-capa__foto > img { position: absolute; inset: 0; scale: calc(1 + var(--fecha) * .14); }
+
+  /* A foto em pé vai até onde o menu começa: ele não passa por cima dela. */
+  .pp-edicoes-capa.is-alta { grid-template-columns: min(calc(var(--alto-ed) * var(--razao)), calc(var(--livre) + var(--lat) + 10px)) minmax(0, 1fr); }
+  .is-alta .pp-edicoes-capa__foto { grid-area: 1 / 1; }
+  .is-alta .pp-edicoes-capa__texto { grid-area: 1 / 2; justify-content: center; padding: var(--tela-topo) var(--ed-margem) var(--pe) clamp(26px, 3.2vw, 72px); }
+  .pp-edicoes-capa.is-alta.is-dupla { --razao: .56 !important; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--vao-f, 8px) 0; }
+  .is-alta.is-dupla .pp-edicoes-capa__texto { grid-area: 1 / 2 / 3 / 3; }
+  .is-alta.is-dupla .is-2 { grid-area: 2 / 1; }
+
+  .pp-edicoes-capa.is-larga { grid-template-rows: auto minmax(0, 1fr); }
+  .is-larga .pp-edicoes-capa__texto { display: grid; grid-template-columns: minmax(0, 1fr) clamp(var(--menu), 34vw, 800px); grid-template-rows: auto minmax(0, 1fr); gap: 14px 28px; padding: calc(var(--cab-pe, 68px) + clamp(12px, 2.4svh, 26px)) var(--ed-margem) clamp(16px, 2.8svh, 30px) var(--lat); } /* título e texto começam na mesma linha, com folga do menu */
+  .is-larga .pp-edicoes-capa__texto > p { grid-area: 1 / 2 / 3 / 3; margin-top: -.18em !important; }
+  .is-larga .pp-edicoes-capa__texto > .scw-bt { align-self: end; justify-self: start; }
+  .scw-raiz .is-larga .pp-edicoes-capa__texto h3 { font-size: clamp(28px, min(2.5vw, 5.2svh), 54px); }
+  .is-larga .pp-edicoes-capa__foto { grid-row: 2; }
+  .pp-edicoes-capa.is-larga.is-dupla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+  .is-larga.is-dupla .pp-edicoes-capa__texto { grid-column: 1 / -1; }
+
+  .pp-edicoes-capa.is-par { grid-template-columns: min(43%, calc(var(--livre) + var(--lat) + 10px)) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0 8px; }
+  .is-par .is-1 { grid-area: 1 / 1 / 3 / 2; }
+  .is-par .pp-edicoes-capa__texto { grid-area: 1 / 2; padding: calc(var(--cab-pe, 68px) + clamp(14px, 2.6svh, 28px)) var(--ed-margem) clamp(16px, 2.6svh, 28px) clamp(20px, 2.4vw, 52px); }
+  .is-par .is-2 { grid-area: 2 / 2; }
+  .scw-raiz .is-par .pp-edicoes-capa__texto h3 { font-size: var(--tit-meia); }
+
+  /* Três números, três colunas iguais. */
+  .scw-raiz .pp-edicoes-numeros { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 28px); margin: clamp(4px, 1.2svh, 12px) 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-edicoes-numeros b { display: block; font: 900 clamp(30px, min(2.9vw, 5.6svh), 58px)/.95 var(--scw-font-slab); letter-spacing: -.045em; }
+  .scw-raiz .pp-edicoes-numeros span { display: block; margin-top: 6px; font: 400 16px/1.28 var(--scw-font-texto); text-wrap: balance; }
+
+  /* --- combos: título na faixa, foto inteira abaixo do menu, comando na faixa da casa --- */
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-combos { position: relative; padding: 0; }
+  .scw-raiz .pp-edicoes-ed .is-combos > .pp-edicoes-tit { padding-left: var(--lat); max-width: calc(var(--livre) + var(--lat)); }
+  .is-combos .edx-gal { container-name: galeria; }
+  .is-combos .scw-trilho { --lado: var(--lat); }
+  .is-combos .scw-trilho.is-sem-nome { --nota: 74px; }
+  .is-combos .scw-trilho .scw-trilho__comando { top: calc(var(--alto) + 6px + (var(--quem) - 62px) / 2); }
+  .is-combos .scw-trilho.is-sem-nome .scw-trilho__comando { top: auto; bottom: 8px; }
+  .is-combos .scw-trilho__fotos > li:not(.is-atual) .scw-trilho__quem { opacity: var(--quem-ao-lado, 0); pointer-events: none; }
+  .is-combos .scw-trilho__quem { transition: opacity 420ms var(--mo-ease) 200ms; }
+  @container galeria (min-width: 900px) { [data-edicao='2021.1'] .scw-trilho__fotos > li.is-atual + li, [data-edicao='2022'] .scw-trilho__fotos > li.is-atual + li { --quem-ao-lado: 1; } }
+  .is-combos .scw-trilho__nota { max-width: calc(100% - 330px); text-wrap: balance; }
+  .scw-raiz .pp-edicoes-ed .is-combos > .pp-edicoes-nota { position: absolute; right: calc(var(--ed-margem) + 236px); bottom: 0; display: flex; align-items: center; width: 158px; height: calc(clamp(92px, (var(--alto-ed) - var(--faixa)) * .17, 128px) - 6px); }
+}
+.scw-raiz .pp-edicoes .edx-gal > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.scw-raiz .pp-edicoes-nota { margin: 0; font: 400 15px/1.35 var(--scw-font-texto); }
+
+@media (min-width: 901px) {
+  /* --- quem venceu: foto 5/4, inteira; a casa e o lugar embaixo --- */
+  .scw-raiz .pp-edicoes-ed .is-podio .scw-podio { container-type: inline-size; }
+  .scw-raiz .pp-edicoes-ed .is-podio .scw-podio__topo { margin: clamp(12px, 2.2svh, 24px) 0 clamp(8px, 1.4svh, 14px); }
+  .scw-raiz .pp-edicoes-ed .is-podio .is-deitado .scw-podio__foto { aspect-ratio: 5 / 4; }
+  .scw-raiz .pp-edicoes-ed .is-podio .is-deitado:is(.is-1, .is-2, .is-3) .scw-podio__item { flex: none; align-self: center; }
+  .scw-raiz .pp-edicoes-ed .is-podio .scw-podio:has(.scw-podio__trilhas) .is-deitado.is-3 .scw-podio__foto { aspect-ratio: 7 / 5; } /* com a linha dos dois júris, sobra menos altura */
+  /* Empate: quatro em duas fileiras, seis em três, com a foto do lado, ainda em 5/4. */
+  .scw-raiz .pp-edicoes-ed .is-podio .is-deitado:is(.is-4, .is-5, .is-6) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); }
+  .scw-raiz .pp-edicoes-ed .is-podio .is-deitado:is(.is-4, .is-5, .is-6) .scw-podio__item { flex-direction: row; }
+  .scw-raiz .pp-edicoes-ed .is-podio .is-deitado:is(.is-4, .is-5, .is-6) .scw-podio__foto { flex: none; width: auto; height: 100%; max-width: 62%; aspect-ratio: 5 / 4; }
+  .scw-raiz .pp-edicoes-ed .is-podio .is-deitado:is(.is-4, .is-5, .is-6) .scw-podio__degrau { flex: 1 1 0; min-width: 0; min-height: 0 !important; height: auto; }
+  .scw-raiz .pp-edicoes-ed .is-podio .scw-podio__logo { left: 10px; top: 10px; width: clamp(44px, 22%, 72px); border: 0; }
+  .pp-edicoes-podio__pe { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: clamp(12px, 1.8svh, 20px); }
+  .scw-raiz .pp-edicoes-podio__pe p { margin: 0; font: 400 16px/1.35 var(--scw-font-texto); }
+
+  /* Júri com uma categoria só (Heróis & Vilões): a aba fica do tamanho das outras, sem esticar pela tela. */
+  .scw-raiz .pp-edicoes-ed .scw-podio__abas:not(:has(.scw-podio__aba:not(.is-outra-trilha) ~ .scw-podio__aba:not(.is-outra-trilha))) { justify-content: start; grid-template-columns: 132px; }
+  .scw-raiz .pp-edicoes-ed .scw-podio__abas:not(:has(.scw-podio__aba:not(.is-outra-trilha) ~ .scw-podio__aba:not(.is-outra-trilha))) .scw-podio__aba { flex: 0 0 132px; }
+
+  /* --- quem fez: as casas como a escalação de um festival --- */
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-marcas { padding: 0; }
+  .pp-edicoes-fez { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0 var(--ed-margem) var(--pe) var(--lat); }
+  .is-par > .pp-edicoes-fez { padding-right: clamp(20px, 2.2vw, 48px); }
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-par:not([hidden]) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .pp-edicoes-casas__caixa { flex: 1 1 0; min-height: 0; display: flex; align-items: center; }
+  .scw-raiz .pp-edicoes-casas { width: 100%; margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-edicoes-casas:not(.tem-logo) { --entre: 1.14em; width: calc(100% + var(--entre)); margin-left: calc(-1 * var(--entre)); font: 700 24px/1.4 var(--scw-font-texto); letter-spacing: -.02em; clip-path: inset(-6px -6px -6px calc(var(--entre) - 6px)); } /* o ponto que cai no começo da linha fica fora do recorte */
+  .pp-edicoes-casas:not(.tem-logo) li { position: relative; display: inline-block; padding-left: var(--entre); white-space: nowrap; }
+  .pp-edicoes-casas:not(.tem-logo) li::before { content: ''; position: absolute; left: .4em; top: .56em; width: .34em; height: .34em; border-radius: 50%; background: var(--ponto, var(--ed-cor)); }
+  .pp-edicoes-ed[data-cor='magenta'] { --ponto: var(--scw-magenta); }
+  .pp-edicoes-ed[data-cor='choco'] { --ponto: var(--scw-laranja); }
+  .scw-raiz .pp-edicoes-casas a { color: inherit; text-decoration: none; }
+  .pp-edicoes-casas a > span:not(.scw-sr) { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: .2em; transition: text-decoration-color 260ms var(--mo-ease); }
+  .scw-raiz .pp-edicoes-casas a:is(:hover, :focus-visible) > span { text-decoration-color: var(--scw-laranja); }
+  .scw-raiz .pp-edicoes-casas a:focus-visible { outline: 3px solid var(--fundo-tinta); outline-offset: 3px; border-radius: 6px; }
+  .scw-raiz .pp-edicoes-casas.tem-logo { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0 clamp(14px, 1.6vw, 32px); height: 100%; }
+  .tem-logo :is(a, .pp-edicoes-casas__so) { display: flex; align-items: center; gap: 12px; height: 100%; font: 700 clamp(15px, 1.12vw, 20px)/1.16 var(--scw-font-texto); }
+  .tem-logo img { flex: none; width: clamp(44px, min(4.2vw, 7.2svh), 84px); height: auto; aspect-ratio: 1; border-radius: 26%; background: #fff; object-fit: contain; }
+  .tem-logo a > span:not(.scw-sr) { text-wrap: balance; }
+  /* Sem coluna de apoio (Lovers, 21 casas): três fileiras de sete, a logo em cima do nome. */
+  .is-marcas:not(.is-par) .pp-edicoes-casas.tem-logo { --cols: 7; }
+  .is-marcas:not(.is-par) .tem-logo :is(a, .pp-edicoes-casas__so) { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
+  .is-marcas:not(.is-par) .tem-logo a > span:not(.scw-sr) { min-height: 3.48em; }
+  .is-marcas:not(.is-par) .tem-logo img { width: min(100%, 13.4svh, 150px); }
+
+  /* --- quem apoiou: coluna branca --- */
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-par > .pp-edicoes-apoio { padding: calc(var(--cab-pe, 68px) + clamp(14px, 2.6svh, 28px)) var(--ed-margem) var(--pe) clamp(20px, 2.2vw, 48px); }
+}
+.scw-raiz .pp-edicoes-apoio h4 { margin: 0; font: 900 var(--tit-faixa)/1.04 var(--scw-font-slab); }
+.scw-raiz .pp-edicoes :is(.pp-edicoes-fez, .pp-edicoes-apoio) > .pp-link { align-self: flex-start; flex: none; margin-top: 8px; }
+
+@media (min-width: 901px) {
+  /* --- lançamento: o vídeo inteiro, abaixo do menu --- */
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-lancamento { padding-top: var(--faixa); }
+  .scw-raiz .pp-edicoes-lanc .pp-edicoes-tit { height: auto; max-width: 11ch; font-size: clamp(34px, min(4vw, 7.6svh), 84px); }
+  .pp-edicoes-lanc .ed-lanc__texto { padding-bottom: calc(var(--faixa) - var(--pe)); }
+}
+.scw-raiz .pp-edicoes-lanc .pp-link { gap: 10px; }
+
+/* Janela baixa (notebook com a barra do navegador): o painel da cor aperta, para as cinco abas da Cartoon caberem. */
+@media (min-width: 901px) and (max-height: 719px) {
+  .scw-raiz .pp-edicoes-ano { font-size: clamp(72px, min(8.6vw, 14.2svh), 196px); }
+  .scw-raiz .pp-edicoes-lado .ed-aba { min-height: 38px; }
+  .pp-edicoes-lado { gap: 6px; }
+}
+/* Janela estreita (901 a 1180): ao lado do menu não cabe título nem foto. Tudo começa embaixo dele. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .scw-raiz .pp-edicoes .pp-edicoes-ed[data-tela] { --faixa: 122px; --lat: 22px; --painel: 322px; --livre: 100vw; }
+  .scw-raiz .pp-edicoes-ed .pp-edicoes-tit { align-items: flex-end; padding-bottom: 12px; }
+  .pp-edicoes-capa.is-alta { grid-template-columns: 46% minmax(0, 1fr); }
+  .pp-edicoes-capa.is-par { grid-template-columns: 40% minmax(0, 1fr); }
+  .is-alta:not(.is-dupla) .is-1, .is-alta.is-dupla .is-1, .is-par .is-1 { margin-top: 76px !important; }
+  .pp-edicoes-capa.is-alta.is-dupla { grid-template-rows: minmax(0, 1.22fr) minmax(0, 1fr); }
+  .is-larga .pp-edicoes-capa__texto { grid-template-columns: minmax(0, 1fr) auto; padding-top: 86px; }
+  .is-larga .pp-edicoes-capa__texto > p { grid-area: 2 / 1 / 3 / 3; padding-top: 0; }
+  .is-larga .pp-edicoes-capa__texto > .scw-bt { grid-area: 1 / 2; align-self: center; }
+  .scw-raiz .pp-edicoes-ed .is-combos > .pp-edicoes-nota { top: 72px; bottom: auto; right: var(--ed-margem); width: auto; height: 44px; }
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-lancamento .pp-edicoes-tit { padding: 0; }
+  .scw-raiz .pp-edicoes-album a { grid-template-columns: minmax(0, 1fr); }
+  .scw-raiz .pp-edicoes-album li:not(.is-maior, .is-grande) span { min-height: 2.3em; letter-spacing: -.02em; white-space: normal; text-wrap: balance; }
+  .is-marcas .tem-logo img { width: 40px; }
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-par:not([hidden]) { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+  .tem-logo :is(a, .pp-edicoes-casas__so) { gap: 10px; letter-spacing: -.02em; }
+}
+
+/* ============================================================================
+   3 · Fecho
+   ========================================================================= */
+.scw-raiz .pp-edicoes-fecho h2 { margin: 0; font: 900 var(--tit-tela)/1.02 var(--scw-font-slab); letter-spacing: -.01em; text-wrap: balance; }
+.scw-raiz .pp-edicoes-fecho p { margin: 0; max-width: 34ch; font: 400 var(--t-apoio)/1.42 var(--scw-font-texto); text-wrap: pretty; }
+@media (min-width: 901px) {
+  .scw-raiz .pp-edicoes-fecho[data-tela] { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); height: var(--tela); padding: 0 0 var(--ed-regua); }
+  .pp-edicoes-fecho > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(16px, 2.8svh, 30px); padding: var(--tela-topo) clamp(24px, 4vw, 80px) 40px var(--ed-margem); }
+  .scw-raiz .pp-edicoes-fecho h2 { max-width: 12ch; font-size: clamp(48px, min(6.1vw, 11svh), 118px); }
+  .pp-edicoes-fecho figure { min-height: 0; margin-top: clamp(74px, 11svh, 92px) !important; }
+}
+
+/* ============================================================================
+   4 · Celular: a abertura e uma edição, lida descendo o dedo
+   ========================================================================= */
+@media (max-width: 900px) {
+  .scw-raiz .pp-edicoes .pp-edicoes-abre[data-tela] { display: block; min-height: 0; padding: 138px var(--ed-margem) 28px; }
+  .scw-raiz .pp-edicoes-abre h1 { font-size: clamp(38px, 10.6vw, 68px); }
+  .scw-raiz .pp-edicoes-abre__texto p { margin: 12px 0 18px; }
+  .scw-raiz .pp-edicoes-album { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-top: 12px; }
+  .pp-edicoes-album li { padding-top: 14px; }
+  .pp-edicoes-album li:first-child { grid-column: 1 / -1; }
+  /* Quatro paradas certas: a Cartoon, as quatro mais novas, e as doze antigas de seis em seis. */
+  .pp-edicoes-album figure { height: clamp(84px, calc((100svh - var(--ed-abas) - var(--ed-regua) - 12px) / 3 - 62px), 170px); }
+  .pp-edicoes-album .is-maior figure { height: clamp(140px, calc(100svh - 514px), 240px); }
+  .scw-raiz .pp-edicoes .pp-edicoes-abre__texto > :is(a, button) { display: none; } /* a foto da Cartoon, logo embaixo, já é o botão */ /* a Cartoon inteira já na primeira tela */
+  .pp-edicoes-album .is-grande figure { height: clamp(140px, calc((100svh - var(--ed-abas) - var(--ed-regua) - 12px) / 2 - 62px), 232px); }
+
+  /* --- a capa da edição: ano, logo e tema na cor dela, e a foto --- */
+  .scw-raiz .pp-edicoes [data-tela].pp-edicoes-lida.pp-edicoes-lida { display: block; min-height: 0; padding: 0; background: var(--scw-creme); color: var(--scw-choco); }
+  .pp-edicoes-lida__capa { display: flex; flex-direction: column; height: calc(100svh - var(--ed-abas) - var(--ed-regua)); min-height: 400px; max-height: 680px; }
+  .pp-edicoes-lida__quem { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; padding: calc(20px + env(safe-area-inset-top, 0px)) var(--ed-margem) 20px; background: var(--ed-cor); color: var(--ed-tinta); }
+  .scw-raiz .pp-edicoes-ano { margin: 0; color: var(--ed-ano); font: 900 clamp(72px, 23vw, 168px)/.84 var(--scw-font-slab); letter-spacing: -.055em; }
+  .scw-raiz .pp-edicoes-lida__quem > img { width: clamp(84px, 25vw, 170px); aspect-ratio: 1; object-fit: contain; }
+  .scw-raiz .pp-edicoes-lida h2 { grid-column: 1 / -1; margin: 14px 0 0; font: 900 clamp(32px, 8.6vw, 60px)/1 var(--scw-font-slab); letter-spacing: -.035em; text-wrap: balance; }
+  .scw-raiz .pp-edicoes-ficha { grid-column: 1 / -1; display: grid; margin: 8px 0 0; font: 700 17px/1.35 var(--scw-font-texto); }
+  .pp-edicoes-lida__foto { flex: 1 1 0; min-height: 0; }
+  .pp-edicoes-lida__foto figure { height: 100%; }
+
+  .pp-edicoes-parte { padding: var(--bloco) var(--ed-margem); }
+  /* Seção menor que meia tela não ganha parada em useParadas.js: a história e o pódio curtos nunca apareceriam inteiros. */
+  .pp-edicoes-parte[data-parada] { box-sizing: border-box; min-height: calc((100svh - var(--ed-abas) - var(--ed-regua)) / 2 + 8px); }
+  .scw-raiz .pp-edicoes-tit { margin: 0 0 16px; color: inherit; font: 900 var(--tit-faixa)/1.06 var(--scw-font-slab); text-wrap: balance; }
+  .scw-raiz .pp-edicoes-tit.is-historia { font-size: var(--tit-meia); }
+  .scw-raiz .pp-edicoes-texto { margin: 0; font: 400 17px/1.5 var(--scw-font-texto); text-wrap: pretty; }
+  .scw-raiz .pp-edicoes-numeros { display: grid; margin: 20px 0 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-edicoes-numeros li { display: grid; grid-template-columns: 122px minmax(0, 1fr); align-items: center; gap: 14px; padding: 8px 0; }
+  .scw-raiz .pp-edicoes-numeros b { font: 900 42px/1 var(--scw-font-slab); letter-spacing: -.045em; }
+  .scw-raiz .pp-edicoes-numeros span { font: 400 17px/1.3 var(--scw-font-texto); }
+
+  .pp-edicoes-parte.is-combos { padding-block: 26px 24px; background: var(--scw-branco-quente, #fff8ec); }
+  .pp-edicoes-gal { margin: 0; }
+  .pp-edicoes-lida .edx-gal { display: block; min-height: 0; container-type: inline-size; }
+  .pp-edicoes-lida .edx-gal .scw-cg { --cg-foto-max: max(190px, calc(100svh - 376px - var(--scw-base-ocupada, 0px))); }
+  .pp-edicoes-lida .is-sem-nome .edx-gal .scw-cg { --cg-foto-max: max(190px, calc(100svh - 316px - var(--scw-base-ocupada, 0px))); } /* sem a casa embaixo, a foto cresce */
+  .scw-raiz .pp-edicoes-nota, .scw-raiz .pp-edicoes-lida .edx-gal__nota { margin-top: 12px; }
+
+  /* --- quem venceu: categoria e casa, uma linha cada --- */
+  .pp-edicoes-parte.is-podio { background: var(--scw-choco); color: var(--scw-creme); }
+  .pp-edicoes-lida[data-cor='choco'] .is-podio { background: var(--scw-marrom); }
+  .scw-raiz .pp-edicoes-lista { width: 100%; margin: 0 0 22px; border-collapse: collapse; }
+  .scw-raiz .pp-edicoes-lista caption { padding: 0 0 6px; font: 700 17px/1.2 var(--scw-font-texto); text-align: left; color: var(--scw-amarelo); }
+  .scw-raiz .pp-edicoes-lista :is(th, td) { height: 46px; padding: 5px 0; border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); font: 400 16px/1.16 var(--scw-font-texto); text-align: left; vertical-align: middle; }
+  .scw-raiz .pp-edicoes-lista[data-parada] caption { padding-top: 20px; }
+  .scw-raiz .pp-edicoes-lista:has(+ .pp-edicoes-lista) { margin-bottom: 0; }
+  .scw-raiz .pp-edicoes-lista tr:first-child :is(th, td) { border-top: 0; }
+  .scw-raiz .pp-edicoes-lista th { width: 42%; padding-right: 12px; }
+  .scw-raiz .pp-edicoes-lista td { font-weight: 700; font-size: 17px; text-wrap: balance; }
+
+  /* --- quem fez --- */
+  .pp-edicoes-parte.is-marcas { padding: 0; background: var(--scw-bege); }
+  .pp-edicoes-fez { padding: var(--bloco) var(--ed-margem); }
+  .scw-raiz .pp-edicoes-casas { margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-edicoes-casas:not(.tem-logo) { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .scw-raiz .pp-edicoes-casas a, .pp-edicoes-casas__so { display: flex; align-items: center; min-height: 44px; color: inherit; font: 700 18px/1.15 var(--scw-font-texto); letter-spacing: -.01em; text-decoration: none; }
+  .scw-raiz .pp-edicoes-casas a:active { opacity: .6; }
+  .scw-raiz .pp-edicoes-casas a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; border-radius: 8px; }
+  .scw-raiz .pp-edicoes-casas.tem-logo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+  .scw-raiz .tem-logo :is(a, .pp-edicoes-casas__so) { gap: 10px; min-height: 48px; font-size: 16px; line-height: 1.08; text-wrap: balance; }
+  .tem-logo img { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #fff; object-fit: contain; }
+  .scw-raiz .pp-edicoes-fez > .pp-link { margin-top: 14px; }
+  .scw-raiz .pp-edicoes-apoio.ed-apoiou { gap: 0; padding: var(--bloco) var(--ed-margem); background: var(--scw-branco); }
+  .scw-raiz .pp-edicoes-apoio h4 { margin-bottom: 20px; }
+  .pp-edicoes-apoio .ed-foto { flex: none; aspect-ratio: 3 / 2; margin-bottom: 20px; border-radius: 20px; }
+  .scw-raiz .pp-edicoes-apoio .ed-apoio { gap: 20px; }
+  .scw-raiz .pp-edicoes-apoio .ed-apoio .scw-creditos__grupo { gap: 10px 24px; padding-top: 12px; }
+  .scw-raiz .pp-edicoes-apoio .ed-apoio .scw-creditos__logo { max-height: 72px; }
+  .scw-raiz .pp-edicoes-apoio.is-uma:not(.tem-foto) .scw-creditos__logo { height: auto !important; max-height: 110px; }
+  .scw-raiz .pp-edicoes-apoio .ed-apoio__texto { margin-top: 16px; font-size: 17px; line-height: 1.45; }
+  .scw-raiz .pp-edicoes-apoio > .pp-link { margin-top: 16px; }
+
+  /* --- vídeo de lançamento: ao lado do texto, os dois na mesma tela --- */
+  .pp-edicoes-parte.is-lancamento { background: var(--scw-choco); color: var(--scw-creme); }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0 16px; }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc .ed-lanc__texto { display: contents; }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc .pp-edicoes-tit { grid-column: 1 / -1; max-width: none; }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc .ed-lanc__tela { grid-area: 2 / 1 / 4 / 2; width: 100%; height: auto; min-height: 0; aspect-ratio: 9 / 16; }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc .scw-corpo { grid-area: 2 / 2; max-width: none; margin: 0; font-size: 17px; line-height: 1.4; }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc .pp-link { grid-area: 3 / 2; align-items: flex-start; flex-direction: column; justify-content: flex-end; gap: 8px; }
+
+  /* --- a edição de antes e a de depois --- */
+  .pp-edicoes-vizinhas { padding: var(--bloco) var(--ed-margem); background: var(--ed-cor); color: var(--ed-tinta); }
+  [data-cor="laranja"] > .pp-edicoes-vizinhas { background: var(--scw-bege); color: var(--scw-choco); } /* o fecho, logo abaixo, já é laranja */
+  .scw-raiz .pp-edicoes-vizinhas ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-edicoes-vizinhas li a { display: grid; gap: 10px; color: inherit; font: 900 18px/1.12 var(--scw-font-slab); letter-spacing: -.02em; text-decoration: none; }
+  .pp-edicoes-vizinhas figure { height: 122px; border-radius: 20px; }
+  .scw-raiz .pp-edicoes-vizinhas li a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 20px; }
+  .scw-raiz .pp-edicoes-vizinhas > .pp-link { margin-top: 10px; }
+
+  /* --- fecho --- */
+  .scw-raiz .pp-edicoes .pp-edicoes-fecho[data-tela] { display: flex; flex-direction: column; height: calc(100svh - var(--ed-abas) - 10px); min-height: 0; max-height: 760px; padding: 0 0 var(--ed-regua); } /* a régua para em cima do fim da seção */
+  .pp-edicoes-fecho > div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px var(--ed-margem) 18px; }
+  .pp-edicoes-fecho > div { flex: none; }
+  .pp-edicoes-fecho figure { flex: 1 1 0; min-height: 0; }
+  .scw-raiz .pp-edicoes-fecho figure img { object-position: 50% 42% !important; } /* os quatro rostos e a mesa */
+}
+@media (max-width: 900px) and (max-height: 600px) {
+  .scw-raiz .pp-edicoes .pp-edicoes-abre__texto > :is(a, button) { display: inline-flex; }
+  .pp-edicoes-album li:is(:nth-child(6), :nth-child(7)) figure { height: 140px; }
+  .pp-edicoes-album figure { height: 74px; }
+  .pp-edicoes-parte.is-combos { padding-block: 16px 12px; }
+  .pp-edicoes-parte.is-combos .pp-edicoes-tit { margin-bottom: 10px; }
+  .pp-edicoes-lida .edx-gal .scw-cg { --cg-foto-max: max(172px, calc(100svh - 376px - var(--scw-base-ocupada, 0px))); }
+  .pp-edicoes-lida__capa { height: calc(100svh - var(--ed-abas) - var(--ed-regua) - 16px); min-height: 0; }
+  .pp-edicoes-parte.is-podio { padding-block: 16px 12px; }
+  .pp-edicoes-parte.is-podio .pp-edicoes-tit { margin-bottom: 4px; }
+  .scw-raiz .pp-edicoes-lista :is(th, td) { height: 33px; padding: 2px 0; }
+  .scw-raiz .pp-edicoes-lista { margin-bottom: 10px; }
+  .scw-raiz .pp-edicoes-apoio.ed-apoiou { padding-block: 22px 14px; }
+  .pp-edicoes-vizinhas { padding-block: 18px 6px; }
+  .scw-raiz .pp-edicoes-vizinhas > .pp-link { margin-top: 2px; }
+  .scw-raiz .pp-edicoes-casas.tem-logo { gap: 1px 14px; }
+  .scw-raiz .tem-logo :is(a, .pp-edicoes-casas__so) { min-height: 44px; }
+  .tem-logo img { width: 40px; height: 40px; }
+  .pp-edicoes-vizinhas figure { height: 84px; }
+  .pp-edicoes-fecho > div { gap: 8px; padding: 22px var(--ed-margem) 8px; }
+  .scw-raiz .pp-edicoes-fecho h2 { font-size: 30px; }
+  /* A foto não cabe com o texto na mesma parada: ganha altura própria e aparece inteira na seguinte. */
+  .scw-raiz .pp-edicoes .pp-edicoes-fecho[data-tela] { height: auto; max-height: none; }
+  .pp-edicoes-fecho > figure { flex: none; height: 262px; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .scw-raiz .pp-edicoes-album { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pp-edicoes-album .is-maior figure { height: 320px; }
+  .scw-raiz .pp-edicoes-casas.tem-logo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc { grid-template-columns: 260px minmax(0, 1fr); gap: 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-edicoes-album a { animation: none; }
+  .pp-edicoes-album figure > img, .pp-edicoes .ed-regua, .is-combos .scw-trilho__quem { transition: none; }
+}
+
+/* Séries no bege: logo vermelha à vista, ano chocolate. */
+.scw-raiz :is(.pp-edicoes-ed, .pp-edicoes-lida)[data-cor='bege'] { --ed-cor: var(--scw-bege); --ed-tinta: var(--scw-choco); --ed-ano: var(--scw-choco); }

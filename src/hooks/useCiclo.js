@@ -17,7 +17,7 @@ export function useCiclo(total = 0, intervalo = 4200) {
   React.useEffect(() => {
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') return undefined
-    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.2 })
+    const io = new IntersectionObserver((lista) => setNaTela(lista.at(-1).isIntersecting), { threshold: 0.2 })
     io.observe(el)
     return () => io.disconnect()
   }, [])

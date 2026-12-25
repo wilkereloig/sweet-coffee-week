@@ -922,6 +922,12 @@ export function kitTemaEdicao(slug) {
    Casas com a equipe e os prêmios no herói; o público da Lovers no mosaico. */
 const LOVERS = 'durante a edição Lovers do Sweet & Coffee Week'
 const QUERO_PARTICIPAR = {
+  /* O que uma marca já fez (Quero patrocinar): um combo de cada edição citada. */
+  casos: {
+    2022: { src: '/images/edicoes/2022/11.webp', l: 1067, a: 1600, alt: 'Combo da edição Movies diante da claquete Sweetwood' },
+    2025: { src: '/images/edicoes/2025/06.webp', l: 1600, a: 1067, alt: 'Combo da edição Celebration diante do letreiro Vamos Celebrar' },
+    2021.2: { src: '/images/edicoes/2021.2/09.webp', l: 1600, a: 1067, alt: 'Combo da edição Terras Potiguares numa tábua de madeira, com cajus' },
+  },
   heroi: [
     { src: '/images/awards-entrega/06.jpg', alt: 'Equipe da Jolie Café Pâtisserie recebendo os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 45%' },
     { src: '/images/awards-entrega/02.jpg', alt: 'Equipe de uma casa participante com os prêmios do Sweet Awards do Sweet & Coffee Week', position: 'center 40%' },

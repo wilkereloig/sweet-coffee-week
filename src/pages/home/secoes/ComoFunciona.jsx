@@ -20,7 +20,7 @@ export function ComoFunciona({ ir }) {
   const [visto, setVisto] = React.useState(() => typeof IntersectionObserver === 'undefined')
   React.useEffect(() => {
     if (visto || !lista.current) return undefined
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisto(true) }, { threshold: 0.25 })
+    const io = new IntersectionObserver((lista) => { const e = lista.at(-1); if (e.isIntersecting) setVisto(true) }, { threshold: 0.25 })
     io.observe(lista.current)
     return () => io.disconnect()
   }, [visto])

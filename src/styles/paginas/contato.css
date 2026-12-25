@@ -1,0 +1,192 @@
+/* ============================================================================
+   CONTATO. A coluna magenta pergunta, o painel creme responde.
+   Letra creme sobre magenta: sempre 19 px ou mais, em peso forte.
+   ========================================================================= */
+.scw-raiz .pp-contato > :not(.scw-f2) :is(h1, h2, h3, h4) { margin: 0; color: inherit; font-family: var(--scw-font-slab); font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+.scw-raiz .pp-contato h1 { line-height: 1; letter-spacing: -.02em; }
+.scw-raiz .pp-contato h1 em { color: var(--scw-choco); font-style: italic; }
+.scw-raiz .pp-contato h2:focus { outline: 0; }
+
+/* --- os seis assuntos --------------------------------------------------------- */
+.scw-raiz .pp-contato-assuntos { display: grid; }
+.scw-raiz .pp-contato-assuntos button {
+  --ic: var(--scw-creme); --ic2: var(--scw-choco);
+  display: grid; align-items: center; margin: 0; border: 0; border-radius: var(--scw-r-peca); background: color-mix(in srgb, var(--scw-choco) 16%, transparent); color: var(--scw-creme);
+  font: 900 19px/1.08 var(--scw-font-slab); text-align: left; cursor: pointer; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease);
+}
+.scw-raiz .pp-contato-assuntos button > span:last-child { text-box: trim-both cap alphabetic; }
+.scw-raiz .pp-contato-assuntos button svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.scw-raiz .pp-contato-assuntos button[aria-pressed='true'] { --ic: var(--scw-choco); --ic2: var(--scw-magenta); background: var(--scw-creme); color: var(--scw-choco); }
+@media (hover: hover) { .scw-raiz .pp-contato-assuntos button:not([aria-pressed='true']):hover { background: color-mix(in srgb, var(--scw-choco) 34%, transparent); } }
+.scw-raiz .pp-contato-assuntos button:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; border-radius: var(--scw-r-peca); }
+
+/* --- o painel de respostas ------------------------------------------------------ */
+.scw-raiz .pp-contato-painel { min-width: 0; color: var(--scw-choco); }
+.scw-raiz .pp-contato-painel__topo h2 { font-size: var(--tit-faixa); line-height: 1.06; }
+.scw-raiz .pp-contato-painel__topo p { max-width: 62ch; margin: 8px 0 0; font: 400 clamp(16px, 1.16vw, 21px)/1.4 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-contato-lista { display: grid; }
+.scw-raiz .pp-contato-lista ul { margin: 0; padding: 0; list-style: none; }
+.scw-raiz .pp-contato-lista li { border-top: 2px solid var(--scw-filete); }
+.scw-raiz .pp-contato-lista ul:last-child li:last-child, .scw-raiz .pp-contato-lista[data-colunas='2'] li:last-child { border-bottom: 2px solid var(--scw-filete); }
+.scw-raiz .pp-contato .pp-contato-perg {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: var(--linha, 56px); padding: 8px 2px; border: 0; background: none; color: inherit;
+  font: 700 var(--perg, 18px)/1.2 var(--scw-font-texto); text-align: left; text-wrap: balance;
+}
+.scw-raiz button.pp-contato-perg { cursor: pointer; }
+.scw-raiz .pp-contato .pp-contato-perg:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 0; border-radius: 10px; }
+.scw-raiz .pp-contato-lista .scw-perguntas__resposta { visibility: hidden; transition: grid-template-rows var(--mo-estado) var(--mo-ease), visibility var(--mo-estado); }
+.scw-raiz .pp-contato-lista .is-aberta > .scw-perguntas__resposta { visibility: visible; }
+.scw-raiz .pp-contato-lista .scw-perguntas__resposta p { max-width: 66ch; margin: 0 0 14px; font: 400 clamp(16px, 1.12vw, 20px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-contato-lista[data-fixa] .pp-contato-perg { min-height: 0; padding: 18px 2px 6px; }
+.scw-raiz .pp-contato-painel footer { display: flex; }
+.scw-raiz .pp-contato-pronto { display: grid; gap: 14px; }
+.scw-raiz .pp-contato-pronto blockquote { margin: 0; font: 400 clamp(16px, min(1.36vw, 2.5svh), 25px)/1.46 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-contato-pronto .pp-acoes { align-items: center; gap: 10px 24px; }
+.scw-raiz .pp-contato-pronto .pp-bt { min-width: 206px; }
+
+@media (min-width: 901px) {
+  .scw-raiz .pp-contato-tela.pp-contato-tela[data-tela] { grid-template: minmax(0, 1fr) / clamp(340px, 35vw, 700px) minmax(0, 1fr); gap: 0; padding: 0; }
+  .scw-raiz .pp-contato-lado { --vaos: clamp(12px, 2.2svh, 26px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--vaos); min-width: 0; padding: calc(var(--cab-logo-pe, 122px) + clamp(14px, 2.6svh, 28px)) 0 calc(clamp(16px, 2.6svh, 32px) + var(--scw-aviso-h, 0px)) var(--scw-trilho); }
+  .scw-raiz .pp-contato h1 { padding-right: 20px; font-size: clamp(33px, min(3.1vw, 5.9svh), 60px); }
+  .scw-raiz .pp-contato-lado .pp-busca { padding-right: clamp(20px, 2.2vw, 44px); }
+  .scw-raiz .pp-contato-assuntos { grid-auto-rows: minmax(48px, 1fr); gap: 4px; }
+  .scw-raiz .pp-contato-assuntos button { grid-template-columns: clamp(28px, 4.4svh, 44px) minmax(0, 1fr); gap: 14px; margin-right: clamp(20px, 2.2vw, 44px); padding: 0 14px; font-size: clamp(19px, 1.5vw, 28px); }
+  /* O escolhido emenda no painel. */
+  .scw-raiz .pp-contato-assuntos button[aria-pressed='true'] { margin-right: 0; border-radius: var(--scw-r-peca) 0 0 var(--scw-r-peca); }
+
+  .scw-raiz .pp-contato-painel { --linha: clamp(48px, 7.4svh, 74px); --perg: clamp(17px, 1.36vw, 25px); display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2svh, 24px); padding: calc(var(--cab-menu-pe, 92px) + clamp(16px, 2.8svh, 34px)) var(--scw-trilho) calc(clamp(16px, 2.8svh, 34px) + var(--scw-aviso-h, 0px)) clamp(28px, 3.4vw, 72px); }
+  .scw-raiz .pp-contato-painel:has(li:nth-child(7)) { --linha: clamp(44px, 6.4svh, 66px); }
+  .scw-raiz .pp-contato-lista[data-colunas='2'] { --linha: clamp(44px, 7.4svh, 78px); --perg: clamp(16px, 1.24vw, 24px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 48px); align-items: start; }
+  /* Com resposta aberta, a lista comprida se junta para a resposta caber na mesma tela. */
+  .scw-raiz .pp-contato-painel .pp-contato-perg { transition: min-height var(--mo-estado) var(--mo-ease), padding var(--mo-estado) var(--mo-ease); }
+  .scw-raiz .pp-contato-painel:is(:has(li:nth-child(7)), :has([data-colunas='2'])):has(.is-aberta) { gap: clamp(8px, 1.3svh, 16px); }
+  .scw-raiz .pp-contato-painel:is(:has(li:nth-child(7)), :has([data-colunas='2'])):has(.is-aberta) .pp-contato-lista { --linha: clamp(40px, 5.6svh, 62px); }
+  .scw-raiz .pp-contato-painel:is(:has(li:nth-child(7)), :has([data-colunas='2'])):has(.is-aberta) .pp-contato-perg { padding-block: 3px; }
+  .scw-raiz .pp-contato-painel:is(:has(li:nth-child(7)), :has([data-colunas='2'])):has(.is-aberta) .scw-perguntas__resposta p { margin-bottom: 8px; line-height: 1.38; }
+  .scw-raiz .pp-contato-painel:has([data-colunas='2'] .is-aberta) footer { display: none; }
+  .scw-raiz .pp-contato-painel__caminho { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .scw-raiz .pp-contato-painel__caminho .pp-bt { flex: none; }
+  .scw-raiz .pp-contato-painel .pp-filtros { gap: 6px; }
+  .scw-raiz .pp-contato-painel .pp-filtros button { min-height: 42px; padding: 4px 13px; font-size: clamp(15px, 1.06vw, 18px); }
+
+  @media (max-height: 760px) { .scw-raiz .pp-contato-painel:has([data-colunas='2']) footer { display: none; } }
+
+  /* Imprensa: números com a fonte de um lado, publicações do outro. */
+  .scw-raiz .pp-contato-imprensa.pp-contato-imprensa[data-tela] { grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 8fr); gap: 0 clamp(32px, 4.4vw, 90px); }
+  .scw-raiz .pp-contato-imprensa > div { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; }
+  .scw-raiz .pp-contato-numeros dl { display: grid; grid-auto-rows: minmax(0, 1fr); }
+  .scw-raiz .pp-contato-materias ul { grid-template: repeat(10, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 0 clamp(20px, 2.2vw, 44px); }
+}
+.scw-raiz .pp-contato-numeros dl { margin: 0; }
+.scw-raiz .pp-contato-numeros dl > div { display: grid; align-content: center; gap: 2px; padding: 6px 0; border-top: 2px solid var(--scw-filete); }
+.scw-raiz .pp-contato-numeros dt { font: 900 clamp(20px, min(1.8vw, 3.4svh), 34px)/1.05 var(--scw-font-slab); }
+.scw-raiz .pp-contato-numeros dd { margin: 0; font: 400 clamp(15px, 1.04vw, 19px)/1.34 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-contato-materias ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.scw-raiz .pp-contato-materias li { min-width: 0; border-top: 2px solid var(--scw-filete); }
+.scw-raiz .pp-contato-materias a { display: grid; align-content: center; gap: 1px; height: 100%; padding: 4px 0; color: inherit; text-decoration: none; font: 400 clamp(15px, 1.06vw, 19px)/1.22 var(--scw-font-texto); }
+.scw-raiz .pp-contato-materias a b { font-weight: 700; }
+.scw-raiz .pp-contato-materias a span { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color var(--mo-estado) var(--mo-ease); }
+@media (hover: hover) { .scw-raiz .pp-contato-materias a:hover span { text-decoration-color: var(--scw-magenta); } }
+.scw-raiz .pp-contato-materias a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 2px; border-radius: 8px; }
+
+/* --- mensagem ----------------------------------------------------------------------
+   À esquerda o convite, em letra grande; à direita o formulário, que preenche a altura. */
+.scw-raiz .pp-contato-convite > p { margin: 0; font: 400 clamp(16px, 1.16vw, 21px)/1.4 var(--scw-font-texto); }
+/* O que escrever em cada assunto. */
+.scw-raiz .pp-contato-convite dl { margin: 0; }
+.scw-raiz .pp-contato-convite dl > div { display: grid; align-items: center; }
+.scw-raiz .pp-contato-convite dl > div > :first-child { grid-row: 1 / 3; }
+.scw-raiz .pp-contato-convite dl svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.scw-raiz .pp-contato-convite :is(dt, dd) { grid-column: 2; }
+.scw-raiz .pp-contato-convite dt { font: 700 clamp(17px, 1.36vw, 25px)/1.2 var(--scw-font-texto); }
+.scw-raiz .pp-contato-convite dd { margin: 2px 0 0; font: 400 clamp(16px, 1.16vw, 21px)/1.36 var(--scw-font-texto); text-wrap: balance; }
+.scw-raiz .pp-contato-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.2svh, 24px) var(--vao); min-width: 0; margin: 0; }
+.scw-raiz .pp-contato-form__fim { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px 24px; }
+.scw-raiz .pp-contato-form__fim .pp-bt { flex: none; }
+.scw-raiz .pp-contato-form__fim p { margin: 0; font: 400 clamp(16px, 1.1vw, 19px)/1.35 var(--scw-font-texto); text-wrap: balance; }
+.scw-raiz .pp-contato .pp-aviso a { color: inherit; }
+/* O botão de enviar fica na cor dele no mouse: quem muda é a largura, como nos outros (con-183). */
+.scw-raiz .pp-contato-form .pp-bt:not(:disabled):hover { background-color: var(--scw-choco); color: var(--scw-creme); }
+@media (min-width: 901px) {
+  .scw-raiz .pp-contato-mensagem.pp-contato-mensagem[data-tela] { grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 4.4vw, 90px); }
+  .scw-raiz .pp-contato-mensagem.pp-contato-mensagem[data-tela]:has(.pp-estado) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .scw-raiz .pp-contato-convite { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; padding-bottom: 14px; }
+  .scw-raiz .pp-contato-convite .pp-cabeca { margin: 0; }
+  .scw-raiz .pp-contato-convite dl { border-bottom: 2px solid var(--scw-filete); }
+  .scw-raiz .pp-contato-convite dl > div { grid-template-columns: clamp(34px, 5svh, 52px) minmax(0, 1fr); column-gap: clamp(14px, 1.3vw, 24px); padding: clamp(9px, 1.7svh, 20px) 0; border-top: 2px solid var(--scw-filete); }
+  .scw-raiz .pp-contato-form { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .scw-raiz .pp-contato-form:has(.pp-aviso) { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .scw-raiz .pp-contato-form .pp-campo:has(textarea) { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  .scw-raiz .pp-contato-form textarea { height: 100%; resize: none; }
+}
+/* A seta que chama a próxima tela vai para o canto direito: no meio ela tapava o link do painel. */
+@media (min-width: 901px) { body.route-contato .scw-raiz .scw-guia-seta { left: auto; right: 14px; } }
+
+/* A confirmação toma a tela: título grande e a cena até onde a altura deixa. */
+.scw-raiz .pp-contato-mensagem:focus { outline: 0; }
+@media (min-width: 901px) { .scw-raiz .pp-contato-mensagem .pp-estado__tit { max-width: none; font-size: clamp(36px, 4.1vw, 84px); line-height: .98; letter-spacing: -.02em; white-space: nowrap; } }
+@media (max-width: 900px) { .scw-raiz .pp-contato-mensagem .pp-estado .pp-estado__cena { min-height: 0; height: max(160px, calc(100svh - 392px)); } }
+
+/* --- celular ------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  /* A pergunta, os seis assuntos e a busca enchem a primeira parada; as respostas ficam na segunda. */
+  .scw-raiz .pp-contato[data-leitura] > .pp-contato-tela[data-tela] { --alto: 134px; display: block; padding: var(--alto) 0 0; }
+  .scw-raiz .pp-contato-lado { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; box-sizing: border-box; min-height: calc(100svh - 76px - var(--alto)); padding: 0 var(--scw-trilho) 22px; }
+  .scw-raiz .pp-contato h1 { font-size: clamp(33px, 10vw, 60px); }
+  .scw-raiz .pp-contato-assuntos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+  .scw-raiz .pp-contato-assuntos button { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; min-height: 56px; padding: 6px 8px 6px 10px; letter-spacing: -.02em; }
+  .scw-raiz .pp-contato-painel { --linha: 50px; --perg: 17px; display: grid; gap: 12px; padding: 20px var(--scw-trilho) 20px; }
+  .scw-raiz .pp-contato .pp-contato-perg { padding-block: 6px; }
+  .scw-raiz .pp-contato-lista .scw-perguntas__resposta p { margin-bottom: 12px; line-height: 1.4; }
+  .scw-raiz .pp-contato-painel__topo h2 { font-size: 30px; }
+  .scw-raiz .pp-contato-painel__caminho { display: grid; gap: 14px; }
+  .scw-raiz .pp-contato-painel__caminho .pp-bt { justify-self: start; }
+  .scw-raiz .pp-contato-pronto .pp-bt { min-width: 188px; }
+  .scw-raiz .pp-contato-pronto .pp-acoes { gap: 10px 16px; }
+  .scw-raiz .pp-contato-tema { display: grid; gap: 10px; padding-top: 16px; }
+  .scw-raiz .pp-contato-painel__caminho + .pp-contato-tema { padding-top: 6px; }
+  .scw-raiz .pp-contato-tema > h3 { font-size: 24px; line-height: 1.08; }
+
+  /* Os seis números numa parada só: os quatro curtos em dupla. */
+  .scw-raiz .pp-contato[data-leitura] > .pp-contato-imprensa[data-tela] { display: grid; gap: 16px; padding: 20px var(--scw-trilho) 28px; }
+  .scw-raiz .pp-contato-numeros dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .scw-raiz .pp-contato-numeros dl > div { align-content: start; padding: 12px 0; }
+  .scw-raiz .pp-contato-numeros dl > div:nth-child(n+5) { grid-column: 1 / -1; }
+  .scw-raiz .pp-contato-numeros dt { font-size: min(20px, 5.1vw); text-wrap: balance; }
+  .scw-raiz .pp-contato-numeros dd, .scw-raiz .pp-contato-materias a { font-size: 16px; line-height: 1.28; }
+  .scw-raiz .pp-contato-materias { padding-top: 16px; }
+  .scw-raiz .pp-contato-materias a { min-height: 48px; padding: 4px 0; }
+
+  .scw-raiz .pp-contato[data-leitura] > .pp-contato-mensagem[data-tela] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px var(--scw-trilho) 24px; }
+  .scw-raiz .pp-contato[data-leitura] > .pp-contato-mensagem[data-tela]:has(.pp-estado) { display: block; padding-block: 20px; }
+  .scw-raiz .pp-contato-convite { display: contents; }
+  .scw-raiz .pp-contato-convite .pp-cabeca { margin: 0; } .scw-raiz .pp-contato-convite .pp-cabeca p { text-wrap: balance; }
+  .scw-raiz .pp-contato-convite dl { display: none; } /* no celular a dica do assunto vem no próprio campo */
+  .scw-raiz .pp-contato-convite > p { order: 2; }
+  .scw-raiz .pp-contato-form { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .scw-raiz .pp-contato-form__fim { display: grid; gap: 12px; }
+  .scw-raiz .pp-contato-form textarea { box-sizing: border-box; height: clamp(110px, calc(100svh - 76px - 442px), 420px); resize: none; } /* assunto, mensagem e nome cabem inteiros na parada */
+}
+@media (max-width: 900px) and (max-height: 600px) {
+  .scw-raiz .pp-contato[data-leitura] > .pp-contato-tela[data-tela] { --alto: 114px; }
+  .scw-raiz .pp-contato-lado { gap: 12px; padding-bottom: 14px; }
+  .scw-raiz .pp-contato-assuntos { gap: 6px; }
+  .scw-raiz .pp-contato-form textarea { min-height: 88px; height: 100px; }
+  .scw-raiz .pp-contato .scw-f2 { padding-block: 10px 8px; }
+  .scw-raiz .pp-contato .scw-f2 .scw-f2__logo { width: 132px; margin-bottom: 6px; }
+  .scw-raiz .pp-contato .scw-f2 .scw-f2__titulo { margin-bottom: 6px; font-size: 22px; }
+  .scw-raiz .pp-contato .scw-f2 .scw-f2__contato { margin-top: 8px; }
+  .scw-raiz .pp-contato .scw-f2 .scw-f2__lead { line-height: 1.32; }
+  .scw-raiz .pp-contato .scw-f2 .scw-f2__numeros { margin-block: 10px; }
+}
+/* Tablet em pé: o painel tem largura para duas colunas e o formulário também. */
+@media (min-width: 600px) and (max-width: 900px) {
+  .scw-raiz .pp-contato-assuntos button { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 10px 18px; font-size: 26px; }
+  .scw-raiz .pp-contato-painel { --linha: 84px; --perg: 24px; padding-block: 44px; }
+  .scw-raiz .pp-contato-lista .scw-perguntas__resposta p, .scw-raiz .pp-contato-pronto blockquote, .scw-raiz .pp-contato-painel__topo p { font-size: 19px; }
+  .scw-raiz .pp-contato-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .scw-raiz .pp-contato-form textarea { min-height: 260px; }
+  .scw-raiz .pp-contato-materias ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+}
+@media (max-width: 380px) { .scw-raiz .pp-contato .pp-contato-assuntos button { grid-template-columns: 28px minmax(0, 1fr); gap: 7px; } }
+@media (max-width: 350px) { .scw-raiz .pp-contato .pp-contato-assuntos button { grid-template-columns: minmax(0, 1fr); } .scw-raiz .pp-contato .pp-contato-assuntos button svg { display: none; } } /* a palavra não cabe ao lado do ícone */

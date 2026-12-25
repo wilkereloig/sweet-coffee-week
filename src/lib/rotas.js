@@ -12,6 +12,14 @@
 
 export const DOCUMENTOS_LEGAIS = ['privacidade', 'cookies', 'termos', 'uso-de-imagem']
 
+/* Primeiro pedaço do endereço → página. Os endereços antigos (mapas impressos, Lovers,
+   atalhos) seguem na Home; o que não está aqui é a página não encontrada. */
+const PAGINAS_DO_SITE = {
+  festival: 'home', edicoes: 'edicoes', 'sweet-awards': 'historico-awards', 'historico-sweet-awards': 'historico-awards',
+  curiosidades: 'curiosidades', 'guia-da-docura': 'guia', participar: 'participar', apoiar: 'apoiar', contato: 'contato',
+  'index.html': 'home', home: 'home', mapa: 'home', rota: 'home', participantes: 'home', lovers: 'home', vencedores: 'home', premiacao: 'home',
+}
+
 /** 'privacidade' | 'cookies' | 'termos' | 'uso-de-imagem' | null, para um caminho (sem '#'). */
 export function documentoLegal (path = '') {
   const m = /^\/(privacidade|cookies|termos|uso-de-imagem)\/?$/.exec(String(path).split(/[?#]/)[0])
@@ -25,13 +33,16 @@ export function documentoLegal (path = '') {
  *
  * Camada de edição (14/10/2026, docs/cartoon-2026-2/): `/cartoon` só vira a
  * rota 'cartoon' com `edicaoPublica` (flag pública OU preview); fora disso cai
- * na Home, como qualquer caminho desconhecido. `/` só mostra a edição com
+ * na Home (há QR impresso com ele). `/` só mostra a edição com
  * `entradaEdicao` E `edicaoPublica`. `/festival` é sempre a Home institucional.
  * Os endereços Lovers (/mapa, /rota, /participantes, /lovers/*) nunca chegam
  * à edição: o App os manda para `/` antes.
  */
 export function resolverRota (path, f = {}) {
   if (documentoLegal(path)) return 'legal'
+  const pagina = String(path).split(/[?#]/)[0].split('/')[1] || ''
+  // O registro da casa (/quero-participar/) abre com qualquer publicação, como sempre abriu.
+  if (pagina === 'quero-participar') return 'registro'
   // Modo Awards-only: qualquer rota pública renderiza a página de vencedores.
   if (f.awardsOnly && !f.preview) return 'historico-awards'
   // Modo "em breve": toda rota pública renderiza a landing.
@@ -46,16 +57,7 @@ export function resolverRota (path, f = {}) {
     f.aguarde && !f.preview &&
     !path.startsWith('/contato') && !path.startsWith('/participar')
   ) return 'aguarde'
-  if (path === '/festival' || path.startsWith('/festival/')) return 'home'
-  if (path === '/cartoon' || path.startsWith('/cartoon/')) return f.edicaoPublica ? 'cartoon' : 'home'
-  if (path === '/' || path === '') return f.entradaEdicao && f.edicaoPublica ? 'cartoon' : 'home'
-  if (path.startsWith('/edicoes'))      return 'edicoes'
-  if (path.startsWith('/sweet-awards') || path.startsWith('/historico-sweet-awards')) return 'historico-awards'
-  // Menu novo (12/12): Curiosidades e Guia da Doçura, em construção por ora.
-  if (path.startsWith('/curiosidades')) return 'curiosidades'
-  if (path.startsWith('/guia-da-docura')) return 'guia'
-  if (path.startsWith('/participar'))   return 'participar'
-  if (path.startsWith('/apoiar'))       return 'apoiar'
-  if (path.startsWith('/contato'))      return 'contato'
-  return 'home'
+  if (pagina === 'cartoon') return f.edicaoPublica ? 'cartoon' : 'home'
+  if (pagina === '') return f.entradaEdicao && f.edicaoPublica ? 'cartoon' : 'home'
+  return PAGINAS_DO_SITE[pagina] || 'nao-encontrada'
 }

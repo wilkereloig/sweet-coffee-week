@@ -114,6 +114,7 @@ export function paginas() {
     { rota: '/participar/casas', titulo: junta(CASAS.titulo), corpo: p(CASAS.lead) + h(2, PASSOS.titulo) + PASSOS.lista.map((x) => h(3, x.titulo) + p(x.texto)).join('') + h(2, 'Perguntas de quem tem uma casa') + perguntas(casas),
       ld: [ldFaq(casas), trilha(['/participar', 'Quero participar'], ['/participar/casas', 'Casas'])] },
     { rota: '/participar/marcas', titulo: junta(MARCAS_PG.titulo), corpo: p(MARCAS_PG.lead) + perguntas(marcas), ld: [ldFaq(marcas), trilha(['/participar', 'Quero participar'], ['/participar/marcas', 'Marcas'])] },
+    { rota: '/quero-participar', titulo: 'Registre o interesse da sua casa', corpo: p('Cafeteria, doceria, confeitaria ou restaurante com vontade de fazer parte das próximas edições do Sweet & Coffee Week. São sete perguntas.'), ld: [trilha(['/participar', 'Quero participar'], ['/quero-participar', 'Registrar interesse'])] },
     { rota: '/contato', titulo: 'Contato do Sweet & Coffee Week', corpo: `<p>${a(`mailto:${CONTATO_EMAIL}`, CONTATO_EMAIL)} · ${a(INSTAGRAM_URL, 'Instagram')}</p>` + perguntas(FAQ.perguntas), ld: [ldFaq(FAQ.perguntas), trilha(['/contato', 'Contato'])] },
     { rota: '/guia-da-docura', titulo: `Guia da Doçura: ${BREVE.titulo.join(' ').toLowerCase()}`, corpo: p(BREVE.lead.join(' ')) + h(2, BREVE.como.titulo) + BREVE.como.lista.map((x) => h(3, x.titulo) + p(x.texto)).join('') + h(2, 'Perguntas') + perguntas(guia), ld: [ldFaq(guia), trilha(['/guia-da-docura', 'Guia da Doçura'])] },
     ...['privacidade', 'cookies', 'termos', 'uso-de-imagem'].map((r) => ({ rota: `/${r}`, titulo: metaForPath(`/${r}`).title.split(' | ')[0], corpo: p(metaForPath(`/${r}`).description), ld: [], legal: true })),
@@ -150,8 +151,7 @@ export function montar(html, pg) {
   return troca(s, /<div id="root"><\/div>/, `<div id="root"><main class="busca">${h(1, pg.titulo)}${pg.corpo}${nav}<p>Realização: F2 Experience.</p></main></div>`)
 }
 
-/* O formulário de interesse é página estática (public/quero-participar/), fora de paginas(). */
-export const sitemap = (lista) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...lista.map((x) => x.rota), "/quero-participar"].map((r) => `  <url><loc>${ORIGEM}${r}</loc><lastmod>${REVISTO}</lastmod></url>`).join("\n")}\n</urlset>\n`
+export const sitemap = (lista) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lista.map((x) => x.rota).map((r) => `  <url><loc>${ORIGEM}${r}</loc><lastmod>${REVISTO}</lastmod></url>`).join("\n")}\n</urlset>\n`
 
 export function llms(lista) {
   const linha = (x) => `- [${x.titulo}](${ORIGEM}${x.rota}): ${x.description}`

@@ -46,7 +46,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   }, [i])
   useEffect(() => {
     if (!window.IntersectionObserver) return undefined
-    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.4 })
+    const io = new IntersectionObserver((lista) => setNaTela(lista.at(-1).isIntersecting), { threshold: 0.4 })
     io.observe(ref.current)
     return () => io.disconnect()
   }, [])

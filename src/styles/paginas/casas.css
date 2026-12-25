@@ -1,0 +1,202 @@
+/* Tenho uma casa. A abertura usa o CSS real da página (src/styles/telas/participar*.css); daqui para baixo, só o que é novo. */
+.scw-raiz .pp-casas { --tela-util: calc(var(--tela) - var(--tela-topo) - var(--tela-pe)); --vao-tit: 0px; }
+@media (min-width: 901px) { .scw-raiz .pp-casas { --tela-topo: clamp(92px, 11.8svh, 116px); } }
+
+/* --- quem já participou ---------------------------------------------------------------
+   Computador: a dúvida aberta é um balão que aponta para quem fala; o vídeo inteiro, quadrado, na altura da tela. */
+.scw-raiz .pp-casas-falas :is(ol, li, h3, blockquote, p) { margin: 0; padding: 0; list-style: none; }
+.scw-raiz .pp-casas-falas h3 { font: inherit; }
+.scw-raiz .pp-casas-falas h3 button { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.pp-casas-pergunta { font: 900 clamp(20px, min(1.75vw, 3.3svh), 34px)/1.12 var(--scw-font-slab); text-wrap: balance; }
+.pp-casas-trecho { font: 400 clamp(16px, min(1.25vw, 2.4svh), 23px)/1.35 var(--scw-font-texto); }
+.scw-raiz .pp-casas-destaque { font: 700 clamp(24px, min(2.5vw, 4.7svh), 48px)/1.16 var(--scw-font-texto); text-wrap: balance; animation: pp-entra var(--mo-estado) var(--mo-ease) both; }
+@media (min-width: 901px) { .scw-raiz .pp-casas-destaque[data-curto] { font-size: clamp(30px, min(3.7vw, 6.9svh), 72px); line-height: 1.06; } }
+.scw-raiz .pp-casas-fato { font: 400 clamp(16px, min(1.18vw, 2.25svh), 21px)/1.4 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-casas-fala { font: 400 clamp(16px, min(1.25vw, 2.4svh), 23px)/1.42 var(--scw-font-texto); text-wrap: pretty; animation: pp-entra var(--mo-estado) var(--mo-ease) both; }
+.pp-casas-fala span { opacity: .62; transition: opacity var(--mo-rapido) var(--mo-ease); }
+.pp-casas-fala span[data-dita] { opacity: 1; }
+.pp-casas-falas footer { display: flex; align-items: center; gap: 14px; font: 400 clamp(16px, min(1.15vw, 2.2svh), 20px)/1.3 var(--scw-font-texto); }
+.pp-casas-falas footer img { flex: none; width: clamp(48px, 7svh, 72px); height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--scw-branco); object-fit: contain; }
+.pp-casas-falas footer b { display: block; }
+.scw-raiz .pp-casas-video { position: relative; margin: 0; overflow: hidden; border-radius: var(--scw-r); background: var(--scw-choco); }
+.pp-casas-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scw-raiz .pp-casas-video .pp-bt { position: absolute; left: clamp(14px, 1.6vw, 28px); bottom: clamp(14px, 1.6vw, 28px); }
+
+@media (min-width: 901px) {
+  .scw-raiz .pp-casas-falas .pp-cabeca.pp-cabeca.pp-cabeca .pp-cabeca__tit { max-width: none; }
+  .pp-casas-falas { --lado: min(44vw, calc(100svh - var(--tela-topo) - var(--tela-pe) - var(--tit-tela) * 1.04 - var(--gap-tit))); --vao-balao: clamp(34px, 3.6vw, 64px); }
+  .scw-raiz .pp-casas-falas ol { position: relative; display: flex; flex-direction: column; min-height: var(--lado); padding-right: calc(var(--lado) + var(--vao-balao)); }
+  .pp-casas-falas li { flex: 100 1 0; min-height: 0; max-height: 112px; display: grid; }
+  .pp-casas-falas li:not(.is-aberta) + li:not(.is-aberta) { border-top: 2px solid var(--scw-filete); }
+  .pp-casas-falas li:not(.is-aberta) h3 { display: grid; }
+  .scw-raiz .pp-casas-falas li:not(.is-aberta) h3 button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 4px 20px; min-height: 52px; padding: 0 clamp(20px, 2vw, 36px); }
+  .pp-casas-falas li:not(.is-aberta) .ic { grid-area: 1 / 2 / span 2; transition: rotate var(--mo-estado) var(--mo-mola); }
+  .scw-raiz .pp-casas-falas li.is-aberta { position: static; flex: 1 0 auto; /* o que sobra vai primeiro para as fechadas */ max-height: none; align-content: center; gap: clamp(8px, 1.6svh, 18px); margin-block: 6px; padding: clamp(16px, 2.8svh, 32px) clamp(20px, 2vw, 36px); border-radius: var(--scw-r-balao); background: var(--cor); color: var(--tinta); }
+  .pp-casas-falas li:first-child.is-aberta { margin-top: 0; } .pp-casas-falas li:last-child.is-aberta { margin-bottom: 0; }
+  .pp-casas-falas li.is-aberta h3 { position: relative; }
+  .pp-casas-falas li.is-aberta h3::after { content: ''; position: absolute; top: 0; right: calc(-1 * clamp(20px, 2vw, 36px) - 24px); width: 26px; height: 34px; background: var(--cor); clip-path: polygon(0 0, 100% 24%, 0 100%); }
+  .pp-casas-falas li.is-aberta .pp-casas-pergunta { font-size: clamp(18px, min(1.45vw, 2.7svh), 28px); }
+  .pp-casas-falas blockquote { display: grid; gap: clamp(10px, 1.9svh, 20px); }
+  .scw-raiz .pp-casas-video { position: absolute; top: 0; right: 0; width: var(--lado); height: var(--lado); animation: pp-casas-surge var(--mo-entra) var(--mo-ease) both; }
+  /* Tocando, a fala inteira toma o espaço: as outras dúvidas ficam só com a pergunta. */
+  .pp-casas-falas ol:has([data-tocou]) li:not(.is-aberta) .pp-casas-trecho { display: none; }
+  .pp-casas-falas ol:has([data-tocou]) li:not(.is-aberta) { max-height: 64px; }
+  .scw-raiz .pp-casas-falas li:not(.is-aberta) button:focus-visible, .scw-raiz .pp-casas-falas li.is-aberta button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: -4px; border-radius: 18px; }
+  .scw-raiz .pp-casas-falas li.is-aberta h3 button:focus-visible { outline-color: currentColor; outline-offset: 6px; border-radius: 6px; }
+}
+@media (hover: hover) { .pp-casas-falas li:not(.is-aberta) button:hover .ic { rotate: 90deg; } .pp-casas-falas li:not(.is-aberta) button:hover .pp-casas-pergunta { color: var(--scw-magenta); } .pp-casas-pergunta { transition: color var(--mo-rapido) var(--mo-ease); } }
+@keyframes pp-casas-surge { from { opacity: .25; scale: 1.02; } }
+
+@media (max-width: 900px) {
+  .scw-raiz .pp-casas .pp-cabeca.pp-cabeca { margin-bottom: 18px; }
+  .scw-raiz .pp-casas .pp-cabeca.pp-cabeca .pp-cabeca__tit { margin-bottom: 0; }
+  .scw-raiz .pp-casas-falas .pp-cabeca__ic { display: none; } /* o balão logo abaixo já diz que é fala */
+  .scw-raiz .pp-casas-falas ol { display: grid; gap: 10px; }
+  .scw-raiz .pp-casas-falas li:nth-child(2) { padding-top: 14px; } .scw-raiz .pp-casas-falas li:nth-child(n+3) { margin-top: 14px; }
+  .scw-raiz .pp-casas .pp-casas-falas[data-tela] { padding-bottom: 48px; }
+  .scw-raiz .pp-casas-falas li:not(.is-aberta) h3 button { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-content: center; gap: 4px 16px; min-height: 104px; }
+  .pp-casas-capa { position: relative; grid-row: 1 / span 3; overflow: hidden; width: 104px; height: 104px; border-radius: var(--scw-r-peca); }
+  .pp-casas-capa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pp-casas-capa .ic { position: absolute; left: 6px; bottom: 6px; box-sizing: border-box; padding: 7px; width: 36px !important; height: 36px !important; border-radius: 50%; background: var(--scw-creme); color: var(--scw-choco); }
+  .pp-casas-pergunta { align-self: end; font-size: 20px; }
+  .pp-casas-trecho { font-size: 16px; }
+  .pp-casas-assina { align-self: start; font: 700 15px/1.25 var(--scw-font-texto); }
+  .scw-raiz .pp-casas-falas li.is-aberta { display: grid; gap: 12px; padding: 16px; border-radius: 26px; background: var(--cor); color: var(--tinta); }
+  .pp-casas-resposta { display: grid; gap: 14px; }
+  .scw-raiz .pp-casas-video { height: clamp(196px, calc(100svh - 76px - 362px), 400px); border-radius: var(--scw-r-cel); }
+  .pp-casas-video video { object-position: 50% 8%; }
+  .pp-casas-falas li[data-tocou] .pp-casas-video { height: auto; aspect-ratio: 1; }
+  .pp-casas-falas blockquote { display: grid; gap: 12px; }
+  .scw-raiz .pp-casas-destaque { font-size: 26px; }
+  .scw-raiz .pp-casas-fala { font-size: 17px; }
+}
+
+/* --- números e combinado: a tela dividida em cor, sem card ------------------------------- */
+.scw-raiz .pp-casas-combinado :is(ul, li, h3, p) { margin: 0; padding: 0; list-style: none; }
+.scw-raiz .pp-casas-lado h3 { font: 900 var(--tit-faixa)/1.05 var(--scw-font-slab); }
+@media (min-width: 901px) {
+  .scw-raiz .pp-casas .pp-casas-combinado[data-tela] { display: grid; grid-template: minmax(min-content, 1fr) minmax(min-content, 1fr) / minmax(0, 47fr) minmax(0, 53fr); padding: 0; }
+  .pp-casas-numeros { grid-row: 1 / span 2; display: flex; flex-direction: column; padding: var(--tela-topo) clamp(20px, 2.4vw, 48px) var(--tela-pe) var(--scw-trilho); }
+  .scw-raiz .pp-casas-numeros .pp-cabeca { --tit: var(--tit-tela); }
+  .scw-raiz .pp-casas-numeros .pp-cabeca.pp-cabeca.pp-cabeca .pp-cabeca__tit { max-width: 16ch; }
+  .pp-casas-numeros > ul { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .scw-raiz .pp-casas-numeros .scw-dado { --dado: clamp(46px, min(4.3vw, 8.2svh), 92px); }
+  .scw-raiz .pp-casas-numeros .scw-dado__frase { font-size: clamp(19px, min(1.6vw, 3svh), 32px); }
+  .scw-raiz .pp-casas-numeros .scw-dado__texto { margin-top: clamp(2px, .6svh, 8px); font-size: clamp(16px, min(1.18vw, 2.25svh), 22px); }
+  .pp-casas-lado { display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 2.8svh, 34px); padding: clamp(20px, 3.4svh, 40px) var(--scw-trilho) clamp(20px, 3.4svh, 40px) clamp(32px, 3.6vw, 72px); }
+  .pp-casas-numeros + .pp-casas-lado { padding-top: calc(var(--tela-topo) - 8px); }
+  .pp-casas-lado > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 40px); }
+  .pp-casas-lado li { display: grid; align-content: start; gap: clamp(8px, 1.5svh, 16px); }
+  .pp-casas-lado li .ic { width: clamp(56px, min(6vw, 10.6svh), 120px) !important; height: auto !important; aspect-ratio: 1; }
+  .pp-casas-lado li span { font: 700 clamp(17px, min(1.4vw, 2.7svh), 27px)/1.24 var(--scw-font-texto); text-wrap: balance; }
+  .scw-raiz .pp-casas-lado > p { max-width: 62ch; font: 400 clamp(15.5px, min(1.1vw, 2.1svh), 20px)/1.4 var(--scw-font-texto); text-wrap: pretty; }
+}
+@media (max-width: 900px) {
+  .scw-raiz .pp-casas .pp-casas-combinado[data-tela] { padding: 0; }
+  .pp-casas-combinado > div { padding: var(--bloco) var(--scw-trilho); }
+  .pp-casas-numeros { box-sizing: border-box; display: flex; flex-direction: column; min-height: calc(100svh - 76px); }
+  .pp-casas-numeros > ul { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; }
+  .scw-raiz .pp-casas-numeros .scw-dado { --dado: min(11.6vw, 72px); --ic: min(15vw, 84px); column-gap: 14px; }
+  .scw-raiz .pp-casas-numeros .scw-dado__frase { font-size: 20px; line-height: 1.12; } .scw-raiz .pp-casas-numeros .scw-dado__texto { font-size: 16px; }
+  .scw-raiz .pp-casas-lado { box-sizing: border-box; display: grid; align-content: center; gap: 12px; min-height: calc((100svh - 76px) * .42); padding-block: 24px 26px; }
+  .scw-raiz .pp-casas-lado + .pp-casas-lado { min-height: calc((100svh - 76px) * .58); }
+  .pp-casas-lado > ul { display: grid; gap: 8px; }
+  .pp-casas-lado li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 16px; font: 700 18px/1.25 var(--scw-font-texto); }
+  .pp-casas-lado li .ic { height: 42px !important; }
+  .scw-raiz .pp-casas-lado > p { font: 400 16px/1.45 var(--scw-font-texto); }
+}
+
+/* --- do interesse ao combo no balcão ------------------------------------------------------ */
+.scw-raiz .pp-casas-passos :is(ol, li, h3, p) { margin: 0; padding: 0; list-style: none; }
+.scw-raiz .pp-casas-passos h3 { font: 900 clamp(18px, min(1.5vw, 2.9svh), 30px)/1.1 var(--scw-font-slab); text-wrap: balance; }
+@media (min-width: 901px) {
+  .scw-raiz .pp-casas-passos[data-tela] { position: relative; overflow: hidden; }
+  .pp-casas-passos .pp-cabeca { position: relative; z-index: 1; align-self: start; }
+  .pp-casas-legendas { position: absolute; inset: calc(var(--y0) * 100%) 0 0; }
+  .pp-casas-legendas li { position: absolute; top: 0; left: calc(var(--x0) * 100%); width: calc((var(--x1) - var(--x0)) * 100%); box-sizing: border-box; display: grid; gap: clamp(4px, .9svh, 10px); padding: clamp(4px, 1svh, 12px) clamp(14px, 1.5vw, 32px) 0; opacity: .6; transition: opacity var(--mo-entra) var(--mo-ease); }
+  .scw-raiz .pp-casas-legendas li { padding: clamp(4px, 1svh, 12px) clamp(14px, 1.5vw, 32px) 0; }
+  .scw-raiz .pp-casas-legendas li:first-child { padding-left: 0; } /* a primeira começa na margem da página */
+  .pp-casas-legendas li[data-acesa] { opacity: 1; }
+  .pp-casas-legendas p { max-width: 44ch; font: 400 clamp(15px, min(1.12vw, 2.15svh), 21px)/1.36 var(--scw-font-texto); text-wrap: pretty; }
+  .pp-casas-passos[data-modo='passo'] .pp-casas-legendas li:not([data-agora]) { visibility: hidden; }
+}
+@media (max-width: 900px) {
+  .scw-raiz .pp-casas .pp-casas-passos[data-tela] { padding: 0; }
+  .pp-casas-passos article { --quadro: clamp(300px, calc((100svh - 76px - 158px) / .8), calc(100svh - 108px)); box-sizing: border-box; min-height: calc(100svh - 76px); padding-bottom: 26px; }
+  .pp-casas-passos article:first-child { --quadro: clamp(270px, calc((100svh - 76px - 224px) / .7), calc(100svh - 152px)); }
+  .pp-casas-passos article:last-child { --quadro: clamp(270px, calc((100svh - 76px - 224px) / .8), calc(100svh - 108px)); }
+  .scw-raiz .pp-casas .pp-casas-passos .pp-cabeca.pp-cabeca { position: relative; z-index: 1; margin: 0 0 calc(var(--quadro) * -.1 + 14px); padding: 26px var(--scw-trilho) 0; }
+  .pp-casas-passos article:first-child { background: linear-gradient(var(--scw-ciano) 50%, var(--scw-creme) 50%); }
+  .pp-casas-passos article:first-child .pp-casas-legenda { z-index: 1; margin-top: calc(var(--quadro) * -.2); padding-top: calc(var(--quadro) * .005); }
+  .pp-casas-quadro { position: relative; height: var(--quadro); background: linear-gradient(var(--scw-ciano) 60%, var(--scw-creme) 60%); }
+  .pp-casas-legenda { position: relative; background: linear-gradient(transparent 24px, var(--scw-creme) 24px); /* tapa a borda do desenho */ display: grid; justify-items: start; gap: 8px; margin-top: calc(var(--quadro) * -.195); padding: 0 var(--scw-trilho); }
+  .scw-raiz .pp-casas-passos h3 { font-size: 23px; }
+  .scw-raiz .pp-casas-legenda p { font: 400 17px/1.42 var(--scw-font-texto); text-wrap: pretty; }
+  .pp-casas-legenda .pp-bt { margin-top: 8px; }
+}
+
+/* --- dúvidas e registro -------------------------------------------------------------------- */
+.scw-raiz .pp-casas-fim :is(ul, li, h3, p) { margin: 0; padding: 0; list-style: none; }
+.pp-casas-duvidas li { border-top: 2px solid var(--scw-filete); }
+.scw-raiz .pp-casas-duvidas h3 button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-height: clamp(52px, 9.7svh, 100px); padding: 8px 0; border: 0; background: none; color: inherit; font: 900 clamp(19px, min(1.7vw, 3.2svh), 32px)/1.15 var(--scw-font-slab); text-align: left; cursor: pointer; }
+.scw-raiz .pp-casas-duvidas h3 button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: -2px; border-radius: 10px; }
+.pp-casas-duvidas h3 button > span { text-wrap: balance; }
+.pp-casas-duvidas h3 .ic { flex: none; transition: rotate var(--mo-estado) var(--mo-mola); }
+.pp-casas-duvidas [data-aberta] h3 .ic { rotate: 45deg; }
+.pp-casas-dobra { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--mo-estado) var(--mo-ease); }
+.pp-casas-duvidas [data-aberta] .pp-casas-dobra { grid-template-rows: 1fr; }
+.pp-casas-dobra > div { overflow: hidden; }
+.scw-raiz .pp-casas-dobra p { max-width: 58ch; padding-bottom: clamp(16px, 3.4svh, 34px); font: 400 clamp(17px, min(1.35vw, 2.6svh), 25px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
+.pp-casas-duvidas > .pp-link { margin-top: clamp(8px, 1.6svh, 18px); }
+.pp-casas-registro li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(14px, 1.4vw, 26px); }
+.pp-casas-registro li .ic { width: clamp(56px, min(6vw, 11svh), 120px) !important; height: auto !important; aspect-ratio: 1; }
+.scw-raiz .pp-casas-registro li p { font: 400 clamp(17px, min(1.4vw, 2.7svh), 27px)/1.35 var(--scw-font-texto); }
+.pp-casas-registro li b { display: block; font-size: 1.12em; }
+.scw-raiz .pp-casas-promessa { max-width: 46ch; font: 400 clamp(17px, min(1.35vw, 2.6svh), 25px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-casas-troca { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7em; font: 400 clamp(16px, min(1.12vw, 2.1svh), 20px)/1.35 var(--scw-font-texto); }
+.scw-raiz .pp-casas-troca .pp-link { font-size: 1em; }
+@media (min-width: 901px) {
+  .scw-raiz .pp-casas .pp-casas-fim[data-tela] { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); padding: 0; }
+  .pp-casas-duvidas { padding: var(--tela-topo) clamp(32px, 4vw, 80px) var(--tela-pe) var(--scw-trilho); }
+  .pp-casas-registro { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 3svh, 34px); padding: var(--tela-topo) var(--scw-trilho) var(--tela-pe) clamp(32px, 3.6vw, 72px); }
+  .scw-raiz .pp-casas-registro .pp-cabeca { margin: 0; }
+  .pp-casas-registro > ul { display: grid; gap: clamp(14px, 2.6svh, 30px); }
+  .pp-casas-registro { justify-content: space-between; }
+}
+@media (max-width: 900px) {
+  .scw-raiz .pp-casas .pp-casas-fim[data-tela] { padding: 0; }
+  .pp-casas-fim > div { padding: var(--bloco) var(--scw-trilho); }
+  .scw-raiz .pp-casas-duvidas h3 button { min-height: 52px; }
+  .pp-casas-registro { display: grid; justify-items: start; gap: 20px; }
+  .scw-raiz .pp-casas-registro .pp-cabeca { margin: 0; }
+  .pp-casas-registro > ul { display: grid; gap: 16px; }
+}
+/* Celular alto: letra e linhas crescem um pouco, para a tela não sobrar. */
+@media (max-width: 900px) and (min-height: 760px) {
+  .scw-raiz .pp-casas-passos h3 { font-size: 26px; } .scw-raiz .pp-casas-legenda p { font-size: 18px; }
+  .pp-casas-duvidas { box-sizing: border-box; min-height: calc(100svh - 76px); } .scw-raiz .pp-casas-duvidas h3 button { min-height: 72px; font-size: 21px; }
+  .pp-casas-lado > ul { gap: 14px; } .pp-casas-lado li { font-size: 19px; } .scw-raiz .pp-casas-lado { gap: 18px; }
+}
+/* Celular baixo (SE com a barra do navegador): o mesmo conteúdo, uma parada por bloco. */
+@media (max-width: 900px) and (max-height: 599px) {
+  .scw-raiz .pp-casas-fim .pp-cabeca__ic { display: none; }
+  .scw-raiz .pp-casas-falas li:first-child.is-aberta h3:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* o título da tela já faz a pergunta */
+  .pp-casas-falas footer img { width: 40px; }
+  .scw-raiz .pp-casas-video { height: 172px; } .pp-casas-video video { object-position: 50% 22%; }
+  .scw-raiz .pp-casas-falas ol { gap: 8px; } .scw-raiz .pp-casas-falas li:not(.is-aberta) h3 button { grid-template-columns: 88px minmax(0, 1fr); gap: 2px 14px; min-height: 88px; }
+  .pp-casas-capa { width: 88px; height: 88px; } .pp-casas-assina { font-size: 15px; }
+  .scw-raiz .pp-casas-falas li:nth-child(2) { padding-top: 8px; } .scw-raiz .pp-casas-falas li:nth-child(n+3) { margin-top: 0; } .scw-raiz .pp-casas .pp-casas-falas[data-tela] { padding-bottom: 26px; }
+  .scw-raiz .pp-casas-lado > p { font-size: 15px; line-height: 1.36; }
+  .scw-raiz .pp-casas-numeros { padding-block: 26px 18px; } .pp-casas-numeros > ul { gap: 8px; }
+  .scw-raiz .pp-casas-lado { gap: 8px; padding-block: 18px; } .pp-casas-lado > ul { gap: 4px; }
+  .pp-casas-lado li .ic { height: 36px !important; } .pp-casas-lado li { grid-template-columns: 36px minmax(0, 1fr); font-size: 17px; }
+  .scw-raiz .pp-casas-fim > div { padding-block: 26px 22px; }
+  .scw-raiz .pp-casas-duvidas h3 button { min-height: 46px; font-size: 17px; }
+  .pp-casas-registro { gap: 14px; } .pp-casas-registro > ul { gap: 10px; } .pp-casas-registro li .ic { width: 46px !important; }
+  .scw-raiz .pp-casas-promessa { font-size: 16px; }
+}
+@media (max-width: 389px) {
+  .scw-raiz .scw-pg--participar.pp-casas .scw-heroi-forma .scw-bt, .scw-raiz .pp-casas .scw-heroi-forma .pp-bt { padding: 0 10px; }
+  .scw-raiz .pp-casas-numeros .scw-dado__frase { font-size: 18.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-casas :is(.pp-casas-dobra, .pp-casas-legendas li, .ic, .pp-casas-fala span) { transition: none; } .scw-raiz .pp-casas :is(.pp-casas-video, .pp-casas-destaque, .pp-casas-fala) { animation: none; } }

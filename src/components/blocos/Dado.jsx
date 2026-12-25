@@ -18,7 +18,7 @@ export function Dado({ tag: Tag = 'li', icone, tinta = '#3D1308', viva, antes, i
     if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     setEstado('espera')
     let gesto
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((lista) => { const e = lista.at(-1);
       if (!e.isIntersecting) return
       setEstado('visto')
       io.disconnect()

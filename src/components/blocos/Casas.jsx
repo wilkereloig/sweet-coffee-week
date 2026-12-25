@@ -17,7 +17,7 @@ export function Casas({ lista, dica }) {
     const el = ref.current
     if (!window.IntersectionObserver || el.getBoundingClientRect().top < window.innerHeight) return undefined
     setVisto(false)
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((lista) => { const e = lista.at(-1);
       if (!e.isIntersecting) return
       setVisto(true)
       io.disconnect()

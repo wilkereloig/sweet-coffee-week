@@ -19,7 +19,7 @@ import { applyPageMeta } from './lib/pageMeta'
 
 /* Páginas que o React abre. Os links levam o endereço real (`/edicoes`), que buscadores
    e IAs conseguem seguir; `#/…` eles ignoram. */
-const ROTAS_DO_SITE = /^\/((edicoes|curiosidades|sweet-awards|participar|contato|guia-da-docura|privacidade|cookies|termos|uso-de-imagem|festival)(\/[^/?#]+)*)?([?#].*)?$/
+const ROTAS_DO_SITE = /^\/((edicoes|curiosidades|sweet-awards|participar|contato|guia-da-docura|privacidade|cookies|termos|uso-de-imagem|festival|quero-participar)(\/[^/?#]+)*\/?)?([?#].*)?$/
 
 const rotaDoHash = () => {
   const h = window.location.hash

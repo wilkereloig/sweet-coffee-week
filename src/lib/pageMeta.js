@@ -43,6 +43,10 @@ export function metaForPath(path) {
     return { title: `Patrocinar ou apoiar | Quero participar | ${BASE}`, description: 'Onde a sua marca aparece no Sweet & Coffee Week, o que outras empresas já fizeram e como enviar uma proposta de patrocínio ou apoio.' }
   if (p.startsWith('/participar'))
     return { title: `Quero participar | Casas e marcas nas próximas edições do ${BASE}`, description: 'Cafeterias, docerias, confeitarias e restaurantes registram o interesse em participar das próximas edições do Sweet & Coffee Week. Marcas conhecem os formatos de patrocínio e apoio.' }
+  if (p.startsWith('/quero-participar'))
+    return { title: `Registre o interesse da sua casa | ${BASE}`, description: 'Cafeteria, doceria, confeitaria ou restaurante com vontade de fazer parte das próximas edições do Sweet & Coffee Week? São sete perguntas.' }
+  if (p.startsWith('/nao-encontrada'))
+    return { title: `Página não encontrada | ${BASE}`, description: 'Este endereço mudou ou não existe.' }
   if (p.startsWith('/privacidade'))
     return { title: `Política de Privacidade | ${BASE}`, description: 'Como o Sweet & Coffee Week trata os dados enviados nos formulários e a análise de acesso, e como pedir acesso, correção ou exclusão.' }
   if (p.startsWith('/cookies'))
@@ -88,6 +92,7 @@ export function canonicoDe(path = '/') {
   // /festival quando a Home institucional já mora em /.
   if (!CARTOON_PUBLICA && p.startsWith('/cartoon/')) return '/'
   if (ENTRADA_PRINCIPAL !== 'cartoon' && p === '/festival') return '/'
+  if (p.startsWith('/curiosidades/casas/')) return '/curiosidades' // a mesma página, aberta numa casa
   const ficha = p.match(/^\/cartoon\/participantes\/([a-z0-9-]+)$/)
   return ficha ? `/cartoon/combos/${ficha[1]}` : p
 }

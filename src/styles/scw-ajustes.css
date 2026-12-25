@@ -1,0 +1,99 @@
+/* ============================================================================
+   AJUSTES GERAIS (25/12/2026). Entra depois do CSS comum; peças em scw-pecas.css, casca em scw-casca.css. Aqui: as causas de raiz nas páginas de hoje
+   (uma medida por conceito, no lugar das fórmulas de cada arquivo). O CSS de página chega depois
+   deste, por isso os seletores repetidos. Entre colchetes, o número do ajuste no estudo (docs/manual-marca/motion/estudo-site).
+   ========================================================================= */
+
+/* --- título de seção: três tamanhos no computador, um no celular [con-170, con-178, con-186] ------ */
+@media (min-width: 901px) {
+  .scw-raiz.scw-raiz.scw-raiz main .scw-tit.scw-tit:not(.pp-cabeca__tit) { font-size: var(--tit-tela); }
+  .scw-raiz.scw-raiz.scw-raiz main :is(.scw-dupla, .cu-casa, .hm-colecao > section:not(.hm-gr), .ctt-respostas__topo) .scw-tit.scw-tit:not(.pp-cabeca__tit) { font-size: var(--tit-meia); }
+  .scw-raiz.scw-raiz.scw-raiz main :is(.hm-colecao > .hm-gr > .scw-tit, .scw-creditos .scw-tit, .scw-creditos__titulo.scw-tit).scw-tit:not(.pp-cabeca__tit) { font-size: var(--tit-faixa); }
+  .scw-raiz.scw-raiz.scw-raiz main #mensagem h2.scw-tit.scw-tit, .scw-raiz.scw-raiz.scw-raiz main .ctt-mensagem h2 { font-size: var(--tit-tela); } /* não passa o H1 da página [con-174] */
+}
+@media (max-width: 900px) {
+  .scw-raiz.scw-raiz.scw-raiz main .scw-tit.scw-tit:not(.pp-cabeca__tit, .gb *) { font-size: 32px; line-height: 1.06; } /* .gb = Guia, estudo à parte: lá o título vira aba e estoura a largura */
+}
+
+/* --- foco: o contorno acompanha a forma da peça [con-150] ------------------------------------------ */
+.scw-raiz :is(.scw-form, .ctt-busca, .cu-casa__escolha) :is(input, select):focus-visible, .scw-raiz .scw-bt.scw-bt:focus-visible { border-radius: 999px; }
+.scw-raiz .scw-form textarea:focus-visible { border-radius: var(--scw-r); }
+
+/* --- campo: o mesmo desenho nos formulários e nas buscas de hoje [con-181, con-165, mar-141] --- */
+.scw-raiz.scw-raiz .scw-form :is(input, select):not([type='radio'], [type='checkbox']) { height: 56px; padding-inline: 24px; font-size: 17px; }
+.scw-raiz.scw-raiz .scw-form select {
+  padding-right: 58px; -webkit-appearance: none; appearance: none; background-color: var(--scw-creme);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%233D1308' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.2 10 13l6-5.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 22px center; background-size: 20px 20px;
+}
+.scw-raiz.scw-raiz .cu-casa__escolha input { height: 56px; border-color: transparent; }
+
+/* --- aviso de falha no envio: linha inteira acima do botão [mar-142] --------------------------------- */
+.scw-raiz .scw-form__fim:has(.scw-form__erro) { flex-wrap: wrap; }
+.scw-raiz .scw-form__fim .scw-form__erro { order: -1; flex: 1 0 100%; }
+
+/* --- pausa: um desenho [con-189] ---------------------------------------------------------------------- */
+.scw-raiz.scw-raiz .scw-pausa-fotos { background: color-mix(in srgb, var(--scw-choco) 76%, transparent); color: var(--scw-creme); box-shadow: none; }
+.scw-raiz.scw-raiz .scw-podio__pausa { background: color-mix(in srgb, currentColor 14%, transparent); }
+.scw-raiz.scw-raiz :is(.scw-pausa-fotos, .scw-podio__pausa) .ic { width: 20px !important; height: 20px !important; }
+.scw-raiz .scw-guia-seta::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; translate: -50% -50%; }
+
+/* --- botão da abertura: 60 px no computador, 54 no celular [con-182] ----------------------------------- */
+@media (min-width: 1000px) { .scw-raiz.scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-bt { height: 60px; padding-inline: 22px 30px; font-size: 18px; } .scw-raiz.scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-bt.d-contato { font-size: 19px; } }
+
+/* --- magenta: destaque em itálico chocolate, nunca amarelo [con-176] ----------------------------------- */
+.scw-raiz.scw-raiz :is(.ctt-abre, .scw-pg--contato) h1 em { color: var(--scw-choco); }
+
+/* --- cor da chapa de carregamento por página [con-151] -------------------------------------------------- */
+body.route-curiosidades { --scw-heroi: var(--scw-amarelo); --scw-heroi-tinta: var(--scw-choco); }
+body.route-contato { --scw-heroi: var(--scw-magenta); --scw-heroi-tinta: var(--scw-creme); }
+
+/* --- Sweet Awards de hoje: o título desce para baixo do menu, que agora fica aberto [awa-70] -------------- */
+@media (min-width: 901px) {
+  .scw-raiz.scw-raiz .aw-tela[data-tela] { --aw-topo: calc(var(--cab-menu-pe) + clamp(10px, 1.8svh, 20px)); padding-top: var(--aw-topo); }
+  .scw-raiz.scw-raiz .aw-tela .aw-abre { min-height: 0; padding-right: 0; }
+  .scw-raiz.scw-raiz .aw-tela .aw-estante { margin-top: calc(-1 * var(--aw-topo)); padding-top: calc(var(--cab-logo-pe) + 14px); }
+}
+
+/* Janela baixa no computador (até 680 px): o pódio e os temas da Home voltam a caber na tela. */
+@media (min-width: 901px) and (max-height: 680px) {
+  .scw-raiz .hm-ult__abre > .hm-ult__topo { row-gap: 5px; }
+  .scw-raiz .hm-ult__abre > .hm-ult__topo .hm-ult__titulo { margin-bottom: 0; }
+  .scw-raiz .pp-home .pp-home-num { padding-block: 12px 14px; }
+  .scw-raiz .pp-home .pp-home-num .scw-dado { --dado: 46px; }
+  html .scw-raiz .pp-marcas-prop .pp-form { row-gap: 7px; }
+}
+
+/* Tablet deitado: "Quem fez" com parceiro de texto longo (2024) passava da altura da tela. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .scw-raiz .pp-edicoes-ed .ed-painel.is-marcas.is-par:not([hidden]) { grid-template: minmax(0, 1fr) / minmax(0, 1.35fr) minmax(0, 1fr); }
+  .scw-raiz .pp-edicoes-ed .pp-edicoes-apoio.is-uma .scw-creditos__logo { height: auto !important; max-height: 96px; }
+  .scw-raiz .pp-edicoes-ed .pp-edicoes-apoio .ed-apoio__texto { font-size: 15px; line-height: 1.3; }
+}
+
+/* `html` na frente: a folha da página chega depois desta e empataria. */
+/* O aviso de cookies encosta na barra de abas sem passar por cima do primeiro pixel dela. */
+@media (max-width: 900px) { .scw-raiz .cookie-consent, .cookie-consent { margin-bottom: 1px; } }
+/* Celular: a pergunta do depoimento aberto também é botão (fecha), então tem 44 px de toque. */
+@media (max-width: 900px) {
+  html .scw-raiz .pp-casas-falas li.is-aberta h3 button { min-height: 44px; }
+  html .scw-raiz .pp-cur-mais :is(.pp-cur-resto, .pp-cur-lugares) a { min-height: 44px; }
+}
+/* Celular de 320 px: letra nunca abaixo de 15 px, e o que não cabia na linha encolhe ou quebra. */
+@media (max-width: 345px) {
+  html .scw-raiz .pp-casas-assina { font-size: 15px; }
+  html .scw-raiz .pp-casas-numeros .scw-dado { --dado: 34px; }
+  html .scw-raiz .pp-casas-registro .pp-cabeca.pp-cabeca.pp-cabeca .pp-cabeca__tit { font-size: 26px; }
+  html .scw-raiz .pp-marcas-onde__lista h3 { font-size: 16px; }
+  html .scw-raiz .pp-cur-lidas .pp-link { font-size: 15px; white-space: normal; }
+  html .scw-raiz .pp-cur-jogo__opcoes[data-tipo='marca'] button { font-size: 15px; }
+  html .scw-raiz .pp-cur-teste .pp-link { font-size: 15px; }
+  html .scw-raiz .qp-entrada__pe p:last-child { font-size: 15px; white-space: normal; }
+}
+/* Tablet em pé: a primeira fileira de combos e o parceiro da edição cabem inteiros numa parada. */
+@media (min-width: 600px) and (max-width: 900px) {
+  html .scw-raiz .pp-cur-pares { max-width: 620px; }
+  html .scw-raiz .pp-edicoes-lida .pp-edicoes-apoio.ed-apoiou { padding-block: 26px; }
+}
+/* Celular: a cena do balcão passa por trás da legenda; a pausa sobe para o canto do quadro, fora do texto. */
+@media (max-width: 900px) { html .scw-raiz .pp-casas-quadro .scw-cena__pausa { top: 26px; right: 18px; bottom: auto; } }

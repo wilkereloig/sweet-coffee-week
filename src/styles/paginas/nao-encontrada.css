@@ -1,0 +1,32 @@
+/* PÁGINA NÃO ENCONTRADA. A fala cabe na área livre da cena em qualquer tela. */
+@media (min-width: 901px) { .scw-raiz .pp-nao-encontrada .pp-estado__tit.pp-estado__tit.pp-estado__tit { max-width: 9.2em; font-size: clamp(44px, min(5.5vw, 11svh), 110px); } }
+.scw-raiz .pp-nao-encontrada .pp-estado__frase { max-width: 32ch; text-wrap: balance; }
+.scw-raiz .pp-nao-encontrada .pp-acoes { flex-wrap: nowrap; }
+@media (max-width: 1240px) { .scw-raiz .pp-nao-encontrada .pp-acoes { flex-direction: column; } }
+
+/* Celular: a cena fica com o que sobra e o texto com o que precisa, até a barra de baixo. */
+@media (max-width: 900px) {
+  .scw-raiz .pp-nao-encontrada .pp-tela[data-tela] { --cena-h: calc((100svh - 354px) / .55); padding-top: calc(100svh - 336px); padding-bottom: 88px; }
+  .scw-raiz .pp-nao-encontrada .pp-estado__tit { max-width: none; font-size: clamp(30px, 8.8vw, 36px); }
+  .scw-raiz .pp-nao-encontrada .pp-estado__frase { max-width: none; font-size: 16px; }
+  .scw-raiz .pp-nao-encontrada .pp-estado--cheia .pp-estado__fala { gap: 8px; }
+  .scw-raiz .pp-nao-encontrada .pp-acoes { flex-direction: row; gap: 8px; width: 100%; margin-top: 6px; }
+  .scw-raiz .pp-nao-encontrada .pp-acoes .pp-bt { --bt-ic: 22px; flex: 1 1 auto; height: 50px; padding: 0 10px 0 8px; gap: 6px; font-size: 15px; white-space: nowrap; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .scw-raiz .pp-nao-encontrada .pp-tela[data-tela] { --cena-h: calc((100svh - 400px) / .55); padding-top: calc(100svh - 372px); }
+  .scw-raiz .pp-nao-encontrada .pp-estado__tit { font-size: 52px; }
+  .scw-raiz .pp-nao-encontrada .pp-estado__frase { font-size: 20px; }
+  .scw-raiz .pp-nao-encontrada .pp-acoes .pp-bt { flex: none; padding-inline: 20px 26px; font-size: 17px; }
+}
+@media (max-width: 599px) {
+  .scw-raiz .pp-nao-encontrada .pp-tela[data-tela] { --cena-h: max(calc((100svh - 354px) / .55), 114vw); padding-top: calc(var(--cena-h) * .55 + 18px); }
+}
+/* Aparelho baixo ou estreito: a letra e os botões encolhem um passo, nada sai da tela. */
+@media (max-width: 599px) and (max-height: 600px) {
+  .scw-raiz .pp-nao-encontrada .pp-tela[data-tela] { padding-top: calc(var(--cena-h) * .55 + 12px); padding-bottom: 80px; }
+  .scw-raiz .pp-nao-encontrada .pp-estado__tit { font-size: clamp(27px, 8vw, 30px); }
+  .scw-raiz .pp-nao-encontrada .pp-estado__frase { font-size: 15px; line-height: 1.35; }
+  .scw-raiz .pp-nao-encontrada .pp-acoes .pp-bt { height: 46px; }
+}
+@media (max-width: 359px) { .scw-raiz .pp-nao-encontrada .pp-acoes { flex-direction: column; } .scw-raiz .pp-nao-encontrada .pp-acoes .pp-bt { flex: none; min-height: 44px; height: 44px; } }

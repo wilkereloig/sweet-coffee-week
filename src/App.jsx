@@ -2,8 +2,7 @@ import React from 'react'
 import { useRoute } from './router'
 import { applyPalette } from './theme'
 import { SiteHeader } from './components/nav'
-import { MobileTabBar } from './components/MobileTabBar'
-import { MobileMenu } from './components/MobileMenu'
+import { Cabecalho, Abas, Menu, Rodape } from './components/casca'
 import { AccessDialog } from './components/AccessDialog'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { CookieConsent } from './components/CookieConsent'
@@ -119,7 +118,7 @@ const INSTITUTIONAL_PREVIEW = (() => {
 // Rodapé institucional: páginas onde o SiteFooter aparece. Nunca no painel interno.
 // 'vencedores' fica de fora por ora (Awards publicado ainda não revisado com footer);
 // liberar quando o institucional/Awards forem revisados.
-const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'guia', 'legal']
+const FOOTER_ROUTES = ['home', 'edicoes', 'curiosidades', 'participar', 'apoiar', 'contato', 'historico-awards', 'guia', 'legal', 'registro', 'nao-encontrada']
 
 const LEGACY_LOVERS_PATHS = ['/mapa', '/rota', '/participantes']
 const RETIRED_PUBLIC_PATHS = []
@@ -161,18 +160,21 @@ export default function App() {
   })
 
   const Pagina = PAGINAS[route] || PAGINAS.home
+  /* O registro da casa é de Quero participar; a página não encontrada usa a cor da Home. */
+  const familia = { registro: 'participar', 'nao-encontrada': 'home' }[route] || route
+  const noMenu = route === 'nao-encontrada' ? route : familia
   // Edições lê o caminho: /edicoes é a coleção, /edicoes/<código> o detalhe
   // de uma edição — as duas na mesma rota, sem remontar a página.
-  const propsDaPagina = route === 'edicoes' || route === 'cartoon' || route === 'curiosidades' || route === 'participar' || route === 'historico-awards'
+  const propsDaPagina = route === 'edicoes' || route === 'cartoon' || route === 'curiosidades' || route === 'participar' || route === 'historico-awards' || route === 'contato'
     ? { navigate, path }
     : route === 'legal' ? { navigate, documento: documentoLegal(path) }
     : route === 'em-breve' || route === 'aguarde' ? {} : { navigate }
 
   React.useEffect(() => {
-    const cls = `route-${route}`
+    const cls = `route-${familia}`
     document.body.classList.add(cls)
     return () => document.body.classList.remove(cls)
-  }, [route])
+  }, [familia])
 
   // router.js já chama applyPageMeta(path) no path CRU (hash/pathname). Isso
   // basta na publicação normal, mas com AGUARDE_ONLY_PUBLICATION (ou
@@ -186,6 +188,7 @@ export default function App() {
       home: '/', edicoes: path.startsWith('/edicoes/') ? path : '/edicoes', 'historico-awards': path.startsWith('/sweet-awards/') ? path : '/sweet-awards',
       participar: path.startsWith('/participar/') ? path : '/participar', apoiar: '/apoiar', contato: '/contato',
       curiosidades: path.startsWith('/curiosidades/') ? path : '/curiosidades', guia: '/guia-da-docura',
+      registro: '/quero-participar', 'nao-encontrada': '/nao-encontrada',
       'em-breve': '/', aguarde: '/',
       legal: `/${documentoLegal(path)}`,
       cartoon: path.startsWith('/cartoon') ? path : '/cartoon',
@@ -239,13 +242,9 @@ export default function App() {
       {showShell && (
         <>
           <a href="#conteudo" className="scw-skip">Ir para o conteúdo</a>
-          <SiteHeader
-            route={route}
-            navigate={navigate}
-            accessOpen={accessOpen}
-            onOpenAccess={() => setAccessOpen(true)}
-            semNav={soParticipar}
-          />
+          {soParticipar
+            ? <SiteHeader route={route} navigate={navigate} accessOpen={accessOpen} onOpenAccess={() => setAccessOpen(true)} semNav />
+            : <Cabecalho route={noMenu} path={path} navigate={navigate} accessOpen={accessOpen} onOpenAccess={() => setAccessOpen(true)} />}
         </>
       )}
       {/* A landing não tem menu — mas precisa da porta de acesso, senão o painel
@@ -273,13 +272,15 @@ export default function App() {
           </React.Suspense>
         </ErrorBoundary>
       </main>
-      {FOOTER_ROUTES.includes(route) && !ehGuia && <SiteFooter navigate={navigate} route={route} semLinks={soParticipar} />}
+      {FOOTER_ROUTES.includes(route) && !ehGuia && (soParticipar
+        ? <SiteFooter navigate={navigate} route={route} semLinks />
+        : <Rodape navigate={navigate} route={noMenu} />)}
       {showMobileNav && (
         <>
-          <MobileTabBar route={route} navigate={navigate} onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />
-          <MobileMenu
+          <Abas route={noMenu} navigate={navigate} onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />
+          <Menu
             open={menuOpen}
-            route={route}
+            route={noMenu}
             navigate={navigate}
             onClose={() => setMenuOpen(false)}
             onOpenAccess={() => setAccessOpen(true)}
@@ -289,7 +290,7 @@ export default function App() {
       {/* A landing agora tem botão de acesso, então precisa do diálogo junto —
           sem isso o clique não abriria nada. */}
       <AccessDialog open={accessOpen} onClose={() => setAccessOpen(false)} />
-      {showShell && <GuiaTelas rota={route} />}
+      {showShell && <GuiaTelas rota={familia} />}
       {showShell && <div className="scw-paradas" ref={paradasRef} aria-hidden="true" />}
       {showShell && <BotaoTopo />}
       <CookieConsent />

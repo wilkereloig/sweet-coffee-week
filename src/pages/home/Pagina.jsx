@@ -1,0 +1,269 @@
+/* HOME / "O festival". Oito telas, contando o rodapé da casca: abertura, como funciona, pódio da Cartoon,
+   quem fez, temas e números, uma fala, portas com a F2. Texto: data/conteudo/textos/home.js. CSS: styles/paginas/home.css (prefixo pp-home-).
+   Blocos do site usados sem mudança: Podio, CardGaleria, Casas, GradeCreditos e Dado. */
+import React from 'react'
+import { createPortal } from 'react-dom'
+import '../../styles/scw-home.css'
+import '../../styles/telas/home-a.css'
+import '../../styles/telas/home-b.css'
+import '../../styles/telas/home-celular.css'
+import '../../styles/paginas/home.css'
+import { ligarPassos } from '../../animacoes/passosLovers'
+import { semEncaixe } from '../../hooks/semEncaixe'
+import { useCelular } from './useHome'
+import { GaleriaPremiados } from './secoes/GaleriaPremiados'
+import { Abertura } from './secoes/Abertura'
+import { PodioGaleria } from './secoes/PodioGaleria'
+import { Casas } from '../../components/blocos/Casas'
+import { GradeCreditos } from '../../components/blocos/Creditos'
+import { Dado } from '../../components/blocos/Dado'
+import { FotoAcervo } from '../../components/FotoAcervo'
+import IconeSCW from '../../components/IconeSCW'
+import '../../../docs/manual-marca/scw-forma.js'
+import { CARTOON_AWARDS } from '../../data/cartoonAwardsResults'
+import { EDICAO_EM_DESTAQUE } from '../../data/resultadosEdicao'
+import { CARTOON_PARTICIPANTES, logoCartoon } from '../../data/cartoonParticipantes'
+import { CREDITOS_ULTIMA_EDICAO, fotosHome } from '../../data/imageLibrary'
+import { FALAS } from '../../data/conteudo/participar'
+import SWEET_COFFEE_HISTORY from '../../data/sweetCoffeeHistory'
+import { editionMark } from '../../data/editionAssets'
+import { CabecaDeSecao, Botao } from '../../components/pecas'
+import { home as T } from '../../data/conteudo/textos/home.js'
+import capaFernando from '../midia/home-fernando.webp'
+import marcaG from '../midia/home-porta-marca.webp'
+import marcaP from '../midia/home-porta-marca-800.webp'
+import marcaCel from '../midia/home-porta-marca-cel.webp'
+
+const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const fora = { target: '_blank', rel: 'noopener noreferrer' }
+
+/* -------------------------------------------------------- 2 · como funciona ---
+   As quatro animações aprovadas em 24/12 (src/animacoes/passosLovers), agora na 2ª tela. */
+function ComoFunciona({ ir }) {
+  const lista = React.useRef(null)
+  const [visto, setVisto] = React.useState(false)
+  React.useEffect(() => ligarPassos(lista.current), [])
+  React.useEffect(() => {
+    const io = new IntersectionObserver((lista) => { const e = lista.at(-1); if (e.isIntersecting) { setVisto(true); io.disconnect() } }, { threshold: .2 })
+    io.observe(lista.current); return () => io.disconnect()
+  }, [])
+  const C = T.comoFunciona
+  return (
+    <section id="festival" className="pp-tela pp-home-como" data-tela="" data-fundo="choco" aria-labelledby="pp-home-como-tit">
+      <CabecaDeSecao id="pp-home-como-tit" icone="combo" det="var(--scw-amarelo)" titulo={C.titulo} apoio={C.apoio}
+        acao={<Botao icone="laco" destino="edicoes" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>} />
+      <ol ref={lista} className="hm-caminho pp-home-passos" data-visto={visto || undefined}>
+        {C.passos.map((p, i) => (
+          <li key={p.id} className={`hm-caminho__passo is-${p.id}`} style={{ '--i': i }}>
+            <div className="hm-caminho__foto" data-cena={p.id} role="img" aria-label={p.cena} />
+            <div className="hm-caminho__fio" aria-hidden="true"><span className="hm-caminho__marco"><IconeSCW nome={p.desenho} cor="#3D1308" cor2="#FEF0DD" tamanho={30} /></span></div>
+            <h3>{i + 1}. {p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------- 3 · pódio da Cartoon ---
+   Obrigado no creme, pódio no roxo. O botão dos pódios mora na linha do nome da categoria. */
+const MELHOR_COMBO = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Combo')
+function PodioCartoon({ ir }) {
+  const celular = useCelular()
+  const palco = React.useRef(null)
+  const [topo, setTopo] = React.useState(null)
+  React.useLayoutEffect(() => { setTopo(celular ? null : palco.current.querySelector('.scw-podio__topo')) }, [celular])
+  const C = T.podio
+  const [obrigado] = C.titulo.split(' ')
+  const botao = <Botao icone="medalha" tom="amarelo" tamanho={celular ? 'padrao' : 'faixa'} href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
+  return (
+    <section className="hm-ult pp-home-podio" aria-labelledby="pp-home-podio-tit">
+      <div className="hm-ult__abre" data-tela="">
+        <header className="hm-ult__topo">
+          <h2 id="pp-home-podio-tit" className="hm-ult__titulo" tabIndex={-1}>
+            <span>{obrigado}</span>{' '}
+            <img src="/images/awards-2026-2/sweet-lovers.webp" alt="Sweet Lovers" width="720" height="566" />
+          </h2>
+          <p className="pp-home-podio__apoio">{C.apoio}</p>
+          <p className="pp-home-podio__edicao">{C.linha}</p>
+          <a className="pp-link" href={C.link.para} onClick={ir(C.link.para)}>{C.link.texto}</a>
+          {!celular && <p className="pp-home-podio__nota">{C.nota}</p>}
+        </header>
+        <div ref={palco} className="hm-ult__palco is-podio" data-parada="">
+          {celular ? <PodioGaleria cat={MELHOR_COMBO} code={EDICAO_EM_DESTAQUE} /> : <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />}
+          {celular && <div className="pp-home-podio__pe">{botao}<p className="pp-home-podio__nota">{C.nota}</p></div>}
+          {topo && createPortal(botao, topo)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* --------------------------------------------------------------- 4 · quem fez --- */
+const CASAS = CARTOON_PARTICIPANTES.map((c) => ({ ...c, logo: logoCartoon(c.slug) }))
+function QuemFez({ ir }) {
+  const celular = useCelular()
+  const C = T.quemFez
+  return (
+    <section className="pp-home-fez" data-tela="" data-fundo="roxo" aria-labelledby="pp-home-fez-tit">
+      <div className="pp-home-fez__casas">
+        <CabecaDeSecao id="pp-home-fez-tit" icone="coracao" cor="var(--scw-magenta)" det="var(--scw-amarelo)" titulo={C.titulo} />
+        <Casas lista={CASAS} dica={C.casas.rotulo} />
+        <Botao icone="loja" destino="curiosidades" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
+      </div>
+      <div data-parada=""><GradeCreditos creditos={CREDITOS_ULTIMA_EDICAO(C.creditos)} className="pp-home-fez__marcas" porte={celular ? 1.1 : 1.15} /></div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------- 5 · temas e números --- */
+const EDICOES = [...SWEET_COFFEE_HISTORY.edicoes].reverse()
+  .map((e) => ({ codigo: e.id, tema: String(e.tema || e.nome || '').replace(/^S&C\s*\/\s*/, ''), ano: String(e.id).slice(0, 4), marca: editionMark(e.id) }))
+/* O selo faz o gesto dele e termina parado: no mouse e no foco; em tela de toque, ao entrar. */
+const tocar = (a) => a.classList.add('is-tocando')
+const GESTO = { onPointerEnter: (e) => { if (e.pointerType === 'mouse') tocar(e.currentTarget) }, onFocus: (e) => { if (e.currentTarget.matches(':focus-visible')) tocar(e.currentTarget) }, onAnimationEnd: (e) => e.currentTarget.classList.remove('is-tocando') }
+const DESENHO = { combosSold: ['combo', '#FF4810'], revenue: ['moedas', '#FDBB1A'], participations: ['manga-confeitar', '#01AFCC'] }
+function Temas({ ir }) {
+  const celular = useCelular()
+  const selos = React.useRef(null)
+  React.useEffect(() => { // toque: cada selo faz o gesto uma vez, ao entrar na tela
+    if (matchMedia('(hover: hover)').matches) return undefined
+    const io = new IntersectionObserver((vistos) => vistos.forEach((v) => { if (v.isIntersecting) { tocar(v.target); io.unobserve(v.target) } }), { threshold: .6 })
+    selos.current.querySelectorAll('a').forEach((a) => io.observe(a)); return () => io.disconnect()
+  }, [celular])
+  const C = T.temas
+  const botao = <Botao icone="edicao" destino="edicoes" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
+  return (
+    <section className="pp-home-temas" data-tela="" aria-labelledby="pp-home-temas-tit">
+      <div className="pp-home-temas__selos" data-fundo="creme">
+        <CabecaDeSecao id="pp-home-temas-tit" tamanho="meia" icone="edicao" det="var(--scw-laranja)" titulo={C.titulo} />
+        <ol ref={selos} className="hm-selos pp-home-selos">
+          {(celular ? EDICOES.slice(0, 6) : EDICOES).map((e) => (
+            <li key={e.codigo}>
+              <a href={`/edicoes/${e.codigo}`} onClick={ir(`/edicoes/${e.codigo}`)} aria-label={C.leitor(e.tema, e.ano)} {...GESTO}>
+                <span className="hm-selos__peca" aria-hidden="true">
+                  <span className={`hm-selos__selo${e.marca.apresentacao.alto ? ' is-alto' : ''}`} style={{ '--e': e.marca.apresentacao.escala }}><FotoAcervo foto={{ src: e.marca.logo }} papel="miniatura" alt="" /></span>
+                </span>
+                <span className="hm-selos__tema">{e.tema}</span>
+                <span className="hm-selos__ano">{e.ano}</span>
+              </a>
+            </li>
+          ))}
+          {!celular && (
+            <li className="hm-selos__todas">
+              <a href={C.botao.para} onClick={ir(C.botao.para)} className="ic-anima">
+                <span className="hm-selos__peca" aria-hidden="true"><scw-forma cor="#FF4810" ondas="24" /><IconeSCW nome="seta-direita" cor="#3D1308" cor2="#FEF0DD" tamanho="34%" /></span>
+                <span className="hm-selos__tema">{C.botao.texto}</span>
+              </a>
+            </li>
+          )}
+        </ol>
+        {celular && <div className="pp-home-temas__acao">{botao}</div>}
+      </div>
+      <div className="pp-home-num" data-fundo="choco" data-parada="" data-mo-fora>
+        <ul>
+          {C.numeros.map((n, i) => (
+            <Dado key={n.chave} className={`hm-gr__dado--${n.chave}`} ordem={i} icone={DESENHO[n.chave][0]} tinta="#FEF0DD" viva={DESENHO[n.chave][1]}
+              antes={n.antes.trim()} inteiro={n.extenso} frase={<>{n.mede}{n.ressalva && <small>{n.ressalva}</small>}</>} texto={n.texto} />
+          ))}
+        </ul>
+        <p className="pp-home-num__nota">{C.nota}</p>
+      </div>
+    </section>
+  )
+}
+
+/* ----------------------------------------------------------------- 6 · uma fala --- */
+const FERNANDO = FALAS.find((f) => f.slug === 'paneer-patisserie')
+const INTEIRA = FERNANDO.texto?.map(([, palavra]) => palavra).join(' ')
+function Fala() {
+  const celular = useCelular()
+  const video = React.useRef(null)
+  const [estado, setEstado] = React.useState('capa') // capa | tocando | parado
+  const C = T.fala
+  const tocarVideo = () => { setEstado('tocando'); video.current.play().catch(() => setEstado('parado')); video.current.focus({ preventScroll: true }) }
+  React.useEffect(() => { // saiu da tela: para de falar
+    const v = video.current, io = new IntersectionObserver((lista) => { const e = lista.at(-1); if (!e.isIntersecting && !v.paused) v.pause() }, { threshold: .2 })
+    io.observe(v); return () => io.disconnect()
+  }, [])
+  return (
+    <section className="pp-home-fala" data-tela="" data-fundo="ciano" aria-labelledby="pp-home-fala-tit">
+      <div className="pp-home-fala__video" data-estado={estado}>
+        <video ref={video} src={FERNANDO.video} poster={capaFernando} preload="none" playsInline controls={estado !== 'capa'} tabIndex={estado === 'capa' ? -1 : 0} aria-label={C.leitor} aria-describedby="pp-home-fala-inteira"
+          width="720" height="720" onEnded={(e) => { e.currentTarget.load(); setEstado('capa') }} />
+      </div>
+      <figure className="pp-home-fala__quem">
+        <blockquote><h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{celular ? C.tituloCel : C.titulo}</h2></blockquote>
+        <figcaption><img src={FERNANDO.logo} alt="" width="320" height="320" loading="lazy" /><span><b>{C.autor}</b>{C.casa}</span></figcaption>
+        <Botao icone="play" tom="choco" tamanho="abertura" aria-hidden={estado !== 'capa' || undefined} tabIndex={estado === 'capa' ? undefined : -1} onClick={tocarVideo}>{C.botao.texto}</Botao>
+      </figure>
+      <p id="pp-home-fala-inteira" className="scw-sr">{INTEIRA}</p>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ 7 · portas e a F2 ---
+   Três portas encostadas, de margem a margem: a foto real em cima, a cor de cada público embaixo. */
+const FOTOS = fotosHome('portas')
+const PORTA = {
+  casa: { icone: 'loja', foto: FOTOS.casa },
+  marca: { icone: 'megafone', foto: { src: marcaG, menor: marcaP, celular: marcaCel, alt: 'Participantes do Sweet & Coffee Week abraçados no palco do festival' } },
+  publico: { icone: 'instagram', foto: FOTOS.lover },
+}
+function Portas({ ir }) {
+  const C = T.portas
+  const vai = (para) => (/^https?:/.test(para) ? fora : { onClick: ir(para) })
+  return (
+    <section className="pp-home-fim" data-tela="" data-fundo="bege" aria-labelledby="pp-home-fim-tit">
+      <CabecaDeSecao id="pp-home-fim-tit" icone="pessoas" det="var(--scw-magenta)" titulo={C.titulo} />
+      <ul className="pp-home-portas">
+        {C.portas.map((p) => {
+          const { icone, foto } = PORTA[p.id]
+          return (
+            <li key={p.id} className={`pp-home-porta is-${p.id}`} data-parada={p.id === 'publico' ? '' : undefined}>
+              <div className="pp-home-porta__foto">
+                {foto.menor ? <picture><source media="(max-width: 900px)" srcSet={foto.celular} /><img src={foto.src} srcSet={`${foto.menor} 800w, ${foto.src} 1480w`} sizes="40vw" alt={foto.alt} loading="lazy" decoding="async" /></picture> : <FotoAcervo foto={{ ...foto, position: undefined }} papel="cartao" />}
+              </div>
+              <div className="pp-home-porta__fala">
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+                <div className="pp-home-porta__acoes">
+                  <Botao icone={icone} tom="creme" href={p.botao.para} {...vai(p.botao.para)}>{p.botao.texto}</Botao>
+                  {p.link && <a className="pp-link" href={p.link.para} {...vai(p.link.para)}>{p.link.texto}</a>}
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="pp-home-f2" data-mo-fora>
+        <img src="/images/marcas/f2-experience-branca.svg" alt="" width="694" height="89" loading="lazy" />
+        <p>{C.f2.texto}</p>
+        <a href={C.f2.link.para} {...fora}>{C.f2.link.texto}<span className="scw-sr">, abre em nova aba</span></a>
+      </div>
+    </section>
+  )
+}
+
+export function HomePage({ navigate }) {
+  const ir = (rota) => (e) => { e.preventDefault(); navigate(rota) }
+  const rolarPara = (id) => (e) => {
+    e.preventDefault()
+    const alvo = document.getElementById(id); if (!alvo) return
+    semEncaixe()
+    alvo.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' })
+    const tit = alvo.querySelector('h2'); tit.tabIndex = -1; tit.focus({ preventScroll: true })
+  }
+  return (
+    <div className="hm pp-home" data-leitura="">
+      <Abertura ir={ir} rolarPara={rolarPara} />
+      <ComoFunciona ir={ir} />
+      <PodioCartoon ir={ir} />
+      <QuemFez ir={ir} />
+      <Temas ir={ir} />
+      <Fala />
+      <Portas ir={ir} />
+    </div>
+  )
+}

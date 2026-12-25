@@ -76,7 +76,7 @@ export function Mosaico({ id, ancora, className = '', titulo, desenho = 'combo',
   const [dentro, setDentro] = useState(false)
   const [naTela, setNaTela] = useState(false)
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.4 })
+    const io = new IntersectionObserver((lista) => setNaTela(lista.at(-1).isIntersecting), { threshold: 0.4 })
     io.observe(grade.current)
     return () => io.disconnect()
   }, [])

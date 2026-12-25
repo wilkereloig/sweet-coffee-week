@@ -72,14 +72,5 @@ for (const [f, t] of Object.entries(saidas)) {
   if (process.argv.includes('--verificar')) { if (!existsSync(p) || readFileSync(p, 'utf8').replace(/\r/g, '') !== t) { console.error('defasado: ' + f); velho = 1 } }
   else writeFileSync(p, t)
 }
-/* Página estática do registro de interesse: marcadores <!--scw:nome-->…<!--/scw-->. */
-const PAGINA = 'public/quero-participar/index.html'
-const antes = readFileSync(PAGINA, 'utf8')
-const depois = antes.replace(/<!--scw:([a-z0-9-]+)-->[\s\S]*?<!--\/scw-->/g, (_, n) => {
-  if (!D[n]) throw new Error(`${PAGINA}: ícone inexistente: ${n}`)
-  return `<!--scw:${n}--><svg viewBox="0 0 48 48" focusable="false">${D[n].svg}</svg><!--/scw-->`
-})
-if (process.argv.includes('--verificar')) { if (depois !== antes) { console.error('defasado: ' + PAGINA); velho = 1 } }
-else if (depois !== antes) writeFileSync(PAGINA, depois)
 console.log(Object.entries(grupos).map(([k, v]) => `${k} ${v.length}`).join(' · '))
 process.exit(velho)

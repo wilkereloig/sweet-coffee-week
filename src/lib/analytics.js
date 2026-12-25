@@ -31,8 +31,14 @@ const DESLIGA = `ga-disable-${GA_ID}`
 
 /* Rotas que existem. Qualquer outra coisa vira "/" — um caminho estranho pode
    carregar texto digitado por alguém, e não vai para relatório nenhum. */
-const ROTAS = ['festival', 'cartoon', 'edicoes', 'sweet-awards', 'historico-sweet-awards', 'participar', 'apoiar', 'contato', 'privacidade', 'cookies', 'termos', 'uso-de-imagem']
+const ROTAS = ['festival', 'cartoon', 'edicoes', 'curiosidades', 'guia-da-docura', 'quero-participar', 'sweet-awards', 'historico-sweet-awards', 'participar', 'apoiar', 'contato', 'privacidade', 'cookies', 'termos', 'uso-de-imagem']
+/* Segundo nível que é página própria: lista fechada. */
+const SEGUNDOS = { participar: ['casas', 'marcas'], curiosidades: ['teste', 'casas'] }
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+
+/* O registro das casas não é medido: a ferramenta registra interação com formulário, e ali a pessoa escreve nome,
+   WhatsApp e e-mail. Entrar nele corta o envio; sair religa. */
+const SEM_MEDIDA = '/quero-participar'
 
 let ativo = false
 let script = null
@@ -66,6 +72,8 @@ export function rotaLimpa (hash = '', pathname = '/') {
     return fica ? `/cartoon/${segundo}/${terceiro}` : `/cartoon/${segundo}`
   }
   if (primeiro === 'edicoes' && !terceiro && EDICAO.test(segundo)) return `/edicoes/${segundo}`
+  if (primeiro === 'sweet-awards' && !terceiro && EDICAO.test(segundo)) return `/sweet-awards/${segundo}`
+  if (SEGUNDOS[primeiro]?.includes(segundo)) return `/${primeiro}/${segundo}`
   return ROTAS.includes(primeiro) ? `/${primeiro}` : '/'
 }
 
@@ -101,7 +109,7 @@ function localSemPermissao () {
 }
 
 function ativar () {
-  if (typeof window === 'undefined' || !analisePermitida() || localSemPermissao()) return
+  if (typeof window === 'undefined' || !analisePermitida() || localSemPermissao() || rotaAtual() === SEM_MEDIDA) return
   window[DESLIGA] = false
   if (ativo) return
   ativo = true
@@ -172,6 +180,11 @@ export function removerCookiesAnalise () {
 }
 
 export function trackPageView () {
+  if (iniciado && analisePermitida() && !localSemPermissao()) {
+    if (rotaAtual() === SEM_MEDIDA) { window[DESLIGA] = true; ultimaRota = SEM_MEDIDA; return }
+    if (!ativo) { ativar(); return }
+    window[DESLIGA] = false
+  }
   if (!ativo || !analisePermitida()) return
   const rota = rotaAtual()
   if (rota === ultimaRota) return // hashchange + popstate na mesma troca

@@ -38,7 +38,7 @@ function useCena() {
   const [fora, setFora] = React.useState(false)
   React.useEffect(() => {
     if (!ref.current || typeof IntersectionObserver === 'undefined') return undefined
-    const io = new IntersectionObserver(([e]) => setFora(!e.isIntersecting), { threshold: 0.1 })
+    const io = new IntersectionObserver((lista) => setFora(!lista.at(-1).isIntersecting), { threshold: 0.1 })
     io.observe(ref.current)
     return () => io.disconnect()
   }, [])

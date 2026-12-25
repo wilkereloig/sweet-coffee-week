@@ -1,0 +1,65 @@
+/* Registro do interesse. Computador: tela dividida, recado no ciano da página e perguntas no creme, tudo à vista
+   (inclusive com o campo de "Outro" aberto). Celular: recado curto e uma coluna de campos. */
+.scw-raiz .pp-formulario :where(h1, h2, .pp-formulario-apoio, .pp-formulario-privacidade, .pp-formulario-fim > p) { margin: 0; padding: 0; }
+.scw-raiz .pp-formulario-recado h1 { color: inherit; font: 900 clamp(40px, min(4.6vw, 8.8svh), 92px)/1 var(--scw-font-slab); letter-spacing: -.025em; text-wrap: balance; }
+.scw-raiz .pp-formulario-recado > .pp-formulario-apoio { margin-top: clamp(14px, 2.8svh, 32px); font: 400 clamp(17px, min(1.4vw, 2.7svh), 27px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-formulario-privacidade { font: 400 clamp(15px, min(1.05vw, 2svh), 19px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-formulario-privacidade .pp-link { display: flex; width: fit-content; margin-top: 4px; font-size: 1em; }
+.pp-formulario-bloco { min-width: 0; }
+.scw-raiz .pp-formulario-bloco h2 { color: inherit; font: 900 var(--tit-faixa)/1.05 var(--scw-font-slab); }
+.pp-formulario-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.scw-raiz .pp-formulario-fim > p { font: 400 clamp(16px, min(1.15vw, 2.2svh), 20px)/1.35 var(--scw-font-texto); }
+.pp-formulario-copiado { font: 700 16px/1.2 var(--scw-font-texto); animation: pp-entra var(--mo-estado) var(--mo-ease) both; }
+
+@media (min-width: 901px) {
+  .pp-formulario { --recado: 37vw; --alto: clamp(48px, 7.2svh, 68px); --n: 4; }
+  .pp-formulario-campos:has(#f-outro) { --n: 5; --alto: clamp(46px, 6.4svh, 62px); }
+  .scw-raiz .pp-formulario .pp-formulario-tela[data-tela] { display: grid; grid-template: 1fr auto / var(--recado) minmax(0, 1fr); padding: 0; background: linear-gradient(90deg, var(--scw-ciano) var(--recado), var(--scw-creme) 0); }
+  .pp-formulario-recado { grid-area: 1 / 1; padding: calc(var(--cab-logo-pe, 134px) + 32px) clamp(28px, 2.6vw, 52px) 24px var(--scw-trilho); }
+  .pp-formulario-privacidade.pp-formulario-privacidade { grid-area: 2 / 1; margin: 0; }
+  .scw-raiz .pp-formulario .pp-formulario-privacidade { padding: 0 clamp(28px, 2.6vw, 52px) calc(var(--tela-pe) + 12px + var(--scw-aviso-h, 0px)) var(--scw-trilho); }
+  .scw-raiz .pp-formulario-campos { grid-area: 1 / 2 / span 2; display: grid; grid-template: max-content repeat(var(--n), auto) / repeat(2, minmax(0, 1fr)); gap: clamp(7px, 1.35svh, 16px) clamp(24px, 2.4vw, 52px); padding: calc(var(--cab-menu-pe, 92px) + clamp(18px, 12svh - 58px, 72px)) var(--scw-trilho) calc(var(--tela-pe) + 6px + var(--scw-aviso-h, 0px)) clamp(32px, 3.4vw, 72px); }
+  /* As duas colunas dividem as mesmas linhas, que abrem até encher a tela; com "Outro" entra a quinta. */
+  .pp-formulario-bloco { display: grid; grid-area: 1 / 1 / span calc(var(--n) + 1); grid-template-rows: subgrid; } .pp-formulario-bloco + .pp-formulario-bloco { grid-column: 2; }
+  .scw-raiz .pp-formulario .pp-campo { gap: clamp(4px, .8svh, 8px); }
+  .scw-raiz .pp-formulario .pp-campo :is(input, select) { height: var(--alto); }
+  .scw-raiz .pp-formulario .pp-campo label { font-size: clamp(16px, 2.2svh, 18px); }
+  .scw-raiz .pp-formulario-recado .pp-aviso { margin-top: clamp(14px, 2.8svh, 32px); }
+  /* O botão fica na última linha, embaixo do e-mail, na altura do último campo da casa. */
+  .pp-formulario-fim { grid-area: calc(var(--n) + 1) / 2; align-self: start; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 20px; margin-top: calc(clamp(16px, 2.2svh, 18px) * 1.2 + clamp(4px, .8svh, 8px)); }
+  .scw-raiz .pp-formulario-fim > p { text-wrap: balance; }
+}
+@media (max-width: 900px) {
+  .scw-raiz .pp-formulario .pp-formulario-tela[data-tela] { display: block; padding: 0; }
+  .pp-formulario-recado { box-sizing: border-box; min-height: calc(100svh - 76px - 184px); padding: 144px var(--scw-trilho) 24px; } /* o primeiro campo aparece inteiro na primeira parada */
+  .scw-raiz .pp-formulario-recado h1 { font-size: clamp(34px, 9.6vw, 56px); }
+  .scw-raiz .pp-formulario-recado > .pp-formulario-apoio { margin-top: 12px; font-size: 17px; line-height: 1.42; }
+  .scw-raiz .pp-formulario-campos { display: grid; padding: 0 var(--scw-trilho) 10px; }
+  .pp-formulario-bloco { box-sizing: border-box; display: grid; gap: 11px; padding-top: 18px; }
+  .pp-formulario-fim { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; margin-top: 16px; }
+  .pp-formulario-fim > .pp-aviso { grid-column: 1 / -1; } .scw-raiz .pp-formulario-fim > p { text-wrap: balance; }
+  .scw-raiz .pp-formulario .pp-formulario-privacidade { padding: 14px var(--scw-trilho) 20px; font-size: 16px; }
+}
+/* Cada grupo de perguntas enche a sua parada: nenhum campo cortado na barra. */
+@media (max-width: 900px) and (min-height: 640px) and (max-height: 780px) { .pp-formulario-bloco:first-child { align-content: space-between; min-height: calc(100svh - 76px); padding-bottom: 10px; } }
+@media (max-width: 900px) and (max-height: 600px) { .pp-formulario-recado { min-height: calc(100svh - 76px - 64px); padding-top: 124px; } }
+
+/* --- enviado ------------------------------------------------------------------------------ */
+.scw-raiz .pp-formulario-indica h2 { color: inherit; font: 900 var(--tit-faixa)/1.1 var(--scw-font-slab); text-wrap: balance; }
+.pp-formulario-indica .pp-acoes { align-items: center; }
+@media (min-width: 901px) {
+  .scw-raiz .pp-formulario .pp-formulario-enviado[data-tela] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(18px, 3.4svh, 40px); }
+  .pp-formulario-indica { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; padding-top: clamp(14px, 2.6svh, 28px); border-top: 2px solid var(--scw-filete, currentColor); }
+  .pp-formulario-indica .pp-acoes { flex: none; }
+}
+@media (max-width: 900px) {
+  /* A cena abre a página de lado a lado: a logo cai no amarelo e o balcão emenda no ciano. */
+  .scw-raiz .pp-formulario .pp-formulario-enviado[data-tela] { padding-top: 0; }
+  .scw-raiz .pp-formulario-enviado .pp-estado .pp-estado__cena { height: clamp(230px, 42svh, 360px); margin-inline: calc(var(--scw-trilho) * -1); clip-path: inset(0); }
+  .scw-raiz .pp-formulario-enviado .pp-estado .pp-estado__cena .scw-cena { width: auto; right: -46px; } /* a pessoa sai de trás da logo */
+  .pp-formulario-indica { display: grid; gap: 14px; margin-top: 30px; }
+}
+
+/* A verificação anti-robô: só ocupa lugar quando aparece. */
+.pp-formulario-robo:empty { display: none; }
+.pp-formulario-robo { grid-column: 1 / -1; min-width: 0; }

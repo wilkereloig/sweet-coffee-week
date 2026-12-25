@@ -16,7 +16,7 @@ export function Chamada({ id, className = '', titulo, desenho, cor = 'var(--scw-
   const ref = React.useRef(null)
   React.useEffect(() => {
     if (!window.IntersectionObserver) return undefined
-    const io = new IntersectionObserver(([e]) => ref.current?.classList.toggle('is-vivo', e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' })
+    const io = new IntersectionObserver((lista) => ref.current?.classList.toggle('is-vivo', lista.at(-1).isIntersecting), { rootMargin: '-40% 0px -40% 0px' })
     io.observe(ref.current)
     return () => io.disconnect()
   }, [])

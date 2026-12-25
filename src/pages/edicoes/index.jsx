@@ -9,7 +9,7 @@
  * lida de cima a baixo (EdicaoLida); tocar em outra, na abertura, na régua ou no fim
  * da página, troca a que está aberta. Sem link, abre a mais recente.
  *
- *   secoes/Abertura.jsx · secoes/Edicao.jsx (o painel e as abas) · secoes/Regua.jsx
+ *   Telas.jsx (abertura, edição, edição lida no celular e fecho) · secoes/Regua.jsx
  *
  * `/edicoes/<código>` não é outra página: é o endereço daquele ponto da linha, e
  * `?aba=` o da aba (./abas.js). Abrir o link já chega lá, e o endereço acompanha
@@ -30,22 +30,16 @@ import '../../styles/scw-edicoes.css'
 import '../../styles/scw-edicoes-linha.css'
 import '../../styles/telas/edicoes.css'
 import '../../styles/telas/edicoes-celular.css'
-import { Botao } from '../../components/Botao'
-import { Chamada } from '../../components/blocos/Chamada'
-import { PAGINA } from '../../data/conteudo/edicoes'
 import { semEncaixe } from '../../hooks/semEncaixe'
 import { useReservaDaBase } from '../../hooks/useReservaDaBase'
 import { applyPageMeta } from '../../lib/pageMeta'
 import { guardarAltura } from '../../router'
 import { EDICOES, detalhe } from './acervo'
 import { PADRAO, abasDe, destinoDe, enderecoDe } from './abas'
-import { Abertura } from './secoes/Abertura'
-import { Edicao } from './secoes/Edicao'
-import { EdicaoLida } from './secoes/EdicaoLida'
+import { Abertura, Edicao, EdicaoLida, Fecho } from './Telas'
 import { Regua } from './secoes/Regua'
 import { useCelular } from './useCelular'
 
-const F = PAGINA.chamada
 const SOME = 280            // ms da troca suave num salto longo
 const prende = (v, a, b) => Math.min(b, Math.max(a, v))
 const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -144,7 +138,10 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
   React.useLayoutEffect(() => {
     /* No toque, o encaixe do navegador se prende ao rodapé enquanto a página ainda
        carrega e a deixaria aberta no fim: sem link de edição, começa na abertura. */
-    if (!alvo) window.scrollTo({ top: 0, behavior: 'instant' })
+    if (!alvo) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      if (document.activeElement.closest('.ed-edicao')) document.getElementById('pp-edicoes-t').focus({ preventScroll: true })
+    }
     let quadro = 0
     let relogio = 0
     let ultimo
@@ -158,6 +155,9 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       const i = n < 0 ? 0 : EDICOES.findIndex((e) => e.code === artigos[n].dataset.edicao)
       const dentro = n < 0 ? 0 : prende((vh * 0.45 - caixas[n].top) / caixas[n].height, 0, 1)
       regua.current.style.setProperty('--p', prende((i + dentro) / (EDICOES.length - 1), 0, 1).toFixed(4))
+      /* A régua fica fora na abertura: o álbum já é a escolha da edição. */
+      regua.current.toggleAttribute('data-fora', n < 0)
+      regua.current.toggleAttribute('inert', n < 0)
       const code = n < 0 ? null : EDICOES[i].code
       if (code === ultimo) return
       ultimo = code
@@ -218,12 +218,11 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
   }, [largarSalto])
 
   return (
-    <div ref={raiz} className="scw-pg scw-pg--edicoes" data-leitura="">
+    <div ref={raiz} className="scw-pg scw-pg--edicoes pp-edicoes" data-leitura="">
       <Abertura ir={ir} />
       {celular ? <EdicaoLida key={aberta} code={aberta} ir={ir} aoTopo={aoTopo} navigate={navigate} />
-        : EDICOES.map((e) => <Edicao key={e.code} code={e.code} aba={abas[e.code]} trocar={trocar} categoria={categoria} escolherCategoria={setCategoria} ir={ir} navigate={navigate} />)}
-      <Chamada id="ed-fecho-t" className="ed-fecho" titulo={F.titulo} desenho="loja" tinta="#3D1308"
-        acao={<Botao desenho="loja" claro href="/participar" onClick={(e) => { e.preventDefault(); navigate?.('/participar') }}>{F.acao}</Botao>} />
+        : EDICOES.map((e) => <Edicao key={e.code} code={e.code} aba={abas[e.code]} trocar={trocar} categoria={categoria} escolherCategoria={setCategoria} navigate={navigate} />)}
+      <Fecho navigate={navigate} />
       <Regua ref={regua} atual={atual} ir={ir} />
     </div>
   )
