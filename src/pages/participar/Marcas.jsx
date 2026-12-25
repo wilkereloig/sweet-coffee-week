@@ -23,8 +23,10 @@ const FOTO = {
   onde: {
     digital: [
       { video: '/videos/onde-aparece/reel.mp4', src: capaReel, l: 432, a: 768, alt: 'Reel do festival em que Eline Eulália apresenta o Sicredi, patrocinador da edição Cartoon, com a logo na tela' },
-      { src: '/images/onde-aparece/site-3.webp', inteira: true, fundo: 'var(--scw-roxo)', alt: 'O mapa das casas no site da edição Lovers, na tela do celular' },
-      { src: '/images/onde-aparece/site-2.webp', inteira: true, fundo: 'var(--scw-amarelo)', alt: 'A lista de participantes no site da edição Lovers, na tela do celular' },
+      { src: '/images/onde-aparece/cartoon-mapa-sicredi.webp', position: '50% 0%', alt: 'Mapa da edição Cartoon no celular: a agência do Sicredi com a logo no desenho e a ficha do patrocinador aberta. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/cartoon-post-premiacao.webp', position: '50% 0%', alt: 'Post do Sweet Awards da Cartoon no celular: Sicredi apresenta os vencedores de Melhor Combo. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/cartoon-campanha-sicredi.webp', position: '50% 0%', alt: 'Campanha do Sicredi no site da edição Cartoon, no celular: sua história pode ganhar um par de vouchers. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/cartoon-site-sicredi.webp', position: '50% 0%', alt: 'Abertura do site da edição Cartoon no celular, com a faixa do Sicredi como patrocinador. Imagem ilustrativa' },
     ],
     casas: [
       { src: '/images/onde-aparece/display-cartoon-avaliar.webp', position: '62% 78%', alt: 'Display da edição Cartoon numa mesa de café, com as logos dos parceiros no pé. Imagem ilustrativa' },
@@ -36,7 +38,8 @@ const FOTO = {
     relacionamento: [
       { src: '/images/onde-aparece/press-kit-cartoon-completo.webp', position: '50% 72%', alt: 'Press kit da edição Cartoon: sacola amarela, pote de vidro com doces da Docinhos da Lalá e foto polaroide. Imagem ilustrativa' },
       { src: '/images/onde-aparece/press-kit-cartoon-pote.webp', position: '50% 60%', alt: 'Pote de vidro Sweet Lovers do press kit da Cartoon, cheio de brigadeiros da Docinhos da Lalá. Imagem ilustrativa' },
-      { src: '/images/onde-aparece/press-kit.webp', position: '50% 20%', alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com etiqueta' },
+      { src: '/images/onde-aparece/lovers-mapa-impresso.webp', position: '50% 50%', alt: 'Mapa impresso da edição Lovers, a Rota da Doçura, aberto com os espaços dos carimbos e dobrado. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/lovers-caderneta.webp', position: '50% 45%', alt: 'Caderneta Sweet Notes, brinde da edição Lovers. Imagem ilustrativa' },
     ],
     awards: [
       { src: '/images/awards-entrega/05.jpg', position: '50% 34%', alt: 'Entrega das placas do Sweet Awards numa casa premiada' },

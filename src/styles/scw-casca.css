@@ -138,7 +138,6 @@
 .scw-raiz .pp-rodape .pp-rodape__docs { gap: 0 clamp(14px, 1.7vw, 28px); }
 .scw-raiz .pp-rodape :is(.pp-rodape__docs a, .pp-rodape__docs button, .pp-rodape__subir) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--scw-creme); font: 400 15px/1.2 var(--scw-font-texto); cursor: pointer; }
 .scw-raiz .pp-rodape .pp-rodape__subir { justify-self: end; font-weight: 700; }
-@media (min-width: 901px) and (max-width: 1180px) { .scw-raiz .pp-rodape .pp-rodape__subir { margin-right: var(--scw-topo-livre-x); } } /* o botão fixo cobria o fim da palavra */
 @media (hover: hover) { .scw-raiz .pp-rodape :is(.pp-rodape__docs a, .pp-rodape__docs button, .pp-rodape__servico a, .pp-rodape__subir):hover { text-decoration: underline 2px; text-underline-offset: 5px; } }
 .scw-raiz .pp-rodape :is(a, button):focus-visible { border-radius: 10px; outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
 .scw-raiz .pp-rodape .pp-rodape__portas a:focus-visible { border-radius: var(--scw-r-peca); outline-color: var(--scw-creme); }

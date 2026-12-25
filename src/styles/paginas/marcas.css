@@ -146,3 +146,5 @@
   .pp-marcas-casos__foto { min-height: 160px; }
   .scw-raiz .pp-marcas-casos__acao { margin-top: 14px; }
 }
+/* Celular baixo (o do Safari com as barras abertas): foto menor e texto mais largo, para dois cards e a observação caberem numa parada só. */
+@media (max-width: 900px) and (max-height: 620px) { .pp-marcas-onde__lista > li { grid-template-columns: minmax(0, 8.8fr) minmax(0, 13.6fr); } }
