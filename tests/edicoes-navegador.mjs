@@ -182,6 +182,11 @@ async function celular ([w, h, reduz]) {
     confere(r.cats === d.premiacao.categorias.length, `${rot}: ${e.code} com ${r.cats} categorias`)
     confere(r.abas === 0 && r.lado <= 0 && !r.ids, `${rot}: ${e.code} aba, rolagem lateral ou id repetido ${JSON.stringify([r.abas, r.lado, r.ids])}`)
     confere(p.url() === `${BASE}/edicoes/${e.code}`, `${rot}: endereço ${p.url()}`)
+    /* A barra acompanha a troca, e cada seta diz o nome da edição para onde leva. */
+    const i = EDICOES.indexOf(e)
+    const barra = await p.evaluate(() => [...document.querySelectorAll('.ed-troca__seta')].map((a) => a.textContent.replace(/\s+/g, ' ')).join('|'))
+    confere(await aberta(p) === `${e.tema}, ${e.ano}`, `${rot}: a barra ficou em ${await aberta(p)}, com ${e.code} aberta`)
+    confere(barra === [EDICOES[i - 1], EDICOES[i + 1]].filter(Boolean).map((x) => x.tema).join('|'), `${rot}: as setas de ${e.code} dizem ${barra}`)
   }
   /* Régua, próxima edição, o Voltar do navegador e a volta às 17. */
   const naFolha = async (c) => { await p.locator('.ed-troca__nome').evaluate((b) => b.click()); await p.locator(`.ed-folha a[href="/edicoes/${c}"]`).evaluate((a) => a.click()) }

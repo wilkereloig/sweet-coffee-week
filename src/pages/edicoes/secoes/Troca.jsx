@@ -2,14 +2,23 @@ import React from 'react'
 import IconeSite from '../../../components/IconeSite'
 import { useArrastarFechar } from '../../../hooks/useArrastarFechar'
 import { PAGINA } from '../../../data/conteudo/edicoes'
-import { EDICOES } from '../acervo'
+import { ANOS, EDICOES } from '../acervo'
 
 /*
  * TROCA DE EDIÇÃO NO CELULAR (Wilker, 25/12/2026: "muito ruim de navegar"), no lugar
- * da régua dos anos: a barra diz em que edição se está, as setas levam à edição de
- * antes e à de depois no mesmo assunto, e o nome abre a folha com as 17.
+ * da régua dos anos: o botão do meio diz em que edição se está e abre a folha com as
+ * 17; de cada lado, a seta com o nome da edição para onde ela leva, no mesmo assunto.
+ * No alto, a linha dos anos em miniatura mostra o ponto da história.
  */
 const SAIDA = 260
+/* Nome comprido em duas linhas parecidas ("Sabores / da Infância"): assim o botão fica
+   do tamanho do texto. A partir do tablet cabe numa linha só (o <br> some no CSS). */
+const Nome = ({ tema }) => {
+  if (tema.length < 13) return tema
+  const maior = (corte) => Math.max(corte, tema.length - corte - 1)
+  const n = [...tema.matchAll(/ /g)].map((m) => m.index).reduce((a, b) => (maior(b) < maior(a) ? b : a))
+  return <>{tema.slice(0, n)} <br />{tema.slice(n + 1)}</>
+}
 const T = PAGINA.troca
 
 function Folha({ atual, ir, fechar }) {
@@ -60,15 +69,17 @@ export const Troca = React.forwardRef(function Troca({ atual, ir }, ref) {
   const i = ultima.current
   const e = EDICOES[i]
   const seta = (outra, nome, rotulo) => (outra
-    ? <a className="ed-troca__seta" href={`/edicoes/${outra.code}`} aria-label={rotulo(outra.tema, outra.ano)} onClick={ir(outra.code, true)}><i><IconeSite nome={nome} tamanho={20} /></i></a>
-    : <span className="ed-troca__seta is-fim" aria-hidden="true"><i><IconeSite nome={nome} tamanho={20} /></i></span>)
+    ? <a className={`ed-troca__seta is-${nome}`} href={`/edicoes/${outra.code}`} aria-label={rotulo(outra.tema, outra.ano)} onClick={ir(outra.code, true)}><IconeSite nome={nome} tamanho={20} /><span><Nome tema={outra.tema} /></span></a>
+    : <span aria-hidden="true" />)
   return (
     <nav ref={ref} className="ed-regua ed-troca" data-atual={achada >= 0 ? `${e.tema}, ${e.ano}` : undefined} aria-label={T.navegar}>
+      <span className="ed-troca__linha" aria-hidden="true">
+        {ANOS.map((a) => <span key={a.ano} style={{ '--n': a.edicoes.length }}>{a.edicoes.map((x) => <i key={x.code} data-cor={x.cor} data-aqui={x.code === e.code ? '' : undefined} />)}</span>)}
+      </span>
       {seta(EDICOES[i - 1], 'seta-esquerda', T.anterior)}
-      <button type="button" className="ed-troca__nome" aria-haspopup="dialog" aria-expanded={aberta} onClick={() => setAberta(true)}>
-        <b>{e.tema}</b>
-        <span>{T.onde(e.ano, i + 1, EDICOES.length)}</span>
-        <span className="scw-sr">. {T.folha}</span>
+      <button type="button" className="ed-troca__nome" data-cor={e.cor} aria-haspopup="dialog" aria-expanded={aberta} onClick={() => setAberta(true)}>
+        <b><Nome tema={e.tema} /></b>
+        <span className="scw-sr">, {T.onde(e.ano, i + 1, EDICOES.length)}. {T.folha}</span>
       </button>
       {seta(EDICOES[i + 1], 'seta-direita', T.proxima)}
       {aberta && <Folha atual={atual} ir={ir} fechar={fechar} />}

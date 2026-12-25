@@ -68,6 +68,13 @@ export const EDICOES = CENAS.map(resumo)
 const POR_CODIGO = Object.fromEntries(EDICOES.map((e) => [e.code, e]))
 const PRIMEIRA = EDICOES[0].code
 
+/** As mesmas edições, juntas por ano: `[{ ano: '2017', edicoes: [e, e] }, …]`. */
+export const ANOS = EDICOES.reduce((l, e) => {
+  if (l.at(-1)?.ano === e.ano) l.at(-1).edicoes.push(e)
+  else l.push({ ano: e.ano, edicoes: [e] })
+  return l
+}, [])
+
 /** Quantas edições o ano teve. */
 const NO_ANO = EDICOES.reduce((m, e) => m.set(e.ano, (m.get(e.ano) || 0) + 1), new Map())
 

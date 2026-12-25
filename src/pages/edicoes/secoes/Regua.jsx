@@ -1,69 +1,57 @@
 import React from 'react'
-import { Seta } from '../../../components/Seta'
+import { FotoAcervo } from '../../../components/FotoAcervo'
 import { PAGINA } from '../../../data/conteudo/edicoes'
-import { EDICOES } from '../acervo'
-import { SetaVolta } from '../icones'
+import { ANOS } from '../acervo'
+import { ALBUM } from '../fotos'
 
 /*
- * RÉGUA DOS ANOS — a linha do festival, de 2016 à edição mais recente, com um
- * ponto por edição. Fica presa na base da tela a página inteira.
- * O trecho já percorrido fica na cor da página (`--p`, de 0 a 1, escrito por
- * quem usa a régua). No celular mostra anos inteiros, com setas nas pontas, e
- * mantém a edição atual à vista.
+ * RÉGUA DOS ANOS, no computador (Wilker, 25/12/2026: "melhorar"; os pontos não
+ * diziam nada). Um trecho por edição, os do mesmo ano encostados sobre o ano. O da
+ * edição em que se está abre e mostra o tema, na cor dela; nos outros, o mouse e o teclado
+ * mostram o tema com a foto da edição antes de ir. Presa na base da tela.
+ * No celular quem faz esse papel é Troca.jsx.
  */
-const reduz = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const CHEGA = 140 // o mouse só de passagem não abre a prévia
+const SAI = 90
 
 export const Regua = React.forwardRef(function Regua({ atual, ir }, ref) {
-  const trilho = React.useRef(null)
+  const [vista, setVista] = React.useState(null) // { e, x }: a última edição apontada
+  const [aberta, setAberta] = React.useState(false)
+  const relogio = React.useRef(0)
+  React.useEffect(() => () => clearTimeout(relogio.current), [])
 
-  const [pontas, setPontas] = React.useState([true, false]) // está no começo? no fim?
-
-  /* Para sempre num ano inteiro: a largura do ponto é a unidade. */
-  const passar = React.useCallback((alvo) => {
-    const t = trilho.current
-    const passo = t.querySelector('li').getBoundingClientRect().width
-    t.scrollTo({ left: Math.round(alvo(t, passo) / passo) * passo, behavior: reduz() ? 'auto' : 'smooth' })
-  }, [])
-  const andar = (lado) => () => passar((t, passo) => t.scrollLeft + lado * (t.clientWidth - passo))
-
-  React.useEffect(() => {
-    const t = trilho.current
-    const b = t && t.querySelector('[aria-current]')
-    if (t.scrollWidth <= t.clientWidth + 2) return
-    if (!b) { passar(() => 0); return }
-    const caixa = t.getBoundingClientRect()
-    const item = b.getBoundingClientRect()
-    passar(() => t.scrollLeft + item.left - caixa.left - (caixa.width - item.width) / 2)
-  }, [atual, passar])
-
-  React.useEffect(() => {
-    const t = trilho.current
-    const ler = () => {
-      const novo = [t.scrollLeft < 8, t.scrollLeft > t.scrollWidth - t.clientWidth - 8]
-      setPontas((v) => (String(v) === String(novo) ? v : novo))
-    }
-    ler()
-    t.addEventListener('scroll', ler, { passive: true })
-    return () => t.removeEventListener('scroll', ler)
-  }, [])
+  const mostrar = (e) => (ev) => {
+    if (ev.type === 'focus' ? !ev.currentTarget.matches(':focus-visible') : ev.pointerType !== 'mouse') return
+    const alvo = ev.currentTarget.getBoundingClientRect()
+    clearTimeout(relogio.current)
+    relogio.current = setTimeout(() => {
+      setAberta(e.code !== atual)
+      if (e.code !== atual) setVista({ e, x: Math.round(alvo.left + alvo.width / 2) })
+    }, aberta ? 0 : CHEGA)
+  }
+  const esconder = () => { clearTimeout(relogio.current); relogio.current = setTimeout(() => setAberta(false), SAI) }
+  const clicar = (code) => (ev) => { clearTimeout(relogio.current); setAberta(false); ir(code)(ev) }
 
   return (
-    <nav ref={ref} className="ed-regua" aria-label={PAGINA.linha.navegar}>
-      <button type="button" className="ed-regua__seta" onClick={andar(-1)} disabled={pontas[0]} aria-label="Anos anteriores"><SetaVolta size={18} /></button>
-      <div className="ed-regua__trilho" ref={trilho}>
-        <ol>
-          {EDICOES.map((e, i) => (
-            <li key={e.code} data-novo-ano={i === 0 || EDICOES[i - 1].ano !== e.ano ? '' : undefined}>
-              <a href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={ir(e.code)}>
-                <i aria-hidden="true" />
-                <span>{e.ano}</span>
-                <b aria-hidden="true">{e.tema}</b>
+    <nav ref={ref} className="ed-regua" aria-label={PAGINA.linha.navegar} onPointerLeave={esconder} onKeyDown={(ev) => { if (ev.key === 'Escape') esconder() }}>
+      <ol className="ed-linha">
+        {ANOS.map(({ ano, edicoes }) => (
+          <li key={ano} style={{ '--n': edicoes.length }} data-n={edicoes.length} data-aqui={edicoes.some((e) => e.code === atual) ? '' : undefined}>
+            {edicoes.map((e) => (
+              <a key={e.code} data-cor={e.cor} href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={clicar(e.code)} onPointerEnter={mostrar(e)} onFocus={mostrar(e)} onBlur={esconder}>
+                <i aria-hidden="true"><b>{e.tema}</b></i>
               </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <button type="button" className="ed-regua__seta" onClick={andar(1)} disabled={pontas[1]} aria-label="Anos seguintes"><Seta size={18} /></button>
+            ))}
+            <span aria-hidden="true">{ano}</span>
+          </li>
+        ))}
+      </ol>
+      {vista && (
+        <div className="ed-previa" data-aberta={aberta ? '' : undefined} style={{ '--x': `${vista.x}px` }} aria-hidden="true">
+          <figure><FotoAcervo key={vista.e.code} foto={ALBUM[vista.e.code]} papel="miniatura" alt="" prioridade /></figure>
+          <b>{vista.e.tema}</b>
+        </div>
+      )}
     </nav>
   )
 })

@@ -20,7 +20,7 @@ import { Dado } from '../../components/blocos/Dado'
 import { Podio } from '../../components/blocos/Podio'
 import { GradeCreditos } from '../../components/blocos/Creditos'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
-import { editionCombos, editionPhotos, fotoDoPodio, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
+import { fotoDoPodio, instagramDaMarca, logoDaMarca } from '../../data/imageLibrary'
 import { resolveParticipant } from '../../data/participantAssets'
 import { ULTIMA_EDICAO } from '../../data/conteudo/home'
 import { PODIOS } from '../../data/conteudo/sweetAwards'
@@ -30,6 +30,7 @@ import { semEncaixe } from '../../hooks/semEncaixe'
 import { catsComNome } from '../sweet-awards/consulta'
 import { EDICOES, detalhe as detalheDoAcervo, fichaCurta } from './acervo'
 import { PADRAO, abasDe, destinoDe, enderecoDe } from './abas'
+import { ALBUM, combo, reg } from './fotos'
 import { FOTOS_EM_PE } from './secoes/partes'
 import { GaleriaEdicao } from './secoes/GaleriaEdicao'
 import { useCelular } from './useCelular'
@@ -44,32 +45,6 @@ const detalhe = (code) => { const d = detalheDoAcervo(code); return code === '20
 const partes = (d) => fichaCurta(d).replace(/(\d) (?=marcas|de )/g, '$1\u00a0').split(' · ')
 const Ficha = ({ d }) => { const l = partes(d), dois = /edição/.test(l[0]); return <p className="pp-edicoes-ficha">{dois && <span>{l.shift()}</span>}<span>{l.join(' · ')}</span></p> }
 const prende = (v, a, b) => Math.min(b, Math.max(a, v))
-
-/* ------------------------------------------------------------- as fotos ---
-   Tudo do acervo da própria edição. `reg` = registro numerado; `combo` = o combo de uma casa. */
-const reg = (code, n, position) => ({ ...editionPhotos(code)[n - 1], ...(position && { position }) })
-const combo = (code, parte, position) => ({ ...editionCombos(code).find((f) => f.src.includes(parte)), ...(position && { position }) })
-
-/* A foto de cada edição no álbum, da mais nova à estreia. */
-const ALBUM = {
-  '2026.2': combo('2026.2', 'casa-1190', '50% 66%'),
-  '2026.1': combo('2026.1', 'paneer-patisserie', '50% 60%'),
-  '2025': reg('2025', 7, '50% 70%'),
-  '2024': reg('2024', 3, '50% 60%'),
-  '2023': reg('2023', 6, '50% 60%'),
-  '2022': reg('2022', 7, '50% 66%'),
-  '2021.2': combo('2021.2', 'bell-s-cafe', '50% 60%'),
-  '2021.1': combo('2021.1', 'lulu-cafe', '50% 60%'),
-  '2020.2': reg('2020.2', 6, '50% 60%'),
-  '2020.1': reg('2020.1', 1, '50% 60%'),
-  '2019.2': reg('2019.2', 12, '50% 60%'),
-  '2019.1': combo('2019.1', 'sodie-doces', '50% 60%'),
-  '2018.2': reg('2018.2', 2, '50% 60%'),
-  '2018.1': reg('2018.1', 5, '50% 60%'),
-  '2017.2': reg('2017.2', 8, '50% 60%'),
-  '2017.1': reg('2017.1', 4, '50% 60%'),
-  '2016': reg('2016', 5, '50% 60%'),
-}
 
 /* A capa de cada edição, em três arranjos, pelo formato das fotos que ela tem. Nunca o mesmo em duas edições seguidas.
    alta  = foto em pé, de cima a baixo, texto ao lado

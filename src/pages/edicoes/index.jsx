@@ -42,7 +42,6 @@ import { Troca } from './secoes/Troca'
 import { useCelular } from './useCelular'
 
 const SOME = 280            // ms da troca suave num salto longo
-const prende = (v, a, b) => Math.min(b, Math.max(a, v))
 const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function EdicoesPage({ path = '/edicoes', navigate }) {
@@ -58,6 +57,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
   aqui.current = { atual, abas, celular, aberta }
   const raiz = React.useRef(null)
   const regua = React.useRef(null)
+  const acompanhar = React.useRef(null)
   useReservaDaBase(regua)
 
   /* Leva até uma edição: perto, desliza; longe, a página apaga e acende lá. No
@@ -157,8 +157,6 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       let n = -1
       caixas.forEach((c, i) => { if (c.top <= vh * 0.45) n = i })
       const i = n < 0 ? 0 : EDICOES.findIndex((e) => e.code === artigos[n].dataset.edicao)
-      const dentro = n < 0 ? 0 : prende((vh * 0.45 - caixas[n].top) / caixas[n].height, 0, 1)
-      regua.current.style.setProperty('--p', prende((i + dentro) / (EDICOES.length - 1), 0, 1).toFixed(4))
       /* A régua fica fora na abertura: o álbum já é a escolha da edição. */
       regua.current.toggleAttribute('data-fora', n < 0)
       regua.current.toggleAttribute('inert', n < 0)
@@ -177,6 +175,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       }, 300)
     }
     const pedir = () => { if (!quadro) quadro = requestAnimationFrame(andar) }
+    acompanhar.current = pedir
     const obs = new ResizeObserver(pedir)
     obs.observe(raiz.current)
     addEventListener('scroll', pedir, { passive: true })
@@ -187,6 +186,10 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
     clearTimeout(relogio)
     return () => { obs.disconnect(); removeEventListener('scroll', pedir); cancelAnimationFrame(quadro); clearTimeout(relogio) }
   }, [])
+
+  /* No celular, duas edições da mesma altura trocam sem rolar nem mudar a página de
+     tamanho: sem este aviso, a barra ficava na anterior e a seta não andava mais. */
+  React.useEffect(() => { acompanhar.current?.() }, [aberta])
 
   /* A edição nasce fechada só quando há movimento; aberta uma vez, fica aberta. */
   React.useLayoutEffect(() => {

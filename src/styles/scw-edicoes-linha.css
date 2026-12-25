@@ -43,49 +43,41 @@ body:has(.ed-abre) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; }
 :is(.ed-edicao, .ed-cartao)[data-cor='roxo'] { --ed-cor: var(--scw-roxo); --ed-tinta: var(--scw-creme); --ed-ano: var(--scw-amarelo); }
 :is(.ed-edicao, .ed-cartao)[data-cor='choco'] { --ed-cor: var(--scw-choco); --ed-tinta: var(--scw-creme); --ed-ano: var(--scw-laranja); }
 
-/* --- a régua dos anos ---------------------------------------------------- */
+/* Na linha dos anos (régua e barra do celular): o trecho na cor da edição, clareada onde ela some no chocolate;
+   o nome aberto, na cor que veste a tela dela. */
+.ed-regua [data-cor] { --trecho: var(--scw-laranja); --aberta: var(--scw-laranja); --letra: var(--scw-choco); }
+.ed-regua [data-cor='amarelo'] { --trecho: var(--scw-amarelo); --aberta: var(--scw-amarelo); }
+.ed-regua [data-cor='ciano'] { --trecho: var(--scw-ciano); --aberta: var(--scw-ciano); }
+.ed-regua [data-cor='magenta'] { --trecho: var(--scw-magenta); --aberta: var(--scw-bege); }
+.ed-regua [data-cor='choco'] { --trecho: var(--scw-bege); --aberta: var(--scw-bege); }
+.ed-regua [data-cor='roxo'] { --trecho: color-mix(in srgb, var(--scw-roxo) 58%, var(--scw-creme)); --aberta: var(--scw-roxo); --letra: var(--scw-creme); }
+
+/* --- a régua dos anos: um trecho por edição, os do mesmo ano encostados --- */
 .ed-regua { position: sticky; bottom: var(--ed-abas); z-index: 5; height: var(--ed-regua); background: var(--scw-choco); color: var(--scw-creme); }
-.ed-regua__trilho { height: 100%; padding: 0 var(--ed-margem); }
-.scw-raiz .ed-regua ol { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; margin: 0; padding: 0; list-style: none; }
-.ed-regua ol::before, .ed-regua ol::after { content: ''; position: absolute; top: 33px; left: calc(50% / 17); right: calc(50% / 17); height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--scw-creme) 28%, transparent); }
-.ed-regua ol::after { background: var(--scw-laranja); transform-origin: 0 50%; scale: var(--p, 0) 1; }
-.ed-regua a { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; height: 100%; padding-top: 21px; color: inherit; text-decoration: none; }
-.ed-regua i { display: grid; place-items: center; width: 28px; height: 28px; }
-.ed-regua i::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--scw-creme); transition: scale var(--mo-estado, 300ms) var(--mo-ease), background-color var(--mo-estado, 300ms) var(--mo-ease); }
-.ed-regua a:hover i::before { scale: 1.35; }
-.ed-regua a[aria-current] i::before { scale: 1.9; background: var(--scw-laranja); }
-.ed-regua span { margin-top: 8px; font: 700 15px/1.1 var(--scw-font-texto); }
-.ed-regua a[aria-current] span { color: var(--scw-amarelo); }
-.ed-regua li:not([data-novo-ano]) span { visibility: hidden; }
-.ed-regua li:not([data-novo-ano]) a[aria-current] span { visibility: visible; }
-/* Ano com duas edições: na segunda, só o rótulo dela aparece. */
-.ed-regua li:has(+ li:not([data-novo-ano]) a[aria-current]) span { visibility: hidden; }
-.ed-regua b { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 6px; padding: 9px 14px; border-radius: 999px; background: var(--scw-choco); color: var(--scw-creme); font: 700 15px/1 var(--scw-font-texto); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--mo-estado, 300ms) var(--mo-ease), translate var(--mo-estado, 300ms) var(--mo-ease); }
-.ed-regua li:first-child b { left: 0; translate: 0 6px; }
-.ed-regua li:last-child b { left: auto; right: 0; translate: 0 6px; }
-@media (hover: hover) { .ed-regua a:is(:hover, :focus-visible) b { opacity: 1; translate: -50% 0; } .ed-regua li:is(:first-child, :last-child) a:is(:hover, :focus-visible) b { translate: 0 0; } }
-.scw-raiz .ed-regua a:focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: -4px; border-radius: 16px; }
+.scw-raiz .ed-linha { --aqui: clamp(212px, 16.4vw, 350px); --vao: clamp(14px, 1.2vw, 26px); --corpo: 24px; display: flex; height: 100%; margin: 0; padding: 0 calc(var(--ed-margem) - var(--vao) / 2); list-style: none; }
+/* O trecho da edição aberta tem sempre a mesma largura: ao trocar, os outros quase não se mexem. */
+.ed-linha > li { box-sizing: content-box; position: relative; display: flex; flex: var(--n) 1 0; min-width: 0; padding: 0 calc(var(--vao) / 2); transition: flex-grow 480ms var(--mo-ease), flex-basis 480ms var(--mo-ease); }
+.ed-linha > li[data-aqui] { flex-grow: calc(var(--n) - 1); flex-basis: var(--aqui); }
+.ed-linha a { box-sizing: border-box; display: flex; align-items: center; flex: 1 1 0; min-width: 0; height: 100%; padding: 0 2px var(--corpo); text-decoration: none; transition: flex-grow 480ms var(--mo-ease), flex-basis 480ms var(--mo-ease); }
+.ed-linha > li[data-n='2'] a[aria-current] { flex: 0 0 var(--aqui); }
+.ed-linha i { position: relative; display: block; flex: 1; min-width: 0; height: 12px; overflow: hidden; border-radius: 999px; background: var(--trecho); transition: height 420ms var(--mo-ease), background-color 300ms var(--mo-ease); }
+.ed-linha a[aria-current] i { height: 38px; background: var(--aberta); }
+.ed-linha b { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; color: var(--letra); font: 900 clamp(18px, 1.28vw, 25px)/1 var(--scw-font-slab); letter-spacing: -.01em; text-box: trim-both cap alphabetic; white-space: nowrap; opacity: 0; transition: opacity 160ms var(--mo-ease); }
+.ed-linha a[aria-current] b { opacity: 1; transition: opacity 300ms var(--mo-ease) 200ms; }
+.ed-linha span { position: absolute; inset: auto 0 13px; color: var(--scw-creme); font: 700 clamp(15px, .95vw, 19px)/1 var(--scw-font-texto); text-align: center; pointer-events: none; transition: color 300ms var(--mo-ease); }
+.ed-linha > li[data-aqui] span { color: var(--scw-amarelo); }
+@media (hover: hover) { .ed-linha a:not([aria-current]):hover i { height: 24px; } }
+.ed-linha a:not([aria-current]):focus-visible i { height: 24px; }
+.scw-raiz .ed-linha a:focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: -4px; border-radius: 14px; }
 
-.ed-regua__seta { display: none; }
+/* A prévia: a foto e o tema da edição apontada, em cima do trecho dela. */
+.ed-previa { --largo: clamp(196px, 15vw, 320px); position: absolute; bottom: calc(100% + 10px); left: clamp(var(--largo) / 2 + 12px, var(--x), 100% - var(--largo) / 2 - 12px); width: var(--largo); overflow: hidden; border-radius: var(--scw-r-peca, 16px); background: var(--scw-choco); color: var(--scw-creme); pointer-events: none; visibility: hidden; opacity: 0; translate: -50% 12px; transition: opacity 260ms var(--mo-ease), translate 300ms var(--mo-ease), left 300ms var(--mo-ease), visibility 0s 300ms; }
+.ed-previa[data-aberta] { visibility: visible; opacity: 1; translate: -50% 0; transition-delay: 0s; }
+.scw-raiz .ed-previa figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--scw-marrom); }
+.ed-previa img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ed-previa b { display: block; padding: 17px 14px; font: 900 clamp(18px, 1.28vw, 25px)/1.05 var(--scw-font-slab); letter-spacing: -.01em; text-box: trim-both cap alphabetic; text-align: center; text-wrap: balance; }
 
-/* --- celular e telas estreitas ------------------------------------------- */
-@media (max-width: 900px) {
-  .scw-pg--edicoes { --ed-regua: 58px; }
-  .ed-regua { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; }
-  .ed-regua__trilho { padding: 0; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .ed-regua__trilho::-webkit-scrollbar { display: none; }
-  /* Sempre pontos inteiros: 5 no celular, 9 no tablet. */
-  .scw-raiz .ed-regua ol { grid-auto-columns: calc(100% / var(--anos, 5)); }
-  .ed-regua li { scroll-snap-align: start; }
-  .ed-regua ol::before, .ed-regua ol::after { top: 18px; left: calc(50% / var(--anos, 5)); right: auto; width: calc(100% / var(--anos, 5) * 16); }
-  .ed-regua a { padding-top: 6px; }
-  .ed-regua span { margin-top: 3px; }
-  .ed-regua b { display: none; }
-  .scw-raiz .ed-regua__seta { display: grid; place-items: center; width: 44px; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: opacity 260ms var(--mo-ease); }
-  .scw-raiz .ed-regua__seta:disabled { opacity: .3; cursor: default; }
-}
-@media (max-width: 900px) { .scw-pg--edicoes { --ed-abas: calc(75px + var(--scw-safe-b, 0px)); } }
+@media (max-width: 900px) { .scw-pg--edicoes { --ed-regua: 62px; --ed-abas: calc(75px + var(--scw-safe-b, 0px)); } }
 /* O botão de subir fica acima da régua, não em cima dela. */
 @media (max-width: 900px) { body:has(.scw-pg--edicoes) .scw-topo { bottom: calc(91px + var(--scw-safe-b, 0px) + var(--scw-aviso-h, 0px) + var(--scw-base-ocupada, 0px)); } }
-@media (prefers-reduced-motion: reduce) { .ed-regua i::before, .ed-regua b, .ed-fila :is(a, b), .scw-pg--edicoes > * { transition: none; animation: none; } }
-@media (min-width: 600px) and (max-width: 900px) { .ed-regua { --anos: 9; } }
+@media (prefers-reduced-motion: reduce) { .ed-linha > li, .ed-linha :is(a, i, b, span), .ed-previa, .ed-fila :is(a, b), .scw-pg--edicoes > * { transition: none; animation: none; } }
