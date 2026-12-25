@@ -11,7 +11,8 @@ import { BOLO_ABERTURA } from '../data/imageLibrary'
 
 const celular = () => window.matchMedia('(max-width: 900px)').matches
 
-const CEU = { amarelo: '#FDBB1A', ciano: '#01AFCC', laranja: '#FF4810', roxo: '#4D257E' }
+/* A cor atrás do menu em cada céu; no cinema é a da bambolina. */
+const CEU = { amarelo: '#FDBB1A', laranja: '#CF3303', roxo: '#4D257E' }
 
 /* `de` = o ponto da história em que a mesa já está posta; `bolo` = o instante em que ele está parado na mesa, igual ao da imagem que cai; `depois` = a cor da faixa que vem embaixo da toalha. */
 const CENAS = {
@@ -22,7 +23,8 @@ const CENAS = {
 if (window.location.pathname === '/' && !navigator.connection?.saveData) { CENAS.servida.importar().catch(() => {}); new Image().src = BOLO_ABERTURA.src }
 
 /** Liga a cena em `caixa`, que começa a tocar depois de `antes` (o selo abrindo ou o bolo caindo). O desenho acompanha o mouse; `olhar(-1 a 1)` faz o mesmo para o teclado.
-    `quadro`, quando vem, é a abertura contada pela rolagem: a cena corre até o momento em que a página está, para a frente ou para trás. */
+    `quadro`, quando vem, é a abertura contada pela rolagem: a cena corre para a frente até o momento em que a página está. Na volta ela não retrocede (Wilker, 25/12: "não é para
+    retroceder, é só para ir para o ponto inicial"): espera a página parar e troca, numa passagem suave (cenaGuia.js). */
 export function ligarAbertura(caixa, nome, avisos, antes, quadro) {
   const { importar, criar, de, depois, bolo } = CENAS[nome]
   let alvo = 0, andando = false
@@ -55,7 +57,7 @@ export function ligarAbertura(caixa, nome, avisos, antes, quadro) {
           libera: (f) => { ate = f; cena?.valor() },
           falta: (t) => Math.abs(alvo() - t) > 0.01,
           /* Quem rola depressa não espera a cena inteira: quanto mais longe, mais ela corre. */
-          segue: (t, d) => { const falta = alvo() - t, novo = falta > 0 ? t + Math.min(falta, d * (1.1 + Math.max(0, falta - 3.4) * 0.8)) : t + Math.max(falta, d * Math.min(-3, falta * 1.6)); ceu(novo); return novo },
+          segue: (t, d) => { const falta = alvo() - t, novo = falta > 0 ? t + Math.min(falta, d * (1.1 + Math.max(0, falta - 3.4) * 0.8)) : falta > -0.01 || !historia.parou() ? t : marcos[historia.momento()]; ceu(novo); return novo },
           descanso: 2,
         }
       })()

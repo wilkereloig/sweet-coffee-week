@@ -4,7 +4,7 @@
  *   SCW_DIST=<pasta> node tests/aberturas-navegador.mjs   (build fora do projeto)
  *   SCW_BASE=http://localhost:5317 node tests/aberturas-navegador.mjs   (servidor já no ar)
  * Confere: a frase num tamanho e numa cor só; título, botões e lugares à vista, sem um cobrir o outro nem
- * a barra de abas ou o aviso de cookies; na Home, os quatro momentos da rolagem: frase, cor e botões em cada um; o toque que chega aos botões e à pausa; a cena pronta e a pausa; menos movimento e economia de dados.
+ * a barra de abas ou o aviso de cookies; na Home, os três momentos da rolagem: frase, cor e botões em cada um; o toque que chega aos botões e à pausa; a cena pronta e a pausa; menos movimento e economia de dados.
  */
 import { chromium } from 'playwright'
 import { spawn, execSync } from 'node:child_process'
@@ -105,7 +105,7 @@ async function historia () {
     const p = await pagina(t), rot = `história ${t.join('×')}`
     await p.goto(BASE); await p.waitForSelector('.hm-abre .scw-cenario[data-pronta]', { timeout: 20000 })
     const paradas = await p.evaluate(() => { document.documentElement.style.scrollSnapType = 'none'; return [0, ...[...document.querySelectorAll('.hm-abre [data-marca]')].map((e) => e.getBoundingClientRect().top + scrollY)] })
-    confere(paradas.length === 4, `${rot}: ${paradas.length} momentos`)
+    confere(paradas.length === 3, `${rot}: ${paradas.length} momentos`)
     const ver = async (n, espera) => {
       if (!(await p.locator('.hm-abre canvas').count())) return
       await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), paradas[n]); await p.waitForTimeout(espera)
@@ -125,7 +125,7 @@ async function historia () {
       confere(m.contraste >= 3, `${rot}: frase ${n + 1} com contraste ${m.contraste.toFixed(1)}`)
       confere(!m.surdos && !m.preso, `${rot}: parada ${n + 1}, ${m.surdos} botões sem toque, quadro em ${m.preso}`)
     }
-    for (const n of [0, 1, 2, 3]) await ver(n, n === 1 ? 6500 : 4600)
+    for (const n of [0, 1, 2]) await ver(n, n ? 5600 : 4600)
     await ver(0, 4200) // e volta ao começo
     confere(await p.locator('.hm-abre canvas').count(), `${rot}: a cena desistiu (máquina ocupada?)`)
     await p.context().close()
@@ -137,5 +137,5 @@ try {
   if (parte !== 'telas' && (!so || so === '/')) await historia()
   if (parte !== 'historia') await Promise.all(Object.entries(PAGINAS).filter(([r]) => !so || r === so).map(async ([rota, alvo]) => { await telas(rota, alvo); await cena(rota, alvo) }))
 } finally { await navegador.close(); parar() }
-console.log(falhas.length ? `\n✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '\n✓ aberturas desenhadas: título, botões, cena, pausa e os quatro momentos da Home certos em 12 telas')
+console.log(falhas.length ? `\n✗ ${falhas.length} falha(s)\n${falhas.join('\n')}` : '\n✓ aberturas desenhadas: título, botões, cena, pausa e os três momentos da Home certos em 12 telas')
 process.exit(falhas.length ? 1 : 0)

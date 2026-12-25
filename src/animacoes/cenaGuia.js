@@ -74,11 +74,14 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   const descansa = () => { quieta = true; aoTocar(false) }
   /* Não deu conta no meio da história: a tela apaga e volta no último quadro, sem corte. */
   const desiste = () => { if (cena.segue) { sai(); aoTocar(false); aoDesistir(); return } descansa(); delete caixa.dataset.pronta; setTimeout(() => { if (fim) return; t = T = cena.DUR; pinta(); caixa.dataset.pronta = '' }, 460) }
+  /* A cena que volta para um momento anterior não anda de trás para a frente: o quadro de agora some por cima do novo. */
+  const dissolve = () => { const capa = tela.cloneNode(); capa.getContext('2d').drawImage(tela, 0, 0); caixa.append(capa); capa.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in-out', fill: 'forwards' }).finished.finally(() => capa.remove()) }
   const quadro = agora => {
     if (celular && T > acordou + cena.DUR + (cena.descanso ?? DESCANSO) && !quieta) descansa()
     if (fim || quieta || !vista || presa()) { rodando = false; return }
     const d = Math.min(0.1, (agora - antes) / 1000); ritmo += (Math.min(200, agora - antes) - ritmo) * 0.1; relogio += (agora - antes) / 1000; antes = agora
-    t = cena.segue ? cena.segue(t, d) : t + d; n++
+    const foi = t; t = cena.segue ? cena.segue(t, d) : t + d; n++
+    if (t < foi - 0.05) dissolve()
     if (!parada) T += d
     if ((cena.falta ? cena.falta(t) : t <= cena.DUR) || n % 2) pinta() // só respirando, meia velocidade de quadros basta
     conta++

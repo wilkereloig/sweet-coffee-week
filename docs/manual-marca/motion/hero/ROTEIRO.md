@@ -20,11 +20,12 @@ Dia, céu amarelo. Este é o roteiro da cena parada (movimento reduzido, celular
 | Momento | Frase | O que acontece |
 |---|---|---|
 | 1 | O festival que põe *Natal à mesa.* | o bolo cai inteiro na mesa assim que a página abre e Natal nasce em cima dele |
-| 2 | A cada edição, *um tema.* | a tampa cai e sobe três vezes: livros, castelo e cinema (temas de edições reais); o céu passa a ciano, laranja e roxo |
-| 3 | As casas criam *um combo exclusivo.* | a claquete bate e o combo chega um item por vez, com tempo de olhar cada um: a fatia sai do bolo, vêm as coxinhas e o café gelado |
-| 4 | E a cidade sai para *provar.* | o bolo escorrega para fora, a cidade sobe de noite e três pessoas chegam por trás da mesa: Davi pega o doce no garfo, Zila a coxinha, a Eline o café gelado; cada um prova e sorri |
+| 2 | A cada tema, *um combo exclusivo.* | a tampa cai e sobe uma vez; em volta dela se abre uma sala de cinema, com cortina laranja e bambolina de borlas; o bolo é do tema, a claquete bate, a pipoca pula e o combo chega um item por vez: a fatia sai do bolo, vêm as coxinhas e o café gelado |
+| 3 | E a cidade sai para *provar.* | a cortina sobe e atrás dela é noite na cidade, com o mar, a jangada, o Morro do Careca e as casas acesas; o bolo escorrega para fora e três pessoas chegam por trás da mesa: Davi pega o doce no garfo, Zila a coxinha, a Eline o café gelado; cada um prova e sorri |
 
-A cena corre no ritmo dela até o momento em que a página está, acelera se a pessoa rola depressa e volta se ela sobe. Movimento reduzido e celular deitado ficam com a cena parada, do jeito de antes. Ver sozinha: `cena.html?v=h`.
+**Três rolagens, três cenários** (Wilker, 25/12: "ficou muita rolagem… simplificar para a gente fazer isso em três momentos… você recria o cenário"). Eram quatro, e os três últimos tinham o mesmo céu roxo. Um cenário por frase, cada um numa cor, com poucos elementos e o lado da frase livre.
+
+A cena corre no ritmo dela até o momento em que a página está e acelera se a pessoa rola depressa. **Ela nunca anda de trás para a frente** (Wilker, 25/12: "não é para retroceder, é só para ir para o ponto inicial da animação"): na volta, espera a página parar e troca para o momento certo numa passagem suave (`segue`, em `aberturas.js`; `dissolve`, em `cenaGuia.js`). Movimento reduzido e celular deitado ficam com a cena parada, do jeito de antes. Ver sozinha: `cena.html?v=h`.
 
 **Não pode demorar a começar** (Wilker, 25/12: "a animação na home tá demorando pra iniciar"). O bolo cai em imagem (`bolo.webp`) na hora em que a página abre; o desenho é montado enquanto isso e continua do mesmo quadro (`bolo`, em `src/animacoes/aberturas.js`). Primeiro fica pronto só o momento 1; o resto (`completa`) é montado por trás enquanto ele toca, aos poucos, e depressa assim que a pessoa rola. No aparelho sem folga, só quando ele acaba. As cenas de mais embaixo são montadas quando a abertura descansa. O desenho mora numa casa isolada (`isola`, em `cenaGuia.js`): sem ela, medir cada peça refazia a conta de estilo da página inteira.
 
@@ -36,7 +37,7 @@ Desenhado à parte: título inteiro no alto, cena no meio, ações na toalha, ac
 
 ## Onde mexer
 - `comum.js`, função `postura`: todas as medidas, usadas pela cena e pelo texto do site.
-- `historia.js` (os quatro momentos), `temas.js` (os bolos de cada tema, o combo de cinema e a cidade à noite) e `provam.js` (quem prova; as bocas e o garfo são de `../pessoas/comer.js`).
+- `historia.js` (os três momentos e os tempos), `temas.js` (a sala de cinema, o bolo do tema, o combo e a cidade à noite) e `provam.js` (quem prova; as bocas e o garfo são de `../pessoas/comer.js`).
 - `servida.js` (A), `sentados.js` e `gente.js` (B): o desenho e o movimento.
 - Mudou algo: `npm run animacoes` (refaz `src/animacoes/hero-*.gerado.js`) e `node scripts/animacoes/quadros-aberturas.mjs` (refaz o bolo que cai e a imagem parada, para economia de dados e aparelho lento). Teste: `npm run test:aberturas`.
 - No site: `src/components/blocos/Abertura.jsx` e `src/animacoes/aberturas.js`. `cena.html` mostra a cena sozinha, para desenhar.

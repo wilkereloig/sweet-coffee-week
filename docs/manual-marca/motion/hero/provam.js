@@ -1,4 +1,4 @@
-// Quarto momento da abertura da Home: "E a cidade sai para provar." (Wilker, 25/12: "quero melhorar o roteiro das animações").
+// Terceiro momento da abertura da Home: "E a cidade sai para provar." (Wilker, 25/12: "quero melhorar o roteiro das animações").
 // Davi, Zila e a Eline chegam por trás da mesa, cada um pega um item do combo e prova: o doce no garfo, o salgado na mão, a bebida no canudo.
 // Braços, copo e comida ficam do lado deles, atrás da borda da mesa; só o que salta da mesa para a mão passa na frente.
 Object.assign(ROUPA, { malhaDavi: malha('amarelo', 'laranja'), malhaZila: malha('ciano', 'creme') });

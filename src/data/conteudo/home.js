@@ -19,14 +19,13 @@ export const ABERTURA = {
      FESTIVAL (o destaque de edição está desligado). Frase curta que diz o que o
      festival é para a cidade; casas e Sweet Lovers entram no lead. */
   titulo: { antes: 'O festival que põe ', destaque: 'Natal à mesa', depois: '.' },
-  /* Na rolagem a frase inteira vira título, um momento por vez (Wilker, 25/12). [texto, ênfase?] = uma linha; todas do mesmo tamanho. */
+  /* Na rolagem a frase inteira vira título, um momento por vez, em três rolagens (Wilker, 25/12). [texto, ênfase?] = uma linha; todas do mesmo tamanho. */
   momentos: [
     [['O festival'], ['que põe'], ['Natal à\u00a0mesa.', true]],
-    [['A cada'], ['edição,'], ['um\u00a0tema.', true]],
-    [['As casas criam'], ['um\u00a0combo', true], ['exclusivo.', true]],
+    [['A cada tema,'], ['um\u00a0combo', true], ['exclusivo.', true]],
     [['E a cidade'], ['sai para'], ['provar.', true]],
   ],
-  historia: 'Desenho que muda com a rolagem. Natal aparece servida em cima de um bolo; uma tampa cobre o bolo e, a cada vez que sobe, surge outro tema: livros, castelo e cinema; chegam, um de cada vez, uma fatia do bolo, coxinhas e um café gelado; anoitece, a cidade sobe atrás da mesa e três pessoas provam o combo: um rapaz come o bolo, uma senhora morde a coxinha e Eline toma o café.',
+  historia: 'Desenho que muda com a rolagem, em três cenários. Primeiro, Natal servida em cima de um bolo. Depois, uma sala de cinema: uma tampa cobre o bolo e, quando sobe, ele tem claquete, rolo de filme e pipoca; chegam uma fatia, coxinhas e um café gelado. No fim a cortina sobe, é noite na cidade e três pessoas provam o combo: um rapaz come o bolo, uma senhora morde a coxinha e Eline toma o café.',
   lead: 'A cada edição, um tema. As casas criam um combo exclusivo, e a cidade sai para\u00a0provar.',
   cena: 'Desenho de Natal servida em cima de um bolo, com o mar, o Morro do Careca, as casas e os coqueiros. Na frente, uma fatia com uma jangada, duas coxinhas e um café.',
   acaoPrincipal: 'Conhecer as edições',

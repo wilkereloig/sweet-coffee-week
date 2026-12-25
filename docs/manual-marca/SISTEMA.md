@@ -45,7 +45,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 |---|---|---|---|
 | B1 Cabeçalho e menu | Regra · no site | `src/components/casca/index.jsx` (cabeçalho, barra do celular, folha do menu) · itens em `nav.jsx` · `scw-casca.css` | já é do sistema |
 | B2 Herói com a forma | Regra · em Tenho uma casa e Quero patrocinar (saiu da Home em 25/12) | `blocos/AberturaLarga.jsx` + `styles/paginas/abertura-larga.css`: título no alto, apoio à esquerda, ações à direita, e a forma do selo gigante com uma foto inteira, de ponta a ponta, subindo do pé da tela; altura e recorte da foto em `--foto-a`, `--sobe` e `--zoom` · `<scw-forma>` (`HeroiForma.jsx` ficou sem uso) | `scw-larga` |
-| Abertura desenhada | Regra · na Home (Wilker, 25/12) | `blocos/Abertura.jsx` + `animacoes/aberturas.js`: uma cena de ponta a ponta; o título num tamanho só, no céu, e as ações na toalha; na Home, a rolagem conta quatro momentos (`useAbertura(…, historia)` + `animacoes/historia.js`); desenho em `docs/manual-marca/motion/hero/` | `scw-cenario` |
+| Abertura desenhada | Regra · na Home (Wilker, 25/12) | `blocos/Abertura.jsx` + `animacoes/aberturas.js`: uma cena de ponta a ponta; o título num tamanho só, no céu, e as ações na toalha; na Home, a rolagem conta três momentos, cada um com o seu cenário (`useAbertura(…, historia)` + `animacoes/historia.js`); desenho em `docs/manual-marca/motion/hero/` | `scw-cenario` |
 | B3 Abertura de página | Ponto de partida | não construído | `scw-abertura` |
 | B4 Foto e texto | Ponto de partida | não construído | `scw-foto-texto` |
 | B5 Mosaico | Regra · sem uso no site desde 24/12 (dado não leva foto) | `blocos/Mosaico.jsx` · `useMosaico`, `GaleriaCard` (cada card de foto é um carrossel com barrinha) | `scw-mosaico` |

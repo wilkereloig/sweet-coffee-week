@@ -1,4 +1,4 @@
-// Versão A, na rolagem · os temas que saem de baixo da tampa, o combo de cinema e a cidade que vem à mesa.
+// Versão A, na rolagem · a sala de cinema, o combo do tema e a cidade que vem à mesa.
 // O bolo é sempre o mesmo; o tema troca a lateral, a calda e o que vai em cima. Medidas do bolo em servida.js (BX, BR, BT, BB).
 // pedaço da lateral entre dois ângulos (0 = ponta esquerda, 1 = ponta direita), seguindo a curva do bolo
 const gomo = (u0, u1, y, h) => { const X = u => -BX * Math.cos(Math.PI * u), L = [0, .5, 1].map(k => u0 + (u1 - u0) * k), a = L.map(u => `${f(X(u))} ${f(beira(X(u), y))}`), b = L.map(u => `${f(X(u))} ${f(beira(X(u), y + h))}`).reverse(); return `M${a.join('L')}L${b.join('L')}Z`; };
@@ -11,17 +11,20 @@ function tampaBolo(g) {
   pincel(c, [[-214, -176], [-208, -296], [-138, -392], [-52, -432]], 30, LUZ.magenta, { pico: .5, at: { opacity: .8 } }); pincel(c, [[-176, -168], [-172, -236]], 13, LUZ.magenta, { at: { opacity: .7 } });
   let b = ''; for (let i = 0; i <= 60; i++) { const a = Math.PI * i / 60, x = -284 * Math.cos(a), y = -152 + 40 * Math.sin(a) + 5.5 * Math.cos(i * 2 * Math.PI / 5); b += `${i ? 'L' : 'M'}${f(x)} ${f(y)}`; } el(c, 'path', { d: b, fill: 'none', stroke: COR.creme, 'stroke-width': 8 });
 }
-/* ---- Books: a lateral é uma fila de lombadas; em cima, o livro aberto */
-function temaLivros(g) {
-  const L = [['magenta', 1.1], ['creme', .8], ['amarelo', 1], ['roxo', 1.3], ['laranja', .9], ['creme', 1.1], ['magenta', 1], ['amarelo', .8], ['roxo', 1.2], ['creme', .9], ['laranja', 1.1], ['magenta', .9], ['amarelo', 1]], T = L.reduce((a, l) => a + l[1], 0); let u = 0;
-  L.forEach(([c, w], i) => { const a = u, b = u += w / T; V(g, gomo(a, b, BT, BB - BT), c, [-7, 0], .7); const k = (b - a) * .16, m = c === 'creme' ? ['magenta', 'roxo', 'laranja'][i % 3] : c === 'amarelo' ? 'choco' : 'creme'; [[24, 7], [86, 7]].forEach(([y, h]) => forma(g, gomo(a + k, b - k, BT + y, h), m)); if (i % 2) forma(g, gomo(a + k * 2, b - k * 2, BT + 40, 34), m, { opacity: .9 }); });
-  V(g, oval(0, BT, BX, BR), 'creme', [-14, -8], .4); forma(g, oval(20, BT + 2, 172, 17), TOM.creme, { opacity: .8 });
-  const q = G1(g, { transform: `translate(0 ${BT - 104}) scale(1.2)` }); naEscala(1.2, () => TEMA.livro(G1(q))); return q;
+/* ---- a sala de cinema: o pano em pregas, com a barra de ondas e franja, e a bambolina do alto (esta em px da tela) */
+const PANO = 14; // a barra do pano, escondida atrás da mesa até ele subir
+function cortina(g) {
+  const p = 118, n = 40, x0 = -n * p / 2; let barra = ''; for (let i = n; i > 0; i--) { const x = x0 + i * p; barra += `C${f(x - p * .12)} ${PANO + 26} ${f(x - p * .88)} ${PANO + 26} ${f(x - p)} ${PANO}`; }
+  forma(g, `M${x0} -3000H${-x0}V${PANO}${barra}Z`, 'laranja');
+  // as pregas são traços de cor cheia, sem recorte nem transparência: o pano ocupa a tela toda
+  const prega = (dx, ate, cor, w) => el(g, 'path', { d: Array.from({ length: n - 1 }, (_, i) => `M${x0 + (i + 1) * p + dx} -1500q9 700 0 ${1500 + ate}`).join(''), fill: 'none', stroke: cor, 'stroke-width': w });
+  prega(0, PANO, '#F1420C', 28); prega(43, PANO + 14, '#FF5922', 17);
+  el(g, 'path', { d: `M${-x0} ${PANO}${barra}`, fill: 'none', stroke: COR.amarelo, 'stroke-width': 11 });
 }
-/* ---- Contos de Fadas: o castelo de torres de casquinha */
-function temaCastelo(g) {
-  const b = G1(g, { transform: `translate(0 ${BB}) scale(1 .74) translate(0 ${-BB})` }); massaBolo(b); cobertura(b, 'amarelo', 6); const topo = BB + (BT - BB) * .74;
-  forma(g, oval(14, topo + 2, 158, 15), TOM.amarelo, { opacity: .8 }); const q = G1(g, { transform: `translate(0 ${topo + 8}) scale(.7)` }); let c; naEscala(.7, () => { c = castelo(q); }); c.prato.remove(); return { q, pano: c.pano, bandeira: c.bandeira };
+function bambolina(g) {
+  const p = 150, n = 26, x0 = -n * p / 2 - 40, h = 40; let barra = ''; for (let i = n; i > 0; i--) { const x = x0 + i * p; barra += `C${f(x - p * .16)} ${h + 40} ${f(x - p * .84)} ${h + 40} ${f(x - p)} ${h}`; }
+  forma(g, `M${x0} -400H${-x0 - 80}V${h}${barra}Z`, TOM.laranja); el(g, 'path', { d: `M${-x0 - 80} ${h}${barra}`, fill: 'none', stroke: COR.amarelo, 'stroke-width': 7 });
+  return Array.from({ length: n + 1 }, (_, i) => { const q = G1(g); forma(q, 'M-2 -4H2V12H-2Z', 'amarelo'); V(q, oval(0, 19, 9), 'amarelo', [-2, -2], .7); return { g: q, em: [x0 + i * p, h] }; });
 }
 /* ---- Movies: rolo de filme na lateral, claquete e pipoca */
 const PIPOCA = 'M-19 15C-33 17 -40 3 -30 -6C-37 -21 -21 -31 -11 -24C-7 -38 14 -37 15 -23C29 -28 39 -14 31 -3C42 6 32 22 19 17C15 27 -2 28 -6 19C-10 23 -17 21 -19 15Z';
