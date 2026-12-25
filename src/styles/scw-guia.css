@@ -143,8 +143,10 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
 .gd .gd-lugar { position: relative; background: linear-gradient(var(--parede) var(--linha, 280px), var(--scw-choco) 0); color: var(--scw-creme); }
 .gd .gd-lugar__cena { position: relative; height: clamp(236px, calc(var(--ut) * .5), 360px); }
 .gd .gd-lugar__cena > .gd-cena { position: absolute; inset: 0; }
+.gd .gd-avalia > .gd-lugar .gd-lugar__cena { height: clamp(292px, calc(var(--ut) * .58), 360px); } /* a prancheta desce e o título de duas linhas cabe na parede */
 .gd .gd-lugar > :is(h1, h2) { position: absolute; z-index: 2; top: 18px; left: var(--g); min-width: min-content; max-width: 5.6em; font-size: 38px; line-height: 1; pointer-events: none; }
 .gd .gd-lugar[data-claro] > :is(h1, h2) { color: var(--scw-choco); }
+@media (max-width: 900px) { .gd .gd-avalia > .gd-lugar > h1 { top: 16px; font-size: 32px; } }
 .gd .gd-lugar .gd-cena__pausa { right: 8px; bottom: 8px; }
 .gd .gd-lugar__balcao { padding: 14px var(--g) 30px; }
 .gd .gd-lugar__balcao p { font-size: 18px; }
@@ -449,7 +451,7 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
   .gd .gd-folha__rodape { padding: 18px 36px 24px; }
   .gd .gd-cena__pausa { right: var(--g); bottom: 20px; }
 
-  .gd .gd-lugar__cena { height: clamp(340px, min(var(--ut) * .66, 42vw), 720px); }
+  .gd .gd-lugar__cena, .gd .gd-avalia > .gd-lugar .gd-lugar__cena { height: clamp(340px, min(var(--ut) * .66, 42vw), 720px); }
   .gd .gd-lugar > :is(h1, h2) { top: calc(var(--linha, 480px) * .29); max-width: 5em; font-size: clamp(56px, min(7.2vw, 12.4svh), 132px); line-height: .94; }
   .gd .gd-lugar--alto > :is(h1, h2) { top: calc(var(--linha, 480px) * .2); }
   .gd .gd-lugar .gd-cena__pausa { right: auto; left: calc(var(--g) - 8px); bottom: 2px; }
@@ -461,11 +463,11 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
   .gd .gd-lugar--faixa > h1 { top: calc(var(--linha, 280px) * .32); left: clamp(24px, 3vw, 44px); max-width: 6em; font-size: clamp(40px, 4.4vw, 76px); }
   .gd .gd-lugar--faixa .gd-cena__pausa { left: clamp(16px, 2.4vw, 36px); }
   .gd .gd-caminho { column-gap: 14px; }
-  .gd .gd-abre { display: grid; grid-template-rows: calc(var(--linha, 540px) * .58) calc(var(--linha, 540px) * .42) auto; align-content: start; min-height: min(var(--ut), 68vw + 142px); padding: 0 var(--g); }
+  .gd .gd-abre { display: grid; grid-template-rows: calc(var(--linha, 540px) * .65) calc(var(--linha, 540px) * .35) auto; /* o título começa abaixo do toldo */ align-content: start; min-height: min(var(--ut), 68vw + 142px); padding: 0 var(--g); }
   .gd .gd-abre__cena { height: clamp(360px, min(var(--ut) - 142px, 68vw), 1000px); }
   .gd .gd-abre .gd-cena__pausa { inset: auto auto 4px var(--g); }
-  .gd .gd-abre h1 { position: relative; top: auto; left: auto; z-index: 2; align-self: end; max-width: 4.8em; font-size: clamp(56px, min(7.6vw, 14svh), 148px); line-height: .94; }
-  .gd .gd-abre .gd-busca { z-index: 2; align-self: start; width: clamp(320px, 33vw, 560px); height: 64px; margin-top: clamp(18px, 3.4svh, 34px); padding: 0 26px; font-size: 18px; }
+  .gd .gd-abre h1 { position: relative; top: auto; left: auto; z-index: 2; align-self: end; max-width: 4.8em; font-size: clamp(52px, min(7.6vw, 12svh), 148px); line-height: .94; }
+  .gd .gd-abre .gd-busca { z-index: 2; align-self: start; width: clamp(320px, 33vw, 560px); height: 64px; margin-top: clamp(16px, 2.8svh, 34px); padding: 0 26px; font-size: 18px; }
   .gd .gd-escolha { display: grid; grid-template-columns: 158px 1fr; gap: 20px; align-self: center; margin: 14px 0; }
   .gd .gd-por { grid-template: 1fr 1fr / 1fr; border-radius: var(--scw-r-peca); }
   .gd .gd-por::before { inset: 4px 4px 50%; border-radius: calc(var(--scw-r-peca) - 4px); }
