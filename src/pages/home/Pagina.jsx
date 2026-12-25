@@ -29,7 +29,7 @@ import { editionMark } from '../../data/editionAssets'
 import { CabecaDeSecao, Botao } from '../../components/pecas'
 import { useFalaAoVivo } from '../../components/blocos/falaAoVivo'
 import { home as T } from '../../data/conteudo/textos/home.js'
-import capaFernando from '../midia/home-fernando.webp'
+import capaFala from '../midia/home-fala.webp'
 import marcaG from '../midia/home-porta-marca.webp'
 import marcaP from '../midia/home-porta-marca-800.webp'
 import marcaCel from '../midia/home-porta-marca-cel.webp'
@@ -180,9 +180,9 @@ function Temas({ ir }) {
    Uma tela só (Wilker, 25/12: "juntar essas sessões"): quem viveu conta, e os números confirmam embaixo. */
 const DESENHO = { combosSold: ['combo', '#FF4810'], revenue: ['moedas', '#FDBB1A'], participations: ['manga-confeitar', '#01AFCC'] }
 
-const FERNANDO = FALAS.find((f) => f.slug === 'paneer-patisserie')
+const QUEM = FALAS.find((f) => f.slug === 'jolie-cafe-patisserie')
 /* a fala em frases: [[primeira palavra, [palavra, …]], …] */
-const FRASES = FERNANDO.texto.reduce((l, [, p], i, t) => { if (!i || /[.!?]$/.test(t[i - 1][1])) l.push([i, []]); l.at(-1)[1].push(p); return l }, [])
+const FRASES = QUEM.texto.reduce((l, [, p], i, t) => { if (!i || /[.!?]$/.test(t[i - 1][1])) l.push([i, []]); l.at(-1)[1].push(p); return l }, [])
 function Fala() {
   const N = T.numeros
   const C = T.fala
@@ -191,7 +191,7 @@ function Fala() {
   const [estado, setEstado] = React.useState('capa') // capa | tocando | parado
   const [ouvida, setOuvida] = React.useState(false)
   const acompanha = estado !== 'capa' && !ouvida && !calmo() // a palavra dita ganha destaque só na primeira vez
-  const dita = useFalaAoVivo(video, FERNANDO.texto, estado !== 'capa')
+  const dita = useFalaAoVivo(video, QUEM.texto, estado !== 'capa')
   const naVez = Math.max(0, FRASES.findLastIndex(([i]) => i <= dita)) // no celular aparece só a frase da vez
   const alternar = () => {
     if (estado === 'tocando') return video.current.pause()
@@ -206,15 +206,17 @@ function Fala() {
     <section className="pp-home-fala" data-tela="" aria-labelledby="pp-home-fala-tit">
       <div className="pp-home-fala__cena" data-fundo="ciano" data-estado={estado}>
         <div className="pp-home-fala__video" onClick={alternar}>
-          <video ref={video} src={FERNANDO.video} preload="none" playsInline aria-label={C.leitor} aria-describedby="pp-home-fala-inteira" width="720" height="720"
+          <video ref={video} src={QUEM.video} preload="none" playsInline aria-label={C.leitor} aria-describedby="pp-home-fala-inteira" width="720" height="720"
             onPlay={() => setEstado('tocando')} onPause={(e) => { if (!e.currentTarget.ended) setEstado('parado') }}
             onEnded={(e) => { e.currentTarget.load(); setOuvida(true); setEstado('capa') }} />
-          <img className="pp-home-fala__capa" src={capaFernando} alt="" width="720" height="720" loading="lazy" />
+          <img className="pp-home-fala__capa" src={capaFala} alt="" width="720" height="720" loading="lazy" />
+          {/* a janela: o vídeo aparece dentro da forma do selo, que se agita enquanto a pessoa fala */}
+          <span className="pp-home-fala__janela" aria-hidden="true"><scw-forma janela="" reage="" ondas="40" cor="var(--scw-ciano)" class={estado === 'tocando' ? 'is-vivo' : undefined} /></span>
         </div>
         <figure className="pp-home-fala__quem">
           {/* parado, a frase; tocando, a fala inteira no mesmo lugar */}
           <blockquote>
-            <h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{celular ? C.tituloCel : C.titulo}</h2>
+            <h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{C.titulo}</h2>
             <p id="pp-home-fala-inteira" className={`pp-home-fala__inteira${acompanha ? ' is-ao-vivo' : ''}`}>
               {FRASES.map(([i0, palavras], f) => (
                 <span key={i0} className="pp-home-fala__frase" data-vez={f === naVez || undefined}>
@@ -223,8 +225,8 @@ function Fala() {
               ))}
             </p>
           </blockquote>
-          <figcaption><img src={FERNANDO.logo} alt="" width="320" height="320" loading="lazy" /><span><b>{C.autor}</b>{C.casa}</span></figcaption>
-          <Botao icone={estado === 'tocando' ? 'pausa' : 'play'} tom="choco" tamanho="abertura" onClick={alternar}>{C.botao[estado]}</Botao>
+          <figcaption><img src={QUEM.logo} alt="" width="320" height="320" loading="lazy" /><span><b>{C.autor}</b>{C.casa}</span></figcaption>
+          <Botao icone={estado === 'tocando' ? 'pausa' : 'play'} tom="choco" tamanho="abertura" onClick={alternar}>{C.botao[estado === 'capa' && celular ? 'curto' : estado]}</Botao>
         </figure>
       </div>
       <div className="pp-home-num" data-fundo="choco" data-mo-fora>

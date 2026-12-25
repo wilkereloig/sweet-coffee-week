@@ -41,12 +41,11 @@ export const home = {
     leitor: (tema, ano) => `Ver a edição ${tema}, ${ano}`,
   },
   fala: {
-    /* Trecho literal do vídeo (depoimentosFala.js › paneer-patisserie). Aspas obrigatórias. */
-    titulo: '“Meio como um carnaval, um carnatal das docerias da cidade do\u00a0Natal.”',
-    tituloCel: '“Um carnatal das docerias da cidade do\u00a0Natal.”', // três linhas no celular; também literal
-    autor: 'Fernando Gurgel', casa: 'Paneer Pâtisserie',
-    botao: { capa: 'Assistir ao depoimento', tocando: 'Pausar', parado: 'Continuar' },
-    leitor: 'Depoimento em vídeo de Fernando Gurgel, da Paneer Pâtisserie',
+    /* Quem fala: a Jolie (Wilker, 25/12). Trecho literal do vídeo (depoimentosFala.js › jolie-cafe-patisserie). Aspas obrigatórias. */
+    titulo: '“A gente passou a ser conhecida em\u00a0Natal.”',
+    autor: 'Carol Barreto', casa: 'Jolie Café Pâtisserie',
+    botao: { capa: 'Assistir ao depoimento', curto: 'Assistir', tocando: 'Pausar', parado: 'Continuar' },
+    leitor: 'Depoimento em vídeo de Carol Barreto, da Jolie Café Pâtisserie',
   },
   /* na mesma tela da fala */
   numeros: {

@@ -26,6 +26,7 @@ class ScwForma extends HTMLElement {
     } else {
       // style, não atributo: aceita var(--scw-…) do tokens.css
       this.path.style.fill=this.getAttribute('cor')||'var(--scw-choco, #3D1308)';
+      this.path.style.fillRule='evenodd';
       this.svg.append(this.path);
     }
     this.style.position='relative';
@@ -100,11 +101,12 @@ class ScwForma extends HTMLElement {
     const b=this.resp===undefined?1:(1-Math.cos(this.resp))/2;
     const tam=0.965+0.035*b, a=this.amp*(0.55+0.45*b)*(1+FUNDO*k)*tam, R=(49.5-this.amp*(1+FUNDO))*tam, pts=n*18;
     const e=this.e??1, esc=0.86+0.14*(1-Math.pow(1-e,3));
-    let d='';
+    // janela: pinta em volta e deixa a forma vazada, para um vídeo aparecer dentro (cor = a do fundo da seção)
+    let d=this.hasAttribute('janela')?'M-2-2H102V102H-2Z':'';
     for(let i=0;i<=pts;i++){
       const th=i/pts*Math.PI*2, lobo=(1+Math.cos(n*(th-(this.giro||0))+f))/2;
       const r=(R+a*(lobo*2-1))*esc;
-      d+=(i?'L':'M')+(50+r*Math.cos(th)).toFixed(2)+' '+(50+r*Math.sin(th)).toFixed(2);
+      d+=(i?'L':' M')+(50+r*Math.cos(th)).toFixed(2)+' '+(50+r*Math.sin(th)).toFixed(2);
     }
     this.path.setAttribute('d',d+'Z');
   }
