@@ -61,6 +61,9 @@ export function ChaveIcon({ tamanho = 26 }) {
   return <IconeDuplo nome="usuario" cor="currentColor" cor2="var(--menu-viva, #FDBB1A)" tamanho={tamanho} />
 }
 
+/* O mouse chegou no botão: a cena das duas portas já vem vindo. */
+const aquecerPainel = () => { import('./blocos/CenaDesenhada'); import('../animacoes/cena-painel.gerado.js') }
+
 /*
  * Botão "Painel SCW" do topo — SÓ O ÍCONE, discreto (18/09/2026, pedido do
  * Wilke). Uma peça para os dois cabeçalhos (o do site e o próprio de Edições),
@@ -77,9 +80,11 @@ export function AcessoTopo({ onOpenAccess, accessOpen }) {
       aria-haspopup="dialog"
       aria-expanded={!!accessOpen}
       aria-label="Painel SCW"
+      onPointerEnter={aquecerPainel}
+      onFocus={aquecerPainel}
     >
-      <ChaveIcon />
-      <span className="scw-nav__nome">Painel SCW</span>
+      {accessOpen ? <IconeDuplo nome="fechar" cor="currentColor" cor2="currentColor" tamanho={26} /> : <ChaveIcon />}
+      <span className="scw-nav__nome">{accessOpen ? 'Fechar o painel' : 'Painel SCW'}</span>
     </button>
   )
 }
@@ -87,7 +92,8 @@ export function AcessoTopo({ onOpenAccess, accessOpen }) {
 /*
  * NavPrincipal — os links do menu de computador. Sem caixa (Wilker, 25/12/2026): as cores de cada item vêm do
  * fundo que está embaixo dele (casca/corDoMenu.js); `data-cor` é a cor da página do item, usada no ícone aceso e no traço
- * quando contrasta. `aoNavegar(href)` devolve o handler de clique do cabeçalho.
+ * quando contrasta. `aoNavegar(href)` devolve o handler de clique do cabeçalho; vale também no item da página aberta: de
+ * /participar/casas ele volta a /participar, e na própria página sobe até o começo (Wilker, 25/12/2026).
  */
 export function NavPrincipal({ route, aoNavegar }) {
   return (
@@ -101,7 +107,7 @@ export function NavPrincipal({ route, aoNavegar }) {
             className={[ativo && 'is-ativo', l.destaque && 'scw-nav--guia'].filter(Boolean).join(' ') || undefined}
             data-cor={pageColor(l.id).menu}
             aria-current={ativo ? 'page' : undefined}
-            onClick={ativo ? (e) => e.preventDefault() : aoNavegar(l.href)}
+            onClick={aoNavegar(l.href)}
             onPointerEnter={() => precarregar(l.id)}
             onFocus={() => precarregar(l.id)}
           >

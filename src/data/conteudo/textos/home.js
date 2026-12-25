@@ -7,7 +7,7 @@ export const home = {
   abertura: {
     titulo: 'O festival que põe Natal à\u00a0mesa.',
     partes: { antes: 'O festival que põe Natal ', destaque: 'à\u00a0mesa', depois: '.' },
-    apoio: 'A cada edição, um tema. As casas criam um combo só para ele, e a cidade sai para provar.',
+    apoio: 'A cada edição, um tema. As casas criam um combo exclusivo, e a cidade sai para provar.',
     botao: { texto: 'Conhecer as edições', para: '/edicoes' },
     link: { texto: 'Como funciona', para: '#como-funciona' },
     leitor: 'Desenho de Natal servida em cima de um bolo, de dia.', // cena A, motion/hero
@@ -21,8 +21,10 @@ export const home = {
   },
   podio: {
     titulo: 'Obrigado, Sweet Lovers.',
-    apoio: 'Sweet Lover é quem sai de casa para provar e avaliar.',
-    linha: `Cartoon, ${PERIODO_CARTOON}. ${CASAS_CARTOON}\u00a0casas, ${AVALIACOES}\u00a0avaliações.`,
+    ultima: 'Cartoon foi a\u00a0última edição.', // Wilker, 25/12: "deixar claro que a Cartoon foi a última edição, data"
+    quando: PERIODO_CARTOON.replace('de 5', 'De 5'),
+    apoio: 'Vocês rodaram Natal atrás dos combos, provaram, avaliaram e decidiram os\u00a0vencedores.', // só o público avaliou em 2026.2 (awardsData)
+    linha: `Foram ${AVALIACOES}\u00a0avaliações em ${CASAS_CARTOON}\u00a0casas.`,
     botao: { texto: 'Ver todos os pódios', para: '/sweet-awards' },
     link: { texto: 'Conhecer os Super Sweet Lovers', para: '/sweet-awards#super-sweet-lovers' },
     nota: 'As imagens da Cartoon são ilustrativas.', // conteudo/sweetAwards.js › PODIOS.ilustrativas
@@ -37,13 +39,6 @@ export const home = {
     titulo: 'Já viramos filme, livro e conto de fadas. Por qual você\u00a0começa?',
     botao: { texto: 'Ver as 17 edições', para: '/edicoes' },
     leitor: (tema, ano) => `Ver a edição ${tema}, ${ano}`,
-    /* 200.000 ÷ 31.375 lugares da Arena das Dunas = 6,3 (conteudo/home.js › NATAL). */
-    numeros: [
-      { chave: 'combosSold', ...NUMEROS.combos, texto: 'Daria para pôr um combo em cada cadeira da Arena das Dunas, seis\u00a0vezes.' },
-      { chave: 'revenue', ...NUMEROS.dinheiro, texto: 'Vendas nas docerias, cafés e restaurantes que participaram.' },
-      { chave: 'participations', ...NUMEROS.criados },
-    ],
-    nota: 'De 2016 a 2026.', // a ressalva já vem em cada número
   },
   fala: {
     /* Trecho literal do vídeo (depoimentosFala.js › paneer-patisserie). Aspas obrigatórias. */
@@ -52,6 +47,16 @@ export const home = {
     autor: 'Fernando Gurgel', casa: 'Paneer Pâtisserie',
     botao: { texto: 'Assistir ao depoimento' },
     leitor: 'Depoimento em vídeo de Fernando Gurgel, da Paneer Pâtisserie',
+  },
+  /* na mesma tela da fala */
+  numeros: {
+    /* 200.000 ÷ 31.375 lugares da Arena das Dunas = 6,3 (conteudo/home.js › NATAL). */
+    lista: [
+      { chave: 'combosSold', ...NUMEROS.combos, texto: 'Daria para pôr um combo em cada cadeira da Arena das Dunas, seis\u00a0vezes.' },
+      { chave: 'revenue', ...NUMEROS.dinheiro, texto: 'Vendas nas docerias, cafés e restaurantes que participaram.' },
+      { chave: 'participations', ...NUMEROS.criados },
+    ],
+    nota: 'De 2016 a 2026.', // a ressalva já vem em cada número
   },
   portas: {
     titulo: 'E você, entra por qual\u00a0porta?',

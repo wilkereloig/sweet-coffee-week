@@ -74,7 +74,7 @@ function ComoFunciona({ ir }) {
 }
 
 /* ------------------------------------------------------- 3 · pódio da Cartoon ---
-   Obrigado no creme, pódio no roxo. O botão dos pódios mora na linha do nome da categoria. */
+   No alto, de que edição se trata: a última, com a data, ao lado da logo dela (Wilker, 25/12). Obrigado no creme, pódio no roxo. O botão dos pódios mora na linha do nome da categoria. */
 const LOGO_CARTOON = editionMark(EDICAO_EM_DESTAQUE)?.logo // nas duas telas da Cartoon ela troca a do menu (Wilker, 25/12)
 const MELHOR_COMBO = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Combo')
 function PodioCartoon({ ir }) {
@@ -86,7 +86,10 @@ function PodioCartoon({ ir }) {
     <section className="hm-ult pp-home-podio" data-marca={LOGO_CARTOON} aria-labelledby="pp-home-podio-tit">
       <div className="hm-ult__abre" data-tela="">
         <header className="hm-ult__topo">
-          {celular && <img className="pp-home-podio__selo" src={LOGO_CARTOON} alt="" />}
+          <div className="pp-home-podio__ultima">
+            {celular && <img className="pp-home-podio__selo" src={LOGO_CARTOON} alt="" />}
+            <p><b>{C.ultima}</b>{C.quando}</p>
+          </div>
           <h2 id="pp-home-podio-tit" className="hm-ult__titulo" tabIndex={-1}>
             <span>{obrigado}</span>{' '}
             <img src="/images/awards-2026-2/sweet-lovers.webp" alt="Sweet Lovers" width="720" height="566" />
@@ -122,13 +125,12 @@ function QuemFez({ ir }) {
   )
 }
 
-/* ------------------------------------------------------- 5 · temas e números --- */
+/* ------------------------------------------------------- 5 · temas --- */
 const EDICOES = [...SWEET_COFFEE_HISTORY.edicoes].reverse()
   .map((e) => ({ codigo: e.id, tema: String(e.tema || e.nome || '').replace(/^S&C\s*\/\s*/, ''), ano: String(e.id).slice(0, 4), marca: editionMark(e.id) }))
 /* O selo faz o gesto dele e termina parado: no mouse e no foco; em tela de toque, ao entrar. */
 const tocar = (a) => a.classList.add('is-tocando')
 const GESTO = { onPointerEnter: (e) => { if (e.pointerType === 'mouse') tocar(e.currentTarget) }, onFocus: (e) => { if (e.currentTarget.matches(':focus-visible')) tocar(e.currentTarget) }, onAnimationEnd: (e) => e.currentTarget.classList.remove('is-tocando') }
-const DESENHO = { combosSold: ['combo', '#FF4810'], revenue: ['moedas', '#FDBB1A'], participations: ['manga-confeitar', '#01AFCC'] }
 function Temas({ ir }) {
   const celular = useCelular()
   const selos = React.useRef(null)
@@ -140,8 +142,8 @@ function Temas({ ir }) {
   const C = T.temas
   const botao = <Botao icone="edicao" destino="edicoes" href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
   return (
-    <section className="pp-home-temas" data-tela="" aria-labelledby="pp-home-temas-tit">
-      <div className="pp-home-temas__selos" data-fundo="creme">
+    <section className="pp-home-temas" data-tela="" data-fundo="creme" aria-labelledby="pp-home-temas-tit">
+      <div className="pp-home-temas__selos">
         <CabecaDeSecao id="pp-home-temas-tit" tamanho="meia" icone="edicao" det="var(--scw-laranja)" titulo={C.titulo} />
         <ol ref={selos} className="hm-selos pp-home-selos">
           {(celular ? EDICOES.slice(0, 6) : EDICOES).map((e) => (
@@ -166,23 +168,18 @@ function Temas({ ir }) {
         </ol>
         {celular && <div className="pp-home-temas__acao">{botao}</div>}
       </div>
-      <div className="pp-home-num" data-fundo="choco" data-parada="" data-mo-fora>
-        <ul>
-          {C.numeros.map((n, i) => (
-            <Dado key={n.chave} className={`hm-gr__dado--${n.chave}`} ordem={i} icone={DESENHO[n.chave][0]} tinta="#FEF0DD" viva={DESENHO[n.chave][1]}
-              antes={n.antes.trim()} inteiro={n.extenso} frase={<>{n.mede}{n.ressalva && <small>{n.ressalva}</small>}</>} texto={n.texto} />
-          ))}
-        </ul>
-        <p className="pp-home-num__nota">{C.nota}</p>
-      </div>
     </section>
   )
 }
 
-/* ----------------------------------------------------------------- 6 · uma fala --- */
+/* -------------------------------------------------- 6 · uma fala e os números ---
+   Uma tela só (Wilker, 25/12: "juntar essas sessões"): quem viveu conta, e os números confirmam embaixo. */
+const DESENHO = { combosSold: ['combo', '#FF4810'], revenue: ['moedas', '#FDBB1A'], participations: ['manga-confeitar', '#01AFCC'] }
+
 const FERNANDO = FALAS.find((f) => f.slug === 'paneer-patisserie')
 const INTEIRA = FERNANDO.texto?.map(([, palavra]) => palavra).join(' ')
 function Fala() {
+  const N = T.numeros
   const celular = useCelular()
   const video = React.useRef(null)
   const [estado, setEstado] = React.useState('capa') // capa | tocando | parado
@@ -193,17 +190,28 @@ function Fala() {
     io.observe(v); return () => io.disconnect()
   }, [])
   return (
-    <section className="pp-home-fala" data-tela="" data-fundo="ciano" aria-labelledby="pp-home-fala-tit">
-      <div className="pp-home-fala__video" data-estado={estado}>
-        <video ref={video} src={FERNANDO.video} poster={capaFernando} preload="none" playsInline controls={estado !== 'capa'} tabIndex={estado === 'capa' ? -1 : 0} aria-label={C.leitor} aria-describedby="pp-home-fala-inteira"
-          width="720" height="720" onEnded={(e) => { e.currentTarget.load(); setEstado('capa') }} />
+    <section className="pp-home-fala" data-tela="" aria-labelledby="pp-home-fala-tit">
+      <div className="pp-home-fala__cena" data-fundo="ciano">
+        <div className="pp-home-fala__video" data-estado={estado}>
+          <video ref={video} src={FERNANDO.video} poster={capaFernando} preload="none" playsInline controls={estado !== 'capa'} tabIndex={estado === 'capa' ? -1 : 0} aria-label={C.leitor} aria-describedby="pp-home-fala-inteira"
+            width="720" height="720" onEnded={(e) => { e.currentTarget.load(); setEstado('capa') }} />
+        </div>
+        <figure className="pp-home-fala__quem">
+          <blockquote><h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{celular ? C.tituloCel : C.titulo}</h2></blockquote>
+          <figcaption><img src={FERNANDO.logo} alt="" width="320" height="320" loading="lazy" /><span><b>{C.autor}</b>{C.casa}</span></figcaption>
+          <Botao icone="play" tom="choco" tamanho="abertura" aria-hidden={estado !== 'capa' || undefined} tabIndex={estado === 'capa' ? undefined : -1} onClick={tocarVideo}>{C.botao.texto}</Botao>
+        </figure>
+        <p id="pp-home-fala-inteira" className="scw-sr">{INTEIRA}</p>
       </div>
-      <figure className="pp-home-fala__quem">
-        <blockquote><h2 id="pp-home-fala-tit" className="pp-home-fala__tit">{celular ? C.tituloCel : C.titulo}</h2></blockquote>
-        <figcaption><img src={FERNANDO.logo} alt="" width="320" height="320" loading="lazy" /><span><b>{C.autor}</b>{C.casa}</span></figcaption>
-        <Botao icone="play" tom="choco" tamanho="abertura" aria-hidden={estado !== 'capa' || undefined} tabIndex={estado === 'capa' ? undefined : -1} onClick={tocarVideo}>{C.botao.texto}</Botao>
-      </figure>
-      <p id="pp-home-fala-inteira" className="scw-sr">{INTEIRA}</p>
+      <div className="pp-home-num" data-fundo="choco" data-mo-fora>
+        <ul>
+          {N.lista.map((n, i) => (
+            <Dado key={n.chave} className={`hm-gr__dado--${n.chave}`} ordem={i} icone={DESENHO[n.chave][0]} tinta="#FEF0DD" viva={DESENHO[n.chave][1]}
+              antes={n.antes.trim()} inteiro={n.extenso} frase={<>{n.mede}{n.ressalva && <small>{n.ressalva}</small>}</>} texto={n.texto} />
+          ))}
+        </ul>
+        <p className="pp-home-num__nota">{N.nota}</p>
+      </div>
     </section>
   )
 }

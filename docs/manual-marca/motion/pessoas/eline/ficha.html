@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eline: roupas, cabelo e expressões</title>
+<style>body{margin:0;padding:clamp(20px,3vw,48px);background:#FEF0DD;color:#3D1308;font:400 17px/1.4 "Nexa Text",system-ui,sans-serif}h1{margin:0 0 6px;font-size:28px}p{margin:0 0 24px;max-width:60ch}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}figure{margin:0}svg{display:block;width:100%;aspect-ratio:1/1.12;border-radius:20px}figcaption{padding:8px 2px 0;font-weight:700}</style></head>
+<body><h1>Eline: roupas, cabelo e expressões</h1><p>O rosto é o aprovado e não muda. Cada cena escolhe a roupa, o cabelo e a expressão.</p><main></main>
+<script src="../../filme-home/rapido.js"></script><script src="../../estilo-ilustracao/traco.js"></script><script src="../../etapas-home/pintura.js"></script><script src="../../etapas-home/etapas.js"></script>
+<script src="../aprovado/v2/elenco.js"></script><script src="../aprovado/v2/retratos.js"></script><script src="../aprovado/v2/novos.js"></script><script src="../aprovado/v2/gestos.js"></script>
+<script src="../../filme-home/pessoas.js"></script><script src="../../filme-home/pecas.js"></script><script src="../../filme-home/cenarios.js"></script><script src="../../filme-home/palco.js"></script><script src="../../filme-home/filme.js"></script>
+<script src="../aprovado/eline-coque.js"></script><script src="../aprovado/animados/eline.js"></script><script src="atriz.js"></script>
+<script>
+const FICHA = [
+  ['Olha e sorri', 'amarelo', 'magenta', ['blazer', 'ciano'], 'solto', { sorri: .5 }], ['Morde', 'bege', 'amarelo', ['blazer', 'ciano'], 'solto', { qual: 'morde', cab: 3, ir: [-8, 6], so: 4 }], ['Sente o sabor', 'creme', 'laranja', ['blazer', 'ciano'], 'solto', { fecha: 1, sorri: .5, cab: 4, masc: .6 }], ['Pensa', 'ciano', 'amarelo', ['blazer', 'magenta'], 'solto', { duvida: 1, sorri: -.3, ir: [-6, -9], cab: -3 }], ['Anota', 'magenta', 'creme', ['blazer', 'ciano'], 'solto', { fecha: .42, ir: [-10, 10], cab: 6, sorri: .1 }],
+  ['Ri', 'ciano', 'creme', ['bufante', 'magenta'], 'coque', { qual: 'riso', so: 6 }], ['Ri de olhos fechados', 'amarelo', 'laranja', ['bufante', 'magenta'], 'coque', { qual: 'riso', fecha: 1, cab: -4, so: 8 }], ['Recebe', 'roxo', 'magenta', ['listrada'], 'coque', { sorri: .9, so: 5 }], ['Confere a lista', 'laranja', 'creme', ['listrada', 'roxo', 'amarelo'], 'solto', { fecha: .3, ir: [-8, 9], cab: 4, sorri: .3 }], ['Aprovada', 'amarelo', 'ciano', ['bufante', 'roxo'], 'coque', { sorri: 0 }],
+];
+for (const [nome, fundo, sol, roupa, cabelo, pose] of FICHA) { const F = document.createElement('figure'), s = document.createElementNS(NS, 'svg'), c = document.createElement('figcaption'); c.textContent = nome; s.setAttribute('viewBox', '0 0 800 896'); F.append(s, c); document.querySelector('main').append(F); forma(s, 'M-9 -9H900V999H-9Z', fundo); solzao(G1(s), 400, 420, 340, sol, TOM[sol], 1); const E = atrizEline(s, { k: .94, roupa, cabelo }); E.lugar(400, 340); E.por(pose); }
+document.documentElement.dataset.pronto = '';
+</script></body></html>

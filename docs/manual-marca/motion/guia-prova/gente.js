@@ -1,14 +1,5 @@
-// Pessoas novas do Guia da Doçura, na técnica do elenco v2: Dora (da equipe que prova) e Téo (confeiteiro). Gente nova, nenhuma é a Eline.
+// Pessoas novas do Guia da Doçura, na técnica do elenco v2: Téo (confeiteiro) e Bia (de passagem). Quem prova é a Eline (pessoas/eline/atriz.js; Wilker, 25/12).
 /* ---------- cabelos ---------- */
-// cachos soltos até o ombro, partidos de lado
-const cachosDora = c => ({ g, tras, p, F }) => {
-  const [b, s, l] = c; const dt = gomos('M30 -236C-120 -262 -236 -190 -252 -70C-262 20 -262 96 -236 158C-200 200 -130 196 -96 150L-60 60L60 -120Z', 50, { raio: .56, varia: .34, semente: 6, fecha: true }); p.cabelo = tras; corpo(tras, dt, b, s, [16, -12], { k: .85 }); cachos(tras, dt, c, 56, 11);
-  const dd = gomos('M96 -150C150 -110 166 -40 160 30C160 86 148 126 124 142C112 110 122 40 118 -20Z', 34, { raio: .56, semente: 9, fecha: true }); corpo(tras, dd, b, s, [8, -8], { k: .8 }); cachos(tras, dd, c, 40, 5);
-  p.orelha.style.display = 'none';
-  const t = p.caudas = el(g, 'g'), d = gomos('M118 -72C112 -112 92 -140 62 -150C16 -136 -44 -112 -82 -66C-104 -34 -100 18 -112 62C-124 96 -160 104 -188 78C-234 20 -240 -70 -208 -150C-176 -226 -100 -276 -10 -280C84 -284 150 -226 154 -146C156 -108 140 -84 118 -72Z', 50, { raio: .57, varia: .3, semente: 14, fecha: true });
-  projeta(g, F, d, [-2, 14], p.P.f, { borra: 12, k: .7 }); g.append(t); corpo(t, d, b, s, [22, -16], { k: .85 }); p.luz.push(luzAlta(t, d)); cachos(t, d, c, 54, 17);
-  p.brinco = el(g, 'g'); corpo(p.brinco, oval(-104, 128, 25), 'amarelo', TOM.amarelo, [6, -6], { k: .7 }); forma(p.brinco, oval(-104, 128, 9), 'magenta');
-};
 // bibico de papel de confeiteiro por cima do cabelo que escapa
 const bibico = ([b, s, l], cor) => ({ g, tras, p, r, F }) => {
   const dt = gomos('M-20 -200C-120 -214 -196 -150 -196 -64C-196 0 -178 44 -138 66L-70 30L40 -150Z', 36, { raio: .56, semente: 5, fecha: true }); corpo(tras, dt, b, s, [12, -8], { k: .75 }); g.append(p.orelha);
@@ -25,19 +16,10 @@ const chapeuBia = ([b, s, l], fita) => ({ g, tras, p, F }) => {
   corpo(t, 'M-172 -158C-90 -198 50 -206 142 -168L146 -214C50 -248 -90 -240 -180 -202Z', fita, TOM[fita], [14, -8], { k: .8 }); corpo(t, aba, 'creme', TOM.creme, [14, -10], { k: .95 }); const w = recorte(t, aba); for (let i = 0; i < 4; i++) pincel(w, [[-262, -168 + i * 9], [-140, -146 + i * 7], [20, -172 + i * 8], [240, -158 + i * 8]], 3, TOM.creme, { ini: 1, fim: 1, at: { opacity: .8 } });
 };
 /* ---------- roupas ---------- */
-const blazer = (cor, dentro) => (g, P, h) => {
-  malha(dentro)(g, P, h); const c = recorte(g, TRONCO(h)); // as duas frentes, abertas, com lapela
-  [['M-150 296C-210 326 -276 334 -316 384C-350 430 -360 500 -364 580L-358 1000H-70C-74 820 -96 600 -128 470C-146 400 -152 350 -150 296Z', [18, -12]], ['M96 296C160 330 214 402 230 488C248 600 250 760 232 1000H-22C-4 820 40 600 74 470C92 400 98 350 96 296Z', [18, -12]]].forEach(([d, o]) => { projeta(c, TRONCO(h), d, [6, 6], TOM[dentro], { borra: 12, k: .7 }); corpo(c, d, cor, TOM[cor], o, { k: .85, caixa: [-366, 296, 250, 760] }); });
-  corpo(c, 'M-152 290C-196 312 -226 344 -238 392L-190 420L-206 446C-172 520 -120 590 -78 640C-84 560 -104 470 -128 420C-146 380 -152 330 -152 290Z', cor, TOM[cor], [-9, -9], { k: .8 }); corpo(c, 'M98 290C136 310 162 338 176 380L134 410L150 436C122 520 60 600 -6 650C14 560 44 480 72 420C90 380 98 330 98 290Z', cor, TOM[cor], [10, -9], { k: .8 });
-  vinco(c, [[[-296, 420], [-272, 490], [-284, 580]], [[196, 420], [176, 490], [186, 580]]], TOM[cor], 11);
-};
-Object.assign(ROUPA, { blazerDora: blazer('roxo', 'ciano'), aventalTeo: avental('laranja'), malhaBia: malha('ciano', 'creme', 'creme') });
+Object.assign(ROUPA, { aventalTeo: avental('laranja'), malhaBia: malha('ciano', 'creme', 'creme') });
 /* ---------- fichas ---------- */
 BOCA.teo = [BOCA.larga[0], BOCA.aberta[1]]; // boca calma larga, riso sem dente separado
 Object.assign(ELENCO, {
-  // Dora: cinquenta e poucos, olhar atento, sobrancelha que julga, batom forte
-  dora: { roupa: 'blazerDora', porte: 1.02, tez: 'cacau', macio: 1, pesc: -2, corado: 1.1, batom: ['#9C0F45', '#E0306F'], cabelo: cachosDora(FIO.preto), oculos: armacao('amarelo', { rx: 53, ry: 47, w: 10 }), osso: OSSO.cheio, manga: { cor: 'roxo', barra: 'ciano' },
-    molde: { y: [-236, -55, 3, 76, 120, 200], x: [1, 1.01, 1.05, 1.1, 1.05, .96] }, olho: { w: 60, h: 29, incl: 3, dobra: 7, traco: 9, cil: 1, gato: 7, pesado: 1, arco: [.82, 1, .84], ri: 'arco', cor: '#4A1C0B', fundo: .72 }, a2: [-3, 0], nariz: ['largo', .84], boca: ['coracao', .82, .72, -4], sobr: { a: [[30, -52], [6, -63], [-22, -61], [-44, -48]], b: [[-18, -53], [2, -64], [18, -60], [29, -49]], w: 13 } },
   // Téo: vinte e muitos, rosto comprido, orelha grande, sobrancelha de quem espera nota
   teo: { roupa: 'aventalTeo', porte: .98, tez: 'mel', homem: 1, macio: 1, pesc: 2, corado: 1.6, orelha: 1.16, sardas: '#B96A3A', batom: ['#A9442F', '#D9745C'], cabelo: bibico(FIO.castanho, 'magenta'), osso: OSSO.largo, manga: { cor: 'creme', barra: 'laranja', sombra: ['laranja', 482] },
     molde: { y: [-240, -58, 4, 82, 126, 208], x: [1, 1, 1.01, 1.02, 1, .94] }, olho: { w: 58, h: 32, incl: -2, dobra: 7, traco: 7.5, arco: [.9, 1, .82], ri: 'arco', cor: '#5A3414', fundo: .72 }, a2: [-3, 0], nariz: ['comprido', .84], boca: ['teo', .8, .7, -5], sobr: { a: [[28, -48], [6, -52], [-20, -46], [-42, -32]], b: [[-18, -49], [2, -52], [16, -45], [27, -33]], w: 14, cor: '#4A1D0C' } },
@@ -47,6 +29,3 @@ Object.assign(ELENCO, {
   bia: { roupa: 'malhaBia', porte: .96, tez: 'leite', macio: 1, pesc: -5, corado: 1.6, sardas: '#CF8258', batom: ['#B3203A', '#E8566A'], cabelo: chapeuBia(FIO.cobre, 'magenta'), osso: OSSO.cheio, manga: { cor: 'ciano', barra: 'creme' },
     molde: { y: [-240, -56, 4, 66, 110, 188], x: [1, 1.02, 1.06, 1.1, 1.03, .92] }, olho: { w: 62, h: 31, incl: 4, dobra: 7, traco: 8.5, cil: 1, gato: 6, arco: [.8, 1, .88], ri: 'arco', cor: '#5A3414', fundo: .72 }, a2: [-2, 0], nariz: ['botao', .98], boca: ['aberta', .76, .72, -6], sobr: { a: [[30, -37], [4, -47], [-24, -46], [-44, -34]], b: [[-18, -38], [2, -47], [18, -45], [29, -35]], w: 12, cor: '#842A06' } },
 });
-// bocas extras, desenhadas por cima da boca da ficha: 'o' de morder e o bico de quem prende a respiração
-const bocaO = (pai, [a, b], k = 1) => { const g = el(pai, 'g', { transform: `scale(${k})` }); forma(g, 'M-34 -2C-32 -30 -14 -38 0 -34C16 -38 32 -28 34 0C34 28 18 42 0 42C-20 42 -34 26 -34 -2Z', b); forma(g, 'M-34 -2C-32 -30 -14 -38 0 -34C16 -38 32 -28 34 0C20 -12 -18 -12 -34 -2Z', a); forma(g, 'M-24 4C-22 -14 -10 -20 1 -20C14 -20 24 -12 24 5C24 22 14 30 0 30C-14 30 -24 20 -24 4Z', ESCURO); const c = recorte(g, 'M-24 4C-22 -14 -10 -20 1 -20C14 -20 24 -12 24 5C24 22 14 30 0 30C-14 30 -24 20 -24 4Z'); forma(c, 'M-26 -24H26V-8C10 -3 -12 -3 -26 -8Z', DENTE); pincel(c, [[-20, 30], [0, 20], [20, 30]], 14, '#C24B40', { ini: .6, fim: .6 }); return g; };
-const bocaFecha = (pai, [a, b], P, k = 1) => { const g = el(pai, 'g', { transform: `scale(${k})` }); forma(g, 'M-34 -4C-20 -13 -9 -15 -1 -12C8 -15 20 -12 33 -3C20 1 -20 1 -34 -4Z', a); forma(g, 'M-30 -1C-16 4 16 4 29 0C22 14 12 18 0 18C-13 18 -23 13 -30 -1Z', b); pincel(g, [[-38, -1], [-14, 1], [12, 1], [37, 0]], 5, ESCURO, { ini: .5, fim: .5 }); return g; };

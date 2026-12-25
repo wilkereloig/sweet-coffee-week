@@ -13,18 +13,20 @@ import { entrarComoMarca, RECADO as RECADO_MARCA } from '../lib/marcaAccess'
 import { useArrastarFechar } from '../hooks/useArrastarFechar'
 import { instalarPainel } from '../hooks/useInstallPrompt'
 import { ACESSO as T } from '../data/conteudo/acesso'
-import { fotosAcesso } from '../data/imageLibrary'
 import { Botao } from './Botao'
-import { FotoAcervo } from './FotoAcervo'
 import IconeSCW from './IconeSCW'
 
+/* O desenho das portas chega junto com a tela, não com o site. */
+const CenaDesenhada = React.lazy(() => import('./blocos/CenaDesenhada'))
+
 /*
- * A entrada do Painel SCW (refeita em 23/12/2026, Wilker: "fazer outra tela do
- * painel"). Duas portas do mesmo tamanho, cada uma com a foto real da sua gente
- * e a sua cor; tocar numa porta leva ao login dela, na mesma folha.
+ * A entrada do Painel SCW (refeita em 25/12/2026, Wilker: "criar outra tela para o painel, criar ilustrações para
+ * organização e participante. e quando clicar no painel no menu, a tela do painel sai de baixo do menu").
+ * Duas portas do mesmo tamanho, cada uma com a sua cena desenhada (docs/manual-marca/motion/cenas-site/painel.js) e a sua
+ * cor; tocar numa porta mantém a cena dela no lugar e o login entra por cima da outra.
  *
- * · Celular: folha que sobe da base, com puxador. Computador: gaveta à direita.
- *   Fecha no X, tocando fora, no Esc ou puxando; a saída também é animada.
+ * · Computador: a tela desce de trás do menu, que continua por cima; o botão do painel abre e fecha. Celular: sobe de trás
+ *   da barra de abas, com puxador. Fecha também tocando fora, no Esc, puxando, ou indo para qualquer página pelo menu.
  * · Fechar limpa tudo (senha, erro, passo): reabrir sempre cai nas duas portas.
  * · ⚠️ Autenticação é a de sempre e não mora aqui: `orgAccess.js` (conta pessoal,
  *   sessionStorage.scw_org_conta) e `marcaAccess.js` (Supabase Auth,
@@ -34,8 +36,10 @@ import IconeSCW from './IconeSCW'
  * Texto em data/conteudo/acesso.js; CSS em styles/scw-acesso.css.
  */
 
-/* Espelha .scw-acesso.is-fechando em scw-motion.css, como SAIDA no MobileMenu. */
-const SAIDA = 260
+/* Espelha .scw-acesso.is-fechando em scw-motion.css. */
+const SAIDA = 340
+const ORGANIZACAO = { quem: 'organizacao' }, PARTICIPANTE = { quem: 'marca' }
+const TROCA = 260 // o login sai de cima da outra porta
 
 const FOCAVEIS = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
 
@@ -57,6 +61,7 @@ export function AccessDialog({ open, onClose }) {
   const [montada, setMontada] = React.useState(open)
   const [fechando, setFechando] = React.useState(false)
   const [passo, setPasso] = React.useState('boasVindas')
+  const [voltando, setVoltando] = React.useState(false)
   const [usuarioOrg, setUsuarioOrg] = React.useState('')
   const [senhaOrg, setSenhaOrg] = React.useState('')
   const [nomeMarca, setNomeMarca] = React.useState('')
@@ -84,6 +89,7 @@ export function AccessDialog({ open, onClose }) {
   React.useEffect(() => {
     if (open) return
     setPasso('boasVindas')
+    setVoltando(false)
     setUsuarioOrg('')
     setSenhaOrg('')
     setNomeMarca('')
@@ -103,17 +109,35 @@ export function AccessDialog({ open, onClose }) {
     if (!open || !montada) return
     const gatilho = document.activeElement
     const overflowAnterior = document.body.style.overflow
+    /* A barra de rolagem some e a página continua no lugar: o menu, que fica à vista, não pode andar. */
+    const barra = window.innerWidth - document.documentElement.clientWidth
+    document.documentElement.style.setProperty('--scw-barra', `${barra}px`)
+    document.body.style.paddingRight = barra ? `${barra}px` : ''
     document.body.style.overflow = 'hidden'
     if (caixaRef.current) caixaRef.current.focus()
 
     const onKey = (e) => { if (e.key === 'Escape') fecharRef.current() }
     window.addEventListener('keydown', onKey)
+    /* O menu continua valendo por cima da tela: ir para uma página, ou abrir o "Mais", fecha o painel. */
+    const onMenu = (e) => { if (e.target.closest?.('.scw-header a, .scw-abas a, .scw-abas button')) fecharRef.current() }
+    document.addEventListener('click', onMenu)
     return () => {
       window.removeEventListener('keydown', onKey)
+      document.removeEventListener('click', onMenu)
       document.body.style.overflow = overflowAnterior
+      document.body.style.paddingRight = ''
+      document.documentElement.style.removeProperty('--scw-barra')
       if (gatilho && typeof gatilho.focus === 'function') gatilho.focus()
     }
   }, [open, montada])
+
+  /* Os ícones do menu leem de novo a cor que está embaixo deles enquanto a tela passa. */
+  React.useEffect(() => {
+    if (!montada) return undefined
+    const avisa = () => window.dispatchEvent(new Event('scw-fundo'))
+    const ts = [60, 180, 320, 560].map((ms) => window.setTimeout(avisa, ms))
+    return () => { ts.forEach(window.clearTimeout); window.setTimeout(avisa, 30) }
+  }, [montada, open])
 
   /* Trocar de passo leva o foco e a leitura ao título novo. */
   const abriu = React.useRef(false)
@@ -203,6 +227,11 @@ export function AccessDialog({ open, onClose }) {
     },
   }[passo]
   const P = T.portas.find((p) => p.id === passo)
+  const voltar = () => {
+    if (semMovimento()) { setPasso('boasVindas'); return }
+    setVoltando(true)
+    window.setTimeout(() => { setVoltando(false); setPasso('boasVindas') }, TROCA)
+  }
 
   return (
     <div
@@ -220,47 +249,32 @@ export function AccessDialog({ open, onClose }) {
         ref={caixaRef}
         onKeyDown={prenderTab}
       >
+        <span className="scw-acesso__puxador" aria-hidden="true" ref={puxadorRef} />
         <div className="scw-acesso__topo">
-          <span className="scw-acesso__puxador" aria-hidden="true" ref={puxadorRef} />
-          {P
-            ? <button type="button" className="scw-acesso__voltar" onClick={() => setPasso('boasVindas')}><IconeSCW nome="voltar" tamanho={22} />{T.voltar}</button>
-            : <span className="scw-acesso__marca" role="img" aria-label="Sweet &amp; Coffee Week" />}
-          <button type="button" className="scw-acesso__fechar" aria-label={T.fechar} onClick={onClose}><IconeSCW nome="fechar" tamanho={24} /></button>
+          <h2 id="scw-acesso-titulo" ref={P ? undefined : tituloRef} tabIndex={-1}>{T.titulo}</h2>
+          <p>{T.lead}</p>
         </div>
 
-        {!P && (
-          <div className="scw-acesso__passo" key="portas">
-            <h2 id="scw-acesso-titulo" ref={tituloRef} tabIndex={-1}>{T.titulo}</h2>
-            <p className="scw-acesso__lead">{T.lead}</p>
-            <div className="scw-acesso__portas">
-              {T.portas.map((p) => (
-                <button key={p.id} type="button" className="scw-acesso__porta" data-porta={p.id} onClick={() => abrir(p.id)}>
-                  <span className="scw-acesso__foto"><FotoAcervo foto={fotosAcesso(p.id)} alt="" papel="miniatura" prioridade /></span>
-                  <span className="scw-acesso__texto">
-                    <IconeSCW nome={p.icone} tamanho={38} cor={p.tinta} cor2={p.det} />
+        <div className="scw-acesso__portas" data-passo={P ? P.id : undefined}>
+          {T.portas.map((p) => (
+            <div key={p.id} className="scw-acesso__porta" data-porta={p.id}>
+              <React.Suspense fallback={null}><CenaDesenhada nome="painel" titulo={p.cena} params={p.id === 'marca' ? PARTICIPANTE : ORGANIZACAO} /></React.Suspense>
+              {P
+                ? <p className="scw-acesso__texto"><b>{p.nome}</b></p>
+                : (
+                  <button type="button" className="scw-acesso__texto" onClick={() => abrir(p.id)}>
                     <b>{p.nome}</b>
                     <span>{p.texto}</span>
-                  </span>
-                </button>
-              ))}
+                    <span className="scw-bt"><span className="scw-bt__texto">{T.entrarPorta}</span></span>
+                  </button>
+                )}
             </div>
-            <div className="scw-acesso__pe">
-              {/* O manifesto do site aponta para o painel: um toque instala o app; sem
-                  o evento do navegador, abre /painel/, que tem a própria captura. */}
-              <button type="button" className="scw-bt scw-bt--claro" onClick={instalarPainel}><IconeSCW nome="download" tamanho={26} /><span className="scw-bt__texto">{T.instalar}</span></button>
-              <Botao desenho="instagram" claro href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{T.equipe}</Botao>
-            </div>
-          </div>
-        )}
-
+          ))}
         {P && (
-          <div className="scw-acesso__passo" key={P.id}>
-            <div className="scw-acesso__faixa" data-porta={P.id}>
-              <div>
-                <IconeSCW nome={P.icone} tamanho={44} cor={P.tinta} cor2={P.det} />
-                <h2 id="scw-acesso-titulo" ref={tituloRef} tabIndex={-1}>{P.login}</h2>
-              </div>
-              <span className="scw-acesso__foto"><FotoAcervo foto={fotosAcesso(P.id)} alt="" papel="miniatura" /></span>
+          <div className={'scw-acesso__login' + (voltando ? ' is-saindo' : '')} data-porta={P.id} key={P.id}>
+            <div className="scw-acesso__volta">
+              <button type="button" className="scw-acesso__redondo" aria-label={T.voltar} onClick={voltar}><IconeSCW nome="voltar" tamanho={24} /></button>
+              <h3 ref={tituloRef} tabIndex={-1}>{P.login}</h3>
             </div>
             <form className="scw-acesso__form" onSubmit={LOGIN.enviar} noValidate>
               <label>
@@ -305,6 +319,15 @@ export function AccessDialog({ open, onClose }) {
             </form>
           </div>
         )}
+        </div>
+
+        <div className="scw-acesso__pe">
+          {/* O manifesto do site aponta para o painel: um toque instala o app; sem
+              o evento do navegador, abre /painel/, que tem a própria captura. */}
+          <button type="button" className="scw-bt scw-bt--claro" onClick={instalarPainel}><IconeSCW nome="download" tamanho={26} /><span className="scw-bt__texto">{T.instalar}</span></button>
+          <Botao desenho="instagram" claro href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{T.equipe}</Botao>
+        </div>
+        <button type="button" className="scw-acesso__redondo scw-acesso__fechar" aria-label={T.fechar} onClick={onClose}><IconeSCW nome="fechar" tamanho={24} /></button>
       </div>
     </div>
   )

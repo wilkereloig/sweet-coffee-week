@@ -1,19 +1,8 @@
 // Eline em movimento (24/12): o desenho aprovado de ../aprovado/eline-coque.js, sem alterar, separado em peças que mexem.
 // Ciclo de 7 s sem emenda: olha para nós, leva a xícara perto do rosto, fecha os olhos e sente o café, volta e dá uma piscadela.
-function elineViva(svg) {
-  const P = elineCoque(svg), DUR = 7, G = P.xicara.parentNode, tr = (n, v) => n.setAttribute('transform', v), n2 = v => v.toFixed(2);
-  const antes = (alvo, g = el(null, 'g')) => { alvo.before(g); return g; };
-  // corpo (pescoço + blusa), cabeça (coque atrás do pescoço + rosto) e braço (xícara + mão)
-  const gCoque = antes(P.coque), gCorpo = antes(P.pescoco), gCab = antes(P.cabeca), vapor = antes(P.xicara), braco = antes(P.xicara); gCoque.append(P.coque); gCorpo.append(P.pescoco, P.blusa); gCab.append(P.cabeca); braco.append(P.xicara, P.mao);
-  // mão com o antebraço inteiro: o aprovado terminava na borda do quadro
-  const somX = P.blusa.children[P.blusa.children.length - 3], velha = P.blusa.lastElementChild, dB = P.blusa.querySelector('clipPath path').getAttribute('d'); velha.remove(); let somM, ma = P.mao;
-  naEscala(.78125, () => {
-    const dM = uneE([[172, 1580], [206, 1430], [240, 1300], [286, 1204], [288, 1140], [296, 1076], [312, 1040], [346, 1026], [400, 1019], [448, 1027], [482, 1044], [488, 1056], [470, 1068]], [[470, 1068], [496, 1082], [502, 1096], [472, 1110]], [[472, 1110], [492, 1122], [496, 1136], [466, 1149]], [[466, 1149], [476, 1158], [474, 1171], [444, 1183], [410, 1185], [380, 1187]], [[380, 1187], [380, 1218], [366, 1254], [354, 1306], [348, 1430], [356, 1580]], [[356, 1580], [172, 1580]]);
-    const q = recorte(P.blusa, dB); somM = el(q, 'g'); projeta(somM, 'M0 850H1000V1700H0Z', dM, [10, 8], TOM.roxo, { borra: 14, k: .8 });
-    const unhas = [...ma.children].slice(-4); ma.replaceChildren(); corpo(ma, dM, PE.b, PE.s, [8, -9], { k: .75 }); const cM = recorte(ma, dM); forma(cM, uneE([[336, 1202], [362, 1192], [392, 1184]], [[392, 1184], [392, 1230], [366, 1244]], [[366, 1244], [360, 1216], [336, 1202]]), '#C4773F');
-    [[[354, 1063], [400, 1054], [440, 1060], [474, 1070]], [[354, 1106], [400, 1097], [440, 1102], [476, 1112]], [[356, 1148], [400, 1140], [436, 1144], [470, 1151]]].forEach((p, i) => { pincel(cM, p, 7, '#A85F31', { pico: .4, ini: .6 }); mancha(cM, 420, 1078 + i * 42, 40, 9, PE.s, .6); mancha(cM, 330, 1056 + i * 42, 26, 14, PE.l, .6); }); ma.append(...unhas);
-  });
-  const sX = somX.firstElementChild;
+// os controles do rosto aprovado: pálpebra, íris, boca e sobrancelha (a ficha de roupas e expressões, pessoas/eline/atriz.js, usa os mesmos)
+function rostoEline(P) {
+  const tr = (n, v) => n.setAttribute('transform', v);
   // olhos: a pálpebra desce ponto a ponto e o esfumado aparece por baixo dela
   const OLHO = {
     olhoD: { mt: [[418, 474], [430, 449], [448, 432], [474, 423], [506, 427], [534, 443], [552, 460]], mb: [[552, 460], [534, 471], [512, 478], [480, 481], [446, 480], [418, 474]], vt: [[428, 474], [444, 452], [472, 441], [504, 442], [528, 460]], vb: [[528, 460], [510, 474], [478, 478], [448, 478], [428, 474]] },
@@ -28,6 +17,23 @@ function elineViva(svg) {
   const estica = (L, u) => L.map(([x, y]) => { const d = (x - 378) / 100, k = Math.min(1, d * d); return [x + d * 13 * u, y - (d > 0 ? 17 : 11) * k * u + 3.5 * (1 - k) * u]; });
   const boca = u => { const e = L => estica(L, u), d = uneE(e([[307, 661], [316, 650], [332, 646], [350, 650], [370, 646], [404, 650], [442, 654], [474, 654]]), e([[474, 654], [456, 684], [418, 709], [380, 722], [344, 716], [320, 698], [313, 676], [307, 661]])); bL.setAttribute('d', d); bClip.setAttribute('d', d); bS.setAttribute('d', uneE([[290, 620], [500, 620]], [[500, 620], ...e([[474, 655], [446, 671], [404, 677], [364, 679], [338, 675], [307, 661]])], [[290, 650], [290, 620]])); const t = el(null, 'g'), l = pincel(t, e([[308, 661], [338, 675], [364, 679], [404, 677], [446, 670], [480, 652]]), 5, '#4A1420', { ini: .5, fim: .3, pico: .4 }); bLin.setAttribute('d', l.getAttribute('d')); tr(bBri, `translate(0 ${f(3 * u)})`); };
   const covinha = P.pinta.previousElementSibling, queixo = P.pinta.nextElementSibling, [sD, sE] = P.sobrancelhas.children;
+  return { OLHO, palpebra, boca, bo, covinha, queixo, sD, sE };
+}
+function elineViva(svg) {
+  const P = elineCoque(svg), DUR = 7, G = P.xicara.parentNode, tr = (n, v) => n.setAttribute('transform', v), n2 = v => v.toFixed(2);
+  const antes = (alvo, g = el(null, 'g')) => { alvo.before(g); return g; };
+  // corpo (pescoço + blusa), cabeça (coque atrás do pescoço + rosto) e braço (xícara + mão)
+  const gCoque = antes(P.coque), gCorpo = antes(P.pescoco), gCab = antes(P.cabeca), vapor = antes(P.xicara), braco = antes(P.xicara); gCoque.append(P.coque); gCorpo.append(P.pescoco, P.blusa); gCab.append(P.cabeca); braco.append(P.xicara, P.mao);
+  // mão com o antebraço inteiro: o aprovado terminava na borda do quadro
+  const somX = P.blusa.children[P.blusa.children.length - 3], velha = P.blusa.lastElementChild, dB = P.blusa.querySelector('clipPath path').getAttribute('d'); velha.remove(); let somM, ma = P.mao;
+  naEscala(.78125, () => {
+    const dM = uneE([[172, 1580], [206, 1430], [240, 1300], [286, 1204], [288, 1140], [296, 1076], [312, 1040], [346, 1026], [400, 1019], [448, 1027], [482, 1044], [488, 1056], [470, 1068]], [[470, 1068], [496, 1082], [502, 1096], [472, 1110]], [[472, 1110], [492, 1122], [496, 1136], [466, 1149]], [[466, 1149], [476, 1158], [474, 1171], [444, 1183], [410, 1185], [380, 1187]], [[380, 1187], [380, 1218], [366, 1254], [354, 1306], [348, 1430], [356, 1580]], [[356, 1580], [172, 1580]]);
+    const q = recorte(P.blusa, dB); somM = el(q, 'g'); projeta(somM, 'M0 850H1000V1700H0Z', dM, [10, 8], TOM.roxo, { borra: 14, k: .8 });
+    const unhas = [...ma.children].slice(-4); ma.replaceChildren(); corpo(ma, dM, PE.b, PE.s, [8, -9], { k: .75 }); const cM = recorte(ma, dM); forma(cM, uneE([[336, 1202], [362, 1192], [392, 1184]], [[392, 1184], [392, 1230], [366, 1244]], [[366, 1244], [360, 1216], [336, 1202]]), '#C4773F');
+    [[[354, 1063], [400, 1054], [440, 1060], [474, 1070]], [[354, 1106], [400, 1097], [440, 1102], [476, 1112]], [[356, 1148], [400, 1140], [436, 1144], [470, 1151]]].forEach((p, i) => { pincel(cM, p, 7, '#A85F31', { pico: .4, ini: .6 }); mancha(cM, 420, 1078 + i * 42, 40, 9, PE.s, .6); mancha(cM, 330, 1056 + i * 42, 26, 14, PE.l, .6); }); ma.append(...unhas);
+  });
+  const sX = somX.firstElementChild;
+  const { OLHO, palpebra, boca, bo, covinha, queixo, sD, sE } = rostoEline(P);
   // tempo
   const ass = (t, w = 7, z = .7) => t <= 0 ? 0 : massa(t, w, z), pulso = (t, a, b, c, d) => rampa(t, a, b) * (1 - rampa(t, c, d)), volta = t => (t % DUR + DUR) % DUR, pisca = (t, a) => 1 - Math.min(1, Math.abs(t - a) / .1);
   // xícara: sobe até perto do rosto, desce um pouco, faz um brinde pequeno na piscadela e assenta

@@ -9,10 +9,12 @@
    Clicar repete. Fora da tela nada é desenhado; com movimento reduzido fica o
    quadro final. O desenho mora em docs/manual-marca/motion/ (npm run animacoes).
    ========================================================================= */
+import { aberturaConta, aberturaPronta, emPartes, isola } from './cenaGuia'
+
 const livre = () => new Promise(r => (window.requestIdleCallback ? window.requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 32)))
-/* Montar um desenho ocupa o navegador por uns décimos de segundo: só com a página parada (ou depois de 2,5 s de espera). */
+/* Montar um desenho ocupa o navegador por uns décimos de segundo: só com a página parada (ou depois de 2,5 s de espera) e, longe da seção, com a abertura em repouso. */
 let rolou = 0
-const folga = async () => { const ini = performance.now(); while (performance.now() - rolou < 220 && performance.now() - ini < 2500) await new Promise(r => setTimeout(r, 80)); await livre() }
+const folga = async (perto) => { const ini = performance.now(); while ((performance.now() - rolou < 220 && performance.now() - ini < 2500) || (aberturaConta() && !perto())) await new Promise(r => setTimeout(r, 80)); await livre() }
 const CENAS = { tema: 'passoTema', combo: 'passoCombo', mesa: 'passoMesa', premio: 'passoPremio' }
 
 const lim = v => Math.max(0, Math.min(1, v)), suave = v => v * v * (3 - 2 * v)
@@ -24,7 +26,7 @@ export function ligarPassos(lista, trilho = false) {
   const lado = () => window.matchMedia('(min-width: 901px)').matches
   const vigias = [], cenas = [...lista.querySelectorAll('[data-cena]')].map(caixa => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tela = document.createElement('canvas')
-    caixa.replaceChildren(svg, tela)
+    caixa.replaceChildren(isola(svg), tela)
     return { caixa, svg, tela, t: 0, vista: false, anda: false }
   })
   let fim = false, T = 0, antes = 0, rodando = false, quadroN = 0, contou = false
@@ -85,10 +87,13 @@ export function ligarPassos(lista, trilho = false) {
 
   const monta = async () => {
     const M = await import('./passos-lovers.gerado.js')
+    // a abertura vem antes: enquanto ela monta e toca, estas só começam se a pessoa já chegou
+    let perto = false
+    await Promise.race([aberturaPronta(), new Promise(r => vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); perto = true; r() } }, { rootMargin: '-4% 0px' }))])
     for (const o of cenas) {
-      await folga(); if (fim) return
+      await folga(() => perto || fim); if (fim) return
       o.cena = M[CENAS[o.caixa.dataset.cena]](o.svg)
-      const palco = await M.palco(o.svg, o.tela, { ...o.cena, render: t => o.cena.render(t, t) }, { teto: 1e9 })
+      const palco = await M.palco(o.svg, o.tela, { ...o.cena, render: t => o.cena.render(t, t) }, { teto: 1e9, cede: emPartes(() => fim, 10, 0.6) })
       if (fim) return
       o.palco = palco; if (calmo) o.t = o.cena.DUR
       pinta(o); o.caixa.dataset.pronta = ''
@@ -103,7 +108,7 @@ export function ligarPassos(lista, trilho = false) {
     if (!calmo && lado()) vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); historia() } }, { threshold: 0.5 })
   }
   // o desenho só é baixado e montado quando a seção está a três telas de distância
-  vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); monta().catch(erro => { if (import.meta.env.DEV) console.error(erro) }) } }, { rootMargin: '300% 0px' })
+  vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); monta().catch(erro => { if (import.meta.env.DEV && !fim) console.error(erro) }) } }, { rootMargin: '300% 0px' })
   const repete = e => { const o = cenas.find(c => c.caixa.contains(e.target)); if (!o?.palco || calmo) return; if (guia) o.t = 0; else conta(o) }
   lista.addEventListener('click', repete)
   return () => { fim = true; window.removeEventListener('scroll', marca); vigias.forEach(v => v.disconnect()); lista.removeEventListener('click', repete); if (guia) { secao.removeAttribute('style'); cenas.forEach((o, i) => { const el = o.caixa.closest('li'); el.removeAttribute('style'); el.style.setProperty('--i', i) }) } }

@@ -1017,14 +1017,9 @@ const CENAS_ABERTURA = {
   servida: { pc: { x: -448, y: -470, w: 810 }, cel: { x: -388, y: -450, w: 808 } },
   sentados: { pc: { x: -470, y: -718, w: 1110 }, cel: { x: -469, y: -660, w: 1109 } },
 }
+/** O bolo que cai na mesa quando a Home abre, antes do desenho (o mesmo quadro dele). Mesma medida e mesmo script. */
+export const BOLO_ABERTURA = { src: '/images/aberturas/bolo.webp', x: -304, y: -291, w: 608 }
 export const cenaAbertura = (nome, lado) => ({ src: `/images/aberturas/${nome}-${lado}.webp`, ...CENAS_ABERTURA[nome][lado] })
-
-/** As duas portas do Painel SCW (AccessDialog). */
-const FOTOS_ACESSO = {
-  organizacao: { src: '/images/participantes-lojas/01.jpg', alt: '', position: '50% 100%' },
-  marca: { src: '/images/awards-entrega/02.jpg', alt: '', position: '50% 40%' },
-}
-export const fotosAcesso = (id) => FOTOS_ACESSO[id] || null
 
 /** Foto de um assunto do Contato (ids de conteudo/contato.js), ou `null`. */
 export function fotosContato(id) {
