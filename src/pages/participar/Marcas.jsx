@@ -27,11 +27,15 @@ const FOTO = {
       { src: '/images/onde-aparece/site-2.webp', inteira: true, fundo: 'var(--scw-amarelo)', alt: 'A lista de participantes no site da edição Lovers, na tela do celular' },
     ],
     casas: [
-      { src: '/images/onde-aparece/display-cartoon.webp', position: '50% 80%', alt: 'Display da edição Cartoon na mesa de uma casa, com as logos dos parceiros no pé' },
-      { src: '/images/onde-aparece/adesivo-cartoon.webp', position: '40% 50%', alt: 'Cartaz da edição Cartoon na vitrine de uma casa participante, com as logos dos parceiros no pé' },
+      { src: '/images/onde-aparece/display-cartoon-avaliar.webp', position: '62% 78%', alt: 'Display da edição Cartoon numa mesa de café, com as logos dos parceiros no pé. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/adesivo-cartoon-porta.webp', position: '50% 58%', alt: 'Cartaz da edição Cartoon colado na porta de vidro de uma casa. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/display-cartoon-combo.webp', position: '30% 72%', alt: 'Display da edição Cartoon com o combo da Adocee Doceria, ao lado do croissant e do milk-shake. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/display-lovers.webp', position: '70% 72%', alt: 'Display da edição Lovers com o combo da Just Food&Coffee, ao lado do salgado e da bebida. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/placa-lovers.webp', position: '40% 34%', alt: 'Placa redonda da edição Lovers na parede da entrada de uma casa. Imagem ilustrativa' },
     ],
     relacionamento: [
-      { src: '/images/onde-aparece/press-kit-cartoon.webp', position: '50% 100%', alt: 'Press kit da edição Cartoon: pote de vidro Sweet Lovers com doces da Docinhos da Lalá e a sacola amarela' },
+      { src: '/images/onde-aparece/press-kit-cartoon-completo.webp', position: '50% 72%', alt: 'Press kit da edição Cartoon: sacola amarela, pote de vidro com doces da Docinhos da Lalá e foto polaroide. Imagem ilustrativa' },
+      { src: '/images/onde-aparece/press-kit-cartoon-pote.webp', position: '50% 60%', alt: 'Pote de vidro Sweet Lovers do press kit da Cartoon, cheio de brigadeiros da Docinhos da Lalá. Imagem ilustrativa' },
       { src: '/images/onde-aparece/press-kit.webp', position: '50% 20%', alt: 'Press kit da edição de 2018: canecas vermelhas e doces embrulhados em tecido de bolinhas, com etiqueta' },
     ],
     awards: [

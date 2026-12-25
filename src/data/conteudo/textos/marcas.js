@@ -29,7 +29,7 @@ export const marcas = {
       { id: 'relacionamento', titulo: 'Relacionamento', itens: ['Press kit para influenciadores', 'Vouchers e brindes', 'Ações com Sweet Lovers'], entra: 'O seu produto ou brinde vai junto, com o seu nome.' },
       { id: 'awards', titulo: 'Sweet Awards', itens: ['Premiação', 'Cards de resultado', 'Conteúdo dos vencedores'], entra: 'A sua marca apresenta o prêmio e acompanha o anúncio dos vencedores.' },
     ],
-    nota: 'Os formatos mudam a cada edição.',
+    nota: 'Os formatos mudam a cada edição. Imagens ilustrativas dos materiais.',
   },
   casos: {
     titulo: 'O que marcas já fizeram\u00a0aqui.',

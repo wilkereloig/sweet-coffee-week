@@ -430,7 +430,7 @@ const HOME = {
     ],
     /* A primeira da marca é a do palco, com recorte próprio (src/pages/midia/home-porta-marca). */
     empresa: [
-      { src: '/images/onde-aparece/display-cartoon-2.webp', alt: 'Display da edição Cartoon numa mesa, com as marcas dos parceiros no pé', position: 'center 70%' },
+      { src: '/images/onde-aparece/displays-celebration.webp', alt: 'Frente e verso do display da edição Celebration numa mesa de café. Imagem ilustrativa', position: 'center 82%' },
       { src: '/images/imprensa/02.jpg', alt: 'Eline Eulália num estúdio de TV, na cobertura de imprensa do Sweet & Coffee Week', position: 'center 26%' },
     ],
     lover: [
