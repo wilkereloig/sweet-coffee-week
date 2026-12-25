@@ -103,6 +103,7 @@ export const CENAS = {
     { cor: 'amarelo', claro: true, alt: 'A mesa da prova: um lápis marca os cinco pontos na prancheta, ao lado de uma fatia de bolo na balança.' },
     { cor: 'ciano', claro: true, alt: 'Uma kombi chega à praia com mala e caixa de doces no bagageiro; picolés saem da caixa térmica.' },
   ],
+  guardar: [{ cor: 'roxo' }],
 }
 
 export const INICIO = {
@@ -177,15 +178,16 @@ export const MAPA = {
 }
 
 export const QUERO = {
-  titulo: (n) => (n ? `${n} ${plural(n, 'casa guardada', 'casas guardadas')}.` : 'Nenhuma casa guardada ainda.'),
-  vazia: 'Toque no coração de uma casa e ela vem para cá. A lista fica neste aparelho, sem conta.',
+  titulo: (n) => (n ? `${n} ${plural(n, 'casa guardada', 'casas guardadas')}.` : 'Sua caixa está vazia.'),
+  vazia: 'Toque no coração de uma casa e ela vem para cá, sem criar conta.',
   cheia: 'A lista fica neste aparelho, sem conta.',
   mapa: 'Ver no mapa',
   comecar: 'Para começar',
   mais: 'Que tal mais uma?',
   tirada: (nome) => `${nome} saiu da lista.`,
   desfazer: 'Desfazer',
-  cena: (n) => (n ? `Caixa de docinhos com ${Math.min(n, 6)} de 6 lugares ocupados: um doce para cada casa guardada.` : 'Caixa de docinhos com seis forminhas vazias. A cada casa guardada, um doce entra na caixa.'),
+  lista: 'Casas guardadas',
+  cena: (n) => (n ? `Balcão de embrulho com ${n} ${plural(n, 'doce', 'doces')} na caixa: um para cada casa guardada.` : 'Balcão de embrulho com uma caixa de seis forminhas vazias. A cada casa guardada, um doce entra na caixa.'),
 }
 
 export const CARIMBOS = {

@@ -1,10 +1,12 @@
-/* Quero ir: as casas guardadas neste aparelho, sem conta. Cada casa guardada põe um doce na
-   caixa. Tirar uma avisa e deixa desfazer. */
+/* Quero ir: as casas guardadas neste aparelho, sem conta. O alto é o balcão de embrulho: cada casa guardada põe
+   um doce na caixa. No computador ele fica parado ao lado e a lista rola. Tirar uma casa avisa e deixa desfazer. */
 import React from 'react'
 import { QUERO as T } from '../../../data/conteudo/guiaApp'
 import { porBairro } from '../nucleo'
 import { Acao, CartaoCasa } from '../partes'
-import { Cena } from '../Cena'
+import { Lugar } from '../Lugar'
+
+const NO_MEIO = {}
 
 export default function QueroIr({ dados, lista, alternar }) {
   const [tirada, setTirada] = React.useState(null)
@@ -16,16 +18,17 @@ export default function QueroIr({ dados, lista, alternar }) {
     return () => clearTimeout(t)
   }, [tirada])
   const tirar = (id) => { alternar(id); setTirada(dados.casas.find((c) => c.id === id)) }
-  const linhas = (l, salva, aoTocar) => <ul className="gd-linhas">{l.map((c) => <li key={c.id}><CartaoCasa casa={c} linha salva={salva} alternar={aoTocar} /></li>)}</ul>
+  const linhas = (l, salva, aoTocar) => l.map((c) => <li key={c.id}><CartaoCasa casa={c} linha titulo={salva ? 'h2' : 'h3'} salva={salva} alternar={aoTocar} /></li>)
 
   return (
     <div className="gd-quero">
-      <Cena nome="guardar" alt={T.cena(casas.length)} valor={casas.length} />
-      <div className="gd-quero__lado">
-        <h1 aria-live="polite">{T.titulo(casas.length)}</h1>
+      <Lugar cena="guardar" titulo={T.titulo(casas.length)} aviso valor={casas.length} alt={T.cena(casas.length)} pc={NO_MEIO} topo>
         <p>{casas.length ? T.cheia : T.vazia}</p>
-        {casas.length > 0 && <><Acao tela="mapa" params={{ lista: 1 }} desenho="mapa-rota">{T.mapa}</Acao>{linhas(casas, true, tirar)}</>}
-        {casas.length < 3 && <section><h2>{casas.length ? T.mais : T.comecar}</h2>{linhas(sugestoes, false, alternar)}</section>}
+        {casas.length > 0 && <Acao tela="mapa" params={{ lista: 1 }} desenho="mapa-rota" tipo="creme">{T.mapa}</Acao>}
+      </Lugar>
+      <div className="gd-quero__lado">
+        {casas.length > 0 && <ul className="gd-linhas" aria-label={T.lista}>{linhas(casas, true, tirar)}</ul>}
+        {casas.length < 3 && <section><h2>{casas.length ? T.mais : T.comecar}</h2><ul className="gd-linhas">{linhas(sugestoes, false, alternar)}</ul></section>}
       </div>
       <div className="gd-desfaz" role="status">
         {tirada && !lista.includes(tirada.id) && <p><span>{T.tirada(tirada.nome)}</span><button type="button" onClick={() => { alternar(tirada.id); setTirada(null) }}>{T.desfazer}</button></p>}

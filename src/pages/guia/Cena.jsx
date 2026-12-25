@@ -82,7 +82,7 @@ export function Cena({ nome, so, cor, topo = false, alt, pc = PADRAO, cel = PADR
 
   const [, , w, h] = RECORTE[lado]
   const foto = `/images/guia/app/${nome}-${lado}`
-  const fim = nome === 'guardar' ? foto : `${foto}-fim`
+  const fim = `${foto}-fim`
   return (
     <div className="gd-cena">
       <div ref={caixa} className="gd-cena__quadro" role="img" aria-label={alt} style={cor ? { background: cor } : undefined}>

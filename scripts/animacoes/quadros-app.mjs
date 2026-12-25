@@ -2,7 +2,7 @@
    Uso: npm run animacoes && node scripts/animacoes/quadros-app.mjs [cena cena ...] (sem nome, todas)
    Saída em public/images/guia/app/: <cena>-<pc|cel>.webp = primeiro quadro, antes da animação;
    <cena>-<pc|cel>-fim.webp = último quadro, para quem pede menos movimento ou economia de dados.
-   A caixa de docinhos (guardar) tem um quadro só. O pedaço do desenho em cada imagem é o RECORTE,
+   O pedaço do desenho em cada imagem é o RECORTE,
    o mesmo que a página usa para pôr a imagem no lugar (src/pages/guia/recortes.js). */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,7 @@ import { chromium } from 'playwright'
 import { RECORTE } from '../../src/pages/guia/recortes.js'
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url)), pasta = raiz + 'public/images/guia/app/'
-const CENAS = { hoje: 'hojeGuia', ocasiao: 'ocasiaoGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', saiu: 'saiuGuia', guardar: 'guardarGuia' }, LARGURA = { pc: 1600, cel: 1000 }
+const CENAS = { hoje: 'hojeGuia', ocasiao: 'ocasiaoGuia', carimbo: 'carimboGuia', pedido: 'pedidoGuia', saiu: 'saiuGuia' }, LARGURA = { pc: 1600, cel: 1000 }
 const modulo = readFileSync(raiz + 'src/animacoes/guia-cenas.gerado.js', 'utf8'), quadro = readFileSync(raiz + 'src/animacoes/guia-quadro.gerado.js', 'utf8')
 mkdirSync(pasta, { recursive: true })
 
@@ -24,7 +24,7 @@ const tira = async (cena, lado) => {
       : r.fulfill({ contentType: 'text/html', body: '<!doctype html><style>body{margin:0}svg,canvas{position:absolute;inset:0;width:100%;height:100%}svg{visibility:hidden}</style>' })
   })
   await p.goto('http://quadros.test/')
-  for (const fim of cena === 'guardar' ? [false] : [false, true]) {
+  for (const fim of [false, true]) {
     const dado = await p.evaluate(async ({ cena, nome, lado, fim, alvo, x, y, w, h }) => {
       const M = await import('/cena.js'), { enquadraGuia } = await import('/quadro.js')
       document.body.replaceChildren()
