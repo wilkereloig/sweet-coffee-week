@@ -1,8 +1,10 @@
 // Toca o filme numa <canvas>: cada peça que não muda por dentro vira uma figura, desenhada na resolução da tela.
 // O SVG continua sendo o desenho original. As figuras são feitas cena a cena, pouco antes de aparecer, e as antigas saem da memória.
 // `cede` (opcional) é chamada durante a primeira montagem, para a página responder enquanto isso.
+// `data-ate` num grupo = dali para baixo outra coisa cobre: a figura guardada termina ali. `F.nitidez()` = teto de pixels por ponto.
 async function palco(svg, tela, F, { teto = innerWidth < 700 ? 200 : 340, guarda = innerWidth < 700 ? 2 : 3, cede } = {}) {
   const ctx2 = tela.getContext('2d', { alpha: false }), conta = n => n.getElementsByTagName('*').length + 1, t00 = performance.now(), tempos = {};
+  const medida = p => { const b = p.getBBox(), e = p.closest('[data-ate]'), h = e ? +e.dataset.ate - b.y : 1e9; return h < b.height ? { x: b.x, y: b.y, width: b.width, height: Math.max(0, h) } : b; };
   // 1 · quem muda durante o filme?
   const mudou = new Set(), dentro = new Set(), ob = new MutationObserver(() => {}); ob.observe(svg, { subtree: true, attributes: true });
   for (let t = 0; t <= F.DUR; t += .17) { F.render(t); ob.takeRecords().forEach(r => mudou.add(r.target)); if (cede) await cede(); } ob.disconnect(); mudou.delete(svg); mudou.forEach(e => { for (let p = e.parentNode; p && p !== svg.parentNode; p = p.parentNode) dentro.add(p); }); tempos.muda = performance.now() - t00;
@@ -14,7 +16,7 @@ async function palco(svg, tela, F, { teto = innerWidth < 700 ? 200 : 340, guarda
       if (dentro.has(n)) { fecha(); anda(n, c); } else if (mudou.has(n)) { fecha(); if (n.tagName === 'g') { leva = [...n.children]; const p0 = pai; pai = n; fecha(); pai = p0; } } else leva.push(n);
     } fecha();
   })(svg);
-  const ehPeca = new Set(pecas), caixa = new Map(); { const esc = [...svg.querySelectorAll('[style*="none"]')]; esc.forEach(e => e.style.display = ''); pecas.forEach(p => caixa.set(p, p.getBBox())); esc.forEach(e => e.style.display = 'none'); } tempos.pecas = performance.now() - t00;
+  const ehPeca = new Set(pecas), caixa = new Map(); { const esc = [...svg.querySelectorAll('[style*="none"]')]; esc.forEach(e => e.style.display = ''); pecas.forEach(p => caixa.set(p, medida(p))); esc.forEach(e => e.style.display = 'none'); } tempos.pecas = performance.now() - t00;
   // matriz de cada nó, sem pedir nada ao navegador
   const mat = new WeakMap(), G = Math.PI / 180, mult = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
   const matriz = (n, tf) => { let m = mat.get(n); if (m && m.t === tf) return m.q; let q = [1, 0, 0, 1, 0, 0]; for (const [, op, a] of tf.matchAll(/(\w+)\(([^)]*)\)/g)) { const v = a.trim().split(/[\s,]+/).map(Number); if (op === 'translate') q = mult(q, [1, 0, 0, 1, v[0], v[1] || 0]); else if (op === 'scale') q = mult(q, [v[0], 0, 0, v[1] ?? v[0], 0, 0]); else if (op === 'rotate') { const c = Math.cos(v[0] * G), s = Math.sin(v[0] * G); if (v.length > 1) q = mult(mult(mult(q, [1, 0, 0, 1, v[1], v[2]]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -v[1], -v[2]]); else q = mult(q, [c, s, -s, c, 0, 0]); } else if (op === 'skewY') q = mult(q, [1, Math.tan(v[0] * G), 0, 1, 0, 0]); else if (op === 'skewX') q = mult(q, [1, 0, Math.tan(v[0] * G), 1, 0, 0]); else if (op === 'matrix') q = mult(q, v); } mat.set(n, { t: tf, q }); return q; };
@@ -44,7 +46,7 @@ async function palco(svg, tela, F, { teto = innerWidth < 700 ? 200 : 340, guarda
   const cenasEm = t => [...quando].filter(([, [a, b]]) => t >= a - .25 && t <= b + .25).map(([c]) => c), falta = (c, t) => { const [a, b] = quando.get(c); return t > b ? a + F.DUR - t : Math.max(0, a - t); };
   // mantém prontas as próximas cenas; passou do teto de memória, solta a que vai demorar mais a voltar
   function cuida(t) { if (Math.abs(t - ultimo) < .5) return; ultimo = t; const L = [...quando.keys()].sort((a, b) => falta(a, t) - falta(b, t)); const prox = L.find(c => !pronta.has(c)); if (peso() > teto) { const s = L.slice(guarda).reverse().find(c => pronta.has(c)); if (s) { pronta.delete(s); pecas.forEach(p => p.cena === s && figs.delete(p)); } } else if (prox && ![...pronta].some(([, q]) => q.fazendo)) { const q = prepara(prox); const o = pronta.get(prox); o.fazendo = 1; q.then(() => o.fazendo = 0); } if (L.indexOf(prox) > -1 && L.indexOf(prox) < guarda && !pronta.has(prox)) prepara(prox); }
-  async function assa(t = 0) { vez++; figs.clear(); pronta.clear(); const dpr = Math.min(2, devicePixelRatio || 1), cw = svg.clientWidth, ch = svg.clientHeight; F.tamanho(cw, ch); tela.width = Math.round(cw * dpr); tela.height = Math.round(ch * dpr); k0 = tela.width / F.V.W; await mede(); tempos.mede = performance.now() - t00; await Promise.all(cenasEm(t).map(c => prepara(c, true))); tempos.assa = performance.now() - t00; }
+  async function assa(t = 0) { vez++; figs.clear(); pronta.clear(); const dpr = Math.min(F.nitidez?.() ?? 2, devicePixelRatio || 1), cw = svg.clientWidth, ch = svg.clientHeight; F.tamanho(cw, ch); tela.width = Math.round(cw * dpr); tela.height = Math.round(ch * dpr); k0 = tela.width / F.V.W; await mede(); tempos.mede = performance.now() - t00; await Promise.all(cenasEm(t).map(c => prepara(c, true))); tempos.assa = performance.now() - t00; }
   const em = t => Promise.all(cenasEm(t).map(c => prepara(c, true)));
   // 4 · desenha um quadro
   const cam = new WeakMap(), cor = new Map();

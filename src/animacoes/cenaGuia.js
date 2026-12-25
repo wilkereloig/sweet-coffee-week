@@ -3,8 +3,9 @@
    O desenho é montado com a página já livre e entra por cima, no mesmo lugar. A história
    toca uma vez e depois a cena só respira. Fora da tela nada é desenhado. Com movimento
    reduzido, o desenho fica no último quadro. Com economia de dados e no aparelho que não
-   dá conta, só a imagem parada. Usos: abertura do Guia (provaGuia.js), app do Guia
-   (pages/guia/Cena.jsx) e as aberturas da Home e de Quero participar (aberturas.js).
+   dá conta, só a imagem parada; na cena sem imagem (`soDesenho`), o próprio desenho entra parado.
+   Usos: abertura do Guia (provaGuia.js), app do Guia (pages/guia/Cena.jsx), as aberturas da Home e de
+   Quero participar (aberturas.js) e as cenas do meio das páginas (components/blocos/CenaDesenhada.jsx).
    ========================================================================= */
 const espera = ms => new Promise(r => setTimeout(r, ms))
 /* Devolve a vez à página quando a montagem já ocupou uns 16 ms seguidos: rolar e tocar continuam respondendo. */
@@ -30,10 +31,12 @@ export function aparelhoLento() {
 
 /* `importar` traz o desenho e `criar(modulo, svg)` monta a cena; `aoTocar(sim)` diz se há o que pausar;
    `aoDesistir()` avisa que fica só a imagem parada. `jaNaTela` é a cena da abertura: não espera a página inteira
-   carregar e monta em partes (`criar` recebe `cede`); `antes` é o que ela espera acabar na tela para começar. */
-export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesistir = () => {}, jaNaTela = false, antes: primeiro }) {
-  if (navigator.connection?.saveData) { aoDesistir(); return null }
-  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+   carregar e monta em partes (`criar` recebe `cede`); `antes` é o que ela espera acabar na tela para começar.
+   `soDesenho` é a cena sem imagem parada: também monta em partes, e a história só começa com um bom pedaço dela à vista. */
+export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesistir = () => {}, jaNaTela = false, soDesenho = false, antes: primeiro }) {
+  const poupa = Boolean(navigator.connection?.saveData)
+  if (poupa && !soDesenho) { aoDesistir(); return null }
+  let calmo = poupa || window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const celular = window.matchMedia('(max-width: 900px)').matches
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tela = document.createElement('canvas')
   let cena, palco, t = 0, T = 0, antes = 0, vista = true, parada = false, quieta = calmo, fim = false, rodando = false, n = 0, conta = 0, relogio = 0, acordou = 0, mudou = false
@@ -54,16 +57,20 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
     requestAnimationFrame(quadro)
   }
   const liga = () => { if (rodando || fim || parada || quieta || !vista || !palco) return; rodando = true; antes = performance.now(); relogio = 0; conta = 0; requestAnimationFrame(quadro) }
-  const io = new IntersectionObserver(e => { vista = e.at(-1).isIntersecting; liga() })
+  const io = new IntersectionObserver(e => {
+    const { isIntersecting, intersectionRatio, intersectionRect } = e.at(-1)
+    vista = isIntersecting && (!soDesenho || t > 0 || intersectionRatio >= 0.35 || intersectionRect.height > window.innerHeight * 0.4)
+    liga()
+  }, soDesenho ? { threshold: [0, 0.1, 0.2, 0.35, 0.5] } : undefined)
 
   const monta = async () => {
     if (!jaNaTela && document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }))
     await livre(); if (fim) return
-    if (aparelhoLento()) { aoDesistir(); return }
+    if (aparelhoLento()) { if (!soDesenho) { aoDesistir(); return } calmo = quieta = true }
     const vem = importar(); vem.catch(() => {}); await primeiro
     const M = await vem; await livre(); if (fim) return
     caixa.append(svg, tela)
-    const cede = jaNaTela ? emPartes(() => fim) : undefined
+    const cede = jaNaTela || soDesenho ? emPartes(() => fim) : undefined
     cena = await criar(M, svg, cede)
     mudou = false
     const p = await M.palco(svg, tela, { ...cena, render: q => cena.render(q, q) }, { teto: 1e9, cede })
@@ -71,6 +78,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
     if (fim) return
     palco = p
     if (calmo) t = T = cena.DUR
+    svg.dataset.pronta = ''
     cena.pronta?.()
     await palco.em(t); if (fim) return
     pinta(); caixa.dataset.pronta = ''
@@ -91,7 +99,12 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
       if (calmo) { T += 9; pinta() } else { acordou = T; quieta = false; liga() }
     },
     /* O lugar da cena mudou: refaz o desenho na medida nova. */
-    refaz() { mudou = true; if (!palco || fim) return; clearTimeout(k); k = setTimeout(async () => { if (fim) return; await palco.assa(Math.min(t, cena.DUR)); pinta() }, 160) },
+    refaz() { mudou = true; if (!palco || fim) return; clearTimeout(k); k = setTimeout(async () => {
+      if (fim) return
+      const capa = tela.cloneNode() // o último quadro cobre a troca de tamanho
+      capa.getContext('2d').drawImage(tela, 0, 0); caixa.append(capa)
+      try { await palco.assa(Math.min(t, cena.DUR)); pinta() } finally { capa.remove() }
+    }, 160) },
     desliga() { fim = true; clearTimeout(k); io.disconnect(); svg.remove(); tela.remove(); delete caixa.dataset.pronta },
   }
 }

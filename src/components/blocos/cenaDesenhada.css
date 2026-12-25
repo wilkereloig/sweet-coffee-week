@@ -1,0 +1,16 @@
+/* Cena desenhada no meio da página (CenaDesenhada.jsx). --cena = a cor de fundo do desenho, na tela desde o início. */
+.scw-cena { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scw-cena--balcao, .scw-cena--bilhete { --cena: var(--scw-ciano); }
+.scw-cena--bandeja { --cena: var(--scw-choco); }
+.scw-cena--bolo { --cena: var(--scw-amarelo); }
+.scw-cena__quadro { position: absolute; inset: 0; background: var(--cena); }
+.scw-cena__quadro :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.scw-cena__quadro > svg { visibility: hidden; }
+.scw-cena__quadro > canvas { opacity: 0; transition: opacity 320ms var(--mo-ease); }
+.scw-cena__quadro[data-pronta] > canvas { opacity: 1; }
+/* Com o desenho na tela, a cor sai de trás: ela riscava o canto arredondado de quem recorta a cena. */
+.scw-cena__quadro[data-pronta] { background: none; transition: background 0s 400ms; }
+.scw-cena__pausa { position: absolute; right: 12px; bottom: 12px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 78%, transparent); color: var(--scw-creme); cursor: pointer; pointer-events: auto; animation: moSurge 320ms var(--mo-ease) both; }
+.scw-raiz .scw-cena__pausa:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; }
+@media (hover: hover) { .scw-cena__pausa:hover { background: var(--scw-choco); } }
+@media (prefers-reduced-motion: reduce) { .scw-cena__quadro > canvas { transition: none; } .scw-cena__pausa { animation: none; } }

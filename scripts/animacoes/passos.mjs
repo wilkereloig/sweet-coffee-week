@@ -9,6 +9,10 @@
    hero-servida   a abertura da Home: Natal servida em cima de um bolo
    hero-sentados  a abertura de Quero participar: três pessoas à mesa e a xícara de quem chega
    hero-postura   só a conta de onde fica cada coisa nas duas, que o título e os botões também usam
+   cena-balcao    Tenho uma casa: do interesse ao combo no balcão, em quatro momentos
+   cena-bilhete   formulário enviado: a cozinha recebe o bilhete
+   cena-bandeja   página não encontrada: a bandeja vazia
+   cena-bolo      a nota do teste de Curiosidades: uma camada por acerto
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
    Mudou uma das duas aberturas: `quadros-aberturas.mjs`. */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -19,6 +23,9 @@ const raiz = fileURLToPath(new URL('../../', import.meta.url)), motion = raiz + 
 const TRACO = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'etapas-home/etapas.js', 'pessoas/aprovado/v2/elenco.js', 'pessoas/aprovado/v2/retratos.js', 'pessoas/aprovado/v2/novos.js', 'pessoas/aprovado/v2/gestos.js']
 const PALCO = ['filme-home/pessoas.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'filme-home/filme.js']
 const FILME = [...PALCO, 'passos-lovers/objetos.js']
+const HERO = ['hero/comum.js', 'hero/servida.js', 'hero/gente.js', 'hero/sentados.js']
+/* As cenas do meio das páginas (components/blocos/CenaDesenhada.jsx): cada arquivo põe a sua em CENAS. */
+const cena = (nome, ...antes) => ({ nome: `cena-${nome}`, exporta: 'palco, criar', fontes: [...TRACO, ...PALCO, ...HERO, ...antes, `cenas-site/${nome}.js`], abre: 'const CENAS = {};', fecha: `const criar = CENAS.${nome};` })
 const SAIDAS = [
   { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
   { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...FILME, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
@@ -28,6 +35,7 @@ const SAIDAS = [
   { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/servida.js'] },
   { nome: 'hero-sentados', exporta: 'palco, heroSentados', fontes: [...TRACO, ...PALCO, 'hero/comum.js', 'hero/gente.js', 'hero/sentados.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
+  cena('balcao'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
 ]
 
 const ler = f => readFileSync(motion + f, 'utf8')
@@ -39,7 +47,7 @@ const rapido = ler('filme-home/rapido.js')
   .replace('P.getPointAtLength = function (s) {', 'const pontoEm = function (s) {')
   .replace(/\}\)\(\);\s*$/, 'return [p => comprimento.call(p), (p, s) => pontoEm.call(p, s)]; })();')
 
-async function junta({ exporta, fontes, solto }) {
+async function junta({ exporta, fontes, solto, abre = '', fecha = '' }) {
   let codigo = fontes.map(f => {
     let s = ler(f)
     if (f === 'etapas-home/pintura.js') s = s.replace(/\bolho(?=\()/g, 'olhoAntigo') // nome repetido no elenco
@@ -51,7 +59,7 @@ async function junta({ exporta, fontes, solto }) {
     .replace(/const NATAL = [^;]+;/, 'const NATAL = false;')
   if (/\.get(TotalLength|PointAtLength)\(/.test(codigo)) throw new Error('medida de curva sem trocar')
   const saida = await build({
-    stdin: { contents: `${solto ? '' : rapido}\n${codigo}\nexport { ${exporta} }`, resolveDir: raiz, loader: 'js' },
+    stdin: { contents: `${solto ? '' : rapido}\n${abre}\n${codigo}\n${fecha}\nexport { ${exporta} }`, resolveDir: raiz, loader: 'js' },
     bundle: true, format: 'esm', target: 'es2022', charset: 'utf8', write: false, legalComments: 'none', treeShaking: true, minifySyntax: true, minifyWhitespace: true,
   })
   return `/* GERADO por scripts/animacoes/passos.mjs a partir de docs/manual-marca/motion/. Não editar aqui: npm run animacoes. */\n${saida.outputFiles[0].text}`
