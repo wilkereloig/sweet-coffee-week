@@ -1,12 +1,13 @@
-/* Peças do Guia usadas por mais de uma tela: folha, cartão da casa, faixa que desliza,
-   selos, situação (aberto/fechado) e o coração do "Quero ir". */
+/* Peças do Guia usadas por mais de uma tela: link interno, botão, coração, cartão da casa e folha. */
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
-import { APP, SELOS, FICHA } from '../../data/conteudo/guia'
-import { link, situacao, km } from './nucleo'
+import { Botao } from '../../components/Botao'
+import { APP } from '../../data/conteudo/guiaApp'
+import { link, irAte, km, semMovimento } from './nucleo'
 
 export const CHOCO = '#3D1308'
 export const DET = '#F10767'
+
 /** Toque num ícone toca o gesto dele (o mesmo do mouse; manual §08). Vai no pai `.ic-anima`. */
 export function tocarGesto(e) {
   const el = e.currentTarget
@@ -14,129 +15,101 @@ export function tocarGesto(e) {
   window.clearTimeout(el._gdToca); el._gdToca = window.setTimeout(() => el.classList.remove('is-toca'), 1300)
 }
 
-/** Abre a casa levando a foto do cartão até o topo da casa (transição de app). */
-function abrirCasa(e, href) {
-  e.preventDefault()
-  const img = e.currentTarget.querySelector('img')
-  if (img && document.startViewTransition) img.style.viewTransitionName = 'gd-foto'
-  window.history.pushState(null, '', href)
-  window.dispatchEvent(new PopStateEvent('popstate'))
+/** Navega dentro do Guia sem recarregar. `levarFoto` leva a foto do cartão até o topo da casa. */
+function aoIrPara(href, { levarFoto, aoIr } = {}) {
+  return (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    const img = levarFoto && !semMovimento() && e.currentTarget.querySelector('img')
+    if (img) img.style.viewTransitionName = 'gd-foto'
+    aoIr?.()
+    irAte(href)
+  }
 }
 
-const SELO = Object.fromEntries(SELOS.tematicos.map((s) => [s.id, s]))
+export function Ir({ tela, id, params, levarFoto, aoIr, children, ...resto }) {
+  const href = link(tela, { id, ...params })
+  return <a href={href} onClick={aoIrPara(href, { levarFoto, aoIr })} {...resto}>{children}</a>
+}
 
-export function SelosDaCasa({ selos, pequeno = false }) {
-  if (!selos?.length) return null
+/** O botão do site. `tipo`: cheio (chocolate, a ação da tela), fio (contorno) ou o amarelo do site. */
+export function Acao({ tela, id, params, tipo = 'cheio', className = '', ...resto }) {
+  const href = tela && link(tela, { id, ...params })
+  return <Botao className={`gd-bt gd-bt--${tipo} ${className}`.trim()} {...(href ? { href, onClick: aoIrPara(href) } : {})} {...resto} />
+}
+/** O mesmo desenho num <button>, para o que acontece na própria tela. */
+export function AcaoBt({ desenho, tipo = 'cheio', className = '', children, ...resto }) {
   return (
-    <ul className={`gd-selos-casa${pequeno ? ' gd-selos-casa--p' : ''}`}>
-      {selos.map((id) => (
-        <li key={id}><IconeSCW nome={SELO[id].desenho} cor={CHOCO} cor2={DET} tamanho={pequeno ? 16 : 20} />{SELO[id].nome}</li>
-      ))}
-    </ul>
-  )
-}
-
-export function Situacao({ casa }) {
-  const s = situacao(casa)
-  if (!s) return null
-  return <span className={`gd-sit${s.aberto ? ' is-aberto' : ''}`}>{s.texto}</span>
-}
-
-export function Coracao({ salva, alternar, nome, claro = false }) {
-  const [tocou, setTocou] = React.useState(false)
-  return (
-    <button
-      type="button"
-      className={`gd-coracao ic-anima${salva ? ' is-salva' : ''}${tocou ? ' is-agora' : ''}${claro ? ' gd-coracao--claro' : ''}`}
-      aria-pressed={salva}
-      aria-label={`${salva ? FICHA.salva : FICHA.salvar}: ${nome}`}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); setTocou(true); alternar() }}
-    >
-      <IconeSCW key={salva ? 'cheio' : 'contorno'} nome="pin-coracao" cor={CHOCO} cor2={salva ? DET : CHOCO} contorno={!salva} tamanho={24} />
+    <button type="button" className={`scw-bt gd-bt gd-bt--${tipo} ic-anima ${className}`.trim()} {...resto}>
+      {desenho && <IconeSCW nome={desenho} cor="currentColor" cor2="var(--bt-ic2)" tamanho={26} />}
+      <span className="scw-bt__texto">{children}</span>
     </button>
   )
 }
 
-/** Cartão da casa. `linha`: foto à esquerda (listas); padrão: foto em cima (faixas). */
-export function CartaoCasa({ casa, linha = false, salva, alternar, dist, extra }) {
-  const href = link('casa', { id: casa.id })
+export function Coracao({ casa, salva, alternar }) {
+  const [tocou, setTocou] = React.useState(false)
   return (
-    <article className={`gd-cartao${linha ? ' gd-cartao--linha' : ''}`}>
-      <a href={href} className="gd-cartao__link" onClick={(e) => abrirCasa(e, href)}>
-        <span className="gd-cartao__foto"><img src={casa.foto.mini} alt="" loading="lazy" decoding="async" /></span>
-        <span className="gd-cartao__txt">
-          <span className="gd-cartao__nome">{casa.nome}</span>
-          <span className="gd-cartao__meta">{casa.tipo} · {casa.bairro}{dist != null ? ` · ${km(dist)}` : ''}</span>
-          <Situacao casa={casa} />
-          {extra || (linha && <span className="gd-cartao__pedir">{casa.pedir[0]}</span>)}
-        </span>
-      </a>
-      {alternar && <Coracao salva={salva} alternar={() => alternar(casa.id)} nome={casa.nome} />}
+    <button type="button" className={`gd-coracao${salva ? ' is-salva' : ''}${tocou ? ' is-agora' : ''}`} aria-pressed={salva} aria-label={`${APP.guardar}: ${casa.nome}`}
+      onClick={() => { setTocou(true); alternar(casa.id) }}>
+      <IconeSCW nome="coracao" cor={CHOCO} cor2={salva ? '#FEF0DD' : DET} tamanho={28} />
+    </button>
+  )
+}
+
+/** Cartão da casa. Padrão: foto grande e o texto embaixo. `linha`: miniatura à esquerda. */
+export function CartaoCasa({ casa, linha = false, titulo: H = 'h3', salva, alternar, dist, extra, sizes = '(min-width: 901px) 32vw, 92vw' }) {
+  const [foto] = casa.fotos
+  return (
+    <article className={`gd-casa-c${linha ? ' gd-casa-c--linha' : ''}`}>
+      <Ir tela="casa" id={casa.id} levarFoto>
+        <figure><img src={foto.mini} srcSet={linha ? undefined : `${foto.mini} 600w, ${foto.src} 1200w`} sizes={linha ? undefined : sizes} alt={linha ? '' : foto.alt} loading="lazy" decoding="async" /></figure>
+        <div>
+          <H>{casa.nome}</H>
+          <p className="gd-meta">{casa.tipo} · {casa.bairro}{dist != null ? ` · ${km(dist)}` : ''}</p>
+          {extra || <p className="gd-peca">{APP.peca} <b>{casa.pedir[0][0]}</b></p>}
+        </div>
+      </Ir>
+      {alternar && <Coracao casa={casa} salva={salva} alternar={alternar} />}
     </article>
   )
 }
 
-/** Faixa que desliza com o próximo item aparecendo (manual: celular). */
-export function Faixa({ titulo, desenho, verTudo, children, id }) {
-  return (
-    <section className="gd-faixa" aria-labelledby={id}>
-      <div className="gd-faixa__topo">
-        <h2 id={id} className="gd-h2">{desenho && <IconeSCW nome={desenho} cor={CHOCO} cor2={DET} tamanho={26} />}{titulo}</h2>
-        {verTudo && <a className="gd-vertudo" href={verTudo} onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', verTudo); window.dispatchEvent(new PopStateEvent('popstate')) }}>{APP.verTudo}</a>}
-      </div>
-      <div className="gd-faixa__trilho">{children}</div>
-    </section>
-  )
-}
-
-/** Folha (manual §13): sobe de baixo no celular; fecha no botão, tocando fora, Esc ou arrastando. */
+/** Folha (manual §13): sobe de baixo no celular; fecha no botão, tocando fora, no Esc ou arrastando. */
 export function Folha({ titulo, fechar, children, rodape }) {
   const painel = React.useRef(null)
-  const volta = React.useRef(null)
-  const [arrasto, setArrasto] = React.useState(0)
   const inicio = React.useRef(null)
+  const [arrasto, setArrasto] = React.useState(0)
   React.useEffect(() => {
-    volta.current = document.activeElement
-    const t = setTimeout(() => painel.current?.querySelector('.gd-folha__fechar')?.focus(), 30)
+    const volta = document.activeElement
+    const raiz = document.documentElement
+    const rolagem = raiz.style.overflow
+    raiz.style.overflow = 'hidden'
+    painel.current.querySelector('.gd-folha__fechar').focus({ preventScroll: true })
     const tecla = (e) => {
       if (e.key === 'Escape') fechar()
-      if (e.key === 'Tab') {
-        const f = [...painel.current.querySelectorAll('a[href], button:not([disabled]), input')]
-        if (!f.length) return
-        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus() }
-        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus() }
-      }
+      if (e.key !== 'Tab') return
+      const f = [...painel.current.querySelectorAll('a[href], button:not([disabled]), input, select')]
+      const ponta = e.shiftKey ? f[0] : f.at(-1)
+      if (document.activeElement === ponta || !painel.current.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus() }
     }
     document.addEventListener('keydown', tecla)
-    const rolagem = document.documentElement.style.overflow
-    document.documentElement.style.overflow = 'hidden'
-    return () => { clearTimeout(t); document.removeEventListener('keydown', tecla); document.documentElement.style.overflow = rolagem; volta.current?.focus?.() }
+    return () => { document.removeEventListener('keydown', tecla); raiz.style.overflow = rolagem; if (volta?.isConnected) volta.focus({ preventScroll: true }) }
   }, [fechar])
-  const pegar = (e) => { inicio.current = e.clientY; e.currentTarget.setPointerCapture?.(e.pointerId) }
+  const pegar = (e) => { inicio.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId) }
   const mover = (e) => { if (inicio.current != null) setArrasto(Math.max(0, e.clientY - inicio.current)) }
   const soltar = () => { if (arrasto > 110) fechar(); setArrasto(0); inicio.current = null }
   return (
     <div className="gd-folha" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) fechar() }}>
-      <div ref={painel} className="gd-folha__painel" role="dialog" aria-modal="true" aria-label={titulo}
-        style={arrasto ? { transform: `translateY(${arrasto}px)`, transition: 'none' } : undefined}>
-        <div className="gd-folha__alca" onPointerDown={pegar} onPointerMove={mover} onPointerUp={soltar} onPointerCancel={soltar} aria-hidden="true"><span /></div>
+      <div ref={painel} className="gd-folha__painel" role="dialog" aria-modal="true" aria-label={titulo} style={arrasto ? { transform: `translateY(${arrasto}px)`, transition: 'none' } : undefined}>
+        <div className="gd-folha__alca" onPointerDown={pegar} onPointerMove={mover} onPointerUp={soltar} onPointerCancel={soltar} aria-hidden="true" />
         <div className="gd-folha__topo">
-          <h2 className="gd-folha__titulo">{titulo}</h2>
-          <button type="button" className="gd-folha__fechar" onClick={fechar} aria-label={FICHA.fechar}><IconeSCW nome="fechar" cor={CHOCO} tamanho={22} /></button>
+          <h2>{titulo}</h2>
+          <button type="button" className="gd-folha__fechar" onClick={fechar} aria-label={APP.fechar}><IconeSCW nome="fechar" cor={CHOCO} tamanho={24} /></button>
         </div>
         <div className="gd-folha__corpo">{children}</div>
         {rodape && <div className="gd-folha__rodape">{rodape}</div>}
       </div>
     </div>
   )
-}
-
-/** Navegar dentro do Guia sem recarregar (o roteador do site ouve o popstate). */
-export function aoClicarLink(href) {
-  return (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-    e.preventDefault()
-    window.history.pushState(null, '', href)
-    window.dispatchEvent(new PopStateEvent('popstate'))
-  }
 }

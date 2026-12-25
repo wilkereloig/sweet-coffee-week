@@ -1,172 +1,85 @@
-/* Início do Guia: busca, tipos de casa, "Para quê?", aberto agora, roteiros, novas,
-   produtos e notícias. Sem casas, a página é a EmBreve.jsx. */
+/* Casas (a entrada do Guia): a pergunta e a busca, os tipos, as novas, a temporada do momento,
+   as ocasiões e os roteiros. Nada de "aberto agora": horário quem diz é a casa, no Google. */
 import React from 'react'
 import IconeSCW from '../../../components/IconeSCW'
-import { APP, ROTEIROS, PRODUTOS, NOTICIAS, DEMO, NATAL } from '../../../data/conteudo/guia'
-import { link, ir, saudacao, estaAberta } from '../nucleo'
-import { CartaoCasa, Faixa, CHOCO, DET, aoClicarLink, tocarGesto } from '../partes'
+import { APP, INICIO as T, TIPOS, OCASIOES, TEMPORADA } from '../../../data/conteudo/guiaApp'
+import { temporadaDeHoje, diaMes, semMovimento } from '../nucleo'
+import { Acao, CartaoCasa, Ir, CHOCO, DET } from '../partes'
 
-function Busca() {
-  const [t, setT] = React.useState('')
+/** Computador: quatro casas por vez, com setas. Celular: uma embaixo da outra. */
+function Novas({ casas, total, lista, alternar }) {
+  const trilho = React.useRef(null)
+  const [ponta, setPonta] = React.useState('inicio')
+  const ler = () => { const t = trilho.current; setPonta(t.scrollLeft < 8 ? 'inicio' : t.scrollLeft > t.scrollWidth - t.clientWidth - 8 ? 'fim' : '') }
+  const andar = (d) => trilho.current.scrollBy({ left: d * trilho.current.clientWidth, behavior: semMovimento() ? 'instant' : 'smooth' })
   return (
-    <form className="gd-busca" role="search" onSubmit={(e) => { e.preventDefault(); ir('explorar', { q: t }) }}>
-      <IconeSCW nome="busca" cor={CHOCO} tamanho={22} />
-      <input type="search" value={t} onChange={(e) => setT(e.target.value)} placeholder={APP.busca} aria-label={APP.busca} enterKeyHint="search" />
-    </form>
-  )
-}
-
-function Categorias() {
-  return (
-    <section className="gd-cats" aria-labelledby="gd-cats-t">
-      <h2 id="gd-cats-t" className="gd-h2 gd-sr">{APP.categorias.titulo}</h2>
-      <ul className="gd-cats__trilho">
-        {APP.categorias.lista.map((c) => {
-          const href = link('explorar', { tipo: c.id })
-          return (
-            <li key={c.id}>
-              <a href={href} onClick={aoClicarLink(href)} onPointerDown={tocarGesto} className="gd-cat ic-anima">
-                <span className="gd-cat__ic"><IconeSCW nome={c.desenho} cor={CHOCO} cor2={DET} tamanho={34} /></span>
-                <span className="gd-cat__nome">{c.id}</span>
-              </a>
-            </li>
-          )
-        })}
+    <section className="gd-novas" aria-labelledby="gd-novas-t">
+      <div className="gd-cab">
+        <h2 id="gd-novas-t">{T.novas}</h2>
+        <Ir tela="explorar" className="gd-lk">{APP.verTodas(total)}</Ir>
+        <div className="gd-setas">
+          <button type="button" aria-label={T.anterior} disabled={ponta === 'inicio'} onClick={() => andar(-1)}><IconeSCW nome="seta-esquerda" cor="currentColor" tamanho={22} /></button>
+          <button type="button" aria-label={T.proxima} disabled={ponta === 'fim'} onClick={() => andar(1)}><IconeSCW nome="seta-direita" cor="currentColor" tamanho={22} /></button>
+        </div>
+      </div>
+      <ul ref={trilho} className="gd-trilho" onScroll={ler}>
+        {casas.map((c) => <li key={c.id}><CartaoCasa casa={c} salva={lista.includes(c.id)} alternar={alternar} sizes="(min-width: 901px) 23vw, 92vw" /></li>)}
       </ul>
+      <Acao tela="explorar" desenho="vitrine" className="gd-novas__todas">{APP.verTodas(total)}</Acao>
     </section>
-  )
-}
-
-// Fundo claro (amarelo, ciano) pede texto chocolate; o creme não lê.
-const CREME = '#FEF0DD'
-const CLARAS = ['#FDBB1A', '#01AFCC']
-
-function Ocasioes() {
-  return (
-    <section className="gd-ocas" aria-labelledby="gd-ocas-t">
-      <h2 id="gd-ocas-t" className="gd-h2"><IconeSCW nome="festa" cor={CHOCO} cor2={DET} tamanho={26} />{APP.ocasioes.titulo}</h2>
-      <ul className="gd-ocas__grade">
-        {APP.ocasioes.lista.map((o) => {
-          const href = o.id === 'Natal' ? link('natal') : link('explorar', { para: o.id })
-          return (
-            <li key={o.id}>
-              <a href={href} onClick={aoClicarLink(href)} onPointerDown={tocarGesto} className="gd-oca ic-anima" style={{ '--gd-oca': o.cor, '--gd-oca-txt': CLARAS.includes(o.cor) ? CHOCO : CREME }}>
-                <IconeSCW nome={o.desenho} cor={CLARAS.includes(o.cor) ? CHOCO : CREME} cor2={CLARAS.includes(o.cor) ? CHOCO : CREME} tamanho={30} />
-                <span>{o.id}</span>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )
-}
-
-function Roteiros({ roteiros, casas }) {
-  const porId = Object.fromEntries(casas.map((c) => [c.id, c]))
-  return (
-    <Faixa id="gd-rot-t" titulo={ROTEIROS.titulo} desenho="trajeto">
-      {roteiros.map((r) => (
-        <article key={r.id} className="gd-rot">
-          <div className="gd-rot__fotos" aria-hidden="true">
-            {r.casas.slice(0, 3).map((id) => <img key={id} src={porId[id]?.foto.mini} alt="" loading="lazy" />)}
-          </div>
-          <h3 className="gd-rot__nome">{r.nome}</h3>
-          <p className="gd-rot__txt">{r.resumo}</p>
-          <ol className="gd-rot__paradas">
-            {r.casas.map((id, i) => {
-              const href = link('casa', { id })
-              return <li key={id}><span className="gd-rot__n">{i + 1}</span><a href={href} onClick={aoClicarLink(href)}>{porId[id]?.nome}</a></li>
-            })}
-          </ol>
-        </article>
-      ))}
-    </Faixa>
-  )
-}
-
-function Produtos({ produtos, casas }) {
-  const porId = Object.fromEntries(casas.map((c) => [c.id, c]))
-  return (
-    <Faixa id="gd-prod-t" titulo={PRODUTOS.titulo} desenho="fatia-de-torta">
-      {produtos.map((p) => {
-        const href = link('casa', { id: p.casa })
-        return (
-          <a key={p.id} href={href} onClick={aoClicarLink(href)} className="gd-prod">
-            <span className="gd-prod__foto"><img src={p.foto.mini} alt={p.alt} loading="lazy" /></span>
-            <span className="gd-prod__nome">{p.nome}</span>
-            <span className="gd-prod__casa">{porId[p.casa]?.nome}</span>
-          </a>
-        )
-      })}
-    </Faixa>
-  )
-}
-
-function Noticias({ noticias }) {
-  return (
-    <section className="gd-noticias" aria-labelledby="gd-not-t">
-      <h2 id="gd-not-t" className="gd-h2"><IconeSCW nome="imprensa" cor={CHOCO} cor2={DET} tamanho={26} />{NOTICIAS.titulo}</h2>
-      <ul>
-        {noticias.map((n) => (
-          <li key={n.titulo}><span className="gd-noticias__data">{n.data}</span><strong>{n.titulo}</strong><span>{n.texto}</span></li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-function ChamadaNatal() {
-  const href = link('natal')
-  return (
-    <a href={href} onClick={aoClicarLink(href)} className="gd-natal-chamada">
-      <IconeSCW nome="arvore-natal" cor={CREME} cor2="#FDBB1A" tamanho={48} />
-      <span><strong>{NATAL.chamada}</strong><span>{NATAL.chamadaTexto}</span></span>
-      <IconeSCW nome="seta-direita" cor={CREME} tamanho={24} />
-    </a>
-  )
-}
-
-function CartaoSobre() {
-  const href = link('sobre')
-  return (
-    <a href={href} onClick={aoClicarLink(href)} className="gd-sobre-cartao">
-      <IconeSCW nome="guia-docura" cor="#FEF0DD" cor2={DET} tamanho={44} />
-      <span><strong>{APP.sobre.titulo}</strong><span>{APP.sobre.texto}</span></span>
-      <IconeSCW nome="seta-direita" cor="#FEF0DD" tamanho={22} />
-    </a>
   )
 }
 
 export default function Inicio({ dados, lista, alternar }) {
-  const { casas, roteiros, produtos, noticias } = dados
-  const abertas = casas.filter(estaAberta)
-  const novas = casas.filter((c) => c.selos.includes('nova'))
+  const casa = (id) => dados.casas.find((c) => c.id === id)
+  const temporada = temporadaDeHoje(dados.temporadas)
   return (
-    <div className="gd-tela gd-inicio">
-      <header className="gd-ola">
-        <p className="gd-ola__oi">{saudacao()}</p>
-        <h1 className="gd-h1">{APP.pergunta}</h1>
-        <Busca />
-      </header>
-      {casas.some((c) => c.natal) && <ChamadaNatal />}
-      <Categorias />
-      <Ocasioes />
-      {abertas.length > 0 && (
-        <Faixa id="gd-ab-t" titulo={APP.abertoPerto} desenho="relogio" verTudo={link('explorar', { aberto: 1 })}>
-          {abertas.map((c) => <CartaoCasa key={c.id} casa={c} salva={lista.includes(c.id)} alternar={alternar} />)}
-        </Faixa>
+    <div className="gd-inicio">
+      <div className="gd-abre">
+        <h1>{T.titulo}</h1>
+        <Ir tela="explorar" params={{ foco: 1 }} className="gd-busca"><IconeSCW nome="busca" cor={CHOCO} cor2={DET} tamanho={24} /><span>{APP.buscar}</span></Ir>
+        <nav className="gd-tipos" aria-label={T.tipos}>
+          {TIPOS.map((t) => <Ir key={t.id} tela="explorar" params={{ tipo: t.id }} className="ic-anima"><IconeSCW nome={t.desenho} cor={CHOCO} cor2={DET} tamanho={34} />{t.id}</Ir>)}
+        </nav>
+      </div>
+
+      <Novas casas={dados.novas.map(casa)} total={dados.casas.length} lista={lista} alternar={alternar} />
+
+      {temporada && (
+        <section className={`gd-temp gd-cor--${temporada.cor}`} aria-labelledby="gd-temp-t">
+          <div className="gd-temp__txt">
+            <h2 id="gd-temp-t">{temporada.nome}</h2>
+            <p>{temporada.resumo}</p>
+            <ul>{temporada.itens.slice(0, 3).map((i) => <li key={i.nome}><b>{i.nome}</b><span>{casa(i.casa).nome}</span>{i.ate && <span className="gd-temp__ate">{TEMPORADA.ate(diaMes(i.ate))}</span>}</li>)}</ul>
+            <Acao tela="temporada" tipo="creme" desenho={temporada.desenho}>{T.verTemporada}</Acao>
+          </div>
+          <img src={temporada.foto.src} alt={temporada.foto.alt} loading="lazy" decoding="async" />
+        </section>
       )}
-      {roteiros.length > 0 && <Roteiros roteiros={roteiros} casas={casas} />}
-      {novas.length > 0 && (
-        <Faixa id="gd-nov-t" titulo={APP.novas} desenho="novo" verTudo={link('explorar', { selo: 'nova' })}>
-          {novas.map((c) => <CartaoCasa key={c.id} casa={c} salva={lista.includes(c.id)} alternar={alternar} />)}
-        </Faixa>
-      )}
-      {produtos.length > 0 && <Produtos produtos={produtos} casas={casas} />}
-      {noticias.length > 0 && <Noticias noticias={noticias} />}
-      <CartaoSobre />
-      {dados.demo && <p className="gd-demo-nota">{DEMO.faixa}</p>}
+
+      <section className="gd-quando" aria-labelledby="gd-quando-t">
+        <h2 id="gd-quando-t">{T.paraQue}</h2>
+        <ul>{OCASIOES.map((o) => <li key={o.id}><Ir tela="explorar" params={{ para: o.id }} className="ic-anima"><IconeSCW nome={o.desenho} cor={CHOCO} cor2={DET} tamanho={44} /><span>{o.id}</span></Ir></li>)}</ul>
+      </section>
+
+      <section className="gd-roteiros" aria-labelledby="gd-rot-t">
+        <h2 id="gd-rot-t">{T.roteiros}</h2>
+        <ul>{dados.roteiros.map((r) => (
+          <li key={r.id}>
+            <Ir tela="roteiro" id={r.id}>
+              <span className="gd-roteiros__fotos">{r.casas.map((id) => <img key={id} src={casa(id).fotos[0].mini} alt="" loading="lazy" decoding="async" />)}</span>
+              <h3>{r.nome}</h3>
+              <p>{r.resumo}</p>
+            </Ir>
+          </li>
+        ))}</ul>
+      </section>
+
+      <section className="gd-prova" aria-labelledby="gd-prova-t">
+        <h2 id="gd-prova-t">{T.prova.titulo}</h2>
+        <p>{T.prova.texto}</p>
+        <Acao tela="como-avaliamos" desenho="avaliacao">{T.prova.botao}</Acao>
+      </section>
     </div>
   )
 }

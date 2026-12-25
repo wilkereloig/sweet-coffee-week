@@ -6,10 +6,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import IconeSCW from '../../components/IconeSCW'
-import { APP } from '../../data/conteudo/guia'
-import { estaAberta } from './nucleo'
-
-const DESENHO = Object.fromEntries(APP.categorias.lista.map((c) => [c.id, c.desenho]))
+import { TIPO } from '../../data/conteudo/guiaApp'
 
 const CHAVE = import.meta.env.VITE_GOOGLE_MAPS_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
@@ -37,7 +34,8 @@ function carregarGoogle() {
 
 const umaVez = (fazer) => { let ultimo = 0; return () => { const t = performance.now(); if (t - ultimo < 400) return; ultimo = t; fazer() } }
 
-export default function MapaGoogle({ casas, selecionada, realce, aoSelecionar, foco, aoFalhar, eu }) {
+/* `todas` cria os pinos uma vez só (cada mapa aberto é cobrado pelo Google); `casas` diz quais aparecem. */
+export default function MapaGoogle({ todas, casas, selecionada, realce, aoSelecionar, aoFalhar, eu }) {
   const caixa = React.useRef(null)
   const mapa = React.useRef(null)
   const marcadores = React.useRef(new Map())
@@ -61,13 +59,13 @@ export default function MapaGoogle({ casas, selecionada, realce, aoSelecionar, f
       const densidade = () => caixa.current?.classList.toggle('is-longe', (m.getZoom() ?? 12) < 14)
       m.addListener('zoom_changed', densidade)
       densidade()
-      casas.forEach((c) => {
+      todas.forEach((c) => {
         // Pino = selo redondo com o ícone do tipo da casa; o nome aparece quando escolhida.
         const el = document.createElement('span')
-        el.className = `gd-pin${estaAberta(c) ? ' is-aberta' : ''}`
+        el.className = 'gd-pin'
         const raiz = createRoot(el)
-        raiz.render(<><span className="gd-pin__selo"><IconeSCW nome={DESENHO[c.tipo] || 'guia-docura'} cor="#FEF0DD" cor2="#FEF0DD" tamanho={20} /></span><span className="gd-pin__nome">{c.nome}</span></>)
-        const mk = new AdvancedMarkerElement({ map: m, position: { lat: c.lat, lng: c.lng }, content: el, title: `${c.nome}, ${c.bairro}`, gmpClickable: true })
+        raiz.render(<><span className="gd-pin__selo"><IconeSCW nome={TIPO[c.tipo]?.desenho || 'guia-docura'} cor="#FEF0DD" cor2="#FDBB1A" tamanho={22} /></span><span className="gd-pin__nome">{c.nome}</span></>)
+        const mk = new AdvancedMarkerElement({ map: null, position: { lat: c.lat, lng: c.lng }, content: el, title: `${c.nome}, ${c.bairro}`, gmpClickable: true })
         const tocar = umaVez(() => aoSelecionar(c.id))
         mk.addListener('click', tocar)
         mk.addEventListener?.('gmp-click', tocar)
@@ -85,7 +83,7 @@ export default function MapaGoogle({ casas, selecionada, realce, aoSelecionar, f
       marcadores.current.clear()
       avisarFalha = null
     }
-  }, [casas, aoSelecionar, aoFalhar])
+  }, [todas, aoSelecionar, aoFalhar])
 
   // Realce (mouse sobre o cartão, no computador) acende o pino sem mexer no mapa; escolher centraliza.
   React.useEffect(() => {
@@ -97,21 +95,24 @@ export default function MapaGoogle({ casas, selecionada, realce, aoSelecionar, f
   }, [realce, selecionada, pronto])
 
   React.useEffect(() => {
-    const c = casas.find((x) => x.id === selecionada)
+    const c = todas.find((x) => x.id === selecionada)
     if (c && mapa.current) mapa.current.panTo({ lat: c.lat, lng: c.lng })
-  }, [selecionada, casas, pronto])
+  }, [selecionada, todas, pronto])
 
+  // Mudou o grupo (cidade ou minha lista): mostra só os pinos dele e enquadra todos.
+  const chave = casas.map((c) => c.id).sort().join()
   React.useEffect(() => {
     const m = mapa.current
     const g = window.google?.maps
-    if (!m || !g || !foco) return
-    const alvo = casas.filter((c) => c.cidade === foco)
+    if (!m || !g || !pronto) return
+    const ids = new Set(chave.split(','))
+    marcadores.current.forEach(({ mk }, id) => { mk.map = ids.has(id) ? m : null })
+    const alvo = todas.filter((c) => ids.has(c.id))
     if (!alvo.length) return
     const b = new g.LatLngBounds()
     alvo.forEach((c) => b.extend({ lat: c.lat, lng: c.lng }))
-    // Celular: folga embaixo para a faixa de casas e em cima para os botões. Computador: a lista fica fora do mapa.
-    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, window.matchMedia('(max-width: 900px)').matches ? { top: 72, right: 32, bottom: 170, left: 32 } : 64)
-  }, [foco, casas, pronto])
+    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, 48)
+  }, [chave, todas, pronto])
 
   React.useEffect(() => {
     const m = mapa.current

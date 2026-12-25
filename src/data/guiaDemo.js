@@ -1,218 +1,202 @@
 /* ============================================================================
-   GUIA DA DOÇURA · DEMONSTRAÇÃO (Wilker, 15/12/2026)
-   TUDO AQUI É FICTÍCIO: casas, endereços, horários, avaliações, notícias e fotos
-   (fotos geradas por IA para a demonstração, em public/images/guia-demo/).
-   Só aparece com `?demo` no endereço, com a faixa "Demonstração" na tela.
-   Nunca usar como dado real (A4). Quando a primeira casa real entrar, os dados
-   reais vêm do banco/painel, não deste arquivo.
+   GUIA DA DOÇURA · DEMONSTRAÇÃO (Wilker, 15/12/2026; refeita em 24/12)
+   TUDO AQUI É FICTÍCIO: casas, endereços, textos, prazos e fotos (geradas por IA para a
+   demonstração, em public/images/guia-demo/). Só aparece com `?demo` no endereço, sempre
+   com a faixa "Casas fictícias" na tela. Nunca usar como dado real (A4). Quando a
+   primeira casa real entrar, os dados vêm do banco/painel, não deste arquivo.
+   Sem horário e sem preço de propósito: mudam toda hora, a casa informa no Google.
    ========================================================================= */
+const F = (nome, alt) => ({ src: `/images/guia-demo/${nome}.webp`, mini: `/images/guia-demo/${nome}-600.webp`, alt })
 
-/* Fotos: 11 geradas pela API da OpenAI e 10 pelo Gemini (15/12/2026), todas fictícias. */
-const F = (nome) => ({ src: `/images/guia-demo/${nome}.webp`, mini: `/images/guia-demo/${nome}-600.webp` })
-
-export const CASAS_DEMO = [
+/* pedir = [o que pedir, ícone] · selos = potiguar, nova, festival (conteudo/guiaApp.js) */
+const casas = [
   {
-    id: 'mare-mansa', nome: 'Maré Mansa Doceria', tipo: 'Doceria', bairro: 'Ponta Negra', cidade: 'Natal',
-    lat: -5.8789, lng: -35.1752, foto: F('casa-mare-mansa'), alt: 'Fatia de torta de cocada queimada no balcão de uma doceria com azulejo azul',
-    pedir: ['Torta de cocada queimada', 'Cocada de forno', 'Café coado'],
-    ocasioes: ['Café da tarde', 'Presente'], restricoes: [], selos: ['potiguar'],
+    id: 'mare-mansa', nome: 'Maré Mansa Doceria', tipo: 'Doceria', bairro: 'Ponta Negra', cidade: 'Natal', endereco: 'Rua Fictícia das Ondas, 120', lat: -5.8789, lng: -35.1752,
+    fotos: [F('casa-mare-mansa', 'Fatia de torta de cocada queimada no balcão de uma doceria com azulejo azul'), F('produto-torta-cocada', 'Torta de cocada queimada inteira, com uma fatia retirada')],
     porque: 'Doceria pequena, de balcão, que faz poucas coisas e faz bem. A torta de cocada queimada tem a massa fina e o coco tostado na hora certa, sem açúcar demais.',
-    horas: { dias: [2, 3, 4, 5, 6, 0], abre: 13, fecha: 20 }, encomenda: true, ambiente: ['Balcão', 'Para sentar'],
-    horario: 'Terça a domingo, 13h às 20h', endereco: 'Rua Fictícia das Ondas, 120',
+    pedir: [['Torta de cocada queimada', 'fatia-de-torta'], ['Cocada de forno', 'coco'], ['Café coado', 'coador']],
+    ocasioes: ['Café da tarde', 'Presente'], restricoes: [], ambiente: ['Balcão', 'Para sentar'], selos: ['potiguar'], encomenda: true,
   },
   {
-    id: 'areia-fina', nome: 'Café Areia Fina', tipo: 'Cafeteria', bairro: 'Petrópolis', cidade: 'Natal',
-    lat: -5.7905, lng: -35.1963, foto: F('casa-areia-fina'), alt: 'Espresso tônica com gelo e fatia de bolo de milho numa bancada clara',
-    pedir: ['Espresso tônica de caju', 'Bolo de milho cremoso'],
-    ocasioes: ['Café da tarde', 'Café da manhã'], restricoes: ['Sem lactose'], selos: ['nova'],
+    id: 'areia-fina', nome: 'Café Areia Fina', tipo: 'Cafeteria', bairro: 'Petrópolis', cidade: 'Natal', endereco: 'Avenida Exemplo, 455', lat: -5.7905, lng: -35.1963,
+    fotos: [F('casa-areia-fina', 'Espresso tônica com gelo e fatia de bolo de milho numa bancada clara')],
     porque: 'Abriu este ano e já acerta no café: grão torrado em Natal, extração cuidadosa e um bolo de milho que pede a segunda fatia.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 8, fecha: 19 }, encomenda: false, ambiente: ['Para sentar', 'Wi-fi'],
-    horario: 'Segunda a sábado, 8h às 19h', endereco: 'Avenida Exemplo, 455',
+    pedir: [['Espresso tônica de caju', 'cafe-gelado'], ['Bolo de milho cremoso', 'bolo']],
+    ocasioes: ['Café da tarde', 'Café da manhã'], restricoes: ['Sem lactose'], ambiente: ['Para sentar', 'Wi-fi'], selos: ['nova'], encomenda: false,
   },
   {
-    id: 'dona-celeste', nome: 'Confeitaria Dona Celeste', tipo: 'Confeitaria', bairro: 'Tirol', cidade: 'Natal',
-    lat: -5.7978, lng: -35.2057, foto: F('casa-dona-celeste'), alt: 'Bolo de chocolate com ganache e morangos numa boleira de vidro',
-    pedir: ['Bolo de chocolate com ganache', 'Torta de morango', 'Brigadeiro de colher'],
-    ocasioes: ['Aniversário', 'Encomenda'], restricoes: [], selos: ['festival'],
+    id: 'dona-celeste', nome: 'Confeitaria Dona Celeste', tipo: 'Confeitaria', bairro: 'Tirol', cidade: 'Natal', endereco: 'Rua Modelo, 78', lat: -5.7978, lng: -35.2057,
+    fotos: [F('casa-dona-celeste', 'Bolo de chocolate com ganache e morangos numa boleira de vidro'), F('produto-bolo-celeste', 'Bolo de chocolate inteiro com ganache e morangos')],
     porque: 'Confeitaria de família, de encomenda. O bolo de chocolate é úmido de verdade e a ganache não esconde o sabor do cacau.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 9, fecha: 18 }, encomenda: true, ambiente: ['Balcão'],
-    horario: 'Segunda a sábado, 9h às 18h', endereco: 'Rua Modelo, 78',
+    pedir: [['Bolo de chocolate com ganache', 'bolo-andares'], ['Torta de morango', 'fatia-de-torta'], ['Brigadeiro de colher', 'brigadeiro']],
+    ocasioes: ['Aniversário', 'Encomenda'], restricoes: [], ambiente: ['Balcão'], selos: ['festival'], encomenda: true,
   },
   {
-    id: 'bolos-da-vila', nome: 'Bolos da Vila', tipo: 'Bolos', bairro: 'Pipa', cidade: 'Tibau do Sul',
-    lat: -6.2287, lng: -35.0466, foto: F('casa-bolos-da-vila'), alt: 'Bolo de macaxeira com coco numa mesa de varanda com toalha de chita',
-    pedir: ['Bolo de macaxeira com coco', 'Bolo de rolo de goiaba'],
-    ocasioes: ['Café da tarde', 'Encomenda'], restricoes: ['Sem glúten'], selos: ['potiguar'],
+    id: 'bolos-da-vila', nome: 'Bolos da Vila', tipo: 'Bolos', bairro: 'Pipa', cidade: 'Tibau do Sul', endereco: 'Beco Inventado, 9', lat: -6.2287, lng: -35.0466,
+    fotos: [F('casa-bolos-da-vila', 'Bolo de macaxeira com coco numa mesa de varanda com toalha de chita'), F('produto-bolo-macaxeira', 'Bolo de macaxeira com coco, com uma fatia cortada')],
     porque: 'Varanda de casa, bolo saindo do forno a tarde inteira. A macaxeira vem de produtor da região e o bolo é sem glúten por natureza.',
-    horas: { dias: [0, 1, 2, 3, 4, 5, 6], abre: 14, fecha: 21 }, encomenda: true, ambiente: ['Ao ar livre', 'Pet friendly'],
-    horario: 'Todos os dias, 14h às 21h', endereco: 'Beco Inventado, 9',
+    pedir: [['Bolo de macaxeira com coco', 'bolo'], ['Bolo de rolo de goiaba', 'bolo-de-rolo']],
+    ocasioes: ['Café da tarde', 'Encomenda'], restricoes: ['Sem glúten'], ambiente: ['Ao ar livre', 'Pet friendly'], selos: ['potiguar'], encomenda: true,
   },
   {
-    id: 'atelie-cajui', nome: 'Ateliê Cajuí', tipo: 'Doceria', bairro: 'Lagoa Nova', cidade: 'Natal',
-    lat: -5.8222, lng: -35.2113, foto: F('casa-atelie-cajui'), alt: 'Caixa de presente aberta com brigadeiros cobertos de castanha de caju',
-    pedir: ['Brigadeiro de castanha de caju', 'Caixa presente com 12'],
-    ocasioes: ['Presente', 'Aniversário', 'Encomenda'], restricoes: ['Vegano'], selos: ['nova', 'potiguar'],
+    id: 'atelie-cajui', nome: 'Ateliê Cajuí', tipo: 'Doceria', bairro: 'Lagoa Nova', cidade: 'Natal', endereco: 'Rua da Demonstração, 301', lat: -5.8222, lng: -35.2113,
+    fotos: [F('casa-atelie-cajui', 'Caixa de presente aberta com brigadeiros cobertos de castanha de caju')],
     porque: 'Doce fino com ingrediente daqui. A castanha de caju aparece em quase tudo, e a linha vegana não fica devendo à tradicional.',
-    horas: { dias: [2, 3, 4, 5, 6], abre: 10, fecha: 19 }, encomenda: true, ambiente: ['Balcão'],
-    horario: 'Terça a sábado, 10h às 19h', endereco: 'Rua da Demonstração, 301',
+    pedir: [['Brigadeiro de castanha de caju', 'brigadeiro'], ['Caixa presente com 12', 'caixa-bolo']],
+    ocasioes: ['Presente', 'Aniversário', 'Encomenda'], restricoes: ['Vegano'], ambiente: ['Balcão'], selos: ['nova', 'potiguar'], encomenda: true,
   },
   {
-    id: 'torra-do-sertao', nome: 'Torra do Sertão', tipo: 'Cafeteria', bairro: 'Candelária', cidade: 'Natal',
-    lat: -5.8410, lng: -35.2135, foto: F('casa-torra-do-sertao'), alt: 'Xícara de café coado e queijadinhas num balcão de madeira com sacos de café',
-    pedir: ['Café coado no pano', 'Queijadinha'],
-    ocasioes: ['Café da manhã', 'Café da tarde'], restricoes: [], selos: ['festival', 'potiguar'],
+    id: 'torra-do-sertao', nome: 'Torra do Sertão', tipo: 'Cafeteria', bairro: 'Candelária', cidade: 'Natal', endereco: 'Avenida de Teste, 1020', lat: -5.841, lng: -35.2135,
+    fotos: [F('casa-torra-do-sertao', 'Xícara de café coado e queijadinhas num balcão de madeira com sacos de café')],
     porque: 'Torra o próprio café e serve no coador de pano, como em casa de vó. A queijadinha é a melhor companhia do coado.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 7, fecha: 18 }, encomenda: false, ambiente: ['Para sentar', 'Wi-fi'],
-    horario: 'Segunda a sábado, 7h às 18h', endereco: 'Avenida de Teste, 1020',
+    pedir: [['Café coado no pano', 'coador'], ['Queijadinha', 'docinho-forminha']],
+    ocasioes: ['Café da manhã', 'Café da tarde'], restricoes: [], ambiente: ['Para sentar', 'Wi-fi'], selos: ['festival', 'potiguar'], encomenda: false,
   },
   {
-    id: 'padoca-ribeira', nome: 'Padoca Ribeira', tipo: 'Padaria', bairro: 'Ribeira', cidade: 'Natal',
-    lat: -5.7783, lng: -35.2009, foto: F('casa-padoca-ribeira'), alt: 'Bandeja de sonhos com açúcar no balcão de uma padaria antiga',
-    pedir: ['Sonho de doce de leite', 'Pão doce trançado'],
-    ocasioes: ['Café da manhã'], restricoes: [], selos: ['festival'],
-    porque: 'Padaria antiga do centro histórico. O sonho sai quente às 7h e o recheio vai até a ponta.',
-    horas: { dias: [0, 1, 2, 3, 4, 5, 6], abre: 6, fecha: 12 }, encomenda: true, ambiente: ['Balcão'],
-    horario: 'Todos os dias, 6h às 12h', endereco: 'Rua Imaginária, 44',
+    id: 'padoca-ribeira', nome: 'Padoca Ribeira', tipo: 'Padaria', bairro: 'Ribeira', cidade: 'Natal', endereco: 'Rua Imaginária, 44', lat: -5.7783, lng: -35.2009,
+    fotos: [F('casa-padoca-ribeira', 'Bandeja de sonhos com açúcar no balcão de uma padaria antiga')],
+    porque: 'Padaria antiga do centro histórico. O sonho sai quente de manhã cedo e o recheio vai até a ponta.',
+    pedir: [['Sonho de doce de leite', 'donut'], ['Pão doce trançado', 'pao-frances']],
+    ocasioes: ['Café da manhã'], restricoes: [], ambiente: ['Balcão'], selos: ['festival'], encomenda: true,
   },
   {
-    id: 'gelato-ventania', nome: 'Gelato Ventania', tipo: 'Sorveteria', bairro: 'Capim Macio', cidade: 'Natal',
-    lat: -5.8593, lng: -35.1990, foto: F('casa-gelato-ventania'), alt: 'Casquinha com sorvete de mangaba e de cajá diante de uma vitrine de sorvetes',
-    pedir: ['Sorvete de mangaba', 'Sorvete de cajá'],
-    ocasioes: ['Café da tarde', 'Presente'], restricoes: ['Sem lactose', 'Vegano'], selos: ['nova', 'potiguar'],
+    id: 'gelato-ventania', nome: 'Gelato Ventania', tipo: 'Sorveteria', bairro: 'Capim Macio', cidade: 'Natal', endereco: 'Rua Simulada, 610', lat: -5.8593, lng: -35.199,
+    fotos: [F('casa-gelato-ventania', 'Casquinha com sorvete de mangaba e de cajá diante de uma vitrine de sorvetes')],
     porque: 'Sorvete feito com fruta do Nordeste no ponto certo. Os de fruta são todos sem leite, e a mangaba é a razão da visita.',
-    horas: { dias: [0, 1, 2, 3, 4, 5, 6], abre: 12, fecha: 22 }, encomenda: false, ambiente: ['Para sentar', 'Pet friendly'],
-    horario: 'Todos os dias, 12h às 22h', endereco: 'Rua Simulada, 610',
+    pedir: [['Sorvete de mangaba', 'sorvete'], ['Sorvete de cajá', 'taca-sorvete']],
+    ocasioes: ['Café da tarde', 'Presente'], restricoes: ['Sem lactose', 'Vegano'], ambiente: ['Para sentar', 'Pet friendly'], selos: ['nova', 'potiguar'], encomenda: false,
   },
   {
-    id: 'flor-de-sal', nome: 'Brigaderia Flor de Sal', tipo: 'Doceria', bairro: 'Tirol', cidade: 'Natal',
-    lat: -5.7952, lng: -35.2010, foto: F('casa-brigaderia'), alt: 'Brigadeiros gourmet em forminhas sobre uma bancada de mármore claro',
-    pedir: ['Brigadeiro de flor de sal', 'Brigadeiro de café', 'Caixa com 9'],
-    ocasioes: ['Aniversário', 'Presente', 'Encomenda', 'Casamento'], restricoes: [], selos: ['festival'],
+    id: 'flor-de-sal', nome: 'Brigaderia Flor de Sal', tipo: 'Doceria', bairro: 'Tirol', cidade: 'Natal', endereco: 'Rua Fictícia do Brigadeiro, 210', lat: -5.7952, lng: -35.201,
+    fotos: [F('casa-brigaderia', 'Brigadeiros gourmet em forminhas sobre uma bancada de mármore claro')],
     porque: 'Brigadeiro de verdade, enrolado na hora, com chocolate bom e o ponto certo. O de flor de sal equilibra o doce e vicia.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 10, fecha: 19 }, encomenda: true, ambiente: ['Balcão'],
-    horario: 'Segunda a sábado, 10h às 19h', endereco: 'Rua Fictícia do Brigadeiro, 210',
+    pedir: [['Brigadeiro de flor de sal', 'brigadeiro'], ['Brigadeiro de café', 'brigadeiro'], ['Caixa com 9', 'caixa-bolo']],
+    ocasioes: ['Aniversário', 'Presente', 'Encomenda', 'Casamento'], restricoes: [], ambiente: ['Balcão'], selos: ['festival'], encomenda: true,
   },
   {
-    id: 'tapioca-do-alto', nome: 'Tapiocaria do Alto', tipo: 'Tapiocaria', bairro: 'Alecrim', cidade: 'Natal',
-    lat: -5.8030, lng: -35.2180, foto: F('casa-tapiocaria'), alt: 'Tapioca recheada de queijo coalho e coco com uma xícara de café coado',
-    pedir: ['Tapioca de coco com queijo coalho', 'Café coado', 'Tapioca de doce de leite'],
-    ocasioes: ['Café da manhã', 'Lanche'], restricoes: ['Sem glúten'], selos: ['potiguar'],
+    id: 'tapioca-do-alto', nome: 'Tapiocaria do Alto', tipo: 'Tapiocaria', bairro: 'Alecrim', cidade: 'Natal', endereco: 'Travessa Exemplo, 33', lat: -5.803, lng: -35.218,
+    fotos: [F('casa-tapiocaria', 'Tapioca recheada de queijo coalho e coco com uma xícara de café coado')],
     porque: 'Goma fresca, chapa quente e recheio generoso. A de coco com queijo coalho é o café da manhã potiguar inteiro num prato.',
-    horas: { dias: [0, 1, 2, 3, 4, 5, 6], abre: 6, fecha: 11 }, encomenda: false, ambiente: ['Para sentar'],
-    horario: 'Todos os dias, 6h às 11h', endereco: 'Travessa Exemplo, 33',
+    pedir: [['Tapioca de coco com queijo coalho', 'tapioca'], ['Café coado', 'coador'], ['Tapioca de doce de leite', 'tapioca']],
+    ocasioes: ['Café da manhã', 'Lanche'], restricoes: ['Sem glúten'], ambiente: ['Para sentar'], selos: ['potiguar'], encomenda: false,
   },
   {
-    id: 'rolo-da-cidade-alta', nome: 'Bolo de Rolo da Cidade Alta', tipo: 'Bolos', bairro: 'Cidade Alta', cidade: 'Natal',
-    lat: -5.7860, lng: -35.2080, foto: F('casa-bolo-de-rolo'), alt: 'Bolo de rolo de goiabada fatiado sobre uma tábua de madeira',
-    pedir: ['Bolo de rolo de goiaba', 'Bolo de rolo de doce de leite'],
-    ocasioes: ['Presente', 'Café da tarde', 'Encomenda'], restricoes: [], selos: ['potiguar'],
+    id: 'rolo-da-cidade-alta', nome: 'Bolo de Rolo da Cidade Alta', tipo: 'Bolos', bairro: 'Cidade Alta', cidade: 'Natal', endereco: 'Rua da Demonstração Antiga, 15', lat: -5.786, lng: -35.208,
+    fotos: [F('casa-bolo-de-rolo', 'Bolo de rolo de goiabada fatiado sobre uma tábua de madeira')],
     porque: 'Camadas finas como papel, enroladas uma a uma. Leva para viagem embalado e chega inteiro.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 8, fecha: 17 }, encomenda: true, ambiente: ['Balcão'],
-    horario: 'Segunda a sábado, 8h às 17h', endereco: 'Rua da Demonstração Antiga, 15',
+    pedir: [['Bolo de rolo de goiaba', 'bolo-de-rolo'], ['Bolo de rolo de doce de leite', 'bolo-de-rolo']],
+    ocasioes: ['Presente', 'Café da tarde', 'Encomenda'], restricoes: [], ambiente: ['Balcão'], selos: ['potiguar'], encomenda: true,
   },
   {
-    id: 'cacau-do-morcego', nome: 'Chocolateria Ponta do Morcego', tipo: 'Chocolateria', bairro: 'Areia Preta', cidade: 'Natal',
-    lat: -5.7920, lng: -35.1880, foto: F('casa-chocolateria'), alt: 'Bombons e barras de chocolate artesanal sobre papel manteiga',
-    pedir: ['Bombom de caju', 'Barra 70% com castanha'],
-    ocasioes: ['Presente', 'Casamento', 'Natal'], restricoes: ['Vegano'], selos: ['nova', 'potiguar'],
+    id: 'cacau-do-morcego', nome: 'Chocolateria Ponta do Morcego', tipo: 'Chocolateria', bairro: 'Areia Preta', cidade: 'Natal', endereco: 'Avenida Simulada da Praia, 88', lat: -5.792, lng: -35.188,
+    fotos: [F('casa-chocolateria', 'Bombons e barras de chocolate artesanal sobre papel manteiga')],
     porque: 'Chocolate feito do cacau à barra, com recheios de fruta daqui. O bombom de caju é o presente certo para quem vem de fora.',
-    horas: { dias: [2, 3, 4, 5, 6, 0], abre: 11, fecha: 20 }, encomenda: true, ambiente: ['Balcão'],
-    horario: 'Terça a domingo, 11h às 20h', endereco: 'Avenida Simulada da Praia, 88',
+    pedir: [['Bombom de caju', 'docinho-forminha'], ['Barra 70% com castanha', 'barra-chocolate']],
+    ocasioes: ['Presente', 'Casamento'], restricoes: ['Vegano'], ambiente: ['Balcão'], selos: ['nova', 'potiguar'], encomenda: true,
   },
   {
-    id: 'fornada-redinha', nome: 'Fornada da Redinha', tipo: 'Padaria', bairro: 'Redinha', cidade: 'Natal',
-    lat: -5.7570, lng: -35.2140, foto: F('casa-croissant'), alt: 'Croissants e pães de chocolate numa cesta de vime no balcão',
-    pedir: ['Croissant de manteiga', 'Pão de chocolate'],
-    ocasioes: ['Café da manhã', 'Lanche'], restricoes: [], selos: ['nova'],
-    porque: 'Fermentação longa e manteiga de verdade do outro lado da ponte. Chegue cedo: o croissant acaba antes das 10h.',
-    horas: { dias: [2, 3, 4, 5, 6, 0], abre: 6, fecha: 13 }, encomenda: true, ambiente: ['Balcão', 'Ao ar livre'],
-    horario: 'Terça a domingo, 6h às 13h', endereco: 'Rua Inventada do Rio, 7',
+    id: 'fornada-redinha', nome: 'Fornada da Redinha', tipo: 'Padaria', bairro: 'Redinha', cidade: 'Natal', endereco: 'Rua Inventada do Rio, 7', lat: -5.757, lng: -35.214,
+    fotos: [F('casa-croissant', 'Croissants e pães de chocolate numa cesta de vime no balcão')],
+    porque: 'Fermentação longa e manteiga de verdade do outro lado da ponte. Chegue cedo, porque o croissant acaba.',
+    pedir: [['Croissant de manteiga', 'pao-frances'], ['Pão de chocolate', 'pao-frances']],
+    ocasioes: ['Café da manhã', 'Lanche'], restricoes: [], ambiente: ['Balcão', 'Ao ar livre'], selos: ['nova'], encomenda: true,
   },
   {
-    id: 'cuscuz-e-coado', nome: 'Cuscuz & Coado', tipo: 'Cafeteria', bairro: 'Lagoa Seca', cidade: 'Natal',
-    lat: -5.8085, lng: -35.2105, foto: F('casa-cuscuz'), alt: 'Cuscuz com manteiga, ovos e queijo coalho grelhado com café',
-    pedir: ['Cuscuz completo', 'Café coado', 'Bolo de milho'],
-    ocasioes: ['Café da manhã'], restricoes: ['Sem glúten'], selos: ['potiguar', 'festival'],
+    id: 'cuscuz-e-coado', nome: 'Cuscuz & Coado', tipo: 'Cafeteria', bairro: 'Lagoa Seca', cidade: 'Natal', endereco: 'Rua Modelo do Café, 140', lat: -5.8085, lng: -35.2105,
+    fotos: [F('casa-cuscuz', 'Cuscuz com manteiga, ovos e queijo coalho grelhado com café')],
     porque: 'O café da manhã de casa, servido com capricho. Cuscuz no ponto, queijo coalho na chapa e café passado na hora.',
-    horas: { dias: [0, 1, 2, 3, 4, 5, 6], abre: 6, fecha: 12 }, encomenda: false, ambiente: ['Para sentar', 'Pet friendly'],
-    horario: 'Todos os dias, 6h às 12h', endereco: 'Rua Modelo do Café, 140',
+    pedir: [['Cuscuz completo', 'colher'], ['Café coado', 'coador'], ['Bolo de milho', 'bolo']],
+    ocasioes: ['Café da manhã'], restricoes: ['Sem glúten'], ambiente: ['Para sentar', 'Pet friendly'], selos: ['potiguar', 'festival'], encomenda: false,
   },
   {
-    id: 'salgaderia-esquina', nome: 'Salgaderia da Esquina', tipo: 'Salgados', bairro: 'Neópolis', cidade: 'Natal',
-    lat: -5.8700, lng: -35.2120, foto: F('casa-salgados'), alt: 'Coxinhas, empadas e pastéis numa vitrine com um suco de caju',
-    pedir: ['Coxinha de frango com catupiry', 'Empada de camarão', 'Suco de caju'],
-    ocasioes: ['Lanche', 'Aniversário', 'Encomenda'], restricoes: [], selos: ['festival'],
-    porque: 'Salgado frito na hora, massa fina e recheio que aparece. Faz cento para festa com a mesma qualidade do balcão.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 9, fecha: 21 }, encomenda: true, ambiente: ['Balcão', 'Para sentar'],
-    horario: 'Segunda a sábado, 9h às 21h', endereco: 'Avenida de Teste Sul, 900',
-  },
-  {
-    id: 'cafe-raizes', nome: 'Café Raízes', tipo: 'Cafeteria', bairro: 'Nova Descoberta', cidade: 'Natal',
-    lat: -5.8245, lng: -35.2020, foto: F('casa-vegano'), alt: 'Bolo vegano de banana com aveia fatiado num café com plantas',
-    pedir: ['Bolo de banana com aveia', 'Café com leite de castanha'],
-    ocasioes: ['Café da tarde', 'Café da manhã'], restricoes: ['Vegano', 'Sem lactose', 'Sem glúten'], selos: ['nova'],
+    id: 'cafe-raizes', nome: 'Café Raízes', tipo: 'Cafeteria', bairro: 'Nova Descoberta', cidade: 'Natal', endereco: 'Rua Verde Fictícia, 52', lat: -5.8245, lng: -35.202,
+    fotos: [F('casa-vegano', 'Bolo vegano de banana com aveia fatiado num café com plantas')],
     porque: 'Cardápio todo vegetal sem parecer dieta. O bolo de banana é úmido, pouco doce e sai com café de grão local.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 8, fecha: 18 }, encomenda: true, ambiente: ['Para sentar', 'Wi-fi', 'Pet friendly'],
-    horario: 'Segunda a sábado, 8h às 18h', endereco: 'Rua Verde Fictícia, 52',
+    pedir: [['Bolo de banana com aveia', 'bolo'], ['Café com leite de castanha', 'cafe']],
+    ocasioes: ['Café da tarde', 'Café da manhã'], restricoes: ['Vegano', 'Sem lactose', 'Sem glúten'], ambiente: ['Para sentar', 'Wi-fi', 'Pet friendly'], selos: ['nova'], encomenda: true,
   },
   {
-    id: 'casa-pinha', nome: 'Casa Pinha Confeitaria', tipo: 'Confeitaria', bairro: 'Capim Macio', cidade: 'Natal',
-    lat: -5.8560, lng: -35.2060, foto: F('casa-panetone'), alt: 'Panetone artesanal aberto numa mesa com pinhas e luzes de Natal',
-    pedir: ['Panetone de frutas', 'Chocotone', 'Torta natalina'],
-    ocasioes: ['Natal', 'Presente', 'Encomenda'], restricoes: [], selos: ['festival'],
-    porque: 'Panetone de fermentação natural, macio e perfumado. Em dezembro, encomende com antecedência.',
-    horas: { dias: [1, 2, 3, 4, 5, 6], abre: 9, fecha: 19 }, encomenda: true, ambiente: ['Balcão', 'Para sentar'],
-    horario: 'Segunda a sábado, 9h às 19h', endereco: 'Rua Simulada do Natal, 25',
+    id: 'casa-pinha', nome: 'Casa Pinha Confeitaria', tipo: 'Confeitaria', bairro: 'Capim Macio', cidade: 'Natal', endereco: 'Rua Simulada do Natal, 25', lat: -5.856, lng: -35.206,
+    fotos: [F('casa-panetone', 'Panetone artesanal aberto numa mesa com pinhas e luzes de Natal')],
+    porque: 'Panetone de fermentação natural, macio e perfumado. Tem o ano inteiro, e em dezembro a fila é grande.',
+    pedir: [['Panetone de frutas', 'panetone'], ['Chocotone', 'panetone'], ['Torta natalina', 'fatia-de-torta']],
+    ocasioes: ['Presente', 'Encomenda'], restricoes: [], ambiente: ['Balcão', 'Para sentar'], selos: ['festival'], encomenda: true,
   },
   {
-    id: 'atelie-lua', nome: 'Ateliê Lua Doces Finos', tipo: 'Confeitaria', bairro: 'Lagoa Nova', cidade: 'Natal',
-    lat: -5.8290, lng: -35.2160, foto: F('casa-bem-casado'), alt: 'Bem-casados embalados em papel crepom branco numa bandeja de prata',
-    pedir: ['Bem-casado de doce de leite', 'Camafeu de nozes'],
-    ocasioes: ['Casamento', 'Presente', 'Encomenda'], restricoes: [], selos: [],
+    id: 'atelie-lua', nome: 'Ateliê Lua Doces Finos', tipo: 'Confeitaria', bairro: 'Lagoa Nova', cidade: 'Natal', endereco: 'Rua Exemplo das Flores, 400', lat: -5.829, lng: -35.216,
+    fotos: [F('casa-bem-casado', 'Bem-casados embalados em papel crepom branco numa bandeja de prata')],
     porque: 'Doce fino de festa feito como antigamente: massa leve, recheio na medida e embalagem caprichada. Só por encomenda.',
-    horas: { dias: [1, 2, 3, 4, 5], abre: 9, fecha: 17 }, encomenda: true, ambiente: ['Só encomenda'],
-    horario: 'Segunda a sexta, 9h às 17h (só encomenda)', endereco: 'Rua Exemplo das Flores, 400',
+    pedir: [['Bem-casado de doce de leite', 'docinho-forminha'], ['Camafeu de nozes', 'docinho-forminha']],
+    ocasioes: ['Casamento', 'Presente', 'Encomenda'], restricoes: [], ambiente: ['Só encomenda'], selos: [], encomenda: true,
   },
 ]
 
-// Natal (fictício): o que cada casa faz para a época, prazo de encomenda e para quê
-// serve (ceia ou presente). Alimenta a tela /guia-da-docura/natal.
-const NATAL_DEMO = {
-  'casa-pinha': { itens: ['Panetone de frutas', 'Chocotone', 'Torta natalina'], ate: '20/12', grupos: ['ceia', 'presente'], dia24: 'Aberta no dia 24 até as 15h' },
-  'dona-celeste': { itens: ['Torta de nozes', 'Pavê de chocolate'], ate: '19/12', grupos: ['ceia'] },
-  'rolo-da-cidade-alta': { itens: ['Bolo de rolo inteiro de goiaba', 'Bolo de rolo de doce de leite'], ate: '22/12', grupos: ['ceia', 'presente'], dia24: 'Aberta no dia 24 até as 13h' },
-  'fornada-redinha': { itens: ['Rabanada assada', 'Pão de Natal com frutas'], ate: '23/12', grupos: ['ceia'], dia24: 'Aberta no dia 24 até as 12h' },
-  'cacau-do-morcego': { itens: ['Caixa de bombons de caju', 'Árvore de chocolate 70%'], ate: '22/12', grupos: ['presente'] },
-  'flor-de-sal': { itens: ['Caixa de Natal com 16 brigadeiros'], ate: '21/12', grupos: ['presente'] },
-  'atelie-lua': { itens: ['Camafeu de nozes', 'Bem-casado de Natal'], ate: '18/12', grupos: ['presente'] },
-  'mare-mansa': { itens: ['Cocada em pote de vidro'], ate: '22/12', grupos: ['presente'] },
-}
-CASAS_DEMO.forEach((c) => {
-  const n = NATAL_DEMO[c.id]
-  if (!n) return
-  c.natal = n
-  if (!c.ocasioes.includes('Natal')) c.ocasioes = [...c.ocasioes, 'Natal']
-})
-
-export const PRODUTOS_DEMO = [
-  { id: 'bolo-celeste', nome: 'Bolo de chocolate com ganache', casa: 'dona-celeste', foto: F('produto-bolo-celeste'), alt: 'Bolo de chocolate inteiro com ganache e morangos', texto: 'O bolo de aniversário que a cidade encomenda: úmido, com cacau de verdade.' },
-  { id: 'torta-cocada', nome: 'Torta de cocada queimada', casa: 'mare-mansa', foto: F('produto-torta-cocada'), alt: 'Torta de cocada queimada inteira com uma fatia retirada', texto: 'Massa fina, coco tostado na hora e o doce na medida.' },
-  { id: 'bombom-caju', nome: 'Bombom de caju', casa: 'cacau-do-morcego', foto: F('casa-chocolateria'), alt: 'Bombons artesanais com recheio de caju', texto: 'Chocolate do cacau à barra com caju daqui: o presente para quem vem de fora.' },
-  { id: 'bolo-macaxeira', nome: 'Bolo de macaxeira com coco', casa: 'bolos-da-vila', foto: F('produto-bolo-macaxeira'), alt: 'Bolo de macaxeira com coco com uma fatia cortada', texto: 'Receita potiguar, sem glúten por natureza, saindo do forno a tarde inteira.' },
-]
-
-export const ROTEIROS_DEMO = [
-  { id: 'zona-sul', nome: 'Um sábado de doce na Zona Sul', resumo: 'Do café da tarde ao sorvete do fim do dia, sem sair da Zona Sul.', casas: ['torra-do-sertao', 'gelato-ventania', 'mare-mansa'] },
+const roteiros = [
+  { id: 'zona-sul', nome: 'Um sábado de doce na Zona Sul', resumo: 'Do café coado ao sorvete, terminando perto do mar.', casas: ['torra-do-sertao', 'gelato-ventania', 'mare-mansa'] },
   { id: 'manha-potiguar', nome: 'Manhã potiguar', resumo: 'Tapioca no Alecrim, cuscuz em Lagoa Seca e bolo de rolo para levar.', casas: ['tapioca-do-alto', 'cuscuz-e-coado', 'rolo-da-cidade-alta'] },
-  { id: 'presentes', nome: 'Presentes de Natal', resumo: 'Chocolate, panetone e brigadeiro: três casas para resolver a lista de presentes.', casas: ['cacau-do-morcego', 'casa-pinha', 'flor-de-sal'] },
+  { id: 'presentes', nome: 'Três presentes doces', resumo: 'Bombom de caju, brigadeiro e bolo de rolo: a lista de presentes numa tarde.', casas: ['cacau-do-morcego', 'flor-de-sal', 'rolo-da-cidade-alta'] },
   { id: 'centro', nome: 'Café da manhã no Centro', resumo: 'Sonho quente na Ribeira, café em Petrópolis e a encomenda do bolo no Tirol.', casas: ['padoca-ribeira', 'areia-fina', 'dona-celeste'] },
 ]
 
-export const NOTICIAS_DEMO = [
-  { data: '12 dez', titulo: 'Três casas novas entram no Guia', texto: 'Café Areia Fina, Ateliê Cajuí e Gelato Ventania passaram na prova este mês.' },
-  { data: '05 dez', titulo: 'Onde encomendar o bolo do Natal', texto: 'As confeitarias do Guia que aceitam encomenda até o dia 20.' },
-  { data: '28 nov', titulo: 'O doce potiguar além da cocada', texto: 'Macaxeira, castanha, mangaba e cajá: o que as casas do Guia fazem com o que é daqui.' },
+/* Temporada: entra e sai pela data. Item com prazo vencido some sozinho (nucleo.js). */
+const temporadas = [
+  {
+    id: 'natal', nome: 'Natal no Guia', naCasa: 'No Natal', desenho: 'arvore-natal', cor: 'natal', de: '2026-12-01', ate: '2026-12-24', foto: F('casa-panetone', 'Panetone aberto numa mesa com pinhas e luzes de Natal'),
+    resumo: 'A sobremesa da ceia e o presente doce, com o último dia para pedir em cada casa.',
+    grupos: [
+      { id: 'ceia', nome: 'Para a ceia', desenho: 'panetone' },
+      { id: 'presente', nome: 'Para dar de presente', desenho: 'presente' },
+    ],
+    itens: [
+      { casa: 'casa-pinha', grupo: 'ceia', nome: 'Panetone de frutas', ate: '2026-12-24' },
+      { casa: 'fornada-redinha', grupo: 'ceia', nome: 'Rabanada assada', ate: '2026-12-24' },
+      { casa: 'rolo-da-cidade-alta', grupo: 'ceia', nome: 'Bolo de rolo inteiro', ate: '2026-12-24' },
+      { casa: 'dona-celeste', grupo: 'ceia', nome: 'Torta de nozes', ate: '2026-12-19' },
+      { casa: 'mare-mansa', grupo: 'presente', nome: 'Cocada em pote de vidro', ate: '2026-12-24' },
+      { casa: 'casa-pinha', grupo: 'presente', nome: 'Chocotone na caixa', ate: '2026-12-24' },
+      { casa: 'cacau-do-morcego', grupo: 'presente', nome: 'Caixa de bombons de caju', ate: '2026-12-22' },
+      { casa: 'flor-de-sal', grupo: 'presente', nome: 'Caixa com 16 brigadeiros', ate: '2026-12-21' },
+    ],
+  },
+  {
+    id: 'ferias', nome: 'Férias no Guia', naCasa: 'Nas férias', desenho: 'sorvete', cor: 'ciano', de: '2026-12-25', ate: '2027-02-28', foto: F('casa-gelato-ventania', 'Casquinha com sorvete de mangaba e de cajá diante de uma vitrine'),
+    resumo: 'O que provar no calor e o doce que aguenta a viagem de volta.',
+    grupos: [
+      { id: 'calor', nome: 'Para o calor', desenho: 'picole' },
+      { id: 'mala', nome: 'Para levar na mala', desenho: 'caixa-bolo' },
+    ],
+    itens: [
+      { casa: 'gelato-ventania', grupo: 'calor', nome: 'Sorvete de mangaba' },
+      { casa: 'areia-fina', grupo: 'calor', nome: 'Espresso tônica de caju' },
+      { casa: 'bolos-da-vila', grupo: 'calor', nome: 'Bolo de macaxeira na varanda' },
+      { casa: 'rolo-da-cidade-alta', grupo: 'mala', nome: 'Bolo de rolo embalado' },
+      { casa: 'cacau-do-morcego', grupo: 'mala', nome: 'Barra 70% com castanha' },
+      { casa: 'mare-mansa', grupo: 'mala', nome: 'Cocada em pote de vidro' },
+    ],
+  },
+  {
+    id: 'pascoa', nome: 'Páscoa no Guia', naCasa: 'Na Páscoa', desenho: 'barra-chocolate', cor: 'laranja', de: '2027-03-01', ate: '2027-03-28', foto: F('casa-chocolateria', 'Bombons e barras de chocolate artesanal sobre papel manteiga'),
+    resumo: 'Ovo, bombom e torta, com o último dia para pedir em cada casa.',
+    grupos: [
+      { id: 'ovo', nome: 'Ovos e bombons', desenho: 'docinho-forminha' },
+      { id: 'almoco', nome: 'Para o almoço de domingo', desenho: 'fatia-de-torta' },
+    ],
+    itens: [
+      { casa: 'cacau-do-morcego', grupo: 'ovo', nome: 'Ovo 70% com castanha', ate: '2027-03-24' },
+      { casa: 'flor-de-sal', grupo: 'ovo', nome: 'Ovo de brigadeiro de colher', ate: '2027-03-25' },
+      { casa: 'dona-celeste', grupo: 'almoco', nome: 'Torta de chocolate com morango', ate: '2027-03-26' },
+      { casa: 'mare-mansa', grupo: 'almoco', nome: 'Torta de cocada inteira', ate: '2027-03-27' },
+    ],
+  },
 ]
 
-/* Cartela de exemplo: 3 de 5 casas visitadas (marcos ainda não decididos). */
-export const CARTELA_DEMO = { visitadas: ['mare-mansa', 'areia-fina', 'torra-do-sertao'], marco: 5 }
+export const GUIA_DEMO = {
+  casas,
+  novas: ['mare-mansa', 'dona-celeste', 'areia-fina', 'gelato-ventania', 'atelie-cajui', 'cacau-do-morcego'],
+  roteiros,
+  temporadas,
+  /* Já esteve no Guia e saiu: o endereço dela mostra a tela "não está mais". */
+  sairam: ['salgaderia-esquina'],
+  /* Visitas de exemplo: casa e há quantos dias. */
+  carimbos: [{ casa: 'areia-fina', dias: 12 }, { casa: 'torra-do-sertao', dias: 3 }],
+}

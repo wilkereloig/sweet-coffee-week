@@ -1,86 +1,66 @@
-/* Celular: mapa em tela cheia, cidade no topo, faixa de casas embaixo; rolar a faixa
-   escolhe a casa. Computador: filtros e lista à esquerda, mapa livre à direita; mouse no
-   cartão acende o pino. Tocar num pino traz a casa na lista. Google Maps; sem ele, o mapa reserva. */
+/* Mapa. Celular: o mapa em cima e a faixa de casas embaixo, sem cobrir o mapa; passar a faixa
+   escolhe a casa. Computador: a lista à esquerda; o mouse no cartão acende o pino. `?lista=1`
+   abre só as casas guardadas. Google Maps; sem ele, o mapa reserva (MapaGuia.jsx). */
 import React from 'react'
-import { APP } from '../../../data/conteudo/guia'
 import IconeSCW from '../../../components/IconeSCW'
-import { estaAberta, usePosicao, distancia } from '../nucleo'
-import { CartaoCasa, CHOCO } from '../partes'
+import { MAPA as T } from '../../../data/conteudo/guiaApp'
+import { usePosicao, distancia, porBairro, gravarFiltro, link, semMovimento } from '../nucleo'
+import { CartaoCasa, CHOCO, DET } from '../partes'
 import MapaGoogle from '../MapaGoogle'
 
 const MapaReserva = React.lazy(() => import('../MapaGuia'))
+const estreito = () => window.matchMedia('(max-width: 900px)').matches
 
-export default function Mapa({ dados, lista, alternar }) {
+export default function Mapa({ dados, endereco, lista, alternar }) {
   const cidades = [...new Set(dados.casas.map((c) => c.cidade))]
-  const [cidade, setCidade] = React.useState(cidades[0] || 'Natal')
-  const [soAbertas, setSoAbertas] = React.useState(false)
+  const [foco, setFoco] = React.useState(() => (endereco.q.has('lista') ? 'lista' : cidades[0]))
   const [sel, setSel] = React.useState(null)
   const [realce, setRealce] = React.useState(null)
   const [reserva, setReserva] = React.useState(false)
-  const trilho = React.useRef(null)
+  const faixa = React.useRef(null)
   const { pos, falhou, pedir } = usePosicao()
-
-  const casas = React.useMemo(() => dados.casas.filter((c) => !soAbertas || estaAberta(c)), [dados.casas, soAbertas])
-  // Com a posição conhecida, a lista mostra a distância e começa pela casa mais perto.
-  const naCidade = React.useMemo(() => {
-    const r = casas.filter((c) => c.cidade === cidade)
-    return pos ? r.map((c) => ({ ...c, _d: distancia(pos, c) })).sort((x, y) => x._d - y._d) : r
-  }, [casas, cidade, pos])
-  const escolher = React.useCallback((id) => setSel(id), [])
   const falhouMapa = React.useCallback(() => setReserva(true), [])
 
-  React.useEffect(() => {
-    if (!sel) return
-    const deitada = window.matchMedia('(max-width: 900px)').matches
-    trilho.current?.querySelector(`[data-casa="${sel}"]`)?.scrollIntoView({ behavior: 'smooth', inline: deitada ? 'center' : 'nearest', block: 'nearest' })
-  }, [sel])
+  const casas = React.useMemo(() => {
+    const r = porBairro(dados.casas.filter((c) => (foco === 'lista' ? lista.includes(c.id) : c.cidade === foco)))
+    return pos ? r.map((c) => ({ ...c, _d: distancia(pos, c) })).sort((a, b) => a._d - b._d) : r
+  }, [dados.casas, foco, lista, pos])
+  const chave = casas.map((c) => c.id).join()
+  const escolherFoco = (f) => { setFoco(f); setSel(null); faixa.current.scrollTo({ left: 0, top: 0 }); gravarFiltro(link('mapa', { lista: f === 'lista' ? 1 : '' })) }
 
-  // Celular: rolar a faixa escolhe a casa do meio (o mapa acompanha). No computador a lista é vertical e não escolhe sozinha.
+  /* Pino tocado: o cartão dele vem para a vista. */
+  const aoTocarPino = React.useCallback((id) => {
+    setSel(id)
+    faixa.current?.querySelector(`[data-casa="${id}"]`)?.scrollIntoView({ behavior: semMovimento() ? 'instant' : 'smooth', inline: 'center', block: 'nearest' })
+  }, [])
+  /* Celular: o cartão que parou no meio da faixa acende o pino. */
   React.useEffect(() => {
-    const el = trilho.current
-    if (!el || !window.matchMedia('(max-width: 900px)').matches) return undefined
-    const io = new IntersectionObserver((es) => {
-      const meio = es.filter((e) => e.isIntersecting && e.intersectionRatio > 0.9)[0]
-      if (meio) setSel(meio.target.dataset.casa)
-    }, { root: el, threshold: [0.9] })
-    el.querySelectorAll('[data-casa]').forEach((n) => io.observe(n))
+    if (!estreito()) return undefined
+    const io = new IntersectionObserver((es) => { const meio = es.find((e) => e.intersectionRatio > 0.9); if (meio) setSel(meio.target.dataset.casa) }, { root: faixa.current, threshold: [0.92] })
+    faixa.current.querySelectorAll('[data-casa]').forEach((n) => io.observe(n))
     return () => io.disconnect()
-  }, [naCidade.length, cidade])
+  }, [chave])
 
-  if (!dados.casas.length) return <div className="gd-tela"><h1 className="gd-h1 gd-h1--tela">{APP.mapa.titulo}</h1><p className="gd-vazio">{APP.vazioReal}</p></div>
-
+  const botao = (id, nome) => <button key={id} type="button" className="gd-ficha" aria-pressed={foco === id} onClick={() => escolherFoco(id)}>{nome}</button>
   return (
-    <div className="gd-tela gd-mapa">
-      <div className="gd-mapa__lado">
-        <h1 className="gd-mapa__titulo">{APP.mapa.titulo}</h1>
-        <div className="gd-mapa__topo gd-chips gd-chips--trilho">
-          {cidades.map((c) => <button key={c} type="button" className="gd-chip" aria-pressed={cidade === c} onClick={() => { setCidade(c); setSel(null) }}>{c}</button>)}
-          <button type="button" className="gd-chip gd-chip--ic" aria-pressed={soAbertas} onClick={() => setSoAbertas((v) => !v)}>
-            <IconeSCW nome="relogio" cor={soAbertas ? '#FEF0DD' : CHOCO} tamanho={20} contorno={!soAbertas} />{APP.abertoPerto}
-          </button>
-        </div>
-        <div ref={trilho} className="gd-mapa__faixa">
-          {naCidade.map((c) => (
-            <div key={c.id} data-casa={c.id} className={`gd-mapa__item${sel === c.id ? ' is-sel' : ''}`}
-              onMouseEnter={() => setRealce(c.id)} onMouseLeave={() => setRealce(null)}>
-              <CartaoCasa casa={c} linha salva={lista.includes(c.id)} alternar={alternar} dist={c._d} />
-            </div>
-          ))}
-          {!naCidade.length && <p className="gd-mapa__nada">{APP.mapa.nenhuma}</p>}
-        </div>
+    <div className="gd-mapa">
+      <div className="gd-mapa__topo">
+        <h1>{T.titulo}</h1>
+        <div>{cidades.map((c) => botao(c, c))}{botao('lista', `${T.minha}${lista.length ? ` (${lista.length})` : ''}`)}</div>
       </div>
+      <ul ref={faixa} className="gd-mapa__faixa">
+        {casas.map((c) => (
+          <li key={c.id} data-casa={c.id} className={sel === c.id ? 'is-sel' : ''} onMouseEnter={() => setRealce(c.id)} onMouseLeave={() => setRealce(null)}>
+            <CartaoCasa casa={c} titulo="h2" linha salva={lista.includes(c.id)} alternar={alternar} dist={c._d} />
+          </li>
+        ))}
+        {!casas.length && <li className="gd-mapa__vazia">{T.vazia}</li>}
+      </ul>
       <div className="gd-mapa__caixa">
-        {reserva ? (
-          <React.Suspense fallback={null}><MapaReserva casas={naCidade} foco={cidade} aoAbrir={escolher} /></React.Suspense>
-        ) : (
-          <MapaGoogle casas={casas} selecionada={sel} realce={realce} aoSelecionar={escolher} foco={cidade} aoFalhar={falhouMapa} eu={pos} />
-        )}
-        {!reserva && (
-          <button type="button" className="gd-mapa__eu" onClick={pedir} aria-label={APP.mapa.perto}>
-            <IconeSCW nome="pin" cor={CHOCO} cor2="#F10767" tamanho={22} />
-          </button>
-        )}
-        {falhou && <p className="gd-mapa__aviso" role="status">{APP.mapa.semPosicao}</p>}
+        {reserva ? <React.Suspense fallback={null}><MapaReserva casas={casas} aoAbrir={aoTocarPino} /></React.Suspense>
+          : <MapaGoogle todas={dados.casas} casas={casas} selecionada={sel} realce={realce} aoSelecionar={aoTocarPino} aoFalhar={falhouMapa} eu={pos} />}
+        {!reserva && <button type="button" className="gd-mapa__eu" onClick={pedir} aria-label={T.eu}><IconeSCW nome="pin" cor={CHOCO} cor2={DET} tamanho={24} /></button>}
+        {falhou && <p className="gd-mapa__aviso" role="status">{T.semPosicao}</p>}
       </div>
     </div>
   )

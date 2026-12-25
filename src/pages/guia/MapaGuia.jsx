@@ -14,7 +14,7 @@ maplibregl.setWorkerUrl(workerUrl)
    nome; tocar abre a ficha. O mapa é complementar: tudo existe na lista. */
 const ESTILO = 'https://tiles.openfreemap.org/styles/liberty'
 
-export default function MapaGuia({ casas, foco, aoAbrir }) {
+export default function MapaGuia({ casas, aoAbrir }) {
   const caixa = React.useRef(null)
   const mapa = React.useRef(null)
   const [erro, setErro] = React.useState(false)
@@ -32,7 +32,7 @@ export default function MapaGuia({ casas, foco, aoAbrir }) {
       el.type = 'button'
       el.className = 'gd-pin'
       el.setAttribute('aria-label', `${c.nome}, ${c.bairro}`)
-      el.innerHTML = `<span>${c.nome.split(' ').map((p) => p[0]).filter((l) => /[A-ZÁÉÓ]/.test(l)).slice(0, 2).join('')}</span>`
+      el.innerHTML = `<span class="gd-pin__selo">${c.nome.split(' ').map((p) => p[0]).filter((l) => /[A-ZÁÉÓ]/.test(l)).slice(0, 2).join('')}</span>`
       el.addEventListener('click', () => aoAbrir(c.id))
       new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([c.lng, c.lat]).addTo(m)
     })
@@ -41,13 +41,11 @@ export default function MapaGuia({ casas, foco, aoAbrir }) {
 
   React.useEffect(() => {
     const m = mapa.current
-    if (!m || !foco) return
-    const pts = casas.filter((c) => c.cidade === foco)
-    if (!pts.length) return
+    if (!m || !casas.length) return
     const b = new maplibregl.LngLatBounds()
-    pts.forEach((c) => b.extend([c.lng, c.lat]))
+    casas.forEach((c) => b.extend([c.lng, c.lat]))
     m.fitBounds(b, { padding: 60, maxZoom: 14, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900 })
-  }, [foco, casas])
+  }, [casas])
 
   if (erro) return <div className="gd-mapa__erro">O mapa não carregou agora. As casas estão na faixa abaixo.</div>
   return <div ref={caixa} className="gd-mapa__mapa" />
