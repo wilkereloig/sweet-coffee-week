@@ -85,7 +85,7 @@ const historia = () => { const I = INI(); cenas.forEach((o, i) => conta(o, I[i])
 const chegou = (e, fz, th) => new IntersectionObserver((L, ob) => L.some(x => x.isIntersecting) && (ob.disconnect(), fz()), { threshold: th }).observe(e);
 (async () => {
   for (const o of cenas) {
-    await respira(16); const ini = performance.now(); o.c = o.fz(o.s); o.P = await palco(o.s, o.cx.querySelector('canvas'), { ...o.c, render: t => o.c.render(t, t) }, { teto: 1e9 }); o.monta = performance.now() - ini; if (calmo) o.t = o.c.DUR; pinta(o); o.cx.classList.add('pronta');
+    await respira(16); const ini = performance.now(); o.c = await o.fz(o.s); o.P = await palco(o.s, o.cx.querySelector('canvas'), { ...o.c, render: t => o.c.render(t, t) }, { teto: 1e9 }); o.monta = performance.now() - ini; if (calmo) o.t = o.c.DUR; pinta(o); o.cx.classList.add('pronta');
     new IntersectionObserver(L => { o.vista = L.at(-1).isIntersecting; if (o.vista) { pinta(o); liga(); } }, { rootMargin: '40px' }).observe(o.cx);
     o.cx.addEventListener('click', () => conta(o)); if (!lado && !calmo && !parado) chegou(o.cx, () => conta(o), .9);
     let w = o.s.clientWidth, h = o.s.clientHeight, esp; new ResizeObserver(() => { const a = o.s.clientWidth, b = o.s.clientHeight; if (a === w && b === h) return; w = a; h = b; clearTimeout(esp); esp = setTimeout(async () => { await o.P.assa(Math.max(0, o.t)); pinta(o); }, 180); }).observe(o.s);

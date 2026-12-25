@@ -73,7 +73,7 @@ export function ligarPassos(lista, trilho = false) {
         li.forEach((el, i) => { const v = i - X; el.toggleAttribute('data-vez', Math.abs(v) < .5); el.style.setProperty('--d', Math.max(-1, Math.min(1, v)).toFixed(4)); el.style.setProperty('--v', (lim(1 - Math.abs(v) * 1.6) * (i ? 1 : E)).toFixed(3)) })
       }
       cenas.forEach((o, i) => {
-        o.vista = Math.abs(i - X) < .995; if (!o.cena) return
+        o.vista = entra > .002 && Math.abs(i - X) < .995; if (!o.cena) return // encostada na borda de baixo ainda não aparece
         const alvo = o.cena.DUR * lim(((i ? p - i + 1 : entra) - .42) / .55)
         if (!o.vista) o.t = Math.min(o.t, alvo)
         else o.t = alvo > o.t ? Math.min(alvo, o.t + d * 1.15) : Math.max(alvo, o.t - d * 3)
@@ -92,8 +92,9 @@ export function ligarPassos(lista, trilho = false) {
     await Promise.race([aberturaPronta(), new Promise(r => vigia(lista, (e, io) => { if (e.isIntersecting) { io.disconnect(); perto = true; r() } }, { rootMargin: '-4% 0px' }))])
     for (const o of cenas) {
       await folga(() => perto || fim); if (fim) return
-      o.cena = M[CENAS[o.caixa.dataset.cena]](o.svg)
-      const palco = await M.palco(o.svg, o.tela, { ...o.cena, render: t => o.cena.render(t, t) }, { teto: 1e9, cede: emPartes(() => fim, 10, 0.6) })
+      const cede = emPartes(() => fim, 10, 0.6), cena = await M[CENAS[o.caixa.dataset.cena]](o.svg, cede); if (fim) return
+      o.cena = cena
+      const palco = await M.palco(o.svg, o.tela, { ...o.cena, render: t => o.cena.render(t, t) }, { teto: 1e9, ja: 1e9, cede }) // `ja` sem limite: as figuras também se fazem em partes
       if (fim) return
       o.palco = palco; if (calmo) o.t = o.cena.DUR
       pinta(o); o.caixa.dataset.pronta = ''
