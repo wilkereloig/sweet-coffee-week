@@ -158,7 +158,7 @@
   .scw-raiz .hm-caminho__passo { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   .scw-raiz .hm-caminho__foto { min-height: 0; aspect-ratio: auto; }
   .scw-raiz .hm-caminho__passo h3 { font-size: clamp(20px, min(1.6vw, 3svh), 28px); }
-  .scw-raiz .hm-caminho__passo > p { font-size: clamp(16px, min(1.2vw, 2.2svh), 20px); }
+  .scw-raiz .hm-caminho__passo p { font-size: clamp(16px, min(1.2vw, 2.2svh), 20px); }
 }
 /* Janela baixa: o marcador pousa na borda da foto. */
 @media (min-width: 901px) and (max-height: 740px) {
@@ -167,7 +167,7 @@
   .scw-raiz .hm-caminho__fio { margin: -26px 0 8px 16px; }
   .scw-raiz .hm-caminho__marco { width: 52px; height: 52px; border: 4px solid var(--scw-bege); }
   .scw-raiz .hm-caminho__passo:not(:last-child) .hm-caminho__fio::after { top: 34px; left: 60px; right: -28px; }
-  .scw-raiz .hm-caminho__passo > p { margin-top: 4px; line-height: 1.4; }
+  .scw-raiz .hm-caminho__passo p { margin-top: 4px; line-height: 1.4; }
 }
 @media (min-width: 901px) and (max-width: 1200px) { .scw-raiz .hm-como[data-tela] { grid-template-rows: auto auto minmax(0, calc(var(--tela-util) - 185px)); } }
 

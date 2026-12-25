@@ -14,10 +14,13 @@
    cena-bandeja   página não encontrada: a bandeja vazia
    cena-bolo      a nota do teste de Curiosidades: uma camada por acerto
    cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
+   edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela
+   edicoes-quadro só as cores e o enquadramento deles, que a página também usa
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
-   Mudou uma das duas aberturas: `quadros-aberturas.mjs`. */
+   Mudou uma das duas aberturas: `quadros-aberturas.mjs`. Mudou o cenário de uma edição ou o objeto dela na linha dos anos: `quadros-edicoes.mjs`. */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { parseSync, traverse } from '@babel/core'
 import { build } from 'esbuild'
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url)), motion = raiz + 'docs/manual-marca/motion/'
@@ -29,6 +32,8 @@ const ELINE = ['pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eli
 const HERO = ['hero/comum.js', 'hero/servida.js', 'hero/gente.js', 'hero/sentados.js']
 /* As cenas do meio das páginas (components/blocos/CenaDesenhada.jsx): cada arquivo põe a sua em CENAS. */
 const cena = (nome, ...antes) => ({ nome: `cena-${nome}`, exporta: 'palco, criar', fontes: [...TRACO, ...PALCO, ...HERO, ...antes, `cenas-site/${nome}.js`], abre: 'const CENAS = {};', fecha: `const criar = CENAS.${nome};` })
+/* Os cenários das edições: só objeto e lugar, sem o elenco (as mãos de pecas.js ficam sem uso) */
+const EDICOES = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'hero/temas.js', 'cenas-site/lugares.js', 'edicoes/comidas.js', 'edicoes/quadro.js', 'edicoes/cores.js', 'edicoes/mundos-a.js', 'edicoes/mundos-b.js', 'edicoes/mundos-c.js', 'edicoes/cena.js']
 const SAIDAS = [
   { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
   { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...ELINE, ...FILME, ATRIZ, COMER, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
@@ -40,6 +45,8 @@ const SAIDAS = [
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
   cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
   cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
+  { nome: 'edicoes-mundos', exporta: 'palco, mundoEdicao', fontes: EDICOES, abre: 'const MAO = {};' },
+  { nome: 'edicoes-quadro', exporta: 'enquadraEdicao, RECORTE_EDICAO, CORES_EDICAO', fontes: ['edicoes/quadro.js', 'edicoes/cores.js'], solto: true },
 ]
 
 const ler = f => readFileSync(motion + f, 'utf8')
@@ -50,6 +57,10 @@ const rapido = ler('filme-home/rapido.js')
   .replace('P.getTotalLength = function () {', 'const comprimento = function () {')
   .replace('P.getPointAtLength = function (s) {', 'const pontoEm = function (s) {')
   .replace(/\}\)\(\);\s*$/, 'return [p => comprimento.call(p), (p, s) => pontoEm.call(p, s)]; })();')
+
+/* Nome usado e não declarado em lugar nenhum: o arquivo sai inteiro e só quebra quando a cena desenha (25/12: a toalha do passo do combo). */
+const DO_NAVEGADOR = new Set(['window', 'document', 'Image', 'Path2D', 'OffscreenCanvas', 'SVGElement', 'SVGPathElement', 'XMLSerializer', 'requestAnimationFrame', 'cancelAnimationFrame', 'getComputedStyle', 'matchMedia', 'devicePixelRatio', 'innerWidth', 'innerHeight', 'MutationObserver', 'ResizeObserver', 'IntersectionObserver'])
+const soltos = texto => { let nomes; traverse(parseSync(texto, { configFile: false, babelrc: false, sourceType: 'module', compact: true }), { Program(p) { nomes = Object.keys(p.scope.globals); p.stop() } }); return nomes.filter(n => !(n in globalThis) && !DO_NAVEGADOR.has(n)) }
 
 async function junta({ exporta, fontes, solto, abre = '', fecha = '' }) {
   let codigo = fontes.map(f => {
@@ -71,7 +82,8 @@ async function junta({ exporta, fontes, solto, abre = '', fecha = '' }) {
 }
 
 for (const s of SAIDAS) {
-  const texto = await junta(s), arquivo = `${raiz}src/animacoes/${s.nome}.gerado.js`
+  const texto = await junta(s), arquivo = `${raiz}src/animacoes/${s.nome}.gerado.js`, faltam = soltos(texto)
+  if (faltam.length) { console.error(`${s.nome}: nome sem dono: ${faltam.join(', ')}`); process.exitCode = 1; continue }
   if (!process.argv.includes('--conferir')) { writeFileSync(arquivo, texto); console.log(`${s.nome}.gerado.js`, Math.round(texto.length / 1024) + ' KB') }
   else if (readFileSync(arquivo, 'utf8') !== texto) { console.error(`${s.nome}.gerado.js defasado: npm run animacoes`); process.exitCode = 1 }
 }

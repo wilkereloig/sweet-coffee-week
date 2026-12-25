@@ -361,3 +361,4 @@
 }
 /* No teste e na nota só há o rodapé abaixo: a seta de "descer" cobriria a foto. */
 body:has(:is(.pp-cur-teste, .pp-cur-nota)) .scw-guia-seta { display: none; }
+@media (min-width: 901px) { body.route-curiosidades .scw-raiz .scw-guia-seta { left: auto; right: 14px; } } /* embaixo do controle das cartas, as duas setas se confundiam */

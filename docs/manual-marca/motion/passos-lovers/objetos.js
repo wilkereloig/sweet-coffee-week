@@ -34,7 +34,7 @@ function torta(pai) {
   R.dill = G1(g); [[-20, -146, -16], [58, -152, 20]].forEach(([x, y, a]) => { const z = G1(R.dill, { transform: `translate(${x} ${y}) rotate(${a})` }); fio(z, [[0, 18], [2, -8], [6, -34]], 4, 'mata'); [[-1, 4], [2, -6], [4, -16], [5, -26]].forEach(([p, q], i) => { fio(z, [[p, q], [p - 13 + i * 2, q - 10]], 3.4, 'mata'); fio(z, [[p, q], [p + 14 - i * 2, q - 9]], 3.4, 'mata'); }); }); return R;
 }
 // toalha xadrez vista em perspectiva, da borda de trás (y = 0) para a frente
-function toalha(pai, y0, ate = 1100) {
+function toalhaXadrez(pai, y0, ate = 1100) {
   const g = G1(pai, { transform: `translate(0 ${y0})` }); forma(g, ret(-1500, 0, 3000, ate), 'creme'); const L = [0]; for (let h = 30; L.at(-1) < ate; h *= 1.22) L.push(L.at(-1) + h); const p = y => .7 + y * .00125, w = 92; let d = ''; for (let i = 0; i + 1 < L.length; i++) for (let j = -24; j < 24; j++) if ((i + j) & 1) { const a = L[i], b = L[i + 1]; d += `M${f(j * w * p(a))} ${f(a)}H${f((j + 1) * w * p(a))}L${f((j + 1) * w * p(b))} ${f(b)}H${f(j * w * p(b))}Z`; }
   forma(g, d, 'magenta'); grao(g, ret(-1500, 0, 3000, 120), TOM.magenta, (x, y) => .3 * rampa(-y, -90, 0), { r: [.7, 1.5] }); pincel(g, 'M-1500 2H1500', 8, '#FFFFFF', { ini: 1, fim: 1 }); return g;
 }

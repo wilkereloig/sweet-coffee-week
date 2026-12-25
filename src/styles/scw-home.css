@@ -425,7 +425,7 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12'%3E%3Cpath d='M0 6Q7 -2 14 6T28 6' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 50% / 28px 12px repeat-x;
 }
 .hm-caminho__passo h3 { margin: 0; padding-right: 14px; font: 900 clamp(20px, 1.6vw, 24px)/1.15 var(--scw-font-slab); text-wrap: balance; }
-.hm-caminho__passo > p { max-width: 34ch; margin: 8px 0 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: pretty; }
+.hm-caminho__passo p { max-width: 34ch; margin: 8px 0 0; font: 400 var(--scw-t-corpo)/1.5 var(--scw-font-texto); text-wrap: pretty; }
 .scw-raiz .hm-caminho__acoes { align-items: center; gap: 14px 28px; margin-top: clamp(28px, 3vw, 44px); }
 .scw-raiz .hm-caminho__acoes .scw-saiba { margin: 0; }
 

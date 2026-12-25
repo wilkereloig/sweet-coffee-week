@@ -50,11 +50,36 @@ body:has(.pp-home-abre) .scw-guia-seta { display: none; } /* o botão "Como func
 .pp-home-passos.hm-caminho .hm-caminho__passo:not(:last-child) .hm-caminho__fio::after { background: var(--scw-amarelo); }
 .pp-home-pista, .pp-home-preso { display: contents; }
 .scw-raiz .pp-home-como h2:focus { outline: 0; }
-.scw-raiz .pp-home-como .hm-caminho__passo > p { text-wrap: balance; }
+.pp-home-passo__texto { display: contents; }
+.scw-raiz .pp-home-como .hm-caminho__passo p { text-wrap: balance; }
 @media (min-width: 901px) {
   .scw-raiz .pp-home-passos.hm-caminho.hm-caminho { grid-area: auto; height: 100%; margin: 0; grid-template-columns: minmax(0, .92fr) minmax(0, 1.36fr) minmax(0, 1.06fr) minmax(0, .92fr); }
   .scw-raiz .pp-home-como .hm-caminho__passo h3 { font-size: clamp(20px, min(1.7vw, 3.1svh), 32px); }
-  .scw-raiz .pp-home-como .hm-caminho__passo > p { max-width: 36ch; font-size: clamp(17px, min(1.25vw, 2.4svh), 23px); line-height: 1.4; }
+  .scw-raiz .pp-home-como .hm-caminho__passo p { max-width: 36ch; font-size: clamp(17px, min(1.25vw, 2.4svh), 23px); line-height: 1.4; }
+
+  /* A rolagem conduz os quatro passos (Wilker, 25/12: "deve funcionar como funciona no mobile"): a tela prende, o desenho
+     ocupa a altura toda à direita e passa por trás do painel do texto; o texto do passo entra e sai com ele. */
+  .scw-raiz .pp-home-como.pp-home-como[data-trilho] { --passo: 70svh; --lado: var(--scw-trilho); --col: clamp(430px, 39vw, 940px); position: relative; display: block; padding: 0; }
+  .pp-home-como[data-trilho] .pp-home-pista { display: block; height: calc(100svh + 3 * var(--passo)); }
+  .pp-home-como[data-trilho] .pp-home-preso { position: sticky; top: 0; display: block; height: 100svh; overflow: clip; }
+  .scw-raiz .pp-home-como[data-trilho] .pp-cabeca.pp-cabeca { position: absolute; z-index: 3; inset: 0 auto auto 0; box-sizing: border-box; display: block; width: var(--col); margin: 0; padding: var(--tela-topo) clamp(24px, 2.4vw, 56px) 0 var(--lado); }
+  .pp-home-como[data-trilho] .pp-cabeca__ic { display: none; }
+  .scw-raiz .pp-home-como[data-trilho] h2 { font-size: clamp(32px, min(3.15vw, 5.9svh), 66px); line-height: 1.04; text-wrap: balance; }
+  .scw-raiz .pp-home-como[data-trilho] .pp-home-passos.hm-caminho.hm-caminho { position: relative; display: block; height: 100%; }
+  .pp-home-como[data-trilho] .pp-home-passos::before { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 0; width: calc(var(--col) + 16px); background: var(--scw-choco); -webkit-mask: linear-gradient(#000 0 0) 0 0 / calc(100% - 17px) 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H3.8C3.8 18.2 18 31.8 18 50S3.8 81.8 3.8 100H0Z'/%3E%3C/svg%3E") 100% 0 / 18px calc(100% / 8) repeat-y; mask: linear-gradient(#000 0 0) 0 0 / calc(100% - 17px) 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H3.8C3.8 18.2 18 31.8 18 50S3.8 81.8 3.8 100H0Z'/%3E%3C/svg%3E") 100% 0 / 18px calc(100% / 8) repeat-y; }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo { position: static; display: block; }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__foto { position: absolute; inset: 0 0 0 var(--col); height: auto; aspect-ratio: auto; border-radius: 0; transform: translateX(calc((var(--i) - var(--x, 0)) * 100%)); }
+  .pp-home-como[data-trilho] .pp-home-passo__texto { position: absolute; z-index: 2; left: 0; top: calc(var(--tit-h, 300px) + clamp(18px, 5svh, 64px)); box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; width: var(--col); padding: 0 clamp(24px, 2.4vw, 56px) 0 var(--lado); opacity: var(--v, 1); pointer-events: none; }
+  .pp-home-como[data-trilho] [data-vez] .pp-home-passo__texto { pointer-events: auto; }
+  .pp-home-como[data-trilho] .pp-home-passo__texto > * { transform: translateX(calc(var(--d, 0) * 56px)); }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__fio { margin: 0; transform: translateX(calc(var(--d, 0) * 28px)); }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo .hm-caminho__fio::after { content: none; }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__marco { width: clamp(52px, 8svh, 76px); height: clamp(52px, 8svh, 76px); border: 0; }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo h3 { margin-top: clamp(12px, 2.2svh, 24px); padding: 0; font-size: clamp(24px, min(2.3vw, 4.3svh), 50px); line-height: 1.08; }
+  .scw-raiz .pp-home-como[data-trilho] .pp-home-passo__texto > p { max-width: 34ch; margin: clamp(8px, 1.5svh, 16px) 0 0; font-size: clamp(18px, min(1.55vw, 2.9svh), 31px); line-height: 1.42; transform: translateX(calc(var(--d, 0) * 96px)); }
+  .pp-home-como[data-trilho] .pp-home-passos__acao { margin-top: clamp(16px, 2.8svh, 32px); }
+  .pp-home-barra { position: absolute; z-index: 2; left: var(--lado); bottom: calc(clamp(24px, 4.4svh, 48px) + var(--scw-aviso-h, 0px)); width: calc(var(--col) - var(--lado) - clamp(24px, 2.4vw, 56px)); height: 5px; border-radius: 5px; background: linear-gradient(var(--scw-amarelo) 0 0) 0 0 / calc((var(--x, 0) + 1) * 25%) 100% no-repeat color-mix(in srgb, var(--scw-creme) 22%, transparent); }
+  .pp-home-como [data-marca] { position: absolute; top: calc(var(--n) * var(--passo)); left: 0; width: 1px; height: 0; }
 }
 @media (max-height: 740px), (max-width: 900px) { .scw-raiz .pp-home-como .hm-caminho__marco { border-color: var(--scw-choco); } }
 
@@ -192,7 +217,7 @@ body:has(.pp-home-abre) .scw-guia-seta { display: none; } /* o botão "Como func
   /* como funciona */
   .scw-raiz .pp-home-como.pp-tela[data-tela] { padding-inline: var(--scw-trilho); }
   .scw-raiz .pp-home-passos.hm-caminho.hm-caminho { gap: 12px; }
-  .scw-raiz .pp-home-como .hm-caminho__passo > p { margin-top: 6px; line-height: 1.36; }
+  .scw-raiz .pp-home-como .hm-caminho__passo p { margin-top: 6px; line-height: 1.36; }
 
   /* A rolagem conduz os quatro passos, com o desenho na tela cheia (Wilker, 25/12): a tela prende, cena e texto
      passam juntos; no primeiro, o título mora no céu do próprio desenho. --x (0 a 3), --d, --v e --tit-h vêm de
@@ -209,10 +234,10 @@ body:has(.pp-home-abre) .scw-guia-seta { display: none; } /* o botão "Como func
   .scw-raiz .pp-home-como[data-trilho] .hm-caminho__fio { grid-area: 1 / 1; place-self: end stretch; display: flex; justify-content: flex-end; margin: 0 0 -20px; padding-right: calc(var(--lado) - 6px); }
   .pp-home-como[data-trilho] .hm-caminho__fio::before { content: ''; position: absolute; inset: auto 0 19px; height: calc(100vw * .0257); background: var(--scw-choco); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 18' preserveAspectRatio='none'%3E%3Cpath d='M0 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2V18H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 18' preserveAspectRatio='none'%3E%3Cpath d='M0 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2c18.2 0 31.8-14.2 50-14.2s31.8 14.2 50 14.2V18H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
   .pp-home-como[data-trilho] .hm-caminho__marco { position: relative; }
-  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo > :is(h3, p) { margin-inline: var(--lado); opacity: var(--v, 1); }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo :is(h3, p) { margin-inline: var(--lado); opacity: var(--v, 1); }
   .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo h3 { grid-area: 2 / 1; margin-top: clamp(14px, 2.6svh, 22px); padding-right: 44px; font-size: clamp(21px, 6vw, 32px); transform: translateX(calc(var(--d, 0) * 32px)); }
-  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo > p { grid-area: 3 / 1; min-height: 4.26em; max-width: none; font-size: 17px; line-height: 1.42; transform: translateX(calc(var(--d, 0) * 72px)); }
-  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo.is-premio > p { min-height: 0; }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo p { grid-area: 3 / 1; min-height: 4.26em; max-width: none; font-size: 17px; line-height: 1.42; transform: translateX(calc(var(--d, 0) * 72px)); }
+  .scw-raiz .pp-home-como[data-trilho] .hm-caminho__passo.is-premio p { min-height: 0; }
   .pp-home-passos__acao { grid-area: 4 / 1; margin: 14px var(--lado) 4px; opacity: var(--v, 1); transform: translateX(calc(var(--d, 0) * 96px)); }
   .pp-home-barra { flex: none; height: 4px; margin: clamp(8px, 1.6svh, 16px) var(--lado) 0; border-radius: 4px; background: linear-gradient(var(--scw-amarelo) 0 0) 0 0 / calc((var(--x, 0) + 1) * 25%) 100% no-repeat color-mix(in srgb, var(--scw-creme) 22%, transparent); }
   .pp-home-como [data-marca] { position: absolute; top: calc(var(--n) * var(--passo)); left: 0; width: 1px; height: 0; }

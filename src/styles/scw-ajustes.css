@@ -36,7 +36,6 @@
 .scw-raiz.scw-raiz .scw-pausa-fotos { background: color-mix(in srgb, var(--scw-choco) 76%, transparent); color: var(--scw-creme); box-shadow: none; }
 .scw-raiz.scw-raiz .scw-podio__pausa { background: color-mix(in srgb, currentColor 14%, transparent); }
 .scw-raiz.scw-raiz :is(.scw-pausa-fotos, .scw-podio__pausa) .ic { width: 20px !important; height: 20px !important; }
-.scw-raiz .scw-guia-seta::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; translate: -50% -50%; }
 
 /* --- botão da abertura: 60 px no computador, 54 no celular [con-182] ----------------------------------- */
 @media (min-width: 1000px) { .scw-raiz.scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-bt { height: 60px; padding-inline: 22px 30px; font-size: 18px; } .scw-raiz.scw-raiz .scw-heroi-forma.scw-heroi-forma.scw-heroi-forma .scw-bt.d-contato { font-size: 19px; } }

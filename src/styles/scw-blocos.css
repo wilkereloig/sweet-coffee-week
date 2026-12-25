@@ -51,7 +51,7 @@
 .scw-cenario__pausa { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--scw-choco) 78%, transparent); color: var(--scw-creme); cursor: pointer; animation: moSurge 420ms var(--mo-ease) both; }
 .scw-raiz .scw-cenario__pausa:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: 3px; }
 body:has(.scw-quadro) .scw-guia-seta { display: none; } /* os botões já levam à próxima tela */
-@media (min-width: 901px) { body:has(.hm-abre[data-historia]) .scw-guia-seta { display: grid; } } /* na Home a rolagem tem o que contar antes da próxima tela */
+@media (min-width: 901px) { body:has(.hm-abre[data-historia]) .scw-guia-seta { --seta-cor: var(--scw-creme); --seta-pe: clamp(48px, 7.4svh, 88px); display: grid; } } /* na Home a rolagem tem o que contar antes da próxima tela */
 body:has(.scw-quadro) .scw-header { pointer-events: none; } /* no celular a pausa fica na linha da logo; logo e menu seguem clicáveis */
 body:has(.scw-quadro) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0; } /* o véu escurecia o céu */
 @media (prefers-reduced-motion: reduce) { .scw-cenario canvas { transition: none; } .scw-raiz :is(.scw-cenario img, .scw-cenario__pausa) { animation: none; } }

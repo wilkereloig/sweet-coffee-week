@@ -43,7 +43,7 @@
 }
 /* O aviso de cookies nunca cobre os botões; no computador ele empurrava a seta para cima deles. */
 @media (max-width: 900px) { body:has(.cookie-consent) .gb-abre__acao p { display: none; } }
-@media (min-width: 901px) { body.route-guia:has(.cookie-consent) .scw-guia-seta { display: none; } }
+@media (min-width: 901px) { body.route-guia .scw-raiz .scw-guia-seta { --seta-pe: clamp(34px, 6.4svh, 64px); } body.route-guia:has(.cookie-consent) .scw-raiz .scw-guia-seta { display: none; } }
 @media (max-width: 350px) {
   .scw-raiz .gb-abre .scw-acoes { gap: 8px; }
   .scw-raiz .gb-abre .scw-acoes .scw-bt { padding: 0 14px; font-size: 15px; }

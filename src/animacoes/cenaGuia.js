@@ -9,7 +9,7 @@
    Cena longa entra em duas partes: primeiro só o começo; o resto (`completa`) é montado por trás enquanto ele toca,
    aos poucos, se o aparelho tem folga, e depressa quando a rolagem pede (`pede()`); `libera(ateOnde)` diz até que instante a história já pode ir.
    Usos: abertura do Guia (provaGuia.js), app do Guia (pages/guia/Cena.jsx), as aberturas da Home e de
-   Quero participar (aberturas.js) e as cenas do meio das páginas (components/blocos/CenaDesenhada.jsx).
+   Quero participar (aberturas.js) e as cenas do meio das páginas (components/blocos/CenaDesenhada.jsx) e as capas de Edições (pages/edicoes/secoes/Cenario.jsx).
    ========================================================================= */
 const espera = ms => new Promise(r => setTimeout(r, ms))
 const quadroLivre = () => new Promise(r => { const k = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(k); setTimeout(r, 0) }) })
@@ -54,8 +54,9 @@ export function aparelhoLento() {
    `aoDesistir()` avisa que fica só a imagem parada. `jaNaTela` é a cena da abertura: não espera a página inteira
    carregar nem ficar livre e monta em partes (`criar` recebe `cede`); `antes` é o que ela espera acabar na tela para
    começar a tocar: a peça que já caiu na mesa, em imagem, que o desenho continua do mesmo ponto.
-   `soDesenho` é a cena sem imagem parada: também monta em partes, e a história só começa com um bom pedaço dela à vista. */
-export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesistir = () => {}, jaNaTela = false, soDesenho = false, antes: primeiro }) {
+   `soDesenho` é a cena sem imagem parada: também monta em partes, e a história só começa com um bom pedaço dela à vista.
+   `aosPoucos` monta em partes a cena que tem imagem e entra com a página já em uso (as capas de Edições). */
+export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesistir = () => {}, jaNaTela = false, soDesenho = false, aosPoucos = false, antes: primeiro }) {
   const poupa = Boolean(navigator.connection?.saveData)
   if (poupa && !soDesenho) { aoDesistir(); return null }
   let calmo = poupa || window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -106,7 +107,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
     if (!jaNaTela) await livre()
     if (fim) return
     caixa.append(casa, tela)
-    const cede = jaNaTela || soDesenho ? emPartes(() => fim) : undefined
+    const cede = jaNaTela || soDesenho || aosPoucos ? emPartes(() => fim) : undefined
     cena = await criar(M, svg, cede)
     mudou = false
     const p = await M.palco(svg, tela, { ...cena, render: q => cena.render(q, q) }, { teto: 1e9, cede })
