@@ -16,6 +16,7 @@ import '../../styles/paginas/edicoes.css'
 import IconeSCW from '../../components/IconeSCW'
 import IconeSite from '../../components/IconeSite'
 import { FotoAcervo } from '../../components/FotoAcervo'
+import { Dado } from '../../components/blocos/Dado'
 import { Podio } from '../../components/blocos/Podio'
 import { GradeCreditos } from '../../components/blocos/Creditos'
 import { AWARDS_DADOS } from '../../data/handoff/awardsData'
@@ -126,11 +127,11 @@ export function Abertura({ ir }) {
 /* Só a Cartoon tem estes números publicados. A escala é a do formulário: de 5 a 10. */
 const br = (n) => n.value.toLocaleString('pt-BR', { minimumFractionDigits: n.decimais || 0 })
 const NUMEROS = [
-  [br(edicaoCartoon.avaliacoes), 'avaliações dos combos'],
-  [br(edicaoCartoon.avaliadores), 'pessoas avaliaram'],
-  [br(edicaoCartoon.notaMedia), 'de nota média, numa escala de 5 a\u00a010'],
+  { inteiro: br(edicaoCartoon.avaliacoes), frase: 'avaliações dos combos', icone: 'avaliacao', viva: 'var(--scw-laranja)' },
+  { inteiro: br(edicaoCartoon.avaliadores), frase: 'pessoas avaliaram', icone: 'pessoas', viva: 'var(--scw-magenta)' },
+  { inteiro: br(edicaoCartoon.notaMedia), frase: 'de nota média, numa escala de 5 a\u00a010', icone: 'estrela', viva: 'var(--scw-amarelo)' },
 ]
-const Numeros = () => <ul className="pp-edicoes-numeros">{NUMEROS.map(([n, mede]) => <li key={mede}><b>{n}</b><span>{mede}</span></li>)}</ul>
+const Numeros = () => <ul className="pp-edicoes-numeros">{NUMEROS.map((n, i) => <Dado key={n.icone} ordem={i} {...n} />)}</ul>
 
 function Fotos({ d, fotos, prioridade }) {
   return fotos.map((f, i) => (
@@ -189,11 +190,9 @@ function Venceu({ d, categoria, escolher, navigate }) {
     <>
       <h3 className="pp-edicoes-tit">{T.venceu.titulo}</h3>
       <Podio cats={cats} categorias={CATEGORIAS} trilhas={duas ? PODIOS.trilhas : {}} chave={d.code} pedida={categoria} aoEscolher={escolher}
-        deitado={d.code !== '2026.2'} fotoDe={(cat, marca) => fotoDoPodio(d.code, cat.nome, marca)} logoDe={logoDaMarca} />
-      <div className="pp-edicoes-podio__pe">
-        {premios.mencao && <p><b>{PODIOS.mencao(premios.mencao.categoria)}</b> {premios.mencao.nomes.join(', ')}.</p>}
-        <PodioInteiro code={d.code} navigate={navigate} />
-      </div>
+        quadro emPe={d.code === '2026.2'} fotoDe={(cat, marca) => fotoDoPodio(d.code, cat.nome, marca)} logoDe={logoDaMarca}
+        nota={premios.mencao && <p className="pp-edicoes-mencao"><b>{PODIOS.mencao(premios.mencao.categoria)}</b> {premios.mencao.nomes.join(', ')}.</p>}
+        acao={<PodioInteiro code={d.code} navigate={navigate} />} />
     </>
   )
 }

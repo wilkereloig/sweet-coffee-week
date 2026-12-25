@@ -2,7 +2,6 @@
    quem fez, temas e números, uma fala, portas com a F2. Texto: data/conteudo/textos/home.js. CSS: styles/paginas/home.css (prefixo pp-home-).
    Blocos do site usados sem mudança: Podio, CardGaleria, Casas, GradeCreditos e Dado. */
 import React from 'react'
-import { createPortal } from 'react-dom'
 import '../../styles/scw-home.css'
 import '../../styles/telas/home-a.css'
 import '../../styles/telas/home-b.css'
@@ -76,19 +75,18 @@ function ComoFunciona({ ir }) {
 
 /* ------------------------------------------------------- 3 · pódio da Cartoon ---
    Obrigado no creme, pódio no roxo. O botão dos pódios mora na linha do nome da categoria. */
+const LOGO_CARTOON = editionMark(EDICAO_EM_DESTAQUE)?.logo // nas duas telas da Cartoon ela troca a do menu (Wilker, 25/12)
 const MELHOR_COMBO = CARTOON_AWARDS.cats.find((c) => c.nome === 'Melhor Combo')
 function PodioCartoon({ ir }) {
   const celular = useCelular()
-  const palco = React.useRef(null)
-  const [topo, setTopo] = React.useState(null)
-  React.useLayoutEffect(() => { setTopo(celular ? null : palco.current.querySelector('.scw-podio__topo')) }, [celular])
   const C = T.podio
   const [obrigado] = C.titulo.split(' ')
   const botao = <Botao icone="medalha" tom="amarelo" tamanho={celular ? 'padrao' : 'faixa'} href={C.botao.para} onClick={ir(C.botao.para)}>{C.botao.texto}</Botao>
   return (
-    <section className="hm-ult pp-home-podio" aria-labelledby="pp-home-podio-tit">
+    <section className="hm-ult pp-home-podio" data-marca={LOGO_CARTOON} aria-labelledby="pp-home-podio-tit">
       <div className="hm-ult__abre" data-tela="">
         <header className="hm-ult__topo">
+          {celular && <img className="pp-home-podio__selo" src={LOGO_CARTOON} alt="" />}
           <h2 id="pp-home-podio-tit" className="hm-ult__titulo" tabIndex={-1}>
             <span>{obrigado}</span>{' '}
             <img src="/images/awards-2026-2/sweet-lovers.webp" alt="Sweet Lovers" width="720" height="566" />
@@ -98,10 +96,9 @@ function PodioCartoon({ ir }) {
           <a className="pp-link" href={C.link.para} onClick={ir(C.link.para)}>{C.link.texto}</a>
           {!celular && <p className="pp-home-podio__nota">{C.nota}</p>}
         </header>
-        <div ref={palco} className="hm-ult__palco is-podio" data-parada="">
-          {celular ? <PodioGaleria cat={MELHOR_COMBO} code={EDICAO_EM_DESTAQUE} /> : <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} />}
+        <div className="hm-ult__palco is-podio" data-parada="">
+          {celular ? <PodioGaleria cat={MELHOR_COMBO} code={EDICAO_EM_DESTAQUE} /> : <GaleriaPremiados cats={CARTOON_AWARDS.cats} code={EDICAO_EM_DESTAQUE} acao={botao} />}
           {celular && <div className="pp-home-podio__pe">{botao}<p className="pp-home-podio__nota">{C.nota}</p></div>}
-          {topo && createPortal(botao, topo)}
         </div>
       </div>
     </section>
@@ -114,7 +111,7 @@ function QuemFez({ ir }) {
   const celular = useCelular()
   const C = T.quemFez
   return (
-    <section className="pp-home-fez" data-tela="" data-fundo="roxo" aria-labelledby="pp-home-fez-tit">
+    <section className="pp-home-fez" data-tela="" data-marca={LOGO_CARTOON} data-fundo="roxo" aria-labelledby="pp-home-fez-tit">
       <div className="pp-home-fez__casas">
         <CabecaDeSecao id="pp-home-fez-tit" icone="coracao" cor="var(--scw-magenta)" det="var(--scw-amarelo)" titulo={C.titulo} />
         <Casas lista={CASAS} dica={C.casas.rotulo} />

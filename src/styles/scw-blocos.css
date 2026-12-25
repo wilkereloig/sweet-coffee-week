@@ -850,10 +850,6 @@ body:has(.scw-quadro) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0;
 /* Sem foto do item no acervo: a logo da casa no meio, num fundo um tom acima. */
 .scw-podio__foto.is-sem-foto { display: grid; place-items: center; background: rgba(255, 240, 219, .1); }
 .scw-raiz .scw-podio__foto.is-sem-foto .scw-podio__logo { position: static; width: clamp(72px, 40%, 140px); background: #fff; object-fit: contain; }
-/* Foto deitada do acervo: a foto aparece inteira (5:4), com os itens do combo à vista. */
-.scw-raiz .scw-podio__palco.is-deitado { height: auto; }
-.is-deitado .scw-podio__foto { flex: none; aspect-ratio: 5 / 4; }
-.is-deitado .scw-podio__degrau { flex: 1 0 auto; }
 .scw-podio__item { --chao: var(--scw-creme); overflow: hidden; border-radius: var(--scw-r); }
 .scw-podio__item.is-lugar-1 { --chao: var(--scw-lugar-1); }
 .scw-podio__item.is-lugar-2 { --chao: var(--scw-lugar-2); }
@@ -892,8 +888,6 @@ body:has(.scw-quadro) .scw-header:not(.is-rolado) .scw-header__veu { opacity: 0;
   /* No celular, um card por linha: foto de um lado, lugar e casa do outro. */
   .scw-raiz .scw-podio__palco { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); height: 540px; }
   .scw-podio__item { flex-direction: row; }
-  .is-deitado .scw-podio__foto { width: 56%; }
-  .is-deitado .scw-podio__degrau { flex: 1 1 0; }
   .scw-podio__degrau { flex: 1 1 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; height: auto; padding: 0 18px; font-size: 18px; }
   .scw-podio__lugar { font-size: 48px; }
   .scw-raiz .scw-podio__logo { width: 48px; }

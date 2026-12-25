@@ -11,8 +11,8 @@ export const logoDe = (marca) => {
   return casa ? logoCartoon(casa.slug) : null
 }
 
-export function GaleriaPremiados({ cats, code }) {
-  return <Podio cats={cats} categorias={T.categorias} chave={code} fotoDe={(cat, marca) => fotoPremiado(code, cat.nome, marca)} logoDe={logoDe} />
+export function GaleriaPremiados({ cats, code, acao }) {
+  return <Podio cats={cats} categorias={T.categorias} chave={code} acao={acao} fotoDe={(cat, marca) => fotoPremiado(code, cat.nome, marca)} logoDe={logoDe} />
 }
 
 export default GaleriaPremiados

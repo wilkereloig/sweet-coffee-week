@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import { inicialDe } from './inicial'
 import IconeSCW from '../IconeSCW'
+import { Quadro, sobraUm } from './Quadro'
 
 /* ============================================================================
    B9 · Pódio por categoria (manual §15, Regra; saiu da Home em 15/12/2026).
@@ -18,10 +19,13 @@ import IconeSCW from '../IconeSCW'
    fotoDe(cat, marca) → { src, srcSet?, alt } | null · logoDe(marca) → url | null
    `chave` troca o conteúdo inteiro (ex.: outra edição) e volta para a 1ª aba.
    Uma categoria só: sem abas, sem pausa e sem arrasto (Home no celular, 24/12).
+   nota = uma frase na linha dos dois júris (menção honrosa). acao = botão da linha do nome da categoria, antes da pausa.
+   quadro / emPe = de ponta a ponta, sem vão (Quadro.jsx, Edições no computador). Com três casas de
+   foto deitada, o nome da categoria, o ícone dela e o botão ocupam o quarto espaço.
    pedida / aoEscolher = { nome, trilha } da categoria que a pessoa escolheu, para vários
    pódios seguirem a mesma (Edições). Quem não a teve mostra a 1ª.
    ========================================================================= */
-export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', pedida = null, aoEscolher, deitado = false, rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
+export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = '', pedida = null, aoEscolher, acao = null, nota = null, quadro = false, emPe = false, rotulo = 'Categorias do Sweet Awards', pausar = 'Pausar a troca de categorias', passar = 'Passar as categorias sozinho' }) {
   const daPedida = () => {
     if (!pedida) return 0
     const n = cats.findIndex((c) => c.nome === pedida.nome && c.trilha === pedida.trilha)
@@ -77,12 +81,14 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
   const itens = cat.pod.flatMap((p) => (p.nomes || []).map((marca) => ({ pos: p.pos, marca })))
   const colunas = `repeat(${itens.length}, minmax(0, 1fr))`
   const trilha = (c) => trilhas[c.trilha]
+  const quarto = quadro && sobraUm(itens, emPe)
+  const icone = (c) => (categorias[c.nome] || [])[1] || 'medalha'
   const duas = Object.keys(trilhas).filter((t) => cats.some((c) => c.trilha === t))
   // Todas as categorias à vista (Wilker 23/12): passou de 8, duas fileiras.
   const porFileira = total > 8 ? Math.min(8, Math.ceil(total / 2)) : total
 
   return (
-    <div ref={ref} className={`scw-podio${naTela ? ' is-na-tela' : ''}`} style={{ '--abas': porFileira }}>
+    <div ref={ref} className={`scw-podio${naTela ? ' is-na-tela' : ''}${quadro ? ' is-quadro' : ''}`} style={{ '--abas': porFileira }}>
       {duas.length > 1 && (
         <div className="scw-podio__trilhas" role="group" aria-label="Quem avaliou">
           {duas.map((t) => (
@@ -90,14 +96,15 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
           ))}
         </div>
       )}
+      {nota}
       {varias && <div ref={faixa} className="scw-podio__abas" role="tablist" aria-label={rotulo} onKeyDown={tecla}>
         {cats.map((c, n) => {
-          const [curto, icone] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, ''), 'medalha']
+          const [curto] = categorias[c.nome] || [c.nome.replace(/^Melhor\s+/, '')]
           const ativa = n === i
           return (
             <button key={`${chave}-${n}`} type="button" role="tab" id={`${uid}aba-${n}`} aria-controls={`${uid}palco`}
               aria-selected={ativa} tabIndex={ativa ? 0 : -1} className={`scw-podio__aba${duas.length > 1 && c.trilha !== cat.trilha ? ' is-outra-trilha' : ''}`} onClick={() => ir(n)}>
-              <IconeSCW nome={icone} cor="currentColor" cor2={ativa ? 'var(--scw-magenta)' : 'currentColor'} tamanho={28} contorno={!ativa} />
+              <IconeSCW nome={icone(c)} cor="currentColor" cor2={ativa ? 'var(--scw-magenta)' : 'currentColor'} tamanho={28} contorno={!ativa} />
               <span>{curto}{trilha(c) && <small>{trilha(c)}</small>}</span>
               {ativa && auto && <i className="scw-podio__tempo" onAnimationEnd={() => setI((n + 1) % total)} />}
             </button>
@@ -105,16 +112,20 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
         })}
       </div>}
 
-      <div className="scw-podio__topo">
-        <h3 className="scw-podio__nome">{cat.nome}{trilha(cat) && <span className="scw-podio__trilha"> · {trilha(cat)}</span>}</h3>
+      <div key={quarto ? `quarto-${i}` : 'linha'} className={`scw-podio__topo${quarto ? ' scw-quadro__quarto' : ''}`}>
+        {quarto && <span className="scw-podio__icone" aria-hidden="true"><IconeSCW nome={icone(cat)} cor="var(--scw-creme)" cor2="var(--scw-magenta)" tamanho="100%" /></span>}
+        <h3 className="scw-podio__nome">{cat.nome.replace(/\//g, '/\u200B')}{trilha(cat) && <span className="scw-podio__trilha"> · {trilha(cat)}</span>}</h3>
+        {acao}
         {varias && <button type="button" className="scw-podio__pausa" onClick={() => setAuto(!auto)}
           aria-label={auto ? pausar : passar}>
           <IconeSCW nome={auto ? 'pausa' : 'play'} cor="currentColor" tamanho={24} contorno />
         </button>}
       </div>
 
-      <ol key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} {...(varias ? { role: 'tabpanel', 'aria-labelledby': `${uid}aba-${i}` } : { 'aria-label': cat.nome })}
-        className={`scw-podio__palco is-${itens.length}${deitado ? ' is-deitado' : ''}`} style={{ '--colunas': colunas }}
+      {quadro && <Quadro key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} {...(varias ? { role: 'tabpanel', 'aria-labelledby': `${uid}aba-${i}` } : { 'aria-label': cat.nome })} emPe={emPe}
+        itens={itens.map((x) => ({ ...x, foto: fotoDe?.(cat, x.marca), logo: logoDe?.(x.marca) }))} />}
+      {!quadro && <ol key={`${chave}-${cat.nome}-${i}`} id={`${uid}palco`} {...(varias ? { role: 'tabpanel', 'aria-labelledby': `${uid}aba-${i}` } : { 'aria-label': cat.nome })}
+        className={`scw-podio__palco is-${itens.length}`} style={{ '--colunas': colunas }}
         onTouchStart={(e) => { toque.current = e.touches[0].clientX }} onTouchEnd={arrasto}>
         {itens.map(({ pos, marca }, n) => {
           const foto = fotoDe?.(cat, marca)
@@ -131,7 +142,7 @@ export function Podio({ cats, categorias, trilhas = {}, fotoDe, logoDe, chave = 
             </li>
           )
         })}
-      </ol>
+      </ol>}
     </div>
   )
 }

@@ -1,0 +1,83 @@
+/* ============================================================================
+   Quadro do pódio (Quadro.jsx), só no computador. O quadro é o contêiner: cada espaço
+   sabe a própria largura (--wc) e altura (--hc), e a foto cresce até onde continua inteira.
+   Três jeitos de montar o espaço, conforme a proporção:
+   L       foto no canto, número ao lado, nome embaixo (o padrão)
+   lado    foto na altura toda, número e nome na coluna da cor (espaço bem largo)
+   coluna  foto na largura toda, número e nome embaixo (foto em pé)
+   ========================================================================= */
+.scw-raiz .scw-quadro {
+  --g: 8px; --c: 2; --l: 2; --r: 1.25; --col: 92px;
+  container: quadro / size; display: grid; grid-template: repeat(var(--l), minmax(0, 1fr)) / repeat(var(--c), minmax(0, 1fr)); gap: var(--g);
+  min-width: 0; min-height: 0; margin: 0; padding: 0; list-style: none;
+}
+.scw-raiz .scw-quadro:is(.is-5, .is-6) { --c: 3; --col: 70px; }
+.scw-raiz .scw-quadro.is-em-pe { --c: 3; --l: 1; --r: .8; }
+.scw-raiz .scw-quadro.is-em-pe > li { --col: max(70px, calc(var(--wc) * .2)); }
+.scw-raiz .scw-quadro.is-em-pe.is-4 { --c: 4; }
+.scw-raiz .scw-quadro.is-1 { --c: 1; --l: 1; }
+.scw-raiz .scw-quadro.is-2 { --l: 1; }
+
+.scw-raiz .scw-quadro > li {
+  --wc: calc((100cqw - (var(--c) - 1) * var(--g)) / var(--c)); --hc: calc((100cqh - (var(--l) - 1) * var(--g)) / var(--l));
+  --nome: clamp(50px, calc(var(--hc) * .17), 84px); --hf: calc(var(--hc) - var(--nome)); --wf: min(calc(var(--hf) * var(--r)), calc(var(--wc) - var(--col)));
+  position: relative; display: grid; grid-template: minmax(0, 1fr) var(--nome) / var(--wf) minmax(0, 1fr); overflow: hidden; background: var(--lugar, var(--scw-creme)); color: var(--scw-choco);
+}
+.scw-raiz .scw-quadro > .is-lugar-1 { --lugar: var(--scw-lugar-1); }
+.scw-raiz .scw-quadro > .is-lugar-2 { --lugar: var(--scw-lugar-2); }
+.scw-raiz .scw-quadro > .is-lugar-3 { --lugar: var(--scw-lugar-3); }
+.scw-quadro__foto { grid-area: 1 / 1; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--scw-bege); }
+.scw-quadro__foto > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--mo-ease); }
+@media (hover: hover) { .scw-quadro > li:hover .scw-quadro__foto > img:first-child { scale: 1.03; } }
+.scw-raiz .scw-quadro__logo { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: clamp(48px, 20cqh, min(84px, calc(var(--wf) * .24))); height: auto; aspect-ratio: 1; border-radius: 50%; background: #fff; object-fit: cover; color: var(--scw-choco); font: 900 22px/1 var(--scw-font-slab); }
+.scw-raiz .scw-quadro__logo[src*='maestro'] { box-sizing: border-box; padding: 6px; }
+.scw-raiz .scw-quadro p { display: contents; }
+.scw-raiz .scw-quadro b { grid-area: 1 / 2; place-self: center; font: 900 min(calc((var(--wc) - var(--wf)) * .6), calc(var(--hf) * .5), 190px)/.86 var(--scw-font-slab); letter-spacing: -.04em; white-space: nowrap; }
+.scw-raiz .scw-quadro p > span { grid-area: 2 / 1 / 3 / 3; align-self: center; padding-inline: clamp(12px, 1.3vw, 26px); font: 700 clamp(17px, min(calc(var(--nome) * .4), calc(var(--wc) * .056)), 30px)/1.12 var(--scw-font-texto); text-wrap: balance; }
+
+/* lado */
+@container quadro ((min-aspect-ratio: 3/2) and (min-width: 880px)) or (min-aspect-ratio: 19/10) {
+  .scw-raiz .scw-quadro:not(.is-em-pe, .is-5, .is-6) > li { --wf: min(calc(var(--hc) * var(--r)), calc(var(--wc) - max(140px, var(--wc) * .24))); --cor: calc(var(--wc) - var(--wf)); grid-template: 50% minmax(0, 1fr) / var(--wf) minmax(0, 1fr); }
+  .scw-quadro:not(.is-em-pe, .is-5, .is-6) .scw-quadro__foto { grid-area: 1 / 1 / 3 / 2; }
+  .scw-raiz .scw-quadro:not(.is-em-pe, .is-5, .is-6) b { align-self: end; justify-self: start; padding-left: clamp(12px, calc(var(--cor) * .1), 26px); font-size: min(calc(var(--cor) * .58), calc(var(--hc) * .36), 170px); }
+  .scw-raiz .scw-quadro:not(.is-em-pe, .is-5, .is-6) p > span { grid-area: 2 / 2; align-self: start; padding: clamp(8px, calc(var(--hc) * .04), 18px) clamp(10px, calc(var(--cor) * .1), 26px) 0 clamp(12px, calc(var(--cor) * .1), 26px); font-size: clamp(16px, min(calc(var(--cor) * .122), calc(var(--hc) * .105)), 30px); }
+}
+/* seis casas em espaço alto: a foto na largura toda */
+@container quadro (max-aspect-ratio: 3/2) {
+  .scw-raiz .scw-quadro:is(.is-5, .is-6) > li { --wf: calc(var(--wc) - 76px); grid-template: auto minmax(0, 1fr) / 76px minmax(0, 1fr); }
+  .scw-quadro:is(.is-5, .is-6) .scw-quadro__foto { grid-area: 1 / 1 / 2 / 3; aspect-ratio: 5 / 4; }
+  .scw-raiz .scw-quadro:is(.is-5, .is-6) b { grid-area: 2 / 1; font-size: 44px; }
+  .scw-raiz .scw-quadro:is(.is-5, .is-6) p > span { grid-area: 2 / 2; padding-left: 0; }
+}
+
+/* coluna: a foto em pé manda na altura; o que sobra é a base, com número e nome lado a lado */
+.scw-raiz .scw-quadro.is-em-pe.is-4 > li { --hf: min(calc(var(--wc) / .74), calc(100cqh - 96px)); --wf: var(--wc); --base: calc(100cqh - var(--hf)); grid-template: var(--hf) minmax(0, 1fr) / minmax(0, 1fr); }
+.scw-raiz .scw-quadro.is-em-pe.is-4 p { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, calc(var(--base) * .06), 16px); padding: calc(var(--base) * .15) clamp(12px, 1.3vw, 24px) 0; } /* do alto: nome em duas linhas não sobe o número */
+.scw-raiz .scw-quadro.is-em-pe.is-4 b { align-self: flex-start; font-size: min(calc(var(--base) * .46), calc(var(--wc) * .5), 170px); }
+.scw-raiz .scw-quadro.is-em-pe.is-4 p > span { align-self: flex-start; padding: 0; font-size: clamp(16px, calc(var(--wc) * .082), 28px); }
+@container quadro (min-aspect-ratio: 43/20) { /* base baixa: número e nome lado a lado */
+  .scw-raiz .scw-quadro.is-em-pe.is-4 p { flex-direction: row; align-items: center; gap: clamp(8px, .8vw, 14px); padding-top: 0; }
+  .scw-raiz .scw-quadro.is-em-pe.is-4 b { align-self: center; font-size: min(calc(var(--base) * .5), calc(var(--wc) * .2)); }
+  .scw-raiz .scw-quadro.is-em-pe.is-4 p > span { align-self: center; }
+}
+@container quadro (max-aspect-ratio: 9/4) {
+  .scw-raiz .scw-quadro.is-em-pe.is-3 > li { --hf: min(calc(var(--wc) / .74), calc(100cqh - 90px)); --wf: var(--wc); --base: calc(100cqh - var(--hf)); grid-template: var(--hf) minmax(0, 1fr) / minmax(0, 1fr); }
+  .scw-raiz .scw-quadro.is-em-pe.is-3 p { display: flex; align-items: center; gap: clamp(10px, 1.1vw, 20px); padding: 0 clamp(14px, 1.5vw, 28px); }
+  .scw-raiz .scw-quadro.is-em-pe.is-3 b { font-size: min(calc(var(--base) * .62), calc(var(--wc) * .32), 150px); }
+  .scw-raiz .scw-quadro.is-em-pe.is-3 p > span { padding: 0; font-size: clamp(17px, calc(var(--wc) * .066), 32px); }
+}
+
+/* menção honrosa: não tem lugar; a logo da casa ocupa o do número */
+.scw-quadro.is-mencao .scw-quadro__foto { position: static; }
+.scw-raiz .scw-quadro.is-mencao .scw-quadro__logo { left: calc(var(--wf) + (var(--wc) - var(--wf)) * .1); top: calc(var(--hc) * .1); width: min(calc((var(--wc) - var(--wf)) * .7), calc(var(--hc) * .38)); }
+
+/* O quarto espaço: a página dá a ele a mesma área do quadro, e ele encosta no canto de baixo,
+   por cima da lista das casas (sem isso o botão não recebe o clique). */
+.scw-raiz .scw-quadro__quarto { position: relative; z-index: 1; box-sizing: border-box; place-self: end; width: calc(50% - 4px); height: calc(50% - 4px); min-width: 0; margin: 0; padding: clamp(14px, 2.6svh, 34px) clamp(16px, 2vw, 40px); overflow: hidden; }
+
+/* O pódio sobe, do último para o primeiro. */
+@media (prefers-reduced-motion: no-preference) {
+  .scw-quadro > li { animation: scw-quadro-sobe 640ms cubic-bezier(.2, .8, .2, 1) calc(var(--n) * 90ms) backwards; }
+  .scw-quadro__quarto { animation: scw-quadro-sobe 640ms cubic-bezier(.2, .8, .2, 1) backwards; }
+}
+@keyframes scw-quadro-sobe { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }

@@ -29,7 +29,9 @@ async function computador(tela, codigos) {
         if (a && a.getAttribute('aria-selected') !== 'true') fora.push(a.id)
         const t = document.querySelector('.pp-awards-tela')
         if (t.offsetHeight > innerHeight + 2) fora.push(`altura ${t.offsetHeight}`)
-        for (const x of t.querySelectorAll('.pp-awards-card p, footer p')) if (x.getBoundingClientRect().bottom > t.getBoundingClientRect().bottom + 1) fora.push(x.textContent.slice(0, 20))
+        for (const x of t.querySelectorAll('.scw-quadro p > *, .scw-quadro__quarto > *, footer p')) if (x.getBoundingClientRect().bottom > t.getBoundingClientRect().bottom + 1) fora.push(x.textContent.slice(0, 20))
+        const bt = t.querySelector('footer a, footer button'), c = bt?.getBoundingClientRect()
+        if (bt && !bt.contains(document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2))) fora.push('botão coberto')
       }
       return { texto, fora, y: scrollY }
     })

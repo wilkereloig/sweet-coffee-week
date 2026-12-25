@@ -64,9 +64,10 @@ body:has(.pp-home-abre) .scw-guia-seta { display: none; } /* o botão "Como func
 .scw-raiz .pp-home-podio__edicao { font: 700 var(--t-apoio)/1.42 var(--scw-font-texto); }
 .scw-raiz .pp-home-podio__nota { font: 400 clamp(15px, .95vw, 18px)/1.35 var(--scw-font-texto); }
 .scw-raiz .pp-home-podio .scw-podio__nome { margin-right: auto; }
-.scw-raiz .pp-home-podio .scw-podio__topo .scw-podio__pausa { order: 2; }
 @media (min-width: 901px) {
-  .scw-raiz .pp-home-podio .hm-ult__topo { gap: clamp(10px, 1.8svh, 20px); }
+  /* A logo da Cartoon mora no alto deste painel (cabeçalho, `data-marca`): o texto começa embaixo dela. */
+  .scw-raiz .pp-home-podio .hm-ult__abre > .hm-ult__topo { gap: clamp(8px, 1.6svh, 20px); padding-top: calc(var(--cab-topo) + var(--ed-logo) + clamp(14px, 2.4svh, 26px)); }
+  .scw-raiz .pp-home-podio .hm-ult__titulo img { width: min(100%, 36svh, 100svh - 440px); }
   .scw-raiz .pp-home-podio .hm-ult__titulo { margin-bottom: clamp(6px, 1.4svh, 16px); }
   .scw-raiz .pp-home-podio .hm-ult__topo .pp-link { align-self: flex-start; font-size: clamp(16px, 1.2vw, 20px); }
   .scw-raiz .pp-home-podio__nota { margin-top: clamp(4px, 1svh, 12px); }
@@ -211,8 +212,10 @@ body:has(.pp-home-abre) .scw-guia-seta { display: none; } /* o botão "Como func
   .pp-home-como [data-marca]:last-child { top: calc(var(--n) * var(--passo) - 2px); } /* sem o fio da seção seguinte */
 
   /* pódio */
-  .scw-raiz .pp-home-podio .hm-ult__topo { display: grid; justify-items: start; gap: 12px; padding: var(--bloco) var(--scw-trilho); }
+  .scw-raiz .pp-home-podio .hm-ult__titulo { flex-flow: column; align-items: flex-start; }
+  .scw-raiz .pp-home-podio .hm-ult__topo { position: relative; display: grid; justify-items: start; gap: 12px; padding: var(--bloco) var(--scw-trilho); }
   .scw-raiz .pp-home-podio .hm-ult__palco.is-podio { padding-bottom: var(--bloco) !important; }
+  .scw-raiz .pp-home-podio__selo { position: absolute; top: var(--bloco); right: var(--scw-trilho); width: clamp(84px, 25vw, 170px); height: auto; aspect-ratio: 1; object-fit: contain; } /* o mesmo tamanho e canto da edição aberta em Edições */
   .pp-home-podio__pe { display: grid; justify-items: start; gap: 12px; margin-top: 18px; }
 
   /* quem fez */

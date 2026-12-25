@@ -11,6 +11,7 @@ import { PODIOS } from '../../data/conteudo/sweetAwards'
 import { editionCombos, fotoDoPodio, fotoEntregaLovers, fotoSuperLover, logoDaMarca } from '../../data/imageLibrary'
 import { EDICOES as ACERVO } from '../edicoes/acervo'
 import { edicaoDaRota, gruposDaEdicao } from './consulta'
+import { NomeDaCasa, Quadro, sobraUm } from '../../components/blocos/Quadro'
 import { inicialDe } from '../../components/blocos/inicial'
 import { useMidia } from '../../components/blocos/useMidia'
 import { useMovimentoReduzido } from '../../hooks/useCrossfade'
@@ -53,8 +54,6 @@ const itensDe = (code, cat) => cat.pod.flatMap((p) => p.nomes.map((marca) => ({ 
 /* Menção: a foto do combo da casa naquela edição, a mesma do acervo (awa-58). */
 const fotoDaMencao = (code, categoria, marca) => editionCombos(code).find((c) => c.marca === marca) || fotoDoPodio(code, categoria, marca)
 
-/* `Food&Coffee` só quebra depois do &, em card estreito. */
-const Nome = ({ marca }) => marca.split(/(?<=\S&)(?=\S)/).map((t, n) => <React.Fragment key={t}>{n > 0 && <wbr />}{t}</React.Fragment>)
 const Logo = ({ item }) => (item.logo ? <img className="pp-awards-logo" src={item.logo} alt="" width="320" height="320" loading="lazy" decoding="async" /> : <span className="pp-awards-logo scw-inicial" aria-hidden="true">{inicialDe(item.marca)}</span>)
 
 /* ------------------------------------------------------------ as edições --- */
@@ -118,25 +117,6 @@ function Categorias({ grupos, atual, aoTrocar, tema }) {
   )
 }
 
-/* ------------------------------------------------------------- o pódio ---
-   Cards do mesmo tamanho; o lugar está no número e na cor. Foto inteira, com a logo no canto dela. */
-function Podio({ code, tema, opcao }) {
-  const { itens, titulo } = opcao
-  return (
-    <ol className={`pp-awards-podio is-${itens.length}${code === CARTOON ? ' is-em-pe' : ''}${opcao.trilha === 'mencao' ? ' is-mencao' : ''}`} aria-label={`${titulo}, ${tema}`}>
-      {itens.map((item) => (
-        <li key={item.marca} className={`pp-awards-card${item.pos ? ` is-lugar-${item.pos}` : ''}`}>
-          <div className="pp-awards-card__foto">
-            {item.foto && <img src={item.foto.src} srcSet={item.foto.srcSet} sizes="(min-width: 901px) 26vw, 92vw" alt={item.foto.alt} decoding="async" style={{ objectPosition: item.foto.position }} />}
-            <Logo item={item} />
-          </div>
-          <p>{item.pos && <b>{item.pos}º<span className="scw-sr"> lugar: </span></b>}<span><Nome marca={item.marca} /></span></p>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
 /* ------------------------------------------------- uma categoria, no celular ---
    A foto passa sozinha (3,5 s) enquanto o card está no meio da tela; as três linhas não saem do lugar.
    Tocar numa linha mostra a foto dela e para a passagem. */
@@ -173,7 +153,7 @@ function Cartao({ opcao, code, tema }) {
           <li key={item.marca} className={`${item.pos ? `is-lugar-${item.pos}` : ''}${i === n ? ' is-atual' : ''}`}>
             <button type="button" aria-pressed={i === n} onClick={() => mostra(i)}>
               {item.pos && <b>{item.pos}º<span className="scw-sr"> lugar: </span></b>}
-              <span><Nome marca={item.marca} /></span>
+              <span><NomeDaCasa marca={item.marca} /></span>
               <Logo item={item} />
             </button>
           </li>
@@ -290,20 +270,23 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
     )
   }
 
+  const quarto = sobraUm(opcao.itens, code === CARTOON)
   const notas = [T.decidiu[opcao.trilha] || `${opcao.titulo}.`, empate(opcao) && T.empate, code === CARTOON && T.ilustrativas].filter(Boolean).join(' ')
   return (
     <div className="scw-pg pp-awards" data-mo-fora>
       <section className="pp-tela pp-awards-tela" data-tela="" data-fundo="roxo" aria-labelledby="aw-t">
         <Edicoes code={code} escolher={escolher} />
-        <div className="pp-awards-lado" data-duas={grupos.length > 1 ? '' : undefined}>
+        <div className="pp-awards-lado">
           <header>{H1}<p className="pp-awards-apoio">{T.apoio}</p></header>
           <h2 className="scw-sr" aria-live="polite">{ed.tema}, {ed.ano}: {opcao.titulo}</h2>
           <Categorias grupos={grupos} atual={opcao.id} aoTrocar={({ trilha, rotulo }) => setPedido({ trilha, rotulo })} tema={ed.tema} />
           <div id="aw-palco" className="pp-awards-palco" role="tabpanel" aria-labelledby={todas.length > 1 ? `aba-${opcao.id}` : 'aw-t'}>
-            <Podio key={`${code}-${opcao.id}`} code={code} tema={ed.tema} opcao={opcao} />
+            <Quadro key={`${code}-${opcao.id}`} itens={opcao.itens} emPe={code === CARTOON} aria-label={`${opcao.titulo}, ${ed.tema}`} />
           </div>
-          <footer>
-            <p><b>{ed.tema}, {junto(ed.periodo)}.</b> {notas}</p>
+          {/* De que edição é: no quarto espaço do quadro quando ele sobra, com a logo dela; senão, numa linha embaixo. */}
+          <footer key={quarto ? code : 'linha'} className={quarto ? 'scw-quadro__quarto' : undefined}>
+            {quarto && ed.logo && <img src={ed.logo} alt="" decoding="async" style={{ '--e': ed.escala }} />}
+            <p><b><em>{ed.tema}</em><i>, </i>{junto(ed.periodo)}.</b> {notas}</p>
             {historia}
           </footer>
         </div>

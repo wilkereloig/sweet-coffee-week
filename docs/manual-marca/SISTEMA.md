@@ -52,7 +52,7 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | B6 Números | Ponto de partida · na Home (`NaCidade.jsx`) e nas duas páginas de Quero participar (`Publico.jsx`), sempre sem foto e sem card colorido | `blocos/Dado.jsx` · `.scw-dado` (ícone + número por extenso, sem card; o ícone cai e o número sai de trás dele) · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
 | B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
-| B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista | `scw-podio`, `scw-podios` |
+| B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista. Em Edições e Sweet Awards, no computador, as casas vão no quadro de ponta a ponta (`blocos/Quadro.jsx`, Wilker 25/12) | `scw-podio`, `scw-podios`, `scw-quadro` |
 | Card-galeria | Regra · celular (Home, Edições, Sweet Awards) | `blocos/CardGaleria.jsx`: foto, nome e logo passam sozinhos num card só, com barrinha; `docs/regras/06` | `scw-cg` |
 | Trilho de fotos | Ponto de partida · computador (combos da edição) | `blocos/TrilhoFotos.jsx`: fotos na altura da tela, lado a lado, com a casa embaixo de cada uma; `docs/regras/06` | `scw-trilho` |
 | Cena desenhada | Regra · Tenho uma casa, formulário enviado, nota do teste e página não encontrada (25/12) | `blocos/CenaDesenhada.jsx`: `balcao`, `bilhete`, `bolo`, `bandeja`; desenho em `motion/cenas-site/`, `npm run animacoes` | `scw-cena` |
@@ -79,7 +79,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Edições `/edicoes` (uma página contínua; `/edicoes/<código>` abre nela) | cada edição numa tela, com abas (`edicoes/abas.js`: A edição · Combos · Quem venceu · Marcas · Lançamento, `?aba=`), régua dos anos; no celular, uma edição por vez, lida de cima a baixo (`EdicaoLida.jsx`) | — |
 | Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
-| Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio (`Estante`, `Abas`, `Resultado`) | só resultados, sem outros blocos |
+| Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio em quadro (`pages/sweet-awards/Pagina.jsx`, `blocos/Quadro.jsx`) | só resultados, sem outros blocos |
 | Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | Abertura desenhada, B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
 | Contato `/contato` | B18 (seis assuntos), B12, B13 em balão | busca ao lado do título |
 

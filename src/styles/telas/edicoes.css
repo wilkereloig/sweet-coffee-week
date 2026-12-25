@@ -116,7 +116,7 @@
 .scw-raiz .ed-dupla .is-4 dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
 
 /* --- aba "Quem venceu" ---------------------------------------------------- */
-.ed-edicao { --podio-chao: var(--fundo); }
+.ed-edicao { --podio-chao: var(--fundo); } /* o ícone em repouso se mistura a este fundo (icones.css) */
 .scw-raiz .ed-painel .scw-podio { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0; }
 /* Júri e público: dois botões, e só as categorias de quem está escolhido. */
 .scw-podio__trilhas { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -127,27 +127,9 @@
 .scw-raiz .ed-painel .scw-podio__abas { flex: none; display: grid; gap: 6px; margin: 0; padding: 0; overflow: visible; }
 @media (min-width: 901px) { .scw-raiz .ed-painel .scw-podio__abas { display: flex; } .scw-raiz .ed-painel .scw-podio__aba { flex: 1 1 auto; } }
 .scw-raiz .ed-painel .scw-podio__aba { justify-content: center; gap: 5px; min-height: clamp(56px, 9svh, 84px); padding: 6px 4px 8px; font-size: 15px; letter-spacing: -.02em; }
-.scw-raiz .ed-painel .scw-podio__topo { flex: none; min-height: 44px; margin: clamp(4px, 1.2svh, 16px) 0; }
-.scw-raiz .ed-painel .scw-podio__nome { font-size: var(--h3); }
 /* Edição com uma categoria só: sem abas nem pausa, que não teriam o que trocar. */
 .scw-raiz .ed-painel .scw-podio__abas:has(> :only-child), .ed-painel .scw-podio__abas:has(> :only-child) + .scw-podio__topo .scw-podio__pausa { display: none; }
-.scw-raiz .ed-painel .scw-podio__abas:has(> :only-child) + .scw-podio__topo { margin-top: 0; }
-.scw-raiz .ed-painel .scw-podio__palco { flex: 1 1 0; height: auto; min-height: 180px; contain: size; }
 .scw-raiz .ed-nota { flex: none; margin: 10px 0 0; font: 400 16px/1.35 var(--scw-font-texto); }
-@media (min-width: 901px) {
-  /* Foto deitada no card em pé: quase quadrada, para os três itens aparecerem; o lugar
-     em cima do nome ocupa o resto. */
-  .scw-raiz .ed-painel .is-deitado .scw-podio__foto { flex: 0 1 auto; width: 100%; aspect-ratio: 1 / 1.06; }
-  .scw-raiz .ed-painel .scw-podio__palco:is(.is-deitado, .is-4, .is-5) .scw-podio__degrau { flex: 1 0 auto; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(6px, 1.4svh, 16px); height: auto; min-height: clamp(92px, 15svh, 150px); padding: 8px clamp(10px, 1.2vw, 28px); line-height: 1.12; }
-  .scw-raiz .ed-painel .is-deitado .scw-podio__lugar { font-size: clamp(36px, min(3.6vw, 7svh), 76px); }
-  .scw-raiz .ed-painel .scw-podio__palco:not(.is-deitado) .scw-podio__degrau { height: clamp(76px, 12svh, 116px); }
-  /* Empate: com quatro ou cinco o lugar sobe para cima do nome; com seis, duas fileiras
-     de três com a foto ao lado. */
-  .scw-raiz .ed-painel .scw-podio__palco.is-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-  .scw-raiz .ed-painel .is-6 .scw-podio__item { flex-direction: row; }
-  .scw-raiz .ed-painel .is-6 .scw-podio__foto { flex: 0 0 46%; width: auto; height: 100%; aspect-ratio: auto; }
-  .scw-raiz .ed-painel .is-6 .scw-podio__degrau { flex: 1 1 0; min-width: 0; min-height: 0; height: auto; padding: 8px clamp(8px, .9vw, 20px); }
-}
 
 /* --- aba "Marcas": a lista e quem apoiou ---------------------------------- */
 .ed-marcas { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
@@ -211,29 +193,15 @@
   .scw-raiz .ed-porta__ano { font-size: clamp(54px, 10svh, 80px); }
   .scw-raiz .ed-lado__selo { width: clamp(52px, 9.4svh, 74px); }
   .scw-raiz .ed-aba { min-height: 44px; }
-  .scw-raiz .ed-painel .scw-podio__topo { margin: 2px 0; }
-  .scw-raiz .ed-painel .scw-podio__palco { min-height: 160px; }
-  .scw-raiz .ed-painel .scw-podio__degrau { min-height: 84px !important; }
 }
 @media (max-height: 520px) { .ed-edicao { --alto-ed: 560px; } }
 
 @media (prefers-reduced-motion: reduce) { .ed-palco, .scw-raiz .ed-aba { transition: none; } .ed-palco[data-trocou] > .ed-painel > * { animation: none; } }
 
-/* ============================================================================
-   A logo da edição mora no cabeçalho (Wilker, 24/12): troca com a edição da
-   tela, grande, com o ano ao lado. No celular ela
-   fica no topo da edição aberta (`.ed-lida__selo`, edicoes-celular.css).
-   ========================================================================= */
-.scw-raiz { --ed-logo: clamp(108px, min(10.6vw, 21svh), 220px); }
-.scw-raiz .scw-marca-edicao { display: none; }
+/* A logo da edição mora no cabeçalho (.scw-marca-edicao, scw-casca.css); aqui, só o painel que dá lugar a ela. */
 @media (min-width: 901px) {
-  .scw-raiz .scw-marca-edicao { position: fixed; z-index: 1; left: max(clamp(24px, 5vw, 96px), calc((100vw - 2200px) / 2)); top: 20px; display: block; width: var(--ed-logo); height: var(--ed-logo); line-height: 0; }
-  .scw-marca-edicao img { width: 100%; height: 100%; object-fit: contain; animation: ed-logo 420ms var(--mo-ease) backwards; }
-  .scw-header.tem-marca-edicao .scw-marca { visibility: hidden; }
   .scw-raiz .ed-edicao[data-marca] .ed-lado { padding-top: 20px; }
   .scw-raiz .ed-edicao[data-marca] .ed-lado__quem { grid-template-columns: var(--ed-logo) minmax(0, 1fr); gap: 0 clamp(14px, 1.3vw, 26px); }
   .scw-raiz .ed-lado__selo { grid-area: 1 / 1; visibility: hidden; width: var(--ed-logo); height: var(--ed-logo); }
   .scw-raiz .ed-edicao[data-marca] .ed-porta__ano { grid-area: 1 / 2; font-size: clamp(46px, 5.05vw, 112px); }
 }
-@keyframes ed-logo { from { opacity: 0; scale: .8; rotate: -10deg; } }
-@media (prefers-reduced-motion: reduce) { .scw-marca-edicao img { animation: none; } }
