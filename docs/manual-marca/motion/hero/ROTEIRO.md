@@ -2,7 +2,7 @@
 
 Aprovadas pelo Wilker em 25/12/2026 ("As duas entram"). A A abre a Home; a B abre Quero participar. Versões anteriores em `_v1/` e `_v2/`.
 
-**A regra das duas:** a abertura é uma cena só, de ponta a ponta. A mesa magenta atravessa a tela, o título fica em pé no céu, as ações ficam na toalha e a barra da toalha, na onda do selo, já é a passagem para a seção seguinte. O texto é texto de verdade.
+**A regra das duas:** a abertura é uma cena só, de ponta a ponta. A mesa magenta atravessa a tela, o título fica no céu, com a mesma folga até o cabeçalho e até a mesa, sem encostar nela (Wilker, 25/12: "sobe mais esse título"), as ações ficam na toalha e a barra da toalha, na onda do selo, já é a passagem para a seção seguinte. O texto é texto de verdade.
 
 **O título tem um tamanho e um peso só** (Wilker, 25/12: "O festival que põe Natal à mesa tem que estar na mesma hierarquia"). Na Home, também uma cor só; "Natal à mesa" se distingue apenas pelo itálico.
 

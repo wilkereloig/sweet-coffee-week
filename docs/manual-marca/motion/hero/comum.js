@@ -10,8 +10,9 @@ function postura(v, w, h) {
   if (pc) {
     const barra = h - Math.max(baixo ? 18 : 26, h * .036), cab = baixo ? 20 : 112; // cab = o que o cabeçalho ocupa no alto
     if (v === 'a') {
-      const mesa = h * .655, chao = mesa + h * .085, s = Math.min((chao - cab) / 440, w * .0007), cx = w - g * .5 - 306 * s, linhas = h < 270 ? 1 : baixo ? 2 : 3, f = Math.min(h * (baixo ? .132 : .148), (cx - 306 * s - 18 - g) / [0, 15.8, 8.95, 6.5][linhas]);
-      return { ...P, mesa, f, linhas, base: mesa - 1, acao: mesa, barra, s, cx, chao };
+      // o título fica no meio do céu: a mesma folga até o cabeçalho e até a mesa (Wilker, 25/12: "sobe mais esse título")
+      const mesa = h * .655, chao = mesa + h * .085, s = Math.min((chao - cab) / 440, w * .0007), cx = w - g * .5 - 306 * s, linhas = h < 270 ? 1 : baixo ? 2 : 3, f = Math.min(h * (baixo ? .132 : .148), (cx - 336 * s - 18 - g) / [0, 15.8, 8.95, 6.5][linhas]), alto = (.7 + .96 * (linhas - 1)) * f;
+      return { ...P, mesa, f, linhas, base: mesa - Math.max(.2 * f, (mesa - (baixo ? 84 : cab) - alto) / 2), acao: mesa, barra, s, cx, chao };
     }
     // tela baixa (celular deitado): o título numa linha, ao lado da gente, e uma faixa de 94 px de toalha para os dois lugares
     const mesa = baixo ? barra - 94 : h * .71, s = Math.min((mesa - h * .13) / 590, w * .5 / 744), cx = w - g * .6 - 352 * s;
