@@ -207,3 +207,20 @@ export function gruposDaEdicao(cats) {
   if (juri.length) grupos.push({ trilha: 'juri_tecnico', cats: juri })
   return grupos.filter((g) => g.cats.length).map((g, i, t) => ({ ...g, ultimo: i === t.length - 1 }))
 }
+
+/* Doce, Salgado e Bebida premiam um item; nas demais, a foto é a do combo inteiro. */
+const DO_ITEM = new Set(['Melhor Doce', 'Melhor Salgado', 'Melhor Bebida'])
+
+/** Quem ficou em 1º, uma vez cada casa, com todas as categorias que venceu e a
+ *  categoria que escolhe a foto: a do combo inteiro, se ela venceu alguma dessas;
+ *  senão, a do item premiado. Na ordem das categorias; empate traz as duas casas. */
+export function casasEmPrimeiro(cats) {
+  const casas = new Map()
+  for (const c of cats) {
+    for (const marca of c.pod.filter((p) => p.pos === 1).flatMap((p) => p.nomes)) {
+      if (!casas.has(marca)) casas.set(marca, { marca, categorias: [] })
+      casas.get(marca).categorias.push(c.nome)
+    }
+  }
+  return [...casas.values()].map((c) => ({ ...c, categoriaDaFoto: c.categorias.find((n) => !DO_ITEM.has(n)) || c.categorias[0] }))
+}

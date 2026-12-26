@@ -1,55 +1,52 @@
 /*
- * Sweet Awards no navegador. Computador: palco, todas as categorias com quem venceu e a linha do tempo numa tela; a cortina
- * fecha, o resultado muda e ela abre, com a foto inteira e os nomes dentro do pódio. Celular (WebKit): o palco no alto, tudo
- * escrito embaixo, tocar numa categoria leva ao palco. Todo vencedor do dado aparece.
+ * Sweet Awards no navegador: a galeria dos ganhadores. Escolher a edição mostra tudo, sem aba: uma foto por casa em 1º, nunca
+ * repetida, e 1º, 2º e 3º de cada categoria. Computador: as doze edições à vista. Celular (WebKit): um botão abre a folha.
  *   SCW_DIST=<pasta> node tests/awards-navegador.mjs [--parte=computador|celular|toques]
  *   SCW_BASE=http://localhost:3000 node tests/awards-navegador.mjs
  */
 import { abrirTeste } from './apoio-navegador.mjs'
 import { AWARDS_DADOS } from '../src/data/handoff/awardsData.js'
 
-const { confere, pagina, parada, geral, terminar } = await abrirTeste('Sweet Awards', 5218)
+const { confere, pagina, geral, terminar } = await abrirTeste('Sweet Awards', 5218)
 const EDICOES = AWARDS_DADOS.edicoes.map((e) => e.code)
 const nomesDe = (code) => { const e = AWARDS_DADOS.edicoes.find((x) => x.code === code); return [...new Set([...e.cats.flatMap((c) => c.pod.flatMap((p) => p.nomes)), ...(e.mencao?.nomes || [])])] }
-const faltam = (texto, code) => { const t = texto.toLowerCase(); return nomesDe(code).filter((n) => !t.includes(n.toLowerCase().split(/[\s-]/)[0])) }
-const linha = (p, code) => p.locator(`.ed-linha a[href$="/${code}"]`)
-const aberta = (p) => p.waitForSelector('.pp-awards-palco.is-aberta')
-/* Os nomes cabem no degrau deles e a foto aparece inteira entre as cortinas. */
-const palco = () => {
-  const fora = [], F = document.querySelector('.pp-awards-foto').getBoundingClientRect(), [E, D] = [...document.querySelectorAll('.pp-awards-cortina')].map((c) => c.getBoundingClientRect())
-  for (const f of document.querySelectorAll('.pp-awards-degraus__frente')) {
-    const caixa = f.getBoundingClientRect()
-    for (const n of f.querySelectorAll('button')) { const r = n.getBoundingClientRect(); if (r.bottom > caixa.bottom || r.right > caixa.right + 1) fora.push(`${n.textContent} sai do degrau`) }
-  }
-  if (E.right > F.left + 14 || D.left < F.right - 14) fora.push(`a cortina cobre a foto (${Math.round(E.right - F.left)}, ${Math.round(F.right - D.left)})`)
-  if (F.height < 128) fora.push(`foto com ${Math.round(F.height)}px`)
-  return fora
+
+/* O que toda edição tem que mostrar, no computador e no celular. */
+async function resultado(p, onde, code) {
+  /* As fotos de baixo carregam ao chegar perto delas. */
+  await p.evaluate(() => document.querySelectorAll('.pp-awards img').forEach((i) => { i.loading = 'eager' }))
+  await p.waitForFunction(() => [...document.querySelectorAll('.pp-awards img')].every((i) => i.complete && i.naturalWidth), null, { timeout: 20000 }).catch(() => confere(false, `${onde}: foto que não abre`))
+  const r = await p.evaluate(() => {
+    const T = document.querySelector('.pp-awards'), galerias = [...T.querySelectorAll('.pp-awards-galeria')]
+    return {
+      texto: T.textContent, abas: T.querySelectorAll('[role=tab]').length, desenho: T.querySelectorAll('canvas, .scw-cena, .ed-regua').length,
+      repete: galerias.some((g) => { const s = [...g.querySelectorAll('img')].map((i) => i.currentSrc); return new Set(s).size !== s.length }),
+      corta: [...T.querySelectorAll('.pp-awards-galeria img')].filter((i) => { const c = i.getBoundingClientRect(); return Math.abs(c.width / c.height - i.naturalWidth / i.naturalHeight) > 0.02 }).map((i) => i.alt),
+      colocacoes: [...T.querySelectorAll('.pp-awards-colocacoes > li:not(.pp-awards-mencao)')].filter((l) => l.querySelector('.is-lugar-1')).length,
+    }
+  })
+  const faltam = nomesDe(code).filter((n) => !r.texto.includes(n))
+  const cats = AWARDS_DADOS.edicoes.find((e) => e.code === code).cats
+  const listadas = ['sweet_lovers', 'juri_tecnico'].map((t) => cats.filter((c) => (c.trilha === 'juri_tecnico') === (t === 'juri_tecnico')).length).filter((n) => n > 1).reduce((a, b) => a + b, 0)
+  confere(!faltam.length, `${onde}: faltam ${faltam}`)
+  confere(!r.abas && !r.desenho, `${onde}: ${r.abas} abas, ${r.desenho} desenhos`)
+  confere(!r.repete, `${onde}: a mesma foto duas vezes na galeria`)
+  confere(!r.corta.length, `${onde}: foto cortada: ${r.corta}`)
+  confere(r.colocacoes === listadas, `${onde}: ${r.colocacoes} categorias escritas, o dado tem ${listadas}`)
 }
 
 async function computador(tela, codigos) {
   const p = await pagina(tela, `/sweet-awards/${codigos[0]}`)
-  await p.emulateMedia({ reducedMotion: 'reduce' }) // a troca de cortina é medida em toques()
   for (const code of codigos) {
-    if (await linha(p, code).getAttribute('aria-current') === null) await linha(p, code).click()
-    await p.waitForSelector(`.ed-linha a[href$="/${code}"][aria-current]`)
-    await aberta(p)
-    let texto = ''
-    const juris = await p.locator('.pp-awards-juri button').count()
-    for (let j = 0; j < Math.max(1, juris); j++) {
-      if (juris) await p.locator('.pp-awards-juri button').nth(j).click()
-      const abas = p.locator('.pp-awards-cats [role=tab]')
-      for (let n = 0; n < await abas.count(); n++) {
-        await abas.nth(n).click()
-        await p.waitForTimeout(160); await aberta(p)
-        const r = await p.evaluate(() => ({ texto: document.querySelector('#aw-palco ol').textContent, certa: document.querySelector('[aria-selected=true]').id === document.querySelector('#aw-palco').getAttribute('aria-labelledby') }))
-        texto += r.texto
-        const fora = await p.evaluate(palco)
-        confere(r.certa && !fora.length, `${tela} ${code} ${await abas.nth(n).textContent()}: ${r.certa} ${fora}`)
-      }
-    }
-    confere(!faltam(texto, code).length, `${tela} ${code}: faltam ${faltam(texto, code)}`)
-    const r = await p.evaluate(() => { const l = document.querySelector('.pp-awards-lado'), t = document.querySelector('.pp-awards-tela'), b = l.querySelector('footer a').getBoundingClientRect(); return { passa: l.scrollHeight - l.clientHeight, altura: t.offsetHeight - innerHeight, y: scrollY, solto: l.querySelector('footer a').contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) } })
-    confere(r.passa <= 1 && r.altura <= 2 && r.y === 0 && r.solto, `${tela} ${code}: a coluna passa ${r.passa}, a tela passa ${r.altura}, rolou ${r.y}, botão livre ${r.solto}`)
+    const link = p.locator(`.pp-awards-edicoes a[href$="/${code}"]`)
+    if (await link.getAttribute('aria-current') === null) await link.click()
+    await p.waitForSelector(`.pp-awards-edicoes a[href$="/${code}"][aria-current]`)
+    const r = await p.evaluate(() => {
+      const L = [...document.querySelectorAll('.pp-awards-edicoes a')].map((a) => a.getBoundingClientRect()), H = document.querySelector('.pp-awards h1 [aria-hidden]').getBoundingClientRect(), M = [...document.querySelectorAll('.pp-cab a, .pp-cab button')].map((a) => a.getBoundingClientRect()).filter((m) => m.width), foto = document.querySelector('.pp-awards-galeria img').getBoundingClientRect()
+      return { n: L.length, fora: L.filter((l) => l.right > innerWidth || l.bottom > innerHeight).length, monta: L.some((a, i) => L.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)), menu: !M.length || M.some((m) => H.right > m.left && H.left < m.right && H.top < m.bottom && H.bottom > m.top), foto: foto.top < innerHeight * 0.62 }
+    })
+    confere(r.n === 12 && !r.fora && !r.monta && !r.menu && r.foto, `${tela} ${code}: edições ${JSON.stringify(r)}`)
+    await resultado(p, `${tela} ${code}`, code)
     await geral(p, `${tela} ${code}`)
   }
   await p.context().close()
@@ -57,34 +54,18 @@ async function computador(tela, codigos) {
 
 async function toques(tela) {
   const p = await pagina(tela, '/sweet-awards/2026.2')
-  await aberta(p)
-  /* A cortina fecha antes de o resultado mudar e abre na foto nova. */
-  const primeiro = () => p.locator('.pp-awards-degraus .is-lugar-1').textContent()
-  const antes = await primeiro()
-  await p.locator('.pp-awards-cats [role=tab]').nth(1).click()
-  await p.waitForFunction(() => !document.querySelector('.pp-awards-palco').classList.contains('is-aberta'))
-  confere(await primeiro() === antes, `${tela}: o resultado mudou com a cortina aberta`)
-  await aberta(p)
-  confere(await primeiro() !== antes, `${tela}: a cortina abriu no mesmo resultado`)
-  /* Tocar numa casa mostra a foto dela. */
-  await p.waitForTimeout(1300)
-  await p.locator('.pp-awards-degraus .is-lugar-3 button').click()
-  const alt = await p.locator('.pp-awards-foto img.is-atual').getAttribute('alt'), casa = await p.locator('.pp-awards-degraus .is-lugar-3 button').textContent()
-  confere(alt.includes(casa), `${tela}: a foto é "${alt}", a casa é ${casa}`)
-  /* A categoria escolhida continua na edição seguinte que a tiver; as setas andam; o Voltar desfaz. */
-  await p.locator('.pp-awards-cats [aria-selected=true]').focus()
-  await p.keyboard.press('ArrowDown')
-  const nome = p.locator('.pp-awards-cats [aria-selected=true] b')
-  const rotulo = await nome.textContent()
-  confere(await p.evaluate(() => document.activeElement.ariaSelected === 'true' && document.querySelectorAll('.pp-awards-cats [tabindex="0"]').length === 1), `${tela}: a seta não trocou de categoria`)
-  await linha(p, '2026.1').click()
-  await p.waitForSelector('.ed-linha a[href$="/2026.1"][aria-current]')
-  if ((await p.locator('.pp-awards-cats [role=tab] b').allTextContents()).includes(rotulo)) confere(await nome.textContent() === rotulo, `${tela}: a categoria não acompanhou a edição`)
+  /* "Escolher outra edição" volta às doze; trocar e Voltar funcionam; Super Sweet Lovers só na Cartoon. */
+  confere(await p.locator('#super-sweet-lovers').count() === 1, `${tela}: sem Super Sweet Lovers na Cartoon`)
+  await p.locator('.pp-awards-pe .pp-link').click()
+  await p.waitForFunction(() => scrollY < 2).catch(() => confere(false, `${tela}: não voltou às edições`))
+  await p.locator('.pp-awards-edicoes a[href$="/2025"]').click()
+  await p.waitForSelector('.pp-awards-edicoes a[href$="/2025"][aria-current]')
   confere(await p.locator('#super-sweet-lovers').count() === 0, `${tela}: Super Sweet Lovers fora da Cartoon`)
   await p.goBack()
-  await p.waitForSelector('.ed-linha a[href$="/2026.2"][aria-current]').catch(() => confere(false, `${tela}: o Voltar não desfez a troca`))
-  await p.locator('.pp-awards-desce').click()
-  await p.waitForFunction(() => Math.abs(document.querySelector('#super-sweet-lovers').getBoundingClientRect().top) < 4).catch(() => confere(false, `${tela}: não desceu aos Super Sweet Lovers`))
+  await p.waitForSelector('.pp-awards-edicoes a[href$="/2026.2"][aria-current]').catch(() => confere(false, `${tela}: o Voltar não desfez a troca`))
+  await p.goto(p.url().replace(/\/sweet-awards.*/, '/sweet-awards#super-sweet-lovers'))
+  await p.reload()
+  await p.waitForFunction(() => Math.abs(document.querySelector('#super-sweet-lovers')?.getBoundingClientRect().top ?? 99) < 4).catch(() => confere(false, `${tela}: o endereço dos Super Sweet Lovers não chega neles`))
   await p.context().close()
 }
 
@@ -92,26 +73,20 @@ async function celular(tela, codigos) {
   const p = await pagina(tela, `/sweet-awards/${codigos[0]}`)
   for (const [i, code] of codigos.entries()) {
     if (i) {
-      await p.locator('.ed-troca__nome').tap()
-      await p.locator(`.ed-folha a[href$="/${code}"]`).evaluate((a) => a.click())
-      await p.waitForFunction((c) => location.pathname.endsWith(c), code)
+      /* A primeira troca sai do botão do alto; as outras, do fim da página. */
+      await p.locator(i === 1 ? '.pp-awards-escolher' : '.pp-awards-pe .pp-link').tap()
+      const alvo = p.locator(`.pp-awards-folha a[href$="/${code}"]`)
+      confere(await p.locator('.pp-awards-folha a').count() === 12, `${tela}: a folha não tem as doze`)
+      const pequeno = await p.evaluate(() => [...document.querySelectorAll('.pp-awards-folha a')].filter((a) => a.getBoundingClientRect().height < 44).length)
+      confere(!pequeno, `${tela}: ${pequeno} edições pequenas demais para o dedo`)
+      await p.waitForTimeout(450)
+      await alvo.tap()
+      await p.waitForFunction((c) => location.pathname.endsWith(c) && !document.querySelector('.pp-awards-folha'), code)
+      await p.waitForFunction(() => scrollY < 2).catch(() => confere(false, `${tela} ${code}: a edição não abriu no alto`))
     }
-    await p.waitForTimeout(500); await aberta(p); await p.waitForTimeout(1200)
-    confere(await p.evaluate(() => scrollY) < 2, `${tela} ${code}: a edição não abriu no palco`)
-    const r = await p.evaluate(() => ({ texto: document.querySelector('.pp-awards-lida').textContent, abas: document.querySelectorAll('.pp-awards [role=tab], .pp-awards .scw-faixa').length }))
-    confere(!faltam(r.texto, code).length && !r.abas, `${tela} ${code}: faltam ${faltam(r.texto, code)}, ${r.abas} abas`)
-    const alto = await p.evaluate(() => document.querySelector('.pp-awards-palco').getBoundingClientRect().bottom - document.querySelector('.ed-troca').getBoundingClientRect().top)
-    confere(Math.abs(alto) <= 2, `${tela} ${code}: o palco termina a ${Math.round(alto)}px da linha do tempo`)
-    const fora = await p.evaluate(palco)
-    confere(!fora.length, `${tela} ${code}: ${fora}`)
+    await resultado(p, `${tela} ${code}`, code)
     await geral(p, `${tela} ${code}`)
   }
-  /* Tocar na última categoria volta ao palco, com ela. */
-  const ultima = p.locator('.pp-awards-lida ul button').last()
-  const nome = (await ultima.getAttribute('aria-label')).replace('Ver as fotos de ', '')
-  await ultima.evaluate((b) => b.click())
-  await p.waitForFunction(() => scrollY < 2).catch(() => confere(false, `${tela}: não voltou ao palco`))
-  confere((await p.locator('.pp-awards-abre h2').textContent()).startsWith(nome), `${tela}: o palco não mostra ${nome}`)
   await p.context().close()
 }
 
@@ -121,4 +96,4 @@ const PARTES = {
   celular: () => Promise.all([celular([390, 664], par(0)), celular([375, 553], par(1)), celular([768, 1024], ['2026.2', '2020.1'])]),
   toques: () => toques([1440, 900]),
 }
-await terminar(async () => { for (const [nome, faz] of Object.entries(PARTES)) if (!parte || parte === nome) await faz() }, 'Sweet Awards: 12 edições, todos os vencedores, no computador e no celular')
+await terminar(async () => { for (const [nome, faz] of Object.entries(PARTES)) if (!parte || parte === nome) await faz() }, 'Sweet Awards: 12 edições, todos os ganhadores, no computador e no celular')

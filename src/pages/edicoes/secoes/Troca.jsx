@@ -23,7 +23,7 @@ const Nome = ({ tema }) => {
 }
 const T = PAGINA.troca
 
-function Folha({ atual, ir, fechar, todas, rota }) {
+function Folha({ atual, ir, fechar }) {
   const caixa = React.useRef(null)
   const [saindo, setSaindo] = React.useState(false)
   const sair = React.useCallback(() => setSaindo(true), [])
@@ -51,9 +51,9 @@ function Folha({ atual, ir, fechar, todas, rota }) {
           <button type="button" onClick={sair} aria-label={T.fechar}><IconeSite nome="fechar" tamanho={22} /></button>
         </header>
         <ol>
-          {todas.slice().reverse().map((e) => (
+          {EDICOES.slice().reverse().map((e) => (
             <li key={e.code}>
-              <a href={`${rota}/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={(ev) => { sair(); if (atual === e.code) return ev.preventDefault(); escolhida.current = e.code; ir(e.code)(ev) }}>
+              <a href={`/edicoes/${e.code}`} aria-current={atual === e.code ? 'step' : undefined} aria-label={`${e.tema}, ${e.ano}`} onClick={(ev) => { sair(); if (atual === e.code) return ev.preventDefault(); escolhida.current = e.code; ir(e.code)(ev) }}>
                 <Objeto code={e.code} /><span>{e.ano}</span><b>{e.tema}</b>
               </a>
             </li>
@@ -64,28 +64,28 @@ function Folha({ atual, ir, fechar, todas, rota }) {
   )
 }
 
-export const Troca = React.forwardRef(function Troca({ atual, ir, anos, edicoes: todas = EDICOES, rota = '/edicoes', rotulo = T.navegar }, ref) {
+export const Troca = React.forwardRef(function Troca({ atual, ir }, ref) {
   const [aberta, setAberta] = React.useState(false)
   const fechar = React.useCallback(() => setAberta(false), [])
   /* Na abertura a barra está fora da tela: guarda a última edição para não sumir vazia. */
-  const ultima = React.useRef(todas.length - 1)
-  const achada = todas.findIndex((e) => e.code === atual)
+  const ultima = React.useRef(EDICOES.length - 1)
+  const achada = EDICOES.findIndex((e) => e.code === atual)
   if (achada >= 0) ultima.current = achada
   const i = ultima.current
-  const e = todas[i]
+  const e = EDICOES[i]
   const seta = (outra, nome, rotulo) => (outra
-    ? <a className={`ed-troca__seta is-${nome}`} href={`${rota}/${outra.code}`} aria-label={rotulo(outra.tema, outra.ano)} onClick={ir(outra.code, true)}><IconeSite nome={nome} tamanho={20} /><span><Nome tema={outra.tema} /></span></a>
+    ? <a className={`ed-troca__seta is-${nome}`} href={`/edicoes/${outra.code}`} aria-label={rotulo(outra.tema, outra.ano)} onClick={ir(outra.code, true)}><IconeSite nome={nome} tamanho={20} /><span><Nome tema={outra.tema} /></span></a>
     : <span aria-hidden="true" />)
   return (
-    <nav ref={ref} className="ed-regua ed-troca" data-atual={achada >= 0 ? `${e.tema}, ${e.ano}` : undefined} aria-label={rotulo}>
-      <div className="ed-troca__linha" aria-hidden="true"><span>{todas[0].ano}</span><BarraDosAnos anos={anos} edicoes={todas} /><span>{todas.at(-1).ano}</span></div>
-      {seta(todas[i - 1], 'seta-esquerda', T.anterior)}
+    <nav ref={ref} className="ed-regua ed-troca" data-atual={achada >= 0 ? `${e.tema}, ${e.ano}` : undefined} aria-label={T.navegar}>
+      <div className="ed-troca__linha" aria-hidden="true"><span>{EDICOES[0].ano}</span><BarraDosAnos /><span>{EDICOES.at(-1).ano}</span></div>
+      {seta(EDICOES[i - 1], 'seta-esquerda', T.anterior)}
       <button type="button" className="ed-troca__nome" aria-haspopup="dialog" aria-expanded={aberta} onClick={() => setAberta(true)}>
         <Objeto code={e.code} /><b><Nome tema={e.tema} /></b>
-        <span className="scw-sr">, {T.onde(e.ano, i + 1, todas.length)}. {T.folha}</span>
+        <span className="scw-sr">, {T.onde(e.ano, i + 1, EDICOES.length)}. {T.folha}</span>
       </button>
-      {seta(todas[i + 1], 'seta-direita', T.proxima)}
-      {aberta && <Folha atual={atual} ir={ir} fechar={fechar} todas={todas} rota={rota} />}
+      {seta(EDICOES[i + 1], 'seta-direita', T.proxima)}
+      {aberta && <Folha atual={atual} ir={ir} fechar={fechar} />}
     </nav>
   )
 })

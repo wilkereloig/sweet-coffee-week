@@ -1305,6 +1305,3 @@ export const objetosDasEdicoes = '/images/edicoes/cenarios/objetos.webp'
     Feitas por scripts/animacoes/quadros-curiosidades.mjs. */
 export const objetosDasHistorias = '/images/curiosidades/objetos.webp'
 export const mesaDoBolo = (modo) => `/images/curiosidades/bolo-${modo}.webp`
-/** A cerimônia do Sweet Awards: a Eline no púlpito, até o desenho entrar por cima. A cortina e o pódio são fundo no CSS (paginas/sweet-awards.css); a cortina está aqui para o palco esperar por ela. scripts/animacoes/quadros-premio.mjs. */
-export const apresentadoraDoPremio = '/images/sweet-awards/apresentadora.webp'
-export const cortinaDoPremio = '/images/sweet-awards/cortina.webp'

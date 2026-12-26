@@ -1,197 +1,142 @@
 /* ============================================================================
-   SWEET AWARDS: a entrega do prêmio (Cerimonia.jsx e Pagina.jsx). Computador: a lista das categorias e o palco numa tela,
-   com a linha do tempo de Edições embaixo. Celular: o palco no alto e todas as categorias escritas, descendo.
+   SWEET AWARDS: a galeria dos ganhadores (Pagina.jsx, EscolherEdicao.jsx). Escolher a edição, ver a foto de quem ficou em 1º e,
+   embaixo, 1º, 2º e 3º de cada categoria. Tudo à vista, sem aba e sem desenho.
    ========================================================================= */
-.scw-raiz .pp-awards :is(h1, h2, h3, h4) { margin: 0; color: inherit; font-family: var(--scw-font-slab); font-weight: 900; letter-spacing: 0; text-wrap: balance; }
-/* Edições usa a mesma linha do tempo: a curva do rodapé e a seta de rolar cobriam os anos dela. */
-.scw-raiz:has(.pp-awards > :is(.pp-awards-tela, .ed-regua):last-child) .scw-footer::before, body:has(.pp-awards) .scw-guia-seta { display: none; }
+.scw-raiz .pp-awards { background: var(--scw-roxo); }
+.scw-raiz .pp-awards :is(h1, h2, h3) { margin: 0; color: inherit; font-family: var(--scw-font-slab); font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+.scw-raiz .pp-awards :where(ul, ol) { margin: 0; padding: 0; list-style: none; }
 .scw-raiz .pp-awards h1 { line-height: 1; letter-spacing: -.02em; }
 .scw-raiz .pp-awards h1 em { color: var(--scw-amarelo); font-style: italic; }
+.scw-raiz .pp-awards h2 { font-size: clamp(26px, min(2.3vw, 4.6svh), 44px); line-height: 1.06; }
 .scw-raiz .pp-awards .is-lugar-1 { --lugar: var(--scw-lugar-1); }
 .scw-raiz .pp-awards .is-lugar-2 { --lugar: var(--scw-lugar-2); }
 .scw-raiz .pp-awards .is-lugar-3 { --lugar: var(--scw-lugar-3); }
-.scw-raiz .pp-awards-edicao { margin: 0; font: 400 clamp(16px, 1.2vw, 23px)/1.25 var(--scw-font-texto); text-wrap: balance; }
+.scw-raiz .pp-awards :is(.pp-awards-abre, .pp-awards-vence, .pp-awards-lista)[data-tela] { align-content: start; grid-template-rows: none; }
+body:has(.pp-awards) .scw-guia-seta { display: none; } /* a seta de rolar caía em cima do nome da primeira casa */
 
-/* --- o palco --------------------------------------------------------------------------
-   Tudo sai da medida dele: a foto ocupa o que sobra entre a bambolina e o pódio, e o chão começa onde ela termina.
-   --precisa: a altura do pódio que cabe os nomes daquela categoria (Cerimonia.jsx mede com a cortina fechada). */
-.pp-awards-palco { --chao-cor: color-mix(in srgb, var(--scw-roxo) 62%, var(--scw-choco)); --r: 1.25; --bamb: clamp(52px, 9.4cqh, 104px); --teto: calc(var(--bamb) * .62); --logo: clamp(56px, min(11cqh, 14cqw), 118px); --menor: max(var(--precisa, 130px), 17cqh); --b1: max(var(--menor), min(var(--chao) - var(--logo) - 26px, 34cqh)); --b2: calc(var(--b1) - 16px); --b3: calc(var(--b1) - 30px);
-  --foto-l: 60cqw; --sobra: calc(100cqh - var(--teto) - var(--menor) - var(--logo) - 14px); --foto-a: min(var(--sobra), var(--foto-l) / var(--r)); --chao: calc(100cqh - var(--teto) - var(--foto-a)); --eixo: 33cqw; --eixo-podio: var(--eixo);
-  position: relative; isolation: isolate; overflow: hidden; container-type: size; background: var(--scw-roxo); }
-.pp-awards-palco.is-em-pe { --r: .8; }
-.pp-awards-foto { position: absolute; bottom: var(--chao); left: var(--eixo); height: var(--foto-a); aspect-ratio: var(--r); translate: -50% 0; background: var(--chao-cor); }
-.pp-awards-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--mo-suave); }
-.pp-awards-foto img.is-atual { opacity: 1; }
-.pp-awards-palco::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: var(--chao); background: var(--chao-cor); }
-.pp-awards-cortina { position: absolute; top: 0; bottom: calc(var(--chao) - 12px); left: 0; width: var(--meio, 50%); transform-origin: 0 0; transition: scale 420ms cubic-bezier(.5, 0, .3, 1); }
-.pp-awards-cortina.is-direita { left: var(--meio, 50%); right: 0; width: auto; transform-origin: 100% 0; }
-.pp-awards-cortina::before { content: ''; position: absolute; inset: 0; background: url('/images/sweet-awards/cortina.webp') 0 100% / 100% 100% no-repeat; transform: scaleX(-1); }
-.pp-awards-cortina.is-direita::before { transform: none; }
-.is-aberta > .pp-awards-cortina { scale: var(--esq, 1) 1; transition: scale 900ms cubic-bezier(.22, .8, .24, 1); }
-.is-aberta > .pp-awards-cortina.is-direita { scale: var(--dir, 1) 1; }
-.pp-awards-bambolina { position: absolute; inset: 0 0 auto; height: var(--bamb); background: url('/images/sweet-awards/bambolina.webp') 50% 0 / auto 100% repeat-x; }
+/* --- as doze edições, no computador ------------------------------------------- */
+.pp-awards-edicoes { margin: clamp(16px, 2.6svh, 30px) -12px 0; }
+.scw-raiz .pp-awards-edicoes ol { display: grid; grid-template-columns: repeat(12, auto); justify-content: space-between; gap: 4px; }
+.scw-raiz .pp-awards-edicoes a { box-sizing: border-box; display: grid; align-content: start; gap: 5px; min-height: 100%; padding: 11px 12px 12px; border-radius: 16px; color: var(--scw-creme); text-decoration: none; transition: background-color 260ms var(--mo-ease), color 260ms var(--mo-ease); }
+.pp-awards-edicoes span { font: 400 clamp(15px, 1.05vw, 20px)/1 var(--scw-font-texto); }
+.pp-awards-edicoes b { white-space: nowrap; font: 900 clamp(15px, 1.12vw, 22px)/1.08 var(--scw-font-slab); }
+.scw-raiz .pp-awards-edicoes a[aria-current] { background: var(--scw-amarelo); color: var(--scw-choco); }
+.scw-raiz .pp-awards-edicoes a:focus-visible { outline: 3px solid var(--scw-creme); outline-offset: -3px; }
+@media (hover: hover) { .scw-raiz .pp-awards-edicoes a:not([aria-current]):hover { background: color-mix(in srgb, var(--scw-creme) 16%, transparent); } }
 
-/* --- o pódio: 3º, 2º e 1º sobem nessa ordem quando a cortina abre --- */
-.scw-raiz .pp-awards-degraus { position: absolute; bottom: 0; left: var(--eixo-podio); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; width: min(62cqw, 860px); margin: 0; padding: 0; list-style: none; translate: -50% 0; }
-.scw-raiz .pp-awards-degraus li { --alto: var(--b1); --espera: 520ms; position: relative; z-index: 1; order: 2; display: grid; color: var(--scw-choco); cursor: pointer; translate: 0 101%; transition: translate 320ms cubic-bezier(.5, 0, .75, .3); }
-.scw-raiz .pp-awards-degraus li.is-lugar-2 { --alto: var(--b2); --espera: 340ms; z-index: 0; order: 1; }
-.scw-raiz .pp-awards-degraus li.is-lugar-3 { --alto: var(--b3); --espera: 160ms; z-index: 0; order: 3; }
-.scw-raiz .is-aberta > .pp-awards-degraus li { translate: 0 0; transition: translate 620ms cubic-bezier(.2, .9, .24, 1) var(--espera); }
-.pp-awards-degraus__frente { box-sizing: border-box; display: grid; grid-template: auto 1fr / minmax(0, 1fr); align-items: start; gap: clamp(5px, 1.2cqh, 12px); height: var(--alto); padding: clamp(8px, 1.7cqh, 18px) clamp(8px, 1.5cqw, 20px) 0; border-top: clamp(6px, 1.3cqh, 14px) solid color-mix(in srgb, var(--lugar, var(--scw-creme)) 62%, #fff); background: url('/images/sweet-awards/degrau.webp') 0 0 / 100% 100% var(--lugar, var(--scw-creme)); }
-.pp-awards-degraus__frente > b { font: 900 clamp(32px, 6cqh, 66px)/1 var(--scw-font-slab); letter-spacing: -.04em; text-box: trim-both cap alphabetic; }
-.pp-awards-degraus__frente > span { display: grid; gap: clamp(2px, .8cqh, 8px); }
-.scw-raiz .pp-awards-degraus button { justify-self: start; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 700 clamp(15px, 2.05cqw, 24px)/1.08 var(--scw-font-texto); letter-spacing: -.01em; text-align: left; text-wrap: balance; cursor: pointer; }
-.scw-raiz .pp-awards-degraus button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 3px; border-radius: 4px; }
-.pp-awards-degraus__logos { display: flex; justify-content: center; }
-.pp-awards-degraus__logos > span { transform-origin: 50% 100%; transition: scale 320ms var(--mo-ease); }
-.pp-awards-degraus__logos > span.is-atual { scale: 1.12; }
-@media (hover: hover) { .pp-awards-degraus__logos > span:hover { scale: 1.12; } }
-.scw-raiz .pp-awards-logo { display: grid; place-items: center; width: var(--logo); height: var(--logo); border-radius: 50%; background: #fff; object-fit: cover; color: var(--scw-choco); font: 900 calc(var(--logo) * .44)/1 var(--scw-font-slab); }
-.scw-raiz .pp-awards-logo[src*='maestro'] { box-sizing: border-box; padding: 5%; }
-.scw-raiz .pp-awards-degraus li[data-n='2'] .pp-awards-logo { width: min(var(--logo), 10cqw); height: min(var(--logo), 10cqw); }
-/* Menção honrosa: ninguém acima de ninguém. */
-.scw-raiz .pp-awards-degraus.is-mencao { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2px; }
-.scw-raiz .pp-awards-degraus.is-mencao li { --alto: var(--b1); }
-.scw-raiz .is-mencao .pp-awards-degraus__frente { grid-template-rows: 1fr; }
-@container (max-width: 760px) { .scw-raiz .pp-awards-degraus.is-mencao { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; } .scw-raiz .pp-awards-degraus.is-mencao li { --alto: calc(var(--b1) / 2 - 1px); } .is-mencao .pp-awards-degraus__logos { display: none; } }
-.scw-raiz .is-mencao button { justify-self: center; text-align: center; }
+/* --- a galeria: uma foto por casa, inteira e do mesmo tamanho ------------------ */
+.pp-awards-troca { animation: pp-awards-entra 420ms var(--mo-ease) both; }
+@keyframes pp-awards-entra { from { opacity: 0; translate: 0 14px; } }
+.pp-awards-troca > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 28px; margin: clamp(20px, 4svh, 48px) 0 clamp(14px, 2.2svh, 26px); }
+.scw-raiz .pp-awards-troca > header p { margin: 0; font: 400 clamp(16px, 1.15vw, 21px)/1.3 var(--scw-font-texto); }
+.scw-raiz .pp-awards-galeria { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(26px, 4svh, 44px) clamp(16px, 1.6vw, 30px); }
+.scw-raiz .pp-awards-galeria:is([style*='--n: 4'], [style*='--n:4']) { --cols: 4; }
+.scw-raiz .pp-awards-galeria.is-em-pe { --cols: 5; }
+.pp-awards-galeria > li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.pp-awards-galeria img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; border-radius: var(--scw-r); object-fit: cover; }
+.pp-awards-galeria.is-em-pe img { aspect-ratio: 4 / 5; }
+.scw-raiz .pp-awards-galeria h3 { margin-top: 14px; font-size: clamp(20px, 1.65vw, 32px); line-height: 1.08; }
+.scw-raiz .pp-awards-galeria h3 + p { margin: 5px 0 0; font: 400 clamp(16px, 1.12vw, 21px)/1.36 var(--scw-font-texto); text-wrap: pretty; }
+.scw-raiz .pp-awards-lugar { margin: 14px 0 0; color: var(--lugar); font: 900 clamp(20px, 1.65vw, 32px)/1 var(--scw-font-slab); }
+.scw-raiz .pp-awards-lugar + h3 { margin-top: 5px; }
 
-.pp-awards-eline { position: absolute; right: 0; bottom: 0; height: min(84cqh, 34cqw / 520 * 900); aspect-ratio: 520 / 900; pointer-events: none; --cena: transparent; }
-.pp-awards-eline img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pp-awards-eline [data-pronta] > img { opacity: 0; transition: opacity 0s 340ms; }
-.pp-awards-granulado { position: absolute; inset: 0; pointer-events: none; }
-.pp-awards-granulado i { position: absolute; top: -20px; left: var(--x); width: clamp(5px, .9cqh, 9px); height: clamp(14px, 2.6cqh, 26px); border-radius: 9px; background: var(--c); rotate: var(--g); animation: pp-awards-cai var(--v) cubic-bezier(.35, .1, .7, 1) calc(260ms + var(--a)) both; }
-@keyframes pp-awards-cai { from { translate: 0 0; } to { translate: 30px calc(100cqh + 60px); rotate: calc(var(--g) + 300deg); } }
+/* --- 1º, 2º e 3º de cada categoria ---------------------------------------------- */
+.scw-raiz .pp-awards-colocacoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(250px, 21%), 1fr)); gap: clamp(24px, 4.4svh, 48px) clamp(20px, 2.4vw, 44px); margin-top: clamp(20px, 3.6svh, 38px); }
+.scw-raiz .pp-awards-colocacoes h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: clamp(19px, 1.45vw, 27px); line-height: 1.1; }
+.pp-awards-colocacoes h3 > :first-child { flex: none; }
+.scw-raiz .pp-awards-colocacoes li li { display: grid; grid-template-columns: 1.7em 46px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 50px; font: 700 clamp(16px, 1.15vw, 21px)/1.15 var(--scw-font-texto); }
+.pp-awards-colocacoes b { color: var(--lugar); font: 900 24px/1 var(--scw-font-slab); }
+.pp-awards-colocacoes li li :is(img, i) { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; }
+.scw-raiz .pp-awards-colocacoes .pp-awards-mencao li { grid-template-columns: 46px minmax(0, 1fr); }
+.pp-awards-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; margin-top: clamp(18px, 3svh, 38px); }
+.scw-raiz .pp-awards-pe p { flex: 1 1 320px; max-width: 62ch; margin: 0; font: 400 16px/1.4 var(--scw-font-texto); text-wrap: pretty; }
+.pp-awards-pe div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
 
-/* --- computador ------------------------------------------------------------------------ */
+/* --- Super Sweet Lovers, só na Cartoon -------------------------------------------- */
+.scw-raiz .pp-awards-lovers ul { display: grid; gap: 6px; margin-bottom: clamp(24px, 5svh, 52px); }
+.scw-raiz .pp-awards-lovers li { font: 900 clamp(22px, 1.9vw, 36px)/1.1 var(--scw-font-slab); }
+.scw-raiz .pp-awards-lovers h3 { font-size: var(--tit-faixa); line-height: 1.08; }
+.scw-raiz .pp-awards-lovers h3 + p { margin: 8px 0 0; font: 400 clamp(16px, 1.2vw, 22px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
+.pp-awards-lovers > img { display: block; width: 100%; height: auto; }
+
 @media (min-width: 901px) {
-  .scw-raiz:has(.pp-awards) { --ed-logo: clamp(92px, min(9.4vw, 14.8svh), 200px); }
-  .scw-raiz .pp-awards { --ed-regua: 88px; --ed-abas: 0px; --ed-margem: var(--scw-trilho); }
-  .scw-raiz .pp-awards-tela[data-tela] { display: grid; grid-template: minmax(0, 1fr) var(--ed-regua) / clamp(372px, 33vw, 680px) minmax(0, 1fr); height: max(var(--tela), 560px); padding: 0; }
-  .scw-raiz .pp-awards-tela > .ed-regua { grid-column: 1 / -1; }
-  .scw-raiz .pp-awards-lado { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: calc(var(--cab-topo) + var(--ed-logo) + clamp(8px, 1.6svh, 24px)) clamp(16px, 1.6vw, 34px) clamp(12px, 2svh, 26px) var(--scw-trilho); }
-  .scw-raiz .pp-awards h1 { font-size: clamp(30px, min(3.1vw, 5.6svh), 66px); }
-  .scw-raiz .pp-awards-tela .pp-awards-edicao { margin-top: clamp(6px, 1.2svh, 14px); }
-  .scw-raiz .pp-awards-lado > footer { display: grid; gap: clamp(8px, 1.4svh, 16px); justify-items: start; margin-top: auto; padding-top: clamp(8px, 1.6svh, 20px); }
-  .scw-raiz .pp-awards-lado > footer p { margin: 0; font: 400 clamp(15px, 1.05vw, 19px)/1.3 var(--scw-font-texto); text-wrap: pretty; }
-
-  .pp-awards-lado { --aba-ic: var(--scw-amarelo); --aba-tam: clamp(22px, 3.3svh, 38px); --ic-repouso: color-mix(in srgb, var(--scw-creme) 50%, var(--scw-roxo)); }
-  .scw-raiz .pp-awards-cats { display: grid; flex: 0 1 calc(var(--n) * 62px); grid-auto-rows: minmax(min-content, 1fr); min-height: calc(var(--n) * 29px); margin: clamp(8px, 1.8svh, 24px) -12px 0; }
-  .scw-raiz .pp-awards-cats button { position: relative; display: grid; grid-template-columns: var(--aba-tam) auto minmax(0, 1fr); align-items: center; gap: clamp(7px, .7vw, 14px); min-width: 0; margin: 0; padding: 0 12px; border: 0; border-radius: var(--scw-r-peca); background: none; color: var(--scw-creme); font: 400 clamp(15px, min(1.12vw, 2.3svh), 22px)/1 var(--scw-font-texto); letter-spacing: -.01em; text-align: left; cursor: pointer; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease); }
-  .scw-raiz .pp-awards-cats button > b { font-weight: 700; white-space: nowrap; }
-  .scw-raiz .pp-awards-cats button > span:last-child { text-align: right; text-wrap: balance; }
-  .scw-raiz .pp-awards-cats button[aria-selected='true'] { --aba-ic: var(--scw-magenta); background: var(--scw-amarelo); color: var(--scw-choco); }
-  .pp-awards-cats [aria-selected='true'] .ic[data-repouso], .pp-awards-cats button:focus-visible .ic[data-repouso] { --ic-estado: var(--viva); }
-  @media (hover: hover) { .pp-awards-cats button:hover .ic[data-repouso] { --ic-estado: var(--viva); } .scw-raiz .pp-awards-cats button:not([aria-selected='true']):hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); } }
-  .scw-raiz .pp-awards-cats button:focus-visible { outline: 3px solid var(--pp-foco, var(--scw-ciano)); outline-offset: -3px; }
-
-  .scw-raiz .pp-awards-unica { margin: clamp(20px, 4.4svh, 56px) 0 0; font: 900 clamp(26px, min(2.5vw, 5svh), 52px)/1.08 var(--scw-font-slab); letter-spacing: -.015em; text-wrap: balance; }
-
-  /* A segunda tela da Cartoon, na mesma forma das linhas. */
-  .scw-raiz .pp-awards-desce { display: grid; grid-template-columns: var(--aba-tam) minmax(0, 1fr) auto; align-items: center; gap: clamp(7px, .7vw, 14px); min-height: clamp(34px, 5svh, 48px); margin: 2px -12px 0; padding: 0 12px; border-radius: var(--scw-r-peca); color: inherit; font: 700 clamp(15px, min(1.12vw, 2.3svh), 22px)/1.06 var(--scw-font-texto); text-decoration: none; transition: background-color var(--mo-estado) var(--mo-ease); }
-  .pp-awards-desce > :last-child { rotate: 90deg; }
-  @media (hover: hover) { .scw-raiz .pp-awards-desce:hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); } }
-  .scw-raiz .pp-awards-desce:focus-visible { outline: 3px solid var(--pp-foco, var(--scw-ciano)); outline-offset: -3px; }
-
-  /* Janela em pé: a foto na largura do palco, com o pódio e a Eline embaixo dela. */
-  @media (max-aspect-ratio: 1/1) { .scw-raiz .pp-awards-palco { --eixo: 50cqw; --eixo-podio: 33cqw; --foto-l: 100cqw; } }
-
-  /* Tela baixa: o título ao lado da logo. */
-  @media (max-height: 740px) {
-    .scw-raiz .pp-awards-lado { padding-top: var(--cab-topo); }
-    .scw-raiz .pp-awards h1 { box-sizing: border-box; flex: none; display: grid; align-content: center; min-height: var(--ed-logo); padding-left: calc(var(--ed-logo) + 14px); font-size: clamp(25px, 2.1vw, 40px); }
-  }
-
-  /* Dois júris: a mesma lista, um de cada vez. */
-  .scw-raiz .pp-awards-juri { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: clamp(8px, 1.6svh, 20px) -12px 0; border-bottom: 2px solid color-mix(in srgb, var(--scw-creme) 34%, transparent); }
-  .scw-raiz .pp-awards-juri + .pp-awards-cats { margin-top: 6px; }
-  .scw-raiz .pp-awards-juri button { position: relative; min-height: 44px; margin: 0; padding: 0 12px; border: 0; background: none; color: var(--scw-creme); font: 400 clamp(16px, 1.2vw, 23px)/1 var(--scw-font-texto); text-align: left; cursor: pointer; }
-  .scw-raiz .pp-awards-juri button::after { content: ''; position: absolute; inset: auto 0 -2px; height: 4px; background: var(--scw-amarelo); scale: 0 1; transform-origin: 0 0; transition: scale 320ms var(--mo-ease); }
-  .scw-raiz .pp-awards-juri button[aria-pressed='true'] { font-weight: 700; }
-  .scw-raiz .pp-awards-juri button[aria-pressed='true']::after { scale: 1 1; }
-  .scw-raiz .pp-awards-juri button:focus-visible { outline: 3px solid var(--pp-foco, var(--scw-ciano)); outline-offset: -3px; }
-}
-
-/* --- Super Sweet Lovers, só na Cartoon --------------------------------------------------- */
-.scw-raiz .pp-awards-lovers ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vao); margin: 0; padding: 0; list-style: none; }
-.scw-raiz .pp-awards-lovers li { display: grid; align-content: start; gap: 10px; }
-.scw-raiz .pp-awards-lovers li img { display: block; width: 100%; height: auto; border-radius: var(--scw-r-peca); }
-.scw-raiz .pp-awards-lovers li strong { font: 700 clamp(17px, 1.4vw, 26px)/1.15 var(--scw-font-texto); }
-.scw-raiz .pp-awards-encontro { display: grid; margin: 0; }
-.scw-raiz .pp-awards-encontro img { display: block; width: 100%; height: auto; border-radius: var(--scw-r); }
-.scw-raiz .pp-awards-encontro h3 { font-size: var(--tit-faixa); line-height: 1.08; }
-.scw-raiz .pp-awards-encontro p { margin: 8px 0 0; font: 400 clamp(16px, 1.2vw, 22px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
-@media (min-width: 901px) {
-  /* A foto do encontro sangra na metade direita; à esquerda, do título à legenda, tudo na mesma coluna. */
-  .scw-raiz .pp-awards-lovers.pp-awards-lovers[data-tela] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) min(60vw, 118svh); gap: 0 clamp(28px, 3vw, 64px); min-height: max(var(--tela), 620px); padding: 0 0 0 var(--scw-trilho); }
-  .scw-raiz .pp-awards-encontro { display: contents; }
-  .scw-raiz .pp-awards-lovers__quem { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3svh, 44px); min-width: 0; padding-top: calc(var(--cab-logo-pe, 100px) - 10px); }
-  .scw-raiz .pp-awards-lovers .pp-cabeca { margin: 0; }
+  /* A foto do encontro sangra à direita. */
+  .scw-raiz .pp-awards-lovers.pp-awards-lovers[data-tela] { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) min(60vw, 118svh); gap: clamp(28px, 3vw, 64px); min-height: max(var(--tela), 620px); padding: 0 0 0 var(--scw-trilho); }
+  .scw-raiz .pp-awards-lovers > div { grid-row: auto; align-self: center; padding: var(--cab-logo-pe, 100px) 0 clamp(28px, 5svh, 64px); }
   .scw-raiz .pp-awards .pp-awards-lovers .pp-cabeca .pp-cabeca__tit { font-size: clamp(24px, min(2.35vw, 5svh), 56px); }
-  .scw-raiz .pp-awards-encontro img { grid-area: 1 / 2 / span 2; height: 100%; min-height: 0; border-radius: 0; object-fit: cover; }
-  .scw-raiz .pp-awards-encontro figcaption { grid-area: 2 / 1; padding: clamp(14px, 3svh, 44px) 0 calc(clamp(24px, 4.4svh, 64px) + 8px); }
-  /* Janela mais quadrada: a foto inteira, com a legenda embaixo dela, para não cortar ninguém. */
-  @media (max-aspect-ratio: 3/2) {
-    .scw-raiz .pp-awards-lovers.pp-awards-lovers[data-tela] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 60vw; }
-    .scw-raiz .pp-awards-encontro { grid-area: 1 / 2; display: grid; align-content: start; }
-    .scw-raiz .pp-awards-lovers__quem { justify-content: flex-start; }
-    .scw-raiz .pp-awards-encontro img { grid-area: auto; height: auto; }
-    .scw-raiz .pp-awards-encontro figcaption { grid-area: auto; padding-right: var(--scw-trilho); }
-  }
+  .pp-awards-lovers > img { height: 100%; object-fit: cover; }
+  @media (max-aspect-ratio: 3/2) { .pp-awards-lovers > img { align-self: center; height: auto; } }
+  @media (max-width: 1240px) { .scw-raiz .pp-awards-edicoes ol { grid-template-columns: repeat(6, auto); } }
+  /* A altura é a do conteúdo: poucas fotos ou janela alta não deixam vazio embaixo, a lista vem logo a seguir. */
+  .scw-raiz .pp-awards :is(.pp-awards-vence, .pp-awards-lista)[data-tela] { min-height: 0; padding-bottom: clamp(18px, 2.6svh, 40px); }
+  /* O título ao lado da logo e abaixo do menu, que mostra os nomes das páginas nos primeiros segundos e no mouse. */
+  .scw-raiz .pp-awards > .pp-awards-abre[data-tela] { padding-top: 66px; }
+  .scw-raiz .pp-awards h1 { padding-left: calc(var(--cab-logo-pe, 122px) + 6px); font-size: clamp(36px, 3.3vw, 64px); }
+  .pp-awards-edicoes { margin-top: clamp(24px, 3.4svh, 42px); }
 }
 
 /* --- celular ------------------------------------------------------------------------ */
 @media (max-width: 900px) {
-  .scw-raiz .pp-awards { --ed-regua: 78px; --ed-abas: calc(75px + var(--scw-safe-b, 0px)); background: var(--scw-roxo); }
-  .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { --alto: calc(var(--tela) - var(--ed-regua) - var(--ed-abas)); box-sizing: border-box; display: grid; grid-template: 116px auto minmax(0, 1fr) / minmax(0, 1fr); height: max(var(--alto), 380px); min-height: 0; padding: 0; }
-  .scw-raiz:has(.pp-awards-selo) .pp-cab .scw-marca { visibility: hidden; } /* a logo da edição, na seção, entra no lugar dela */
-  .pp-awards-selo { grid-area: 1 / 1; align-self: end; width: 100px; height: 100px; margin-left: var(--scw-trilho); object-fit: contain; }
-  .scw-raiz .pp-awards h1 { grid-area: 1 / 1; align-self: center; padding: 14px 8px 0 calc(var(--scw-trilho) + 112px); font-size: clamp(21px, 7vw, 46px); }
-  .scw-raiz .pp-awards-abre h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 8px var(--scw-trilho); color: var(--scw-amarelo); font-size: clamp(21px, 6vw, 36px); line-height: 1.08; }
-  .scw-raiz .pp-awards-abre h2 small { color: var(--scw-creme); font: 400 16px/1.1 var(--scw-font-texto); }
-  .scw-raiz .pp-awards-palco { --eixo: 50cqw; --foto-l: 94cqw; --logo: 0px; --bamb: clamp(24px, 9cqh, 60px); --sobra: calc(100cqh - var(--teto) - var(--precisa, 100px) - 4px); --chao: calc(100cqh - var(--teto) - var(--foto-a)); --b1: calc(var(--chao) - 4px); --b2: calc(var(--b1) - 10px); --b3: calc(var(--b1) - 18px); }
-  .scw-raiz .pp-awards-palco.is-em-pe { --r: 1; }
-  .scw-raiz .pp-awards-degraus { width: 100%; }
-  .pp-awards-degraus__logos { display: none; }
-  .pp-awards-degraus__frente { gap: 5px; padding: 7px 8px 0; border-top-width: 5px; }
-  .pp-awards-degraus__frente > b { font-size: clamp(22px, 6.6vw, 44px); }
-  .pp-awards-degraus__frente > span { gap: 0; }
-  .scw-raiz .pp-awards-degraus button { display: grid; align-content: start; justify-items: start; width: 100%; min-height: 44px; font-size: clamp(15px, 3.9vw, 22px); line-height: 1.04; letter-spacing: -.02em; }
+  .scw-raiz .pp-awards[data-leitura] > [data-tela] { min-height: 0; padding-inline: var(--scw-trilho); }
+  .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { padding-top: 24px; }
+  .scw-raiz .pp-awards h1 { display: grid; align-content: center; min-height: 104px; padding-left: 116px; font-size: clamp(24px, 7.7vw, 52px); }
+  @media (max-height: 600px) { .scw-raiz .pp-awards h1 { min-height: 82px; padding-left: 92px; } }
+  .scw-raiz .pp-awards h2 { font-size: clamp(26px, 7.4vw, 44px); }
 
-  /* Tela curta: a categoria sobe para o lado da logo, e a foto fica com a altura dela. */
-  @media (max-height: 600px) {
-    .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { grid-template: 110px minmax(0, 1fr) / minmax(0, 1fr); }
-    .pp-awards-selo { width: 88px; height: 88px; margin-bottom: 8px; }
-    .scw-raiz .pp-awards h1 { align-self: start; padding: 9px 8px 0 calc(var(--scw-trilho) + 100px); font-size: clamp(20px, 6.2vw, 46px); }
-    .scw-raiz .pp-awards-abre h2 { grid-area: 1 / 1; align-self: end; padding: 0 8px 10px calc(var(--scw-trilho) + 100px); font-size: clamp(17px, 5.1vw, 30px); }
+  .scw-raiz .pp-awards-escolher { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 68px; margin: 18px 0 0; padding: 8px 18px 8px 10px; border: 0; border-radius: 20px; background: var(--scw-creme); color: var(--scw-choco); text-align: left; cursor: pointer; }
+  .pp-awards-escolher::after { content: ''; width: 10px; height: 10px; margin: -6px 4px 0 0; border: solid currentColor; border-width: 0 3px 3px 0; border-radius: 2px; rotate: 45deg; }
+  .pp-awards-escolher img { width: 52px; height: 52px; object-fit: contain; }
+  .pp-awards-escolher span { display: grid; gap: 3px; }
+  .pp-awards-escolher small { font: 400 15px/1 var(--scw-font-texto); }
+  .pp-awards-escolher b { font: 900 20px/1.05 var(--scw-font-slab); }
+  .scw-raiz .pp-awards-escolher:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
+
+  .pp-awards-troca > header { margin: 24px 0 14px; }
+  /* A primeira foto na largura toda; as outras em pares; se sobrar uma, ela fecha a galeria na largura toda. */
+  .scw-raiz .pp-awards-galeria.pp-awards-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .pp-awards-galeria > li:is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+  .pp-awards-galeria img { border-radius: var(--scw-r-cel); }
+  .scw-raiz .pp-awards-galeria :is(h3, .pp-awards-lugar) { font-size: 19px; }
+  .scw-raiz .pp-awards-galeria > li:is(:first-child, :last-child:nth-child(even)) :is(h3, .pp-awards-lugar) { font-size: 24px; }
+  .scw-raiz .pp-awards-galeria :is(h3, .pp-awards-lugar) { margin-top: 10px; }
+  .scw-raiz .pp-awards-galeria h3 + p { font-size: 16px; line-height: 1.3; }
+
+  /* Tablet em pé: a foto que ocupa a largura toda divide a linha com o texto dela. */
+  @media (min-width: 600px) {
+    .pp-awards-galeria > li:is(:first-child, :last-child:nth-child(even)) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: 24px; }
+    .pp-awards-galeria > li:is(:first-child, :last-child:nth-child(even)) img { grid-row: 1 / 4; }
+    .pp-awards-galeria > li:is(:first-child, :last-child:nth-child(even)) > img + * { align-self: end; }
   }
 
-  .scw-raiz .pp-awards[data-leitura] > .pp-awards-lida[data-tela] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px var(--scw-trilho) 32px; }
-  .scw-raiz .pp-awards-lida > header { display: grid; gap: 4px; }
-  .scw-raiz .pp-awards-lida > header h2 { font-size: min(8.4vw, 40px); line-height: 1.02; }
-  .scw-raiz .pp-awards-lida__juri { display: grid; gap: 12px; }
-  .scw-raiz .pp-awards-lida__juri h3 { color: var(--scw-amarelo); font-size: 26px; line-height: 1.05; }
-  .scw-raiz .pp-awards-lida ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-  .scw-raiz .pp-awards-lida ul > li { display: grid; grid-template-columns: clamp(92px, 29vw, 190px) minmax(0, 1fr); gap: 12px; align-items: stretch; }
-  .scw-raiz .pp-awards-lida ul button { position: relative; display: block; min-height: 96px; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--scw-r-peca); background: var(--scw-bege); cursor: pointer; }
-  .scw-raiz .pp-awards-lida ul button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .scw-raiz .pp-awards-lida ul button:active { scale: .97; }
-  .scw-raiz .pp-awards-lida ul button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
-  .scw-raiz .pp-awards-lida li > div { align-self: center; min-width: 0; }
-  .scw-raiz .pp-awards-lida li :is(h3, h4) { color: var(--scw-creme); font-size: 19px; line-height: 1.08; }
-  .scw-raiz .pp-awards-lida li ol { display: grid; gap: 3px; margin: 6px 0 0; padding: 0; list-style: none; }
-  .scw-raiz .pp-awards-lida ol li { display: grid; grid-template-columns: 26px minmax(0, 1fr); font: 400 16px/1.16 var(--scw-font-texto); }
-  .scw-raiz .pp-awards-lida ol li:not([class]) { grid-template-columns: minmax(0, 1fr); }
-  .scw-raiz .pp-awards-lida ol b { color: var(--lugar); font-weight: 700; }
-  .scw-raiz .pp-awards-lida ol .is-lugar-1 span:not(.scw-sr) { font-weight: 700; }
-  .scw-raiz .pp-awards-lida > footer { display: grid; gap: 16px; }
-  .scw-raiz .pp-awards-lida > footer p { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); }
+  .scw-raiz .pp-awards[data-leitura] > .pp-awards-lista[data-tela] { padding-top: 12px; }
+  .scw-raiz .pp-awards-colocacoes { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px 28px; margin-top: 18px; }
+  .scw-raiz .pp-awards-colocacoes h3 { margin-bottom: 6px; font-size: 21px; }
+  .scw-raiz .pp-awards-colocacoes li li { grid-template-columns: 1.7em 40px minmax(0, 1fr); min-height: 48px; font-size: 17px; }
+  .pp-awards-colocacoes li li :is(img, i) { width: 40px; height: 40px; }
+  .scw-raiz .pp-awards-colocacoes .pp-awards-mencao li { grid-template-columns: 40px minmax(0, 1fr); }
+  .pp-awards-pe div { flex-direction: column-reverse; align-items: flex-start; }
 
-  .scw-raiz .pp-awards[data-leitura] > .pp-awards-lovers[data-tela] { display: grid; grid-template: none / minmax(0, 1fr); gap: 12px; padding: 32px var(--scw-trilho) 40px; }
-  .scw-raiz .pp-awards-lovers h2 { font-size: min(8.1vw, 44px); }
-  .scw-raiz .pp-awards-lovers ul { gap: 10px; }
-  .scw-raiz .pp-awards-lovers li strong { font-size: 16px; }
-  .scw-raiz .pp-awards-encontro { gap: 14px; padding-top: 16px; }
-  .scw-raiz .pp-awards-encontro h3 { font-size: min(27px, 6.6vw); }
+  .scw-raiz .pp-awards[data-leitura] > .pp-awards-lovers[data-tela] { display: grid; grid-template: none / minmax(0, 1fr); gap: 22px; }
+  .pp-awards-lovers > img { border-radius: var(--scw-r-cel); }
+  .scw-raiz .pp-awards-lovers li { font-size: 24px; }
+
+  /* A folha das doze edições. */
+  .pp-awards-folha { position: fixed; inset: auto 0 0; box-sizing: border-box; width: 100%; max-width: none; max-height: 94svh; margin: 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--scw-creme); color: var(--scw-choco); overflow: auto; overscroll-behavior: contain; animation: pp-awards-folha 340ms var(--mo-ease) both; }
+  .pp-awards-folha::backdrop { background: color-mix(in srgb, var(--scw-choco) 62%, transparent); animation: pp-awards-veu 300ms ease-out both; }
+  .pp-awards-folha.is-saindo { translate: 0 100%; animation: none; transition: translate 260ms var(--mo-ease); }
+  .pp-awards-folha.is-saindo::backdrop { opacity: 0; animation: none; transition: opacity 260ms ease-out; }
+  .pp-awards-folha > div { padding: 12px var(--scw-trilho) calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .pp-awards-folha .scw-folha__puxador { display: block; margin: 0 auto 4px; background: color-mix(in srgb, currentColor 40%, transparent); }
+  .pp-awards-folha header { display: flex; align-items: center; justify-content: space-between; }
+  .scw-raiz .pp-awards .pp-awards-folha h2 { font-size: 24px; }
+  .scw-raiz .pp-awards-folha button { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .scw-raiz .pp-awards-folha ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+  .scw-raiz .pp-awards-folha a { box-sizing: border-box; display: grid; justify-items: center; align-content: start; gap: 4px; height: 100%; padding: 8px 4px 10px; border-radius: 16px; color: inherit; text-align: center; text-decoration: none; }
+  .pp-awards-folha a img { width: min(72px, 9.4svh); height: min(72px, 9.4svh); object-fit: contain; }
+  .pp-awards-folha a b { font: 900 15px/1.05 var(--scw-font-slab); text-wrap: balance; }
+  .pp-awards-folha a span { font: 400 15px/1 var(--scw-font-texto); }
+  .scw-raiz .pp-awards-folha a[aria-current] { background: var(--scw-amarelo); }
+  @keyframes pp-awards-folha { from { translate: 0 100%; } }
+  @keyframes pp-awards-veu { from { opacity: 0; } }
 }
-@media (prefers-reduced-motion: reduce) { .pp-awards-foto img, .pp-awards-cortina, .is-aberta > .pp-awards-cortina, .scw-raiz .pp-awards-degraus li, .scw-raiz .is-aberta > .pp-awards-degraus li, .pp-awards-degraus__logos > span, .scw-raiz .pp-awards-juri button::after { transition: none; } .pp-awards-granulado { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pp-awards-troca, .pp-awards-folha, .pp-awards-folha::backdrop { animation: none; } }

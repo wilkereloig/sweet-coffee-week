@@ -254,3 +254,16 @@ test('link de cada edição premiada; código desconhecido abre a mais recente',
   assert.equal(R.edicaoDaRota('/sweet-awards/2017.1', PREMIACAO.edicoes), null)
   assert.equal(R.edicaoDaRota('/sweet-awards', PREMIACAO.edicoes), null)
 })
+
+test('a galeria mostra cada casa em 1º uma vez, com todas as categorias que ela venceu', async () => {
+  const { fotoDoPodio } = await import('../src/data/imageLibrary.js')
+  for (const e of PREMIACAO.edicoes) {
+    for (const g of R.gruposDaEdicao(e.cats)) {
+      const casas = R.casasEmPrimeiro(g.cats)
+      const primeiros = g.cats.flatMap((c) => c.pod.filter((p) => p.pos === 1).flatMap((p) => p.nomes.map((n) => `${n}|${c.nome}`)))
+      assert.deepEqual(casas.flatMap((c) => c.categorias.map((n) => `${c.marca}|${n}`)).sort(), primeiros.sort(), `${e.code} ${g.trilha}`)
+      const fotos = casas.map((c) => fotoDoPodio(e.code, c.categoriaDaFoto, c.marca)?.src)
+      assert.ok(fotos.every(Boolean) && new Set(fotos).size === casas.length, `${e.code} ${g.trilha}: foto faltando ou repetida`)
+    }
+  }
+})

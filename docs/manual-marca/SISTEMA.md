@@ -80,7 +80,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 | Edições `/edicoes` (abre em 2016; `/edicoes/<código>` é a edição aberta) | uma edição por vez: capa no cenário desenhado, um assunto por tela (`edicoes/abas.js`: A edição · Combos · Quem venceu · Marcas · Lançamento, `?aba=`), vizinhas; no fim, a sugestão de tema ou casa sem cadastro (`#sugerir`); a linha do tempo troca de edição; no celular, lida de cima a baixo (`EdicaoLida`, em `Telas.jsx`) | — |
 | Curiosidades `/curiosidades` | o jogo, com cena viva | objetos que abrem folha, B3 com busca e B8 na mesma lista |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
-| Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | a cerimônia: cortina que abre na foto do vencedor, pódio com as logos em pé, Eline no púlpito, todas as categorias à vista e a linha do tempo de Edições (`pages/sweet-awards/Cerimonia.jsx`, `Pagina.jsx`) | só resultados, sem outros blocos |
+| Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | a galeria: as doze edições para escolher, a foto de cada casa em 1º e, embaixo, 1º, 2º e 3º de cada categoria com as logos; sem aba e sem ilustração (`pages/sweet-awards/Pagina.jsx`, `EscolherEdicao.jsx`) | só resultados, sem outros blocos |
 | Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | Cena desenhada (`encontro`), B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |
 | Contato `/contato` | B18 (seis assuntos), B12, B13 em balão | busca ao lado do título |
 

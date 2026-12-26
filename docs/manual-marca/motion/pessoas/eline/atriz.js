@@ -8,16 +8,14 @@ const MEL = '#C98549'; // a mecha clara das pontas
 const dobras = (c, cor, L, w = 15) => riscos(c, L, w, TOM[cor], { pico: .4 });
 const ROUPA_ELINE = {
   // blazer aberto sobre gola alta: a Eline que prova e anota
-  // `lapela` de outra cor e `laco` (a gravata-borboleta) fazem dele o smoking da apresentadora do Sweet Awards
-  blazer: (g, cor = 'ciano', dentro = 'creme', lapela = cor, laco) => {
+  blazer: (g, cor = 'ciano', dentro = 'creme') => {
     const dD = 'M414 804C470 832 560 832 614 798C618 848 634 888 694 912L790 960V1540H240V960L300 912C390 892 412 858 414 804Z'; corpo(g, dD, dentro, TOM[dentro], [14, -10], { k: .85 }); const cd = recorte(g, dD);
     pincel(cd, [[404, 880], [470, 906], [560, 904], [630, 872]], 9, TOM[dentro], { pico: .5 }); [[452, 822], [486, 830], [520, 832], [556, 828], [588, 818]].forEach(([x, y]) => pincel(cd, [[x, y + 8], [x + 1, y + 30], [x - 1, y + 58]], 5, TOM[dentro], { pico: .5 }));
     const E = 'M354 886C318 910 262 922 216 942C170 962 140 1004 124 1062C106 1130 100 1220 92 1540H486C470 1330 420 1180 382 1070C364 1010 356 950 354 886Z', D = 'M678 882C716 906 768 920 812 940C856 962 884 1004 900 1062C918 1130 924 1220 932 1540H520C540 1330 606 1180 648 1070C668 1010 676 946 678 882Z';
     [E, D].forEach(d => { projeta(cd, dD, d, [d === E ? 9 : -9, 6], TOM[dentro], { borra: 16, k: .8 }); corpo(g, d, cor, TOM[cor], [14, -13], { k: .85 }); });
     const cE = recorte(g, E), cD = recorte(g, D); dobras(cE, cor, [[[214, 1040], [240, 1150], [226, 1320]], [[140, 1100], [168, 1180], [160, 1290]]]); dobras(cD, cor, [[[812, 1040], [788, 1150], [800, 1320]], [[890, 1100], [858, 1180], [866, 1290]]]);
     const lE = 'M354 882C316 900 292 930 282 970L328 1006L306 1040C340 1120 402 1226 470 1310C444 1196 398 1080 376 1000C362 956 354 920 354 882Z', lD = 'M678 878C716 896 742 926 752 966L706 1002L728 1036C700 1118 636 1226 564 1310C592 1196 636 1080 658 998C672 954 678 918 678 878Z';
-    projeta(cE, E, lE, [-9, 9], TOM[cor], { borra: 13, k: .8 }); projeta(cD, D, lD, [9, 9], TOM[cor], { borra: 13, k: .8 }); corpo(cE, lE, lapela, TOM[lapela], [-9, -9], { k: .6, luz: .8 }); corpo(cD, lD, lapela, TOM[lapela], [10, -9], { k: .7, luz: .7 });
-    if (laco) { const n = G1(g, { transform: 'translate(516 930) rotate(-2)' }), T = TOM[laco]; [-1, 1].forEach(l => { const a = `M${8 * l} -14C${40 * l} -50 ${84 * l} -62 ${104 * l} -44C${112 * l} -14 ${112 * l} 18 ${104 * l} 46C${84 * l} 62 ${40 * l} 48 ${8 * l} 16Z`; projeta(recorte(g, dD), dD, a, [0, 8], TOM[dentro], { borra: 10, k: .5 }); corpo(n, a, laco, T, [8, -9], { k: .8 }); pincel(recorte(n, a), [[78 * l, -16], [48 * l, -6], [18 * l, 0]], 8, T, { pico: .4 }); }); corpo(n, redondo(-20, -24, 40, 48, 15), laco, T, [6, -7], { k: .7 }); }
+    projeta(cE, E, lE, [-9, 9], TOM[cor], { borra: 13, k: .8 }); projeta(cD, D, lD, [9, 9], TOM[cor], { borra: 13, k: .8 }); corpo(cE, lE, cor, TOM[cor], [-9, -9], { k: .6, luz: .8 }); corpo(cD, lD, cor, TOM[cor], [10, -9], { k: .7, luz: .7 });
   },
   // manga bufante e decote cruzado: a blusa aprovada, na cor que a cena pede
   bufante: (g, cor = 'magenta') => {

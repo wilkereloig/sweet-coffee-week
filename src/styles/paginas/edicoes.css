@@ -290,6 +290,47 @@ body:has(.pp-edicoes) :is(.scw-guia-seta, .scw-guia-regua) { display: none; }
   .pp-edicoes-vizinhas figure { height: 122px; border-radius: 20px; }
   .scw-raiz .pp-edicoes-vizinhas li a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 20px; }
 
+  /* --- barra de troca e a folha com as 17 --- */
+  .scw-raiz .pp-edicoes .ed-troca { display: grid; grid-template: auto minmax(0, 1fr) / minmax(min-content, 1fr) auto minmax(min-content, 1fr); }
+  .ed-troca__linha { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; height: 22px; padding: 6px var(--scw-trilho) 0; }
+  .ed-troca__linha span { font: 700 15px/1 var(--scw-font-texto); }
+  .ed-troca .ed-barra { flex: 1 1 0; height: 6px; }
+  .scw-raiz .ed-troca .ed-troca__seta { display: flex; align-items: center; gap: clamp(3px, 4vw - 12px, 8px); padding: 0 0 0 clamp(6px, 10vw - 32px, 24px); color: var(--scw-creme); text-decoration: none; }
+  .scw-raiz .ed-troca .ed-troca__seta.is-seta-direita { flex-direction: row-reverse; padding: 0 clamp(6px, 10vw - 32px, 24px) 0 0; text-align: right; }
+  .ed-troca__seta > :first-child { flex: none; transition: translate 260ms var(--mo-ease); }
+  .ed-troca__seta span { font: 700 15px/1.08 var(--scw-font-texto); white-space: nowrap; }
+  .ed-troca__seta.is-seta-esquerda:active > :first-child { translate: -5px 0; }
+  .ed-troca__seta.is-seta-direita:active > :first-child { translate: 5px 0; }
+  .scw-raiz .ed-troca__nome { --o: clamp(32px, calc(18vw - 34px), 48px); align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 0 clamp(2px, 1.2vw, 14px); border: 0; background: none; color: var(--scw-creme); cursor: pointer; transition: scale var(--mo-press, 160ms) var(--mo-ease); }
+  .scw-raiz .ed-troca__nome:active { scale: .965; }
+  .ed-troca__nome b { min-width: 0; font: 900 clamp(15px, 4.2vw, 18px)/1.02 var(--scw-font-slab); letter-spacing: -.01em; text-align: left; text-box: trim-both cap alphabetic; white-space: nowrap; }
+  .ed-troca__nome::after { content: ''; flex: none; width: 8px; height: 8px; margin-top: 5px; border: solid currentColor; border-width: 3px 0 0 3px; border-radius: 2px; rotate: 45deg; }
+  @media (max-width: 374px) { .ed-troca__seta span { letter-spacing: -.03em; } .scw-raiz .ed-troca__nome { gap: 4px; } }
+  @media (max-width: 351px) { .ed-troca__seta span { display: none; } }
+  @media (min-width: 700px) { .ed-troca br { display: none; } .ed-troca__nome b { font-size: 20px; } }
+  /* A linha escura do chocolate já separa: o traço da aba ativa virava um calombo na barra. */
+  body:has(.ed-troca:not([data-fora])) .scw-abas__indicador { opacity: 0; }
+  .scw-raiz .ed-troca :is(a, button):focus-visible { outline: 3px solid var(--scw-ciano); outline-offset: -4px; border-radius: 16px; }
+  .ed-folha { position: fixed; inset: auto 0 0; box-sizing: border-box; width: 100%; max-width: none; max-height: 94svh; margin: 0; padding: 0; border: 0; border-radius: 28px 28px 0 0; background: var(--scw-laranja); color: var(--scw-choco); overflow: auto; overscroll-behavior: contain; animation: ed-folha 420ms var(--mo-ease) both; }
+  .ed-folha::backdrop { background: color-mix(in srgb, var(--scw-choco) 62%, transparent); animation: ed-veu 300ms ease-out both; }
+  .ed-folha.is-saindo { translate: 0 100%; animation: none; transition: translate 260ms var(--mo-ease); }
+  .ed-folha.is-saindo::backdrop { opacity: 0; animation: none; transition: opacity 260ms ease-out; }
+  .ed-folha > div { padding: 12px var(--scw-trilho) calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .ed-folha .scw-folha__puxador { display: block; margin: 0 auto 4px; background: color-mix(in srgb, currentColor 40%, transparent); }
+  .ed-folha header { display: flex; align-items: center; justify-content: space-between; }
+  .scw-raiz .ed-folha h2 { margin: 0; color: inherit; font: 900 24px/1.1 var(--scw-font-slab); }
+  .scw-raiz .ed-folha button { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .scw-raiz .pp-edicoes .ed-folha ol { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; height: auto; margin: 6px 0 0; padding: 0; list-style: none; }
+  .scw-raiz .ed-folha ol a { --o: 38px; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 2px 8px; height: clamp(50px, 7.4svh, 62px); padding: 0 6px; border-radius: 14px; background: var(--scw-creme); color: var(--scw-choco); }
+  .scw-raiz .ed-folha ol a span { flex: none; margin: 0; color: inherit; font: 400 15px/1 var(--scw-font-texto); }
+  .scw-raiz .ed-folha ol a b { position: static; display: block; padding: 0; background: none; color: inherit; font: 700 15px/1 var(--scw-font-texto); white-space: normal; text-align: left; opacity: 1; translate: none; }
+  .ed-folha .ed-objeto { grid-row: 1 / 3; }
+  .scw-raiz .ed-folha ol a[aria-current] { background: var(--scw-choco); color: var(--scw-creme); }
+  .scw-raiz .ed-folha ol a[aria-current] span { color: var(--scw-amarelo); }
+  .ed-folha ol a:active { scale: .97; }
+  @keyframes ed-folha { from { translate: 0 100%; } }
+  @keyframes ed-veu { from { opacity: 0; } }
+
   /* --- o fim: a sugestão --- */
   .scw-raiz .pp-edicoes .pp-edicoes-fecho[data-tela] { display: flex; flex-direction: column; height: auto; min-height: calc(100svh - var(--ed-abas)); padding: 0 0 var(--ed-regua); }
   .pp-edicoes-fecho__campos:not([data-escreveu]) .pp-campo + .pp-campo { display: none; } /* começa com um campo só; o detalhe chega com a primeira letra */
@@ -323,7 +364,8 @@ body:has(.pp-edicoes) :is(.scw-guia-seta, .scw-guia-regua) { display: none; }
   .scw-raiz .pp-edicoes-lida .pp-edicoes-lanc { grid-template-columns: 260px minmax(0, 1fr); gap: 0 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-combos .scw-trilho__quem { transition: none; }
+  .is-combos .scw-trilho__quem, .ed-troca__seta > :first-child, .ed-troca__nome { transition: none; }
+  .ed-folha, .ed-folha::backdrop { animation: none; }
 }
 
 /* Séries no bege: logo vermelha à vista, ano chocolate. */

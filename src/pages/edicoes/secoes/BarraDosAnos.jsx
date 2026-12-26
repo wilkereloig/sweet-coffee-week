@@ -4,9 +4,11 @@
 import React from 'react'
 import { ANOS, EDICOES } from '../acervo'
 
-export const BarraDosAnos = ({ as: Tag = 'div', ponta = false, anos = ANOS, edicoes: todas = EDICOES }) => (
-  <Tag className="ed-barra" aria-hidden="true" style={{ '--total': todas.length }}>
-    {anos.map(({ ano, edicoes }) => <i key={ano} style={{ '--n': edicoes.length, '--de': todas.indexOf(edicoes[0]) }} />)}
+const TRECHOS = ANOS.map(({ ano, edicoes }) => ({ ano, n: edicoes.length, de: EDICOES.indexOf(edicoes[0]) }))
+
+export const BarraDosAnos = ({ as: Tag = 'div', ponta = false }) => (
+  <Tag className="ed-barra" aria-hidden="true" style={{ '--total': EDICOES.length }}>
+    {TRECHOS.map((t) => <i key={t.ano} style={{ '--n': t.n, '--de': t.de }} />)}
     {ponta && <u />}
   </Tag>
 )
