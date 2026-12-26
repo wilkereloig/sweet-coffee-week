@@ -8,7 +8,7 @@
  * leitura; rolar nunca pula de uma edição para outra. Na linha do tempo o assunto vai junto: quem olha o pódio de
  * um ano e toca em outro cai no pódio do outro.
  *
- *   Telas.jsx (EdicaoAberta, no computador; EdicaoLida, no celular; Fecho) · secoes/Regua.jsx · secoes/Troca.jsx
+ *   Telas.jsx (EdicaoAberta, no computador; EdicaoLida, no celular) · secoes/Sugestao.jsx (o fim da página) · secoes/Regua.jsx · secoes/Troca.jsx
  *
  * `/edicoes/<código>` não é outra página: é o endereço da edição aberta, e `?aba=` o do assunto (./abas.js).
  *
@@ -30,7 +30,8 @@ import { guardarAltura } from '../../router'
 import { edicoes as T } from '../../data/conteudo/textos/edicoes.js'
 import { EDICOES } from './acervo'
 import { PADRAO, destinoDe, enderecoDe } from './abas'
-import { EdicaoAberta, EdicaoLida, Fecho } from './Telas'
+import { EdicaoAberta, EdicaoLida } from './Telas'
+import { ANCORA, Sugestao } from './secoes/Sugestao'
 import { Regua } from './secoes/Regua'
 import { Troca } from './secoes/Troca'
 import { useCelular } from './useCelular'
@@ -115,6 +116,10 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
   React.useLayoutEffect(() => {
     /* No toque, o encaixe do navegador se prende ao rodapé enquanto a página ainda carrega e a deixaria aberta no fim. */
     if (!alvo) window.scrollTo({ top: 0, behavior: 'instant' })
+    /* `/edicoes#sugerir`: o link que pede sugestão abre no fim da página. */
+    if (location.hash !== `#${ANCORA}`) return undefined
+    const t = setTimeout(() => { semEncaixe(); document.getElementById(ANCORA)?.scrollIntoView({ behavior: 'instant' }) }, 400)
+    return () => clearTimeout(t)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* A barra da linha do tempo enche enquanto se lê: a edição aberta já nasce no objeto dela e a leitura leva ao trecho seguinte. */
@@ -149,7 +154,7 @@ export function EdicoesPage({ path = '/edicoes', navigate }) {
       <h1 id="pp-edicoes-t" className="scw-sr">{T.titulo}</h1>
       {celular ? <EdicaoLida key={aberta} code={aberta} ir={ir} navigate={navigate} />
         : <EdicaoAberta key={aberta} code={aberta} ir={ir} verCombos={verCombos} categoria={categoria} escolherCategoria={setCategoria} navigate={navigate} />}
-      <Fecho navigate={navigate} />
+      <Sugestao navigate={navigate} />
       {celular ? <Troca ref={regua} atual={aberta} ir={ir} /> : <Regua ref={regua} atual={aberta} ir={ir} />}
     </div>
   )

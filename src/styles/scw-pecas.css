@@ -143,8 +143,8 @@
   transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease), scale var(--mo-rapido) var(--mo-ease);
 }
 .scw-raiz :is(.pp-filtros, .pp-orelhas) button:has(.ic-duplo) { padding-left: 12px; }
-@media (hover: hover) { .scw-raiz :is(.pp-filtros, .pp-orelhas) button:not([aria-selected='true']):hover { background: color-mix(in srgb, currentColor 22%, transparent); } }
-.scw-raiz :is(.pp-filtros, .pp-orelhas) button[aria-selected='true'] { --aba-ic: var(--aba-ic-acesa); background: var(--aba-acesa); color: var(--aba-letra); }
+@media (hover: hover) { .scw-raiz :is(.pp-filtros, .pp-orelhas) button:not([aria-selected='true'], [aria-checked='true']):hover { background: color-mix(in srgb, currentColor 22%, transparent); } }
+.scw-raiz :is(.pp-filtros, .pp-orelhas) button:is([aria-selected='true'], [aria-checked='true']) { --aba-ic: var(--aba-ic-acesa); background: var(--aba-acesa); color: var(--aba-letra); }
 .scw-raiz .pp-filtros button:active { scale: .97; }
 .scw-raiz :is(.pp-filtros, .pp-orelhas) button:focus-visible { border-radius: var(--scw-r-peca); outline: 3px solid var(--pp-foco); outline-offset: 3px; }
 /* Orelha: emenda no painel de baixo. O painel recebe a mesma cor da aba acesa (`--orelha`). */

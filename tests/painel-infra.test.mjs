@@ -786,11 +786,11 @@ test('listar as marcas não pode derrubar as outras origens', () => {
     'Respostas.jsx passou a chamar get_participantes — inclua-a no laço acima em vez de deixar sem a trava')
 })
 
-test('as três origens de respostas.js têm nome de RPC e vocabulário com o status inicial', () => {
-  for (const rpc of ['get_quero_participar', 'get_support_interests', 'get_contact_requests']) {
+test('as origens de respostas.js têm nome de RPC, e as três com triagem têm vocabulário com o status inicial', () => {
+  for (const rpc of ['get_quero_participar', 'get_support_interests', 'get_contact_requests', 'get_pesquisa_report']) {
     assert.ok(RESPOSTAS_JS.includes(rpc), 'origem sem RPC de leitura: ' + rpc)
   }
-  const origens = [...RESPOSTAS_JS.matchAll(/status:\s*\[([^\]]*)\]/g)].map((m) => m[1])
+  const origens = [...RESPOSTAS_JS.matchAll(/status:\s*\[([^\]]*)\]/g)].map((m) => m[1]).filter(Boolean) // a sugestão do público não tem triagem
   assert.equal(origens.length, 3, 'esperava três vocabulários de status, achei ' + origens.length)
   origens.forEach((v, i) => assert.ok(v.includes("'novo'"), 'vocabulário ' + i + ' sem o status inicial'))
 })

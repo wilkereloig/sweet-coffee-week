@@ -11,9 +11,36 @@ process.env.TZ = 'America/Sao_Paulo'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { ORIGENS, todos, filtrados, dataCurta, camposDetalhe, ROTULO_STATUS } from '../painel-app/src/lib/respostas.js'
+import { enviarSugestao, montarSugestao } from '../src/lib/sugestao.js'
 
-test('ORIGENS tem as três origens vivas, participar não voltou', () => {
-  assert.deepEqual(Object.keys(ORIGENS).sort(), ['apoiar', 'contato', 'quero_participar'])
+test('ORIGENS tem as quatro origens vivas, participar não voltou', () => {
+  assert.deepEqual(Object.keys(ORIGENS).sort(), ['apoiar', 'contato', 'quero_participar', 'sugestao'])
+})
+
+test('a sugestão que o site monta chega legível ao painel, e o resto da tabela da pesquisa fica de fora', () => {
+  const p = montarSugestao({ tipo: 'casa', texto: '  Doceria   da Praça ', detalhe: 'Ponta Negra' })
+  assert.equal(p.p_email, null)
+  assert.equal(p.p_nome, null)
+  const linhas = [
+    { id: 'a', created_at: '2026-12-25T12:00:00Z', email: null, nome: null, respostas: p.p_respostas },
+    { id: 'b', created_at: '2026-12-25T12:00:00Z', respostas: { nps: 10 } },
+  ]
+  const lidas = ORIGENS.sugestao.ler(linhas)
+  assert.equal(lidas.length, 1)
+  assert.equal(ORIGENS.sugestao.titulo(lidas[0]), 'Doceria da Praça')
+  assert.deepEqual(camposDetalhe('sugestao', lidas[0]), [['O que é', 'Casa'], ['Sugestão', 'Doceria da Praça'], ['Detalhe', 'Ponta Negra']])
+  assert.equal(filtrados({ sugestao: lidas }, { aba: 'sugestao', status: '', dias: null, termo: 'praça' }).length, 1)
+})
+
+test('a sugestão só diz "enviado" quando a gravação confirma, e não manda campo vazio', async () => {
+  const chamadas = []
+  const rpc = (erro) => async (nome, corpo) => { chamadas.push([nome, corpo]); return { error: erro } }
+  assert.equal((await enviarSugestao({ tipo: 'tema', texto: ' ' }, rpc(null))).ok, false)
+  assert.equal(chamadas.length, 0)
+  assert.equal((await enviarSugestao({ tipo: 'tema', texto: 'Novelas' }, rpc(null))).ok, true)
+  assert.deepEqual(chamadas[0], ['submit_pesquisa', { p_email: null, p_nome: null, p_respostas: { sugestao: 'tema', texto: 'Novelas' } }])
+  assert.equal((await enviarSugestao({ tipo: 'tema', texto: 'Novelas' }, rpc({ message: 'x' }))).ok, false)
+  assert.equal((await enviarSugestao({ tipo: 'tema', texto: 'Novelas' }, async () => { throw new Error('rede') })).ok, false)
 })
 
 test('todos junta as origens e ordena por data, mais recente primeiro', () => {

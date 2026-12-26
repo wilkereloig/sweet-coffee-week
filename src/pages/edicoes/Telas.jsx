@@ -300,21 +300,3 @@ export function EdicaoLida({ code, ir, navigate }) {
     </article>
   )
 }
-
-/* --------------------------------------------------------------- fecho --- */
-const FOTO_FECHO = { src: '/images/lovers-publico/08.jpg', alt: 'Quatro Sweet Lovers sorriem à mesa com os combos da edição Lovers', position: '50% 60%' } // a de participantes-lojas/17 tinha personagem de terceiro em destaque
-export function Fecho({ navigate }) {
-  const F = T.fecho
-  const go = (para) => (e) => { e.preventDefault(); navigate(para) }
-  return (
-    <section className="pp-edicoes-fecho" data-tela="" data-fundo="laranja" aria-labelledby="pp-edicoes-fecho-t">
-      <div>
-        <h2 id="pp-edicoes-fecho-t">{F.titulo}</h2>
-        <p>{F.apoio}</p>
-        <Botao icone="lapis" destino="contato" tamanho="abertura" href={F.botao.para} onClick={go(F.botao.para)}>{F.botao.texto}</Botao>
-        <a className="pp-link" href={F.link.para} onClick={go(F.link.para)}>{F.link.texto}</a>
-      </div>
-      <figure><FotoAcervo foto={FOTO_FECHO} papel="cheia" /></figure>
-    </section>
-  )
-}

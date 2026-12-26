@@ -49,6 +49,26 @@ export const ORIGENS = {
       subject: 'Assunto', message: 'Mensagem', source: 'Origem',
     },
   },
+  // O fim da página Edições (25/12/2026): um tema ou uma casa, sem nome e sem e-mail. Não há a quem responder,
+  // então não tem status nem triagem, e o servidor não apaga esta origem. Quem lê precisa de `relatorio.ler`.
+  sugestao: {
+    rotulo: 'Sugestões', cor: '#FDBB1A', rpc: 'get_pesquisa_report',
+    form: '/edicoes#sugerir',
+    status: [],
+    ler: lerSugestoes,
+    titulo: (r) => r.texto,
+    meta: (r) => [r.tipo, r.detalhe].filter(Boolean).join(' · '),
+    campos: { tipo: 'O que é', texto: 'Sugestão', detalhe: 'Detalhe' },
+  },
+}
+
+// A tabela da pesquisa guarda tudo em `respostas`; só as linhas com `sugestao` vieram desta tela.
+// Mesmo formato de src/lib/sugestao.js, no site.
+function lerSugestoes(linhas) {
+  return linhas.filter((r) => r.respostas && r.respostas.sugestao).map((r) => ({
+    id: r.id, created_at: r.created_at,
+    tipo: r.respostas.sugestao === 'casa' ? 'Casa' : 'Tema', texto: r.respostas.texto || '', detalhe: r.respostas.detalhe || '',
+  }))
 }
 
 // Rótulo legível por status — todo status que qualquer origem aceita.
@@ -99,7 +119,7 @@ export function camposDetalhe(origem, reg) {
   return pares
 }
 
-const CHAVES_BUSCA = { nome: ['nome', 'name', 'responsavel', 'marca'], empresa: ['empresa', 'marca'], email: ['email'] }
+const CHAVES_BUSCA = { nome: ['nome', 'name', 'responsavel', 'marca'], empresa: ['empresa', 'marca', 'texto'], email: ['email'] }
 
 export function campo(reg, quais) {
   for (const k of quais) if (reg[k]) return String(reg[k])

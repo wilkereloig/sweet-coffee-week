@@ -3,6 +3,7 @@
    Saída em public/images/edicoes/cenarios/:
    <código>-lado.webp   a capa no computador, até o desenho entrar por cima (Cenario.jsx)
    <código>-topo.webp   a capa no celular
+   proxima-fim.webp e proxima-faixa.webp   o fim da página, no computador e no celular
    <código>-mini.webp   a prévia da linha dos anos
    objetos.webp         a tira da linha dos anos, um objeto por edição, na ordem delas (Objeto.jsx) */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -11,10 +12,11 @@ import { chromium } from 'playwright'
 import { CORES_EDICAO, RECORTE_EDICAO } from '../../src/animacoes/edicoes-quadro.gerado.js'
 
 const raiz = fileURLToPath(new URL('../../', import.meta.url)), motion = raiz + 'docs/manual-marca/motion/', pasta = raiz + 'public/images/edicoes/cenarios/'
-const LARGURA = { lado: 1600, topo: 900 }, LADO = 144 // lado de cada objeto na tira
+const LARGURA = { lado: 1600, topo: 900, fim: 1900, faixa: 1200 }, LADO = 144 // lado de cada objeto na tira
 const passos = readFileSync(raiz + 'scripts/animacoes/passos.mjs', 'utf8'), lista = passos.match(/const EDICOES = \[([^\]]+)\]/)[1].match(/'[^']+'/g).map((f) => f.slice(1, -1))
 const codigo = 'const MAO = {};\n' + ['filme-home/rapido.js', ...lista, 'edicoes/objetos.js'].map((f) => readFileSync(motion + f, 'utf8')).join('\n;\n')
-const CODIGOS = Object.keys(CORES_EDICAO).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })), so = process.argv.slice(2)
+const FIM = 'proxima' // o fim da página: `fim` no computador, `faixa` no celular, sem miniatura nem objeto
+const CODIGOS = Object.keys(CORES_EDICAO).filter((c) => c !== FIM).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })), so = process.argv.slice(2)
 mkdirSync(pasta, { recursive: true })
 
 const nav = await chromium.launch()
@@ -28,7 +30,8 @@ const pagina = async (largura, altura, escala) => {
 const grava = (nome, dado) => { const b = Buffer.from(dado.split(',')[1], 'base64'); writeFileSync(pasta + nome, b); return Math.round(b.length / 1024) }
 const capas = async (modo) => {
   const [x, y, w, h] = RECORTE_EDICAO[modo], L = 1000, p = await pagina(L, Math.round(L * h / w), 1.6)
-  for (const id of so.length ? so : CODIGOS) {
+  const daqui = { lado: CODIGOS, topo: CODIGOS, fim: [FIM], faixa: [FIM] }[modo]
+  for (const id of so.length ? daqui.filter((c) => so.includes(c)) : daqui) {
     const [grande, mini] = await p.evaluate(async ({ id, modo, x, y, w, h, alvo }) => {
       document.querySelectorAll('svg, canvas').forEach((e) => e.remove())
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), tela = document.createElement('canvas'); document.body.append(svg, tela)
@@ -55,4 +58,4 @@ const tira = async () => {
   const dado = await p.evaluate(async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', 0.86) }, png)
   console.log('objetos.webp', grava('objetos.webp', dado) + ' KB'); await p.close()
 }
-try { await Promise.all([capas('lado'), capas('topo'), tira()]) } finally { await nav.close() }
+try { await Promise.all([capas('lado'), capas('topo'), capas('fim'), capas('faixa'), tira()]) } finally { await nav.close() }

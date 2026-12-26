@@ -224,8 +224,20 @@ function DetalheResposta({ origem, reg, onAtualizado, onApagado, pode }) {
   )
 }
 
+// Sugestão do público: chega sem nome e sem e-mail, então só se lê.
+function DetalheSemTriagem({ origem, reg }) {
+  return (
+    <>
+      <dl className="og-campos">
+        {camposDetalhe(origem, reg).map(([rot, val]) => <div key={rot}><dt>{rot}</dt><dd>{val}</dd></div>)}
+      </dl>
+      <p className="og-forms__nota">Chegou sem nome e sem e-mail: não há a quem responder.</p>
+    </>
+  )
+}
+
 // `origens`: quais formulários esta lista mostra. Candidaturas (Participantes)
-// é só o "Quero participar"; Recebidos do site (Contatos) é Apoiar + Contato.
+// é só o "Quero participar"; Recebidos do site (Contatos) é Apoiar + Contato + Sugestões.
 export function Respostas({ reportarEstado, pode = () => true, rota, navegar, origens = Object.keys(ORIGENS) }) {
   const guarda = useGuarda()
   const [dados, setDados] = React.useState(null) // null = carregando
@@ -258,7 +270,7 @@ export function Respostas({ reportarEstado, pode = () => true, rota, navegar, or
         return false
       }
       const novo = {}
-      chaves.forEach((k, i) => { novo[k] = listas[i] || [] })
+      chaves.forEach((k, i) => { const ler = ORIGENS[k].ler; novo[k] = ler ? ler(listas[i] || []) : listas[i] || [] })
       setDados(novo)
       setErro(null)
       // Alimenta quem pedir o estado (o sino hoje lê a tabela de avisos; isto
@@ -319,15 +331,15 @@ export function Respostas({ reportarEstado, pode = () => true, rota, navegar, or
       <div className="og-filtros">
         <label className="og-campo og-campo--busca">
           <span>Buscar</span>
-          <input type="search" placeholder="nome, empresa ou e-mail" value={termo} onChange={(e) => setTermo(e.target.value)} />
+          <input type="search" placeholder={origens.includes('sugestao') ? 'nome, empresa, e-mail ou tema' : 'nome, empresa ou e-mail'} value={termo} onChange={(e) => setTermo(e.target.value)} />
         </label>
-        <label className="og-campo">
+        {vocabStatus.length > 0 && <label className="og-campo">
           <span>Status</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">Todos</option>
             {vocabStatus.map((s) => <option key={s} value={s}>{ROTULO_STATUS[s] || s}</option>)}
           </select>
-        </label>
+        </label>}
         <label className="og-campo">
           <span>Período</span>
           <select value={dias} onChange={(e) => setDias(e.target.value)}>
@@ -361,7 +373,7 @@ export function Respostas({ reportarEstado, pode = () => true, rota, navegar, or
                     <p className="og-item__nome">{o.titulo(reg) || '(sem nome)'}</p>
                     <p className="og-item__meta">{o.rotulo + (o.meta(reg) ? ' · ' + o.meta(reg) : '')}</p>
                     <span className="og-item__dir">
-                      <Selo tom={reg.status === 'novo' ? 'atencao' : 'neutro'}>{ROTULO_STATUS[reg.status] || reg.status}</Selo>
+                      {o.status.length > 0 && <Selo tom={reg.status === 'novo' ? 'atencao' : 'neutro'}>{ROTULO_STATUS[reg.status] || reg.status}</Selo>}
                       <span className="og-item__data">{dataCurta(reg.created_at)}</span>
                     </span>
                   </button>
@@ -378,7 +390,8 @@ export function Respostas({ reportarEstado, pode = () => true, rota, navegar, or
         sub={selecionado ? ORIGENS[selecionado.origem].rotulo + ' · recebido em ' + new Date(selecionado.reg.created_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : ''}
         onFechar={() => setSelecionado(null)}
       >
-        {selecionado && (
+        {selecionado && !ORIGENS[selecionado.origem].status.length && <DetalheSemTriagem origem={selecionado.origem} reg={selecionado.reg} />}
+        {selecionado && ORIGENS[selecionado.origem].status.length > 0 && (
           <DetalheResposta
             key={selecionado.origem + ':' + selecionado.reg.id}
             origem={selecionado.origem}

@@ -13,7 +13,8 @@
  *    botão só para os combos; na capa, o texto não encosta na mesa nem sai da parede lisa;
  * 2. a linha do tempo troca de edição no mesmo assunto; rolar nunca troca; a roda passa um assunto por vez; o Voltar
  *    reabre onde estava;
- * 3. celular: ver `celular`; link direto, ?aba= e âncora antiga chegam no lugar: ver `links`.
+ * 3. celular: ver `celular`; link direto, ?aba= e âncora antiga chegam no lugar: ver `links`;
+ * 4. o fim da página: sugerir um tema ou uma casa sem nome e sem e-mail, com o envio interceptado: ver `sugere`.
  */
 import { chromium } from 'playwright'
 import { spawn, execSync } from 'node:child_process'
@@ -193,7 +194,8 @@ async function celular ([w, h, reduz]) {
   await p.waitForTimeout(1300)
   const depois = await p.evaluate(() => scrollY)
   confere(Math.abs(depois - lia) < 60, `${rot}: recarregar no meio parou em ${depois}`)
-  await p.locator('.pp-edicoes-fecho .scw-bt').evaluate((a) => a.click())
+  await p.locator('.pp-edicoes-fecho [role="radio"]').last().evaluate((a) => a.click()) // Uma casa → A casa é minha
+  await p.locator('.pp-edicoes-fecho a.pp-link').evaluate((a) => a.click())
   await p.waitForSelector('.ed-lida', { state: 'detached' })
   await p.goBack()
   await p.waitForSelector('[id="ed-2024"]')
@@ -232,9 +234,49 @@ async function links ([w, h]) {
   console.log(`  · links ${w}px`)
 }
 
+/* O fim da página. Nada sai daqui: todo POST é respondido pelo teste. */
+async function sugere ([w, h]) {
+  const rot = `${w}×${h} sugestão`
+  const p = await pagina(w, h)
+  const idos = []
+  let responde = 500
+  await p.route('**/*', (r) => {
+    if (r.request().method() !== 'POST') return r.fallback()
+    if (/pesquisa/.test(r.request().postData() || '')) idos.push(JSON.parse(r.request().postData()))
+    return r.fulfill({ status: responde, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, body: '{"ok":true,"data":null}' })
+  })
+  await p.goto(`${BASE}/edicoes#sugerir`)
+  await p.waitForSelector('#sugerir h2')
+  await p.waitForTimeout(1600)
+  const caixa = p.locator('#sugerir'), campos = caixa.locator('input'), enviar = caixa.locator('button[type="submit"]')
+  confere(Math.abs(await caixa.evaluate((e) => e.getBoundingClientRect().top)) < 3, `${rot}: o link #sugerir não parou no fim da página`)
+  confere(await campos.count() === 2 && await caixa.locator('input[type="email"], [autocomplete="name"]').count() === 0, `${rot}: pede mais do que a sugestão`)
+  await enviar.click()
+  confere(await caixa.locator('.pp-campo__erro').count() === 1 && await campos.first().evaluate((e) => e === document.activeElement), `${rot}: vazio, não disse o que falta`)
+  confere(idos.length === 0, `${rot}: enviou vazio`)
+  await campos.first().fill('Novelas dos anos 90')
+  confere(await campos.last().isVisible(), `${rot}: o detalhe não apareceu`)
+  if (w > 900) confere(await caixa.locator('.pp-edicoes-lousa').textContent() === 'Novelas dos anos 90', `${rot}: a lousa não mostra o tema`)
+  await enviar.click()
+  await caixa.locator('.pp-aviso').waitFor({ timeout: 8000 }).catch(() => falhas.push(`${rot}: falhou calado`))
+  confere(await campos.first().inputValue() === 'Novelas dos anos 90', `${rot}: a falha apagou o texto`)
+  responde = 200
+  await enviar.click()
+  await caixa.locator('[role="status"] h2').waitFor({ timeout: 8000 }).catch(() => falhas.push(`${rot}: não confirmou`))
+  const corpo = idos.at(-1)?.corpo
+  confere(corpo?.p_email === null && corpo?.p_nome === null && corpo?.p_respostas?.sugestao === 'tema' && corpo?.p_respostas?.texto === 'Novelas dos anos 90', `${rot}: enviou ${JSON.stringify(corpo)}`)
+  await p.waitForTimeout(200)
+  confere(await p.evaluate(() => document.activeElement?.id) === 'pp-edicoes-fecho-t', `${rot}: o foco se perdeu depois do envio`)
+  confere(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `${rot}: rolagem lateral`)
+  await caixa.locator('button.pp-link').click()
+  confere(await campos.first().inputValue() === '', `${rot}: a outra sugestão começou com o texto da anterior`)
+  await p.context().close()
+  console.log(`  · ${rot}`)
+}
+
 try {
-  /* `computador`, `celular` ou `links` roda só a parte; sem nada, todas. */
-  const partes = { computador: () => [[1440, 900], [1024, 768], [1440, 900, true]].map(tela).concat(tela([1280, 720])), celular: () => [[768, 1024], [390, 664], [375, 667, true]].map(celular), links: () => [[1440, 900], [390, 844]].map(links) }
+  /* `computador`, `celular`, `links` ou `sugere` roda só a parte; sem nada, todas. */
+  const partes = { computador: () => [[1440, 900], [1024, 768], [1440, 900, true]].map(tela).concat(tela([1280, 720])), celular: () => [[768, 1024], [390, 664], [375, 667, true]].map(celular), links: () => [[1440, 900], [390, 844]].map(links), sugere: () => [[1440, 810], [390, 664]].map(sugere) }
   for (const parte of partes[process.argv[2]] ? [process.argv[2]] : Object.keys(partes)) await Promise.all(partes[parte]())
 } catch (e) { falhas.push(e.message) }
 await navegador.close()

@@ -136,10 +136,17 @@ export const edicoes = {
     casas: 'As casas', apoio: 'Quem apoiou',
     link: { texto: 'Quero patrocinar', para: '/participar/marcas' },
   },
+  /* A sugestão sem cadastro (Wilker, 25/12). Vai para a organização, no painel. Não promete tema nem data. */
   fecho: {
-    titulo: 'Que tema você quer ver na\u00a0mesa?',
-    apoio: 'Conte para a organização. Pode ser filme, bairro, festa ou lembrança de infância.',
-    botao: { texto: 'Dar minha ideia', para: '/contato?assunto=opiniao' }, // id em conteudo/contato.js › ASSUNTOS
-    link: { texto: 'Tenho uma casa', para: '/participar/casas' },
+    escolha: 'O que você quer sugerir',
+    tipos: [{ id: 'tema', rotulo: 'Um tema', icone: 'tema' }, { id: 'casa', rotulo: 'Uma casa', icone: 'loja' }],
+    tema: { titulo: 'Que tema você quer ver na\u00a0mesa?', campo: 'O seu tema', exemplo: 'Novela, praia, anos 90…', detalhe: 'O que servir?', erro: 'Escreva o tema.' },
+    casa: { titulo: 'Que casa falta no\u00a0festival?', campo: 'O nome da casa', exemplo: 'Como está na fachada', detalhe: 'Bairro ou Instagram', erro: 'Escreva o nome da casa.' },
+    botao: 'Enviar', enviando: 'Enviando…',
+    nota: 'Sem nome, sem e-mail.',
+    falhou: 'O envio não passou. Tente de novo: o que você escreveu continua aqui.',
+    enviado: { titulo: 'Anotado!', texto: (dito) => `A organização recebeu: ${dito}.`, agora: { tema: 'Sugerir uma casa', casa: 'Sugerir um tema' }, mais: { tema: 'Mandar outro tema', casa: 'Mandar outra casa' } },
+    link: { texto: 'A casa é minha', para: '/participar/casas' },
+    cenario: 'Uma mesa posta com três campânulas fechadas e, na parede, uma lousa em branco',
   },
 }

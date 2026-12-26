@@ -170,8 +170,9 @@ export function Carregando({ lugar = 'tela', texto = 'Carregando' }) {
 /* ------------------------------------------------------ filtro e orelha ---
    itens: [{ id, rotulo, icone? }]. `controla` = id do painel que muda.
    Filtro: troca o que se vê num quadro, em qualquer lugar. Orelha: só onde a aba emenda no painel logo abaixo.
+   Opcoes: o mesmo desenho do filtro, para escolher uma resposta num formulário (não esconde conteúdo, só muda a pergunta).
    Setas do teclado andam entre as opções. */
-function Abas({ tipo, rotulo, itens, atual, aoTrocar, controla, className }) {
+function Abas({ tipo, resposta = false, rotulo, itens, atual, aoTrocar, controla, className }) {
   const lista = React.useRef(null)
   const tecla = (e) => {
     const passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
@@ -181,9 +182,9 @@ function Abas({ tipo, rotulo, itens, atual, aoTrocar, controla, className }) {
     e.preventDefault(); aoTrocar(itens[novo].id); lista.current.children[novo].focus()
   }
   return (
-    <div className={cls(tipo, className)} role="tablist" aria-label={rotulo} ref={lista} onKeyDown={tecla}>
+    <div className={cls(tipo, className)} role={resposta ? 'radiogroup' : 'tablist'} aria-label={rotulo} ref={lista} onKeyDown={tecla}>
       {itens.map((i) => (
-        <button key={i.id} type="button" role="tab" aria-selected={i.id === atual} aria-controls={controla} tabIndex={i.id === atual ? 0 : -1} onClick={() => aoTrocar(i.id)}>
+        <button key={i.id} type="button" {...(resposta ? { role: 'radio', 'aria-checked': i.id === atual } : { role: 'tab', 'aria-selected': i.id === atual })} aria-controls={controla} tabIndex={i.id === atual ? 0 : -1} onClick={() => aoTrocar(i.id)}>
           {i.icone && <IconeDuplo nome={i.icone} cor="currentColor" cor2="var(--aba-ic)" tamanho={26} />}
           <span>{i.rotulo}</span>
         </button>
@@ -192,6 +193,7 @@ function Abas({ tipo, rotulo, itens, atual, aoTrocar, controla, className }) {
   )
 }
 export const Filtros = (p) => <Abas tipo="pp-filtros" {...p} />
+export const Opcoes = (p) => <Abas tipo="pp-filtros" resposta {...p} />
 export const Orelhas = (p) => <Abas tipo="pp-orelhas" {...p} />
 
 /* ------------------------------------------------------- pausa e setas ---

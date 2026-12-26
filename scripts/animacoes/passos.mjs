@@ -15,7 +15,7 @@
    cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
    cena-encontro  Quero participar: a casa fecha o combo e a bandeja chega a quem prova, com a marca no copo, na sacola e no display
    cena-orla      o rodapé: um marco de Natal por página, feito de doce, em cima do chocolate
-   edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela
+   edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela; e o fim da página, a mesa sem tema
    edicoes-quadro só as cores e o enquadramento deles, que a página também usa
    Mudou o desenho do Guia: rodar também `quadros-prova.mjs` (abertura) e `quadros-app.mjs` (app), as imagens paradas.
    Mudou a abertura da Home: `quadros-aberturas.mjs`. Mudou o cenário de uma edição ou o objeto dela na linha dos anos: `quadros-edicoes.mjs`. */
@@ -34,7 +34,7 @@ const HERO = ['hero/comum.js', 'hero/servida.js', 'hero/gente.js', 'hero/sentado
 /* As cenas do meio das páginas (components/blocos/CenaDesenhada.jsx): cada arquivo põe a sua em CENAS. */
 const cena = (nome, ...antes) => ({ nome: `cena-${nome}`, exporta: 'palco, criar', fontes: [...TRACO, ...PALCO, ...HERO, ...antes, `cenas-site/${nome}.js`], abre: 'const CENAS = {};', fecha: `const criar = CENAS.${nome};` })
 /* Os cenários das edições: só objeto e lugar, sem o elenco (as mãos de pecas.js ficam sem uso) */
-const EDICOES = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'hero/temas.js', 'cenas-site/lugares.js', 'edicoes/comidas.js', 'edicoes/quadro.js', 'edicoes/cores.js', 'edicoes/mundos-a.js', 'edicoes/mundos-b.js', 'edicoes/mundos-c.js', 'edicoes/cena.js']
+const EDICOES = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'hero/temas.js', 'cenas-site/lugares.js', 'edicoes/comidas.js', 'edicoes/quadro.js', 'edicoes/cores.js', 'edicoes/mundos-a.js', 'edicoes/mundos-b.js', 'edicoes/mundos-c.js', 'edicoes/mundo-proxima.js', 'edicoes/cena.js']
 const SAIDAS = [
   { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
   { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...ELINE, ...FILME, ATRIZ, COMER, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
@@ -48,7 +48,7 @@ const SAIDAS = [
   { ...cena('encontro', 'cenas-site/lugares.js', 'cenas-site/dupla.js'), vazada: true }, // o fundo é o da página
   { nome: 'cena-orla', exporta: 'palco, criar', fontes: ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'cenas-site/orla.js'], abre: 'const MAO = {}, CENAS = {};', fecha: 'const criar = CENAS.orla;' },
   { nome: 'edicoes-mundos', exporta: 'palco, mundoEdicao', fontes: EDICOES, abre: 'const MAO = {};' },
-  { nome: 'edicoes-quadro', exporta: 'enquadraEdicao, RECORTE_EDICAO, CORES_EDICAO', fontes: ['edicoes/quadro.js', 'edicoes/cores.js'], solto: true },
+  { nome: 'edicoes-quadro', exporta: 'enquadraEdicao, RECORTE_EDICAO, CORES_EDICAO, LOUSA_PROXIMA', fontes: ['edicoes/quadro.js', 'edicoes/cores.js'], solto: true },
 ]
 
 const ler = f => readFileSync(motion + f, 'utf8')

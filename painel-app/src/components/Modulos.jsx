@@ -90,7 +90,7 @@ export function ModContatos(props) {
     { chave: 'pessoas', rotulo: 'Pessoas', render: () => <Contatos {...props} /> },
     { chave: 'presskit', rotulo: 'Press Kit', render: () => <PressKit {...props} /> },
     { chave: 'vouchers', rotulo: 'Vouchers', render: () => <Vouchers {...props} /> },
-    { chave: 'recebidos', rotulo: 'Recebidos do site', render: () => <Respostas {...props} origens={['apoiar', 'contato']} /> },
+    { chave: 'recebidos', rotulo: 'Recebidos do site', render: () => <Respostas {...props} origens={props.pode('relatorio.ler') ? ['apoiar', 'contato', 'sugestao'] : ['apoiar', 'contato']} /> },
   ]} />
 }
 
