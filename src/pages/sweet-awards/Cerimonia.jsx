@@ -9,7 +9,7 @@ import IconeSCW from '../../components/IconeSCW'
 import { NomeDaCasa } from '../../components/blocos/Quadro'
 import { inicialDe } from '../../components/blocos/inicial'
 import { ligarCena } from '../../animacoes/cenaGuia'
-import { apresentadoraDoPremio } from '../../data/imageLibrary'
+import { apresentadoraDoPremio, cortinaDoPremio } from '../../data/imageLibrary'
 import { awards } from '../../data/conteudo/textos/awards.js'
 
 const T = awards.podio
@@ -70,7 +70,7 @@ export function Cerimonia({ id, chave, itens, emPe, comEline, rotulo, ...resto }
     const troca = async () => {
       const ja = calmo()
       if (!estreia) { setAberta(false); if (!ja) await espera(FECHA) }
-      await chegou(itens[0].foto)
+      await Promise.all([chegou(itens[0].foto), estreia && chegou({ src: cortinaDoPremio })])
       if (!vivo) return
       setCena({ chave, itens, emPe, n: 0 })
       if (!estreia || !ja) setVez((v) => v + 1)
