@@ -47,13 +47,14 @@
    uma altura de verdade: com `auto`, pódio e cartas, que dividem a altura, sumiam. */
 @media (max-height: 520px) { .scw-raiz { --tela: 640px; } }
 
-/* No toque quem encaixa é o navegador; `always` = uma tela por gesto. Só depois que as marcas da página existem
-   (useParadas.js): antes delas, enquanto a página carrega ou nas páginas legais, nada puxa a leitura. */
+/* No toque quem encaixa é o navegador; `always` = uma tela por gesto. Só liga com as marcas da página já no lugar
+   (`data-pronta`, useParadas.js): antes disso, enquanto a página carrega ou nas páginas legais, nada puxa a leitura. */
 @media (hover: none), (pointer: coarse) {
-  html:has(.scw-paradas i) { scroll-snap-type: y mandatory; }
+  /* `overflow-anchor`: quando algo cresce acima, quem segura o lugar é a marca. A compensação do navegador vinha antes dela e levava à seção seguinte. */
+  html:has(.scw-paradas[data-pronta]) { scroll-snap-type: y mandatory; overflow-anchor: none; }
 }
 @media (max-height: 520px), (prefers-reduced-motion: reduce) {
-  html:has(.scw-paradas i) { scroll-snap-type: none; }
+  html:has(.scw-paradas[data-pronta]) { scroll-snap-type: none; }
 }
 /* Quem está escrevendo não é puxado: o teclado do celular já rola até o campo. */
 html:has(main :is(input, textarea, select):focus) { scroll-snap-type: none; }

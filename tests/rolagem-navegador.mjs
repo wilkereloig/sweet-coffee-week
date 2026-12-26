@@ -3,7 +3,7 @@
  * Celular, no motor do iPhone: todo texto aparece inteiro em alguma parada, nenhum passo é minúsculo, a página para onde a
  * marca diz, abre no topo e, parada, não anda sozinha, nem quando a seção muda de altura. Computador: um gesto do trackpad, fraco ou
  * forte, anda uma seção.
- *   SCW_DIST=<pasta> node tests/rolagem-navegador.mjs [--parte=textos|parada|trackpad]
+ *   SCW_DIST=<pasta> node tests/rolagem-navegador.mjs [--parte=textos|abre|parada|trackpad]
  */
 import { abrirTeste } from './apoio-navegador.mjs'
 
@@ -44,11 +44,28 @@ async function textos(tela) {
   }
 }
 
+/* Abre várias vezes e troca de página pelo menu: sempre no topo, com o encaixe ligado. */
+async function abre() {
+  for (const rota of ['/', '/', '/', '/sweet-awards', '/edicoes']) {
+    const p = await pagina([390, 664], rota)
+    await p.waitForTimeout(900)
+    confere(await p.evaluate(() => scrollY) < 2, `390×664 ${rota}: não abriu no topo`)
+    if (rota === '/sweet-awards') for (const k of [1, 0, 3, 2, 0]) {
+      await p.evaluate(() => { const m = [...document.querySelectorAll('main [data-tela]')]; scrollTo({ top: m[Math.min(2, m.length - 1)].getBoundingClientRect().top + scrollY, behavior: 'instant' }) })
+      await p.waitForTimeout(200)
+      await p.locator('.pp-abas a.scw-aba').nth(k).tap()
+      await p.waitForTimeout(1100)
+      const r = await p.evaluate(() => ({ em: location.pathname, y: Math.round(scrollY), pronta: !!document.querySelector('.scw-paradas[data-pronta]') }))
+      confere(r.y < 2 && r.pronta, `menu: ${JSON.stringify(r)}`)
+    }
+    await p.context().close()
+  }
+}
+
 async function parada(tela, rotas) {
   for (const rota of rotas) {
     const p = await pagina(tela, rota), rot = `${tela.join('×')} ${rota}`
     await p.waitForTimeout(1200)
-    confere(await p.evaluate(() => scrollY) < 2, `${rot}: não abriu no topo`)
     const n = (await p.evaluate(lerParadas)).length
     for (let i = 0; i < n; i++) {
       const alvo = (await p.evaluate(lerParadas))[i].y
@@ -60,10 +77,29 @@ async function parada(tela, rotas) {
       confere(Math.abs(chegou - alvo) < 3, `${rot}: a parada ${alvo} levou a ${Math.round(chegou)}`)
       confere(Math.abs(ficou - chegou) < 3, `${rot}: parada em ${Math.round(chegou)}, andou sozinha para ${Math.round(ficou)}`)
     }
-    /* A seção de cima da tela cresce (foto que chega, resposta que abre): quem lê continua no mesmo lugar. */
-    const antes = await p.evaluate(() => { const e = [...document.querySelectorAll('main [data-tela]')].at(-1); scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }); return new Promise((ok) => setTimeout(() => ok(scrollY), 300)) })
-    const depois = await p.evaluate(() => { const e = document.createElement('div'); e.style.height = '37px'; [...document.querySelectorAll('main [data-tela]')].at(-1).append(e); return new Promise((ok) => setTimeout(() => ok(scrollY), 500)) })
-    confere(Math.abs(depois - antes) < 3, `${rot}: a seção cresceu e a página foi de ${Math.round(antes)} para ${Math.round(depois)}`)
+    /* Algo cresce (foto que chega, resposta que abre), na seção que está na tela ou na de cima: quem lê continua no mesmo lugar. */
+    const saiu = await p.evaluate(async () => {
+      const espera = (t) => new Promise((ok) => setTimeout(ok, t)), ruins = []
+      const S = [...document.querySelectorAll('main [data-tela]')].filter((s) => s.offsetHeight && !s.querySelector('[data-marca]'))
+      for (const [n, s] of S.entries()) {
+        const topo = () => Math.round(s.getBoundingClientRect().top)
+        if (!n) continue
+        scrollTo({ top: topo() + scrollY, behavior: 'instant' })
+        await espera(200)
+        const antes = topo(), novo = document.createElement('div')
+        novo.style.height = '380px'
+        for (const [onde, dona] of [['nela', s], ['na de cima', S[n - 1]]]) {
+          dona.append(novo)
+          await espera(250)
+          if (Math.abs(topo() - antes) > 3) ruins.push(`seção ${n}, cresceu ${onde}: ${topo() - antes} px`)
+          novo.remove()
+          await espera(250)
+          if (Math.abs(topo() - antes) > 3) ruins.push(`seção ${n}, encolheu ${onde}: ${topo() - antes} px`)
+        }
+      }
+      return ruins
+    })
+    confere(!saiu.length, `${rot}: a página saiu do lugar: ${saiu.slice(0, 4).join(' | ')}`)
     await p.context().close()
   }
 }
@@ -90,6 +126,7 @@ async function trackpad(rota) {
 const parte = process.argv.find((a) => a.startsWith('--parte='))?.slice(8)
 const PARTES = {
   textos: () => Promise.all([[390, 664], [430, 760], [375, 553]].map(textos)),
+  abre,
   parada: () => Promise.all([parada([390, 664], ['/']), parada([390, 664], ['/edicoes', '/contato']), parada([390, 664], ['/sweet-awards', '/participar/marcas'])]),
   trackpad: async () => { for (const r of ['/', '/edicoes', '/participar/casas']) await trackpad(r) },
 }

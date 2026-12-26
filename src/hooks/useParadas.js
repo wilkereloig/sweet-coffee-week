@@ -41,6 +41,10 @@ const topoDe = (el) => { let y = 0; for (let e = el; e; e = e.offsetParent) y +=
 const alturaDoDesenho = (e) => { let h = e.offsetHeight; for (let p = e.parentElement; p && !p.matches('[data-tela]'); p = p.parentElement) if (/hidden|clip/.test(getComputedStyle(p).overflowY)) h = Math.min(h, p.offsetHeight); return h }
 const CONTEUDO = 'h1, h2, h3, h4, p, a, button, li, dt, dd, img, video, canvas, input, textarea, figure, table'
 
+const ids = new WeakMap()
+let proximo = 0
+const idDe = (s) => { if (!ids.has(s)) ids.set(s, ++proximo); return ids.get(s) }
+
 /* As telas da página, na ordem, com a altura que sobra para ler (`vis`). Serve ao toque e à roda numa janela estreita (useTelas.js). */
 export function lerTelas(altura) {
   const abas = document.querySelector('.scw-abas')?.offsetHeight || 0
@@ -52,15 +56,15 @@ export function lerTelas(altura) {
     const inicio = n ? topoDe(s) : 0 // o que vier antes da primeira seção faz parte dela
     const fim = topoDe(s) + s.offsetHeight
     const marcadas = [...s.querySelectorAll('[data-marca]')].map(topoDe)
-    if (marcadas.length) return [inicio, ...marcadas.filter((y) => y > inicio + 8)].map((topo) => ({ topo, fim: topo + 1, vis }))
-    if (s.matches('.scw-footer')) return [{ topo: inicio + topoFixo, fim, vis: altura - topoFixo, base: abas }] // já traz o respiro da barra de abas
+    if (marcadas.length) return [inicio, ...marcadas.filter((y) => y > inicio + 8)].map((topo, i) => ({ chave: `${idDe(s)}.${i}`, topo, fim: topo + 1, vis }))
+    if (s.matches('.scw-footer')) return [{ chave: `${idDe(s)}.0`, topo: inicio + topoFixo, fim, vis: altura - topoFixo, base: abas }] // já traz o respiro da barra de abas
     const util = vis - (s.hasAttribute('data-sem-base') ? 0 : base)
     const cortes = [...s.querySelectorAll('[data-parada]')].filter((b) => b.offsetHeight >= util * CHEIO).map(topoDe).filter((y) => y > inicio + 60 && y < fim - 60)
     const pontas = [inicio, ...new Set(cortes), fim]
     const pecas = [...s.querySelectorAll(CONTEUDO)].filter((e) => e.offsetHeight > 3 && e.offsetWidth > 3 && !e.closest('.scw-sr, dialog')).map((e) => { const y = topoDe(e); return [y, y + (e.matches('img, video, canvas') ? alturaDoDesenho(e) : e.offsetHeight)] })
     return pontas.slice(0, -1).map((topo, i) => {
       const ate = pontas[i + 1], dentro = pecas.filter(([y]) => y >= topo - 2 && y < ate - 2)
-      return { topo, fim: ate, de: topo ? Math.min(ate, ...dentro.map(([y]) => y)) : 0, ate: Math.min(ate, Math.max(topo, ...dentro.map(([, y]) => y))), pecas: dentro, vis: util, base }
+      return { chave: `${idDe(s)}.${i}`, topo, fim: ate, de: topo ? Math.min(ate, ...dentro.map(([y]) => y)) : 0, ate: Math.min(ate, Math.max(topo, ...dentro.map(([, y]) => y))), pecas: dentro, vis: util, base }
     })
   })
 }
@@ -74,27 +78,40 @@ export function useParadas(ativo, rota) {
     const regua = document.createElement('b')
     caixa.replaceChildren(regua)
     let ultima = ''
+    let liga = 0
     const vigia = new ResizeObserver(() => medir())
     const vistas = new WeakSet()
+    /* Cada marca é da seção dela, do começo ao fim: o navegador segue a marca em que parou, e se ela trocasse de lugar a página iria junto. */
+    const postas = new Map()
     const medir = () => {
       const marcas = []
-      if (document.querySelector('main [data-tela]')) {
+      const tem = document.querySelector('main [data-tela]')
+      if (tem) {
         const origem = topoDe(caixa.parentElement)
         const tela = regua.offsetHeight
-        for (const t of lerTelas(tela)) for (const m of marcasDe([t], t.vis, tela)) marcas.push(m.base ? { pe: true, topo: m.base - origem + (t.base || 0) - 1, alto: 1 } : { topo: m.y - origem, alto: m.fim - m.y })
+        for (const t of lerTelas(tela)) for (const [n, m] of marcasDe([t], t.vis, tela).entries()) {
+          const chave = `${t.chave} ${m.base ? 'pe' : n ? 'meio' : 'topo'}`
+          marcas.push(m.base ? { chave, pe: true, topo: m.base - origem + (t.base || 0) - 1, alto: 1 } : { chave, topo: m.y - origem, alto: m.fim - m.y })
+        }
         document.querySelectorAll('[data-tela]').forEach((s) => { if (!vistas.has(s)) { vistas.add(s); vigia.observe(s) } })
       }
       const agora = JSON.stringify(marcas)
       if (agora === ultima) return
       ultima = agora
-      const postas = [...caixa.querySelectorAll('i')]
-      marcas.forEach((m, n) => {
-        const i = postas[n] || caixa.appendChild(document.createElement('i'))
+      for (const [chave, i] of postas) if (!marcas.some((m) => m.chave === chave)) { i.remove(); postas.delete(chave) }
+      marcas.forEach((m) => {
+        const i = postas.get(m.chave) || document.createElement('i')
         i.toggleAttribute('data-pe', !!m.pe)
         i.style.top = `${Math.round(m.topo)}px`
         i.style.height = `${Math.round(m.alto)}px`
+        if (!postas.has(m.chave)) {
+          postas.set(m.chave, i)
+          caixa.insertBefore(i, [...postas].map(([, e]) => e).find((e) => e !== i && parseFloat(e.style.top) > m.topo) || null)
+        }
       })
-      postas.slice(marcas.length).forEach((i) => i.remove())
+      /* O encaixe só liga com as marcas já no lugar: se elas nascem com ele ligado, o Safari encaixa numa qualquer. */
+      if (!tem) { cancelAnimationFrame(liga); liga = 0; caixa.removeAttribute('data-pronta') }
+      else if (!liga) liga = requestAnimationFrame(() => { liga = requestAnimationFrame(() => { caixa.toggleAttribute('data-pronta', true) }) })
     }
     /* Quem preenche um formulário não é puxado: o encaixe só volta no próximo deslizar. */
     const campo = (e) => { if (e.target.matches?.('input, textarea, select')) semEncaixe({ ateDeslizar: true }) }
@@ -107,6 +124,8 @@ export function useParadas(ativo, rota) {
       vigia.disconnect()
       removeEventListener('focusin', campo)
       removeEventListener('focusout', campo)
+      cancelAnimationFrame(liga)
+      caixa.removeAttribute('data-pronta')
       caixa.replaceChildren()
     }
   }, [ativo, rota])
