@@ -42,8 +42,8 @@ const FOTO = {
       { src: '/images/onde-aparece/lovers-caderneta.webp', position: '50% 45%', alt: 'Caderneta Sweet Notes, brinde da edição Lovers. Imagem ilustrativa' },
     ],
     awards: [
+      { src: '/images/onde-aparece/parede-sweet-awards.webp', position: '50% 55%', alt: 'Parede de uma doceria com as placas do Sweet Awards da edição Cartoon na moldura, com o 1º lugar em Melhor Combo da casa Marlon Vinicius em destaque. Imagem ilustrativa' },
       { src: '/images/awards-entrega/05.jpg', position: '50% 34%', alt: 'Entrega das placas do Sweet Awards numa casa premiada' },
-      { src: '/images/onde-aparece/resultado-1.webp', inteira: true, fundo: 'var(--scw-roxo)', alt: 'Card de resultado do Sweet Awards na edição Lovers: O Maestro Café, 1º lugar em Melhor Combo' },
     ],
   },
   casos: {
