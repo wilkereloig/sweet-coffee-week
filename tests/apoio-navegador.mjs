@@ -74,7 +74,8 @@ export async function abrirTeste(nome, porta) {
   }
   async function terminar(rodar, sucesso) {
     try { await rodar() } catch (e) { falhas.push(e.message) }
-    await Promise.all([chrome.close(), safari.close()])
+    /* No Windows o WebKit às vezes não responde ao fechar, com tudo já medido: 6 s e segue; o Playwright encerra o processo ao sair. */
+    await Promise.race([Promise.allSettled([chrome.close(), safari.close()]), new Promise((ok) => setTimeout(ok, 6000))])
     if (servidor) try { process.platform === 'win32' ? execSync(`taskkill /pid ${servidor.pid} /T /F`, { stdio: 'ignore' }) : servidor.kill() } catch { /* já morto */ }
     console.log(falhas.length ? `\n✗ ${nome}: ${falhas.length} falha(s)\n${falhas.join('\n')}` : `✓ ${sucesso}`)
     process.exit(falhas.length ? 1 : 0)

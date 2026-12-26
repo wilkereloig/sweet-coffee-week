@@ -54,7 +54,9 @@ async function abre() {
       await p.evaluate(() => { const m = [...document.querySelectorAll('main [data-tela]')]; scrollTo({ top: m[Math.min(2, m.length - 1)].getBoundingClientRect().top + scrollY, behavior: 'instant' }) })
       await p.waitForTimeout(200)
       await p.locator('.pp-abas a.scw-aba').nth(k).tap()
-      await p.waitForTimeout(1100)
+      await p.waitForTimeout(500)
+      await p.waitForSelector('.scw-paradas[data-pronta]', { state: 'attached' }).catch(() => {})
+      await p.waitForTimeout(400)
       const r = await p.evaluate(() => ({ em: location.pathname, y: Math.round(scrollY), pronta: !!document.querySelector('.scw-paradas[data-pronta]') }))
       confere(r.y < 2 && r.pronta, `menu: ${JSON.stringify(r)}`)
     }
@@ -84,7 +86,7 @@ async function parada(tela, rotas) {
       for (const [n, s] of S.entries()) {
         const topo = () => Math.round(s.getBoundingClientRect().top)
         if (!n) continue
-        scrollTo({ top: topo() + scrollY, behavior: 'instant' })
+        s.scrollIntoView({ block: 'start', behavior: 'instant' })
         await espera(200)
         const antes = topo(), novo = document.createElement('div')
         novo.style.height = '380px'

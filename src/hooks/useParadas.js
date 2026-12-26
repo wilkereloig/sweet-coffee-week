@@ -99,14 +99,15 @@ export function useParadas(ativo, rota) {
       if (agora === ultima) return
       ultima = agora
       for (const [chave, i] of postas) if (!marcas.some((m) => m.chave === chave)) { i.remove(); postas.delete(chave) }
-      marcas.forEach((m) => {
+      /* De trás para a frente: a nova entra antes da seguinte, e a ordem no documento é a da página. */
+      marcas.reverse().forEach((m, n) => {
         const i = postas.get(m.chave) || document.createElement('i')
         i.toggleAttribute('data-pe', !!m.pe)
         i.style.top = `${Math.round(m.topo)}px`
         i.style.height = `${Math.round(m.alto)}px`
         if (!postas.has(m.chave)) {
           postas.set(m.chave, i)
-          caixa.insertBefore(i, [...postas].map(([, e]) => e).find((e) => e !== i && parseFloat(e.style.top) > m.topo) || null)
+          caixa.insertBefore(i, n ? postas.get(marcas[n - 1].chave) : null)
         }
       })
       /* O encaixe só liga com as marcas já no lugar: se elas nascem com ele ligado, o Safari encaixa numa qualquer. */
