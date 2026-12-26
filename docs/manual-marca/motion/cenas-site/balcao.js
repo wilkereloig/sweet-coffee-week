@@ -1,6 +1,6 @@
 // Tenho uma casa · "Do interesse ao combo no balcão". Quatro lugares ao longo de um dia, um balcão só ligando todos (Wilker, 25/12):
 //   manhã, na cafeteria: o interesse chega no celular da Eline · tarde, na confeitaria com o Morro ao fundo: ela conversa com o dono da casa
-//   fim de tarde, na cozinha: ele cria e testa o combo · noite: a casa abre, a cidade entra e a Eline prova, como faz em toda edição.
+//   fim de tarde, na cozinha: ele cria e testa o combo · noite: a casa abre e a cidade entra (no lugar da Eline, outra cliente: Wilker, 26/12).
 // Os lugares e as comidas estão em lugares.js. A Eline é o desenho e o movimento aprovados (../pessoas/aprovado/), sem alteração: só troca o que tem na mão.
 (() => {
 const VIDRO = '#8FE0EC'; // céu da tarde
@@ -11,7 +11,12 @@ const comAvental = (blusa, av, linha) => (g, P, h) => {
   ['M-196 494L-184 330L-150 354L-160 500Z', 'M72 492L62 366L94 338L108 482Z'].forEach(a => { projeta(g, d, a, [-6, 8], T, { borra: 9, k: .6 }); corpo(g, a, av, A, [7, 0], { k: 0 }); }); const q = 'M-204 484C-112 506 30 506 112 476C132 568 140 700 140 1000H-250C-250 760 -236 568 -204 484Z'; projeta(g, d, q, [0, -8], T, { borra: 11, k: .5 }); corpo(g, q, av, A, [22, -12], { k: .85, caixa: [-252, 470, 142, 760] }); risco(g, 'M-194 502C-108 522 30 522 106 494', linha, 5, { 'stroke-dasharray': '12 11' }); vinco(g, [[[-178, 540], [-192, 620], [-196, 700]], [[84, 540], [92, 610], [88, 690]]], A, 10);
 };
 BOCA.dono = [BOCA.vivida[0], menor(sorriso, .84, .8)]; BOCA.calma = [BOCA.larga[0], menor(sorriso, .84, .78)];
-Object.assign(ROUPA, { balcaoDono: comAvental('magenta', 'creme', TOM.creme), balcaoCli: malha('amarelo', 'laranja') });
+// blusa de decote redondo e colar de contas: a roupa aprovada da senhora, na cor que a cena pede
+const comColar = (blusa, contas) => (g, P, h) => {
+  colo(g, P, h); const T = TOM[blusa], n = 13, d = 'M-214 322C-254 336 -288 352 -314 384C-346 424 -354 490 -358 570L-352 1000H226C240 760 242 600 228 488C218 414 190 356 130 326C90 420 -160 430 -214 322Z'; projeta(g, TRONCO(h), d, [0, -8], P.f, { borra: 12, k: .6 }); corpo(g, d, blusa, T, [22, -14], { k: .85, caixa: [-360, 320, 230, 760] }); vinco(g, [[[-250, 400], [-222, 470], [-230, 570]], [[170, 400], [146, 470], [156, 560]], [[-70, 470], [-50, 540], [-64, 630]]], T, 12);
+  for (let i = 0; i < n; i++) { const u = i / (n - 1), c = contas[i % contas.length]; corpo(g, oval(-176 + 282 * u, 314 + 120 * Math.sin(3.1416 * u), 13 + 9 * Math.sin(3.1416 * u)), c, TOM[c], [4, -4], { k: .5 }); }
+};
+Object.assign(ROUPA, { balcaoDono: comAvental('magenta', 'creme', TOM.creme), balcaoCli: malha('amarelo', 'laranja'), balcaoSenhora: comColar('laranja', ['ciano', 'amarelo']) });
 Object.assign(ELENCO, {
   // o dono da casa: trinta e tantos, barba curta, óculos amarelos, avental
   dono: { roupa: 'balcaoDono', porte: 1.05, tez: 'espresso', homem: 1, macio: 1, pesc: 4, corado: 1, barba: barbaCurta(FIO.preto), cabelo: topoCacheado(FIO.preto), oculos: armacao('amarelo', { rx: 47, ry: 42, w: 8 }), osso: OSSO.largo, manga: { cor: 'magenta', barra: 'magenta' },
@@ -19,6 +24,8 @@ Object.assign(ELENCO, {
   // quem entra primeiro: vinte e tantos, cachos cobre, sardas
   cliA: { roupa: 'balcaoCli', porte: .95, tez: 'leite', macio: 1, pesc: -6, corado: 1.5, sardas: '#CF8258', batom: ['#B3203A', '#E8566A'], cabelo: cachosSoltos(FIO.cobre), osso: OSSO.cheio, manga: { cor: 'amarelo', barra: 'laranja' },
     molde: { y: [-240, -57, 4, 67, 110, 186], x: [1.01, 1.02, 1.05, 1.1, 1.05, .93] }, olho: { w: 62, h: 31, incl: 3, dobra: 7, traco: 8.5, cil: 1, gato: 6, arco: [.8, 1, .88], ri: 'arco', cor: '#2F6B4A', luz: '#79B36B', fundo: .72 }, a2: [-2, 0], nariz: ['botao', 1.1], boca: ['calma', .82, .8, -6], sobr: { a: [[30, -37], [4, -47], [-24, -46], [-44, -34]], b: [[-18, -38], [2, -47], [18, -45], [29, -35]], w: 11, cor: '#842A06' } },
+  // quem chega logo atrás: a senhora aprovada, de blusa laranja e óculos ciano (o fundo é roxo)
+  cliB: { ...ELENCO.prateada, roupa: 'balcaoSenhora', oculos: armacao('ciano', { rx: 52, ry: 48 }), manga: { cor: 'laranja' } },
 });
 /* bocas da cena, além da fechada e do sorriso */
 const BOCAS = {
@@ -94,7 +101,7 @@ function fita(pai, cor, dura) { const e = forma(pai, 'M0 0', cor); return (u, on
      que no site é a propriedade `onAviso` de <CenaDesenhada nome="balcao" />.
    · faixa de cima livre para o título: até B.livre (fração da altura). Creme sobre o ciano da página. */
 const CORTE = 590; // do olho até a borda de trás do balcão, na medida da pessoa
-const LARG = [730, 1170, 880, 1390], EM_PE = [800, 1180, 900, 1490]; // no 4º cabem os três inteiros: o dono, a moça e a Eline
+const LARG = [730, 1170, 880, 1390], EM_PE = [800, 1180, 900, 1490]; // no 4º cabem os três inteiros: o dono, a moça e a senhora
 CENAS.balcao = (svg, qs) => {
   const so = lim(+(qs && qs.get('passo')) || 0, 0, 4), andando = !so && (svg.clientWidth || 1440) / (svg.clientHeight || 810) <= 1.18;
   // quando cada momento acende. No celular com a câmera andando, ela espera a conversa e o combo ficarem prontos antes de sair
@@ -132,12 +139,12 @@ CENAS.balcao = (svg, qs) => {
   const tampo = forma(bal, 'M0 0', 'creme'), quina = forma(bal, 'M0 0', '#FFFAF1'), beira = forma(bal, 'M0 0', '#F0CFA0'), luzT = forma(bal, 'M0 0', '#FFFFFF');
   /* gente */
   const E = ELENCO, NINGUEM = { lugar() {}, vivo() {} };
-  // o dono está nas janelas 2, 3 e 4; a Eline, na 1, na 2 e na 4. No celular só uma janela aparece por vez (duas, enquanto a câmera anda):
-  // dois de cada se revezam, em vez de três guardados na memória
+  // o dono está nas janelas 2, 3 e 4; a Eline, na 1 e na 2. No celular só uma janela aparece por vez (duas, enquanto a câmera anda):
+  // dois donos se revezam, em vez de três guardados na memória
   const DO = [], EL = [], novo = (L, quais, faz) => quais.forEach(i => { if (tem(i)) L[i] = faz(i, L.find(Boolean)); });
-  novo(DO, [1, 2, 3], (i, d) => d ? d.copia(GEN[i]) : gente(GEN[i], 'dono', 1, { bocas: ['fala', 'careta', 'bico'] })); novo(EL, [0, 1, 3], i => aEline(GEN[i]));
+  novo(DO, [1, 2, 3], (i, d) => d ? d.copia(GEN[i]) : gente(GEN[i], 'dono', 1, { bocas: ['fala', 'careta', 'bico'] })); novo(EL, [0, 1], i => aEline(GEN[i]));
   const poupa = () => !L.lado && !so, vem = (d, i) => { if (!d) return NINGUEM; if (d.fora.parentNode !== GEN[i]) GEN[i][d.e ? 'prepend' : 'append'](d.fora); return d; };
-  const oDono = (i, foco) => vem(poupa() && i === 3 ? foco > 2 && DO[1] : poupa() && i === 1 ? foco <= 2 && DO[1] : DO[i], i), aE = (i, foco) => vem(poupa() && i === 3 ? foco > 2 && EL[0] : poupa() && i === 0 ? foco <= 2 && EL[0] : EL[i], i);
+  const oDono = (i, foco) => vem(poupa() && i === 3 ? foco > 2 && DO[1] : poupa() && i === 1 ? foco <= 2 && DO[1] : DO[i], i), aE = i => vem(EL[i], i);
   const braco = (pai, e, o, obj = () => {}, ate) => { const n = G1(pai); n.dataset.ate = ate; segura(n, e, 0, 0, obj, o); return n; }, poe2 = (n, x, y, r = 0, v = 1, k = 1) => tr(n, `translate(${f(x)} ${f(y)}) scale(${(v * k).toFixed(3)} ${k.toFixed(3)}) rotate(${f(r)})`);
   const P = {};
   if (tem(0)) { const a = G1(OBJ[0]), b = P.x1 = G1(OBJ[0]); P.cro = a; pratoRaso(a, 122); croissant(a, 6, -10, .84, -3); coado(b); P.v1 = vapor(P.x1, 0, -222, 120); }
@@ -156,8 +163,8 @@ CENAS.balcao = (svg, qs) => {
     P.bri = G1(OBJ[3]); pratoRaso(P.bri, 150, 'creme', 'magenta'); [[-84, -8, 'choco', 'laranja'], [-10, -4, 'creme', 'ciano'], [66, -8, 'choco', 'magenta'], [-46, -58, 'creme', 'magenta'], [28, -58, 'choco', 'amarelo']].forEach(([x, y, c, k], i) => brigadeiro(P.bri, x, y, c, k, i + 2));
     P.pao = G1(OBJ[3]); pratoRaso(P.pao, 146); [[-76, -10, 38], [2, -6, 41], [78, -10, 38], [-36, -56, 36], [40, -56, 37]].forEach(([x, y, r]) => paoDeQueijo(P.pao, x, y, r));
     const PLA = G1(GEN[3]); P.cordas = el(PLA, 'path', { d: 'M0 0', fill: 'none', stroke: COR.creme, 'stroke-width': 7 }); P.placa = G1(PLA); P.fe = face(P.placa, 'choco', 'creme', FECHADO, 534); P.ab = face(P.placa, 'creme', 'magenta', ABERTO, 454); P.vira = braco(PLA, E.dono, { gesto: 'pinca', k: .94, ate: 120 }, undefined, 400);
+    P.sra = gente(GEN[3], 'cliB', .98, { vira: 1, bocas: ['bico'] }); P.cafe = braco(GEN[3], E.cliB, { gesto: 'mindinho', k: .94, unha: 'magenta', ate: 56, w: .95 }, q => { P.vC = vapor(q, 16, -78, 120); caneca(q, 16, 80, .78, 'ciano'); }, 640); // na frente da moça
   }
-  if (EL[3]) GEN[3].append(EL[3].fora); // na frente da moça
   // o interesse: um coração que sai do celular da Eline e chega no peito do dono da casa
   const cora = G1(voo), rabo = fita(cora, '#FFC0D8', .4), cq = G1(cora); V(cq, coracao(0, 0, 30), 'magenta', [-5, -5], .7); pincel(cq, [[-20, -10], [-16, -20], [-6, -23]], 6, '#FFC0D8');
   // avisa a página qual passo está aceso (só com a cena pronta e só quando muda)
@@ -166,7 +173,7 @@ CENAS.balcao = (svg, qs) => {
     const t = tt + ini, T = TT + ini, { q, lado, X, S, Y, w0: w, h0: h } = L, m = B.mira || 0, ar = i => 2.2 * Math.sin(T * 1.9 + i * 2);
     // câmera do celular: anda de um momento ao outro
     const foco = so ? so - 1 : [1, 2, 3].reduce((a, i) => a + suaviza((t - TI[i] + .35) / .7), 0), pan = lado ? 0 : foco * w; tr(cam, `scale(${q.toFixed(5)})`); tr(mundo, `translate(${f(-pan)} 0)`); tr(balM, `translate(${f(-pan)} 0)`);
-    if (montando()) DIV.forEach(g => g.setAttribute('data-t', tt)); if (!so) [DO[3], EL[3]].forEach(d => mostra(d.fora, lado)); const agora = so ? so - 1 : TI.filter(a => t >= a).length - 1; B.passo = Math.max(0, agora); avisa();
+    if (montando()) DIV.forEach(g => g.setAttribute('data-t', tt)); if (!so) mostra(DO[3].fora, lado); const agora = so ? so - 1 : TI.filter(a => t >= a).length - 1; B.passo = Math.max(0, agora); avisa();
     for (let i = 0; i < 4; i++) {
       const s = S[i], k = `translate(${f(X[i])} ${f(Y)}) scale(${s.toFixed(5)})`, k2 = `translate(${f(X[i] - pan)} ${f(Y)}) scale(${s.toFixed(5)})`; { const v = lado || so || Math.abs(foco - i) < .9995; mostra(JAN[i], tem(i) && v); mostra(GEN[i], v); mostra(OBJ[i], v); } tr(JAN[i], k); tr(GEN[i], k); tr(OBJ[i], k2);
       // a janela no tamanho do vão
@@ -182,12 +189,12 @@ CENAS.balcao = (svg, qs) => {
     const parada = 5.5 + 1.4 * (.5 - .5 * Math.cos(T * .8));
     /* 1 · o interesse chega no celular da Eline */
     if (EL[0]) {
-      const e = aE(0, foco), c = t < 3.2 ? reta(t, [[0, .5], [.35, 1.2], [1.05, 1.62], [1.3, 3.32], [2, 4], [2.6, 4.8], [3.2, 5.5]]) : entre(5.5, parada, lim((t - 3.2) / .6)); if (foco < 2 || lado) { e.lugar(lado ? 26 : 10, -CORTE); e.vivo(c, T, true); }
+      const e = aE(0), c = t < 3.2 ? reta(t, [[0, .5], [.35, 1.2], [1.05, 1.62], [1.3, 3.32], [2, 4], [2.6, 4.8], [3.2, 5.5]]) : entre(5.5, parada, lim((t - 3.2) / .6)); if (foco < 2 || lado) { e.lugar(lado ? 26 : 10, -CORTE); e.vivo(c, T, true); }
       const yT = L.tampo / S[0]; tr(P.cro, `translate(${lado ? -228 : -262} ${f(yT * .62)})`); tr(P.x1, `translate(${lado ? 244 : 282} ${f(yT * .56)})`); P.v1(T, 1);
     }
     /* 2 · conversa no balcão */
     if (DO[1]) {
-      const DN = oDono(1, foco), e = aE(1, foco);
+      const DN = oDono(1, foco), e = aE(1);
       const a = sobe(1), b = sobe(1, .14), c = T % 11, idD = fica && c > 6 && c < 7.6, fD = t > 2.5 && t < 3.05 && Math.sin((t - 2.5) * 17) > -.25, ri = t > 3.1 && t < 4.8, fala = fD || (idD && Math.sin(T * 12) > -.1), sim = pend(t, 2.42, 1, 13, 2.8);
       DN.lugar(-262, -CORTE + a); DN.vivo(pc + 1.1, { cab: 3 + 4 * sim + 1.4 * Math.sin(T * 1.2 + 1) - (ri ? 4 - 2 * Math.sin(T * 7) : 0) + (fala ? 2 : 0), dy: ar(1), rot: 1.6, boca: fala ? 'fala' : t > 3.1 ? 'riso' : 'calma', olho: ri ? 'riso' : undefined, sorri: 0, ir: [6, 2], so: -6 * pulso(t, 2.35, 2.45, 2.8, 3) }, 2.4, 5.6);
       const u = t - TI[1], ce = u < 4.4 ? reta(u, [[0, .2], [.7, .8], [.95, 3.36], [2, 3.9], [3, 4.8], [4.4, 5.6]]) : (5.6 + (u - 4.4) * .8) % 7; e.lugar(262, -CORTE + 6 + b); e.vivo(ce, T);
@@ -206,8 +213,8 @@ CENAS.balcao = (svg, qs) => {
     }
     /* 4 · vira a plaquinha e a cidade entra */
     if (DO[3]) {
-      const DN = oDono(3, foco), e = aE(3, foco);
-      const z = TI[3], a = sobe(3), pega = suaviza((t - z - .42) / .3), puxa = pulso(t, z + .72, z + .86, z + .98, z + 1.1), gi = suaviza((t - z - .92) / .62), ri = t > z + 1.35 && t < z + 2.5, c = T % 12, idl = fica && c > 5 && c < 6.6, xd = lado ? -456 : -470, xc = lado ? 46 : 40, xv = lado ? 474 : 486, g0 = J[3], tT = g0.jt;
+      const DN = oDono(3, foco);
+      const z = TI[3], a = sobe(3), pega = suaviza((t - z - .42) / .3), puxa = pulso(t, z + .72, z + .86, z + .98, z + 1.1), gi = suaviza((t - z - .92) / .62), ri = t > z + 1.35 && t < z + 2.5, c = T % 12, idl = fica && c > 5 && c < 6.6, xd = lado ? -456 : -470, xc = lado ? 46 : 40, xv = lado ? 452 : 462, g0 = J[3], tT = g0.jt;
       DN.lugar(xd, -CORTE + a); DN.vivo(pc + 2.2, { cab: 1.4 * Math.sin(T * 1.1 + 3) + 3 * puxa - (ri || idl ? 4 - 2 * Math.sin(T * 6.8) : 0), dy: ar(4), rot: 1.4 * pega, boca: t > z + 1.3 ? 'riso' : 'calma', olho: ri || idl ? 'riso' : undefined, sorri: 0, ir: [7, t < z + 1.3 ? 5 : 1], so: -6 * pulso(t, z + .9, z + 1.1, z + 1.5, z + 1.8), solto: 2 * pend(t, z + .3, 1, 8, 3) }, .9, 4.4);
       // a placa pende do alto da janela; a mão gira, ela roda no fio e assenta
       const px = lado ? -232 : -240, py = -262, ang = 1.4 * Math.sin(T * 1.3) * (1 - pega * .6) + 5 * puxa - 6 * pend(t, z + 1.45, 1, 7, 2), fi = Math.PI * gi, cw = Math.cos(fi), sx = Math.max(.03, Math.abs(cw)), R = ang / 57.2958, hx = px, hy = tT, dist = py - hy, cx = hx - Math.sin(R) * dist, cy = hy + Math.cos(R) * dist; mostra(P.fe, cw >= 0); mostra(P.ab, cw < 0); tr(P.placa, `translate(${f(cx)} ${f(cy)}) rotate(${f(ang)}) scale(${sx.toFixed(3)} 1)`);
@@ -216,7 +223,10 @@ CENAS.balcao = (svg, qs) => {
       const anda = (at) => { const u = lim((t - z - at) / .95); return { u: 1 - Math.pow(1 - u, 2.2), b: Math.abs(Math.sin(u * 9.4)) * 26 * (1 - u) }; }, A = anda(1.2), V2 = anda(1.42), longe = (w / 2 + 400 * S[3]) / S[3] + 200; mostra(P.cli.fora, A.u > 0); mostra(P.gelo, A.u > 0);
       P.cli.lugar(entre(longe, xc, A.u), -CORTE + 8 - A.b); P.cli.vivo(pc + 3.35, { cab: 2 + 1.4 * Math.sin(T * 1.15 + 1) + 3 * (1 - A.u), dy: ar(5), rot: 2.4 * (1 - A.u), boca: t > z + 1.75 ? 'riso' : 'calma', olho: t > z + 2.1 && t < z + 2.75 || (fica && c > 8 && c < 9.4) ? 'riso' : undefined, sorri: 0, ir: [6, 2], so: -5 * pulso(t, z + 1.6, z + 1.8, z + 2.2, z + 2.5), solto: 3 * Math.sin(T * 9) * (1 - A.u) }, 1.8, 5.2);
       poe2(P.gelo, entre(longe, xc, A.u) - 72, -CORTE + 8 - A.b + 492 + ar(5) * .6, 1.2 * Math.sin(T * 1.2), -1);
-      const u = t - z - 1.42, ce = (u < 0 ? .3 : u < .95 ? .3 + u * .7 : .96 + (u - .95) * .95) % 7; if (V2.u > 0 && e.fora) mostra(e.fora, true); if (e.fora && (lado || so || foco > 2)) { mostra(e.fora, V2.u > 0); e.lugar(entre(longe + 200, xv, V2.u), -CORTE + 4 - V2.b); e.vivo(ce, T); }
+      // a senhora chega sorrindo; de tempos em tempos prova o café e volta a rir (de boca fechada o rosto dela parece triste)
+      const xs = entre(longe + 200, xv, V2.u), ys = -CORTE + 14 - V2.b, cs = T % 12, gole = fica ? pulso(cs, .9, 1.7, 2.7, 3.5) : 0; mostra(P.sra.fora, V2.u > 0); mostra(P.cafe, V2.u > 0);
+      P.sra.lugar(xs, ys); P.sra.vivo(pc + 4.6, { cab: 2.5 * gole + 1.3 * Math.sin(T * 1.05 + 2) - 2.5 * (1 - gole) + 3 * (1 - V2.u), dy: ar(6), rot: 2.2 * (1 - V2.u), boca: gole > .55 ? 'bico' : 'riso', olho: gole > .6 ? 'fechado' : t < z + 1.9 ? undefined : 'riso', sorri: 0, ir: [6, 2], so: -4 * pulso(t, z + 1.9, z + 2.1, z + 2.5, z + 2.8) }, 2.6, 6.1);
+      poe2(P.cafe, xs - entre(74, 66, gole), ys + entre(486, 206, gole) + ar(6) * .6, 1.1 * Math.sin(T * 1.15 + 1) * (1 - gole) - 4 * gole, -1); P.vC(T, lim(1 - gole * 6));
       const yT = L.tampo / S[3]; tr(P.pao, `translate(${xd + 26} ${f(yT * .66)})`); tr(P.bri, `translate(${lado ? 326 : 340} ${f(yT * .74)})`); [P.pao, P.bri].forEach((n, i) => { const q = ass(t - z - .3 - i * .16, 9, .7); mostra(n, q > .01); });
       const n = LAMP.length, arco = v => [-g0.jw - 20 + v * (2 * g0.jw + 40), tT + 34 + 300 * v * (1 - v) * (1 + .04 * Math.sin(T * .9))]; { let d = ''; for (let i = 0; i <= 20; i++) { const [x, y] = arco(i / 20); d += `${i ? 'L' : 'M'}${f(x)} ${f(y)}`; } fioN.setAttribute('d', d); } LAMP.forEach((o, i) => { const v = (i + .5) / n, [x, y] = arco(v), liga = z + 1.3 + .05 * i, on = t > liga; tr(o.q, `translate(${f(x)} ${f(y)}) rotate(${f(5 * Math.sin(T * 1.3 + o.a))}) scale(${f((lado ? 1.15 : 1.5) * (1 + .3 * pulso(t, liga, liga + .08, liga + .1, liga + .3)))})`); mostra(o.ap, !on); mostra(o.ac, on); mostra(o.halo, on); o.halo.setAttribute('opacity', (on ? .16 + .14 * (.5 + .5 * Math.sin(T * 1.6 + o.a)) : 0).toFixed(3)); });
     }

@@ -51,7 +51,7 @@ export const casas = {
       { titulo: 'O festival abre e a cidade entra', texto: 'O público prova e dá nota. No fim, você recebe o relatório das suas avaliações.' },
     ],
     botao: { texto: 'Registrar interesse', para: '/quero-participar/#formulario' },
-    leitor: 'Desenho de quatro lugares ao longo de um dia: na cafeteria, de manhã, Eline Eulália recebe o interesse da casa pelo celular; na confeitaria, com o Morro do Careca ao fundo, conversa com o dono; na cozinha, ele testa o combo; de noite, a casa abre, uma cliente chega e Eline prova.', // cena `balcao`
+    leitor: 'Desenho de quatro lugares ao longo de um dia: na cafeteria, de manhã, Eline Eulália recebe o interesse da casa pelo celular; na confeitaria, com o Morro do Careca ao fundo, conversa com o dono; na cozinha, ele testa o combo; de noite, a casa abre e duas clientes chegam para provar.', // cena `balcao`
   },
   perguntas: {
     titulo: 'Antes de\u00a0registrar.',
