@@ -129,12 +129,23 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
     return () => clearTimeout(t)
   }, [path])
 
+  /* No celular a barra da edição prende no alto e encolhe quando o título sai (Wilker, 26/12: "sempre disponível no mobile"). */
+  const topo = React.useRef(null)
+  const [presa, setPresa] = React.useState(false)
+  React.useEffect(() => {
+    if (!cel || !topo.current) return undefined
+    const olho = new IntersectionObserver((e) => setPresa(!e.at(-1).isIntersecting))
+    olho.observe(topo.current)
+    return () => { olho.disconnect(); setPresa(false) }
+  }, [cel])
+
+  const titulo = <h1 id="aw-t" ref={cel ? topo : undefined}><span className="scw-sr">{T.leitorTitulo}</span><span aria-hidden="true">{T.partes.antes}<em>{T.partes.destaque}</em>{T.partes.depois}</span></h1>
   const pe = ({ nota, ultimo }) => (
     <footer className="pp-awards-pe">
       <p>{nota}</p>
       {ultimo && (
         <div>
-          <button type="button" className="pp-link" aria-haspopup={cel ? 'dialog' : undefined} onClick={cel ? abrir : aoAlto}>{T.escolha.outra}</button>
+          {!cel && <button type="button" className="pp-link" onClick={aoAlto}>{T.escolha.outra}</button>}
           <Botao icone="laco" destino="edicoes" href={T.historia.para(code)}>{T.historia.texto(ed.tema)}</Botao>
         </div>
       )}
@@ -143,15 +154,12 @@ export function HistoricoAwardsPage({ path = '/sweet-awards', navigate }) {
 
   return (
     <div className="scw-pg pp-awards" data-leitura="" data-mo-fora>
+      {cel && titulo}
+      {cel && <div className="pp-awards-barra"><div className={presa ? 'is-presa' : undefined}><BotaoEdicao edicao={ed} abrir={abrir} /></div></div>}
       {blocos.map((b, n) => (
         <React.Fragment key={b.trilha}>
-          <section className={n ? 'pp-tela pp-awards-vence' : 'pp-tela pp-awards-vence pp-awards-abre'} data-tela="" data-fundo="roxo" aria-labelledby={n ? `aw-${b.trilha}` : 'aw-t'}>
-            {n === 0 && (
-              <>
-                <h1 id="aw-t"><span className="scw-sr">{T.leitorTitulo}</span><span aria-hidden="true">{T.partes.antes}<em>{T.partes.destaque}</em>{T.partes.depois}</span></h1>
-                {cel ? <BotaoEdicao edicao={ed} abrir={abrir} /> : <Edicoes edicoes={PREMIADAS} atual={code} ir={ir} />}
-              </>
-            )}
+          <section className={n ? 'pp-tela pp-awards-vence' : 'pp-tela pp-awards-vence pp-awards-abre'} data-tela="" data-fundo="roxo" aria-labelledby={n || cel ? `aw-${b.trilha}` : 'aw-t'}>
+            {n === 0 && !cel && <>{titulo}<Edicoes edicoes={PREMIADAS} atual={code} ir={ir} /></>}
             <div key={code} className="pp-awards-troca">
               <header><h2 id={`aw-${b.trilha}`} aria-live={n ? undefined : 'polite'}>{b.titulo}</h2>{n === 0 && <p>{junto(ed.periodo)}</p>}</header>
               <Galeria casas={b.casas} emPe={code === CARTOON} cedo={n === 0} />

@@ -47,35 +47,33 @@
    uma altura de verdade: com `auto`, pódio e cartas, que dividem a altura, sumiam. */
 @media (max-height: 520px) { .scw-raiz { --tela: 640px; } }
 
-/* No toque quem encaixa é o navegador; `always` = uma tela por gesto. Só com
-   seção dentro do <main>: enquanto a página carrega (ou nas páginas legais) o
-   rodapé seria o único encaixe e puxaria a leitura para lá. */
+/* No toque quem encaixa é o navegador; `always` = uma tela por gesto. Só depois que as marcas da página existem
+   (useParadas.js): antes delas, enquanto a página carrega ou nas páginas legais, nada puxa a leitura. */
 @media (hover: none), (pointer: coarse) {
-  html:has(main [data-tela]) { scroll-snap-type: y mandatory; }
-  .scw-raiz [data-tela] { scroll-snap-align: start; scroll-snap-stop: always; }
+  html:has(.scw-paradas i) { scroll-snap-type: y mandatory; }
 }
 @media (max-height: 520px), (prefers-reduced-motion: reduce) {
-  html:has(main [data-tela]) { scroll-snap-type: none; }
+  html:has(.scw-paradas i) { scroll-snap-type: none; }
 }
 /* Quem está escrevendo não é puxado: o teclado do celular já rola até o campo. */
 html:has(main :is(input, textarea, select):focus) { scroll-snap-type: none; }
 html[data-sem-encaixe][data-sem-encaixe][data-sem-encaixe] { scroll-snap-type: none; } /* rolagem por código: hooks/semEncaixe.js */
 
-/* Celular: as paradas da página (useParadas.js), marcas sem corpo no ponto certo. A seção em si
-   não encaixa: maior que a tela, ela liberaria a rolagem e anularia as paradas de dentro. */
+/* As paradas do toque (useParadas.js): uma caixa sem corpo por tela, que encaixa pelo começo, e, na seção mais
+   alta que a tela, um ponto que encaixa no pé dela. Entre os dois a leitura corre solta. */
 .scw-paradas { position: absolute; top: 0; left: 0; width: 1px; height: 0; pointer-events: none; }
 .scw-paradas b { position: absolute; visibility: hidden; width: 1px; height: 100svh; }
-.scw-paradas i { position: absolute; left: 0; width: 1px; height: 1px; }
+.scw-paradas i { position: absolute; left: 0; width: 1px; }
 @media (hover: none), (pointer: coarse) {
-  .scw-raiz:has(.scw-paradas i) [data-tela] { scroll-snap-align: none; }
   .scw-paradas i { scroll-snap-align: start; scroll-snap-stop: always; }
+  .scw-paradas i[data-pe] { scroll-snap-align: end; }
 }
 
 /* ----------------------------------------------------------------------------
    LEITURA NO CELULAR (Wilker, 24/12/2026: "não fazer muitos cliques para ver o
    conteúdo da seção"). Página com `data-leitura` na raiz: até 900 px a seção tem a
-   altura do conteúdo, no mínimo a da tela, e cada rolada leva à próxima parada (a
-   seção seguinte ou, na seção alta, o próximo bloco: useParadas.js). A abertura
+   altura do conteúdo, no mínimo a da tela; cada rolada leva à próxima seção, e a seção
+   mais alta que a tela se lê rolando à vontade até o fim dela (useParadas.js). A abertura
    deixa ver o começo da próxima no lugar da seta.
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {

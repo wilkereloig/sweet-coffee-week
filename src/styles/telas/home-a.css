@@ -25,7 +25,6 @@
 .scw-raiz .hm .hm-abre[data-historia][data-historia][data-tela][data-tela] { --quadro: var(--tela); --passo: 70svh; position: relative; height: calc(var(--quadro) + 2 * var(--passo)); overflow: visible; }
 .hm-abre[data-historia] > .scw-quadro { position: sticky; top: 0; height: var(--quadro); }
 .hm-abre[data-historia] > i { position: absolute; top: calc(var(--n) * var(--passo)); left: 0; width: 1px; height: 0; }
-@media (hover: none) and (min-width: 901px), (pointer: coarse) and (min-width: 901px) { .hm-abre[data-historia] > i { scroll-snap-align: start; scroll-snap-stop: always; } } /* no celular as paradas são de useParadas.js */
 .scw-raiz .hm-abre[data-historia] h1 { display: grid; pointer-events: none; }
 .hm-abre [data-frase] { grid-area: 1 / 1; align-self: end; opacity: var(--v); }
 .hm-abre [data-frase] > :is(span, em) { translate: 0 calc(var(--d) * (.7em + var(--l) * .42em)); }

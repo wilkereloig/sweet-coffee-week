@@ -338,7 +338,7 @@ body:has(.pp-edicoes) :is(.scw-guia-seta, .scw-guia-regua) { display: none; }
   .pp-edicoes-fecho__acao { column-gap: 14px; }
   .pp-edicoes-fecho__fala { order: -1; display: grid; gap: 16px; padding: 28px var(--ed-margem) 22px; }
   .scw-raiz .pp-edicoes-fecho__fala > p { font: 400 18px/1.4 var(--scw-font-texto); }
-  .pp-edicoes-fecho > .pp-edicoes-cenario { position: relative; inset: auto; flex: none; width: 100%; height: auto; margin-top: auto; aspect-ratio: 752 / 372; }
+  .pp-edicoes-fecho > .pp-edicoes-cenario { position: relative; inset: auto; flex: none; width: 100%; height: auto; max-height: max(130px, calc(100svh - var(--ed-abas) - var(--ed-regua) - 350px)); margin-top: auto; aspect-ratio: 752 / 372; overflow: clip; } /* a pergunta e a mesa cabem numa tela só */
   .pp-edicoes-lousa { visibility: hidden; }
   .scw-raiz .pp-edicoes-fecho .scw-cena__pausa { background: none; }
 }

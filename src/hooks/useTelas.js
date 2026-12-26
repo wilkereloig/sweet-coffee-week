@@ -1,15 +1,16 @@
 import React from 'react'
 import { semEncaixe } from './semEncaixe.js'
+import { lerTelas } from './useParadas.js'
+import { leitorDeGestos } from './gestoDaRoda.js'
 
 /*
  * TELA A TELA (Wilker, 24/12/2026): cada seção ocupa a tela e a rolagem leva,
  * com suavidade, à seguinte. Seção = elemento com `data-tela`.
  *
- * Toque (celular, tablet): quem faz é o navegador, por scroll-snap (scw-telas.css).
- * Mouse e teclado: aqui. Uma volta da roda = uma tela. Seção mais alta que a
+ * Toque (celular, tablet): quem faz é o navegador, por scroll-snap (scw-telas.css, useParadas.js).
+ * Mouse, trackpad e teclado: aqui. Um gesto = uma tela (gestoDaRoda.js). Seção mais alta que a
  * janela (zoom, janela baixa) anda por dentro antes de passar: nada fica inalcançável.
- * No celular, a seção alta tem paradas por dentro (useParadas.js), lidas também aqui. No computador, a seção
- * com cena presa (abertura da Home) diz as próprias paradas com `data-marca`: uma volta da roda = um momento.
+ * A seção com cena presa (abertura da Home) diz as próprias paradas com `data-marca`: um gesto = um momento.
  *
  * Fica de fora: movimento reduzido, janela com menos de 520 px de altura, janela
  * modal aberta, área que rola por dentro e `data-rolagem-livre` (mapa, vídeo).
@@ -70,10 +71,7 @@ export function useTelas(ativo = true) {
     const mouse = matchMedia('(hover: hover) and (pointer: fine)')
     const reduzido = matchMedia('(prefers-reduced-motion: reduce)')
     let quadro = 0
-    let fimDaAnimacao = 0
-    let ultimoEvento = 0
-    let ultimoDelta = 0
-    let soma = 0
+    const gestos = leitorDeGestos()
 
     /* Sem seção no <main> (páginas legais), rolagem comum: o rodapé sozinho pularia o texto. */
     const livre = () => !document.querySelector('main [data-tela]') || !mouse.matches || reduzido.matches || innerHeight < 520 || modalAberto()
@@ -85,18 +83,17 @@ export function useTelas(ativo = true) {
         const t = Math.min(1, (agora - inicio) / DURACAO)
         scrollTo({ top: de + (destino - de) * curva(t), behavior: 'instant' })
         quadro = t < 1 ? requestAnimationFrame(passo) : 0
-        if (!quadro) fimDaAnimacao = agora
       }
       quadro = requestAnimationFrame(passo)
     }
     const mover = (sentido) => {
       const telas = telasDaPagina()
       if (!telas.length) return false
-      /* No celular as paradas já cobrem tudo (useParadas.js): vai direto à seguinte. */
-      const paradas = [...document.querySelectorAll('.scw-paradas i')].map((el) => Math.round(el.getBoundingClientRect().top + scrollY))
-      const caixas = telas.map((el) => { const r = el.getBoundingClientRect(); return { topo: Math.round(r.top + scrollY), altura: r.height } }).flatMap((c, i) => comMarcas(c, telas[i]))
-      const destino = !paradas.length ? proximaParada(caixas, scrollY, innerHeight, sentido)
-        : sentido > 0 ? paradas.find((y) => y > scrollY + 8) : paradas.filter((y) => y < scrollY - 8).pop()
+      /* Janela estreita: as mesmas telas do celular, com a barra de abas descontada. */
+      const estreita = innerWidth <= 900 && document.querySelector('main [data-leitura]')
+      const caixas = estreita ? lerTelas(innerHeight).map((c) => ({ topo: c.topo, altura: Math.max(c.fim - c.topo, c.vis) }))
+        : telas.map((el) => { const r = el.getBoundingClientRect(); return { topo: Math.round(r.top + scrollY), altura: r.height } }).flatMap((c, i) => comMarcas(c, telas[i]))
+      const destino = proximaParada(caixas, scrollY, estreita ? lerTelas(innerHeight)[0].vis : innerHeight, sentido)
       if (destino == null) return false
       levar(Math.min(destino, document.documentElement.scrollHeight - innerHeight))
       return true
@@ -105,24 +102,10 @@ export function useTelas(ativo = true) {
     const naRoda = (e) => {
       if (e.ctrlKey || e.defaultPrevented || livre() || Math.abs(e.deltaX) > Math.abs(e.deltaY) || rolaPorDentro(e.target, Math.sign(e.deltaY))) return
       e.preventDefault()
-      const agora = performance.now()
-      const forca = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1)
-      const pausa = agora - ultimoEvento
-      /* A inércia do trackpad continua mandando eventos cada vez mais fracos:
-         só vale um gesto novo (pausa, força que cresce ou roda de mouse girando). */
-      /* Com o computador ocupado o navegador soma dois eventos num só: o dobro da
-         força ainda é inércia. */
-      const gestoNovo = pausa > 140 || (forca >= 80 && forca >= ultimoDelta) || (forca > 24 && forca > ultimoDelta * 2.4 && agora - fimDaAnimacao > 250)
-      ultimoEvento = agora
-      ultimoDelta = forca
-      if (quadro || agora - fimDaAnimacao < 60) { soma = 0; return }
-      if (pausa > 200) soma = 0
-      if (!gestoNovo && soma === 0) return
-      soma += Math.sign(e.deltaY) * forca
-      if (Math.abs(soma) < 12) return
-      const sentido = Math.sign(soma)
-      soma = 0
-      mover(sentido)
+      const delta = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1)
+      const roda = e.deltaMode !== 0 || (Math.abs(delta) >= 80 && !!e.wheelDeltaY && e.wheelDeltaY % 120 === 0 && e.wheelDeltaY !== -3 * e.deltaY)
+      const sentido = gestos.ler({ hora: e.timeStamp, delta, roda }, !!quadro)
+      if (sentido) mover(sentido)
     }
 
     const naTecla = (e) => {

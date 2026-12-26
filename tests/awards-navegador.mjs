@@ -73,8 +73,12 @@ async function celular(tela, codigos) {
   const p = await pagina(tela, `/sweet-awards/${codigos[0]}`)
   for (const [i, code] of codigos.entries()) {
     if (i) {
-      /* A primeira troca sai do botão do alto; as outras, do fim da página. */
-      await p.locator(i === 1 ? '.pp-awards-escolher' : '.pp-awards-pe .pp-link').tap()
+      /* O botão da edição segue à vista do começo ao rodapé (Wilker, 26/12): cada troca sai de um ponto da página. */
+      await p.evaluate((k) => { const s = [...document.querySelectorAll('.pp-awards > [data-tela]')], e = s[k % s.length]; scrollTo({ top: e.getBoundingClientRect().top + scrollY + 40, behavior: 'instant' }) }, i)
+      await p.waitForTimeout(350)
+      const b = await p.evaluate(() => { const r = document.querySelector('.pp-awards-escolher').getBoundingClientRect(), em = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { topo: Math.round(r.top), alto: Math.round(r.height), livre: !!em?.closest('.pp-awards-escolher') } })
+      confere(b.topo >= 0 && b.topo < 30 && b.alto >= 44 && b.livre, `${tela} ${code}: o botão da edição saiu da vista ${JSON.stringify(b)}`)
+      await p.locator('.pp-awards-escolher').tap()
       const alvo = p.locator(`.pp-awards-folha a[href$="/${code}"]`)
       confere(await p.locator('.pp-awards-folha a').count() === 12, `${tela}: a folha não tem as doze`)
       const pequeno = await p.evaluate(() => [...document.querySelectorAll('.pp-awards-folha a')].filter((a) => a.getBoundingClientRect().height < 44).length)

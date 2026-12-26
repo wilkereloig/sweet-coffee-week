@@ -1,5 +1,5 @@
 /* Como funciona: cada parada mostra um passo inteiro, com a cena desenhada e o texto dela; voltar funciona. No celular a cena é a tela
-   toda e o título sai depois do primeiro passo; no computador a cena vai até a borda direita e o título fica.
+   toda (na cozinha e na mesa, mais larga que ela: a logo não cobre ninguém) e o título sai depois do primeiro passo; no computador a cena vai até a borda direita e o título fica.
    node tests/passos-navegador.mjs   (SCW_BASE, padrão http://localhost:3000) */
 import assert from 'node:assert/strict'
 import { webkit } from 'playwright'
@@ -28,7 +28,7 @@ const passo = (p) => p.evaluate(() => {
   const teto = abas?.offsetHeight ? abas.getBoundingClientRect().top : innerHeight
   const dentro = (e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= teto + 1 }
   const i = Math.round(+s.style.getPropertyValue('--x'))
-  return { i, cheia: (({ left, right }) => left <= 0 && right >= innerWidth)(li[i].querySelector('.hm-caminho__foto').getBoundingClientRect()), titulo: dentro(s.querySelector('h2')), sozinho: li.filter((e) => +e.style.getPropertyValue('--v') > 0.01).length === 1, inteiro: ['.hm-caminho__foto', 'h3', 'p'].every((q) => dentro(li[i].querySelector(q))), botao: dentro(s.querySelector('a')) }
+  return { i, cheia: (({ left, right }) => left <= 0 && right >= innerWidth)(li[i].querySelector('.hm-caminho__foto').getBoundingClientRect()), titulo: dentro(s.querySelector('h2')), sozinho: li.filter((e) => +e.style.getPropertyValue('--v') > 0.01).length === 1, inteiro: ['h3', 'p'].every((q) => dentro(li[i].querySelector(q))) && (({ top, bottom }) => top >= 0 && bottom <= teto + 1)(li[i].querySelector('.hm-caminho__foto').getBoundingClientRect()), botao: dentro(s.querySelector('a')) }
 })
 
 try {

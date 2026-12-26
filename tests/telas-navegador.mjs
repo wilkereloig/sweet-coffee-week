@@ -5,8 +5,7 @@
  * cabeçalho ou a barra de abas, galeria sem controle ou com item pela metade,
  * página que não abre no topo, texto cortado, página mais larga que a tela, erro de JavaScript. `--rolar`
  * gira a roda do mouse e confere se cada volta para no topo de uma seção.
- * No celular confere também as paradas (useParadas.js): todo texto e botão aparece
- * inteiro em pelo menos uma, e nenhuma anda menos de 12 px.
+ * As paradas do celular e o gesto do trackpad têm teste próprio: tests/rolagem-navegador.mjs.
  * 375x553 (iPhone SE com as barras do Safari): altura só avisa, não reprova.
  */
 import { chromium } from 'playwright'
@@ -32,16 +31,7 @@ const medir = () => {
   if (!telas.length) return [{ tela: '-', erro: 'nenhuma seção com data-tela' }]
   const saida = []
   if (leitura) {
-    const fim = document.documentElement.scrollHeight - vh
-    const paradas = [...document.querySelectorAll('.scw-paradas i')].map((e) => Math.min(fim, Math.round(e.getBoundingClientRect().top + scrollY)))
-    if (!paradas.length) saida.push({ tela: 'paradas', erro: 'página de leitura sem paradas' })
-    paradas.forEach((y, n) => { if (n && y - paradas[n - 1] < 12) saida.push({ tela: 'paradas', erro: `duas quase juntas: ${paradas[n - 1]} e ${y}` }) })
-    for (const e of document.querySelectorAll('main [data-tela] :is(h1,h2,h3,p,a,button,input,textarea,select)')) {
-      if (!visivel(e) || e.closest('.scw-faixa, [data-trilho]')) continue // cena presa: tests/passos-navegador.mjs
-      const c = e.getBoundingClientRect(); const de = c.top + scrollY; const ate = c.bottom + scrollY
-      if (c.height < 4 || c.height > vh - base - 24) continue
-      if (!paradas.some((y) => de >= y - 3 && ate <= y + vh - (e.closest('[data-sem-base]') ? document.querySelector('.scw-abas').offsetHeight : base) + (e.matches('a,button') ? 10 : 3))) saida.push({ tela: 'paradas', erro: `nunca aparece inteiro: ${nome(e)} "${e.textContent.trim().slice(0, 30)}" (${Math.round(de)}–${Math.round(ate)})` })
-    }
+    if (!document.querySelector('.scw-paradas i')) saida.push({ tela: 'paradas', erro: 'página de leitura sem paradas' }) // onde param: tests/rolagem-navegador.mjs
   }
   if (document.documentElement.scrollWidth > vw + 1) saida.push({ tela: 'página', erro: `mais larga que a tela: ${document.documentElement.scrollWidth}` })
   for (const [i, t] of telas.entries()) {

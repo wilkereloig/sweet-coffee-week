@@ -78,20 +78,28 @@ body:has(.pp-awards) .scw-guia-seta { display: none; } /* a seta de rolar caía 
 /* --- celular ------------------------------------------------------------------------ */
 @media (max-width: 900px) {
   .scw-raiz .pp-awards[data-leitura] > [data-tela] { min-height: 0; padding-inline: var(--scw-trilho); }
-  .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { padding-top: 24px; }
-  .scw-raiz .pp-awards h1 { display: grid; align-content: center; min-height: 104px; padding-left: 116px; font-size: clamp(24px, 7.7vw, 52px); }
-  @media (max-height: 600px) { .scw-raiz .pp-awards h1 { min-height: 82px; padding-left: 92px; } }
+  .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { padding-top: 0; }
+  .scw-raiz .pp-awards h1 { box-sizing: content-box; display: grid; align-content: center; min-height: 104px; padding: 24px var(--scw-trilho) 8px calc(var(--scw-trilho) + 116px); color: var(--scw-creme); font-size: clamp(24px, 7.7vw, 52px); }
+  @media (max-height: 600px) { .scw-raiz .pp-awards h1 { min-height: 82px; padding-left: calc(var(--scw-trilho) + 92px); } }
   .scw-raiz .pp-awards h2 { font-size: clamp(26px, 7.4vw, 44px); }
 
-  .scw-raiz .pp-awards-escolher { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 68px; margin: 18px 0 0; padding: 8px 18px 8px 10px; border: 0; border-radius: 20px; background: var(--scw-creme); color: var(--scw-choco); text-align: left; cursor: pointer; }
+  /* A barra da edição: prende no alto e acompanha a leitura inteira. A caixa de fora guarda a altura cheia e só a de dentro
+     encolhe, para o conteúdo não pular. */
+  html:has(.pp-awards-barra) { scroll-padding-top: 68px; }
+  .pp-awards-barra { position: sticky; z-index: 20; top: env(safe-area-inset-top, 0px); height: 88px; pointer-events: none; }
+  .pp-awards-barra > div { padding: 10px var(--scw-trilho); background: var(--scw-roxo); pointer-events: auto; transition: padding 260ms var(--mo-ease); }
+  .pp-awards-barra > .is-presa { padding-block: 8px; box-shadow: 0 calc(-1 * env(safe-area-inset-top, 0px)) 0 var(--scw-roxo); }
+  .scw-raiz .pp-awards-escolher { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 68px; margin: 0; transition: min-height 260ms var(--mo-ease), padding 260ms var(--mo-ease); padding: 8px 18px 8px 10px; border: 0; border-radius: 20px; background: var(--scw-creme); color: var(--scw-choco); text-align: left; cursor: pointer; }
   .pp-awards-escolher::after { content: ''; width: 10px; height: 10px; margin: -6px 4px 0 0; border: solid currentColor; border-width: 0 3px 3px 0; border-radius: 2px; rotate: 45deg; }
-  .pp-awards-escolher img { width: 52px; height: 52px; object-fit: contain; }
+  .pp-awards-escolher img { width: 52px; height: 52px; object-fit: contain; transition: width 260ms var(--mo-ease), height 260ms var(--mo-ease); }
+  .scw-raiz .is-presa .pp-awards-escolher { min-height: 52px; padding-block: 4px; }
+  .is-presa .pp-awards-escolher img { width: 42px; height: 42px; }
   .pp-awards-escolher span { display: grid; gap: 3px; }
   .pp-awards-escolher small { font: 400 15px/1 var(--scw-font-texto); }
   .pp-awards-escolher b { font: 900 20px/1.05 var(--scw-font-slab); }
   .scw-raiz .pp-awards-escolher:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
 
-  .pp-awards-troca > header { margin: 24px 0 14px; }
+  .pp-awards-troca > header { margin: 12px 0 14px; }
   /* A primeira foto na largura toda; as outras em pares; se sobrar uma, ela fecha a galeria na largura toda. */
   .scw-raiz .pp-awards-galeria.pp-awards-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .pp-awards-galeria > li:is(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
@@ -139,4 +147,4 @@ body:has(.pp-awards) .scw-guia-seta { display: none; } /* a seta de rolar caía 
   @keyframes pp-awards-folha { from { translate: 0 100%; } }
   @keyframes pp-awards-veu { from { opacity: 0; } }
 }
-@media (prefers-reduced-motion: reduce) { .pp-awards-troca, .pp-awards-folha, .pp-awards-folha::backdrop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pp-awards-troca, .pp-awards-folha, .pp-awards-folha::backdrop { animation: none; } .scw-raiz :is(.pp-awards-barra > div, .pp-awards-escolher, .pp-awards-escolher img) { transition: none; } }
