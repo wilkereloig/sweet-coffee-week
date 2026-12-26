@@ -25,11 +25,11 @@ Regra é base para construir, não parede: toda resposta leva a execução ou pl
 **O repositório é PÚBLICO:** nada da edição (fotos, dado por casa, segredos) nem plano
 comercial (Guia da Doçura) entra no git.
 
-## 2 · O que está no ar (conferido em 25/12/2026)
+## 2 · O que está no ar (conferido em 26/12/2026)
 
 - **`master` = publicado** (Vercel publica no push): site institucional novo em `/`
   (`CARTOON_PUBLICA=false`, `MAPA_PUBLICO=false`, `ENTRADA_PRINCIPAL='institucional'`),
-  painel em `/painel/`. Publicado em 25/12 (`041d7d49`: tudo o que estava na dev, com a fala da Jolie, a orla no rodapé e os 10 ajustes) com ordem escrita do Wilker.
+  painel em `/painel/`. Publicado em 26/12 (`57cd7e4a`: tudo o que estava na dev, com a Home em três cenários, Edições uma por vez, sugestão sem cadastro, Curiosidades refeita e o Sweet Awards em galeria) com ordem escrita do Wilker.
 - **`dev/site-completo`** segue sendo o lugar do trabalho; cada nova publicação pede
   nova ordem escrita. Histórico: `docs/regras/02-o-que-o-site-e.md`.
 - Duas camadas: **institucional** (o ano inteiro, o acervo é o produto) e **edição**
