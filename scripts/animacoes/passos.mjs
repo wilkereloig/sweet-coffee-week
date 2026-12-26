@@ -14,6 +14,7 @@
    cena-bolo      o jogo de Curiosidades: uma camada por acerto e a reação da nota
    bolo-quadro    só o enquadramento dele, que a página usa para pôr a imagem parada no lugar
    cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
+   cena-premio    Sweet Awards: a Eline apresenta o resultado, ao lado da cortina
    cena-encontro  Quero participar: a casa fecha o combo e a bandeja chega a quem prova, com a marca no copo, na sacola e no display
    cena-orla      o rodapé: um marco de Natal por página, feito de doce, em cima do chocolate
    edicoes-mundos a capa de cada edição: 17 cenários, um por tema, com a comida dos combos dela; e o fim da página, a mesa sem tema
@@ -47,6 +48,7 @@ const SAIDAS = [
   cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo', 'cenas-site/bolo-quadro.js'),
   { nome: 'bolo-quadro', exporta: 'quadroBolo, POS_BOLO, RECORTE_BOLO', fontes: ['cenas-site/bolo-quadro.js'], solto: true },
   cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
+  { ...cena('premio', ...ELINE, ATRIZ, 'cenas-site/dupla.js'), vazada: true },
   { ...cena('encontro', 'cenas-site/lugares.js', 'cenas-site/dupla.js'), vazada: true }, // o fundo é o da página
   { nome: 'cena-orla', exporta: 'palco, criar', fontes: ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'cenas-site/orla.js'], abre: 'const MAO = {}, CENAS = {};', fecha: 'const criar = CENAS.orla;' },
   { nome: 'edicoes-mundos', exporta: 'palco, mundoEdicao', fontes: EDICOES, abre: 'const MAO = {};' },

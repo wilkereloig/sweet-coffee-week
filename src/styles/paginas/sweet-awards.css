@@ -1,137 +1,118 @@
 /* ============================================================================
-   SWEET AWARDS. Duas telas no computador; no celular, tudo lido descendo.
-   O pódio cresce até onde a tela deixa: a foto sai inteira e a base fica com o que sobra.
+   SWEET AWARDS: a entrega do prêmio (Cerimonia.jsx e Pagina.jsx). Computador: a lista das categorias e o palco numa tela,
+   com a linha do tempo de Edições embaixo. Celular: o palco no alto e todas as categorias escritas, descendo.
    ========================================================================= */
 .scw-raiz .pp-awards :is(h1, h2, h3, h4) { margin: 0; color: inherit; font-family: var(--scw-font-slab); font-weight: 900; letter-spacing: 0; text-wrap: balance; }
-.scw-raiz .pp-awards h1 { line-height: 1.02; letter-spacing: -.02em; }
+/* Edições usa a mesma linha do tempo: a curva do rodapé e a seta de rolar cobriam os anos dela. */
+.scw-raiz:has(.pp-awards > :is(.pp-awards-tela, .ed-regua):last-child) .scw-footer::before, body:has(.pp-awards) .scw-guia-seta { display: none; }
+.scw-raiz .pp-awards h1 { line-height: 1; letter-spacing: -.02em; }
 .scw-raiz .pp-awards h1 em { color: var(--scw-amarelo); font-style: italic; }
-.scw-raiz .pp-awards h1:focus, .scw-raiz .pp-awards h2:focus { outline: 0; }
 .scw-raiz .pp-awards .is-lugar-1 { --lugar: var(--scw-lugar-1); }
 .scw-raiz .pp-awards .is-lugar-2 { --lugar: var(--scw-lugar-2); }
 .scw-raiz .pp-awards .is-lugar-3 { --lugar: var(--scw-lugar-3); }
-.scw-raiz .pp-awards-apoio { margin: 0; font: 400 var(--t-apoio)/1.4 var(--scw-font-texto); text-wrap: pretty; }
-.scw-raiz .pp-awards-logo[src*='maestro'] { padding: 5%; }
-.scw-raiz .pp-awards-logo { display: grid; place-items: center; border-radius: 50%; background: #fff; object-fit: cover; color: var(--scw-choco); font: 900 22px/1 var(--scw-font-slab); }
+.scw-raiz .pp-awards-edicao { margin: 0; font: 400 clamp(16px, 1.2vw, 23px)/1.25 var(--scw-font-texto); text-wrap: balance; }
 
-/* --- as edições --------------------------------------------------------------- */
-.scw-raiz .pp-awards-edicoes ul { display: grid; margin: 0; padding: 0; list-style: none; }
-.scw-raiz .pp-awards-edicoes a { display: grid; align-items: center; height: 100%; color: var(--scw-choco); border-radius: var(--scw-r-peca); text-decoration: none; transition: background-color var(--mo-estado) var(--mo-ease); }
-.scw-raiz .pp-awards-edicoes a > span:last-child { min-width: 0; font: 400 1em/1.16 var(--scw-font-texto); }
-.scw-raiz .pp-awards-edicoes b { display: block; font-weight: 700; }
-.scw-raiz .pp-awards-edicoes a[aria-current] { background: var(--scw-amarelo); }
-@media (hover: hover) { .scw-raiz .pp-awards-edicoes a:not([aria-current]):hover { background: var(--scw-bege); } }
-.scw-raiz .pp-awards-edicoes a:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: -3px; border-radius: var(--scw-r-peca); }
-.pp-awards-edicoes__logo { display: grid; place-items: center; aspect-ratio: 1; }
-.pp-awards-edicoes__logo img { display: block; width: 100%; height: 100%; object-fit: contain; scale: var(--e, 1); }
+/* --- o palco --------------------------------------------------------------------------
+   Tudo sai da medida dele: a foto ocupa o que sobra entre a bambolina e o pódio, e o chão começa onde ela termina.
+   --precisa: a altura do pódio que cabe os nomes daquela categoria (Cerimonia.jsx mede com a cortina fechada). */
+.pp-awards-palco { --chao-cor: color-mix(in srgb, var(--scw-roxo) 62%, var(--scw-choco)); --r: 1.25; --bamb: clamp(52px, 9.4cqh, 104px); --teto: calc(var(--bamb) * .62); --logo: clamp(56px, min(11cqh, 14cqw), 118px); --menor: max(var(--precisa, 130px), 17cqh); --b1: max(var(--menor), min(var(--chao) - var(--logo) - 26px, 34cqh)); --b2: calc(var(--b1) - 16px); --b3: calc(var(--b1) - 30px);
+  --foto-l: 60cqw; --sobra: calc(100cqh - var(--teto) - var(--menor) - var(--logo) - 14px); --foto-a: min(var(--sobra), var(--foto-l) / var(--r)); --chao: calc(100cqh - var(--teto) - var(--foto-a)); --eixo: 33cqw; --eixo-podio: var(--eixo);
+  position: relative; isolation: isolate; overflow: hidden; container-type: size; background: var(--scw-roxo); }
+.pp-awards-palco.is-em-pe { --r: .8; }
+.pp-awards-foto { position: absolute; bottom: var(--chao); left: var(--eixo); height: var(--foto-a); aspect-ratio: var(--r); translate: -50% 0; background: var(--chao-cor); }
+.pp-awards-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms var(--mo-suave); }
+.pp-awards-foto img.is-atual { opacity: 1; }
+.pp-awards-palco::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: var(--chao); background: var(--chao-cor); }
+.pp-awards-cortina { position: absolute; top: 0; bottom: calc(var(--chao) - 12px); left: 0; width: var(--meio, 50%); transform-origin: 0 0; transition: scale 420ms cubic-bezier(.5, 0, .3, 1); }
+.pp-awards-cortina.is-direita { left: var(--meio, 50%); right: 0; width: auto; transform-origin: 100% 0; }
+.pp-awards-cortina::before { content: ''; position: absolute; inset: 0; background: url('/images/sweet-awards/cortina.webp') 0 100% / 100% 100% no-repeat; transform: scaleX(-1); }
+.pp-awards-cortina.is-direita::before { transform: none; }
+.is-aberta > .pp-awards-cortina { scale: var(--esq, 1) 1; transition: scale 900ms cubic-bezier(.22, .8, .24, 1); }
+.is-aberta > .pp-awards-cortina.is-direita { scale: var(--dir, 1) 1; }
+.pp-awards-bambolina { position: absolute; inset: 0 0 auto; height: var(--bamb); background: url('/images/sweet-awards/bambolina.webp') 50% 0 / auto 100% repeat-x; }
 
-/* --- computador: painel, categorias, pódio ------------------------------------------ */
+/* --- o pódio: 3º, 2º e 1º sobem nessa ordem quando a cortina abre --- */
+.scw-raiz .pp-awards-degraus { position: absolute; bottom: 0; left: var(--eixo-podio); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; width: min(62cqw, 860px); margin: 0; padding: 0; list-style: none; translate: -50% 0; }
+.scw-raiz .pp-awards-degraus li { --alto: var(--b1); --espera: 520ms; position: relative; z-index: 1; order: 2; display: grid; color: var(--scw-choco); cursor: pointer; translate: 0 101%; transition: translate 320ms cubic-bezier(.5, 0, .75, .3); }
+.scw-raiz .pp-awards-degraus li.is-lugar-2 { --alto: var(--b2); --espera: 340ms; z-index: 0; order: 1; }
+.scw-raiz .pp-awards-degraus li.is-lugar-3 { --alto: var(--b3); --espera: 160ms; z-index: 0; order: 3; }
+.scw-raiz .is-aberta > .pp-awards-degraus li { translate: 0 0; transition: translate 620ms cubic-bezier(.2, .9, .24, 1) var(--espera); }
+.pp-awards-degraus__frente { box-sizing: border-box; display: grid; grid-template: auto 1fr / minmax(0, 1fr); align-items: start; gap: clamp(5px, 1.2cqh, 12px); height: var(--alto); padding: clamp(8px, 1.7cqh, 18px) clamp(8px, 1.5cqw, 20px) 0; border-top: clamp(6px, 1.3cqh, 14px) solid color-mix(in srgb, var(--lugar, var(--scw-creme)) 62%, #fff); background: url('/images/sweet-awards/degrau.webp') 0 0 / 100% 100% var(--lugar, var(--scw-creme)); }
+.pp-awards-degraus__frente > b { font: 900 clamp(32px, 6cqh, 66px)/1 var(--scw-font-slab); letter-spacing: -.04em; text-box: trim-both cap alphabetic; }
+.pp-awards-degraus__frente > span { display: grid; gap: clamp(2px, .8cqh, 8px); }
+.scw-raiz .pp-awards-degraus button { justify-self: start; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 700 clamp(15px, 2.05cqw, 24px)/1.08 var(--scw-font-texto); letter-spacing: -.01em; text-align: left; text-wrap: balance; cursor: pointer; }
+.scw-raiz .pp-awards-degraus button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: 3px; border-radius: 4px; }
+.pp-awards-degraus__logos { display: flex; justify-content: center; }
+.pp-awards-degraus__logos > span { transform-origin: 50% 100%; transition: scale 320ms var(--mo-ease); }
+.pp-awards-degraus__logos > span.is-atual { scale: 1.12; }
+@media (hover: hover) { .pp-awards-degraus__logos > span:hover { scale: 1.12; } }
+.scw-raiz .pp-awards-logo { display: grid; place-items: center; width: var(--logo); height: var(--logo); border-radius: 50%; background: #fff; object-fit: cover; color: var(--scw-choco); font: 900 calc(var(--logo) * .44)/1 var(--scw-font-slab); }
+.scw-raiz .pp-awards-logo[src*='maestro'] { box-sizing: border-box; padding: 5%; }
+.scw-raiz .pp-awards-degraus li[data-n='2'] .pp-awards-logo { width: min(var(--logo), 10cqw); height: min(var(--logo), 10cqw); }
+/* Menção honrosa: ninguém acima de ninguém. */
+.scw-raiz .pp-awards-degraus.is-mencao { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2px; }
+.scw-raiz .pp-awards-degraus.is-mencao li { --alto: var(--b1); }
+.scw-raiz .is-mencao .pp-awards-degraus__frente { grid-template-rows: 1fr; }
+@container (max-width: 760px) { .scw-raiz .pp-awards-degraus.is-mencao { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; } .scw-raiz .pp-awards-degraus.is-mencao li { --alto: calc(var(--b1) / 2 - 1px); } .is-mencao .pp-awards-degraus__logos { display: none; } }
+.scw-raiz .is-mencao button { justify-self: center; text-align: center; }
+
+.pp-awards-eline { position: absolute; right: 0; bottom: 0; height: min(84cqh, 34cqw / 520 * 900); aspect-ratio: 520 / 900; pointer-events: none; --cena: transparent; }
+.pp-awards-eline img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pp-awards-eline [data-pronta] > img { opacity: 0; transition: opacity 0s 340ms; }
+.pp-awards-granulado { position: absolute; inset: 0; pointer-events: none; }
+.pp-awards-granulado i { position: absolute; top: -20px; left: var(--x); width: clamp(5px, .9cqh, 9px); height: clamp(14px, 2.6cqh, 26px); border-radius: 9px; background: var(--c); rotate: var(--g); animation: pp-awards-cai var(--v) cubic-bezier(.35, .1, .7, 1) calc(260ms + var(--a)) both; }
+@keyframes pp-awards-cai { from { translate: 0 0; } to { translate: 30px calc(100cqh + 60px); rotate: calc(var(--g) + 300deg); } }
+
+/* --- computador ------------------------------------------------------------------------ */
 @media (min-width: 901px) {
-  .scw-raiz .pp-awards-tela.pp-awards-tela[data-tela] {
-    --painel: clamp(312px, 24.6vw, 480px); --topo: calc(var(--cab-menu-pe, 92px) + clamp(14px, 2.6svh, 32px)); --pe: calc(clamp(16px, 2.6svh, 30px) + var(--scw-aviso-h, 0px));
-    --vaza: clamp(24px, 2.6vw, 56px); /* o respiro entre o painel e o texto; o pódio passa por cima dele */
-    grid-template: minmax(0, 1fr) / var(--painel) minmax(0, 1fr); gap: 0 var(--vaza);
-    height: max(var(--tela), 620px); padding: 0 var(--scw-trilho) 0 0;
-  }
-  /* Tela larga e baixa: a coluna das edições fica com a sobra, para os cards não se afastarem. */
-  @media (min-aspect-ratio: 19/10) { .scw-raiz .pp-awards-tela.pp-awards-tela[data-tela] { --painel: clamp(312px, 26vw, 560px); } }
-  .scw-raiz .pp-awards-edicoes { padding: calc(var(--cab-logo-pe, 122px) + 12px) clamp(8px, .9vw, 18px) calc(clamp(12px, 2.2svh, 28px) + var(--scw-aviso-h, 0px)) calc(var(--scw-trilho) - 8px); }
-  .scw-raiz .pp-awards-edicoes ul { grid-auto-rows: minmax(0, 1fr); gap: 1px; height: 100%; }
-  .scw-raiz .pp-awards-edicoes a { grid-template-columns: var(--l) minmax(0, 1fr); gap: clamp(7px, .7vw, 12px); padding: 0 8px; --l: clamp(36px, 5.4svh, 60px); font-size: clamp(15px, 1.1vw, 21px); letter-spacing: -.014em; }
-  .scw-raiz .pp-awards-edicoes a > span:last-child { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; white-space: nowrap; }
+  .scw-raiz:has(.pp-awards) { --ed-logo: clamp(92px, min(9.4vw, 14.8svh), 200px); }
+  .scw-raiz .pp-awards { --ed-regua: 88px; --ed-abas: 0px; --ed-margem: var(--scw-trilho); }
+  .scw-raiz .pp-awards-tela[data-tela] { display: grid; grid-template: minmax(0, 1fr) var(--ed-regua) / clamp(372px, 33vw, 680px) minmax(0, 1fr); height: max(var(--tela), 560px); padding: 0; }
+  .scw-raiz .pp-awards-tela > .ed-regua { grid-column: 1 / -1; }
+  .scw-raiz .pp-awards-lado { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: calc(var(--cab-topo) + var(--ed-logo) + clamp(8px, 1.6svh, 24px)) clamp(16px, 1.6vw, 34px) clamp(12px, 2svh, 26px) var(--scw-trilho); }
+  .scw-raiz .pp-awards h1 { font-size: clamp(30px, min(3.1vw, 5.6svh), 66px); }
+  .scw-raiz .pp-awards-tela .pp-awards-edicao { margin-top: clamp(6px, 1.2svh, 14px); }
+  .scw-raiz .pp-awards-lado > footer { display: grid; gap: clamp(8px, 1.4svh, 16px); justify-items: start; margin-top: auto; padding-top: clamp(8px, 1.6svh, 20px); }
+  .scw-raiz .pp-awards-lado > footer p { margin: 0; font: 400 clamp(15px, 1.05vw, 19px)/1.3 var(--scw-font-texto); text-wrap: pretty; }
 
-  .scw-raiz .pp-awards-lado { display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: clamp(12px, 2svh, 22px); min-width: 0; padding: var(--topo) 0 var(--pe); }
-  .scw-raiz .pp-awards-lado > header { display: grid; gap: clamp(4px, .9svh, 12px); }
-  /* O título vai de uma ponta à outra do pódio; em tela baixa, para antes. */
-  .scw-raiz .pp-awards h1 { font-size: clamp(34px, min(6.5cqw, 8.4svh), 118px); }
-  .scw-raiz .pp-awards-tela .pp-awards-apoio { font-size: clamp(17px, 1.95cqw, 27px); }
-  .scw-raiz .pp-awards-lado > footer { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; min-height: 46px; }
-  .scw-raiz .pp-awards-lado > footer p { max-width: 100ch; margin: 0; font: 400 clamp(15px, 1.05vw, 19px)/1.36 var(--scw-font-texto); text-wrap: pretty; }
-  .scw-raiz .pp-awards-lado > footer .pp-bt { flex: none; }
-
-  .scw-raiz .pp-awards-lado { container: lado / inline-size; }
-
-  /* Categorias: ícone e nome soltos no roxo, na largura do pódio. A escolhida fica amarela, como a edição ao lado:
-     o caminho até o 1º lugar é de uma cor só. */
-  .scw-raiz .pp-awards-cats { --aba-acesa: var(--scw-amarelo); --aba-letra: var(--scw-choco); --aba-ic: var(--scw-amarelo); --aba-ic-acesa: var(--scw-magenta); --aba-tam: clamp(34px, 3.7cqw, 54px); --ic-repouso: color-mix(in srgb, var(--scw-creme) 50%, var(--scw-roxo)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-  .pp-awards-cats__grupo:not([data-trilha='mencao']) { grid-column: 1; }
-  .pp-awards-cats__grupo:only-child { grid-column: 1 / -1; }
-  .pp-awards-cats__grupo { display: flex; align-items: center; min-width: 0; }
-  .scw-raiz .pp-awards-cats .pp-filtros { flex: 1; flex-wrap: nowrap; justify-content: space-between; gap: 0; }
-  .scw-raiz .pp-awards-cats .pp-filtros button { flex: 1 1 auto; display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 0; padding: 10px clamp(6px, .9cqw, 18px) 12px; border-radius: var(--scw-r-peca); background: none; font-size: clamp(15px, 1.7cqw, 21px); line-height: 1; white-space: nowrap; }
-  .scw-raiz .pp-awards-cats .pp-filtros button[aria-selected='true'] { background: var(--aba-acesa); }
+  .pp-awards-lado { --aba-ic: var(--scw-amarelo); --aba-tam: clamp(22px, 3.3svh, 38px); --ic-repouso: color-mix(in srgb, var(--scw-creme) 50%, var(--scw-roxo)); }
+  .scw-raiz .pp-awards-cats { display: grid; flex: 0 1 calc(var(--n) * 62px); grid-auto-rows: minmax(min-content, 1fr); min-height: calc(var(--n) * 29px); margin: clamp(8px, 1.8svh, 24px) -12px 0; }
+  .scw-raiz .pp-awards-cats button { position: relative; display: grid; grid-template-columns: var(--aba-tam) auto minmax(0, 1fr); align-items: center; gap: clamp(7px, .7vw, 14px); min-width: 0; margin: 0; padding: 0 12px; border: 0; border-radius: var(--scw-r-peca); background: none; color: var(--scw-creme); font: 400 clamp(15px, min(1.12vw, 2.3svh), 22px)/1 var(--scw-font-texto); letter-spacing: -.01em; text-align: left; cursor: pointer; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease); }
+  .scw-raiz .pp-awards-cats button > b { font-weight: 700; white-space: nowrap; }
+  .scw-raiz .pp-awards-cats button > span:last-child { text-align: right; text-wrap: balance; }
+  .scw-raiz .pp-awards-cats button[aria-selected='true'] { --aba-ic: var(--scw-magenta); background: var(--scw-amarelo); color: var(--scw-choco); }
   .pp-awards-cats [aria-selected='true'] .ic[data-repouso], .pp-awards-cats button:focus-visible .ic[data-repouso] { --ic-estado: var(--viva); }
-  @media (hover: hover) { .pp-awards-cats button:hover .ic[data-repouso] { --ic-estado: var(--viva); } }
-  @media (hover: hover) { .scw-raiz .pp-awards-cats .pp-filtros button:not([aria-selected='true']):hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); } }
-  .scw-raiz .pp-awards-unica { margin: clamp(6px, 1.4svh, 16px) 0 0; font: 900 clamp(24px, 2.4vw, 40px)/1.1 var(--scw-font-slab); }
+  @media (hover: hover) { .pp-awards-cats button:hover .ic[data-repouso] { --ic-estado: var(--viva); } .scw-raiz .pp-awards-cats button:not([aria-selected='true']):hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); } }
+  .scw-raiz .pp-awards-cats button:focus-visible { outline: 3px solid var(--pp-foco, var(--scw-ciano)); outline-offset: -3px; }
 
-  /* Dois júris: uma linha para cada um, nas mesmas colunas, como uma tabela. */
-  .scw-raiz .pp-awards-cats[data-juris] { --aba-tam: clamp(22px, 1.9cqw, 28px); grid-template-columns: auto repeat(var(--n), auto) auto; justify-content: space-between; gap: 2px 0; }
-  .scw-raiz .pp-awards-cats[data-juris] .pp-awards-cats__grupo:not([data-trilha='mencao']) { display: grid; grid-column: 1 / span calc(var(--n) + 1); grid-template-columns: subgrid; }
-  .pp-awards-cats__juri { flex: none; padding-right: clamp(10px, 1.4cqw, 28px); font: 400 clamp(15px, 1.6cqw, 21px)/1.1 var(--scw-font-texto); white-space: nowrap; }
-  .scw-raiz .pp-awards-cats[data-juris] .pp-awards-cats__grupo:not([data-trilha='mencao']) .pp-filtros { display: grid; grid-column: 2 / -1; grid-template-columns: subgrid; }
-  .scw-raiz .pp-awards-cats[data-juris] .pp-filtros button { justify-self: start; grid-auto-flow: column; align-items: center; gap: 7px; min-height: 44px; padding: 6px clamp(6px, .8cqw, 14px); font-size: clamp(15px, 1.6cqw, 19px); }
-  .scw-raiz .pp-awards-cats[data-juris] .pp-filtros .ic-duplo { display: none; }
-  /* A menção honrosa fica ao lado dos dois júris: não é de nenhum. */
-  .scw-raiz .pp-awards-cats__grupo[data-trilha='mencao'] { --aba-tam: 28px; grid-area: 1 / -2 / span 2 / -1; }
-  .scw-raiz .pp-awards-cats .pp-awards-cats__grupo[data-trilha='mencao'] :is(.pp-filtros, button) { height: 100%; }
-  .scw-raiz .pp-awards-cats .pp-awards-cats__grupo[data-trilha='mencao'] button { grid-auto-flow: row; width: min-content; padding-inline: 14px; line-height: 1.1; white-space: normal; text-align: center; }
-  .scw-raiz .pp-awards-cats .pp-awards-cats__grupo[data-trilha='mencao'] .ic-duplo { display: block; }
+  .scw-raiz .pp-awards-unica { margin: clamp(20px, 4.4svh, 56px) 0 0; font: 900 clamp(26px, min(2.5vw, 5svh), 52px)/1.08 var(--scw-font-slab); letter-spacing: -.015em; text-wrap: balance; }
 
-  /* Tela baixa: sem o ícone e sem a frase (que segue para o leitor de tela), a altura fica para as fotos. */
-  @media (max-height: 779px) {
-    .scw-raiz .pp-awards-tela .pp-awards-apoio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros .ic-duplo { display: none; }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros button { min-height: 44px; padding-block: 8px; }
-  }
-  @media (max-height: 779px) { @container lado (min-width: 1100px) {
-    .scw-raiz .pp-awards-cats:not([data-juris]) { --aba-tam: 30px; }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros .ic-duplo { display: block; }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros button { grid-auto-flow: column; align-items: center; }
-  } }
-  /* Oito colunas (2021.2) só cabem sem ícone e mais juntas. */
-  .scw-raiz .pp-awards-cats[data-juris='8'] .pp-filtros button { padding-inline: clamp(4px, .45cqw, 12px); letter-spacing: -.015em; }
-  @container lado (min-width: 1180px) { .scw-raiz .pp-awards-cats[data-juris]:not([data-juris='8']) .pp-filtros .ic-duplo { display: block; } }
-  /* Coluna estreita (tablet deitado): o nome do júri em duas linhas e a menção numa linha dela. */
-  @container lado (max-width: 780px) {
-    .scw-raiz .pp-awards-cats[data-juris] { grid-template-columns: minmax(0, 1fr); }
-    .scw-raiz .pp-awards-cats[data-juris] .pp-awards-cats__grupo:not([data-trilha='mencao']) { display: flex; grid-column: 1; }
-    .scw-raiz .pp-awards-cats[data-juris] .pp-awards-cats__grupo:not([data-trilha='mencao']) .pp-filtros { display: flex; justify-content: flex-start; }
-    .pp-awards-cats__juri { width: 4.6em; padding: 0; white-space: normal; }
-    .scw-raiz .pp-awards-cats[data-juris] .pp-filtros button { min-height: 38px; padding-inline: 4px; letter-spacing: -.025em; }
-    .scw-raiz .pp-awards-cats[data-juris='8'] .pp-filtros button { padding-inline: 4px; letter-spacing: -.025em; }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros:is([data-n='7'], [data-n='8']) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros button { min-height: 40px; padding: 6px 4px; }
-    .scw-raiz .pp-awards-cats:not([data-juris]) .pp-filtros .ic-duplo { display: none; }
-    .scw-raiz .pp-awards-lado > footer p { text-wrap: balance; }
-    .scw-raiz .pp-awards-cats__grupo[data-trilha='mencao'] { grid-area: auto / 1; padding-left: 4.6em; }
-    .scw-raiz .pp-awards-cats .pp-awards-cats__grupo[data-trilha='mencao'] button { width: auto; white-space: nowrap; }
-    .scw-raiz .pp-awards-cats .pp-awards-cats__grupo[data-trilha='mencao'] .ic-duplo { display: none; }
-  }
-  @container lado (max-width: 690px) {
-    .scw-raiz .pp-awards-cats[data-juris] .pp-awards-cats__grupo:not([data-trilha='mencao']) { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .scw-raiz .pp-awards-cats[data-juris] .pp-awards-cats__grupo:not([data-trilha='mencao']) .pp-filtros { grid-column: 1; margin-left: -4px; }
-    .pp-awards-cats__juri { width: auto; }
-    .scw-raiz .pp-awards-cats__grupo[data-trilha='mencao'] { margin-left: -14px; padding: 0; }
-    .scw-raiz .pp-awards-cats__grupo[data-trilha='mencao'] .pp-filtros { justify-content: flex-start; }
+  /* A segunda tela da Cartoon, na mesma forma das linhas. */
+  .scw-raiz .pp-awards-desce { display: grid; grid-template-columns: var(--aba-tam) minmax(0, 1fr) auto; align-items: center; gap: clamp(7px, .7vw, 14px); min-height: clamp(34px, 5svh, 48px); margin: 2px -12px 0; padding: 0 12px; border-radius: var(--scw-r-peca); color: inherit; font: 700 clamp(15px, min(1.12vw, 2.3svh), 22px)/1.06 var(--scw-font-texto); text-decoration: none; transition: background-color var(--mo-estado) var(--mo-ease); }
+  .pp-awards-desce > :last-child { rotate: 90deg; }
+  @media (hover: hover) { .scw-raiz .pp-awards-desce:hover { background: color-mix(in srgb, var(--scw-creme) 14%, transparent); } }
+  .scw-raiz .pp-awards-desce:focus-visible { outline: 3px solid var(--pp-foco, var(--scw-ciano)); outline-offset: -3px; }
+
+  /* Janela em pé: a foto na largura do palco, com o pódio e a Eline embaixo dela. */
+  @media (max-aspect-ratio: 1/1) { .scw-raiz .pp-awards-palco { --eixo: 50cqw; --eixo-podio: 33cqw; --foto-l: 100cqw; } }
+
+  /* Tela baixa: o título ao lado da logo. */
+  @media (max-height: 740px) {
+    .scw-raiz .pp-awards-lado { padding-top: var(--cab-topo); }
+    .scw-raiz .pp-awards h1 { box-sizing: border-box; flex: none; display: grid; align-content: center; min-height: var(--ed-logo); padding-left: calc(var(--ed-logo) + 14px); font-size: clamp(25px, 2.1vw, 40px); }
   }
 
-  /* O pódio vai de uma ponta à outra do roxo e enche a altura (telas/quadro.css; Wilker, 25/12: "melhorar essa tela"). */
-  .scw-raiz .pp-awards-palco { display: grid; min-width: 0; min-height: 0; margin-inline: calc(var(--vaza) * -1) calc(var(--scw-trilho) * -1); }
-  .scw-raiz .pp-awards-lado > :is(.pp-awards-palco, .scw-quadro__quarto) { grid-area: 3 / 1; }
-  .scw-raiz .pp-awards-lado:has(> .scw-quadro__quarto) { grid-template-rows: auto auto minmax(0, 1fr); padding-bottom: var(--scw-aviso-h, 0px); }
-  /* o quarto espaço: de que edição é, com a logo dela */
-  .scw-raiz .pp-awards-lado > footer.scw-quadro__quarto { --pp-foco: var(--scw-choco); min-height: 0; width: calc((100% + var(--vaza) + var(--scw-trilho) - 8px) / 2); margin-right: calc(var(--scw-trilho) * -1); display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr); align-items: center; justify-content: start; gap: clamp(8px, 1.6svh, 20px) clamp(14px, 1.8vw, 36px); background: var(--scw-creme); color: var(--scw-choco); }
-  .scw-raiz .scw-quadro__quarto > img { width: clamp(84px, min(11.5vw, 34svh - 118px), 230px); aspect-ratio: 1; object-fit: contain; scale: var(--e, 1); }
-  .scw-raiz .pp-awards-lado > .scw-quadro__quarto p { max-width: 34ch; }
-  .scw-raiz .pp-awards-lado > footer em { font-style: normal; }
-  .scw-raiz .scw-quadro__quarto em { display: block; margin-bottom: .16em; font: 900 clamp(26px, min(2.6vw, 5svh), 54px)/1.02 var(--scw-font-slab); letter-spacing: -.02em; }
-  .scw-raiz .scw-quadro__quarto p > b > i { display: none; }
-  .scw-raiz .pp-awards-lado > footer p i { font-style: normal; }
-  .scw-raiz .scw-quadro__quarto .pp-bt { grid-column: 1 / -1; justify-self: start; }
-  @media (max-width: 1180px) { .scw-raiz .scw-quadro__quarto .pp-bt { max-width: 100%; height: auto; min-height: 46px; padding-block: 6px; font-size: 15px; line-height: 1.12; white-space: normal; text-align: left; } }
+  /* Dois júris: a mesma lista, um de cada vez. */
+  .scw-raiz .pp-awards-juri { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: clamp(8px, 1.6svh, 20px) -12px 0; border-bottom: 2px solid color-mix(in srgb, var(--scw-creme) 34%, transparent); }
+  .scw-raiz .pp-awards-juri + .pp-awards-cats { margin-top: 6px; }
+  .scw-raiz .pp-awards-juri button { position: relative; min-height: 44px; margin: 0; padding: 0 12px; border: 0; background: none; color: var(--scw-creme); font: 400 clamp(16px, 1.2vw, 23px)/1 var(--scw-font-texto); text-align: left; cursor: pointer; }
+  .scw-raiz .pp-awards-juri button::after { content: ''; position: absolute; inset: auto 0 -2px; height: 4px; background: var(--scw-amarelo); scale: 0 1; transform-origin: 0 0; transition: scale 320ms var(--mo-ease); }
+  .scw-raiz .pp-awards-juri button[aria-pressed='true'] { font-weight: 700; }
+  .scw-raiz .pp-awards-juri button[aria-pressed='true']::after { scale: 1 1; }
+  .scw-raiz .pp-awards-juri button:focus-visible { outline: 3px solid var(--pp-foco, var(--scw-ciano)); outline-offset: -3px; }
 }
 
-/* --- Super Sweet Lovers --------------------------------------------------------------- */
+/* --- Super Sweet Lovers, só na Cartoon --------------------------------------------------- */
 .scw-raiz .pp-awards-lovers ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vao); margin: 0; padding: 0; list-style: none; }
 .scw-raiz .pp-awards-lovers li { display: grid; align-content: start; gap: 10px; }
 .scw-raiz .pp-awards-lovers li img { display: block; width: 100%; height: auto; border-radius: var(--scw-r-peca); }
@@ -141,62 +122,70 @@
 .scw-raiz .pp-awards-encontro h3 { font-size: var(--tit-faixa); line-height: 1.08; }
 .scw-raiz .pp-awards-encontro p { margin: 8px 0 0; font: 400 clamp(16px, 1.2vw, 22px)/1.45 var(--scw-font-texto); text-wrap: pretty; }
 @media (min-width: 901px) {
-  /* Duas linhas: o alto do título com o alto da foto, o pé dos desenhos com o pé da foto; embaixo, os nomes e a legenda. */
-  .scw-raiz .pp-awards-lovers.pp-awards-lovers[data-tela] { grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr); gap: clamp(12px, 2svh, 22px) clamp(32px, 4vw, 80px); align-content: center; }
-  .scw-raiz .pp-awards-lovers__quem, .scw-raiz .pp-awards-encontro { display: contents; }
-  .scw-raiz .pp-awards-lovers .pp-cabeca { grid-area: 1 / 1; align-self: start; margin: 0; }
-  .scw-raiz .pp-awards-lovers ul { grid-area: 1 / 1; align-self: end; }
-  .scw-raiz .pp-awards-lovers li { position: relative; }
-  .scw-raiz .pp-awards-lovers li strong { position: absolute; top: calc(100% + clamp(12px, 2svh, 22px)); left: 0; white-space: nowrap; }
-  .scw-raiz .pp-awards-encontro img { grid-area: 1 / 2; width: auto; max-width: 100%; max-height: calc(var(--tela-util) - clamp(150px, 10.4vw, 204px)); }
-  .scw-raiz .pp-awards-encontro figcaption { grid-area: 2 / 2; }
+  /* A foto do encontro sangra na metade direita; à esquerda, do título à legenda, tudo na mesma coluna. */
+  .scw-raiz .pp-awards-lovers.pp-awards-lovers[data-tela] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) min(60vw, 118svh); gap: 0 clamp(28px, 3vw, 64px); min-height: max(var(--tela), 620px); padding: 0 0 0 var(--scw-trilho); }
+  .scw-raiz .pp-awards-encontro { display: contents; }
+  .scw-raiz .pp-awards-lovers__quem { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3svh, 44px); min-width: 0; padding-top: calc(var(--cab-logo-pe, 100px) - 10px); }
+  .scw-raiz .pp-awards-lovers .pp-cabeca { margin: 0; }
+  .scw-raiz .pp-awards .pp-awards-lovers .pp-cabeca .pp-cabeca__tit { font-size: clamp(24px, min(2.35vw, 5svh), 56px); }
+  .scw-raiz .pp-awards-encontro img { grid-area: 1 / 2 / span 2; height: 100%; min-height: 0; border-radius: 0; object-fit: cover; }
+  .scw-raiz .pp-awards-encontro figcaption { grid-area: 2 / 1; padding: clamp(14px, 3svh, 44px) 0 calc(clamp(24px, 4.4svh, 64px) + 8px); }
+  /* Janela mais quadrada: a foto inteira, com a legenda embaixo dela, para não cortar ninguém. */
+  @media (max-aspect-ratio: 3/2) {
+    .scw-raiz .pp-awards-lovers.pp-awards-lovers[data-tela] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 60vw; }
+    .scw-raiz .pp-awards-encontro { grid-area: 1 / 2; display: grid; align-content: start; }
+    .scw-raiz .pp-awards-lovers__quem { justify-content: flex-start; }
+    .scw-raiz .pp-awards-encontro img { grid-area: auto; height: auto; }
+    .scw-raiz .pp-awards-encontro figcaption { grid-area: auto; padding-right: var(--scw-trilho); }
+  }
 }
 
 /* --- celular ------------------------------------------------------------------------ */
 @media (max-width: 900px) {
-  .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { padding: 131px var(--scw-trilho) 8px; }
-  .scw-raiz .pp-awards h1 { font-size: clamp(34px, 9.6vw, 60px); line-height: .98; }
-  .scw-raiz .pp-awards-abre .pp-awards-apoio { margin-top: 8px; font-size: 16px; line-height: 1.32; }
-  .scw-raiz .pp-awards-edicoes { margin-top: 12px; padding: 4px; border-radius: 20px; }
-  .scw-raiz .pp-awards-edicoes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scw-raiz .pp-awards-edicoes a { grid-template-columns: 38px minmax(0, 1fr); gap: 7px; min-height: 46px; padding: 3px 2px 3px 6px; font-size: 15px; letter-spacing: -.02em; }
-  .scw-raiz .pp-awards-edicoes .is-longa b { display: inline; }
+  .scw-raiz .pp-awards { --ed-regua: 78px; --ed-abas: calc(75px + var(--scw-safe-b, 0px)); background: var(--scw-roxo); }
+  .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { --alto: calc(var(--tela) - var(--ed-regua) - var(--ed-abas)); box-sizing: border-box; display: grid; grid-template: 116px auto minmax(0, 1fr) / minmax(0, 1fr); height: max(var(--alto), 380px); min-height: 0; padding: 0; }
+  .scw-raiz:has(.pp-awards-selo) .pp-cab .scw-marca { visibility: hidden; } /* a logo da edição, na seção, entra no lugar dela */
+  .pp-awards-selo { grid-area: 1 / 1; align-self: end; width: 100px; height: 100px; margin-left: var(--scw-trilho); object-fit: contain; }
+  .scw-raiz .pp-awards h1 { grid-area: 1 / 1; align-self: center; padding: 14px 8px 0 calc(var(--scw-trilho) + 112px); font-size: clamp(21px, 7vw, 46px); }
+  .scw-raiz .pp-awards-abre h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 8px var(--scw-trilho); color: var(--scw-amarelo); font-size: clamp(21px, 6vw, 36px); line-height: 1.08; }
+  .scw-raiz .pp-awards-abre h2 small { color: var(--scw-creme); font: 400 16px/1.1 var(--scw-font-texto); }
+  .scw-raiz .pp-awards-palco { --eixo: 50cqw; --foto-l: 94cqw; --logo: 0px; --bamb: clamp(24px, 9cqh, 60px); --sobra: calc(100cqh - var(--teto) - var(--precisa, 100px) - 4px); --chao: calc(100cqh - var(--teto) - var(--foto-a)); --b1: calc(var(--chao) - 4px); --b2: calc(var(--b1) - 10px); --b3: calc(var(--b1) - 18px); }
+  .scw-raiz .pp-awards-palco.is-em-pe { --r: 1; }
+  .scw-raiz .pp-awards-degraus { width: 100%; }
+  .pp-awards-degraus__logos { display: none; }
+  .pp-awards-degraus__frente { gap: 5px; padding: 7px 8px 0; border-top-width: 5px; }
+  .pp-awards-degraus__frente > b { font-size: clamp(22px, 6.6vw, 44px); }
+  .pp-awards-degraus__frente > span { gap: 0; }
+  .scw-raiz .pp-awards-degraus button { display: grid; align-content: start; justify-items: start; width: 100%; min-height: 44px; font-size: clamp(15px, 3.9vw, 22px); line-height: 1.04; letter-spacing: -.02em; }
 
-  /* Uma categoria por parada: título, foto e todas as colocações cabem juntos na tela. */
-  .scw-raiz .pp-awards[data-leitura] > .pp-awards-lida[data-tela] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 0 var(--scw-trilho) 36px; }
-  .scw-raiz .pp-awards-lida__cat { --acima: 0px; display: grid; gap: 10px; padding-top: 16px; }
-  .scw-raiz .pp-awards-lida__cat[data-topo] { --acima: 68px; }
-  .scw-raiz .pp-awards-lida__cat[data-juri] { --acima: 48px; }
-  .scw-raiz .pp-awards-lida__cat[data-topo][data-juri] { --acima: 116px; --min: 118px; }
-  .scw-raiz .pp-awards-lida__topo { display: flex; align-items: center; gap: 8px; height: 58px; padding: 0 8px; border-radius: var(--scw-r-peca); background: var(--scw-creme); color: var(--scw-choco); }
-  .scw-raiz .pp-awards-lida__topo img { flex: none; width: 48px; height: 48px; object-fit: contain; }
-  .scw-raiz .pp-awards-lida__topo h2 { font-size: min(26px, 5.9vw); line-height: 1; white-space: nowrap; }
-  .scw-raiz .pp-awards-lida__topo p { margin: 3px 0 0; font: 400 15px/1.15 var(--scw-font-texto); letter-spacing: -.01em; white-space: nowrap; }
-  .scw-raiz .pp-awards-lida__juri { color: var(--scw-amarelo); font-size: 38px; line-height: 1; }
-  .scw-raiz .pp-awards-lida__tit { font-size: min(26px, 6.3vw); line-height: 28px; }
-  .scw-raiz .pp-awards-lida__nota { margin: 0; font: 400 16px/1.45 var(--scw-font-texto); }
-  .scw-raiz .pp-awards-lida__fim .pp-bt { width: 100%; height: 54px; padding-inline: 14px; line-height: 1.12; white-space: normal; text-align: center; text-wrap: balance; }
+  /* Tela curta: a categoria sobe para o lado da logo, e a foto fica com a altura dela. */
+  @media (max-height: 600px) {
+    .scw-raiz .pp-awards[data-leitura] > .pp-awards-abre[data-tela] { grid-template: 110px minmax(0, 1fr) / minmax(0, 1fr); }
+    .pp-awards-selo { width: 88px; height: 88px; margin-bottom: 8px; }
+    .scw-raiz .pp-awards h1 { align-self: start; padding: 9px 8px 0 calc(var(--scw-trilho) + 100px); font-size: clamp(20px, 6.2vw, 46px); }
+    .scw-raiz .pp-awards-abre h2 { grid-area: 1 / 1; align-self: end; padding: 0 8px 10px calc(var(--scw-trilho) + 100px); font-size: clamp(17px, 5.1vw, 30px); }
+  }
 
-  .scw-raiz .pp-awards-cartao { --livre: calc(100svh - 76px - 64px - var(--acima) - var(--scw-base-ocupada, 0px)); --linha: clamp(44px, calc((var(--livre) - 74vw) / var(--linhas)), 86px); overflow: hidden; border-radius: var(--scw-r-cel); }
-  .scw-raiz .pp-awards-cartao__fotos { --cabe: calc(var(--livre) - var(--linhas) * var(--linha)); position: relative; height: clamp(var(--min, 160px), 74vw, max(var(--min, 160px), var(--cabe))); background: var(--scw-bege); }
-  .scw-raiz .pp-awards-cartao.is-em-pe { --linha: clamp(44px, 7.2svh, 54px); }
-  .scw-raiz .pp-awards-cartao.is-em-pe .pp-awards-cartao__fotos { height: clamp(160px, 114vw, max(160px, var(--cabe))); }
-  .pp-awards-cartao__fotos > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 620ms var(--mo-suave); }
-  .pp-awards-cartao__fotos > img.is-atual { opacity: 1; }
-  .scw-raiz .pp-awards-cartao .pp-controle { position: absolute; right: 8px; top: 8px; }
-  .scw-raiz .pp-awards-cartao ol { margin: 0; padding: 0; list-style: none; }
-  .scw-raiz .pp-awards-cartao li { position: relative; background: var(--lugar, var(--scw-creme)); color: var(--scw-choco); }
-  .scw-raiz .pp-awards-cartao button:not(.pp-controle) { display: grid; grid-template-columns: clamp(44px, calc(var(--linha) * .84), 66px) minmax(0, 1fr) auto; align-items: center; width: 100%; height: var(--linha); padding: 0 10px 0 16px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
-  .scw-raiz .pp-awards-cartao li:not([class*='is-lugar']) button { grid-template-columns: minmax(0, 1fr) auto; }
-  .scw-raiz .pp-awards-cartao li b { font: 900 clamp(30px, calc(var(--linha) * .56), 46px)/1 var(--scw-font-slab); letter-spacing: -.03em; }
-  .scw-raiz .pp-awards-cartao li button > span:not(.pp-awards-logo) { font: 700 clamp(17px, calc(var(--linha) * .3), 21px)/1.1 var(--scw-font-texto); }
-  .scw-raiz .pp-awards-cartao .pp-awards-logo { width: clamp(36px, calc(var(--linha) * .72), 58px); height: auto; aspect-ratio: 1; font-size: 16px; }
-  .scw-raiz .pp-awards-cartao button:focus-visible { outline: 3px solid var(--scw-choco); outline-offset: -4px; }
-  /* A linha da foto que está à vista: um traço que enche no tempo dela. */
-  .pp-awards-cartao li::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--scw-choco); scale: 0 1; transform-origin: 0 50%; opacity: 0; }
-  .pp-awards-cartao li.is-atual::after { scale: 1 1; opacity: 1; }
-  .pp-awards-cartao.is-andando li.is-atual::after { animation: pp-awards-tempo 3.5s linear both; }
-  @keyframes pp-awards-tempo { from { scale: 0 1; } }
+  .scw-raiz .pp-awards[data-leitura] > .pp-awards-lida[data-tela] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 24px; padding: 24px var(--scw-trilho) 32px; }
+  .scw-raiz .pp-awards-lida > header { display: grid; gap: 4px; }
+  .scw-raiz .pp-awards-lida > header h2 { font-size: min(8.4vw, 40px); line-height: 1.02; }
+  .scw-raiz .pp-awards-lida__juri { display: grid; gap: 12px; }
+  .scw-raiz .pp-awards-lida__juri h3 { color: var(--scw-amarelo); font-size: 26px; line-height: 1.05; }
+  .scw-raiz .pp-awards-lida ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-awards-lida ul > li { display: grid; grid-template-columns: clamp(92px, 29vw, 190px) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .scw-raiz .pp-awards-lida ul button { position: relative; display: block; min-height: 96px; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--scw-r-peca); background: var(--scw-bege); cursor: pointer; }
+  .scw-raiz .pp-awards-lida ul button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scw-raiz .pp-awards-lida ul button:active { scale: .97; }
+  .scw-raiz .pp-awards-lida ul button:focus-visible { outline: 3px solid var(--scw-amarelo); outline-offset: 3px; }
+  .scw-raiz .pp-awards-lida li > div { align-self: center; min-width: 0; }
+  .scw-raiz .pp-awards-lida li :is(h3, h4) { color: var(--scw-creme); font-size: 19px; line-height: 1.08; }
+  .scw-raiz .pp-awards-lida li ol { display: grid; gap: 3px; margin: 6px 0 0; padding: 0; list-style: none; }
+  .scw-raiz .pp-awards-lida ol li { display: grid; grid-template-columns: 26px minmax(0, 1fr); font: 400 16px/1.16 var(--scw-font-texto); }
+  .scw-raiz .pp-awards-lida ol li:not([class]) { grid-template-columns: minmax(0, 1fr); }
+  .scw-raiz .pp-awards-lida ol b { color: var(--lugar); font-weight: 700; }
+  .scw-raiz .pp-awards-lida ol .is-lugar-1 span:not(.scw-sr) { font-weight: 700; }
+  .scw-raiz .pp-awards-lida > footer { display: grid; gap: 16px; }
+  .scw-raiz .pp-awards-lida > footer p { margin: 0; font: 400 16px/1.4 var(--scw-font-texto); }
 
   .scw-raiz .pp-awards[data-leitura] > .pp-awards-lovers[data-tela] { display: grid; grid-template: none / minmax(0, 1fr); gap: 12px; padding: 32px var(--scw-trilho) 40px; }
   .scw-raiz .pp-awards-lovers h2 { font-size: min(8.1vw, 44px); }
@@ -205,10 +194,4 @@
   .scw-raiz .pp-awards-encontro { gap: 14px; padding-top: 16px; }
   .scw-raiz .pp-awards-encontro h3 { font-size: min(27px, 6.6vw); }
 }
-@media (min-width: 600px) and (max-width: 900px) {
-  .scw-raiz .pp-awards-edicoes ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .scw-raiz .pp-awards-edicoes a { grid-template-columns: 58px minmax(0, 1fr); padding-block: 8px; font-size: 18px; }
-}
-@media (prefers-reduced-motion: reduce) { .pp-awards-cartao__fotos > img { transition: none; } }
-/* A seta que chama a próxima tela sobe para o canto direito, na linha do guia: no meio ela tapava o texto do pé. */
-@media (min-width: 901px) { body.route-historico-awards .scw-raiz .scw-guia-seta { left: auto; right: 14px; } }
+@media (prefers-reduced-motion: reduce) { .pp-awards-foto img, .pp-awards-cortina, .is-aberta > .pp-awards-cortina, .scw-raiz .pp-awards-degraus li, .scw-raiz .is-aberta > .pp-awards-degraus li, .pp-awards-degraus__logos > span, .scw-raiz .pp-awards-juri button::after { transition: none; } .pp-awards-granulado { display: none; } }
