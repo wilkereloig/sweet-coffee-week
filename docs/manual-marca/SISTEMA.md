@@ -52,11 +52,11 @@ Valores no `oficial/tokens.css`. O site ainda não importa esse arquivo: repete 
 | Galeria no card | Regra · Home, Quero patrocinar e Curiosidades (Wilker, 25/12) | `components/GaleriaCard.jsx` com `pe` + `useGalerias`: a foto do card vira carrossel, com a barrinha embaixo; `docs/regras/06` | `scw-gcard` |
 | B6 Números | Ponto de partida · na Home (`NaCidade.jsx`) e nas duas páginas de Quero participar (`Publico.jsx`), sempre sem foto e sem card colorido | `blocos/Dado.jsx` · `.scw-dado` (ícone + número por extenso, sem card; o ícone cai e o número sai de trás dele; o "+" quase no tamanho do número e o R$ menor, no alto) · dado de `festivalFacts.js` | `scw-numeros` |
 | B7 Capítulo de edição | Ponto de partida | não construído | `scw-capitulo` |
-| B8 Ranking | Ponto de partida | Curiosidades: três primeiras posições em card com foto e cor do lugar, demais em lista (`Ranking.jsx`) | `scw-ranking` |
+| B8 Ranking | Ponto de partida | Curiosidades: a posição num círculo na cor do lugar, dentro da lista de casas (`pages/curiosidades/Casas.jsx`) | `pp-cur-pos` |
 | B9 Pódio por categoria | Regra · na Home | `UltimaEdicao.jsx`, `blocos/Podio.jsx` (`pedida`/`aoEscolher`: vários pódios seguem a categoria escolhida, como em Edições); celular com várias categorias: `blocos/PodioLista.jsx`, todas à vista. Em Edições e Sweet Awards, no computador, as casas vão no quadro de ponta a ponta (`blocos/Quadro.jsx`, Wilker 25/12) | `scw-podio`, `scw-podios`, `scw-quadro` |
 | Card-galeria | Regra · celular (Home, Edições, Sweet Awards) | `blocos/CardGaleria.jsx`: foto, nome e logo passam sozinhos num card só, com barrinha; `docs/regras/06` | `scw-cg` |
 | Trilho de fotos | Ponto de partida · computador (combos da edição) | `blocos/TrilhoFotos.jsx`: fotos na altura da tela, lado a lado, com a casa embaixo de cada uma; `docs/regras/06` | `scw-trilho` |
-| Cena desenhada | Regra · Tenho uma casa, formulário enviado, nota do teste, página não encontrada, Quero participar e rodapé (25/12) | `blocos/CenaDesenhada.jsx`: `balcao`, `bilhete`, `bolo`, `bandeja`, `painel`, `encontro` (dois lados de um balcão), `orla` (um marco por página); desenho em `motion/cenas-site/`, `npm run animacoes` | `scw-cena` |
+| Cena desenhada | Regra · Tenho uma casa, formulário enviado, página não encontrada, Quero participar e rodapé (25/12) | `blocos/CenaDesenhada.jsx`: `balcao`, `bilhete`, `bandeja`, `painel`, `encontro` (dois lados de um balcão), `orla` (um marco por página); desenho em `motion/cenas-site/`, `npm run animacoes` | `scw-cena` |
 | Peças comuns | Regra · em todas as páginas (25/12) | `components/pecas/` · `scw-pecas.css`: cabeça de seção, botão, campo, filtro, orelhas, setas, pausa, carregando, vazio e erro; fundo por `data-fundo` | `pp-*` |
 | B10 Passo a passo | Ponto de partida | não construído | `scw-passos` |
 | B11 Depoimento | Regra · na Home | `QuemViveu.jsx` · `.hm-conversa` · falas em `data/conteudo/participar.js` | `scw-conversa` |
@@ -78,7 +78,7 @@ A ordem dos blocos de cada página está no manual §16 (mapa das páginas), que
 |---|---|---|
 | O festival em Natal `/impacto` | B5, B6 | B3, B4, B7, B8, B15 |
 | Edições `/edicoes` (abre em 2016; `/edicoes/<código>` é a edição aberta) | uma edição por vez: capa no cenário desenhado, um assunto por tela (`edicoes/abas.js`: A edição · Combos · Quem venceu · Marcas · Lançamento, `?aba=`), vizinhas; no fim, a sugestão de tema ou casa sem cadastro (`#sugerir`); a linha do tempo troca de edição; no celular, lida de cima a baixo (`EdicaoLida`, em `Telas.jsx`) | — |
-| Curiosidades `/curiosidades` | B5 | B3 com busca, B8, B4, B15 |
+| Curiosidades `/curiosidades` | o jogo, com cena viva | objetos que abrem folha, B3 com busca e B8 na mesma lista |
 | Marca `/marcas/<nome>` | B5, B9 | B3, B15 |
 | Sweet Awards `/sweet-awards`, `/sweet-awards/<código>` | uma tela: edição, júri e categoria trocam junto do pódio em quadro (`pages/sweet-awards/Pagina.jsx`, `blocos/Quadro.jsx`) | só resultados, sem outros blocos |
 | Quero participar `/participar`, `/participar/casas`, `/participar/marcas` | Cena desenhada (`encontro`), B2, B18, B6, B5, B11, B14 | B10, B4, B12, B13 |

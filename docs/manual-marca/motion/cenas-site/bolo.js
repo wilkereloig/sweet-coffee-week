@@ -1,5 +1,5 @@
-// A nota do teste de Curiosidades: Tina empilha uma camada de bolo por acerto e reage à altura.
-// &n=0..10 (padrão 7) · &formato=cartao = composição em pé, 1080 x 1920, para mandar.
+// O jogo de Curiosidades: a cada acerto, a Tina põe uma camada no bolo; no fim, reage à altura.
+// &n=0..10 (já começa com n camadas) · &fim=1 (já na nota) · &faixa=1 (celular). Enquadramento: bolo-quadro.js.
 (() => {
 /* ------------------------------------------------------------------ Tina, a confeiteira: quarenta e tantos, coque, mecha branca, faixa no cabelo */
 const coqueFaixa = ([b, s, l], faixa) => ({ g, tras, p }) => {
@@ -102,18 +102,13 @@ function bolinho(g) {
 }
 
 /* ------------------------------------------------------------------ a cena */
-const POS = { cx: 565, base: 612, atras: 640, tampo: 744 }, VIAGENS = [[1], [1], [1, 1], [1, 1, 1], [1, 1, 2], [1, 2, 2], [1, 2, 3], [1, 2, 2, 2], [1, 2, 2, 3], [1, 2, 3, 3], [1, 2, 3, 4]];
+const POS = POS_BOLO, ALTA = 48; // altura de cada camada: dez cabem abaixo do rosto dela
 // caminho no tempo: passa por todos os pontos sem quina; o 4º valor 1 = para ali
 const trilho = K => t => { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], d = b[0] - a[0], u = lim((t - a[0]) / d, 0, 1), v = (p, c, n, j) => !p || !n || c[3] ? 0 : (n[j] - p[j]) / (n[0] - p[0]), u2 = u * u, u3 = u2 * u; return [1, 2].map(j => (2 * u3 - 3 * u2 + 1) * a[j] + (u3 - 2 * u2 + u) * d * v(K[i - 1], a, b, j) + (3 * u2 - 2 * u3) * b[j] + (u3 - u2) * d * v(a, b, K[i + 2], j)); };
-function postura(w, h, formato) {
-  if (formato === 'cartao') { const s = Math.min(w / 1200, h / 2130), chao = h * .868; return { modo: 'pe', s, cx: w / 2 + 212 * s, cy: chao - POS.tampo * s, nota: { x: w * .067, y: h * .05, w: w * .866, h: h * .3 }, pe: { x: w * .067, y: h * .885, w: w * .866, h: h * .085 } }; }
-  if (w / h > 1.1) { const topo = lim(h * .14, 84, 150), x0 = w * .46, s = Math.min((w - x0) / 1130, (h - topo - Math.max(58, h * .085)) / (POS.tampo + 396)); return { modo: 'lado', s, cx: x0 + (w - x0) / 2 + 216 * s, cy: topo + 396 * s, texto: { x: 0, y: 0, w: x0, h } }; }
-  const H = h * .55, s = Math.min(w / 1130, (H - 10) / (POS.tampo + 396 + 128)); return { modo: 'cima', s, cx: w / 2 + 212 * s, cy: H - (POS.tampo + 128) * s, texto: { x: 0, y: H, w, h: h - H } };
-}
 function balcao(pai) {
   const { atras: A, tampo: F } = POS, lado = G1(pai), cheio = G1(pai), pano = G1(pai), X = -812;
   const frenteB = (g, x0, y1, canto) => { const d = canto ? `M${X + 26} ${F}H3000V${y1}H${X + 26}Z` : ret(-3000, F, 6000, y1 - F); forma(g, d, TOM.magenta); const q = recorte(g, d); for (let x = -3000; x < 3000; x += 34) if (x > x0) { pincel(q, [[x, F - 10], [x, y1 + 10]], 7, '#A80349', { ini: 1, fim: 1 }); } grao(q, d, '#7E0236', (x, y) => .85 * rampa(y, F + 62, F), { r: 1, caixa: [Math.max(-1300, x0), F, 1100, F + 70] }); };
-  frenteB(lado, X + 40, 1500, 1); const t = `M${X + 70} ${A}H3000V${F}H${X + 70}C${X - 24} ${F} ${X - 24} ${A} ${X + 70} ${A}Z`; forma(lado, `M${X + 70} ${A + 14}H3000V${F + 16}H${X + 70}C${X - 24} ${F + 16} ${X - 24} ${A + 14} ${X + 70} ${A + 14}Z`, '#D9055C'); forma(lado, t, 'magenta'); grao(lado, t, LUZ.magenta, (x, y) => .5 * rampa(y, A + 60, A), { r: 1, caixa: [X - 30, A, 1100, A + 62] });
+  frenteB(lado, X + 40, 2400, 1); const t = `M${X + 70} ${A}H3000V${F}H${X + 70}C${X - 24} ${F} ${X - 24} ${A} ${X + 70} ${A}Z`; forma(lado, `M${X + 70} ${A + 14}H3000V${F + 16}H${X + 70}C${X - 24} ${F + 16} ${X - 24} ${A + 14} ${X + 70} ${A + 14}Z`, '#D9055C'); forma(lado, t, 'magenta'); grao(lado, t, LUZ.magenta, (x, y) => .5 * rampa(y, A + 60, A), { r: 1, caixa: [X - 30, A, 1100, A + 62] });
   [[cheio, 1500], [pano, F + 128]].forEach(([g, y1]) => { if (g === pano) { forma(g, ret(-3000, F, 6000, 1400), 'amarelo'); forma(g, barrado(F + 94, 13, 40) + `V${F}H-3040Z`, TOM.magenta); grao(g, ret(-1300, F, 2400, 70), '#7E0236', (x, y) => .85 * rampa(y, F + 62, F), { r: 1, caixa: [-1300, F, 1100, F + 70] }); el(g, 'path', { d: barrado(F + 62, 13, 40), fill: 'none', stroke: COR.creme, 'stroke-width': 6 }); } else frenteB(g, -3000, y1); forma(g, ret(-3000, A, 6000, F + 14 - A), '#D9055C'); forma(g, ret(-3000, A, 6000, F - A), 'magenta'); grao(g, ret(-1300, A, 2400, 62), LUZ.magenta, (x, y) => .5 * rampa(y, A + 60, A), { r: 1, caixa: [-1300, A, 1100, A + 62] }); });
   return m => { mostra(lado, m === 'lado'); mostra(cheio, m === 'pe'); mostra(pano, m === 'cima'); };
 }
@@ -122,73 +117,117 @@ function cadeira(pai) {
   L('M-236 470C-120 446 140 446 256 470V524C140 500 -120 500 -236 524Z'); L('M-240 322C-120 286 140 286 260 322V398C140 364 -120 364 -240 398Z', [-10, -9]);
   [[-252, 1], [230, 1]].forEach(([x]) => { L(`M${x} 1000V318C${x - 4} 286 ${x + 46} 286 ${x + 42} 318V1000Z`, [-9, -4]); corpo(g, oval(x + 21, 284, 23, 21), 'laranja', TOM.laranja, [-7, -6], { k: .8 }); }); return g;
 }
+/* O jogo de Curiosidades: ela espera com a mão no balcão; acertou, traz uma camada; errou, faz que não; no fim, reage à altura.
+   A página manda por valor({ certas, erradas, fim }). O tempo da tela é t >= 1000; abaixo disso é o ensaio, que mostra tudo o que pode
+   aparecer, para o palco preparar as peças. `n` e `fim` na consulta = já começa assim (imagem parada, estudo). */
 CENAS.bolo = (svg, qs) => {
-  const N = Math.round(lim(+(qs.get('n') ?? 7) || 0, 0, 10)), formato = qs.get('formato'), nivel = N <= 3 ? 0 : N <= 6 ? 1 : N <= 9 ? 2 : 3, VI = { x: 0, y: 0, W: 1000, H: 1000 }, B = { n: N }, fundo = G1(svg), cam = G1(svg); let troca = () => {}, cafe; const xic = () => mostra(cafe, B.P.modo !== 'pe' && B.d > 462); // a xícara só entra inteira
-  function tamanho(w, h) { const q = 1000 / Math.sqrt(w * h), P = postura(w, h, formato), { s, cx: x, cy: y } = P; VI.W = w * q; VI.H = h * q; Object.assign(B, { P, s, e: -x / s, d: (w - x) / s, t: -y / s, b: (h - y) / s, px: 1 / s, texto: P.texto || P.nota, cartao: { w: 1080, h: 1920, nota: { x: 72, y: 96, w: 936, h: 576 }, pe: { x: 72, y: 1699, w: 936, h: 163 } } }); tr(cam, `translate(${f(x * q)} ${f(y * q)}) scale(${(s * q).toFixed(4)})`); troca(P.modo); cafe && xic(); }
+  const faixa = qs.get('faixa') === '1', VI = { x: 0, y: 0, W: 1000, H: 1000 }, B = {}, fundo = G1(svg), cam = G1(svg); let troca = () => {};
+  function tamanho(w, h) { const q = 1000 / Math.sqrt(w * h), P = quadroBolo(w, h, faixa), { s, cx: x, cy: y } = P; VI.W = w * q; VI.H = h * q; Object.assign(B, { P, d: (w - x) / s, px: 1 / s }); tr(cam, `translate(${f(x * q)} ${f(y * q)}) scale(${(s * q).toFixed(4)})`); troca(P.modo); }
   tamanho(svg.clientWidth || 1440, svg.clientHeight || 810); fino(B.px);
   forma(fundo, ret(-200, -200, 4000, 4000), 'amarelo');
-  // atrás: o disco do selo e a cadeira
   const disco = G1(cam, { transform: 'translate(-150 120)' }); { const d = selo(0, 0, 468, 40); corpo(disco, d, 'creme', TOM.creme, [-22, -18], { k: .55 }); }
-  const cad = nivel === 0 ? cadeira(cam) : null;
+  const cad = cadeira(cam);
   // ela
   const longe = G1(cam, { transform: 'scale(-1 1)' }), tina = pessoa(cam, 'tina', { x: 0, y: 0, k: 1, vira: 1 }); { const v = tina.G.roupa.firstChild, n = +v.dataset.meu; while (v.children.length > n) v.lastChild.remove(); } /* a roupa padrão traz um braço parado; aqui os dois são articulados */ tina.G.tronco.dataset.ate = POS.atras + 30; troca = balcao(cam); troca(B.P.modo);
   const pe = G1(cam, { transform: `translate(${-POS.cx} 0)` }), kB = .69; naEscala(kB, () => boleira(G1(pe, { transform: `translate(0 ${POS.base + 122 * kB}) scale(${kB})` })));
-  const corte1 = `M-2000 -2000H2000V${POS.atras}H-2000Z`, jan = janela(G1(cam, { transform: 'scale(-1 1)' }), corte1), jl = nivel === 3 ? janela(G1(cam, { transform: 'scale(-1 1)' }), corte1) : null;
-  const perto = braco(jan.g, jan.g, { L1: 290, L2: 284, w: [130, 106, 82, 60], ate: .2, dobra: 1 }), afast = braco(longe, jl ? jl.g : longe, { L1: 250, L2: 172, lado: -1, w: [118, 100, 80, 58], ate: .34 });
-  const mE = G1(jan.g), esp = espatula(mE), mP = G1(jan.g); let mC, mF, mS, gA, gB, coro, est; if (nivel === 3) { aberta(gA = G1(jan.g)); mC = G1(jan.g); const s = segurando(mC, () => {}, { gesto: 'pinca' }); mF = G1(null); mF.append(s.g.children[2]); mS = [.45, 1].map(u => { const g = G1(jan.g); soltando(g, u); return g; }); aberta(gB = G1(jl.g)); } else pousada(mP);
-  // as camadas
-  const total = 480 * (N / 10) ** .72, h = N ? total / N : 0, bolo = janela(G1(cam), corte1).g, CA = []; let zero;
-  if (N) for (let i = 0; i < N; i++) { const g = G1(bolo), r = sorte(70 + i); camada(g, i, h); if (i === N - 1) acabamento(G1(g, { transform: `translate(0 ${f(-h - 2)})` }), nivel === 3); CA.push({ g, dx: i ? (r() - .5) * 11 : 0, giro: i ? (r() - .5) * .9 : 0 }); } else { const g = G1(bolo); zero = bolinho(G1(g, { transform: 'scale(1.12)' })); CA.push({ g, dx: 0, giro: 0 }); }
-  if (nivel === 3) { est = estalo(cam, -POS.cx, POS.base - total - 60, 150, 14, ['magenta', 'laranja', 'ciano']); coro = G1(janela(G1(cam), corte1).g); coroa(coro); const z = janela(G1(cam, { transform: 'scale(-1 1)' }), corte1).g; z.append(mF); }
-  cafe = G1(cam); xic(); const fumo = vapor(cafe, 385, 664, 92); xicara(cafe, 392, 706, .62, 'ciano', { pires: 1 });
-  // tempos
-  const V_ = VIAGENS[N], ritmo = [1.42, 1.3, 1.18, 1.14][nivel], ida = [.84, .78, .74, .7][nivel], VG = []; let ac = 0; V_.forEach((q, i) => { const a = .62 + i * ritmo, b = a + ida + .03 * q; VG.push({ a, b, de: ac, q, alvo: POS.base - (N ? h : 0) * ac }); ac += q; });
-  const fim = VG.at(-1).b, some = fim + .62, R0 = some + (nivel === 3 ? 0 : .1);
-  // a mão com a espátula: H = centro da mão
-  const H = (x, y) => [x - (LAM[0] + RX + 12), y - LAM[1] - 4], fundoE = q => 700 + q * h + 60, K = [[0, 10, 462, 1], [.3, 14, 448, 1]];
-  VG.forEach(({ a, b, q, alvo }, i) => { K.push([a, ...H(222, fundoE(q)), 1], [a + (b - a) * .44, ...H(222, entre(fundoE(q), alvo - 64, .84))], [a + (b - a) * .6, ...H(300, alvo - 78)], [b - .14, ...H(POS.cx - 6, alvo - 30)], [b, ...H(POS.cx, alvo), 1], [b + .07, ...H(POS.cx, alvo), 1], [b + .27, ...H(POS.cx - 330, alvo - 6)]); }); K.push([some, ...H(200, 900), 1], [some + 9, ...H(200, 900), 1]);
-  const mao = trilho(K), OMB = [-250, 410], OML = [156, 400];
-  // coroa: sai da mão, dá uma volta no ar e assenta
-  const cT = { sobe: some + .1, solta: some + .74, cai: some + 1.42 }, cAlvo = [-POS.cx, POS.base - total - 2 - 4], palmas = cT.cai + .34, DUR = [Math.max(5.6, R0 + 2.5), R0 + 2.3, R0 + 2.5, palmas + 1.75][nivel];
-  const KC = trilho([[some, -60, 860, 1], [some + .42, 120, 420, 1], [some + .58, 104, 462, 1], [some + .76, 190, 300], [some + .92, 214, 268, 1], [some + 1.3, 60, 560], [some + 1.42, 20, 700, 1]]);
-  const sobr = [...tina.p.sobr.children];
-  function render(t, T) {
-    const k0 = nivel === 0 ? suaviza(rampa(t, R0 + .5, R0 + 1.05)) : 0, senta = 58 * k0 + (nivel === 0 && t > R0 + .95 ? 9 * Math.exp(-6 * (t - R0 - .95)) * Math.sin(16 * (t - R0 - .95)) : 0), resp = Math.sin(T * 1.7) * 2.2, noAr = nivel === 3 && t > some;
-    const h0 = mao(t), hc = noAr ? KC(t) : null, alca = suaviza(rampa(h0[0], 80, 300)) * (t < some ? 1 : 0), baixa = suaviza(rampa(t < some ? h0[1] : hc ? hc[1] * (t < palmas - .3 ? 1 : 0) : 0, 560, 800));
-    const fica = suaviza(rampa(t, some, some + .4)), dy = senta + baixa * 15 - alca * 7 + resp * .6, rot = 2.4 * alca + (noAr ? -3 * Math.sin(Math.PI * rampa(t, some + .4, cT.solta)) + 2.2 * Math.sin(Math.PI * rampa(t, cT.solta - .05, cT.solta + .4)) : 0) + (nivel === 0 ? -1.2 * k0 : nivel === 2 ? -1.6 * suaviza(rampa(t, R0 + .4, R0 + .9)) : 0);
+  const corte1 = `M-2000 -2000H2000V${POS.atras}H-2000Z`, espelho = () => janela(G1(cam, { transform: 'scale(-1 1)' }), corte1), jan = espelho(), jl = espelho();
+  const perto = braco(jan.g, jan.g, { L1: 290, L2: 284, w: [130, 106, 82, 60], ate: .2, dobra: 1 }), afast = braco(longe, jl.g, { L1: 250, L2: 172, lado: -1, w: [118, 100, 80, 58], ate: .34 });
+  const mE = G1(jan.g), esp = espatula(mE), mP = G1(jan.g); pousada(mP); const gA = G1(jan.g), mC = G1(jan.g), mF = G1(null), gB = G1(jl.g); aberta(gA); aberta(gB); mF.append(segurando(mC, () => {}, { gesto: 'pinca' }).g.children[2]); const mS = [.45, 1].map(u => { const g = G1(jan.g); soltando(g, u); return g; });
+  // as dez camadas, os dois acabamentos (com a cereja; com lugar para a coroa) e o bolinho de quem não acertou nenhuma
+  const bolo = janela(G1(cam), corte1).g, CA = Array.from({ length: 10 }, (_, i) => { const g = G1(bolo), r = sorte(70 + i); camada(g, i, ALTA); return { g, dx: i ? (r() - .5) * 11 : 0, giro: i ? (r() - .5) * .9 : 0 }; });
+  const topos = [false, true].map(coroado => { const g = G1(bolo); acabamento(g, coroado); return g; }), gz = G1(bolo), zero = bolinho(G1(gz, { transform: 'scale(1.12)' }));
+  const est = estalo(cam, -POS.cx, POS.base - 540, 150, 14, ['magenta', 'laranja', 'ciano']), coro = G1(janela(G1(cam), corte1).g); coroa(coro); espelho().g.append(mF);
+  const cafe = G1(cam); mostra(cafe, faixa); const fumo = vapor(cafe, 385, 664, 92); xicara(cafe, 392, 706, .62, 'ciano', { pires: 1 });
+  const sobr = [...tina.p.sobr.children], OMB = [-250, 410], OML = [156, 400];
+
+  /* a vez de agora: `de` camadas já no bolo, uma a caminho se `traz`, e a reação do fim (`nivel` 0 a 3; -1 = ainda no jogo) */
+  const H = (x, y) => [x - (LAM[0] + RX + 12), y - LAM[1] - 4], SAI = .14, POUSA = SAI + .74; let nivel, de, traz, some, R0, total, mao, cT, cAlvo, palmas, KC;
+  function arma(quantas, vem, n = -1) {
+    [de, traz, nivel] = [quantas, vem, n]; const alvo = POS.base - ALTA * de, fundoE = 760 + ALTA, a = SAI, b = POUSA; some = traz ? b + .56 : 0; R0 = some + (nivel === 3 ? 0 : .1); total = ALTA * (de + (traz ? 1 : 0));
+    const K = [[0, ...H(200, 900), 1]]; if (traz) K.push([a, ...H(222, fundoE), 1], [a + (b - a) * .44, ...H(222, entre(fundoE, alvo - 64, .84))], [a + (b - a) * .6, ...H(300, alvo - 78)], [b - .13, ...H(POS.cx - 6, alvo - 30)], [b, ...H(POS.cx, alvo), 1], [b + .07, ...H(POS.cx, alvo), 1], [b + .25, ...H(POS.cx - 330, alvo - 6)]); K.push([some + .01, ...H(200, 900), 1], [some + 9, ...H(200, 900), 1]); mao = trilho(K);
+    // coroa: sai da mão, dá uma volta no ar e assenta
+    cT = { solta: some + .74, cai: some + 1.42 }; cAlvo = [-POS.cx, POS.base - total - 6]; palmas = cT.cai + .34;
+    KC = trilho([[some, -60, 860, 1], [some + .42, 120, 420, 1], [some + .58, 104, 462, 1], [some + .76, 190, 300], [some + .92, 214, 268, 1], [some + 1.3, 60, 560], [some + 1.42, 20, 700, 1]]);
+  }
+  /* t = o tempo da vez; T = a respiração; `nao` = há quanto tempo ela soube do erro; `cai` = há quanto tempo o acabamento desce */
+  function pose(t, T, { nao = -1, cai = -1 } = {}) {
+    const k0 = nivel === 0 ? suaviza(rampa(t, R0 + .5, R0 + 1.05)) : 0, senta = 58 * k0 + (nivel === 0 && t > R0 + .95 ? 9 * Math.exp(-6 * (t - R0 - .95)) * Math.sin(16 * (t - R0 - .95)) : 0), resp = Math.sin(T * 1.7) * 2.2, noAr = nivel === 3;
+    const h0 = mao(t), hc = noAr ? KC(t) : null, usaE = traz && t < some, alca = usaE ? suaviza(rampa(h0[0], 80, 300)) : 0, baixa = usaE ? suaviza(rampa(h0[1], 560, 800)) * suaviza(rampa(t, 0, .1)) : hc ? suaviza(rampa(hc[1] * (t < palmas - .3 ? 1 : 0), 560, 800)) : traz ? 1 - suaviza(rampa(t, some, some + .4)) : 0;
+    const fica = suaviza(rampa(t, some, some + .4)), bom = traz ? suaviza(rampa(t, POUSA, POUSA + .16)) * (1 - suaviza(rampa(t, some + .7, some + 1))) : 0, dy = senta + baixa * 15 - alca * 7 + resp * .6, rot = 2.4 * alca + (noAr ? -3 * Math.sin(Math.PI * rampa(t, some + .4, cT.solta)) + 2.2 * Math.sin(Math.PI * rampa(t, cT.solta - .05, cT.solta + .4)) : 0) + (nivel === 0 ? -1.2 * k0 : nivel === 2 ? -1.6 * suaviza(rampa(t, R0 + .4, R0 + .9)) : 0);
     const pt = ([x, y]) => { const a = rot * Math.PI / 180, X = x + 60, Y = y - 700; return [-60 + X * Math.cos(a) - Y * Math.sin(a), 700 + X * Math.sin(a) + Y * Math.cos(a) + dy]; }, O = pt(OMB);
     // rosto
-    const olhaAlto = nivel === 2 ? suaviza(rampa(t, R0 + .1, R0 + .9)) : 0, sorri = t > [99, 99, 99, palmas - .1][nivel], aberto = nivel === 1 && t > R0 + 1.6; let cab = 1.5 * alca + 3 * baixa + Math.sin(T * 1.1) * .5 - (t < some ? 7 * suaviza(rampa(h0[1], 380, 260)) * (1 - suaviza(rampa(h0[0], 60, 250))) : 0), ir = [5 * Math.max(alca, .5), lim((h0[1] - 300) / 60, -4, 5) * (1 - fica)], so = -4 * alca, abre = 1, olho = 'aberto';
-    if (nivel === 0) { const c = suaviza(rampa(t, R0 + 1.25, R0 + 1.6)); cab += 3 * k0 * (1 - c) - 4.5 * c; ir = [entre(5, -5, c), ir[1] + entre(4, 1, c) * fica]; so = entre(so, -4, c); }
-    if (nivel === 1) { const u = t - R0 - .35, a = u > 0 && u < 1.25 ? Math.sin(u / 1.25 * Math.PI * 4 - Math.PI / 2) * .5 + .5 : 0; cab += 8 * a * (u < .63 ? 1 : .7); if (a > .45) olho = 'fechado'; const c = suaviza(rampa(t, R0 + 1.55, R0 + 1.8)); ir = [entre(5, -5, c), ir[1] + entre(2, 1, c) * fica]; cab -= 3 * c; so = entre(so, -4, c); }
-    if (nivel === 2) { cab += entre(0, -5, olhaAlto) + 4 * fica * (1 - olhaAlto); ir = [6, entre(4, lim((POS.base - total - 60) / 90, -1, 3), olhaAlto) * fica + ir[1]]; so = entre(so, -5, suaviza(rampa(t, R0 + .55, R0 + .8))); }
-    if (nivel === 3 && noAr) { const u = rampa(t, some + .3, cT.solta + .3), v = rampa(t, cT.cai - .25, cT.cai + .1); cab += -8 * suaviza(u) * (1 - .8 * suaviza(v)); ir = [6, -5 * u + 4 * v]; so = -10 * suaviza(u) * (1 - .6 * v); }
-    tina.vivo(T % 5.3, { cab, dy, rot, ir: [ir[0] - (B.mira || 0) * 3, ir[1]], so, olho, abre, ri: sorri ? 1 : 0, solto: Math.sin(T * 2.2) * .5 }, 1.9, 4.4); mostra(tina.p.boca, !sorri && !aberto); mostra(tina.p.riso, sorri || aberto); sobr[0] && tr(sobr[0], `translate(0 ${f(nivel === 2 ? -17 * suaviza(rampa(t, R0 + .6, R0 + .85)) : 0)}) rotate(${f(nivel === 2 ? 4 * suaviza(rampa(t, R0 + .6, R0 + .85)) : 0)})`);
+    const olhaAlto = nivel === 2 ? suaviza(rampa(t, R0 + .1, R0 + .9)) : 0, sorri = noAr && t > palmas - .1, aberto = (nivel === 1 && t > R0 + 1.6) || (bom > .5 && traz); let cab = 1.5 * alca + 3 * baixa + Math.sin(T * 1.1) * .5 - (usaE ? 7 * suaviza(rampa(h0[1], 380, 260)) * (1 - suaviza(rampa(h0[0], 60, 250))) : 0), ir = [5 * Math.max(alca, .5), usaE ? lim((h0[1] - 300) / 60, -4, 5) : 0], so = -4 * alca, olho = 'aberto';
+    if (nivel === -1) { const olha = Math.sin(T * .55) > .3 && !traz ? 1 : 0; ir = [entre(ir[0], -4, Math.max(bom, olha)), ir[1] * (1 - bom)]; cab -= 2.6 * bom; so -= 3 * bom; }
+    if (nao >= 0 && nao < 1.15) { const e = Math.sin(Math.PI * nao / 1.15); cab += 8 * e * Math.sin(nao * 11); so += 5 * e; ir = [entre(ir[0], -4, e), 2 * e]; if (nao > .22 && nao < .72) olho = 'fechado'; }
+    if (nivel === 0) { const c = suaviza(rampa(t, R0 + 1.25, R0 + 1.6)); cab += 3 * k0 * (1 - c) - 4.5 * c; ir = [entre(5, -5, c), entre(4, 1, c) * fica]; so = entre(so, -4, c); }
+    if (nivel === 1) { const u = t - R0 - .35, a = u > 0 && u < 1.25 ? Math.sin(u / 1.25 * Math.PI * 4 - Math.PI / 2) * .5 + .5 : 0; cab += 8 * a * (u < .63 ? 1 : .7); if (a > .45) olho = 'fechado'; const c = suaviza(rampa(t, R0 + 1.55, R0 + 1.8)); ir = [entre(5, -5, c), entre(2, 1, c) * fica]; cab -= 3 * c; so = entre(so, -4, c); }
+    if (nivel === 2) { cab += entre(0, -5, olhaAlto) + 4 * fica * (1 - olhaAlto); ir = [6, entre(4, lim((POS.base - total - 60) / 90, -1, 3), olhaAlto) * fica]; so = entre(so, -5, suaviza(rampa(t, R0 + .55, R0 + .8))); }
+    if (noAr) { const u = rampa(t, some + .3, cT.solta + .3), v = rampa(t, cT.cai - .25, cT.cai + .1); cab += -8 * suaviza(u) * (1 - .8 * suaviza(v)); ir = [6, -5 * u + 4 * v]; so = -10 * suaviza(u) * (1 - .6 * v); }
+    tina.vivo(T % 5.3, { cab, dy, rot, ir, so, olho, abre: 1, ri: sorri ? 1 : 0, solto: Math.sin(T * 2.2) * .5 }, 1.9, 4.4); mostra(tina.p.boca, !sorri && !aberto); mostra(tina.p.riso, sorri || aberto); sobr[0] && tr(sobr[0], `translate(0 ${f(nivel === 2 ? -17 * suaviza(rampa(t, R0 + .6, R0 + .85)) : 0)}) rotate(${f(nivel === 2 ? 4 * suaviza(rampa(t, R0 + .6, R0 + .85)) : 0)})`);
     // mão de trabalho
-    const usaE = t < some, land = suaviza(rampa(t, some + .12, some + .62)), pousa = !noAr && t >= some; mostra(mE, usaE); mostra(mP, pousa && nivel < 3);
+    const pousa = !noAr && !usaE; mostra(mE, usaE); mostra(mP, pousa);
     if (usaE) { tr(mE, `translate(${f(h0[0])} ${f(h0[1])})`); perto.poe(O, [h0[0] + esp.W[0], h0[1] + esp.W[1]]); jan.abre(corte1); }
-    if (pousa) { const alvo = [44, nivel ? 672 : 676], u = rampa(t, some, some + .62), w = [entre(-70, alvo[0], suaviza(rampa(u, 0, .7))), u < .62 ? entre(900, 560, suaviza(u / .62)) : entre(560, alvo[1], ((u - .62) / .38) ** 2)], tapa = nivel === 1 ? Math.max(0, Math.sin(rampa(t, R0 + .85, R0 + 1.6) * Math.PI * 4)) : 0; w[1] -= tapa * 7; const ang = perto.poe(O, w, [-268, nivel ? 684 : 686], land * rampa(u, .6, 1)); tr(mP, `translate(${f(w[0])} ${f(w[1])}) rotate(${f(entre(Math.max(-60, ang), -5, suaviza(rampa(u, .5, 1))) - tapa * 6)})`); jan.abre(`M-2000 -2000H2000V${f(entre(POS.atras, 1100, suaviza(rampa(u, .56, .8))))}H-2000Z`); }
+    if (pousa) { const chega = nivel < 0 ? t : 9e9, land = suaviza(rampa(chega, some + .12, some + .62)), alvo = [44, nivel ? 672 : 676], u = rampa(chega, some, some + .62), w = [entre(-70, alvo[0], suaviza(rampa(u, 0, .7))), u < .62 ? entre(900, 560, suaviza(u / .62)) : entre(560, alvo[1], ((u - .62) / .38) ** 2)], tapa = nivel === 1 ? Math.max(0, Math.sin(rampa(t, R0 + .85, R0 + 1.6) * Math.PI * 4)) : 0; w[1] -= tapa * 7; const ang = perto.poe(O, w, [-268, nivel ? 684 : 686], land * rampa(u, .6, 1)); tr(mP, `translate(${f(w[0])} ${f(w[1])}) rotate(${f(entre(Math.max(-60, ang), -5, suaviza(rampa(u, .5, 1))) - tapa * 6)})`); jan.abre(`M-2000 -2000H2000V${f(entre(POS.atras, 1100, suaviza(rampa(u, .56, .8))))}H-2000Z`); }
     // coroa e palmas
-    const bate = nivel === 3 ? suaviza(rampa(t, palmas - .38, palmas)) : 0; let af = [200, 880];
-    if (nivel === 3) {
-      const comC = noAr && t < some + 1.42, fecha = comC && t < cT.solta - .03, meio = t < cT.solta + .06; mostra(mC, fecha); mS.forEach((g, i) => mostra(g, comC && !fecha && meio === !i)); mostra(gA, noAr && !comC); mostra(gB, noAr && !comC); mostra(coro, noAr);
-      mostra(mF, fecha); if (comC) { [mC, mF].forEach(e => tr(e, `translate(${f(hc[0])} ${f(hc[1])}) rotate(-14)`)); const a = -14 * Math.PI / 180, W = [-97.8, 73.3], P = [hc[0] + W[0] * Math.cos(a) - W[1] * Math.sin(a), hc[1] + W[0] * Math.sin(a) + W[1] * Math.cos(a)]; perto.poe(O, P); mS.forEach(e => tr(e, `translate(${f(P[0])} ${f(P[1])}) rotate(${f(entre(-46, -24, suaviza(rampa(t, cT.solta, cT.solta + .22))) + 26 * suaviza(rampa(t, cT.solta + .3, some + 1.4)))})`)); }
-      if (noAr) {
-        const u = rampa(t, cT.solta, cT.cai), sai = KC(cT.solta), x0 = -(sai[0] + 97), y0 = sai[1] + 6; let x, y, g, sx = 1, sy = 1; if (t < cT.solta) { x = -(hc[0] + 97); y = hc[1] + 6; g = 12; } else if (u < 1) { x = entre(x0, cAlvo[0], u); y = entre(y0, cAlvo[1], u) - 4 * 215 * u * (1 - u); g = 12 - 372 * suaviza(u) * 1; } else { const v = t - cT.cai, q = pend(t, cT.cai, .2, 15, 5.5); x = cAlvo[0]; y = cAlvo[1]; g = pend(t, cT.cai, 7, 13, 4.6); sy = 1 - q; sx = 1 + q * .6; } tr(coro, `translate(${f(x)} ${f(y)}) rotate(${f(g)}) scale(${(1.62 * sx).toFixed(3)} ${(1.62 * sy).toFixed(3)})`);
-        if (!comC) { // palmas: quatro, cada vez mais leves
-          const v = t - palmas, ab = v < 0 ? 1 - bate * .0 : v < 1.36 ? (1 - Math.cos(v / .34 * 6.2832)) / 2 * (1 - v / 1.7) : 0, dist = v < 0 ? entre(1, 0, suaviza(rampa(v, -.18, 0))) : ab, sobe = entre(250, 0, bate), cx = 74, wA = [cx - 122 - 46 * dist, 586 + sobe + 8 * dist], wB = [cx + 120 + 44 * dist, 582 + sobe + 8 * dist]; perto.poe(O, wA, [-262, 700 + sobe], bate); af = wB; tr(gA, `translate(${f(wA[0])} ${f(wA[1])}) rotate(${f(-50 - 7 * dist)}) scale(.96)`); tr(gB, `translate(${f(wB[0])} ${f(wB[1])}) rotate(${f(-130 + 7 * dist)}) scale(.96 -.96)`);
-        }
+    const bate = noAr ? suaviza(rampa(t, palmas - .38, palmas)) : 0, comC = noAr && t < some + 1.42, fecha = comC && t < cT.solta - .03, meio = t < cT.solta + .06; let af = [200, 880];
+    mostra(mC, fecha); mostra(mF, fecha); mS.forEach((g, i) => mostra(g, comC && !fecha && meio === !i)); mostra(gA, noAr && !comC); mostra(gB, noAr && !comC); mostra(coro, noAr);
+    if (noAr) {
+      jan.abre(corte1); if (comC) { [mC, mF].forEach(e => tr(e, `translate(${f(hc[0])} ${f(hc[1])}) rotate(-14)`)); const a = -14 * Math.PI / 180, W = [-97.8, 73.3], P = [hc[0] + W[0] * Math.cos(a) - W[1] * Math.sin(a), hc[1] + W[0] * Math.sin(a) + W[1] * Math.cos(a)]; perto.poe(O, P); mS.forEach(e => tr(e, `translate(${f(P[0])} ${f(P[1])}) rotate(${f(entre(-46, -24, suaviza(rampa(t, cT.solta, cT.solta + .22))) + 26 * suaviza(rampa(t, cT.solta + .3, some + 1.4)))})`)); }
+      const u = rampa(t, cT.solta, cT.cai), sai = KC(cT.solta), x0 = -(sai[0] + 97), y0 = sai[1] + 6; let x, y, g, sx = 1, sy = 1; if (t < cT.solta) { x = -(hc[0] + 97); y = hc[1] + 6; g = 12; } else if (u < 1) { x = entre(x0, cAlvo[0], u); y = entre(y0, cAlvo[1], u) - 4 * 215 * u * (1 - u); g = 12 - 372 * suaviza(u); } else { const v = t - cT.cai, q = pend(t, cT.cai, .2, 15, 5.5); x = cAlvo[0]; y = cAlvo[1]; g = pend(t, cT.cai, 7, 13, 4.6); sy = 1 - q; sx = 1 + q * .6; } tr(coro, `translate(${f(x)} ${f(y)}) rotate(${f(g)}) scale(${(1.62 * sx).toFixed(3)} ${(1.62 * sy).toFixed(3)})`);
+      if (!comC) { // palmas: quatro, cada vez mais leves
+        const v = t - palmas, ab = v < 0 ? 1 : v < 1.36 ? (1 - Math.cos(v / .34 * 6.2832)) / 2 * (1 - v / 1.7) : 0, dist = v < 0 ? entre(1, 0, suaviza(rampa(v, -.18, 0))) : ab, sobe = entre(250, 0, bate), cx = 74, wA = [cx - 122 - 46 * dist, 586 + sobe + 8 * dist], wB = [cx + 120 + 44 * dist, 582 + sobe + 8 * dist]; perto.poe(O, wA, [-262, 700 + sobe], bate); af = wB; tr(gA, `translate(${f(wA[0])} ${f(wA[1])}) rotate(${f(-50 - 7 * dist)}) scale(.96)`); tr(gB, `translate(${f(wB[0])} ${f(wB[1])}) rotate(${f(-130 + 7 * dist)}) scale(.96 -.96)`);
       }
-      est(rampa(t, cT.cai, cT.cai + .55));
     }
-    afast.poe(pt(OML), af, [330, 672 + (1 - bate) * 200], bate);
-    // camadas: presas à espátula até pousar; o conjunto amassa e volta a cada pouso
-    fumo(T, 1); let am = 0; VG.forEach(v => { am += pend(t, v.b, .018 + .012 * v.q, 15, 6.5); }); const vel = (mao(t + .02)[0] - mao(t - .02)[0]) / .04; let i = 0;
-    VG.forEach(v => { for (let j = 0; j < v.q; j++, i++) { const c = CA[i], alto = j * h, preso = t < v.b; mostra(c.g, t > v.a - .02); if (preso) { const [mx, my] = mao(t), X = -(mx + LAM[0] + RX + 12), Y = my + LAM[1] + 4, bal = lim(vel / 900, -1, 1) * alto * .1; tr(c.g, `translate(${f(X + c.dx * .4 + bal)} ${f(Y - alto)}) rotate(${f(lim(vel / 900, -1, 1) * 1.2)})`); } else { const q = 1 - am, m = pend(t, v.b, 1.1 + .25 * v.q, 11, 5) * (v.de + j + 1) / 6; tr(c.g, `translate(${f(-POS.cx + c.dx + m * 5)} ${f(POS.base - (v.de + j) * h * q)}) rotate(${f(c.giro + m * .5)}) scale(${(1 + am * .35).toFixed(4)} ${q.toFixed(4)})`); } } });
-    // a camada que ainda está atrás do balcão não aparece por cima dele
-    if (zero) { const ac = rampa(t, fim + .35, fim + .6), q = Math.sin(T * 9) * .05 + Math.sin(T * 14.3) * .035; tr(zero.fg, `scale(${(ass(t - fim - .35 > 0 ? t - fim - .35 : 0, 14, .5) * (1 - q)).toFixed(3)} ${(Math.min(1.2, ac * 1.3) * (1 + q * 1.4)).toFixed(3)}) rotate(${f(Math.sin(T * 5.2) * 4)})`); mostra(zero.fg, ac > 0); }
-    if (cad) { const u = rampa(t, R0 - .15, R0 + .45), x = entre(900, 66, 1 - (1 - u) ** 3) + pend(t, R0 + .4, 10, 12, 6); tr(cad, `translate(${f(x)} ${f(senta * .12)})`); mostra(cad, u > 0); }
+    est(noAr ? rampa(t, cT.cai, cT.cai + .55) : 0); afast.poe(pt(OML), af, [330, 672 + (1 - bate) * 200], bate);
+    // camadas: presa à espátula até pousar; o bolo amassa e volta a cada pouso
+    fumo(T, 1); const chao = cai < 0 ? 1 : rampa(cai, 0, .42) ** 2, am = (traz ? pend(t, POUSA, .03, 15, 6.5) : 0) + (cai > .42 ? pend(cai, .42, .026, 15, 6.5) : 0), q = 1 - am;
+    CA.forEach((c, i) => { const leva = traz && i === de; mostra(c.g, i < de || (leva && t > SAI - .02));
+      if (leva && t < POUSA) { const [mx, my] = h0, vel = (mao(t + .02)[0] - mao(t - .02)[0]) / .04; tr(c.g, `translate(${f(-(mx + LAM[0] + RX + 12) + c.dx * .4)} ${f(my + LAM[1] + 4)}) rotate(${f(lim(vel / 900, -1, 1) * 1.2)})`); return; }
+      const m = traz ? pend(t, POUSA, 1.35, 11, 5) * (i + 1) / 6 : 0; tr(c.g, `translate(${f(-POS.cx + c.dx + m * 5)} ${f(POS.base - i * ALTA * q)}) rotate(${f(c.giro + m * .5)}) scale(${(1 + am * .35).toFixed(4)} ${q.toFixed(4)})`); });
+    // no fim: a cereja cai no bolo; sem camada, desce um bolinho com vela
+    topos.forEach((g, i) => { mostra(g, nivel >= 0 && total > 0 && (nivel === 3) === Boolean(i)); tr(g, `translate(${f(-POS.cx + (CA[Math.max(0, de - 1)].dx))} ${f(POS.base - total * q - 2 - 620 * (1 - chao))})`); });
+    mostra(gz, nivel === 0 && !total); { const v = cai - .42, a = v > 0 ? pend(cai, .42, .12, 15, 6) : 0; tr(gz, `translate(${-POS.cx} ${f(POS.base - 620 * (1 - chao))}) scale(${(1 + a * .5).toFixed(3)} ${(1 - a).toFixed(3)})`); const ac = rampa(cai, .9, 1.15), qz = Math.sin(T * 9) * .05 + Math.sin(T * 14.3) * .035; tr(zero.fg, `scale(${(ac * (1 - qz)).toFixed(3)} ${(ac * (1 + qz * 1.4)).toFixed(3)}) rotate(${f(Math.sin(T * 5.2) * 4)})`); mostra(zero.fg, ac > 0); }
+    { const u = nivel === 0 ? rampa(t, R0 - .15, R0 + .45) : 0, x = entre(900, 66, 1 - (1 - u) ** 3) + (nivel === 0 ? pend(t, R0 + .4, 10, 12, 6) : 0); tr(cad, `translate(${f(x)} ${f(senta * .12)})`); mostra(cad, u > 0); }
   }
-  return { V: VI, B, tamanho, DUR: +DUR.toFixed(2), render, nivel };
+
+  /* a fila: cada resposta é uma vez; quem responde depressa vê a Tina correr */
+  const DESCE = .24, FIM = [3.4, 2.6, 2.6, 4], nivelDe = n => n <= 3 ? 0 : n <= 6 ? 1 : n <= 9 ? 2 : 3; let k = 0, ditas = { certas: 0, erradas: 0, fim: false }, fila = [], vez = null, ini = 0, zerou = false, clk = 0, emenda = false;
+  const quieta = () => { arma(k, false); vez = null; }, dura = v => v.tipo === 'sobe' ? DESCE + some + .62 : v.tipo === 'nao' ? 1.15 : FIM[nivelDe(k)];
+  function anda(c) {
+    for (;;) {
+      const e = c - ini;
+      if (vez && vez.tipo === 'sobe' && vez.armou && fila[0]?.tipo === 'sobe' && e >= vez.antes + some) { k++; vez = null; emenda = true; } else if (vez && vez.tipo === 'sobe' && vez.armou && e >= vez.antes + some + .62) { k++; quieta(); } else if (vez && vez.tipo === 'nao' && e >= 1.15) vez = null;
+      if (vez || !fila.length) break; vez = { ...fila.shift(), antes: emenda ? 0 : DESCE }; emenda = false; ini = c;
+    }
+  }
+  function vivo(c, T) {
+    clk = c; anda(c); const e = c - ini; if (!vez) { pose(some + 9, T); return; }
+    if (vez.tipo === 'nao') { pose(some + 9, T, { nao: e }); return; }
+    const troca = vez.tipo === 'sobe' || nivelDe(k) === 3;
+    if (troca && e < vez.antes) { pose(some + .62 * (1 - e / vez.antes), T); return; }
+    if (!vez.armou) { vez.armou = 1; if (vez.tipo === 'sobe') arma(k, true); else arma(k, false, nivelDe(k)); }
+    if (vez.tipo === 'sobe') pose(e - vez.antes, T); else pose(nivel === 3 ? e - vez.antes : e, T, { cai: e });
+  }
+  // o ensaio: tudo o que pode aparecer, em pedaços curtos [duração, o que fazer]
+  const ENSAIO = [[2, (u, T) => { arma(0, true); pose(u, T); }], [2, (u, T) => { arma(9, true); pose(u, T); }], [3.6, (u, T) => { arma(10, false, 3); pose(u, T, { cai: u }); }], [1.6, (u, T) => { arma(3, false, 0); pose(u + .1, T, { cai: u }); }], [1.4, (u, T) => { arma(0, false, 0); pose(9, T, { cai: u }); }], [1, (u, T) => { arma(5, false, 1); pose(u * 2.4, T, { cai: u }); }], [.8, (u, T) => { arma(8, false, 2); pose(u * 2, T, { cai: u }); }], [.8, (u, T) => { arma(0, false); pose(9, T, { nao: u * 1.4 }); }]], DUR = ENSAIO.reduce((a, [d]) => a + d, 0) + .013;
+  const ensaia = t => { let a = t; for (const [d, faz] of ENSAIO) { if (a < d) { faz(a, t); return; } a -= d; } ENSAIO[0][1](0, 0); };
+  arma(0, false);
+  const S = {
+    V: VI, B, tamanho, DUR, descanso: 14 - 1e9, inicio: () => 1000, pronta() { this.DUR = 1e9; S.aberto = true; arma(k, false, S.ja ?? -1); if (S.ja !== undefined) { vez = { tipo: 'fim', antes: 0, armou: 1 }; ini = -99; } },
+    segue: (t, d) => { if (zerou) { zerou = false; return 1000; } return Math.max(1000, t) + d * (fila.length ? 2.1 : 1); },
+    falta: () => Boolean(zerou || fila.length || (vez && clk - ini < dura(vez))),
+    render(t, T) { if (!S.aberto || (t === T && t < DUR)) { const guarda = [k, vez, ini]; ensaia(t); [k, vez, ini] = guarda; if (S.aberto) rearma(); return; } vivo(t >= 1000 ? t - 1000 : (clk += 60), T); },
+    /* `ja` = a cena acabou de nascer e a pessoa já tinha respondido: entra pronta */
+    valor(v, T, ja) {
+      const n = { certas: v?.certas || 0, erradas: v?.erradas || 0, fim: Boolean(v?.fim) };
+      if (ja) { ditas = n; k = Math.min(10, n.certas); if (n.fim) S.ja = nivelDe(k); return; }
+      if (n.certas < ditas.certas || n.erradas < ditas.erradas || (ditas.fim && !n.fim)) { k = Math.min(10, n.certas); fila = []; ini = 0; zerou = true; quieta(); } else { for (let i = ditas.certas; i < n.certas; i++) fila.push({ tipo: 'sobe' }); for (let i = ditas.erradas; i < n.erradas; i++) fila.push({ tipo: 'nao' }); if (n.fim && !ditas.fim) fila.push({ tipo: 'fim' }); }
+      ditas = n;
+    },
+  };
+  /* refez as peças no meio do jogo (a tela mudou de medida): volta à vez em que estava */
+  const rearma = () => { if (!vez || vez.tipo === 'nao') arma(k, false); else if (vez.armou) arma(k, vez.tipo === 'sobe', vez.tipo === 'fim' ? nivelDe(k) : -1); else arma(k, false); };
+  const n = qs.get('n'); if (n) S.valor({ certas: +n, erradas: 0, fim: qs.get('fim') === '1' }, 0, true);
+  return S;
 };
 })();

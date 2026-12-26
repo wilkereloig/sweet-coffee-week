@@ -1301,3 +1301,7 @@ export function instagramDaMarca(nome) {
     Imagens feitas por scripts/animacoes/quadros-edicoes.mjs; `objetosDasEdicoes` é a tira com um objeto por edição. */
 export const cenarioDaEdicao = (code, modo) => `/images/edicoes/cenarios/${code}-${modo}.webp`
 export const objetosDasEdicoes = '/images/edicoes/cenarios/objetos.webp'
+/** Curiosidades: a tira com um objeto por história e a mesa do jogo parada ('lado' no computador, 'faixa' no celular).
+    Feitas por scripts/animacoes/quadros-curiosidades.mjs. */
+export const objetosDasHistorias = '/images/curiosidades/objetos.webp'
+export const mesaDoBolo = (modo) => `/images/curiosidades/bolo-${modo}.webp`

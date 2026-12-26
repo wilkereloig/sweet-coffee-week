@@ -1,7 +1,8 @@
 /* Curiosidades: contas puras sobre as marcas (src/pages/curiosidades/consulta.js). */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { marcasDoFestival, maisParticiparam, buscar, historiaDaMarca, temasDiferentes, totalEdicoes, teste, momentoDaRota } from '../src/pages/curiosidades/consulta.js'
+import { readFileSync } from 'node:fs'
+import { marcasDoFestival, maisParticiparam, buscar, historiaDaMarca, temasDiferentes, totalEdicoes, teste } from '../src/pages/curiosidades/consulta.js'
 import festivalFacts from '../src/data/festivalFacts.js'
 import { AWARDS_DADOS } from '../src/data/handoff/awardsData.js'
 import { CARTAS, TESTE } from '../src/data/conteudo/curiosidades.js'
@@ -49,13 +50,15 @@ test('teste: dez perguntas, quatro opções e uma resposta só em cada', () => {
   assert.ok(falso.every((o) => temas.includes(o.nome) === !o.certa))
 })
 
-test('a página é das curiosidades, o teste tem endereço próprio; carta só de edição que existe, com foto', () => {
-  for (const p of ['/curiosidades', '/curiosidades/todas/', '/curiosidades/xyz']) assert.equal(momentoDaRota(p), 'pagina')
-  assert.equal(momentoDaRota('/curiosidades/teste'), 'teste')
+test('uma história por edição que existe, com foto e na ordem dos objetos desenhados', () => {
   const fotos = fotosCuriosidades('cartas')
   assert.equal(CARTAS.itens.length, 12)
   for (const c of CARTAS.itens) { assert.ok(EDICOES.some((e) => e.code === c.edicao)); assert.ok(fotos[c.edicao]?.src, c.edicao) }
-  assert.ok(Object.values(fotosCuriosidades('teste')).every((f) => f?.src))
+  /* A tira de objetos (quadros-curiosidades.mjs) segue a ordem das edições: a lista tem que seguir a mesma. */
+  const codigos = CARTAS.itens.map((c) => c.edicao)
+  assert.deepEqual(codigos, codigos.slice().sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })))
+  const desenhos = readFileSync(new URL('../docs/manual-marca/motion/curiosidades/objetos.js', import.meta.url), 'utf8')
+  for (const c of codigos) assert.ok(desenhos.includes(`'${c}'`) || new RegExp(`\\b${c}:`).test(desenhos), `falta o objeto de ${c}`)
 })
 
 test('ache a sua casa: uma entrada por edição, foto só quando o acervo liga a marca', () => {

@@ -11,7 +11,8 @@
    cena-balcao    Tenho uma casa: do interesse ao combo no balcão, em quatro momentos
    cena-bilhete   formulário enviado: a cozinha recebe o bilhete
    cena-bandeja   página não encontrada: a bandeja vazia
-   cena-bolo      a nota do teste de Curiosidades: uma camada por acerto
+   cena-bolo      o jogo de Curiosidades: uma camada por acerto e a reação da nota
+   bolo-quadro    só o enquadramento dele, que a página usa para pôr a imagem parada no lugar
    cena-painel    as duas portas do Painel SCW: a Eline confere as casas, a confeiteira fecha o combo e vê o pedido chegar
    cena-encontro  Quero participar: a casa fecha o combo e a bandeja chega a quem prova, com a marca no copo, na sacola e no display
    cena-orla      o rodapé: um marco de Natal por página, feito de doce, em cima do chocolate
@@ -43,7 +44,8 @@ const SAIDAS = [
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
   { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...ELINE, ...PALCO, ATRIZ, COMER, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/provam.js', 'hero/historia.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
-  cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo'),
+  cena('balcao', 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo', 'cenas-site/bolo-quadro.js'),
+  { nome: 'bolo-quadro', exporta: 'quadroBolo, POS_BOLO, RECORTE_BOLO', fontes: ['cenas-site/bolo-quadro.js'], solto: true },
   cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
   { ...cena('encontro', 'cenas-site/lugares.js', 'cenas-site/dupla.js'), vazada: true }, // o fundo é o da página
   { nome: 'cena-orla', exporta: 'palco, criar', fontes: ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'cenas-site/orla.js'], abre: 'const MAO = {}, CENAS = {};', fecha: 'const criar = CENAS.orla;' },

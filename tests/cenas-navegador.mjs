@@ -71,11 +71,12 @@ async function enviada(tela) {
 }
 async function nota(tela) {
   const p = await pagina(tela, '/curiosidades/teste')
+  await desenhou(p, `${tela} mesa do jogo`, '.scw-cena--bolo')
   for (let i = 0; i < 10; i++) {
-    const antes = await p.textContent('h1')
-    await p.locator('.pp-cur-jogo__opcoes button').first().click()
-    await p.locator('.pp-cur-jogo__fim button').click()
-    await p.waitForFunction((t) => document.querySelector('h1').textContent !== t, antes)
+    const antes = await p.textContent('.pp-cur-fala h2')
+    await p.locator('.pp-cur-opcoes button').first().click()
+    await p.locator('.pp-cur-seguir .scw-bt').click()
+    await p.waitForFunction((t) => document.querySelector('.pp-cur-fala h2').textContent !== t, antes)
   }
   await desenhou(p, `${tela} bolo`, '.scw-cena--bolo')
   confere(await livre(p, '.pp-cur-nota__acoes .scw-bt'), `${tela}: o bolo cobre o botão`)
@@ -96,7 +97,7 @@ const PARTES = {
   escolha: () => Promise.all([escolha([1440, 900]), escolha([390, 664]), escolha([375, 553], 'reduce')]),
   perdida: () => Promise.all([perdida([1440, 900]), perdida([390, 664], 'reduce')]),
   enviada: () => Promise.all([enviada([390, 664]), enviada([1440, 900])]),
-  nota: () => nota([390, 664]),
+  nota: () => Promise.all([nota([390, 664]), nota([1440, 900])]),
 }
 await terminar(async () => {
   for (const parte of PARTES[process.argv[2]] ? [process.argv[2]] : Object.keys(PARTES)) await PARTES[parte]()

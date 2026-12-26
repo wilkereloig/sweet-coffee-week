@@ -4,9 +4,9 @@
    no último quadro. Ocupa o elemento que a envolve (que precisa de `position` e altura).
 
    <CenaDesenhada nome="balcao" titulo="..." params={{ passo: 1 }} onAviso={(d) => ...} />
-   nome     balcao · bilhete · bandeja · bolo · painel · orla (rodapé) · encontro (Quero participar)
+   nome     balcao · bilhete · bandeja · painel · orla (rodapé) · encontro (Quero participar)
    titulo   texto para o leitor de tela; sem ele, a cena é enfeite
-   params   balcao { passo: 1 a 4 } (um momento só) · bilhete { cor: '01AFCC' | 'FDBB1A' | 'FEF0DD' } · bolo { n: 0 a 10 } · painel { quem: 'organizacao' | 'marca' }
+   params   balcao { passo: 1 a 4 } (um momento só) · bilhete { cor: '01AFCC' | 'FDBB1A' | 'FEF0DD' } · painel { quem: 'organizacao' | 'marca' }
             orla { marco: careca · forte · farol · arena · ponte · jangada · dunas } (um por página, em casca/index.jsx)
             encontro { a, b: 'x,y,larg,alt' } (o lugar de cada pessoa, em px), c: altura livre em cima do balcão
    onPronta o desenho entrou na tela
@@ -22,7 +22,6 @@ const CENAS = {
   balcao: () => import('../../animacoes/cena-balcao.gerado.js'),
   bilhete: () => import('../../animacoes/cena-bilhete.gerado.js'),
   bandeja: () => import('../../animacoes/cena-bandeja.gerado.js'),
-  bolo: () => import('../../animacoes/cena-bolo.gerado.js'),
   painel: () => import('../../animacoes/cena-painel.gerado.js'),
   orla: () => import('../../animacoes/cena-orla.gerado.js'),
   encontro: () => import('../../animacoes/cena-encontro.gerado.js'),

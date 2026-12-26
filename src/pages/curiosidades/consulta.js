@@ -68,11 +68,6 @@ export function teste(marcas, edicoes = EDICOES) {
   ]
 }
 
-/* A página ou o teste, pelo endereço. */
-export function momentoDaRota(path = '') {
-  return /^\/curiosidades\/teste\/?$/.test(String(path).split(/[?#]/)[0]) ? 'teste' : 'pagina'
-}
-
 /* O que uma marca criou, da edição mais recente para a primeira. Sem foto ligada
    à marca naquela edição, `foto` é null: nada é adivinhado (A4). */
 export function historiaDaMarca(marca) {
