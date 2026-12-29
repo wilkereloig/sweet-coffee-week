@@ -65,9 +65,10 @@ function atrizEline(pai, { k = .78, roupa = ['blazer'], cabelo = 'coque' } = {})
     naEscala(.78125 * .59, () => {
       const c = P.boca.parentNode, L = '#CB5B63', E = '#A33D4C', F = '#4A1420', poe = () => { const g = G1(null); P.boca.after(g); return g; };
       morde = poe(); forma(morde, 'M322 678C322 640 350 626 380 634C414 624 448 640 454 676C456 718 424 742 386 742C348 742 322 718 322 678Z', L); forma(morde, 'M322 678C322 640 350 626 380 634C414 624 448 640 454 676C430 660 346 660 322 678Z', E); { const d = 'M340 682C342 656 362 650 384 652C412 648 434 658 437 681C437 708 414 722 387 722C360 722 340 708 340 682Z'; forma(morde, d, F); const q = recorte(morde, d); forma(q, 'M330 640H450V664C420 672 360 672 330 666Z', '#FFF8EF'); forma(q, oval(388, 726, 40, 20), '#C4505A'); }
-      riso = poe(); forma(riso, 'M298 654C330 642 352 648 374 654C402 647 442 648 488 640C480 704 438 748 388 750C340 750 306 708 298 654Z', L); forma(riso, 'M298 654C330 642 352 648 374 654C402 647 442 648 488 640C484 660 476 668 466 672C420 684 350 686 316 678C306 672 300 664 298 654Z', E); { const d = 'M316 664C352 668 420 668 470 655C458 702 426 727 388 728C350 728 324 704 316 664Z'; forma(riso, d, F); const q = recorte(riso, d); forma(q, 'M300 640H490V676C440 696 350 698 312 688Z', '#FFF8EF'); forma(q, oval(388, 734, 46, 22), '#C4505A'); }
+      riso = poe(); risoEline(riso);
     });
   });
+  retocaEline(P, k, roupa[0] === 'blazer' ? 46 : undefined); // a gola alta do blazer já chega perto do queixo
   const { OLHO, palpebra, boca, bo, covinha, queixo, sD, sE } = R, corpoTodo = gCoque.parentNode; // guardado agora: o palco.js põe grupos no meio
   return { P, fora, base, extra: gCab, lugar: (x, y) => tr(base, `translate(${f(x - 520 * .78125 * k)} ${f(y - 455 * .78125 * k)}) scale(${k})`),
     por({ cab = 0, dy = 0, rot = 0, fecha = 0, sorri = .2, ir = [0, 0], so = 0, duvida = 0, qual = '', abre = 1, masc = 0, mj = 0, solto = 0 }) {

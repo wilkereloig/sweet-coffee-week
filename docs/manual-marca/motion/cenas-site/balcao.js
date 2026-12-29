@@ -70,7 +70,7 @@ const vx = 150 * Math.cos(a), vy = 150 * Math.sin(a), dP = suave([[-138, 48], [-
 /* ------------------------------------------------ a Eline ---- */
 // na mão, o celular ou a xícara aprovada. lugar(x, y): o olho em (x, y), como nas outras pessoas
 function aEline(pai) {
-  const K = .92, fora = G1(pai), base = G1(fora); let E; naEscala(K, () => { E = elineViva(base); }); [...base.children].slice(0, 2).forEach(n => n.remove()); base.firstElementChild.dataset.ate = 1500;
+  const K = .92, fora = G1(pai), base = G1(fora); let E; naEscala(K, () => { E = elineViva(base); }); retocaEline(E.P, K); [...base.children].slice(0, 2).forEach(n => n.remove()); base.firstElementChild.dataset.ate = 1500;
   const xi = E.P.xicara, braco = xi.parentNode, vap = braco.previousElementSibling, caf = G1(null), tel = G1(null); caf.append(...xi.children); xi.append(tel, caf); fone(G1(tel, { transform: 'translate(452 1046) rotate(-7) scale(-1.16 1.16)' })); const va = vapor(caf, 482, 984, 170);
   return { fora, lugar: (x, y) => tr(base, `translate(${f(x - 520 * .78125 * K)} ${f(y - 455 * .78125 * K)}) scale(${K})`), vivo(c, T, celular) { E.pinta(c); vap.replaceChildren(); mostra(tel, !!celular); mostra(caf, !celular); if (!celular) va(T, 1); } };
 }
