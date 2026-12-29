@@ -21,7 +21,8 @@ function provaGuia(svg, { acao } = {}) {
   /* gente. A Eline olha para a esquerda e não se espelha (pinta e olhar): a cena toda é que vira, e só ela volta ao natural.
      Em `cn`, Eline à esquerda e Téo à direita; na tela, o contrário. (EX, EY) = olho dela; (MX, MY) = boca. */
   const cn = G1(cam, { transform: 'scale(-1 1)' }), KE = .64, EX = -196, EY = -446, MX = EX + 102 * KE, MY = EY + 138 * KE, /* na mesma medida do Téo (25/12) */ EL = { tez: 'eline', manga: { cor: 'ciano', barra: 'creme' } };
-  const teo = pessoa(cn, 'teo', { x: 214, y: -452, k: K, vira: 1 }), eline = atrizEline(G1(cn, { transform: 'scale(-1 1)' }), { k: KE, roupa: ['blazer', 'ciano', 'creme'], cabelo: 'solto' });
+  const teo = pessoa(cn, 'teo', { x: 214, y: -452, k: K, vira: 1 }), eline = atrizEline(G1(cn, { transform: 'scale(-1 1)' }), { k: KE, roupa: ['blazer', 'ciano', 'creme'], cabelo: 'coque' });
+  naEscala(KE * .78125, () => brinco(eline.P, 'perola'));
   const [bx, by] = teo.p.W(57, 124), mT = G1(teo.extra, { transform: `translate(${f(bx)} ${f(by)})` }), susto = bocaO(G1(mT), ELENCO.teo.batom, .56), prende = G1(mT); bocaFecha(prende, ELENCO.teo.batom, teo.p.P, .8);
   /* braço da Eline com o garfo; depois, o caderno */
   const brG = G1(cn); let naBoca; segura(brG, EL, 0, 0, q => { const h = G1(q, { transform: 'translate(8 -8) rotate(-29)' }); garfo(h); naBoca = G1(h, { transform: 'translate(0 -160) rotate(29)' }); V(naBoca, 'M-34 24L-38 -20L34 -26L36 22Z', 'marrom', [6, -5], .8); forma(recorte(naBoca, 'M-34 24L-38 -20L34 -26L36 22Z'), 'M-40 -2L40 -8V4L-40 9Z', 'creme'); V(naBoca, 'M-40 -16C-42 -34 -28 -36 -14 -35L32 -40C42 -38 40 -26 34 -22L14 -20C10 -10 2 -10 -2 -19Z', 'magenta', [-4, -5], .8); }, { gesto: 'pinca', k: .96, unha: 'magenta', ate: 150, w: .92 });

@@ -1,6 +1,6 @@
 /* Retoques em cima da Eline aprovada (Wilker, 29/12: "só aprimora a anterior"). Olhos, sobrancelhas, nariz, lábios, contorno e cores são os
    aprovados e os arquivos de ../aprovado/ não mudam; aqui só se amacia a sombra do rosto e do pescoço, se espalha o rubor, se somam fios finos
-   ao coque, se encurta o pescoço e se troca a gargalhada por um sorriso aberto contido. `k` = a escala da figura na cena. */
+   ao coque, se encurta o pescoço e a boca parada passa a ser o "Sorriso 2" (a risada segue a aprovada, com acabamento). `k` = a escala da figura na cena. */
 const SOBE_ELINE = 92; // quanto o corpo sobe, nas unidades da roupa (0 a 1000)
 let nMaciaEline = 0;
 function retocaEline(P, k, SOBE = SOBE_ELINE) {
@@ -36,19 +36,23 @@ function retocaEline(P, k, SOBE = SOBE_ELINE) {
     pincel(cp, [[392, 928], [430, 926], [468, 936]], 5, PE.s); pincel(cp, [[640, 922], [590, 926], [530, 938]], 5, PE.s); mancha(cp, 456, 880, 22, 44, PE.l, .5);
   });
   // o corpo sobe sob a cabeça (olhos e boca ficam onde estavam: garfo, canudo e xícara continuam chegando)
+  // a boca: o "Sorriso 2" dentro do grupo da boca aprovada, que segue andando e sumindo (mordida) como antes
+  [...P.boca.children].forEach(some); naEscala(k * .78125 * .59, () => bocaSVG(P.boca, { sorri: .55, leve: 1, soBoca: true }));
   const emGrupo = (no, y) => { const g = el(null, 'g', { transform: `translate(0 ${f(y)})` }); no.before(g); g.append(no); };
-  if (P.xicara.isConnected) { // a Eline aprovada em movimento: a sombra da xícara na blusa anda com o braço, que não sobe
+  const braco = P.xicara.isConnected && !P.blusa.dataset.outra; // roupa trocada não tem as sombras do braço
+  if (braco) { // a Eline aprovada em movimento: a sombra da xícara na blusa anda com o braço, que não sobe
     const c = P.blusa.children, esc = P.blusa.transform.baseVal.consolidate()?.matrix.a || 1;
     [c[c.length - 4].firstElementChild, c[c.length - 1].firstElementChild].forEach(n => emGrupo(n, SOBE / esc));
   }
   // embaixo fica uma cópia da blusa no lugar antigo, atrás do pescoço, e a barra da que subiu é cortada: sem fresta nem emenda sobre o balcão
   const sob = P.blusa.cloneNode(true), b = P.blusa.firstElementChild.getBBox(), M = P.blusa.transform.baseVal.consolidate()?.matrix, pe = (b.y + b.height) * (M?.d || 1) + (M?.f || 0);
-  if (P.xicara.isConnected) [sob.children[sob.children.length - 4], sob.children[sob.children.length - 1]].forEach(n => n.remove()); // as sombras do braço ficam só na de cima
+  if (braco) [sob.children[sob.children.length - 4], sob.children[sob.children.length - 1]].forEach(n => n.remove()); // as sombras do braço ficam só na de cima
   [P.pescoco, P.blusa].forEach(n => emGrupo(n, -SOBE));
   P.pescoco.parentNode.before(sob);
   const alto = P.blusa.parentNode, corte = recorte(alto.parentNode, ret(-4000, -4000, 8000, 4000 + pe - SOBE - 60));
   alto.before(corte.parentNode.querySelector(':scope > defs:last-of-type'), corte); corte.append(alto);
 }
+
 // o sorriso aberto é o aprovado da atriz; aqui só o acabamento: dentes com a sombra do lábio e o desenho de cada um, língua e brilho no lábio
 function acabaRiso(pai) {
   const boca = recorte(pai, 'M316 664C352 668 420 668 470 655C458 702 426 727 388 728C350 728 324 704 316 664Z');

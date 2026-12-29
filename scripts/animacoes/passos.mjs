@@ -30,21 +30,21 @@ const TRACO = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'etapas-h
 const PALCO = ['filme-home/pessoas.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'filme-home/filme.js']
 const FILME = [...PALCO, 'passos-lovers/objetos.js']
 /* A Eline aprovada e a atriz: roupas, cabelo e expressões para cada cena (ATRIZ vem depois de PALCO) */
-const ELINE = ['pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'pessoas/eline/retoque.js'], ATRIZ = 'pessoas/eline/atriz.js', COMER = 'pessoas/comer.js'
+const ELINE = ['pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'pessoas/eline/boca.js', 'pessoas/eline/boca-svg.js', 'pessoas/eline/brincos.js', 'pessoas/eline/retoque.js'], ATRIZ = 'pessoas/eline/atriz.js', COMER = 'pessoas/comer.js'
 const HERO = ['hero/comum.js', 'hero/servida.js', 'hero/gente.js', 'hero/sentados.js']
 /* As cenas do meio das páginas (components/blocos/CenaDesenhada.jsx): cada arquivo põe a sua em CENAS. */
 const cena = (nome, ...antes) => ({ nome: `cena-${nome}`, exporta: 'palco, criar', fontes: [...TRACO, ...PALCO, ...HERO, ...antes, `cenas-site/${nome}.js`], abre: 'const CENAS = {};', fecha: `const criar = CENAS.${nome};` })
 /* Os cenários das edições: só objeto e lugar, sem o elenco (as mãos de pecas.js ficam sem uso) */
 const EDICOES = ['estilo-ilustracao/traco.js', 'etapas-home/pintura.js', 'filme-home/pecas.js', 'filme-home/cenarios.js', 'filme-home/palco.js', 'passos-lovers/objetos.js', 'hero/comum.js', 'hero/temas.js', 'cenas-site/lugares.js', 'edicoes/comidas.js', 'edicoes/quadro.js', 'edicoes/cores.js', 'edicoes/mundos-a.js', 'edicoes/mundos-b.js', 'edicoes/mundos-c.js', 'edicoes/mundo-proxima.js', 'edicoes/cena.js']
 const SAIDAS = [
-  { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'pessoas/eline/retoque.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
+  { nome: 'passos-lovers', exporta: 'palco, passoTema, passoCombo, passoMesa, passoPremio', fontes: [...TRACO, 'pessoas/aprovado/eline-coque.js', 'pessoas/aprovado/animados/eline.js', 'pessoas/eline/boca.js', 'pessoas/eline/boca-svg.js', 'pessoas/eline/brincos.js', 'pessoas/eline/retoque.js', ...FILME, 'passos-lovers/gente.js', 'passos-lovers/cenas.js'] },
   { nome: 'guia-prova', exporta: 'palco, provaGuia', fontes: [...TRACO, ...ELINE, ...FILME, ATRIZ, COMER, 'guia-prova/gente.js', 'guia-prova/postura.js', 'guia-prova/prova.js'] },
   { nome: 'guia-postura', exporta: 'posturaProva, QUADRO_PROVA', fontes: ['guia-prova/postura.js'], solto: true },
   { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, lugarGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, COMER, 'guia-prova/gente.js', 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/lugares.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
   { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...ELINE, ...PALCO, ATRIZ, COMER, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/provam.js', 'hero/historia.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
-  cena('balcao', ...ELINE, 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo', 'cenas-site/bolo-quadro.js'),
+  cena('balcao', ...ELINE, ATRIZ, 'pessoas/eline/roupas.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo', 'cenas-site/bolo-quadro.js'),
   { nome: 'bolo-quadro', exporta: 'quadroBolo, POS_BOLO, RECORTE_BOLO', fontes: ['cenas-site/bolo-quadro.js'], solto: true },
   cena('painel', ...ELINE, ATRIZ, 'cenas-site/lugares.js', 'cenas-site/dupla.js'),
   { ...cena('encontro', 'cenas-site/lugares.js', 'cenas-site/dupla.js'), vazada: true }, // o fundo é o da página

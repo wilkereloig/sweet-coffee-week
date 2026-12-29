@@ -48,6 +48,7 @@
     const halo = G1(G1(cam, { transform: 'translate(10 -404)' })); V(halo, selo(0, 0, 326, 40), 'laranja', [-24, -18], .8, { ate: 2.4 });
     const rua = G1(cam), casas = [[-512, 'magenta', 'laranja'], [-708, 'ciano', 'magenta'], [-904, 'laranja', 'ciano'], [-1100, 'magenta', 'laranja']].map(([x, c, p]) => ({ x, ...loja(rua, x, c, p) }));
     const eline = atrizEline(cam, { k: KE, roupa: ['listrada', 'magenta', 'ciano'], cabelo: 'coque' }), EL = { tez: 'eline', manga: { cor: 'creme', estampa: listrado('magenta', 58, 22) } };
+    naEscala(KE * .78125, () => brinco(eline.P, 'contas', ['magenta', 'creme', 'amarelo']));
     // a mão que segura o tablet vem da direita; o que está na tela não pode sair espelhado
     const L = [], W = 224, H = 292, br = G1(cam); let bar;
     segura(br, EL, 0, 0, q => { const c = G1(q, { transform: 'translate(96 -92) scale(-1 1) rotate(5)' }), { tela } = tablet(c, W, H); forma(tela, ret(-W / 2, -H / 2, W, 54), 'magenta'); forma(tela, redondo(-W / 2 + 20, -H / 2 + 20, 104, 14, 7), 'creme'); forma(tela, oval(W / 2 - 30, -H / 2 + 27, 12), 'amarelo');
