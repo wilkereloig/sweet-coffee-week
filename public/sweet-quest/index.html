@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sweet Quest | Descubra o seu Sweet DNA</title>
+<meta name="description" content="Cinco lugares de Natal revelam o seu Sweet DNA e o seu próximo sabor. Jogue e compare com alguém.">
+<link rel="canonical" href="https://www.sweetcoffeeweek.com.br/sweet-quest/">
+<link rel="icon" type="image/svg+xml" href="/favicon-sweet.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sweet &amp; Coffee Week">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.sweetcoffeeweek.com.br/sweet-quest/">
+<meta property="og:title" content="Sweet Quest | Descubra o seu Sweet DNA">
+<meta property="og:description" content="Cinco lugares de Natal revelam o seu Sweet DNA e o seu próximo sabor. Jogue e compare com alguém.">
+<meta property="og:image" content="https://www.sweetcoffeeweek.com.br/sweet-quest/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="fontes/NexaSlabBlack.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="arte/viva-rosto.webp" as="image">
+<link rel="preload" href="arte/viva-roupa-roxo.webp" as="image">
+<link rel="preload" href="arte/peca-pe.webp" as="image">
+<link rel="preload" href="arte/peca-tampa.webp" as="image">
+<link rel="preload" href="arte/sabor-caja.webp" as="image">
+<link rel="preload" href="arte/comida-chocolates.webp" as="image">
+<link rel="preload" href="arte/comida-cafes.webp" as="image">
+<link rel="preload" href="arte/comida-croissants.webp" as="image">
+<link rel="preload" href="arte/comida-gelatos.webp" as="image">
+<link rel="preload" href="arte/solto-morango.webp" as="image">
+<link rel="preload" href="arte/solto-pistache.webp" as="image">
+<link rel="preload" href="arte/solto-frutas.webp" as="image">
+<link rel="preload" href="arte/solto-coco.webp" as="image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+<main id="jogo">
+  <section class="cena" id="abertura" data-ativa></section>
+  <section class="cena ask" id="p1"></section>
+  <section class="cena ask" id="p2"></section>
+  <section class="cena ask" id="p3"></section>
+  <section class="cena ask" id="p4"></section>
+  <section class="cena ask" id="p5"></section>
+  <section class="cena ask" id="p6"></section>
+  <section class="cena ask" id="p7"></section>
+  <section class="cena ask" id="p8"></section>
+  <section class="cena ask" id="p9"></section>
+  <section class="cena ask" id="evita"></section>
+  <section class="cena ask" id="p10"></section>
+  <section class="cena ask" id="p11"></section>
+  <section class="cena ask" id="p12"></section>
+  <section class="cena" id="mapa"></section>
+  <section class="cena ask ficha" id="nome"></section>
+  <section class="cena" id="resultado">
+    <canvas class="fita" aria-hidden="true"></canvas><div class="segs" role="img" aria-label="Cartão 1 de 3"><i class="foi"></i><i></i><i></i></div>
+    <div class="texto"><span class="letra" role="img" aria-label="Sweet & Coffee Week"></span><p class="rotulo"></p><h1 tabindex="-1"><span></span> <small></small></h1><p class="frase"></p><p class="so-leitor"></p></div>
+    <button id="tampa"><small>Seu próximo sabor</small><b>Toque na tampa</b></button>
+    <div class="acoes"><button class="botao mostrar" id="mostrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500V4M7 8.500 12 3.500l5 5M5 13v7h14v-7"/></svg><span>Compartilhar</span></button><button class="simples seguir">Continuar</button></div>
+  </section>
+  <section class="cena cartaz" id="mutacao"><canvas class="fita" aria-hidden="true"></canvas><div class="barra"><div class="segs" role="img" aria-label="Cartão 2 de 3"><i class="foi"></i><i class="foi"></i><i></i></div></div><div class="texto"><span class="letra" role="img" aria-label="Sweet & Coffee Week"></span><p class="rotulo"></p><h1 tabindex="-1"></h1><p class="saiu"></p></div><div class="faixa"></div><div class="acoes"><button class="botao mostrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500V4M7 8.500 12 3.500l5 5M5 13v7h14v-7"/></svg><span>Compartilhar</span></button><button class="simples seguir">Continuar</button></div></section>
+  <section class="cena cartaz" id="par"><canvas class="fita" aria-hidden="true"></canvas><div class="barra"><div class="segs" role="img" aria-label="Cartão 3 de 3"><i class="foi"></i><i class="foi"></i><i class="foi"></i></div></div><div class="texto"><span class="letra" role="img" aria-label="Sweet & Coffee Week"></span><p class="rotulo">Combina com quem tirou</p><h1 tabindex="-1"></h1><p class="porque"></p></div><div class="faixa"></div><div class="alerta"><div class="balao"><p></p></div></div><div class="acoes"><button class="botao" id="comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h15M15 4.500l4 4-4 4M20 15.500H5M9 11.500l-4 4 4 4"/></svg><span>Comparar</span></button><button class="simples seguir">Continuar</button></div></section>
+  <section class="cena cartaz" id="dupla"><canvas class="fita" aria-hidden="true"></canvas><div class="barra"></div><div class="texto"><span class="letra" role="img" aria-label="Sweet & Coffee Week"></span><p class="rotulo"></p><h1 tabindex="-1"></h1><div class="legenda"></div><p class="so-leitor"></p></div><div class="acoes"><button class="botao mostrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500V4M7 8.500 12 3.500l5 5M5 13v7h14v-7"/></svg><span>Compartilhar</span></button><button class="simples seguir">Continuar</button></div></section>
+  <section class="cena" id="sorteio"></section>
+  <section class="cena ask ficha" id="dados"></section>
+  <section class="cena ask ficha" id="voce"></section>
+  <section class="cena" id="fim"></section>
+  <footer id="pe" inert><canvas class="fita" aria-hidden="true"></canvas><div class="linha"><button class="outro" aria-pressed="false">Outros</button><input class="qual" type="text" maxlength="60" placeholder="Conta qual" aria-label="Qual?" tabindex="-1"><button class="botao segue" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500"/></svg><span>Continuar</span></button></div></footer>
+</main>
+<div id="bolha" aria-hidden="true"></div>
+<div class="cortina" id="cortina" aria-hidden="true"><div class="miolo"></div></div>
+<div class="folha" id="folha" role="dialog" aria-modal="true" aria-label="Sua imagem para os stories" inert><div class="corpo"><img alt="Sua imagem para os stories"><p>Toque e segure na imagem para guardar no celular. No computador, use o botão direito.</p><button class="botao" id="fechar"><span>Fechar</span></button></div></div>
+<div class="folha" id="troca" role="dialog" aria-modal="true" aria-label="Comparar com alguém" inert><div class="corpo"><button class="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2>Compare com alguém</h2><p>Mande o seu código. Quem já jogou vê a dupla na hora.</p><b id="codigo"></b><button class="botao" id="manda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500"/></svg><span>Mandar meu código</span></button><form novalidate><p>Recebeu o código de alguém?</p><div class="dupla"><input id="t-nome" type="text" maxlength="24" placeholder="Nome" aria-label="Nome de quem mandou" autocomplete="off"><input id="t-codigo" type="text" maxlength="7" placeholder="Código" aria-label="Código" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="erro" role="alert"></p><div class="fecho"><button class="botao" type="submit"><span>Ver a dupla</span></button><button class="simples" type="button" id="coma">Testar com a Eline</button></div></form></div></div>
+<div class="vire"><b>Vire o celular</b><p>A sua fita é comprida e só cabe em pé.</p></div>
+<p class="so-leitor" id="aviso" role="status"></p>
+<script src="fita.js"></script>
+<script src="leitura.js"></script>
+<script src="falas.js"></script>
+<script src="viva-dados.js"></script>
+<script src="viva.js"></script>
+<script src="dna.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

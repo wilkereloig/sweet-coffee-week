@@ -166,6 +166,7 @@
     {"source": "/carolidouces", "destination": "/cartoon/combos/caroli-douces", "permanent": true},
     {"source": "/padoca", "destination": "/cartoon/combos/padoca-do-bosque", "permanent": true},
     {"source": "/omaestrocafe", "destination": "/cartoon/combos/o-maestro-cafe", "permanent": true},
+    {"source": "/sweet-quest", "destination": "/sweet-quest/", "permanent": false},
     {
       "source": "/organizacao",
       "destination": "/painel/",

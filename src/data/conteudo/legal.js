@@ -22,7 +22,7 @@ import { RESPONSAVEL, CONTATO_EMAIL, PRIVACIDADE_MAILTO, IMAGEM_MAILTO } from '.
 import { VALIDADE_DIAS } from '../../lib/consentimento'
 import { GA_ID } from '../../lib/analytics'
 
-export const ATUALIZADO_EM = '13 de outubro de 2026'
+export const ATUALIZADO_EM = '29 de dezembro de 2026'
 
 const CANAL = `[${CONTATO_EMAIL}](${PRIVACIDADE_MAILTO})`
 const CANAL_IMAGEM = `[${CONTATO_EMAIL}](${IMAGEM_MAILTO})`
@@ -67,6 +67,7 @@ export const DOCUMENTOS = {
           '**Formulário de Apoio.** Nome, empresa ou marca, e-mail e/ou WhatsApp, segmento, tipo de apoio e mensagem, usados para analisar a proposta e falar com você sobre ela.',
           '**Interesse em participar (/quero-participar).** Nome, WhatsApp, e-mail, nome do estabelecimento, tipo de negócio, Instagram e cidade, usados para analisar o interesse em participar e falar com você sobre as próximas edições. Enviar o formulário não garante vaga.',
           '**Mapa da Doçura e Caça aos Carimbos (edição Cartoon).** Apelido, e-mail, WhatsApp (opcional), a escolha de aparecer no ranking e os carimbos: casa, unidade, hora, a distância em metros entre o celular e a unidade e a margem de erro do GPS no momento da leitura do QR. **A localização do celular é usada só nesse momento e não é guardada**: o servidor calcula a distância, guarda esse número e descarta a posição. O mesmo vale para o pedido de revisão de presença (motivo, distância, margem, a nota opcional que você escrever e a decisão da organização). Usamos esses dados para contar as casas e os carimbos, confirmar e recuperar o mapa por e-mail (códigos de 6 dígitos que valem 10 minutos e ficam guardados só de forma embaralhada, como a chave do mapa), conferir fraude, apurar os vouchers e o prêmio final e avisar quem ganhar. Para limitar abuso na criação de mapas e nos pedidos de código, guardamos uma versão embaralhada do endereço IP (nunca o endereço em si), só para contar pedidos nos últimos minutos. Ela é descartada depois de 2 dias, quando o sistema registra o próximo pedido; sem pedidos novos, pode ficar guardada um pouco além disso. O ranking público mostra só o apelido, as casas e os carimbos extras, e só de quem marcou que quer aparecer; e-mail e WhatsApp nunca aparecem. Se você criar ou entrar num grupo de amigos, os integrantes veem o seu apelido e o seu progresso (você aceita isso ao entrar), e guardamos o apelido, o e-mail do integrante e as casas da rota do grupo. Se ativar os avisos no celular, guardamos a assinatura do seu navegador para a organização poder enviá-los. Se você for selecionado para um voucher ou para o prêmio final, guardamos o registro dele (apelido e e-mail) para entregar e conferir; o WhatsApp do mapa, se você informou, fica só no mapa e some quando você o apaga. O mapa não tem senha: uma chave fica guardada no seu navegador e no link pessoal, que funciona como senha. Você apaga o mapa quando quiser, em Mapa › Carimbos › Apagar meu mapa; isso apaga o mapa, os carimbos, os pedidos de revisão e os avisos. Se era o seu último mapa com esse e-mail, você também sai dos grupos: o registro de integrante (e-mail e apelido) é apagado e a rota que você adicionou fica no grupo, sem o seu nome. A sua avaliação dos combos e o registro de um prêmio já sorteado não são apagados com o mapa; para pedir a retirada, fale com a organização. As regras da ação estão no regulamento da edição.',
+          '**Sweet Quest (/sweet-quest).** O jogo é uma pesquisa para o Guia da Doçura. Ao ver o resultado, as respostas são gravadas sem nome nem contato. Quem quiser entrar no sorteio envia nome, e-mail, cidade e faixa de idade e, se quiser, bairro, gênero, Instagram e uma frase. Esse cadastro fica ligado às respostas e é usado para o sorteio e para a pesquisa. Novidades do festival, só para quem marcar que quer receber. **A resposta sobre restrição alimentar entra só na contagem geral**: não é gravada com as outras respostas nem com o cadastro.',
           '**Análise de acesso.** Para saber quantas pessoas visitam o site e quais páginas funcionam melhor, usamos o Google Analytics, com base no legítimo interesse do festival em medir a própria audiência. Ele registra as páginas visitadas, o título da página e dados técnicos do navegador e do dispositivo, com um identificador guardado em cookie. Mandamos o endereço reduzido à página (sem parâmetros que possam conter dados digitados) e nenhum conteúdo de formulário. Os recursos de anúncios e de personalização ficam desligados. Você pode recusar no aviso ou em “Preferências de cookies”, no rodapé; navegadores com o sinal Global Privacy Control ligado já chegam com a medição recusada.',
           '**Proteção contra abuso.** Os formulários passam por verificações automáticas antes de gravar: um campo escondido que só robôs preenchem e um tempo mínimo de preenchimento. No formulário de interesse em participar, a página também carrega a verificação Turnstile, da Cloudflare. Tentativas bloqueadas podem gerar um registro técnico com o endereço IP no serviço que recebe os envios.',
         ],
@@ -114,6 +115,7 @@ export const DOCUMENTOS = {
         blocos: [
           'Os dados dos formulários ficam guardados enquanto forem necessários para responder, analisar a proposta ou acompanhar o interesse de participação nas próximas edições, e pelo tempo que alguma obrigação legal exigir.',
           'Os dados do mapa da Caça aos Carimbos (apelido, e-mail, WhatsApp, carimbos, pedidos de revisão, grupos, avisos e registros de prêmio) ficam guardados enquanto a ação e a conferência dos ganhadores estiverem em andamento. **O prazo de guarda depois do festival ainda não foi definido** e será informado pela organização no regulamento da Caça aos Carimbos, antes de os dados serem apagados.',
+          'O cadastro do Sweet Quest é apagado automaticamente seis meses depois da participação. As respostas, a cidade e a faixa de idade ficam, sem nome nem contato.',
           `A sua escolha sobre cookies vale por ${VALIDADE_DIAS} dias; depois disso o aviso volta a perguntar.`,
         ],
       },
@@ -164,7 +166,7 @@ export const DOCUMENTOS = {
   cookies: {
     titulo: 'Política de Cookies',
     resumo: [
-      'O site guarda poucas coisas no seu navegador: a sua escolha sobre cookies, o login do Painel SCW (só para quem entra nele) e os cookies do Google Analytics, que medem as visitas.',
+      'O site guarda poucas coisas no seu navegador: a sua escolha sobre cookies, o ponto em que você parou no Sweet Quest (só para quem joga), o login do Painel SCW (só para quem entra nele) e os cookies do Google Analytics, que medem as visitas.',
       'A medição vem ligada e não é usada para anúncios. Você pode recusar com um clique e mudar de ideia quando quiser.',
     ],
     secoes: [
@@ -193,6 +195,8 @@ export const DOCUMENTOS = {
               colunas: ['Nome', 'Tecnologia', 'Fornecedor', 'Para que serve', 'Categoria', 'Quando é criado', 'Duração'],
               linhas: [
                 ['scw_privacidade', 'localStorage', 'Sweet & Coffee Week', 'Lembrar a sua escolha sobre cookies', 'Funcionamento', 'Quando você responde ao aviso ou salva as preferências', `${VALIDADE_DIAS} dias`],
+                ['sweet-quest', 'localStorage', 'Sweet & Coffee Week', 'Continuar o jogo Sweet Quest de onde você parou', 'Funcionamento', 'Só ao responder o jogo', 'Vale por 7 dias'],
+                ['sweet-quest-envio', 'localStorage', 'Sweet & Coffee Week', 'Guardar as respostas do jogo, sem nome, quando a internet falha', 'Funcionamento', 'Ao ver o resultado do jogo', 'Até o envio dar certo'],
                 ['scw_org, scw_org_conta', 'sessionStorage', 'Sweet & Coffee Week', 'Manter o login da organização no Painel SCW', 'Funcionamento', 'Só ao entrar no painel', 'Até fechar a aba'],
                 ['scw_marca', 'sessionStorage', 'Sweet & Coffee Week', 'Manter o login da marca participante no Painel SCW', 'Funcionamento', 'Só ao entrar no painel', 'Até fechar a aba'],
                 ['_ga', 'Cookie', 'Google (Google Analytics)', 'Distinguir visitantes para contar visitas', 'Análise', 'Na visita, se a análise não foi recusada', DURACAO_GA],
