@@ -77,7 +77,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   /* A cena que volta para um momento anterior não anda de trás para a frente: o quadro de agora some por cima do novo. */
   const dissolve = () => { const capa = tela.cloneNode(); capa.getContext('2d').drawImage(tela, 0, 0); caixa.append(capa); capa.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in-out', fill: 'forwards' }).finished.finally(() => capa.remove()) }
   const quadro = agora => {
-    if (celular && T > acordou + cena.DUR + (cena.descanso ?? DESCANSO) && !quieta) descansa()
+    if (celular && T > acordou + cena.DUR + (cena.descanso ?? DESCANSO) && !quieta && (cena.podeDescansar?.(T) ?? true)) descansa()
     if (fim || quieta || !vista || presa()) { rodando = false; return }
     const d = Math.min(0.1, (agora - antes) / 1000); ritmo += (Math.min(200, agora - antes) - ritmo) * 0.1; relogio += (agora - antes) / 1000; antes = agora
     const foi = t; t = cena.segue ? cena.segue(t, d) : t + d; n++
