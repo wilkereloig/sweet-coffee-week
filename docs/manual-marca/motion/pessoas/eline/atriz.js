@@ -65,7 +65,8 @@ function atrizEline(pai, { k = .78, roupa = ['blazer'], cabelo = 'coque' } = {})
     naEscala(.78125 * .59, () => {
       const c = P.boca.parentNode, L = '#CB5B63', E = '#A33D4C', F = '#4A1420', poe = () => { const g = G1(null); P.boca.after(g); return g; };
       morde = poe(); forma(morde, 'M322 678C322 640 350 626 380 634C414 624 448 640 454 676C456 718 424 742 386 742C348 742 322 718 322 678Z', L); forma(morde, 'M322 678C322 640 350 626 380 634C414 624 448 640 454 676C430 660 346 660 322 678Z', E); { const d = 'M340 682C342 656 362 650 384 652C412 648 434 658 437 681C437 708 414 722 387 722C360 722 340 708 340 682Z'; forma(morde, d, F); const q = recorte(morde, d); forma(q, 'M330 640H450V664C420 672 360 672 330 666Z', '#FFF8EF'); forma(q, oval(388, 726, 40, 20), '#C4505A'); }
-      riso = poe(); risoEline(riso);
+      riso = poe(); forma(riso, 'M298 654C330 642 352 648 374 654C402 647 442 648 488 640C480 704 438 748 388 750C340 750 306 708 298 654Z', L); forma(riso, 'M298 654C330 642 352 648 374 654C402 647 442 648 488 640C484 660 476 668 466 672C420 684 350 686 316 678C306 672 300 664 298 654Z', E); { const d = 'M316 664C352 668 420 668 470 655C458 702 426 727 388 728C350 728 324 704 316 664Z'; forma(riso, d, F); const q = recorte(riso, d); forma(q, 'M300 640H490V676C440 696 350 698 312 688Z', '#FFF8EF'); forma(q, oval(388, 734, 46, 22), '#C4505A'); }
+      acabaRiso(riso);
     });
   });
   retocaEline(P, k, roupa[0] === 'blazer' ? 46 : undefined); // a gola alta do blazer já chega perto do queixo
@@ -78,7 +79,7 @@ function atrizEline(pai, { k = .78, roupa = ['blazer'], cabelo = 'coque' } = {})
       const face = (n, a = 1, x = 0, y = 0, r = '') => tr(n, `translate(${f(dx * a + x)} ${f(dyF * a + y)})${r}`); for (const id in OLHO) { face(P[id]); tr(OLHO[id].iris, `translate(${f(ir[0])} ${f(ir[1])})`); }
       face(P.nariz, 1.35); mostra(bo, !qual); mostra(morde, qual === 'morde'); mostra(riso, qual === 'riso'); boca(S);
       face(bo, 1.1, 5 * masc * mj - 5 * duvida, 5 * masc * Math.abs(mj), ` translate(384 684) scale(${(1 - .16 * masc - .09 * masc * mj - .08 * duvida).toFixed(3)} ${(1 + .1 * masc * mj).toFixed(3)}) rotate(${(4 * duvida).toFixed(1)}) translate(-384 -684)`); const ab = ` translate(386 684) scale(${(.5 + .5 * abre).toFixed(3)}) translate(-386 -684)`; face(morde, 1.1, 0, 0, ab); face(riso, 1.1);
-      face(P.pinta, 1.1, 3 * S, -4 * S); face(covinha, 1, 5 * S, -6 * S); face(queixo, 1, 0, 2 * S + (qual === 'morde' ? 12 : 0) + 4 * masc * Math.abs(mj));
+      face(P.pinta, 1.1, 3 * S, -4 * S); face(covinha, 1, 5 * S, -6 * S); face(queixo, 1, 0, 2 * S + (qual === 'riso' ? 16 : 0) + (qual === 'morde' ? 12 : 0) + 4 * masc * Math.abs(mj));
       tr(sD, `translate(${f(dx)} ${f(dyF - so - 13 * duvida)}) rotate(${(-4 * duvida).toFixed(1)} 480 405)`); tr(sE, `translate(${f(dx)} ${f(dyF - so + 6 * duvida)}) rotate(${(5 * duvida).toFixed(1)} 280 412)`);
     },
     vivo(t, o = {}, ...L) { this.por({ ...o, fecha: Math.max(o.fecha || 0, pisca(t, ...L)) }); } };
