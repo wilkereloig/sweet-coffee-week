@@ -68,7 +68,7 @@ function risoEline(pai) {
   forma(bc, dd + 'Z', '#FFF6EA'); const dentes = recorte(bc, dd + 'Z');
   for (let i = 1; i < T.length - 1; i++) { const A = pe(T[i]), c = em(meio, T[i]); risco(dentes, `M${f(A[0])} ${f(A[1])}L${f(A[0] + (c[0] - A[0]) * .46)} ${f(A[1] + (c[1] - A[1]) * .46)}`, '#D3B49C', 1.4); }
   forma(dentes, fecha(meio.map(([x, y]) => [x, y - 5]), volta(meio.map(([x, y], i) => [x, y + (i && i < 7 ? 4 : 0)]))), FIO, { opacity: .15 });
-  mancha(dentes, 318, 672, 18, 16, '#7A3A30', .4); mancha(dentes, 470, 662, 24, 20, '#7A3A30', .48);
+  [[300, 668, 26, .2], [308, 668, 30, .14], [488, 656, 30, .24], [482, 660, 40, .16]].forEach(([cx, cy, r, o]) => el(dentes, 'circle', { cx, cy, r, fill: '#7A3A30', opacity: o })); // os cantos da boca, lisos
   risco2(pai, [[297, 655], ...meio.slice(1, -1), [494, 645]], 2.8, FIO, q => .4 + .6 * seno(q)); risco2(pai, dentro.slice(1, -1), 2.4, '#8E3340', seno, .6);
   risco2(pai, [.36, .45, .54, .63].map(t => { const c = em(dentro, t), d = em(baixo, t); return [c[0] + (d[0] - c[0]) * .4, c[1] + (d[1] - c[1]) * .43]; }), 6.5, '#F0A8A4', seno, .75);
 }
