@@ -183,12 +183,6 @@
   .scw-raiz .pp-contato-assuntos button:nth-child(2)::before { opacity: 0; }
   .scw-raiz .pp-contato-assuntos button { font-size: 19px; }
   .scw-raiz .pp-contato-form textarea { min-height: 88px; height: 100px; }
-  .scw-raiz .pp-contato .scw-f2 { padding-block: 10px 8px; }
-  .scw-raiz .pp-contato .scw-f2 .scw-f2__logo { width: 132px; margin-bottom: 6px; }
-  .scw-raiz .pp-contato .scw-f2 .scw-f2__titulo { margin-bottom: 6px; font-size: 22px; }
-  .scw-raiz .pp-contato .scw-f2 .scw-f2__contato { margin-top: 8px; }
-  .scw-raiz .pp-contato .scw-f2 .scw-f2__lead { line-height: 1.32; }
-  .scw-raiz .pp-contato .scw-f2 .scw-f2__numeros { margin-block: 10px; }
 }
 /* Tablet em pé: o painel tem largura para duas colunas e o formulário também. */
 @media (min-width: 600px) and (max-width: 900px) {

@@ -92,8 +92,6 @@
   .scw-raiz .hm-porta .scw-bt .ic-duplo { display: none; }
 
   /* ---- F2 Experience */
-  .scw-raiz .hm .scw-f2 { padding: var(--bloco) var(--scw-trilho); }
-  .scw-raiz .hm .scw-f2__lead { text-wrap: balance; }
 }
 /* Tablet em pé */
 @media (min-width: 701px) and (max-width: 900px) {

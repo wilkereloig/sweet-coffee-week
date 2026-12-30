@@ -1,9 +1,10 @@
 /*
  * QUEM REALIZA — a F2 Experience (Wilker, 15/12/2026): deixar claro que a
  * conversa é com a realizadora do festival. Fatos do site da F2
- * (f2experience.com.br, conferido em 15/12/2026) e do acervo do festival.
+ * (f2experience.com.br, conferido em 15/12/2026; a frase é a do site novo dela, 29/12/2026) e do acervo do festival.
  */
 export const REALIZADORA = {
+  frase: ['Você sonha.', 'A F2 realiza.'],
   titulo: ['Quem faz o festival é a ', 'F2 Experience', '.'],
   texto: 'Agência de live marketing, a F2 cria eventos, ativações e experiências de marca desde 2004. Realiza o Sweet & Coffee Week desde a primeira edição, em 2016, com a curadoria da Eline Eulália, que idealizou o festival.',
   contato: 'Toda mensagem enviada por este site chega à equipe da F2.',
