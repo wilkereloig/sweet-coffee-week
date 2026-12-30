@@ -41,10 +41,11 @@
   .gb-abre[data-linhas="2"] h1 { white-space: nowrap; }
   .gb-abre[data-linhas="2"] h1 span:not(:last-child) { display: inline; }
   .gb-abre[data-linhas="2"] .gb-abre__acao p span { display: none; }
-  .gb-abre[data-linhas="2"] .gb-abre__pausa { top: 10px; }
+  .gb-abre[data-linhas="2"] .gb-logo { top: 14px; height: 22px; }
+  .gb-abre[data-linhas="2"] .gb-abre__pausa { top: calc(var(--mesa) - 54px); right: calc(var(--g) - 12px); }
   /* A marca pequena no alto: o título e a cena começam logo abaixo dela. */
   body.route-guia .scw-header:not(.scw-header--so-acesso) .scw-header__linha { padding-top: 12px; }
-  body.route-guia .scw-marca img { height: 46px; }
+  body.route-guia .scw-marca img, body.route-guia .scw-raiz .pp-cab .scw-marca img { height: 46px; }
 }
 /* O aviso de cookies nunca cobre os botões; no computador ele empurrava a seta para cima deles. */
 @media (max-width: 900px) { body:has(.cookie-consent) .gb-abre__acao p { display: none; } }
