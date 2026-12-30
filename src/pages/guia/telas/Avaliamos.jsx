@@ -5,7 +5,7 @@ import IconeSCW from '../../../components/IconeSCW'
 import { AVALIAMOS as T, SELOS } from '../../../data/conteudo/guiaApp'
 import { Acao, CHOCO, DET } from '../partes'
 import { Lugar } from '../Lugar'
-import { Rosquinhas } from '../Rosquinhas'
+import { Estrelas } from '../Estrelas'
 
 const Resposta = ({ titulo, texto, className, children }) => <section className={className}><h2>{titulo}</h2>{texto && <p>{texto}</p>}{children}</section>
 
@@ -23,7 +23,7 @@ export default function Avaliamos() {
         <Resposta {...T.pagam} className="is-largo gd-avalia__pagam" />
         <Resposta {...T.ano} />
         <Resposta {...T.fora} />
-        <Resposta {...T.nota} className="is-largo gd-avalia__rosq"><Rosquinhas nota={5} tamanho={44} /></Resposta>
+        <Resposta {...T.nota} className="is-largo gd-avalia__nota"><Estrelas nota={5} tamanho={44} /></Resposta>
         <Resposta titulo={T.selos.titulo} className="is-largo">
           <ul className="gd-avalia__selos">{SELOS.map((s) => <li key={s.id}><IconeSCW nome={s.desenho} cor={CHOCO} cor2={DET} tamanho={44} /><h3>{s.nome}</h3><p>{s.texto}</p></li>)}</ul>
           <p className="gd-meta">{T.selos.nota}</p>

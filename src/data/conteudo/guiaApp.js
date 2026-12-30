@@ -1,6 +1,6 @@
 /* GUIA DA DOÇURA como app (`/guia-da-docura?demo`): os textos das telas. A página pública
    de antes da primeira casa tem os dela em guia.js.
-   Palavras do Guia: a casa "passa na prova"; o público "avalia", com rosquinhas, nunca "vota"; "carimbo" é digital, nunca cartela de papel;
+   Palavras do Guia: a casa "passa na prova"; o público "avalia", com estrelas, nunca "vota"; "carimbo" é digital, nunca cartela de papel;
    "assina" aparece sempre junto de "passou na prova". Regra comercial (preço, contrato,
    cotas) nunca entra aqui: o repositório é público. */
 const plural = (n, um, varios) => (n === 1 ? um : varios)
@@ -133,7 +133,7 @@ export const INICIO = {
   proxima: 'Próximas casas',
   roteiros: 'Roteiros para um dia',
   verTemporada: 'Ver tudo',
-  prova: { titulo: 'Toda casa daqui passou na prova.', texto: 'E as casas pagam para ficar. Veja quem prova, quem paga a conta e de onde vêm as rosquinhas.', botao: 'Como avaliamos' },
+  prova: { titulo: 'Toda casa daqui passou na prova.', texto: 'E as casas pagam para ficar. Veja quem prova, quem paga a conta e de onde vêm as estrelas.', botao: 'Como avaliamos' },
 }
 
 export const EXPLORAR = {
@@ -255,7 +255,7 @@ export const AVALIAMOS = {
   olha: { titulo: 'O que a gente olha', lista: [['coracao', 'Sabor'], ['folha', 'Ingrediente'], ['relogio', 'Constância'], ['atendimento', 'Atendimento'], ['casa', 'A casa']], nota: 'Lista de exemplo: quem define os critérios é a Eline.' },
   pagam: { titulo: 'As casas pagam para ficar.', texto: 'A casa aprovada assina o Guia por um ano. Quem passa e não assina também fica de fora, então pode faltar aqui um lugar de que você gosta. A assinatura não muda o resultado da prova nem a ordem da lista.' },
   ano: { titulo: 'Todo ano, outra prova', texto: 'Antes de renovar, a casa é provada de novo. Se não passar, ou se não quiser continuar, a página sai do ar e o selo sai da loja.' },
-  nota: { titulo: 'De onde vêm as rosquinhas', texto: 'De quem foi. Quem decide a entrada é a prova; as rosquinhas são do público, e só avalia quem tem o carimbo da casa. A lista não tem ordem de nota.' },
+  nota: { titulo: 'De onde vêm as estrelas', texto: 'De quem foi. Quem decide a entrada é a prova; as estrelas são do público, e só avalia quem tem o carimbo da casa. A lista não tem ordem de nota.' },
   fora: { titulo: 'O que não entra', texto: 'Preço e horário, porque mudam. Confira com a casa antes de ir.' },
   selos: { titulo: 'O que cada selo diz', nota: 'Os selos descrevem a casa. Não são prêmio.' },
   convite: { titulo: 'Tem uma casa de doce, café ou bolo?', texto: 'Chame a gente para provar. Vale para o Rio Grande do Norte inteiro.', botao: 'Pedir a prova' },
@@ -318,13 +318,13 @@ export const AVAL = {
   folha: {
     titulo: (casa) => `${casa}: como foi?`,
     itens: 'O que você provou',
-    dica: 'Toque nas rosquinhas só do que provou.',
+    dica: 'Toque nas estrelas só do que provou.',
     casa: 'A casa',
     frase: 'Conte em uma frase',
     opcional: 'Se quiser.',
     exemplo: 'O que valeu a visita?',
     enviar: 'Avaliar',
-    falta: 'Dê pelo menos uma rosquinha para enviar.',
+    falta: 'Dê pelo menos uma estrela para enviar.',
     demo: 'Nesta demonstração, a avaliação fica só neste aparelho.',
     apagar: 'Apagar a minha avaliação',
   },

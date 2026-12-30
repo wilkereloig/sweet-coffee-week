@@ -1,5 +1,5 @@
 /* A logo do Guia da Doçura (Wilker, 30/12/2026): a rosquinha que é bússola. O granulado marca os pontos cardeais e a
-   agulha atravessa o furo; no letreiro ela é o "o" de Doçura. Contornos em logo.gerado.js (scripts/logos/guia.mjs), os
+   agulha atravessa o furo; na logo ela fica à esquerda do nome. Contornos em logo.gerado.js (scripts/logos/guia.mjs), os
    mesmos do desenho ilustrado. `pequeno` = menos de 40 px: menos granulado, agulha mais grossa. `escuro` = fundo escuro:
    a ponta norte clareia. A agulha gira por CSS (gd-logo__agulha, em scw-guia.css). */
 import React from 'react'
@@ -27,7 +27,7 @@ export function SimboloGuia({ tamanho = 32, pequeno = tamanho < 40, escuro = fal
   return <svg className={`gd-logo ${className}`.trim()} width={tamanho} height={tamanho} viewBox="-122 -122 244 244" {...(nome ? { role: 'img', 'aria-label': nome } : { 'aria-hidden': true })}><Rosquinha pequeno={pequeno} escuro={escuro} /></svg>
 }
 
-/** O letreiro com a rosquinha no lugar do "o". `linhas` = 1 (barra) ou 2 (assinatura, sempre à esquerda). A letra segue `color`. */
+/** A logo: o símbolo à esquerda e o nome. `linhas` = 1 (barra) ou 2 (assinatura, sempre à esquerda). A letra segue `color`. */
 export function LogoGuia({ linhas = 1, escuro = false, pequeno = linhas === 1, className = '' }) {
   const { caixa, letras, o: [x, y, k] } = linhas === 1 ? L.linha : L.duas
   return (

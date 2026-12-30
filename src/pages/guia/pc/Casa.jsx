@@ -6,7 +6,7 @@ import { APP, AVAL, CASA as T } from '../../../data/conteudo/guiaApp'
 import { rotaNoMapa, voltar } from '../nucleo'
 import { emTexto } from '../notas'
 import { Avaliacoes } from '../Avaliacoes'
-import { Nota, Rosquinhas } from '../Rosquinhas'
+import { Estrelas, Nota } from '../Estrelas'
 import { Acao, AcaoBt, Coracao, Ir, CHOCO, DET } from '../partes'
 import { comCasa, useFicha, Galeria, Compartilhar, Selos, QuePedir, DaEpoca, Perto } from '../casa'
 
@@ -36,12 +36,12 @@ export default comCasa(function Ficha({ casa, dados, endereco, lista, alternar, 
           <section><h2>{T.bom}</h2><p>{F.bom}</p>{F.alergia && <p className="gd-meta">{F.alergia}</p>}</section>
         </div>
         <aside>
-          <p className="gp-casa__nota" role="img" aria-label={AVAL.nota(emTexto(r.nota), r.pessoas)}><b>{emTexto(r.nota)}</b><span><Rosquinhas nota={r.nota} tamanho={26} /><small>{AVAL.pessoas(r.pessoas)}</small></span></p>
+          <p className="gp-casa__nota" role="img" aria-label={AVAL.nota(emTexto(r.nota), r.pessoas)}><b>{emTexto(r.nota)}</b><span><Estrelas nota={r.nota} tamanho={26} /><small>{AVAL.pessoas(r.pessoas)}</small></span></p>
           <p>{casa.endereco}, {casa.bairro}</p>
           <button type="button" className="gd-lk" onClick={() => F.exemplo('horario')}>{T.horario}</button>
           <Acao desenho="trajeto" href={rotaNoMapa([casa])} target="_blank" rel="noopener noreferrer">{T.chegar}</Acao>
           {casa.encomenda && <AcaoBt tipo="fio" desenho="caixa-bolo" onClick={() => F.exemplo('pedido')}>{T.pedido}</AcaoBt>}
-          <AcaoBt tipo="fio" desenho="donut" onClick={() => aoAvaliar(casa.id)}>{r.minha ? AVAL.mudar : AVAL.avaliar}</AcaoBt>
+          <AcaoBt tipo="fio" desenho="estrela" onClick={() => aoAvaliar(casa.id)}>{r.minha ? AVAL.mudar : AVAL.avaliar}</AcaoBt>
           <div className="gp-casa__links">
             <button type="button" className="gd-lk" onClick={() => F.exemplo('instagram')}><IconeSCW nome="instagram" cor={CHOCO} cor2={DET} tamanho={22} />{T.instagram}</button>
             <Compartilhar casa={casa} />

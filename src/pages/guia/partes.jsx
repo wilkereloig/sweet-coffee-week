@@ -1,7 +1,7 @@
 /* Peças do Guia usadas por mais de uma tela: link interno, botão, coração, cartão da casa, caminho do roteiro e folha. */
 import React from 'react'
 import { useAvaliacoes } from './notas'
-import { Nota } from './Rosquinhas'
+import { Nota } from './Estrelas'
 import IconeSCW from '../../components/IconeSCW'
 import { Botao } from '../../components/Botao'
 import { APP } from '../../data/conteudo/guiaApp'

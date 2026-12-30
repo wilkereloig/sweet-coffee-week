@@ -9,7 +9,7 @@ import { useMidia } from '../../components/blocos/useMidia'
 import { APP, DEMO } from '../../data/conteudo/guiaApp'
 import { useEndereco, useLista, gravarFiltro, link, telaPronta, BASE } from './nucleo'
 import { DET, Folha, Ir } from './partes'
-import { DesenhoDasRosquinhas } from './Rosquinhas'
+import { DesenhoDasEstrelas } from './Estrelas'
 import { FolhaAvaliar } from './Avaliacoes'
 import { FolhaCarimbar } from './Carimbar'
 import './icones'
@@ -84,7 +84,7 @@ export default function AppGuia({ dados, navigate }) {
   const Casca = pc ? Computador : Celular
   return (
     <div className={`gd ${pc ? 'gp' : 'gc'} gd--${tela}`}>
-      <DesenhoDasRosquinhas />
+      <DesenhoDasEstrelas />
       <div className="gd-demo">
         <p>{pc ? DEMO.faixa : DEMO.curta}</p>
         <button type="button" onClick={() => setFolha({ telas: true })}>{pc ? DEMO.telas : DEMO.telasCurto}</button>

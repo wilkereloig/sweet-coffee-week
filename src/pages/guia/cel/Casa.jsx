@@ -6,7 +6,7 @@ import { APP, AVAL, CASA as T } from '../../../data/conteudo/guiaApp'
 import { rotaNoMapa, voltar } from '../nucleo'
 import { emTexto } from '../notas'
 import { Avaliacoes } from '../Avaliacoes'
-import { Rosquinhas } from '../Rosquinhas'
+import { Estrelas } from '../Estrelas'
 import { Acao, AcaoBt, Coracao, Ir, CHOCO, DET } from '../partes'
 import { comCasa, useFicha, Galeria, Compartilhar, Selos, QuePedir, DaEpoca, Perto } from '../casa'
 
@@ -25,7 +25,7 @@ export default comCasa(function Ficha({ casa, dados, endereco, lista, alternar, 
       <div className="gc-casa__folha">
         <h1>{casa.nome}</h1>
         <p className="gd-meta">{T.de(casa.tipo, casa.bairro, casa.cidade)}</p>
-        <a className="gc-casa__nota" href="#avaliacoes" aria-label={AVAL.nota(emTexto(r.nota), r.pessoas)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); document.getElementById('avaliacoes').scrollIntoView({ behavior: 'smooth' }) }}><b>{emTexto(r.nota)}</b><Rosquinhas nota={r.nota} tamanho={24} /><span>{AVAL.pessoas(r.pessoas)}</span></a>
+        <a className="gc-casa__nota" href="#avaliacoes" aria-label={AVAL.nota(emTexto(r.nota), r.pessoas)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); document.getElementById('avaliacoes').scrollIntoView({ behavior: 'smooth' }) }}><b>{emTexto(r.nota)}</b><Estrelas nota={r.nota} tamanho={24} /><span>{AVAL.pessoas(r.pessoas)}</span></a>
         <Selos casa={casa} />
 
         <section className="gc-casa__porque">
@@ -60,7 +60,7 @@ export default comCasa(function Ficha({ casa, dados, endereco, lista, alternar, 
       </div>
       <div className="gc-casa__acoes">
         <Acao desenho="trajeto" href={rotaNoMapa([casa])} target="_blank" rel="noopener noreferrer">{T.chegar}</Acao>
-        <AcaoBt tipo="fio" desenho="donut" onClick={() => aoAvaliar(casa.id)}>{AVAL.avaliar}</AcaoBt>
+        <AcaoBt tipo="fio" desenho="estrela" onClick={() => aoAvaliar(casa.id)}>{AVAL.avaliar}</AcaoBt>
       </div>
       {F.folha}
     </article>

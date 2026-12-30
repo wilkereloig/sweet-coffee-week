@@ -28,21 +28,27 @@ function simbolo({ norte = 'choco', simples = false, uma } = {}) {
   return `<g class="gd-logo__anel"><path fill="${COR.amarelo}" d="${D.massa}"/><path fill="${COR.magenta}" d="${D.cobertura}"/><g fill="${COR.creme}">${marcas.map((m) => pilula(m, simples ? 1.35 : 1.1)).join('')}</g></g>`
     + `<g class="gd-logo__agulha" transform="rotate(${RQ.giro})"><g fill="${N}" stroke="${N}" stroke-width="5" stroke-linejoin="round"><path d="${D.agulha(RQ.agulha - 3, w - 1)}"/><path fill="${Z}" transform="rotate(180)" d="${D.agulha(RQ.cauda - 3, w - 1)}"/></g><circle r="${simples ? 11 : 9.6}" fill="${COR.amarelo}"/></g>`
 }
-/** Letras em curvas; o "*" é o lugar da rosquinha. Devolve o desenho e a largura, na medida da fonte (1000 por linha). */
-const AJUSTE = { 'Gu': -6, 'D*': -14, '*ç': -14, 'ra': -8 }
-function letreiro(texto, { x = 0, y = 0, cor, opcoes, raio = 296 }) {
-  let X = x, s = '', o = ''
+/** Letras em curvas, na medida da fonte (1000 por linha). Devolve os contornos e a largura. */
+const AJUSTE = { 'Gu': -6, 'Do': -4, 'oç': -4, 'ra': -8 }
+function letreiro(texto, x = 0, y = 0) {
+  let X = x, s = ''
   ;[...texto].forEach((c, i) => {
     X += AJUSTE[texto[i - 1] + c] || 0
-    if (c === '*') { o = `<g transform="translate(${f(X + raio + 14)} ${f(y - 246)}) scale(${(raio / 100).toFixed(3)})">${simbolo(opcoes)}</g>`; X += raio * 2 + 28; return }
     const [d, w] = LETRAS[c]; if (d) s += `<path transform="translate(${f(X)} ${f(y)}) scale(1 -1)" d="${d}"/>`; X += w
   })
-  return { d: `<g fill="${cor}">${s}</g>${o}`, largura: X - x }
+  return { d: s, fim: X }
 }
 const svg = (caixa, miolo, titulo = 'Guia da Doçura') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caixa.map(f).join(' ')}" role="img" aria-label="${titulo}">${miolo}</svg>\n`
-/** Uma linha (barra do computador) e duas linhas (assinatura, sempre à esquerda). */
-function linha(cor, opcoes) { const a = letreiro('Guia da D*çura', { cor, opcoes, raio: 304 }); return [[30, -790, a.largura - 20, 1080], a.d] }
-function duas(cor, opcoes) { const a = letreiro('Guia da', { cor }), b = letreiro('D*çura', { y: 830, cor, opcoes, raio: 318 }); return [[30, -730, Math.max(a.largura, b.largura) - 20, 1830], a.d + b.d] }
+/** A logo: o símbolo à esquerda e o nome ao lado (Wilker, 30/12/2026). `raio` da rosquinha, `y` do centro dela; a caixa começa na borda da rosquinha.
+    Uma linha: o centro na meia altura das maiúsculas. Duas linhas: do alto do "G" à base do "D". */
+const conjunto = ({ raio, y, vao, linhas, alto, baixo }) => {
+  const L = linhas.map((t, i) => letreiro(t, raio + vao, i * 830)), fim = Math.max(...L.map((l) => l.fim)) - 20
+  return { caixa: [-raio, alto, f(fim + raio), baixo - alto], letras: L.map((l) => l.d).join(''), o: [0, y, raio / 100] }
+}
+const LINHA = conjunto({ raio: 470, y: -350, vao: 180, linhas: ['Guia da Doçura'], alto: -900, baixo: 270 })
+const DUAS = conjunto({ raio: 800, y: 55, vao: 250, linhas: ['Guia da', 'Doçura'], alto: -870, baixo: 1090 })
+const monta = (C, cor, opcoes) => [C.caixa, `<g fill="${cor}">${C.letras}</g><g transform="translate(${C.o[0]} ${C.o[1]}) scale(${C.o[2]})">${simbolo(opcoes)}</g>`]
+const linha = (cor, opcoes) => monta(LINHA, cor, opcoes), duas = (cor, opcoes) => monta(DUAS, cor, opcoes)
 
 mkdirSync(saida, { recursive: true })
 const claro = { norte: 'choco' }, escuro = { norte: 'creme' }, caixaS = [-122, -122, 244, 244]
@@ -51,10 +57,9 @@ grava('guia-simbolo', [caixaS, simbolo(claro)]); grava('guia-simbolo-escuro', [c
 grava('guia-simbolo-chocolate', [caixaS, simbolo({ uma: 'choco' })]); grava('guia-simbolo-creme', [caixaS, simbolo({ uma: 'creme' })])
 grava('guia-logo', duas(COR.choco, claro)); grava('guia-logo-escuro', duas(COR.creme, escuro)); grava('guia-logo-linha', linha(COR.choco, claro)); grava('guia-logo-linha-escuro', linha(COR.creme, escuro)); grava('guia-logo-linha-pequena', linha(COR.choco, { simples: true }))
 /* No site a logo entra como SVG vivo (a agulha gira): só os contornos, e quem dá a cor é src/pages/guia/Logo.jsx. */
-const { RQ } = D, junta = (texto, y0, raio, y = 0) => { const L = letreiro(texto, { y, cor: '#000', opcoes: {}, raio }), m = L.d.match(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)">/); return { letras: L.d.slice(L.d.indexOf('>') + 1, L.d.indexOf('</g>')), largura: L.largura, o: m && m.slice(1).map(Number) } }
-const a = junta('Guia da D*çura', 0, 304), b = junta('Guia da', 0, 0), c = junta('D*çura', 0, 318, 830)
+const { RQ } = D
 const noSite = { massa: D.massa, cobertura: D.cobertura, marcas: D.granulado.map((m) => pilula(m, 1.1)), marcasPequeno: D.granulado.filter((_, i) => i % 2 === 0).map((m) => pilula(m, 1.35)),
   norte: D.agulha(RQ.agulha - 3, RQ.larga - 1), sul: D.agulha(RQ.cauda - 3, RQ.larga - 1), nortePequeno: D.agulha(RQ.agulha - 3, 22), sulPequeno: D.agulha(RQ.cauda - 3, 22), giro: RQ.giro,
-  linha: { caixa: [30, -790, f(a.largura - 20), 1080], letras: a.letras, o: a.o }, duas: { caixa: [30, -730, f(Math.max(b.largura, c.largura) - 20), 1830], letras: b.letras + c.letras, o: c.o } }
+  linha: LINHA, duas: DUAS }
 writeFileSync(raiz + 'src/pages/guia/logo.gerado.js', `/* GERADO por scripts/logos/guia.mjs: nunca editar aqui. */\nexport const LOGO_GUIA = ${JSON.stringify(noSite)}\n`)
 console.log('logos em', saida)

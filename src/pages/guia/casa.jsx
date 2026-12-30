@@ -6,7 +6,7 @@ import { useMovimentoReduzido } from '../../hooks/useCrossfade'
 import { APP, CASA as T, DEMO, SELO, TEMPORADA } from '../../data/conteudo/guiaApp'
 import { distancia, temporadaDeHoje, diaMes, useCarimbos, dia } from './nucleo'
 import { useAvaliacoes } from './notas'
-import { Nota } from './Rosquinhas'
+import { Nota } from './Estrelas'
 import { AcaoBt, CartaoCasa, Folha, CHOCO, DET } from './partes'
 import Fora from './telas/Fora'
 

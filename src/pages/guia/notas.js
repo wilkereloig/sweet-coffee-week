@@ -1,4 +1,4 @@
-/* Avaliações do público no Guia (Wilker, 30/12/2026): a casa e cada item, de 1 a 5 rosquinhas. Só avalia quem tem o carimbo.
+/* Avaliações do público no Guia (Wilker, 30/12/2026): a casa e cada item, de 1 a 5 estrelas. Só avalia quem tem o carimbo.
    Na demonstração, a avaliação da pessoa fica neste aparelho e soma com as fictícias de guiaDemo.js. A nota nunca ordena lista (sem ranking). */
 import { AVAL } from '../../data/conteudo/guiaApp'
 import { guardada } from './nucleo'
