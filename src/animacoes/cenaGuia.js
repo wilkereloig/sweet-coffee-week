@@ -71,7 +71,7 @@ export function ligarCena(caixa, { importar, criar, aoTocar = () => {}, aoDesist
   const sai = () => { fim = true; livrou(); clearTimeout(k); io.disconnect(); casa.remove(); tela.remove(); delete caixa.dataset.pronta }
   const pinta = () => { if (palco && !fim) { cena.render(Math.min(t, cena.DUR), T); palco.pinta() } }
   /* Para de vez, com o desenho no lugar; o botão de pausa sai. */
-  const descansa = () => { quieta = true; aoTocar(false) }
+  const descansa = () => { pinta(); quieta = true; aoTocar(false) } // pinta antes: quando só respira, um quadro sim, um não
   /* Não deu conta no meio da história: a tela apaga e volta no último quadro, sem corte. */
   const desiste = () => { if (cena.segue) { sai(); aoTocar(false); aoDesistir(); return } descansa(); delete caixa.dataset.pronta; setTimeout(() => { if (fim) return; t = T = cena.DUR; pinta(); caixa.dataset.pronta = '' }, 460) }
   /* A cena que volta para um momento anterior não anda de trás para a frente: o quadro de agora some por cima do novo. */

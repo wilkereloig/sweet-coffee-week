@@ -63,7 +63,8 @@ export function ligarAbertura(caixa, nome, avisos, antes, quadro) {
       })()
       return {
         ...c, ...conta, DUR: c.DUR - de, pronta: () => { andando = true },
-        podeDescansar: (T) => (T + de) % 9 <= 7.2, // no celular, só congela fora da risada da Eline (provam.js)
+        // no celular, só congela fora da risada e das piscadas da Eline (os tempos estão em provam.js)
+        podeDescansar: (T) => { const p = (T + de + 2) % 6.7; return (T + de) % 9 <= 7.2 && Math.abs(p - 1.2) > 0.15 && Math.abs(p - 5) > 0.15 },
         render: (t, T) => { if (andando) c.B.mira = (c.B.mira || 0) + (alvo - (c.B.mira || 0)) * 0.07; c.render(t + de, T + de) },
       }
     },
