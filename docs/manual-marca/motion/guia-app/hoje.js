@@ -1,11 +1,12 @@
-// "O que vai ser hoje?": a abertura do Guia. O balcão fica; o cenário atrás dele e a peça na frente trocam. São dois grupos, um desenho cada:
+// "O que vai ser hoje?": a abertura do Guia. O cenário, o tampo do balcão (c.mesa, em bancada.js) e a peça na frente trocam. São dois grupos, um desenho cada:
 // hojeGuia = um cenário por tipo de casa (cenarios-hoje.js e doces.js, na mesma ordem); ocasiaoGuia = um por ocasião (ocasioes.js);
 // lugarGuia = os de uma tela só (lugares.js). opcoes.so = monta só o cenário desse número, parado nele: o topo da busca, Como avaliamos e a Temporada. O cenário que chega entra como cortina, com a borda de onda. As peças do balcão são de livro pop-up:
 // as de antes dobram no lugar, as novas levantam quando a cortina passa por elas; nada atravessa o título.
 // Sozinho, passa um por vez. A tela manda nele: valor(i) traz o tipo i e segura; valor({ passo: 1 ou -1 }) anda um; valor(-1) solta.
 // opcoes.avisa(i, claro) = qual tipo está na tela e se o fundo dele é claro; opcoes.calmo = troca direto, sem passar sozinho.
 // O que está preso ao teto começa na altura da imagem parada (FOTO) e vai para a da tela; opcoes.foto = fica na da imagem.
-// amplo = computador: o texto fica à esquerda e o lugar ocupa a parede toda. preso(k) = grupo que acompanha o teto quando a tela é mais alta
+// amplo = computador: o texto fica à esquerda e o lugar ocupa a parede toda. O título nunca passa por cima de desenho: no computador é a parede
+// à esquerda de x = -340, de y = -330 a -125 (o que fica no balcão ali é baixo, até 118); no celular, o alto à esquerda, até x = 2 e y = -210. c.k e c.kc = escala da peça (computador e celular). preso(k) = grupo que acompanha o teto quando a tela é mais alta
 // que o desenho (k = 1 encosta no teto; menos, sobe só um pouco).
 // cede (opcional) é chamada entre um cenário e outro, para a página responder durante a montagem.
 const hojeGuia = (svg, opcoes, cede) => cenariosGuia(svg, 'hoje', CENARIOS_GUIA, opcoes, cede), ocasiaoGuia = (svg, opcoes, cede) => cenariosGuia(svg, 'ocasiao', OCASIOES_GUIA, opcoes, cede), lugarGuia = (svg, opcoes, cede) => cenariosGuia(svg, 'lugar', LUGARES_GUIA, opcoes, cede);
@@ -14,10 +15,10 @@ async function cenariosGuia(svg, nome, TODOS, opcoes, cede) {
   const M = quadroGuia(svg, nome, opcoes), { cam } = M, N = LISTA.length, D = 1, FICA = 4.4, avisa = opcoes?.avisa || (() => {}), amplo = !!opcoes?.amplo, FOTO = amplo ? 60 : 40; let L = -356, W = 712, sobe = 0;
   const mede = (w, h) => { const q = enquadraGuia(nome, w, h, opcoes); L = q.e; W = w / q.s; sobe = Math.max(0, -q.t - 442); }; mede(svg.clientWidth || 600, svg.clientHeight || 600);
   const fundos = G1(cam), balcao = G1(cam), pertos = G1(cam), beira = `M0 -1010q15 13 0 26${'t0 26'.repeat(41)}H9000V-1010Z`;
-  forma(balcao, ret(-4000, 26, 8000, 3000), 'choco'); forma(balcao, ret(-4000, -14, 8000, 42), 'creme'); forma(balcao, ret(-4000, 20, 8000, 8), TOM.creme);
+  forma(balcao, ret(-4000, 26, 8000, 3000), 'choco');
   const C = []; for (const c of LISTA) {
-    const fora = G1(fundos); forma(fora, beira, 'creme', { transform: 'translate(-13 0)' }); forma(fora, beira, c.cor); const dentro = G1(recorte(fora, beira)), fundo = G1(dentro), perto = G1(pertos), presos = [], preso = q => { const n = G1(fundo); presos.push([n, q]); return n; }, move = c.monta(fundo, G1(perto, { transform: 'translate(0 -6)' }), { amplo, preso }), k = c.k || 1.45;
-    const pg = G1(pertos), so = G1(pg), pq = G1(pg); if (!c.semSombra) forma(so, oval(8, 3, 118, 12), TOM.creme); C.push({ fora, dentro, fundo, perto, presos, move, pg, peca: naEscala(k, () => c.peca(G1(pq, { transform: `scale(${k})` }))), x: amplo ? c.xa ?? c.x : c.x, claro: !!c.claro }); if (cede) await cede();
+    const fora = G1(fundos); forma(fora, beira, 'creme', { transform: 'translate(-13 0)' }); forma(fora, beira, c.cor); const dentro = G1(recorte(fora, beira)), fundo = G1(dentro), perto = G1(pertos), presos = [], preso = q => { const n = G1(fundo); presos.push([n, q]); return n; }, move = c.monta(fundo, G1(perto, { transform: 'translate(0 -6)' }), { amplo, preso }), k = (!amplo && c.kc) || c.k || 1.45; MESAS[c.mesa || 'lisa'](G1(dentro), amplo);
+    const pg = G1(pertos), so = G1(pg), pq = G1(pg); if (!c.semSombra) sombra(so, 8, 3, 118, 12); C.push({ fora, dentro, fundo, perto, presos, move, pg, peca: naEscala(k, () => c.peca(G1(pq, { transform: `scale(${k})` }))), x: amplo ? c.xa ?? c.x : c.x, claro: !!c.claro }); if (cede) await cede();
   }
   // quando a cortina, que vem do lado s, passa pelo ponto x (segundos desde o começo da troca)
   const passa = (x, s) => { const alvo = s > 0 ? 1 - (x - L) / W : (x - L) / W; let a = 0, b = 1; for (let i = 0; i < 9; i++) { const m = (a + b) / 2; suaviza(m) < alvo ? a = m : b = m; } return b * D; };

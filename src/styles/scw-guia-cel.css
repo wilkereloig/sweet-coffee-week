@@ -153,7 +153,7 @@
 }
 /* telefone baixo */
 @media (max-width: 599px) and (max-height: 700px) {
-  .gc .gc-abre h1 { top: 56px; font-size: 29px; }
+  .gc .gc-abre h1 { top: 49px; font-size: 28px; line-height: .94; }
   .gc .gc-abre__alto { top: 6px; }
 }
 /* telefone estreito */

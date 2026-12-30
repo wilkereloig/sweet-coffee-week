@@ -24,7 +24,8 @@
 .gp .gp-abre { display: grid; grid-template-rows: var(--linha, 540px) auto; align-content: start; min-height: min(var(--ut), 68vw + 142px); padding: 0 var(--g); }
 .gp .gp-abre .gd-abre__cena { height: clamp(360px, min(var(--ut) - 142px, 68vw), 1000px); }
 .gp .gp-abre .gd-cena__pausa { inset: auto auto 4px var(--g); }
-.gp .gp-abre h1 { position: relative; left: auto; align-self: end; max-width: 4.8em; margin-bottom: clamp(40px, 9svh, 110px); font-size: clamp(52px, min(7.5vw, 14svh), 160px); line-height: .92; }
+/* o título mora na parede limpa: entre o enfeite do teto (100 unidades do desenho) e as peças baixas do balcão (118) */
+.gp .gp-abre h1 { position: relative; left: auto; align-self: center; max-width: 4.8em; margin: calc(112 * var(--u, 1px)) 0 calc(132 * var(--u, 1px)); font-size: clamp(44px, min(7.3vw, calc(106 * var(--u, 1px))), 160px); line-height: .92; }
 .gp .gp-escolha { position: relative; z-index: 2; display: grid; grid-template-columns: 158px 1fr; gap: 20px; align-self: center; margin: 14px 0; }
 .gp .gp-tipos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0 4px; margin-right: -16px; }
 .gp .gp-tipos--ocasiao { grid-template-columns: repeat(6, 1fr); }

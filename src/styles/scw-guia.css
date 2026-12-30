@@ -452,7 +452,7 @@ body.gd-app:has(.cookie-consent) .gd .gd-desfaz { bottom: calc(var(--abas) + 96p
   .gd .gd-lugar__balcao .gd-bt { flex: none; width: auto; margin: 0; }
   .gd .gd-lugar--faixa { margin: 0 0 24px; overflow: hidden; border-radius: var(--r); }
   .gd .gd-lugar--faixa .gd-lugar__cena { height: clamp(220px, 34svh, 340px); }
-  .gd .gd-lugar--faixa > h1 { top: calc(var(--linha, 280px) * .32); left: clamp(24px, 3vw, 44px); max-width: 6em; font-size: clamp(34px, 3.4vw, 64px); }
+  .gd .gd-lugar--faixa > h1 { top: calc(var(--linha, 280px) * .43); translate: 0 -50%; left: clamp(24px, 3vw, 44px); max-width: 6em; font-size: clamp(34px, 3.4vw, 64px); }
   .gd .gd-lugar--faixa .gd-cena__pausa { left: clamp(16px, 2.4vw, 36px); }
   .gd .gd-caminho { column-gap: 14px; }
   .gd .gd-por { grid-template: 1fr 1fr / 1fr; border-radius: var(--scw-r-peca); }

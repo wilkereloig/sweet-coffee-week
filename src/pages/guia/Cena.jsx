@@ -1,7 +1,7 @@
 /* Uma cena desenhada do Guia: a imagem parada já nasce no lugar e a animação entra por cima,
    na mesma medida (animacoes/guia-quadro). `pc` e `cel` = enquadramento de cada tamanho de
    tela, em objetos fixos do módulo; quem envolve a cena (na entrada, a seção) recebe em `--linha` onde
-   passa a borda do balcão; `valor` = quantos docinhos há na caixa. As cenas da entrada (hoje, por tipo de casa, e ocasiao) trocam de cenário e conversam com a
+   passa a borda do balcão e em `--u` quanto mede uma unidade do desenho (o título se apoia nela para cair na parede limpa); `valor` = quantos docinhos há na caixa. As cenas da entrada (hoje, por tipo de casa, e ocasiao) trocam de cenário e conversam com a
    tela: `aoPassar(i, claro)` diz qual está à vista, `comando.current(v)` manda nela e `passar` = { rotulo, ao } põe um
    botão sobre o desenho: tocar passa ao próximo, arrastar vai e volta. `so` = mostra um cenário só (o número dele na lista) e não tem
    imagem parada: enquanto o desenho é montado, a caixa fica na `cor` dele. `topo` = está no alto da tela: monta já. Motor: animacoes/cenaGuia.js. */
@@ -45,7 +45,9 @@ export function Cena({ nome, so, cor, topo = false, alt, pc = PADRAO, cel = PADR
       if (nova.join() === medida) return
       medida = nova.join()
       nova.slice(0, 3).forEach((v, i) => el.style.setProperty(['--x', '--y', '--w'][i], `${v}px`))
-      ;(el.closest('.gd-abre, .gd-lugar') ?? el.parentElement.parentElement).style.setProperty('--linha', `${nova[3]}px`)
+      const dono = el.closest('.gd-abre, .gd-lugar') ?? el.parentElement.parentElement
+      dono.style.setProperty('--linha', `${nova[3]}px`)
+      dono.style.setProperty('--u', `${s.toFixed(4)}px`)
       motor.current?.refaz()
     }
     mede()

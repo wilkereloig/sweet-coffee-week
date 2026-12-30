@@ -24,7 +24,7 @@ const DOCES_GUIA = [
     // redoma de vidro
     const rd = G1(g), z = G1(rd), dv = 'M-93 -50V-104C-93 -162 -52 -186 0 -186C52 -186 93 -162 93 -104V-50C60 -38 -60 -38 -93 -50Z', di = 'M-86 -53V-104C-86 -156 -48 -179 0 -179C48 -179 86 -156 86 -104V-53C56 -43 -56 -43 -86 -53Z';
     forma(z, dv, '#FFFFFF', { opacity: .13 }); forma(z, dv + di, '#FFFFFF', { opacity: .5, 'fill-rule': 'evenodd' }); pincel(z, [[-76, -66], [-77, -112], [-58, -150], [-34, -166]], 10, '#FFFFFF', { pico: .5, at: { opacity: .75 } }); pincel(z, [[76, -72], [77, -104], [70, -128]], 5, '#FFFFFF', { pico: .5, at: { opacity: .55 } }); V(z, 'M-7 -194H7L10 -184H-10Z', 'amarelo', [-2, -2], .3); V(z, oval(0, -203, 12), 'amarelo', [-3, -3], .6);
-    return v => { const s = suaviza(v / .5) * (1 - suaviza((v - 1.7) / .42)), w = tomba(v, 2.12, 2.2, 16, 5), q = tomba(v, 2.12, .03); tr(rd, `translate(${f(20 * s)} ${f(-84 * s)}) rotate(${f(8 * s + w)} 0 -48)`); tr(T, `translate(0 ${f(-3 * pulso(v, .3, .5, .6, .9))}) scale(${esc(1 + q)} ${esc(1 - q)})`); };
+    return v => { const s = suaviza(v / .5) * (1 - suaviza((v - 1.7) / .42)), w = tomba(v, 2.12, 2.2, 16, 5), q = tomba(v, 2.12, .03); tr(rd, `translate(${f(24 * s)} ${f(-74 * s)}) rotate(${f(10 * s + w)} 0 -48)`); tr(T, `translate(0 ${f(-3 * pulso(v, .3, .5, .6, .9))}) scale(${esc(1 + q)} ${esc(1 - q)})`); };
   },
   // Cafeteria: o coador pinga, a jarra enche e sobe o vapor
   g => {
