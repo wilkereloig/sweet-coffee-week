@@ -1,16 +1,19 @@
 /* Quero ir: as casas guardadas neste aparelho, sem conta. O alto é o balcão de embrulho: cada casa guardada põe
-   um doce na caixa. No computador ele fica parado ao lado e a lista rola. Tirar uma casa avisa e deixa desfazer. */
+   um doce na caixa. No computador ele fica parado ao lado e a lista rola. A lista vem na ordem de visitar, com a distância
+   até a próxima, e abre pronta no Google Maps. Tirar uma casa avisa e deixa desfazer. */
 import React from 'react'
-import { QUERO as T } from '../../../data/conteudo/guiaApp'
-import { porBairro } from '../nucleo'
-import { Acao, CartaoCasa } from '../partes'
+import { QUERO as T, ROTEIRO } from '../../../data/conteudo/guiaApp'
+import { distancia, emRota, km, rotaNoMapa } from '../nucleo'
+import { Acao, CartaoCasa, percurso } from '../partes'
 import { Lugar } from '../Lugar'
 
 const NO_MEIO = {}
+const CABE = 4 // paradas que o Google Maps aceita no navegador do celular
 
 export default function QueroIr({ dados, lista, alternar }) {
   const [tirada, setTirada] = React.useState(null)
-  const casas = porBairro(dados.casas.filter((c) => lista.includes(c.id)))
+  const casas = emRota(dados.casas.filter((c) => lista.includes(c.id)))
+  const rota = casas.length > 1 && casas.length <= CABE
   const sugestoes = dados.novas.filter((id) => !lista.includes(id)).slice(0, 3 - Math.min(2, casas.length)).map((id) => dados.casas.find((c) => c.id === id))
   React.useEffect(() => {
     if (!tirada) return undefined
@@ -18,12 +21,13 @@ export default function QueroIr({ dados, lista, alternar }) {
     return () => clearTimeout(t)
   }, [tirada])
   const tirar = (id) => { alternar(id); setTirada(dados.casas.find((c) => c.id === id)) }
-  const linhas = (l, salva, aoTocar) => l.map((c) => <li key={c.id}><CartaoCasa casa={c} linha titulo={salva ? 'h2' : 'h3'} salva={salva} alternar={aoTocar} /></li>)
+  const linhas = (l, salva, aoTocar) => l.map((c, i) => <li key={c.id}><CartaoCasa casa={c} linha titulo={salva ? 'h2' : 'h3'} salva={salva} alternar={aoTocar} />{salva && l[i + 1] && <p className="gd-ate">{ROTEIRO.ate(km(distancia(c, l[i + 1])))}</p>}</li>)
 
   return (
     <div className="gd-quero">
       <Lugar cena="guardar" titulo={T.titulo(casas.length)} aviso valor={casas.length} alt={T.cena(casas.length)} pc={NO_MEIO} topo>
-        <p>{casas.length ? T.cheia : T.vazia}</p>
+        <p>{casas.length ? `${casas.length > 1 ? `${T.caminho(km(percurso(casas)))} ` : ''}${T.cheia}` : T.vazia}</p>
+        {rota && <Acao href={rotaNoMapa(casas)} target="_blank" rel="noopener noreferrer" desenho="trajeto" tipo="amarelo">{T.rota}</Acao>}
         {casas.length > 0 && <Acao tela="mapa" params={{ lista: 1 }} desenho="mapa-rota" tipo="creme">{T.mapa}</Acao>}
       </Lugar>
       <div className="gd-quero__lado">

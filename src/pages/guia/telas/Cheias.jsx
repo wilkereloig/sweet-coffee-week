@@ -31,7 +31,10 @@ export function Carimbado({ dados, id }) {
   return (
     <Cheia cena="carimbo" titulo={C.titulo} alt={C.cena}>
       <p>{vezes > 1 ? C.repetida(casa.nome, vezes) : n === 1 ? C.primeira(casa.nome) : C.outra(casa.nome, n)}</p>
-      <Acao tela="carimbos" tipo="amarelo" desenho="carimbo">{C.botao}</Acao>
+      <div className="gd-cheia__dupla">
+        <Acao tela="casa" id={id} params={{ avaliar: 1 }} tipo="amarelo" desenho="donut">{C.avaliar}</Acao>
+        <Acao tela="carimbos" tipo="creme" desenho="carimbo">{C.botao}</Acao>
+      </div>
     </Cheia>
   )
 }

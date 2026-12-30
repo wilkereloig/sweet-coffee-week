@@ -7,9 +7,12 @@ import { guardarAltura } from '../../router'
 export const BASE = '/guia-da-docura'
 /* tela → aba que fica acesa. As que não são aba abrem por cima dela e têm "Voltar". */
 const ABA = {
-  inicio: 'inicio', mapa: 'mapa', 'quero-ir': 'quero-ir', carimbos: 'carimbos', 'como-avaliamos': 'como-avaliamos',
-  explorar: 'inicio', casa: 'inicio', roteiro: 'inicio', temporada: 'inicio', carimbado: 'carimbos', pedir: 'como-avaliamos', 'pedido-recebido': 'como-avaliamos',
+  inicio: 'inicio', mapa: 'mapa', 'quero-ir': 'quero-ir', carimbos: 'carimbos',
+  explorar: 'inicio', casa: 'inicio', roteiro: 'inicio', temporada: 'inicio', carimbado: 'carimbos', 'como-avaliamos': 'inicio', pedir: 'inicio', 'pedido-recebido': 'inicio',
 }
+/* No computador as abas são outras (lista e mapa são uma tela só). */
+const TOPO = { explorar: 'explorar', mapa: 'explorar', casa: 'explorar', roteiro: 'explorar', temporada: 'explorar', 'quero-ir': 'quero-ir', carimbos: 'carimbos', carimbado: 'carimbos', 'como-avaliamos': 'como-avaliamos', pedir: 'como-avaliamos', 'pedido-recebido': 'como-avaliamos' }
+export const topoDe = (tela) => TOPO[tela]
 const ANTIGAS = { sobre: 'como-avaliamos', natal: 'temporada' } // endereços de 15/12
 export const abaDe = (tela) => ABA[tela]
 export const ehAba = (tela) => ABA[tela] === tela
@@ -53,6 +56,9 @@ function sentido(de, para, voltou) {
   if (!ehAba(de.tela)) return 'volta'
   return ORDEM.indexOf(para.tela) >= ORDEM.indexOf(de.tela) ? 'direita' : 'esquerda'
 }
+let emTransicao = Promise.resolve()
+/** Resolve quando a troca de tela em curso termina. Folha que abre junto com a tela espera por ela: a tela chega, depois a folha sobe. */
+export const telaPronta = () => emTransicao
 export const semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Re-renderiza quando o endereço muda (o roteador do site avisa por popstate). */
@@ -74,7 +80,7 @@ export function useEndereco() {
       document.documentElement.dataset.gdSentido = dir
       const t = document.startViewTransition(() => { flushSync(() => setEnd(novo)); rolar() })
       if (altura) t.updateCallbackDone.then(depois, () => {})
-      t.finished.finally(() => { delete document.documentElement.dataset.gdSentido })
+      emTransicao = t.finished.catch(() => {}).then(() => { delete document.documentElement.dataset.gdSentido })
     }
     window.addEventListener('popstate', mudou)
     return () => window.removeEventListener('popstate', mudou)
@@ -93,7 +99,7 @@ export function useDados() {
 }
 
 /** Lista guardada no aparelho, igual em todas as telas abertas. */
-function guardada(chave) {
+export function guardada(chave) {
   const ouvintes = new Set()
   const ler = () => { try { return JSON.parse(localStorage.getItem(chave)) } catch { return null } }
   let memoria = null // sem armazenamento, vale só nesta visita
@@ -163,6 +169,15 @@ export const rotaNoMapa = (casas) => {
   const q = new URLSearchParams({ api: 1, destination: p.at(-1) })
   if (p.length > 1) q.set('waypoints', p.slice(0, -1).join('|'))
   return `https://www.google.com/maps/dir/?${q}`
+}
+
+/** A ordem de visitar: começa na casa mais ao norte e segue sempre para a mais perto. */
+export function emRota(casas) {
+  const [primeira, ...faltam] = [...casas].sort((a, b) => b.lat - a.lat)
+  if (!primeira) return []
+  const rota = [primeira]
+  while (faltam.length) rota.push(...faltam.splice(faltam.reduce((m, c, i) => (distancia(rota.at(-1), c) < distancia(rota.at(-1), faltam[m]) ? i : m), 0), 1))
+  return rota
 }
 
 /** Posição do aparelho, pedida só quando a pessoa toca em "Perto de mim". */

@@ -1,6 +1,6 @@
 /* ============================================================================
-   GUIA DA DOÇURA · DEMONSTRAÇÃO (Wilker, 15/12/2026; refeita em 24/12)
-   TUDO AQUI É FICTÍCIO: casas, endereços, textos, prazos e fotos (geradas por IA para a
+   GUIA DA DOÇURA · DEMONSTRAÇÃO (Wilker, 15/12/2026; refeita em 24/12; avaliações em 30/12)
+   TUDO AQUI É FICTÍCIO: casas, endereços, textos, prazos, notas, comentários, nomes de quem comentou e fotos (geradas por IA para a
    demonstração, em public/images/guia-demo/). Só aparece com `?demo` no endereço, sempre
    com a faixa "Casas fictícias" na tela. Nunca usar como dado real (A4). Quando a
    primeira casa real entrar, os dados vêm do banco/painel, não deste arquivo.
@@ -130,6 +130,29 @@ const casas = [
     ocasioes: ['Casamento', 'Presente', 'Encomenda'], restricoes: [], ambiente: ['Só encomenda'], selos: [], encomenda: true,
   },
 ]
+
+/* Avaliações FICTÍCIAS: p = quantas pessoas; itens = [nota, quantas] na ordem de `pedir`; casa = atendimento e ambiente;
+   falas = [quem, há quantos dias, nota, o que provou, o que disse]. */
+const AVAL = {
+  'mare-mansa': { p: 42, itens: [[4.8, 36], [4.4, 15], [4.6, 21]], casa: [4.9, 4.5], falas: [['Renata M.', 3, 5, 'Torta de cocada queimada', 'A casquinha de coco faz barulho na primeira garfada. Levei uma inteira para casa.'], ['Caio F.', 9, 4, 'Cocada de forno', 'Boa demais, mas são poucas mesas. Fui num sábado e esperei um pouco.']] },
+  'areia-fina': { p: 27, itens: [[4.7, 19], [4.5, 14]], casa: [4.8, 4.7], falas: [['Júlia T.', 2, 5, 'Espresso tônica de caju', 'Refrescante e sem ficar doce. Pedi o segundo antes de terminar o primeiro.'], ['Marcos A.', 12, 4, 'Bolo de milho cremoso', 'Cremoso no meio, do jeito certo. Trabalhei a tarde toda por lá.']] },
+  'dona-celeste': { p: 35, itens: [[4.9, 28], [4.6, 9], [4.7, 12]], casa: [4.7, 4.2], falas: [['Patrícia L.', 5, 5, 'Bolo de chocolate com ganache', 'Encomendei para o aniversário do meu pai e não sobrou uma fatia.']] },
+  'bolos-da-vila': { p: 31, itens: [[4.8, 27], [4.6, 13]], casa: [4.8, 4.9], falas: [['Bruno S.', 6, 5, 'Bolo de macaxeira com coco', 'Chegou morno na mesa da varanda. Melhor parada da viagem.']] },
+  'atelie-cajui': { p: 18, itens: [[4.8, 17], [4.7, 8]], casa: [4.6, 4.3], falas: [['Lívia R.', 8, 5, 'Brigadeiro de castanha de caju', 'O vegano enganou a família inteira. A castanha faz toda a diferença.']] },
+  'torra-do-sertao': { p: 39, itens: [[4.9, 37], [4.5, 22]], casa: [4.8, 4.6], falas: [['Seu Antônio', 4, 5, 'Café coado no pano', 'Igual ao que minha mãe fazia. O moço explica o grão sem pressa.'], ['Débora C.', 15, 4, 'Queijadinha', 'Pequena, mas muito bem-feita. Peça duas.']] },
+  'padoca-ribeira': { p: 33, itens: [[4.7, 30], [4.4, 11]], casa: [4.6, 4.1], falas: [['Iara P.', 7, 5, 'Sonho de doce de leite', 'Fui às sete da manhã e ainda estava quente. O recheio vai até a ponta mesmo.']] },
+  'gelato-ventania': { p: 46, itens: [[4.9, 41], [4.7, 26]], casa: [4.7, 4.6], falas: [['Tomás V.', 1, 5, 'Sorvete de mangaba', 'Tem gosto de fruta colhida, não de essência. Voltei no dia seguinte.'], ['Aline B.', 10, 4, 'Sorvete de cajá', 'Azedinho na medida. Derrete rápido, então coma ali na frente.']] },
+  'flor-de-sal': { p: 29, itens: [[4.8, 26], [4.6, 15], [4.7, 10]], casa: [4.8, 4.2], falas: [['Helena G.', 6, 5, 'Brigadeiro de flor de sal', 'O sal aparece no fim e pede outro. Enrolaram na minha frente.']] },
+  'tapioca-do-alto': { p: 37, itens: [[4.8, 33], [4.7, 18], [4.5, 9]], casa: [4.7, 4.3], falas: [['Rodrigo N.', 2, 5, 'Tapioca de coco com queijo coalho', 'Queijo tostado de verdade, goma fininha. Café da manhã resolvido.']] },
+  'rolo-da-cidade-alta': { p: 24, itens: [[4.9, 22], [4.6, 10]], casa: [4.6, 4.0], falas: [['Sônia D.', 11, 5, 'Bolo de rolo de goiaba', 'Levei de avião para São Paulo e chegou perfeito.']] },
+  'cacau-do-morcego': { p: 21, itens: [[4.8, 18], [4.7, 13]], casa: [4.7, 4.5], falas: [['Fernanda O.', 9, 5, 'Bombom de caju', 'Comprei para dar de presente e tive que voltar, porque comi a caixa.']] },
+  'fornada-redinha': { p: 26, itens: [[4.8, 24], [4.6, 16]], casa: [4.5, 4.4], falas: [['Igor M.', 3, 4, 'Croissant de manteiga', 'Folhado, leve, com cheiro de manteiga. Cheguei às dez e peguei o último.']] },
+  'cuscuz-e-coado': { p: 34, itens: [[4.8, 31], [4.7, 27], [4.5, 12]], casa: [4.8, 4.5], falas: [['Cida A.', 5, 5, 'Cuscuz completo', 'Cuscuz soltinho e queijo na chapa. Meu cachorro também foi bem recebido.']] },
+  'cafe-raizes': { p: 19, itens: [[4.7, 16], [4.5, 12]], casa: [4.8, 4.8], falas: [['Nina K.', 13, 5, 'Bolo de banana com aveia', 'Úmido e pouco doce. O café com leite de castanha combina muito.']] },
+  'casa-pinha': { p: 22, itens: [[4.9, 19], [4.8, 14], [4.5, 6]], casa: [4.6, 4.4], falas: [['Otávio B.', 6, 5, 'Panetone de frutas', 'Macio por dias. A fila de dezembro anda rápido.']] },
+  'atelie-lua': { p: 16, itens: [[4.9, 15], [4.8, 9]], casa: [4.9], falas: [['Camila e Rui', 20, 5, 'Bem-casado de doce de leite', 'Serviram no nosso casamento. Os convidados perguntam até hoje.']] },
+}
+casas.forEach((c) => { c.aval = AVAL[c.id] })
 
 const roteiros = [
   { id: 'zona-sul', nome: 'Um sábado de doce na Zona Sul', resumo: 'Do café coado ao sorvete, terminando perto do mar.', casas: ['torra-do-sertao', 'gelato-ventania', 'mare-mansa'] },

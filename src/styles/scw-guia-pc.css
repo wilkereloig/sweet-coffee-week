@@ -1,0 +1,161 @@
+/* GUIA DA DOÇURA no computador (src/pages/guia/pc/): um site de consulta, com lista e mapa lado a lado. Vale de 901 px para
+   cima. Prefixo gp-. O comum aos dois está em scw-guia.css. */
+
+/* ---------- casca ---------- */
+.gp .gp-topo { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto minmax(220px, 520px) 1fr; align-items: center; gap: clamp(20px, 3vw, 56px); height: var(--topo); padding: 0 var(--g); background: var(--scw-creme); border-bottom: 1px solid var(--scw-filete); }
+.gp .gp-topo__marca { display: flex; align-items: center; min-height: 48px; }
+.gp .gp-topo__marca .gd-logo { height: 40px; }
+.gp .gp-topo .gp-topo__busca { height: 52px; padding: 0 20px; }
+.gp .gp-topo nav { display: flex; justify-content: flex-end; gap: 2px; }
+.gp .gp-topo nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 clamp(10px, 1.1vw, 18px); border-radius: 99px; font: 900 16px/1 var(--scw-font-slab); white-space: nowrap; transition: background-color var(--mo-rapido) var(--mo-ease), color var(--mo-rapido) var(--mo-ease); }
+.gp .gp-topo nav a:hover { background: var(--scw-bege); }
+.gp .gp-topo nav a[aria-current] { background: var(--scw-choco); color: var(--scw-creme); }
+.gp .gp-topo nav b { min-width: 22px; height: 22px; border-radius: 99px; background: var(--scw-magenta); color: #fff; font: 700 15px/22px var(--scw-font-ui); text-align: center; animation: gd-pula 420ms var(--quina); }
+
+.gp .gp-rodape { display: grid; grid-template-columns: auto minmax(0, 34ch) 1fr auto; align-items: start; gap: 24px clamp(32px, 5vw, 96px); padding: clamp(48px, 5vw, 80px) var(--g); background: var(--scw-choco); color: var(--scw-creme); }
+.gp .gp-rodape .gd-logo { height: 104px; }
+.gp .gp-rodape p { font-size: 17px; line-height: 1.5; }
+.gp .gp-rodape nav { display: grid; justify-items: start; }
+.gp .gp-rodape nav:first-of-type { justify-self: end; }
+.gp .gp-rodape nav a { display: inline-flex; align-items: center; min-height: 40px; font: 900 17px/1.2 var(--scw-font-slab); text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color var(--mo-rapido) var(--mo-ease); }
+.gp .gp-rodape nav a:hover { text-decoration-color: var(--scw-amarelo); }
+
+/* ---------- entrada ---------- */
+.gp .gp-abre { display: grid; grid-template-rows: var(--linha, 540px) auto; align-content: start; min-height: min(var(--ut), 68vw + 142px); padding: 0 var(--g); }
+.gp .gp-abre .gd-abre__cena { height: clamp(360px, min(var(--ut) - 142px, 68vw), 1000px); }
+.gp .gp-abre .gd-cena__pausa { inset: auto auto 4px var(--g); }
+.gp .gp-abre h1 { position: relative; left: auto; align-self: end; max-width: 4.8em; margin-bottom: clamp(40px, 9svh, 110px); font-size: clamp(52px, min(7.5vw, 14svh), 160px); line-height: .92; }
+.gp .gp-escolha { position: relative; z-index: 2; display: grid; grid-template-columns: 158px 1fr; gap: 20px; align-self: center; margin: 14px 0; }
+.gp .gp-tipos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0 4px; margin-right: -16px; }
+.gp .gp-tipos--ocasiao { grid-template-columns: repeat(6, 1fr); }
+.gp .gp-tipos a { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: 112px; border-radius: var(--scw-r-peca); font: 700 16px/1 var(--scw-font-ui); letter-spacing: -.01em; animation: gp-chega var(--mo-entra) var(--mo-ease) calc(var(--i) * 24ms) backwards; transition: background-color var(--mo-estado) var(--mo-ease), color var(--mo-estado) var(--mo-ease); }
+.gp .gp-tipos a[data-frente] { background: var(--scw-amarelo); color: var(--scw-choco); }
+.gp .gp-tipos a:focus-visible { outline-color: var(--scw-creme); }
+@keyframes gp-chega { from { opacity: 0; transform: translateY(14px); } }
+
+.gp .gp-novas { padding: clamp(48px, 5vw, 80px) 0 clamp(56px, 6vw, 96px); }
+.gp .gp-cab { display: flex; align-items: center; gap: 28px; margin-bottom: 26px; padding: 0 var(--g); }
+.gp .gp-cab h2 { margin-right: auto; }
+.gp .gp-setas { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--scw-choco); }
+.gp .gp-setas button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--scw-creme); transition: background-color var(--mo-rapido) var(--mo-ease), opacity var(--mo-rapido) var(--mo-ease); }
+.gp .gp-setas button:disabled { opacity: .4; cursor: default; }
+.gp .gp-setas button:not(:disabled):hover { background: color-mix(in srgb, var(--scw-creme) 18%, transparent); }
+.gp .gp-trilho { display: flex; gap: var(--scw-gap-grade); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--g); padding: 0 var(--g); scrollbar-width: none; }
+.gp .gp-trilho::-webkit-scrollbar { display: none; }
+.gp .gp-trilho > li { flex: none; width: clamp(260px, calc((100vw - 2 * var(--g) - 3 * var(--scw-gap-grade)) / 4), 520px); scroll-snap-align: start; }
+.gp .gp-trilho figure { aspect-ratio: 1 / 1.06; }
+/* quem foi: a primeira fala é grande, com a foto ao lado; as outras duas, embaixo uma da outra */
+.gp .gp-contou { padding: clamp(56px, 6vw, 96px) var(--g); background: var(--scw-bege); }
+.gp .gp-contou h2 { margin-bottom: clamp(24px, 3vw, 44px); }
+.gp .gp-contou > div { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(20px, 2.4vw, 44px) clamp(36px, 5vw, 88px); }
+.gp .gp-contou .gd-fala { padding: 0; border: 0; }
+.gp .gp-contou .gd-rosqs { color: color-mix(in srgb, var(--scw-choco) 20%, var(--scw-bege)); }
+.gp .gp-contou .gd-fala img { transition: transform var(--mo-longo) var(--mo-ease); }
+.gp .gp-contou .gd-fala:first-child { grid-row: span 2; grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(28px, 3vw, 52px); }
+.gp .gp-contou .gd-fala:first-child img { height: 100%; min-height: clamp(320px, 30vw, 520px); border-radius: var(--r); }
+.gp .gp-contou .gd-fala:first-child p { margin: 18px 0 20px; font: 900 clamp(26px, 2.5vw, 42px)/1.14 var(--scw-font-slab); letter-spacing: -.015em; }
+.gp .gp-contou .gd-fala:not(:first-child) { grid-template-columns: clamp(110px, 10vw, 170px) 1fr; align-items: center; gap: clamp(18px, 1.8vw, 30px); }
+.gp .gp-contou .gd-fala:not(:first-child) img { height: 100%; min-height: 150px; border-radius: var(--scw-r-peca); }
+.gp .gp-contou .gd-fala:not(:first-child) p { font-size: clamp(17px, 1.3vw, 21px); }
+
+/* ---------- lista e mapa ---------- */
+.gp .gp-lista { --mapa: clamp(360px, 42vw, 1040px); display: grid; grid-template-columns: minmax(0, 1fr) var(--mapa); }
+.gp .gp-lista__filtros { grid-column: 1; position: sticky; top: var(--topo); z-index: 6; display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 28px 14px var(--g); background: var(--scw-creme); }
+.gp .gp-lista__filtros .gd-ficha { padding: 0 14px; }
+.gp .gp-lista__mais { border-color: var(--scw-choco); }
+.gp .gp-lista__mais b { min-width: 22px; height: 22px; border-radius: 99px; background: var(--scw-magenta); color: #fff; font: 700 14px/22px var(--scw-font-ui); }
+.gp .gp-lista__res { grid-column: 1; min-width: 0; padding: 10px 28px 72px var(--g); }
+.gp .gp-lista__topo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; min-height: 52px; margin-bottom: 20px; }
+.gp .gp-lista__topo > :first-child { margin-right: auto; font: 900 clamp(28px, 2.5vw, 42px)/1.05 var(--scw-font-slab); }
+.gp .gp-lista__res > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 34px var(--scw-gap-grade); }
+.gp .gp-lista__res li { scroll-margin: 200px; }
+.gp .gp-lista__res li figure { aspect-ratio: 4 / 3; outline: 0 solid var(--scw-choco); outline-offset: 0; transition: outline-width var(--mo-rapido) var(--mo-ease); }
+.gp .gp-lista__res li.is-sel figure { outline-width: 5px; }
+.gp .gp-lista__res .gd-lugar--faixa .gd-lugar__cena { height: clamp(190px, 27svh, 280px); }
+.gp .gp-lista__mapa { grid-area: 1 / 2 / span 2; position: sticky; top: var(--topo); height: calc(100svh - var(--topo)); overflow: hidden; background: var(--scw-bege); }
+.gp .gp-lista__eu { top: 20px; right: 20px; border: 2px solid var(--scw-choco); }
+.gp .gp-lista__mapa > .gd-aviso { position: absolute; top: 16px; left: 20px; right: 84px; margin: 0; background: var(--scw-creme); }
+
+/* ---------- casa ---------- */
+.gp .gp-casa__alto { display: grid; grid-template-columns: 5fr 7fr; min-height: min(var(--ut), 760px); }
+.gp .gp-casa__alto > div:first-child { align-self: center; padding: clamp(20px, 3svh, 40px) clamp(32px, 4vw, 72px) clamp(28px, 4svh, 48px) var(--g); }
+.gp .gp-casa h1 { margin-top: 10px; font-size: clamp(42px, min(4.6vw, 8.6svh), 88px); line-height: .98; }
+.gp .gp-casa__alto .gd-meta { margin-top: 12px; font-size: 18px; }
+.gp .gp-casa__alto .gd-nota { margin-top: 16px; font-size: 19px; }
+.gp .gp-casa__alto h2 { margin: clamp(22px, 4svh, 40px) 0 8px; font-size: clamp(22px, 1.7vw, 28px); }
+.gp .gp-casa__porque { max-width: 40ch; font-size: clamp(19px, 1.55vw, 26px); line-height: 1.42; }
+.gp .gp-casa .gd-galeria { height: 100%; min-height: 460px; }
+.gp .gp-casa .gd-galeria .gd-coracao { top: 24px; right: var(--g); width: 56px; height: 56px; }
+.gp .gp-casa .gd-galeria__pe { left: 32px; right: var(--g); bottom: 18px; }
+.gp .gp-casa__corpo { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 420px); align-items: start; gap: clamp(48px, 7vw, 128px); padding: clamp(48px, 5vw, 80px) var(--g); }
+.gp .gp-casa__leitura { display: grid; gap: clamp(44px, 4.4vw, 72px); }
+.gp .gp-casa__leitura h2 { margin-bottom: 12px; font-size: clamp(30px, 2.6vw, 44px); }
+.gp .gp-casa__leitura p { max-width: 62ch; }
+.gp .gp-casa .gd-pedir .gd-nota { font-size: 18px; }
+.gp .gp-casa .gd-placar { grid-template-columns: auto minmax(0, 420px); align-items: center; gap: 0 clamp(40px, 5vw, 88px); margin: 30px 0 14px; }
+.gp .gp-casa .gd-placar > p > b { font-size: 112px; }
+.gp .gp-casa .gd-avals__falas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 3vw, 56px); }
+.gp .gp-casa .gd-avals__falas > :only-child { grid-column: 1 / -1; }
+.gp .gp-casa .gd-fala { padding: 26px 0; }
+.gp .gp-casa .gd-fala.is-minha { padding: 26px 28px; }
+.gp .gp-casa .gd-fala p { font-size: 20px; }
+.gp .gp-casa aside { position: sticky; top: calc(var(--topo) + 24px); display: grid; gap: 12px; padding: 28px; border-radius: var(--r); background: var(--scw-bege); }
+.gp .gp-casa aside > .gd-lk { justify-self: start; margin-top: -10px; }
+.gp .gp-casa aside .gd-bt { width: 100%; }
+.gp .gp-casa__nota { display: flex; align-items: center; gap: 14px; margin-bottom: 6px !important; }
+.gp .gp-casa__nota > b { font: 900 60px/.8 var(--scw-font-slab); letter-spacing: -.03em; }
+.gp .gp-casa__nota > span { display: grid; gap: 7px; }
+.gp .gp-casa__nota .gd-rosqs { color: color-mix(in srgb, var(--scw-choco) 22%, var(--scw-bege)); }
+.gp .gp-casa__nota small { font-size: 16px; }
+.gp .gp-casa__links { display: flex; justify-content: space-between; gap: 12px; }
+.gp .gp-casa aside .gd-carimbo-c { margin: 8px -28px -28px; padding: 22px 28px; border-radius: 0 0 var(--r) var(--r); }
+.gp .gp-casa aside .gd-carimbo-c h2 { margin-bottom: 4px; font-size: 21px; }
+.gp .gp-casa aside .gd-carimbo-c p { line-height: 1.4; }
+.gp .gd-perto { padding: 0 var(--g) clamp(64px, 6vw, 104px); }
+.gp .gd-perto h2 { margin-bottom: 24px; }
+.gp .gd-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--scw-gap-grade); }
+.gp .gd-tres:not(:has(> :nth-child(3))) { grid-template-columns: 1fr 1fr; }
+.gp .gd-tres:not(:has(> :nth-child(3))) figure { aspect-ratio: 16 / 9; }
+
+/* ---------- Meu Guia ---------- */
+.gp .gp-meu { display: grid; grid-template-columns: clamp(340px, 32vw, 560px) 1fr; }
+.gp .gp-meu__lado { padding: clamp(28px, 4svh, 52px) clamp(28px, 3vw, 56px) clamp(32px, 4svh, 56px) var(--g); background: var(--scw-choco); color: var(--scw-creme); }
+.gp .gp-meu__lado > * { position: relative; }
+.gp .gp-meu__lado .gd-visitas { width: clamp(200px, 30svh, 320px); margin: 0 0 22px -8px; }
+.gp .gp-meu__lado h1 { font-size: clamp(38px, 3.6vw, 64px); }
+.gp .gp-meu__lado > p { max-width: 36ch; margin: 14px 0 22px; font-size: 18px; }
+.gp .gp-meu__lado > .gd-bt { background: var(--scw-amarelo); color: var(--scw-choco); --bt-ic2: var(--scw-magenta); }
+.gp .gp-meu__lado > .gd-bt:hover { background: var(--scw-creme); }
+.gp .gp-meu__qr { display: grid; grid-template-columns: 132px 1fr; align-items: center; gap: 22px; margin-top: clamp(28px, 4svh, 48px); }
+.gp .gp-meu__qr > i { display: block; width: 132px; height: 132px; padding: 14px; border-radius: var(--scw-r-peca); background: var(--scw-creme); }
+.gp .gp-meu__qr svg { display: block; width: 100%; height: 100%; }
+.gp .gp-meu__qr h2 { font-size: 22px; }
+.gp .gp-meu__qr p { margin-top: 6px; font-size: 16px; line-height: 1.4; }
+.gp .gp-meu__casas { display: grid; align-content: start; gap: 48px; padding: clamp(28px, 4svh, 52px) var(--g) 88px clamp(32px, 4vw, 80px); }
+.gp .gp-meu__casas h2 { margin-bottom: 14px; }
+.gp .gd-espera ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 0 40px; }
+.gp .gd-espera img { width: 76px; height: 76px; }
+.gp .gd-minhas .gd-fala--casa { grid-template-columns: 110px 1fr; gap: 22px; }
+.gp .gd-minhas .gd-fala--casa img { height: 110px; border-radius: var(--scw-r-peca); }
+
+/* tela estreita de computador e tablet deitado */
+@media (max-width: 1240px) {
+  .gp .gp-topo { grid-template-columns: auto minmax(170px, 1fr) auto; gap: 16px; }
+  .gp .gp-topo__marca .gd-logo { height: 32px; }
+  .gp .gp-topo nav a { padding: 0 10px; font-size: 15px; }
+  .gp .gp-escolha { grid-template-columns: 132px 1fr; gap: 10px; }
+  .gp .gp-tipos { gap: 0; }
+  .gp .gp-tipos a { font-size: clamp(13.5px, 1.46vw, 16px); letter-spacing: -.025em; }
+  .gp .gp-casa .gd-placar, .gp .gp-casa .gd-avals__falas { grid-template-columns: 1fr; }
+  .gp .gp-casa .gd-placar { gap: 20px; }
+  .gp .gp-rodape { grid-template-columns: auto 1fr auto; }
+  .gp .gp-rodape p { max-width: 34ch; }
+  .gp .gp-rodape nav:first-of-type { grid-area: 1 / 3; }
+  .gp .gp-rodape nav:last-of-type { grid-area: 2 / 3; }
+}
+@media (max-width: 1040px) {
+  .gp .gp-topo { grid-template-columns: auto minmax(140px, 1fr) auto; gap: 10px; }
+  .gp .gp-topo__marca .gd-logo { height: 28px; }
+  .gp .gp-topo nav { gap: 0; }
+  .gp .gp-topo nav a { padding: 0 8px; }
+}

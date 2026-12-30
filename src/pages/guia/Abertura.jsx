@@ -9,6 +9,7 @@ import { posturaProva, QUADRO_PROVA } from '../../animacoes/guia-postura.gerado.
 import { ligarProva } from '../../animacoes/provaGuia'
 import { cenaGuia } from '../../data/imageLibrary'
 import { BREVE as T } from '../../data/conteudo/guia'
+import { LogoGuia } from './Logo'
 
 const folga = (largura) => (largura > 600 ? 106 : 66) // no celular e no tablet, respiro do texto no balcão (em cima e embaixo) e a onda da borda
 
@@ -57,6 +58,7 @@ export function Abertura({ children }) {
           <img src={foto.src} alt="" width={w} height={h} style={{ '--x': `${x}px`, '--y': `${y}px`, '--w': `${w}px` }} fetchpriority="high" decoding="async" />
         </picture>
       </div>
+      <LogoGuia className="gb-logo" />
       <h1 id="gb-titulo" className="scw-h1">{T.titulo.map((linha) => <span key={linha}>{linha} </span>)}</h1>
       <div className="gb-abre__balcao"><div ref={acao} className="gb-abre__acao">{children}</div></div>
       {tocando && <button type="button" className="gb-abre__pausa" aria-label={parada ? T.tocar : T.pausar} onClick={alternar}><IconeSCW nome={parada ? 'play' : 'pausa'} tamanho={20} /></button>}

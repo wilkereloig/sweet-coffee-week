@@ -12,6 +12,10 @@
 .scw-raiz .gb-cena img { position: absolute; left: calc(var(--cx) + var(--x) * var(--s)); top: calc(var(--mesa) + var(--y) * var(--s)); width: calc(var(--w) * var(--s)); max-width: none; height: auto; }
 
 .scw-raiz .gb-abre h1 { position: absolute; z-index: 2; left: var(--g); bottom: calc(100% - var(--mesa) + 34px); max-width: none; margin: 0; color: var(--scw-choco); font-size: var(--f1); line-height: .98; letter-spacing: -.012em; }
+/* a logo do Guia em cima do título; no celular, na linha da logo do festival */
+.gb-logo { position: absolute; z-index: 2; left: var(--g); bottom: calc(100% - var(--mesa) + 34px + var(--f1) * 2.94 + clamp(18px, 3svh, 34px)); height: clamp(34px, 3.2vw, 54px); width: auto; overflow: visible; color: var(--scw-choco); }
+.gb-logo .gd-logo__agulha { animation: gb-norte 1500ms 500ms cubic-bezier(.3, 1.4, .5, 1) backwards; }
+@keyframes gb-norte { from { transform: rotate(-150deg); } 45% { transform: rotate(24deg); } 70% { transform: rotate(-9deg); } }
 .gb-abre h1 span { display: block; white-space: nowrap; }
 .gb-abre__balcao { position: absolute; z-index: 2; left: var(--g); right: var(--g); top: calc(var(--mesa) + 24px * var(--s)); bottom: calc(100% - var(--barra)); display: flex; align-items: center; color: var(--scw-creme); }
 .gb-abre__acao { display: flex; align-items: center; gap: clamp(24px, 2.8vw, 56px); }
@@ -26,6 +30,7 @@
   /* Até a barra de abas; embaixo da onda do balcão já aparece o creme da próxima seção. */
   .scw-raiz [data-leitura] .gb-abre[data-tela] { height: calc(var(--tela) - 76px - var(--scw-safe-b)); min-height: 440px; padding: 0; }
   .scw-raiz .gb-abre h1 { top: 66px; bottom: auto; line-height: 1; }
+  .gb-logo { left: auto; right: var(--g); bottom: auto; top: 24px; height: 25px; }
   .gb-abre__balcao { top: calc(var(--mesa) + 30px * var(--s) + 6px); bottom: calc(100% - var(--barra) + 26px * var(--s)); }
   .gb-abre__acao { flex-direction: column; align-items: stretch; gap: 14px; width: 100%; padding-bottom: var(--scw-aviso-h, 0px); }
   .scw-raiz .gb-abre__acao p { max-width: 60ch; font-size: 16px; line-height: 1.4; }

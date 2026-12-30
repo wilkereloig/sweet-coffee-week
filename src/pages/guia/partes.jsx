@@ -1,5 +1,7 @@
 /* Peças do Guia usadas por mais de uma tela: link interno, botão, coração, cartão da casa, caminho do roteiro e folha. */
 import React from 'react'
+import { useAvaliacoes } from './notas'
+import { Nota } from './Rosquinhas'
 import IconeSCW from '../../components/IconeSCW'
 import { Botao } from '../../components/Botao'
 import { APP } from '../../data/conteudo/guiaApp'
@@ -64,6 +66,7 @@ export function Coracao({ casa, salva, alternar }) {
 /** Cartão da casa. Padrão: foto grande e o texto embaixo. `linha`: miniatura à esquerda. */
 export function CartaoCasa({ casa, linha = false, titulo: H = 'h3', salva, alternar, dist, extra, sizes = '(min-width: 901px) 32vw, 92vw' }) {
   const [foto] = casa.fotos
+  const { nota, pessoas } = useAvaliacoes().de(casa)
   return (
     <article className={`gd-casa-c${linha ? ' gd-casa-c--linha' : ''}`}>
       <Ir tela="casa" id={casa.id} levarFoto>
@@ -72,6 +75,7 @@ export function CartaoCasa({ casa, linha = false, titulo: H = 'h3', salva, alter
           <H>{casa.nome}</H>
           <p className="gd-meta">{casa.tipo} · {casa.bairro}{dist != null ? ` · ${km(dist)}` : ''}</p>
           {extra || <p className="gd-peca">{APP.peca} <b>{casa.pedir[0][0]}</b></p>}
+          <Nota nota={nota} n={pessoas} />
         </div>
       </Ir>
       {alternar && <Coracao casa={casa} salva={salva} alternar={alternar} />}

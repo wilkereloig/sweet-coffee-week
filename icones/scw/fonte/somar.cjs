@@ -8,7 +8,7 @@ if(!g.endsWith('\n}'))throw 'gestos.css: o bloco de movimento tem que ser o últ
 g=g.slice(0,-2).split('\n');let novos=0;
 for(const [n,x] of Object.entries(I)){
   if(!D[n])novos++;
-  D[n]={cor:x.cor,nome:x.nome,familia:x.familia,svg:x.svg.trim()};
+  D[n]={cor:x.cor,nome:x.nome,familia:x.familia||D[n]?.familia,svg:x.svg.trim()};
   const dele=new RegExp(`^(\\.vai )?\\.i-${n}[ {]`);
   g=g.filter(l=>!dele.test(l)).concat(css(n,x).trimEnd().split('\n'));
 }

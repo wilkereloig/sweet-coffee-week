@@ -7,6 +7,7 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import IconeSCW from '../../components/IconeSCW'
 import { TIPO } from '../../data/conteudo/guiaApp'
+import { distancia } from './nucleo'
 import { tintaSobre } from './partes'
 
 const CHAVE = import.meta.env.VITE_GOOGLE_MAPS_KEY
@@ -54,8 +55,10 @@ function afasta(casas, zoom) {
 
 const umaVez = (fazer) => { let ultimo = 0; return () => { const t = performance.now(); if (t - ultimo < 400) return; ultimo = t; fazer() } }
 
-/* `todas` cria os pinos uma vez só (cada mapa aberto é cobrado pelo Google); `casas` diz quais aparecem. */
-export default function MapaGoogle({ todas, casas, selecionada, realce, aoSelecionar, aoFalhar, eu }) {
+/* `todas` cria os pinos uma vez só (cada mapa aberto é cobrado pelo Google); `casas` diz quais aparecem.
+   `folga` = quanto da tela está coberto em cada lado (busca, cartões): o enquadramento e a casa escolhida caem na parte livre. */
+const SEM_FOLGA = { top: 48, right: 48, bottom: 48, left: 48 }
+export default function MapaGoogle({ todas, casas, selecionada, realce, aoSelecionar, aoFalhar, eu, folga = SEM_FOLGA }) {
   const caixa = React.useRef(null)
   const mapa = React.useRef(null)
   const marcadores = React.useRef(new Map())
@@ -123,8 +126,10 @@ export default function MapaGoogle({ todas, casas, selecionada, realce, aoSeleci
 
   React.useEffect(() => {
     const c = todas.find((x) => x.id === selecionada)
-    if (c && mapa.current) mapa.current.panTo({ lat: c.lat, lng: c.lng })
-  }, [selecionada, todas, pronto])
+    if (!c || !mapa.current) return
+    const m = mapa.current, mundo = 256 * 2 ** (m.getZoom() ?? 12)
+    m.panTo({ lat: c.lat - ((folga.bottom - folga.top) / 2 / mundo) * 360 * Math.cos((c.lat * Math.PI) / 180), lng: c.lng + ((folga.right - folga.left) / 2 / mundo) * 360 })
+  }, [selecionada, todas, pronto, folga])
 
   // Mudou o grupo (cidade ou minha lista): mostra só os pinos dele e enquadra todos.
   const chave = casas.map((c) => c.id).sort().join()
@@ -136,10 +141,13 @@ export default function MapaGoogle({ todas, casas, selecionada, realce, aoSeleci
     marcadores.current.forEach(({ mk }, id) => { mk.map = ids.has(id) ? m : null })
     const alvo = todas.filter((c) => ids.has(c.id))
     if (!alvo.length) return
+    /* Uma casa bem longe das outras (Pipa, por exemplo) fica no mapa, mas não encolhe a cidade inteira para caber. */
+    const meio = (k) => alvo.map((c) => c[k]).sort((x, y) => x - y)[Math.floor(alvo.length / 2)]
+    const perto = alvo.filter((c) => distancia(c, { lat: meio('lat'), lng: meio('lng') }) < 25)
     const b = new g.LatLngBounds()
-    alvo.forEach((c) => b.extend({ lat: c.lat, lng: c.lng }))
-    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, 48)
-  }, [chave, todas, pronto])
+    ;(perto.length > alvo.length * 0.6 ? perto : alvo).forEach((c) => b.extend({ lat: c.lat, lng: c.lng }))
+    if (alvo.length === 1) { m.setCenter(b.getCenter()); m.setZoom(15) } else m.fitBounds(b, folga)
+  }, [chave, todas, pronto, folga])
 
   React.useEffect(() => {
     const m = mapa.current

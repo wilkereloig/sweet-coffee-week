@@ -1,30 +1,22 @@
-/* O Guia como aplicativo (Wilker, 15/12/2026; telas refeitas em 24/12): ao entrar, a casca
-   do site sai (ver `ehGuia` em App.jsx) e entra a do Guia: faixa da demonstração, barra com
-   a marca e cinco abas (embaixo no celular, no alto no computador). Toda tela tem endereço.
-   Texto: data/conteudo/guiaApp.js. CSS: styles/scw-guia.css (prefixo gd-). */
+/* O Guia como aplicativo. Desde 30/12/2026 são dois (Wilker: "pense no guia de forma separada, quando é para o computador
+   e quando é para o celular"): cel/ é um aplicativo de telefone; pc/ é um site de consulta, com lista e mapa lado a lado.
+   Cada um tem casca, telas e CSS próprios e só baixa no aparelho dele. O que é igual nos dois mora aqui e em nucleo.js:
+   endereço, dados, "Quero ir", carimbos, avaliações e as telas de leitura (telas/).
+   Texto: data/conteudo/guiaApp.js. CSS comum: styles/scw-guia.css (gd-). */
 import React from 'react'
 import IconeSCW from '../../components/IconeSCW'
+import { useMidia } from '../../components/blocos/useMidia'
 import { APP, DEMO } from '../../data/conteudo/guiaApp'
-import { useEndereco, useLista, abaDe, ehAba, voltar, BASE } from './nucleo'
-import { CHOCO, DET, Folha, Ir, tocarGesto } from './partes'
-import Inicio from './telas/Inicio'
-import Explorar from './telas/Explorar'
-import Casa from './telas/Casa'
-import Mapa from './telas/Mapa'
-import QueroIr from './telas/QueroIr'
-import Carimbos from './telas/Carimbos'
-import Avaliamos from './telas/Avaliamos'
-import Pedir from './telas/Pedir'
-import Roteiro from './telas/Roteiro'
-import Temporada from './telas/Temporada'
-import { Carimbado, PedidoRecebido } from './telas/Cheias'
+import { useEndereco, useLista, gravarFiltro, link, telaPronta, BASE } from './nucleo'
+import { DET, Folha, Ir } from './partes'
+import { DesenhoDasRosquinhas } from './Rosquinhas'
+import { FolhaAvaliar } from './Avaliacoes'
+import { FolhaCarimbar } from './Carimbar'
 import './icones'
 import '../../styles/scw-guia.css'
 
-const TELAS = {
-  inicio: Inicio, explorar: Explorar, casa: Casa, mapa: Mapa, 'quero-ir': QueroIr, carimbos: Carimbos, carimbado: Carimbado,
-  'como-avaliamos': Avaliamos, pedir: Pedir, 'pedido-recebido': PedidoRecebido, roteiro: Roteiro, temporada: Temporada,
-}
+const Celular = React.lazy(() => import('./cel/GuiaCel'))
+const Computador = React.lazy(() => import('./pc/GuiaPc'))
 
 /** Cor da barra do celular, modo "app" na tela inicial e, por ser demonstração, fora do Google. */
 function useCascaDeApp() {
@@ -43,18 +35,6 @@ function useCascaDeApp() {
   }, [])
 }
 
-function Aba({ aba, ativa, n }) {
-  return (
-    <Ir tela={aba.id} className={`gd-aba ic-anima${ativa ? ' is-ativa' : ''}`} onPointerDown={tocarGesto} aria-current={ativa ? 'page' : undefined}>
-      <span className="gd-aba__ic">
-        <IconeSCW key={String(ativa)} nome={aba.desenho} cor={ativa ? '#FEF0DD' : CHOCO} cor2={ativa ? '#FDBB1A' : CHOCO} contorno={!ativa} tamanho={26} />
-        {n > 0 && <b key={n} className="gd-aba__n">{n}</b>}
-      </span>
-      {aba.curto || aba.rotulo}
-    </Ir>
-  )
-}
-
 /** Todas as telas da demonstração, para o Wilker e a F2 abrirem qualquer uma direto. */
 function FolhaDeTelas({ fechar }) {
   return (
@@ -63,57 +43,58 @@ function FolhaDeTelas({ fechar }) {
       {DEMO.grupos.map((g) => (
         <section key={g.nome} className="gd-telas">
           <h3>{g.nome}</h3>
-          <ul>{g.telas.map(([nome, tela, opcoes]) => <li key={nome}><Ir tela={tela} {...opcoes} aoIr={fechar}>{nome}<IconeSCW nome="seta-direita" cor={DET} tamanho={20} /></Ir></li>)}</ul>
+          <ul>{g.telas.map(([nome, tela, { params, ...opcoes } = {}]) => <li key={nome}><Ir tela={tela} params={params} {...opcoes} aoIr={fechar}>{nome}<IconeSCW nome="seta-direita" cor={DET} tamanho={20} /></Ir></li>)}</ul>
         </section>
       ))}
     </Folha>
   )
 }
 
-export default function AppGuia({ dados, navigate }) {
-  const endereco = useEndereco()
-  const [lista, alternar] = useLista()
-  const [telas, setTelas] = React.useState(false)
-  const conteudo = React.useRef(null)
+/** A tela da vez. Tela nova: o foco vai para ela, sem rolar, e o título da aba do navegador é o dela. */
+function Conteudo({ Tela, ...props }) {
+  const { tela, id } = props.endereco
+  const caixa = React.useRef(null)
   const primeira = React.useRef(true)
-  const { tela, id } = endereco
-  const interna = !ehAba(tela)
-  const Tela = TELAS[tela]
-  useCascaDeApp()
-
-  /* Tela nova: o foco vai para ela, sem rolar, e o título da aba do navegador é o dela. */
   React.useEffect(() => {
-    const h1 = conteudo.current.querySelector('h1')
+    const h1 = caixa.current.querySelector('h1')
     document.title = `${h1 ? h1.textContent.replace(/\.$/, '') : APP.nome} · ${APP.nome}`
     if (primeira.current) primeira.current = false
-    else if (!conteudo.current.contains(document.activeElement)) conteudo.current.focus({ preventScroll: true })
+    else if (!caixa.current.contains(document.activeElement)) caixa.current.focus({ preventScroll: true })
   }, [tela, id])
+  return <div ref={caixa} className="gd-conteudo" tabIndex={-1} key={`${tela}-${id || ''}`}><Tela id={id} {...props} /></div>
+}
 
-  const fecharTelas = React.useCallback(() => setTelas(false), [])
+export default function AppGuia({ dados, navigate }) {
+  const pc = useMidia('(min-width: 901px)')
+  const endereco = useEndereco()
+  const [lista, alternar] = useLista()
+  const [folha, setFolha] = React.useState(null) // { telas } | { avaliar: id } | { carimbar: id ou true }
+  const fechar = React.useCallback(() => setFolha(null), [])
+  useCascaDeApp()
+
+  const { tela, id, q } = endereco
+  /* `?avaliar=1` numa casa já abre a folha (o carimbo novo leva para lá). */
+  React.useEffect(() => {
+    if (tela !== 'casa' || !id || !q.has('avaliar')) return
+    gravarFiltro(link('casa', { id })) // voltar para a casa depois não abre a folha de novo
+    telaPronta().then(() => setFolha({ avaliar: id }))
+  }, [tela, id, q])
+  const avaliada = folha?.avaliar && dados.casas.find((c) => c.id === folha.avaliar)
+  const telas = { dados, endereco, lista, alternar, aoAvaliar: (casa) => setFolha({ avaliar: casa }), aoCarimbar: (casa) => setFolha({ carimbar: casa || true }) }
+  const Casca = pc ? Computador : Celular
   return (
-    <div className={`gd gd--${tela}`}>
+    <div className={`gd ${pc ? 'gp' : 'gc'} gd--${tela}`}>
+      <DesenhoDasRosquinhas />
       <div className="gd-demo">
-        <p><span>{DEMO.faixa}</span><span>{DEMO.curta}</span></p>
-        <button type="button" onClick={() => setTelas(true)}>{DEMO.telas}</button>
+        <p>{pc ? DEMO.faixa : DEMO.curta}</p>
+        <button type="button" onClick={() => setFolha({ telas: true })}>{pc ? DEMO.telas : DEMO.telasCurto}</button>
         {/* Sair recarrega: a casca do site e a página pública voltam limpas. */}
         <a href={BASE} onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.location.assign(BASE) }}>{DEMO.sair}</a>
       </div>
-      <header className="gd-topo">
-        {interna && <button type="button" className="gd-topo__voltar" onClick={voltar}><IconeSCW nome="seta-esquerda" cor={CHOCO} tamanho={22} />{APP.voltar}</button>}
-        <Ir tela="inicio" className="gd-topo__marca ic-anima" aria-label={`${APP.nome}, casas`}><IconeSCW nome="guia-docura" cor={CHOCO} cor2={DET} tamanho={30} />{APP.nome}</Ir>
-        <nav className="gd-topo__abas" aria-label={APP.nome}>
-          {APP.abas.map((a) => <Ir key={a.id} tela={a.id} aria-current={abaDe(tela) === a.id ? 'page' : undefined}>{a.rotulo}{a.id === 'quero-ir' && lista.length > 0 && <b>{lista.length}</b>}</Ir>)}
-        </nav>
-        <a href="/" className="gd-topo__site" onClick={(e) => { e.preventDefault(); navigate?.('/') }}><span>{APP.siteCurto}</span><span>{APP.site}</span></a>
-      </header>
-      <div ref={conteudo} className="gd-conteudo" tabIndex={-1} key={`${tela}-${id || ''}`}>
-        <Tela id={id} dados={dados} endereco={endereco} lista={lista} alternar={alternar} />
-      </div>
-      <nav className="gd-abas" aria-label={APP.nome} style={{ '--gd-aba-i': APP.abas.findIndex((a) => a.id === abaDe(tela)) }}>
-        <span className="gd-abas__marca" aria-hidden="true"><span /></span>
-        {APP.abas.map((a) => <Aba key={a.id} aba={a} ativa={abaDe(tela) === a.id} n={a.id === 'quero-ir' ? lista.length : 0} />)}
-      </nav>
-      {telas && <FolhaDeTelas fechar={fecharTelas} />}
+      <React.Suspense fallback={null}><Casca {...telas} navigate={navigate} Conteudo={Conteudo} /></React.Suspense>
+      {folha?.telas && <FolhaDeTelas fechar={fechar} />}
+      {folha?.carimbar && <FolhaCarimbar dados={dados} primeira={folha.carimbar === true ? undefined : folha.carimbar} fechar={fechar} />}
+      {avaliada && <FolhaAvaliar key={avaliada.id} casa={avaliada} dados={dados} fechar={fechar} />}
     </div>
   )
 }
