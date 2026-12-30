@@ -15,7 +15,7 @@ function retocaEline(P, k, SOBE = SOBE_ELINE) {
     });
     // o rubor: mais largo e mais leve, subindo para a orelha (liso: em grão, no tamanho do site, parecia sarda)
     const rub = L.filter(n => n.outerHTML.toUpperCase().includes(PE.r))[0];
-    if (rub) { some(rub); const id = 'maciaEline' + nMaciaEline++, defs = el(null, 'defs'); el(el(defs, 'filter', { id, x: '-60%', y: '-80%', width: '220%', height: '260%' }), 'feGaussianBlur', { stdDeviation: 20 }); rub.after(defs); el(c, 'ellipse', { cx: 540, cy: 578, rx: 68, ry: 34, fill: PE.r, opacity: .42, filter: `url(#${id})`, transform: 'rotate(-23 540 578)' }); defs.after(c.lastElementChild); }
+    if (rub) { some(rub); const id = 'maciaEline' + nMaciaEline++, defs = el(null, 'defs'); el(el(defs, 'filter', { id, x: '-60%', y: '-80%', width: '220%', height: '260%' }), 'feGaussianBlur', { stdDeviation: 30 }); rub.after(defs); el(c, 'ellipse', { cx: 540, cy: 578, rx: 92, ry: 50, fill: PE.r, opacity: .3, filter: `url(#${id})`, transform: 'rotate(-23 540 578)' }); defs.after(c.lastElementChild); }
     // cabelo: fios finos entre as mechas do coque aprovado (o cabelo solto tem os dele)
     const ch = [...P.cabelo.querySelectorAll('g')].find(n => n.querySelectorAll(':scope > path').length > 8);
     if (ch) {
@@ -55,11 +55,11 @@ function retocaEline(P, k, SOBE = SOBE_ELINE) {
 }
 
 // os pontinhos da pele, no tamanho do site, pareciam manchas (Wilker, 29/12): cada grupo deles se desfaz
-function alisaPele(raizes, borra = 5) {
-  const PELE = [PE.l, PE.s, PE.r, PE.f, '#B06C39', '#6B331C', '#A35E30'].map(c => c.toUpperCase()), id = 'peleLisa' + nMaciaEline++, vistos = new Set();
-  el(el(el(raizes[0], 'defs'), 'filter', { id, x: '-30%', y: '-30%', width: '160%', height: '160%' }), 'feGaussianBlur', { stdDeviation: borra });
+function alisaPele(raizes, borra = 10) {
+  const PELE = [PE.l, PE.s, PE.r, PE.f, '#B06C39', '#6B331C', '#A35E30'].map(c => c.toUpperCase()), vistos = new Set();
   raizes.forEach(q => q.querySelectorAll('path[stroke]').forEach(n => { if (/^M[-\d. ]+h\.?1/.test(n.getAttribute('d') || '') && PELE.includes((n.getAttribute('stroke') || '').toUpperCase())) { const a = n.parentNode; vistos.add(/scale\(0?\.1\)/.test(a.getAttribute('transform') || '') ? a.parentNode : a); } }));
-  vistos.forEach(g => g.setAttribute('filter', `url(#${id})`));
+  // um filtro dentro de cada grupo: o palco vira cada parte do rosto numa imagem separada, que sairia sem um filtro guardado fora dela
+  vistos.forEach(g => { const id = 'peleLisa' + nMaciaEline++, d = el(null, 'defs'); el(el(d, 'filter', { id, x: '-60%', y: '-60%', width: '220%', height: '220%' }), 'feGaussianBlur', { stdDeviation: borra }); g.prepend(d); g.setAttribute('filter', `url(#${id})`); });
 }
 
 // o sorriso aberto é o aprovado da atriz; aqui só o acabamento: dentes com a sombra do lábio e o desenho de cada um, língua e brilho no lábio
