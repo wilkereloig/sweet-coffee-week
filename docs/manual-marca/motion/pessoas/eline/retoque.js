@@ -1,18 +1,17 @@
 /* Retoques em cima da Eline aprovada (Wilker, 29/12: "só aprimora a anterior"). Olhos, sobrancelhas, nariz, lábios, contorno e cores são os
    aprovados e os arquivos de ../aprovado/ não mudam; aqui só se amacia a sombra do rosto e do pescoço, se espalha o rubor, se somam fios finos
    ao coque, se encurta o pescoço e a boca parada passa a ser o "Sorriso 2" (a risada segue a aprovada, com acabamento). `k` = a escala da figura na cena. */
-const SOBE_ELINE = 92; // quanto o corpo sobe, nas unidades da roupa (0 a 1000)
+const SOBE_ELINE = 54; // quanto o corpo sobe, nas unidades da roupa (0 a 1000). 92 afundava a cabeça nos ombros (Wilker, 29/12: "dê um equilíbrio melhor no corpo")
 let nMaciaEline = 0;
 function retocaEline(P, k, SOBE = SOBE_ELINE) {
   const some = n => { n.style.display = 'none'; }, cor = n => (n.getAttribute('fill') || '').toUpperCase(), filhos = n => [...n.children];
   naEscala(k * .78125 * .59, () => {
-    // o lado do rosto: os dois planos continuam no lugar, mas sem borda: cada um se desfaz em degradê, com grão na passagem
+    // o lado do rosto: os dois planos continuam no lugar, mas sem borda: cada um se desfaz em degradê liso
     const c = P.nariz.parentNode, L = filhos(c), R = P.rosto.querySelector('path').getAttribute('d'), planos = [PE.s, '#B06C39'].map(t => L.find(n => n.tagName === 'path' && cor(n) === t.toUpperCase()));
     if (planos.some(n => !n)) throw new Error('retoque: não achei a sombra do rosto');
     planos.forEach((n, i) => {
-      const d = n.getAttribute('d'), q = medida(c, R), id = 'maciaEline' + nMaciaEline++, a = n.previousElementSibling, g = el(null, 'g'), defs = el(null, 'defs'); if (a) some(a);
-      el(el(defs, 'filter', { id, x: '-60%', y: '-30%', width: '220%', height: '160%' }), 'feGaussianBlur', { stdDeviation: i ? 14 : 17 }); n.before(defs); n.setAttribute('filter', `url(#${id})`);
-      const B = mapa(d, q, i ? 60 : 72); grao(g, R, i ? '#B06C39' : PE.s, (x, y) => .52 * rampa(B(x, y), .06, .6), { caixa: q, r: [1, 2.2] }); n.after(g);
+      const id = 'maciaEline' + nMaciaEline++, a = n.previousElementSibling, defs = el(null, 'defs'); if (a) some(a);
+      el(el(defs, 'filter', { id, x: '-60%', y: '-30%', width: '220%', height: '160%' }), 'feGaussianBlur', { stdDeviation: i ? 20 : 26 }); n.before(defs); n.setAttribute('filter', `url(#${id})`);
     });
     // o rubor: mais largo e mais leve, subindo para a orelha (liso: em grão, no tamanho do site, parecia sarda)
     const rub = L.filter(n => n.outerHTML.toUpperCase().includes(PE.r))[0];
@@ -26,15 +25,17 @@ function retocaEline(P, k, SOBE = SOBE_ELINE) {
     }
   });
   naEscala(k * .78125, () => {
-    // pescoço redesenhado sobre o aprovado: mais curto, um pouco mais fino, com o músculo que desce da orelha à clavícula
+    // pescoço na proporção da ficha dela, o mesmo do jogo: a nuca desce de trás da orelha e abre no ombro; só degradê, sem pontilhado
     const p = P.pescoco, n = SOBE; filhos(p).forEach(some);
-    const dP = uneE([[438, 640], [592, 620]], [[592, 620], [590, 770], [606, 846], [690, 912]], [[690, 912], [640, 1060], [480, 1110], [390, 1040], [340, 912]], [[340, 912], [414, 868], [438, 800], [438, 640]]); corpo(p, dP, PE.b, PE.s, [-14, -4], { k: .75 }); const cp = recorte(p, dP), q = medida(cp, dP), g = el(cp, 'g');
-    const lado = uneE([[600, 640], [576, 760], [578, 846], [640, 930]], [[640, 930], [720, 930], [640, 640], [600, 640]]), L = mapa(lado, q, 34); grao(g, dP, PE.s, (x, y) => .95 * rampa(L(x, y), .1, .6), { caixa: q, r: [1, 2.2] });
-    const musc = uneE([[566, 740], [540, 830], [490, 910], [468, 938]], [[468, 938], [506, 912], [566, 836], [590, 740]], [[590, 740], [566, 740]]), m = mapa(musc, q, 16); grao(g, dP, PE.s, (x, y) => .6 * rampa(m(x, y), .12, .7) * rampa(y, 948, 880), { caixa: q, r: [1, 2.1] });
-    const som = uneE([[420, 640], [640, 580]], [[640, 580], [628, 655 + n], [586, 698 + n], [528, 726 + n], [470, 741 + n], [420, 745 + n]], [[420, 745 + n], [420, 640]]), B = mapa(som, q, 40);
-    grao(g, dP, PE.s, (x, y) => 1.05 * rampa(B(x, y), .02, .5), { caixa: q, r: [1, 2.3] }); grao(g, dP, '#A35E30', (x, y) => 1.05 * rampa(B(x, y), .3, .62), { caixa: q, r: [1, 2.2] }); forma(g, som, '#A35E30');
-    pincel(cp, [[392, 928], [430, 926], [468, 936]], 5, PE.s); pincel(cp, [[640, 922], [590, 926], [530, 938]], 5, PE.s); mancha(cp, 456, 880, 22, 44, PE.l, .5);
+    const dP = uneE([[418, 640], [628, 620]], [[628, 620], [612, 730], [606, 800], [628, 862], [700, 914]], [[700, 914], [640, 1060], [480, 1110], [390, 1040], [334, 914]], [[334, 914], [400, 874], [434, 826], [432, 760], [418, 640]]);
+    forma(p, dP, PE.b); const cp = recorte(p, dP), macio = (d, cor, dp, op) => { const id = 'maciaEline' + nMaciaEline++; el(el(el(cp, 'defs'), 'filter', { id, x: '-60%', y: '-60%', width: '220%', height: '220%' }), 'feGaussianBlur', { stdDeviation: dp }); return forma(cp, d, cor, { filter: `url(#${id})`, opacity: op }); };
+    macio(uneE([[646, 600], [590, 760], [588, 850], [660, 934]], [[660, 934], [800, 930], [760, 600], [646, 600]]), PE.s, 15, .95);
+    macio(uneE([[566, 760], [540, 838], [496, 904], [470, 936]], [[470, 936], [512, 910], [572, 846], [596, 760]], [[596, 760], [566, 760]]), PE.s, 7, .5);
+    const som = uneE([[400, 640], [690, 560]], [[690, 560], [660, 648 + n], [600, 702 + n], [530, 732 + n], [470, 748 + n], [400, 752 + n]], [[400, 752 + n], [400, 640]]);
+    macio(som, PE.s, 20, .9); macio(som, '#A35E30', 7, .92);
+    pincel(cp, [[392, 930], [430, 928], [468, 938]], 5, PE.s); pincel(cp, [[640, 924], [590, 928], [530, 940]], 5, PE.s);
   });
+  alisaPele([P.cabeca, P.nariz, P.xicara].filter(Boolean)); // o resto do pontilhado da pele, e o da mão, vira degradê
   // o corpo sobe sob a cabeça (olhos e boca ficam onde estavam: garfo, canudo e xícara continuam chegando)
   // a boca: o "Sorriso 2" dentro do grupo da boca aprovada, que segue andando e sumindo (mordida) como antes
   [...P.boca.children].forEach(some); naEscala(k * .78125 * .59, () => bocaSVG(P.boca, { sorri: .55, leve: 1, soBoca: true }));
@@ -51,6 +52,14 @@ function retocaEline(P, k, SOBE = SOBE_ELINE) {
   P.pescoco.parentNode.before(sob);
   const alto = P.blusa.parentNode, corte = recorte(alto.parentNode, ret(-4000, -4000, 8000, 4000 + pe - SOBE - 60));
   alto.before(corte.parentNode.querySelector(':scope > defs:last-of-type'), corte); corte.append(alto);
+}
+
+// os pontinhos da pele, no tamanho do site, pareciam manchas (Wilker, 29/12): cada grupo deles se desfaz
+function alisaPele(raizes, borra = 5) {
+  const PELE = [PE.l, PE.s, PE.r, PE.f, '#B06C39', '#6B331C', '#A35E30'].map(c => c.toUpperCase()), id = 'peleLisa' + nMaciaEline++, vistos = new Set();
+  el(el(el(raizes[0], 'defs'), 'filter', { id, x: '-30%', y: '-30%', width: '160%', height: '160%' }), 'feGaussianBlur', { stdDeviation: borra });
+  raizes.forEach(q => q.querySelectorAll('path[stroke]').forEach(n => { if (/^M[-\d. ]+h\.?1/.test(n.getAttribute('d') || '') && PELE.includes((n.getAttribute('stroke') || '').toUpperCase())) { const a = n.parentNode; vistos.add(/scale\(0?\.1\)/.test(a.getAttribute('transform') || '') ? a.parentNode : a); } }));
+  vistos.forEach(g => g.setAttribute('filter', `url(#${id})`));
 }
 
 // o sorriso aberto é o aprovado da atriz; aqui só o acabamento: dentes com a sombra do lábio e o desenho de cada um, língua e brilho no lábio

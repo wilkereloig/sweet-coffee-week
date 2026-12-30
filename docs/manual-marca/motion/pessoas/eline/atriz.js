@@ -69,7 +69,7 @@ function atrizEline(pai, { k = .78, roupa = ['blazer'], cabelo = 'coque' } = {})
       acabaRiso(riso);
     });
   });
-  retocaEline(P, k, roupa[0] === 'blazer' ? 46 : undefined); // a gola alta do blazer já chega perto do queixo
+  retocaEline(P, k); // a gola alta do blazer já chega perto do queixo
   const { OLHO, palpebra, boca, bo, covinha, queixo, sD, sE } = R, corpoTodo = gCoque.parentNode; // guardado agora: o palco.js põe grupos no meio
   return { P, fora, base, extra: gCab, lugar: (x, y) => tr(base, `translate(${f(x - 520 * .78125 * k)} ${f(y - 455 * .78125 * k)}) scale(${k})`),
     por({ cab = 0, dy = 0, rot = 0, fecha = 0, sorri = .2, ir = [0, 0], so = 0, duvida = 0, qual = '', abre = 1, masc = 0, mj = 0, solto = 0 }) {
