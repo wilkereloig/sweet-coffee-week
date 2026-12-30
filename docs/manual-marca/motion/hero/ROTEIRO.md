@@ -25,6 +25,14 @@ Dia, céu amarelo. Este é o roteiro da cena parada (movimento reduzido, celular
 
 **Três rolagens, três cenários** (Wilker, 25/12: "ficou muita rolagem… simplificar para a gente fazer isso em três momentos… você recria o cenário"). Eram quatro, e os três últimos tinham o mesmo céu roxo. Um cenário por frase, cada um numa cor, com poucos elementos e o lado da frase livre.
 
+**Os cenários dão lugar à cena** (Wilker, 30/12: "Melhorem os cenários da Hero também"), em `cenario.js`:
+- **Dia:** a luz do sol se abre em ondas do selo, o mar sobe no horizonte, passam nuvens e gaivotas. O sol é uma tortinha de creme; as casas são doces, com janela, porta e toldo; a boleira pousa numa toalhinha de renda.
+- **Cinema:** a cortina se abre e fica amarrada, com as dobras saindo do alto; atrás, a sala escura e a luz do projetor. O disco é a tela, que conta até a claquete bater.
+- **Noite:** a Ponte Newton Navarro acesa, com a luz na água, e a lua com crateras e halo. A ponte só cabe no computador, e a pista fica abaixo da frase.
+- O disco creme é o mesmo nos três: tortinha, tela e lua. Nada de cenário forte atrás da frase. Sem gente nem carro no Morro do Careca, que é área fechada à visitação.
+
+**Confete** (Wilker, 30/12: "tem um erro com a animação dos confetes"): era um só para dois momentos e parava no ar entre 5,2 e 5,9 s. Agora `confete` depende só do tempo e é chamado em todo quadro; sai de trás do bolo quando a tampa sobe, e só o que abre para os lados passa na frente.
+
 A cena corre no ritmo dela até o momento em que a página está e acelera se a pessoa rola depressa. **Ela nunca anda de trás para a frente** (Wilker, 25/12: "não é para retroceder, é só para ir para o ponto inicial da animação"): na volta, espera a página parar e troca para o momento certo numa passagem suave (`segue`, em `aberturas.js`; `dissolve`, em `cenaGuia.js`). Movimento reduzido e celular deitado ficam com a cena parada, do jeito de antes. Ver sozinha: `cena.html?v=h`.
 
 **Não pode demorar a começar** (Wilker, 25/12: "a animação na home tá demorando pra iniciar"). O bolo cai em imagem (`bolo.webp`) na hora em que a página abre; o desenho é montado enquanto isso e continua do mesmo quadro (`bolo`, em `src/animacoes/aberturas.js`). Primeiro fica pronto só o momento 1; o resto (`completa`) é montado por trás enquanto ele toca, aos poucos, e depressa assim que a pessoa rola. No aparelho sem folga, só quando ele acaba. As cenas de mais embaixo são montadas quando a abertura descansa. O desenho mora numa casa isolada (`isola`, em `cenaGuia.js`): sem ela, medir cada peça refazia a conta de estilo da página inteira.
@@ -38,6 +46,7 @@ Desenhado à parte: título inteiro no alto, cena no meio, ações na toalha, ac
 ## Onde mexer
 - `comum.js`, função `postura`: todas as medidas, usadas pela cena e pelo texto do site.
 - `historia.js` (os três momentos e os tempos), `temas.js` (a sala de cinema, o bolo do tema, o combo e a cidade à noite) e `provam.js` (quem prova; as bocas e o garfo são de `../pessoas/comer.js`).
+- `cenario.js`: o fundo dos três momentos (luz, mar, casas, cortina, ponte) e o confete.
 - `servida.js` (A), `sentados.js` e `gente.js` (B): o desenho e o movimento.
 - Mudou algo: `npm run animacoes` (refaz `src/animacoes/hero-*.gerado.js`) e `node scripts/animacoes/quadros-aberturas.mjs` (refaz o bolo que cai e a imagem parada, para economia de dados e aparelho lento). Teste: `npm run test:aberturas`.
 - No site: `src/components/blocos/Abertura.jsx` e `src/animacoes/aberturas.js`. `cena.html` mostra a cena sozinha, para desenhar.

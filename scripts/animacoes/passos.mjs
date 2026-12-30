@@ -42,7 +42,7 @@ const SAIDAS = [
   { nome: 'guia-postura', exporta: 'posturaProva, QUADRO_PROVA', fontes: ['guia-prova/postura.js'], solto: true },
   { nome: 'guia-cenas', exporta: 'palco, hojeGuia, ocasiaoGuia, lugarGuia, carimboGuia, pedidoGuia, guardarGuia, saiuGuia', fontes: [...TRACO, ...FILME, 'guia-app/quadro.js', 'guia-app/palco-guia.js', 'guia-app/rosquinha.js', 'guia-app/doces.js', 'guia-app/cenarios-hoje.js', 'guia-app/ocasioes.js', 'guia-app/lugares.js', 'guia-app/hoje.js', 'guia-app/carimbo.js', 'guia-app/pedido.js', 'guia-app/guardar.js', 'guia-app/saiu.js'] },
   { nome: 'guia-quadro', exporta: 'enquadraGuia', fontes: ['guia-app/quadro.js'], solto: true },
-  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...ELINE, ...PALCO, ATRIZ, COMER, 'hero/comum.js', 'hero/servida.js', 'hero/temas.js', 'hero/provam.js', 'hero/historia.js'] },
+  { nome: 'hero-servida', exporta: 'palco, heroServida', fontes: [...TRACO, ...ELINE, ...PALCO, ATRIZ, COMER, 'hero/comum.js', 'hero/cenario.js', 'hero/servida.js', 'hero/temas.js', 'hero/provam.js', 'hero/historia.js'] },
   { nome: 'hero-postura', exporta: 'postura', fontes: ['hero/comum.js'], solto: true },
   cena('balcao', ...ELINE, ATRIZ, 'pessoas/eline/roupas.js', 'cenas-site/lugares.js'), cena('bilhete', 'cenas-site/dupla.js'), cena('bandeja', 'cenas-site/dupla.js'), cena('bolo', 'cenas-site/bolo-quadro.js'),
   { nome: 'bolo-quadro', exporta: 'quadroBolo, POS_BOLO, RECORTE_BOLO', fontes: ['cenas-site/bolo-quadro.js'], solto: true },
