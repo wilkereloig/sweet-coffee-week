@@ -65,7 +65,8 @@ test('SVG de interface só nasce no registro (sem desenho solto em tela)', () =>
   // As três cenas dos passos da campanha são ilustrações próprias, não controles de interface.
   // O anel do bloco Números é gráfico de dado (porcentagem), não ícone; as cenas das portas (Cena, Palco) são ilustração animada.
   // No Guia da Doçura, a logo (rosquinha que é bússola), a nota em estrelas, a roda de escolha e a rosquinha das visitas são a marca e controles próprios.
-  const NAO_E_ICONE = ['src/pages/guia/Logo.jsx', 'src/pages/guia/Estrelas.jsx', 'src/pages/guia/Carimbar.jsx', 'src/pages/guia/cel/Roda.jsx', 'src/components/IconeSCW.jsx', 'src/components/blocos/Numeros.jsx', 'src/components/blocos/Cena.jsx', 'src/components/blocos/Palco.jsx', 'src/components/blocos/Abertura.jsx', 'src/components/pecas/index.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
+  // No bloco da F2 Experience (Contato), as letras do nome são a marca dela, em vetor.
+  const NAO_E_ICONE = ['src/components/blocos/Realizadora.jsx', 'src/pages/guia/Logo.jsx', 'src/pages/guia/Estrelas.jsx', 'src/pages/guia/Carimbar.jsx', 'src/pages/guia/cel/Roda.jsx', 'src/components/IconeSCW.jsx', 'src/components/blocos/Numeros.jsx', 'src/components/blocos/Cena.jsx', 'src/components/blocos/Palco.jsx', 'src/components/blocos/Abertura.jsx', 'src/components/pecas/index.jsx', 'src/edicao/cartoon/paginas/mapa/Mundo.jsx', 'src/edicao/componentes/sistema/Olhinhos.jsx', 'src/edicao/cartoon/paginas/VoucherVirtual.jsx', 'src/edicao/cartoon/paginas/TerComQuemContar.jsx']
   const soltos = CODIGO.filter((a) => /\.jsx$/.test(a) && /<svg\b/.test(ler(a)) && !a.endsWith('scw-icons/registro.jsx') && !NAO_E_ICONE.includes(a))
   assert.deepEqual(soltos, [])
 })

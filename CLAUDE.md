@@ -25,11 +25,11 @@ Regra é base para construir, não parede: toda resposta leva a execução ou pl
 **O repositório é PÚBLICO:** nada da edição (fotos, dado por casa, segredos) nem plano
 comercial (Guia da Doçura) entra no git.
 
-## 2 · O que está no ar (conferido em 29/12/2026)
+## 2 · O que está no ar (conferido em 30/12/2026)
 
 - **`master` = publicado** (Vercel publica no push): site institucional novo em `/`
   (`CARTOON_PUBLICA=false`, `MAPA_PUBLICO=false`, `ENTRADA_PRINCIPAL='institucional'`),
-  painel em `/painel/`. Publicado em 26/12 (`3fd8ae36`: a rolagem refeita em todas as páginas e o botão da edição sempre à vista no Sweet Awards do celular; antes, `a5b2036e`: a parede com as placas em Quero patrocinar e a cena do balcão com duas clientes; `57cd7e4a`: a Home em três cenários, Edições uma por vez, sugestão sem cadastro, Curiosidades refeita e o Sweet Awards em galeria) com ordem escrita do Wilker.
+  painel em `/painel/`. Publicado em 30/12 (`0272ea0a`: a abertura da Home com cenários novos e o Guia `?demo` refeito; em 26/12, `3fd8ae36`: a rolagem refeita em todas as páginas e o botão da edição sempre à vista no Sweet Awards do celular; antes, `a5b2036e`: a parede com as placas em Quero patrocinar e a cena do balcão com duas clientes; `57cd7e4a`: a Home em três cenários, Edições uma por vez, sugestão sem cadastro, Curiosidades refeita e o Sweet Awards em galeria) com ordem escrita do Wilker.
 - **Sweet Quest** (pesquisa da F2) em `/sweet-quest/` desde 29/12 (no ar: `f4d70be8`): `public/sweet-quest/` é cópia gerada, nunca editar; a fonte fica fora do git.
 - **`dev/site-completo`** segue sendo o lugar do trabalho; cada nova publicação pede
   nova ordem escrita. Histórico: `docs/regras/02-o-que-o-site-e.md`.
